@@ -1,0 +1,359 @@
+diff --git a/tools/faccard.py b/tools/faccard.py
+index 9f29573..84bf3e5 100644
+--- a/tools/faccard.py
++++ b/tools/faccard.py
+@@ -749,8 +749,9 @@ def _star_pad(h):
+     return "".join(out)
+ 
+ _EST_BASE = 52 * 1024
+-_EST_ROJIN_NATIONAL = 54528  # 老犬ホームの全国のページだけ：県ごと3件の見積もりが料金の項目を足すと53,608になり、52*1024（53,248）を360バイト超えて2件に落ちるため。実際の上限（61,440・cardpolicy 60,800）は変えない。2026-11-28 さらに4施設（R027・R036・R142・R122）の料金の項目を足すと3件の見積もりが53,865になり、前の上限53,760を105バイト超えて2件に落ち20施設が消えるため、54,016（53,248+768）にした。出来上がりの全国のページは gzip 60,659（実際の上限60,800の内） 2026-11-28 #926 が全国のページに集計の箱（stats_html）を足し、見積もりが54,016を超えて県ごと2件に落ち20施設が消えるため、54,528（54,016+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。出来上がりの全国のページは gzip 60,233、data-fid 115のまま
++_EST_ROJIN_NATIONAL = 55296  # 2026-11-29 公式サイトで確かめた8施設を足すと3件の見積もりが増え、前の上限54,528を超えると県ごと2件に落ちて既存の施設が消えるため、55,296（54,528+768）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。 老犬ホームの全国のページだけ：県ごと3件の見積もりが料金の項目を足すと53,608になり、52*1024（53,248）を360バイト超えて2件に落ちるため。実際の上限（61,440・cardpolicy 60,800）は変えない。2026-11-28 さらに4施設（R027・R036・R142・R122）の料金の項目を足すと3件の見積もりが53,865になり、前の上限53,760を105バイト超えて2件に落ち20施設が消えるため、54,016（53,248+768）にした。出来上がりの全国のページは gzip 60,659（実際の上限60,800の内） 2026-11-28 #926 が全国のページに集計の箱（stats_html）を足し、見積もりが54,016を超えて県ごと2件に落ち20施設が消えるため、54,528（54,016+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。出来上がりの全国のページは gzip 60,233、data-fid 115のまま
+ _EST_LIMIT = _EST_BASE
++_ROJIN_NATIONAL_KEEP = ("R068", "R070", "R138", "R037")  # 2026-11-29 公式サイトで確かめた8施設を足したとき、県ごとの3件の枠から押し出された3件（R068・R070・R138。足す前に全国のページに出ていた）と、同じ福岡県の枠にいるR037。tests/rojin-national-baseline.test.cjs が全国のページから消えた施設を検出する
+ _SOUGI_NATIONAL_KEEP = ("S70883b", "S11d757", "S117e63")  # 88件を足したとき、県ごとの2件の枠から押し出された3件（足す前に全国のページに出ていた）
+ 
+ def _too_big(h):
+@@ -931,6 +932,7 @@ def build(ROOT):
+             national = os.path.normpath(base) == os.path.normpath(os.path.join(ROOT, d))
+             summary_max = {"dog-trainer": 3, "pet-hotel": 3}.get(d) if national else None
+             retained = ("T114",) if national and d == "dog-trainer" else ()
++            if national and d == "rojin-home": retained = _ROJIN_NATIONAL_KEEP
+             if national and d == "sougi": retained = _SOUGI_NATIONAL_KEEP  # 葬儀の全国のページ：取り込みで施設が増えても、すでに見えていた施設を県ごとの2件の枠から押し出さない
+             global _EST_LIMIT
+             _EST_LIMIT = _EST_ROJIN_NATIONAL if (national and d == "rojin-home") else _EST_BASE
+diff --git a/tools/rojin.json b/tools/rojin.json
+index c13532e..62690d3 100644
+--- a/tools/rojin.json
++++ b/tools/rojin.json
+@@ -6623,6 +6623,331 @@
+     "checked": "2026-11-27",
+     "note": "公式サイトで 内容（spec）と受け入れる動物を確認"
+    }
++  },
++  {
++   "name": "長期預かりいぬねこの家 CALLM",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "福津市",
++   "url": "https://dogcat-callm.com/",
++   "addr": "福岡県福津市渡462−7",
++   "animals": "犬・猫",
++   "spec": "犬と猫の長期・生涯預かり。老人ホーム併設の施設",
++   "visit": "ご見学・パンフレット請求の案内あり（お問い合わせ）",
++   "facts": [
++    {
++     "k": "預かり",
++     "v": "15日から一生涯まで。専門スタッフが24時間在中で、動物病院との連携もある",
++     "src": "https://dogcat-callm.com/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "介護",
++     "v": "症状・状態に合わせた療養・介護ケア。専用の個室がある",
++     "src": "https://dogcat-callm.com/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "送迎",
++     "v": "施設や動物病院の送迎を行う",
++     "src": "https://dogcat-callm.com/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    }
++   ],
++   "id": "R88f541fd",
++   "checked": "2026-11-28",
++   "verified": {
++    "checked": "2026-11-28",
++    "note": "公式サイトで 内容（spec）と受け入れる動物・所在地を確認"
++   }
++  },
++  {
++   "name": "福岡老犬介護ホーム Azul（アスル）",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "古賀市",
++   "url": "https://roukenkaigo-azul.com/",
++   "addr": "福岡県古賀市青柳町282",
++   "animals": "犬",
++   "spec": "老犬介護ホーム",
++   "reg": "登録番号 第405860002号（公式サイトの表記）",
++   "visit": "月に一度の見学会（Facebookに日時を掲載）。預かりの見学は個別に対応（お問い合わせ）",
++   "facts": [
++    {
++     "k": "見学",
++     "v": "月に一度見学会を開催（日時はFacebookに掲載）。お預かりに関する見学希望は個別に対応",
++     "src": "https://roukenkaigo-azul.com/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "面会",
++     "v": "平日は面会のみ。突然の訪問は断っている",
++     "src": "https://roukenkaigo-azul.com/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "持ち物",
++     "v": "免許証または保険証のコピー、狂犬病ワクチン証明証",
++     "src": "https://roukenkaigo-azul.com/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    }
++   ],
++   "id": "R68358e2e",
++   "checked": "2026-11-28",
++   "verified": {
++    "checked": "2026-11-28",
++    "note": "公式サイトで 内容（spec）と受け入れる動物・所在地を確認"
++   }
++  },
++  {
++   "name": "老犬・猫ホーム ペットホテル 空",
++   "prefs": [
++    "長崎県"
++   ],
++   "city": "諫早市",
++   "url": "https://roukenhome-sora.mystrikingly.com/",
++   "addr": "長崎県諫早市湯野尾町1883番地-1",
++   "animals": "犬・猫",
++   "spec": "老犬・老猫の介護も受けるペットホテル。短期から長期まで預かれる",
++   "facts": [
++    {
++     "k": "預かり",
++     "v": "老犬・老猫介護も承り、短期から長期の宿泊も可能と書いている。個室でのお預かり",
++     "src": "https://roukenhome-sora.mystrikingly.com/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "営業",
++     "v": "ペットホテルは年中無休 9:00〜18:00（ドッグランの利用は要予約）",
++     "src": "https://roukenhome-sora.mystrikingly.com/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    }
++   ],
++   "id": "R66bf6e83",
++   "checked": "2026-11-28",
++   "verified": {
++    "checked": "2026-11-28",
++    "note": "公式サイトで 内容（spec）と受け入れる動物・所在地を確認"
++   }
++  },
++  {
++   "name": "PAWS Senior Service",
++   "prefs": [
++    "兵庫県"
++   ],
++   "city": "西宮市",
++   "url": "https://paws-seniorservice.com/",
++   "addr": "兵庫県西宮市北山町1-93",
++   "animals": "犬・猫",
++   "spec": "ペットホテルに老犬・老猫ホームを併設。短期・長期のお預かり",
++   "visit": "利用前に飼い主とペットの面談・見学がある",
++   "facts": [
++    {
++     "k": "預かり",
++     "v": "短期・長期のお預かり。日帰り・1泊・1か月のプランがあり、食事介助・おむつ交換などのオプションもある",
++     "src": "https://paws-seniorservice.com/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "見学",
++     "v": "利用前に飼い主さまとペットとの面談・見学を行う",
++     "src": "https://paws-seniorservice.com/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "送迎",
++     "v": "移動が難しい場合は、専属のペットタクシー業者（Lucky Pet Service）を利用できる",
++     "src": "https://paws-seniorservice.com/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    }
++   ],
++   "id": "Ra2da5e96",
++   "checked": "2026-11-28",
++   "verified": {
++    "checked": "2026-11-28",
++    "note": "公式サイトで 内容（spec）と受け入れる動物・所在地を確認"
++   }
++  },
++  {
++   "name": "Kaipooh 老犬老猫ホーム",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "福岡市",
++   "url": "https://www.kaipooh.jp/senior",
++   "addr": "福岡県福岡市早良区次郎丸4-1-19-101",
++   "animals": "犬・猫",
++   "spec": "老犬老猫ホーム。保護猫カフェを併設",
++   "facts": [
++    {
++     "k": "預かり",
++     "v": "ショートタイム（4時間以内）から1年までの期間で預かる料金表がある。お世話の内容によって別途料金",
++     "src": "https://www.kaipooh.jp/senior",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "サイズ",
++     "v": "猫、小型犬（〜8kg）、中型犬（〜20kg）、大型犬（〜40kg）の区分。超大型犬は要相談",
++     "src": "https://www.kaipooh.jp/senior",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    }
++   ],
++   "id": "R99b2fc20",
++   "checked": "2026-11-28",
++   "verified": {
++    "checked": "2026-11-28",
++    "note": "公式サイトで 内容（spec）と受け入れる動物・所在地を確認"
++   }
++  },
++  {
++   "name": "キャットケアセンターおおす（シニアねこホーム）",
++   "prefs": [
++    "大分県"
++   ],
++   "city": "大分市",
++   "url": "https://www.cfc-hope.co.jp/catcarecenter/",
++   "addr": "大分県大分市大州浜2丁目2番13号 おおす和み北館3階",
++   "animals": "猫だけ",
++   "spec": "老猫ホーム（10歳以上の猫）",
++   "facts": [
++    {
++     "k": "受け入れ",
++     "v": "10歳以上の猫。室内飼いで、1年以内にワクチンを接種していること。障害のある猫は要相談として「×」と書いている",
++     "src": "https://www.cfc-hope.co.jp/catcarecenter/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "介護",
++     "v": "トイレ・食事・移動・清潔の維持などの介護サービスと、獣医師の往診・投薬がある",
++     "src": "https://www.cfc-hope.co.jp/catcarecenter/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "営業",
++     "v": "受付時間は10:00〜16:00",
++     "src": "https://www.cfc-hope.co.jp/catcarecenter/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    }
++   ],
++   "id": "R1e9fdd71",
++   "checked": "2026-11-28",
++   "verified": {
++    "checked": "2026-11-28",
++    "note": "公式サイトで 内容（spec）と受け入れる動物・所在地を確認"
++   }
++  },
++  {
++   "name": "介護付老犬老猫ホーム おりづる園",
++   "prefs": [
++    "広島県"
++   ],
++   "city": "広島市",
++   "url": "https://orizuruen.com/",
++   "addr": "広島県広島市安佐北区落合南1丁目11-18",
++   "animals": "犬・猫",
++   "spec": "介護付の老犬・老猫ホーム（8歳以上）",
++   "visit": "面会は営業時間（8:30〜20:00）内に随時可能（事前連絡不要）",
++   "facts": [
++    {
++     "k": "面会",
++     "v": "愛犬との面会は営業時間（8:30〜20:00）内に随時可能。事前連絡は不要",
++     "src": "https://orizuruen.com/?page=works",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "受け入れ",
++     "v": "8歳以上から。狂犬病などのワクチン接種と証明書の提出が必要。感染症や人への攻撃性がある場合は断ることがある",
++     "src": "https://orizuruen.com/?page=works",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "送迎",
++     "v": "広島・岡山・山口県内は無料、その他の地域は相談",
++     "src": "https://orizuruen.com/?page=works",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    },
++    {
++     "k": "体制",
++     "v": "スタッフは8:00〜22:00常駐。全頭屋内飼育。個室飼育は不可",
++     "src": "https://orizuruen.com/?page=works",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    }
++   ],
++   "id": "R815cc571",
++   "checked": "2026-11-28",
++   "verified": {
++    "checked": "2026-11-28",
++    "note": "公式サイトで 内容（spec）と受け入れる動物・所在地を確認"
++   }
++  },
++  {
++   "name": "WILL dog care house（ウィル ドッグケアハウス）",
++   "prefs": [
++    "長野県"
++   ],
++   "city": "上田市",
++   "url": "https://www.willdogcarehouse.com/",
++   "addr": "長野県上田市住吉1192-6",
++   "animals": "犬",
++   "spec": "ペットホテル・老犬ホーム・ドッグデイケア。老犬の介護者が休めるレスパイトケア（看取りの預かりではない）",
++   "facts": [
++    {
++     "k": "預かり",
++     "v": "老犬ホームはレスパイトケア（介護する人が一時的に休む）の位置づけ。亡くなるまでの預かりとは書いていない",
++     "src": "https://www.willdogcarehouse.com/",
++     "by": "site",
++     "checked": "2026-11-28",
++     "show": true
++    }
++   ],
++   "id": "Raf0b29e6",
++   "checked": "2026-11-28",
++   "verified": {
++    "checked": "2026-11-28",
++    "note": "公式サイトで 内容（spec）と受け入れる動物・所在地を確認"
++   }
+   }
+  ],
+  "near": {
