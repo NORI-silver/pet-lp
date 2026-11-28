@@ -751,6 +751,7 @@ def _star_pad(h):
 _EST_BASE = 52 * 1024
 _EST_ROJIN_NATIONAL = 54528  # 老犬ホームの全国のページだけ：県ごと3件の見積もりが料金の項目を足すと53,608になり、52*1024（53,248）を360バイト超えて2件に落ちるため。実際の上限（61,440・cardpolicy 60,800）は変えない。2026-11-28 さらに4施設（R027・R036・R142・R122）の料金の項目を足すと3件の見積もりが53,865になり、前の上限53,760を105バイト超えて2件に落ち20施設が消えるため、54,016（53,248+768）にした。出来上がりの全国のページは gzip 60,659（実際の上限60,800の内） 2026-11-28 #926 が全国のページに集計の箱（stats_html）を足し、見積もりが54,016を超えて県ごと2件に落ち20施設が消えるため、54,528（54,016+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。出来上がりの全国のページは gzip 60,233、data-fid 115のまま
 _EST_LIMIT = _EST_BASE
+_ROJIN_NATIONAL_KEEP = ("R068", "R070", "R138", "R037")  # 2026-11-29 公式サイトで確かめた8施設を足したとき、県ごとの3件の枠から押し出された3件（R068・R070・R138。足す前に全国のページに出ていた）と、同じ福岡県の枠にいるR037。tests/rojin-national-baseline.test.cjs が全国のページから消えた施設を検出する
 _SOUGI_NATIONAL_KEEP = ("S70883b", "S11d757", "S117e63")  # 88件を足したとき、県ごとの2件の枠から押し出された3件（足す前に全国のページに出ていた）
 
 def _too_big(h):
@@ -931,6 +932,7 @@ def build(ROOT):
             national = os.path.normpath(base) == os.path.normpath(os.path.join(ROOT, d))
             summary_max = {"dog-trainer": 3, "pet-hotel": 3}.get(d) if national else None
             retained = ("T114",) if national and d == "dog-trainer" else ()
+            if national and d == "rojin-home": retained = _ROJIN_NATIONAL_KEEP
             if national and d == "sougi": retained = _SOUGI_NATIONAL_KEEP  # 葬儀の全国のページ：取り込みで施設が増えても、すでに見えていた施設を県ごとの2件の枠から押し出さない
             global _EST_LIMIT
             _EST_LIMIT = _EST_ROJIN_NATIONAL if (national and d == "rojin-home") else _EST_BASE
