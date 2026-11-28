@@ -1,0 +1,173 @@
+diff --git a/fit.js b/fit.js
+index 65f1337..7c3ec12 100644
+--- a/fit.js
++++ b/fit.js
+@@ -56,19 +56,23 @@
+     if (sel) sel.value = st.size;
+     if (dogRow) dogRow.hidden = !!st.a && st.a !== "dog";
+     var w = kg(), any = !!(st.a || w || st.x.length || dpOn), cnt = {ok: 0, unk: 0, ng: 0};
++    // 前回「0件の地域」として隠した見出しを戻してから数える（隠れたままだと、合うカードまで0件と数えてしまう）
++    [].forEach.call(document.querySelectorAll(".fr-empty"), function(x){ x.classList.remove("fr-empty"); });
+     cards.forEach(function(c){
+       c._fit._dp = c._dp; var p = c.querySelector(".fc-fit"), r = any ? judge(c._fit, w) : (c._fit.cl ? [["ng", "いま受け入れを休止中"]] : []);
+       var s = !r.length ? "" : r.some(function(x){ return x[0] === "ng"; }) ? "ng" : r.every(function(x){ return x[0] === "ok"; }) ? "ok" : "unk";
+       c._rank = s ? RANK[s] : 1;
++      c._s = s;
+       c.classList.toggle("fc-ng", s === "ng");
+       c.classList.toggle("fc-hid", s === "ng" && hide && hide.checked);
+       c.classList.toggle("fc-off", !ftOn.every(function(v){ return c._ft.indexOf("|" + v + "|") >= 0; }));
++      // 札の欄（.fc-fit）がないカードも数える（ないと「合う 0件」と出ていた）
++      if (s && !c.classList.contains("fc-off") && (c.offsetParent || c.classList.contains("fc-hid"))) cnt[s]++;
+       if (!p) return;
+       if (!s) { p.hidden = true; return; }
+       // 何が合うかを、そのまま短い札で出す（「この子OK」のようなまとめの言葉は出さない。Nori 2026-11-15「この子オッケーって意味わからん」）
+       p.className = "fc-fit"; p.hidden = false; p.textContent = "";
+       r.forEach(function(x){ var b = document.createElement("span"); b.className = "fc-fb " + x[0]; b.textContent = (x[0] === "ok" ? "✓ " : x[0] === "ng" ? "× " : "？ ") + x[1]; p.appendChild(b); });
+-      if (!c.classList.contains("fc-off") && (c.offsetParent || c.classList.contains("fc-hid"))) cnt[s]++;
+     });
+     // 合う順に並べかえる（同じなら元の順）。選ぶのをやめたら元の順に戻す
+     var parents = [];
+@@ -87,6 +91,17 @@
+       var n = cards.filter(function(c){ return !c.classList.contains("fc-off") && (c.offsetParent || !c.closest(".emg-pref[hidden]")); }).length;
+       var b2 = document.createElement("b"); b2.textContent = n + "件"; now.append(b2, "（カードに書いてあることで判定）");
+     }
++    // 「しぼる」の各ボタンに、押したあとに出る件数を付ける（押したあとの「合う N件」「N件」と同じ数え方）。見せ方は下の style
++    var fo = cards.filter(function(c){ return c.classList.contains("fc-off"); });
++    fo.forEach(function(c){ c.classList.remove("fc-off"); });
++    cards.forEach(function(c){ c._vis = any ? !!(c.offsetParent || c.classList.contains("fc-hid")) : !c.closest(".emg-pref[hidden]"); });
++    fo.forEach(function(c){ c.classList.add("fc-off"); });
++    box.querySelectorAll(".fp-btns[data-g=f] button").forEach(function(b){
++      var v = b.getAttribute("data-v"), t = ftOn.indexOf(v) >= 0 ? ftOn.filter(function(x){ return x !== v; }) : ftOn.concat(v);
++      b.setAttribute("data-n", cards.filter(function(c){
++        return c._vis && t.every(function(x){ return c._ft.indexOf("|" + x + "|") >= 0; }) && (!any || c._s === "ok");
++      }).length);
++    });
+     save();
+     if (track && window.gtag) gtag("event", "fit_filter", {a: st.a || "", size: st.size || "", x: st.x.join(","), f: ftOn.join(","), d: dpOn});
+   }
+@@ -118,5 +133,6 @@
+   if (st.a && !box.querySelector('[data-g="a"] [data-v="' + st.a + '"]')) st.a = "";
+   if (st.size && !(sel && sel.querySelector('option[value="' + st.size + '"]'))) st.size = "";
+   st.x = st.x.filter(function(v){ return box.querySelector('[data-g="x"] [data-v="' + v + '"]'); });
++  var sty = document.createElement("style"); sty.textContent = '.fp-btns[data-g=f] button[data-n]::after{content:"（" attr(data-n) "件）"}'; document.head.appendChild(sty);
+   run(false);
+ })();
+diff --git a/tests/fit-counts-run.test.cjs b/tests/fit-counts-run.test.cjs
+new file mode 100644
+index 0000000..96c1214
+--- /dev/null
++++ b/tests/fit-counts-run.test.cjs
+@@ -0,0 +1,90 @@
++// fit.js を小さな偽のDOMで実際に動かして、数を確かめる（jsdom は使わない）。
++// 守ること：①押したあとの「合う N件」「N件」＝そのボタンの data-n ②札の欄（.fc-fit）がないカードも数える
++// ③前回「0件の地域」として隠した見出し（fr-empty）を戻してから数える。昔のfit.jsでは②③が0件になっていた。
++const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
++class El{
++  constructor(tag,attrs){this.tag=tag;this.attrs=Object.assign({},attrs);this.children=[];this.parentNode=null;this.listeners={};this._text='';this.hidden=!!(attrs&&attrs.hidden);this.cls=new Set((this.attrs.class||'').split(/\s+/).filter(Boolean));
++    const self=this;this.classList={add:c=>self.cls.add(c),remove:c=>self.cls.delete(c),contains:c=>self.cls.has(c),toggle(c,on){const v=on===undefined?!self.cls.has(c):!!on;v?self.cls.add(c):self.cls.delete(c);return v;}};}
++  get className(){return [...this.cls].join(' ');} set className(v){this.cls=new Set(String(v).split(/\s+/).filter(Boolean));}
++  append(...k){k.forEach(x=>{if(typeof x==='string'){const t=new El('#text');t._text=x;x=t;}x.parentNode=this;this.children.push(x);});}
++  appendChild(x){this.append(x);return x;}
++  getAttribute(n){return n in this.attrs?this.attrs[n]:null;} setAttribute(n,v){this.attrs[n]=String(v);} hasAttribute(n){return n in this.attrs;}
++  get textContent(){return this.tag==='#text'?this._text:(this._text+this.children.map(c=>c.textContent).join(''));}
++  set textContent(v){this.children=[];this._text=String(v);}
++  get nextSibling(){const p=this.parentNode;if(!p)return null;return p.children[p.children.indexOf(this)+1]||null;}
++  insertBefore(n,ref){const p=this;const i0=p.children.indexOf(n);if(i0>=0)p.children.splice(i0,1);const i=ref?p.children.indexOf(ref):-1;if(i<0)p.children.push(n);else p.children.splice(i,0,n);n.parentNode=p;}
++  closest(sel){let e=this;while(e){if(sel===".fp-btns button"&&e.tag==='button'&&e.parentNode&&e.parentNode.cls.has('fp-btns'))return e;if(sel===".emg-pref[hidden]"&&e.cls.has('emg-pref')&&e.hidden)return e;if(sel===".emg-pref"&&e.cls.has('emg-pref'))return e;e=e.parentNode;}return null;}
++  get offsetParent(){let e=this;while(e){if(e.cls.has('fc-off')||e.cls.has('fc-hid')||e.cls.has('fr-empty')||e.hidden)return null;e=e.parentNode;}return {};}
++  addEventListener(t,f){(this.listeners[t]=this.listeners[t]||[]).push(f);}
++  click(){const ev={target:this};for(let e=this;e;e=e.parentNode)(e.listeners.click||[]).forEach(f=>f(ev));}
++  walk(f){f(this);this.children.forEach(c=>c.walk&&c.walk(f));}
++}
++function build(cardsSpec,xButtons){
++  const mk=(t,a)=>new El(t,a);
++  const box=mk('div',{'data-fp':''}), doc=mk('body');
++  const now=mk('p',{class:'fp-now'}); const fBtns=mk('div',{class:'fp-btns fp-ft','data-g':'f'}), xBtn=mk('div',{class:'fp-btns','data-g':'x'});
++  const ft=[...new Set(cardsSpec.flatMap(c=>c.ft||[]))]; ft.forEach(v=>fBtns.append(mk('button',{'data-v':v,'aria-pressed':'false'})));
++  xButtons.forEach(v=>xBtn.append(mk('button',{'data-v':v,'aria-pressed':'false'})));
++  box.append(fBtns,xBtn,now); doc.append(box);
++  const regions=[],cards=[];
++  cardsSpec.forEach(c=>{let r=regions.find(x=>x.k===c.region);if(!r){const el=mk('div',{class:'fr'+(c.regionEmpty?' fr-empty':'')});r={k:c.region,el};regions.push(r);doc.append(el);}
++    const card=mk('div',{class:'emg-item fc','data-ft':(c.ft||[]).join('|'),'data-fit':JSON.stringify(c.fit||{})});if(c.slot)card.append(mk('div',{class:'fc-fit'}));card.slotted=!!c.slot;r.el.append(card);cards.push(card);});
++  const all=[];doc.walk(e=>all.push(e));
++  const qa=(root,sel)=>{const out=[];root.walk(e=>{if(e===root)return;if(m(e,sel))out.push(e);});return out;};
++  function m(e,sel){
++    if(sel===".emg-item.fc")return e.cls.has('emg-item')&&e.cls.has('fc');
++    if(sel===".fr")return e.cls.has('fr'); if(sel===".fr-empty")return e.cls.has('fr-empty');
++    if(sel===".fp-btns button")return e.tag==='button'&&e.parentNode&&e.parentNode.cls.has('fp-btns');
++    if(sel===".fp-btns[data-g=f] button")return e.tag==='button'&&e.parentNode&&e.parentNode.cls.has('fp-btns')&&e.parentNode.attrs['data-g']==='f';
++    if(sel===".fc-fit")return e.cls.has('fc-fit'); if(sel===".fp-now")return e.cls.has('fp-now');
++    if(sel==="SELECT")return false;
++    return false;}
++  function qs(root,sel){
++    if(sel==='[data-fp]')return box;
++    let g=sel.match(/^\[data-g="(\w)"\] \[data-v="([^"]*)"\]$/);if(g)return qa(root,'.fp-btns button').find(b=>b.parentNode.attrs['data-g']===g[1]&&b.attrs['data-v']===g[2])||null;
++    if(sel==='#fp-size'||sel==='.fp-dog'||sel==='.fp-hide input')return null;
++    return qa(root,sel)[0]||null;}
++  const ln={querySelector:s=>qs(box,s),querySelectorAll:s=>qa(box,s)};
++  Object.assign(box,{querySelector:s=>qs(box,s),querySelectorAll:s=>qa(box,s)});
++  cards.forEach(c=>{c.querySelector=s=>qa(c,s)[0]||null;});
++  regions.forEach(r=>{r.el.querySelectorAll=s=>qa(r.el,s);r.el.previousElementSibling=null;});
++  const document={querySelector:s=>qs(doc,s),querySelectorAll:s=>qa(doc,s),createElement:t=>mk(t),head:mk('head'),addEventListener(){},};
++  doc.querySelectorAll=document.querySelectorAll; box.querySelector=ln.querySelector;
++  const win={gtag:null,innerWidth:1280,localStorage:{getItem:()=>null,setItem(){}}};
++  const ctx=vm.createContext({document,window:win,localStorage:win.localStorage,setTimeout:()=>0,JSON,Object,Array,parseFloat,String});
++  vm.runInContext(fs.readFileSync('fit.js','utf8'),ctx);
++  const sumN=()=>{const t=now.textContent;const mm=t.match(/合う (\d+)件/)||t.match(/^(\d+)件/);return mm?+mm[1]:null;};
++  const btn=v=>fBtns.children.find(b=>b.attrs['data-v']===v);
++  return {box,now,btn,xb:v=>xBtn.children.find(b=>b.attrs['data-v']===v),fBtns,cards,sumN,regions};
++}
++const SPEC=[ // 3つの地域。札の欄がないカードも混ぜる。地域Cははじめから「0件の地域」として隠れている
++  {region:'A',ft:['夜も','駐車場'],fit:{kg:200},slot:true},
++  {region:'A',ft:['夜も'],fit:{kg:200}},
++  {region:'B',ft:['駐車場'],fit:{kg:200}},
++  {region:'B',ft:['夜も','駐車場'],fit:{kg:5}},
++  {region:'C',ft:['夜も'],fit:{kg:200},regionEmpty:true},
++];
++test('label on each f button equals the count shown after clicking it (no pick, and with a size pick)', ()=>{
++  for(const pick of [false,true]){
++    const t=build(SPEC,['big']); if(pick)t.xb('big').click();
++    for(const b of t.fBtns.children){
++      const label=+b.getAttribute('data-n'); assert.ok(Number.isFinite(label),'data-n missing on '+b.attrs['data-v']);
++      b.click(); assert.equal(t.sumN(),label,(pick?'with 大型犬 ':'')+b.attrs['data-v']+': label '+label+' but summary shows '+t.sumN()); b.click();
++    }
++  }
++});
++test('cards without a .fc-fit slot and cards in a region hidden last time are still counted', ()=>{
++  const t=build(SPEC,['big']); t.xb('big').click();
++  const n=+t.btn('夜も').getAttribute('data-n');
++  assert.equal(n,3,'夜も should count A1(ok), A2, C1 (200kg307e3067OK) = 3, got '+n);
++  t.btn('夜も').click(); assert.equal(t.sumN(),3,'summary after click');
++});
++test('a region emptied by an earlier click is un-hidden before counting (toggle on, off, then count)', ()=>{
++  const t=build(SPEC,['big']); t.xb('big').click();
++  t.btn('駐車場').click();                       // 地域C（夜もだけ）は0件になって隠れる
++  assert.ok(t.regions.find(r=>r.k==='C').el.cls.has('fr-empty'),'region C should be hidden while 駐車場 is on');
++  t.btn('駐車場').click();                       // もどす
++  assert.equal(t.sumN(),4,'合う件数 after toggling back must count region C again (A1,A2,B1,C1 are ok; B2 is 5kg)');
++  assert.equal(+t.btn('夜も').getAttribute('data-n'),3,'after toggling back, 夜も label must count region C again');
++  t.btn('夜も').click(); assert.equal(t.sumN(),3,'summary after click');
++});
+diff --git a/tests/fit-counts.test.cjs b/tests/fit-counts.test.cjs
+new file mode 100644
+index 0000000..4a8a23b
+--- /dev/null
++++ b/tests/fit-counts.test.cjs
+@@ -0,0 +1,17 @@
++// 「しぼる」ボタン（夜間病院・ペットホテルの市区町村ページ）：押したあとに出る件数を data-n に入れ、（N件）と見せる。
++// 数え方は押したあとの「合う N件」「N件」と同じ。画面でのクリック確認は別。ここでは外れたら気づけるように形を守る。
++const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
++const js=fs.readFileSync('fit.js','utf8');
++test('fit.js labels every しぼる button with the count after its click', ()=>{
++  assert.ok(js.includes('.fp-btns[data-g=f] button'),'f-group buttons are not labelled');
++  assert.ok(js.includes('setAttribute("data-n"'),'data-n is not set');
++  assert.ok(js.includes('ftOn.indexOf(v) >= 0 ? ftOn.filter(function(x){ return x !== v; }) : ftOn.concat(v)'),'label must use the filter set AFTER toggling (pressed button shows the count after un-pressing)');
++  assert.ok(js.includes('(!any || c._s === "ok")'),'with an animal/size pick the label must count only 合う（ok） cards, like 合う N件');
++  assert.ok(js.includes('（" attr(data-n) "件）'),'the （N件） display rule is missing');
++});
++test('fit.js counts cards even when a card has no .fc-fit slot, and un-hides emptied regions before counting', ()=>{
++  const i=js.indexOf('cnt[s]++'), j=js.indexOf('if (!p) return;');
++  assert.ok(i>0&&j>0&&i<j,'cnt[s]++ must run before the "no .fc-fit" early return (else hotel pages show 合う 0件)');
++  assert.equal(js.split('cnt[s]++').length-1,1,'cards must be counted exactly once');
++  assert.ok(js.includes('classList.remove("fr-empty")'),'fr-empty must be cleared before counting');
++});
