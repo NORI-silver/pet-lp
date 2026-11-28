@@ -97,6 +97,8 @@ import gen_hotels
 import gen_sougi
 _EMG_RV = _EMG_RV + gen_hospitals.review_rows() + gen_rojin.review_rows() + gen_trainers.review_rows() + gen_sougi.review_rows()
 booking_src = re.sub(r"/\*EMG_REVIEWS\*/.*?/\*/EMG_REVIEWS\*/", lambda m: "/*EMG_REVIEWS*/var EMG_REVIEWS = " + json.dumps({t["id"]: {"query": t["review_query"], "name": t["review_name"]} for t in _EMG_RV if t.get("review_query")}, ensure_ascii=False) + ";/*/EMG_REVIEWS*/", booking_src, count=1, flags=re.S)
+import rojin_review
+booking_src = re.sub(r"/\*ROJIN_REVIEWS\*/.*?/\*/ROJIN_REVIEWS\*/", lambda m: "/*ROJIN_REVIEWS*/var ROJIN_REVIEW_PLACES = " + json.dumps({r["id"]: {"place": r["place"], "name": r["name"], "addr": r["addr"], "tel": r.get("tel", "")} for r in rojin_review.places()}, ensure_ascii=False) + ";/*/ROJIN_REVIEWS*/", booking_src, count=1, flags=re.S)
 # 候補カードに表示だけする会社（依頼は送れない）。tools/display_companies.py で作る
 _DISP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "display_companies.json"), encoding="utf-8"))["companies"]
 booking_src = re.sub(r"/\*PUBLIC_PAUSE\*/.*?/\*/PUBLIC_PAUSE\*/", lambda m: "/*PUBLIC_PAUSE*/var PUBLIC_PAUSE = " + json.dumps(_HIDDEN_PUBLIC_IDS) + ";/*/PUBLIC_PAUSE*/", booking_src, count=1, flags=re.S)
@@ -2478,12 +2480,13 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
       if (window.gtag) gtag("event", "open_reviews", {});
       var body = new URLSearchParams(); body.set("kind", "reviews"); body.set("partner_id", id);
       fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
+        if (box.dataset.rg && j && j.ok && !(j.guard === "rojin-place-v1" && j.verified === id)) throw "unk"; // 老犬ホーム（data-rg）：場所IDと住所・電話の照合を済ませた返事（guard・verified）だけ出す。古い返事・名前だけの返事は何も出さない
         if (j && j.ok && (!(j.rating > 0) || !(j.count > 0))) throw "none"; // Googleマップに口コミがまだない（上限や不具合とは別）
         if (!j || !j.ok) throw 0;
         memo[id] = {rating: j.rating, count: j.count}; paint(box, memo[id]); if (window.__ratingSort) window.__ratingSort(box);
         var panel = box.querySelector(".review-panel"), open = box.querySelector(".partner-review-open");
         fill(panel, j); panel.hidden = false; open.setAttribute("aria-expanded", "true");
-      }).catch(function(e){ if (e === "none") { box.remove(); return; } b.disabled = false; b.textContent = "口コミをもう一度"; });
+      }).catch(function(e){ if (e === "none") { box.remove(); return; } if (e === "unk") { box.replaceChildren(el("small", "rv-unk", "口コミ：未確認")); return; } b.disabled = false; b.textContent = "口コミをもう一度"; });
     });
   }
   function paint(box, rv){
@@ -2511,6 +2514,7 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
     });
   }
   function want(box){
+    if (box.dataset.rg) return; // 老犬ホーム（data-rg）は、まとめての点数取り寄せ（emg_scores）には出さない。押したときの口コミだけ（上の lazy）
     if (box.dataset.id in memo) { if (memo[box.dataset.id]) paint(box, memo[box.dataset.id]); return; }
     queue.push(box.dataset.id); if (!timer) timer = setTimeout(flush, 300);
   }
