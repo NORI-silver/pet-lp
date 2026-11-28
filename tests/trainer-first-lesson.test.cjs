@@ -4,10 +4,10 @@ const {select} = require('../dog-trainer/first-lesson.js');
 const menus = require('../tools/trainer_compare.json');
 const defaults = {city:'千葉市',mode:'school',issue:'',age:'',weight:'',breed:''};
 const m = req => select(menus,{...defaults,...req});
-assert.deepEqual(m({age:'5'}).map(e=>e.m.id),['TC044-puppy']);
-assert.deepEqual(m({age:'7'}).map(e=>e.m.id),['TC044-private']);
-assert.equal(m({age:'6'}).length,0);
-assert.ok(m({}).every(e=>e.unknown.includes('対象月齢')));
+assert.deepEqual(m({age:'5'}).filter(e=>e.m.id.startsWith('TC044-')).map(e=>e.m.id),['TC044-puppy']);
+assert.deepEqual(m({age:'7'}).filter(e=>e.m.id.startsWith('TC044-')).map(e=>e.m.id),['TC044-private']);
+assert.equal(m({age:'6'}).filter(e=>e.m.id.startsWith('TC044-')).length,0);
+assert.ok(m({}).filter(e=>e.m.id.startsWith('TC044-')).every(e=>e.unknown.includes('対象月齢')));
 assert.equal(m({city:'other'}).length,0);
 assert.deepEqual(m({city:'市原市'}).map(e=>e.m.price),['5,500円（税込）']);
 assert.ok(m({city:'市原市',mode:'visit'}).some(e=>e.m.id==='TC040-visit-trial'));
@@ -78,3 +78,22 @@ assert.equal(active({city:'船橋市',mode:'school',age:'6'},'TC069-counsel-6plu
 assert.ok(active({city:'野田市',mode:'visit'},'TC003-visit-counsel'));
 assert.ok(active({city:'成田市',mode:'visit'},'T022-visit-counsel').unknown.includes('現在の初回受付'));
 assert.ok(active({city:'鎌ケ谷市',mode:'day'},'TC085-day-trial').m.first.includes('面談'));
+
+assert.ok(active({city:'茂原市',mode:'visit'},'mobara-intro'));
+assert.ok(!active({city:'茂原市',mode:'school'},'mobara-intro'));
+assert.equal(active({city:'千葉市',mode:'school',age:'10'},'kaihin-puppy').m.price,'7,150円（税込）');
+assert.ok(!active({city:'千葉市',mode:'school',age:'11'},'kaihin-puppy'));
+assert.match(active({city:'千葉市',mode:'day'},'kaihin-day').m.first,/犬を預けるわけではありません/);
+assert.equal(active({city:'松戸市',mode:'visit'},'T130-intro').m.introDetailsUnconfirmed,true);
+assert.match(active({city:'成田市',mode:'visit'},'T130-intro').m.feeNote,/2027年1月1日/);
+assert.equal(active({city:'船橋市',mode:'school'},'TC070-intro').m.introDetailsUnconfirmed,true);
+assert.equal(active({city:'千葉市',mode:'school'},'TC030-gym-trial').m.price,'0円');
+assert.equal(active({city:'市原市',mode:'visit'},'TC030-visit-intro').m.price,'6,600円（税込）');
+for (const file of ['dog-trainer/index.html','dog-trainer/chiba/index.html'])
+  assert.ok(fs.readFileSync(file,'utf8').includes('<option>茂原市</option>'));
+request = {...defaults,city:'松戸市',mode:'visit'};
+events.submit({preventDefault(){}});
+assert.ok(results.children.some(c=>c.children.some(e=>e.textContent==='初回の内容は要確認')));
+request = {...defaults,city:'千葉市',mode:'day'};
+events.submit({preventDefault(){}});
+assert.ok(results.children.some(c=>c.children.some(e=>e.textContent==='預かりの前に来院・千葉市')));

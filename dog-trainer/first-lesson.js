@@ -39,9 +39,9 @@
   const formats = {visit:'出張', school:'来所', day:'預かり'};
   function card({m, topic, unknown}) {
     const item = el('article', 'tc-menu');
-    const [kind, action] = kinds[m.kind];
+    const [kind, action] = m.introDetailsUnconfirmed ? ['初回の内容は要確認', '初回メニューの申込先へ'] : kinds[m.kind];
     item.append(el('span','tc-kind',kind), el('h3','',m.name + '｜' + m.menu),
-      el('p','tc-note', formats[m.mode] + '・' + (m.mode === 'visit' ? '選んだ市区町村へ出張' : m.city) + (topic ? '・選んだ困りごとの案内あり' : '')),
+      el('p','tc-note', (m.formatLabel || formats[m.mode]) + '・' + (m.mode === 'visit' ? '選んだ市区町村へ出張' : m.city) + (topic ? '・選んだ困りごとの案内あり' : '')),
       el('p','tc-price',(m.priceType === 'base' ? '初回の掲載料金：' : '') + m.price), el('p','tc-note',m.feeNote), el('p','',m.first));
     if (unknown.length) item.append(el('p','tc-note','事前に確認：' + unknown.join('、')));
     const detail = el('details');
