@@ -2,8 +2,8 @@
 
 gen_areas.py の最後（brand.py・gen_webmcp.py のあと）に、公開する全部のページにかける。
 - 上の名前（ロゴ）・og:site_name・構造化データのサイト名（Organization・WebSite・パンくずの1つめ）・見えるパンくずの1つめ・下の名前を
-  「ペットのくらし窓口」にそろえる。ペットタクシーは、その中のサービス「ペットタクシー予約窓口」として残す
-  （タクシーのページのタイトルの「｜ペットタクシー予約窓口」、サービス（Service）の名前、規約は変えない＝検索順位を守る）。
+  「ペットのくらし窓口」にそろえる。検索向けのタイトルは、内容やサービス名を変えず、末尾の旧サイト名だけ置きかえる。
+  ペットタクシーは、その中のサービス「ペットタクシー予約窓口」として残す（Service の名前、規約は変えない）。
 - 上の名前のすぐ下に、全部の分野へ行ける横に流れるメニュー（catbar）を出す。いま見ている分野に印。
 - 下（footer）に、全部の分野の一覧を足す。
 - トップ（/index.html）だけ、フォームの後ろに「ペットとのくらしの窓口」（全分野の入口）を入れる。トップを写した地域ページからは外す。
@@ -27,7 +27,8 @@ CATBAR = [
     ("犬と泊まれる宿", "/inu-yado/"),
     ("犬と入れるカフェ", "/inu-cafe/"),
     ("里親・譲渡", "/joto/"),
-    ("迷子・登録", "/jichitai/"),
+    ("迷子", "/jichitai/maigo/"),
+    ("犬の登録", "/jichitai/touroku/"),
     ("ペットと避難", "/hinan/"),
     ("亡くなったら", "/sougi/"),
     ("ガイド", "/guide/"),
@@ -50,9 +51,23 @@ def _active(path):
     return best
 
 
+# Top-level discovery surfaces distinguish the paid comparison from the urgent guide.
+_DETECTIVE_NAV = {"/", "/guide/", "/jichitai/maigo/", "/pet-detective/"}
+
 def catbar(path):
     act = _active(path)
-    a = "".join(f'<a href="{u}"' + (' aria-current="page"' if u == act else "") + f'>{n}</a>' for n, u in CATBAR)
+    items = CATBAR
+    if path in _DETECTIVE_NAV:
+        items = [(n,u) if u!="/jichitai/maigo/" else ("ペット探偵","/pet-detective/") for n,u in items]
+        if path=="/":
+            act = None  # トップは総合の入口。分野のどれもハイライトしない
+            # 並びは下の「分野からえらぶ」と同じ（病院、移動、預ける、迷子、手続き、お別れ）。タクシーだけ前に出さない
+            _o = ["/hospital/", "/#form", "/dogrun/", "/pet-hotel/", "/pet-sitter/", "/trimming/", "/dog-trainer/", "/rojin-home/", "/jichitai/maigo/", "/pet-detective/", "/hinan/", "/sougi/", "/guide/"]
+            items = [("迷子ガイド","/jichitai/maigo/")] + items
+            items = sorted(items, key=lambda c: _o.index(c[1]) if c[1] in _o else 99)
+        if path=="/pet-detective/": act=path
+        if path=="/jichitai/maigo/": act="/guide/"
+    a = "".join(f'<a href="{u}"' + (' aria-current="page"' if u == act else "") + f'>{n}</a>' for n, u in items)
     return f'<!--CATBAR--><nav class="catbar" aria-label="ペットのくらしの分野"><div class="wrap">{a}</div></nav><!--/CATBAR-->'
 
 
@@ -93,7 +108,7 @@ HUB = [
     ]),
     ("迎える・くらしの手続き", [
         ("保護犬・保護猫を迎える", "/joto/", "自治体や保健所ごとの譲渡の条件と譲渡会", "adoption_center"),
-        ("迷子・犬の登録・引取り", "/jichitai/", "動物愛護センター・保健所の窓口", "city_animal_office"),
+        ("迷子・引取り", "/jichitai/", "動物愛護センター・保健所の窓口", "city_animal_office"),
         ("ペットと避難", "/hinan/", "避難所で受け入れる動物・大きさ・ケージの決まり", None),
     ]),
     ("お別れのとき", [
@@ -106,7 +121,12 @@ HUB = [(g, [it for it in items if not paused.is_paused(it[1])]) for g, items in 
 def hub_html(root):
     c = _counts(root)
     out = []
-    for g, items in HUB:
+    groups = [(g,items) for g,items in HUB]
+    groups.insert(3, ("ペットが迷子になったら", [
+        ("迷子の初動ガイド", "/jichitai/maigo/", "今日やること・地域の届け先・チラシ作り", None),
+        ("ペット探偵", "/pet-detective/", "対応地域・料金・現地入りの目安で比較", None),
+    ]))
+    for g, items in groups:
         lis = []
         for n, u, d, k in items:
             cnt = f'<em>{c[k]:,}件</em>' if k and c.get(k) else ""
@@ -132,33 +152,45 @@ TRUST = ('<!--TRUST--><p class="foot-trust" style="font-size:.78rem;line-height:
 
 _LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 _LD_NAME = re.compile(r'("@type":\s*"(?:Organization|WebSite|ListItem)"[^{}]*?"name":\s*)"' + TAXI + '"')
-_LD_ALT = re.compile(r'("@id":\s*"https://pet\.shiokonbu\.com/#website",\s*"name":\s*"' + INFO + r'",\s*"alternateName":\s*)\[[^\]]*\]')
-_ORG = re.compile(r'("@type":\s*"Organization",\s*"@id":\s*"https://pet\.shiokonbu\.com/#org",\s*"name":\s*"' + INFO + r'",)(?!\s*"alternateName")')
+# サブドメイン全体の名前と、タクシーサービスの名称を混ぜない。
+_LD_ALT = re.compile(r'("@id"\s*:\s*"https://pet\.shiokonbu\.com/#(?:website|org)"\s*,\s*"name"\s*:\s*"' + INFO + r'")\s*,\s*"alternateName"\s*:\s*(?:\[[^\]]*\]|"[^"]*")')
+_OLD_TITLE_SUFFIX = re.compile(r'(?:\s*[｜|–—-]\s*(?:ペットタクシー(?:の?予約窓口)?|SHIOKONBU)\s*)+$', re.I)
+_HEAD_TITLES = re.compile(r'(<title>)([^<]*)(</title>)|(<meta (?:name|property)="(?:og:title|twitter:title)" content=")([^"]*)(")', re.I)
 
 
 def _ld(m):
     t = _LD_NAME.sub(lambda x: x.group(1) + '"' + INFO + '"', m.group(2))
-    t = _LD_ALT.sub(lambda x: x.group(1) + '["' + TAXI + '","ペットタクシーの予約窓口","pet.shiokonbu.com"]', t)
-    t = _ORG.sub(lambda x: x.group(1) + '"alternateName":"' + TAXI + '",', t)
-    return m.group(1) + t + m.group(3)
+    return m.group(1) + _LD_ALT.sub(r'\1', t) + m.group(3)
+
+
+def _title(m):
+    begin, value, end = m.groups()[:3] if m.group(1) else m.groups()[3:]
+    return begin + _OLD_TITLE_SUFFIX.sub("｜" + INFO, value) + end
 
 
 def apply(s, path, hub=None):
     # 上の名前（ロゴ）
     s = re.sub(r'(<a class="logo" href="[^"]*"><i>.*?</i>)' + TAXI + '</a>', r'\1' + INFO + '</a>', s, count=1, flags=re.S)
     s = s.replace(f'<meta property="og:site_name" content="{TAXI}">', f'<meta property="og:site_name" content="{INFO}">')
+    s = _HEAD_TITLES.sub(_title, s)
     s = _LD.sub(_ld, s)
     # 見えるパンくずの1つめ
     s = re.sub(r'(<nav class="crumb"[^>]*><a href="/">)' + TAXI + '</a>', r'\1' + INFO + '</a>', s)
     # 下の名前
     s = s.replace(f'<p>{TAXI}</p>\n    <p>&copy; 2026 {TAXI}</p>',
                   f'<p>{INFO}（ペットタクシーは「{TAXI}」）</p>\n    <p>&copy; 2026 {INFO}</p>')
-    s = s.replace(f'<p>{INFO}</p>\n    <p>&copy; 2026 {INFO}</p>',
-                  f'<p>{INFO}（ペットタクシーは「{TAXI}」）</p>\n    <p>&copy; 2026 {INFO}</p>')
+    if path != "/":  # トップは総合の入口：名前はそのまま（タクシーだけ別名を添えない）
+        s = s.replace(f'<p>{INFO}</p>\n    <p>&copy; 2026 {INFO}</p>',
+                      f'<p>{INFO}（ペットタクシーは「{TAXI}」）</p>\n    <p>&copy; 2026 {INFO}</p>')
     # 分野のメニュー（上）
     s = re.sub(r'<!--CATBAR-->.*?<!--/CATBAR-->\n?', '', s, flags=re.S)
     if '<header class="top">' in s:
         s = re.sub(r'(<header class="top">.*?</header>\n?)', lambda m: m.group(1) + catbar(path) + "\n", s, count=1, flags=re.S)
+    if path in _DETECTIVE_NAV:
+        def clean_header(m):
+            return re.sub(r'<a href="([^"]+)">[^<]*</a>', lambda a: "" if paused.is_paused(a[1]) else (
+                '<a href="/jichitai/maigo/">迷子ガイド</a>' if a[1]=="/jichitai/maigo/" else a[0]), m[1])
+        s = re.sub(r'(<header class="top">.*?</header>)', clean_header, s, count=1, flags=re.S)
     # 分野の一覧（下）
     s = re.sub(r'[ \t]*<!--FOOTCATS-->.*?<!--/FOOTCATS-->\n?', '', s, flags=re.S)
     s = re.sub(r'(<footer>\s*<div class="wrap">\n?)', lambda m: m.group(1) + "    " + FOOT + "\n", s, count=1)
@@ -178,7 +210,14 @@ def apply(s, path, hub=None):
     # トップの全分野の入口（トップだけ）
     s = re.sub(r'<!--KURASHI-->.*?<!--/KURASHI-->\n*', '', s, flags=re.S)
     if hub:
-        s = s.replace('<section id="how">', hub + "\n\n" + '<section id="how">', 1)
+        if path == "/" and "<!--/PHERO-->" in s:
+            # トップは総合の入口：検索の下にそのまま全分野（下に同じ一覧をもう一度出さない）
+            hub_home = hub.replace('<span class="eyebrow">PET LIFE</span><h2 id="kurashiTitle">ペットとのくらしの窓口</h2>', '<h2 id="kurashiTitle">分野からえらぶ</h2>')
+            hub_home = re.sub(r'<em>[^<]*件</em>', '', hub_home)  # 件数は出さない（サイト内の集計で、検索の結果とずれうる）
+            hub_home = re.sub(r'<p>ペットタクシーのほかにも.*?</p></div>', '</div>', hub_home, count=1, flags=re.S)
+            s = s.replace("<!--/PHERO-->", "<!--/PHERO-->\n" + hub_home, 1)
+        else:
+            s = s.replace('<section id="how">', hub + "\n\n" + '<section id="how">', 1)
     return s
 
 

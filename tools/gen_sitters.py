@@ -2,6 +2,7 @@
 # Nori 2026-11-02「老犬ホーム、トレーナー、シッター」「今どんどん拡大していってよ」（拡充の3つめ。散歩代行・ペットホテルの話も入れる）。
 # 守ること：シッターからお金をもらわない。順位・おすすめをつけない。料金を書かない。電話番号を載せない。
 # 各グループの公式サイトの店舗一覧に載っていることだけ書く（店舗名・対応エリア・店舗ページ）。データ：tools/sitters.json。口コミの星は出さない（訪問型で店舗がない）。
+from facility_review_links import link as review_link
 import json, os
 import prefkeep
 import facility_cards as FC
@@ -11,7 +12,7 @@ J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sit
 SLUG = "pet-sitter"
 H1 = "全国のペットシッター（自宅に来てお世話・散歩代行）"
 TITLE = "全国のペットシッター｜留守中に自宅へ来てお世話・散歩代行をしてくれるシッターを都道府県でさがせる一覧｜ペットタクシー予約窓口"
-DESC = "旅行や出張、入院のあいだ、ペットを家に残したまま自宅に来てお世話や散歩をしてくれるペットシッターを、都道府県ごとにまとめた無料の一覧です。各グループの公式サイトに書いてある対応エリアと、頼む前に確かめたいこと（登録・保険・事前の打ち合わせ）、ペットホテルとの違いをまとめました。料金は公式サイトにある店だけ。順位なし。"
+DESC = "旅行や出張、入院のあいだ、自宅に来てお世話や散歩をしてくれるペットシッターを、都道府県ごとにまとめた無料の一覧です。公式サイトに書いてある対応エリアと、頼む前に確かめたいこと（登録・保険・打ち合わせ）、ペットホテルとの違いをまとめました。猫のお世話専門のキャットシッターも含みます。料金は公式サイトにある店だけ。順位なし。"
 
 BEFORE = [
  ("ペットシッターとペットホテルの違い", "ペットシッターは、ペットを家に残したまま、シッターが自宅に来て食事・トイレ・散歩・遊びをします。環境が変わらないので、猫や高齢の子、ほかの動物が苦手な子に向きます。ペットホテルは施設にあずける形で、人の目が長い時間あるのが利点です。長い留守のときは、両方を組み合わせることもあります。"),
@@ -23,16 +24,20 @@ BEFORE = [
  ("多頭飼い・小動物・鳥", "頭数で料金が変わる店が多く、うさぎ・鳥・爬虫類を受けるかは店ごとに違います。一覧の「対象」に公式サイトの記載を載せています。"),
 ]
 
+import decisionfit
+
 def _card(e, s):
     ch = J["chains"][s["chain"]]
     extra = f'<small>対応エリア：{e(s["area"])}</small>' if s.get("area") else ''
     if s.get("animals"): extra += f'<small>対象：{e(s["animals"])}</small>'
     for f in s.get("facts", []):
-        if f["k"] in ("料金", "交通費・出張費", "初回・契約", "営業・受付時間", "定休日", "お支払い", "用意するもの", "キャンセル料"): extra += f'<small>{e(f["k"])}：{e(f["v"])}</small>'
+        if f["k"] in ("料金", "追加料金", "交通費・出張費", "初回・契約", "営業・受付時間", "定休日", "お支払い", "用意するもの", "キャンセル料"): extra += f'<small>{e(f["k"])}：{e(f["v"])}</small>'
+    for label, value in decisionfit.rows("pet-sitter", s):
+        extra += f'<small>{e(label)}：{e(value)}</small>'
     extra += (f'<small>{e(ch["name"])}の店舗一覧より</small>' if s["chain"] != "indie" else '<small>公式サイトより</small>')
     if not s.get("url"):
         return f'<div class="emg-item emg-co"><b>{e(s["name"])}</b>{extra}</div>'
-    return (f'<div class="emg-item emg-co"{FC.attrs(e, "sitter", s, FC.sitter_tags(s, J["chains"]), s["name"])}><a href="{e(s["url"])}" target="_blank" rel="noopener"><b>{e(s["name"])}</b></a>{extra}</div>')
+    return (f'<div class="emg-item emg-co"{decisionfit.attrs("pet-sitter", s)}{FC.attrs(e, "sitter", s, FC.sitter_tags(s, J["chains"]), s["name"])}><a href="{e(s["url"])}" target="_blank" rel="noopener"><b>{e(s["name"])}</b></a>{extra}{review_link("sitter", s)}</div>')
 
 def render(ctx):
     e, SITE = ctx["e"], ctx["SITE"]
@@ -58,8 +63,16 @@ def render(ctx):
       ("ペットシッターとペットホテルは、どちらがいいですか？", "猫、高齢の子、こわがりな子、多頭飼いは環境が変わらないシッターが向くことが多く、目を離せない持病のある子や子犬はホテルや動物病院の預かりが安心です。長い留守は組み合わせることもできます。くわしくは記事「ペットシッターとペットホテル、どちらがいい？」をどうぞ。"),
       ("留守の何日前に頼めばいいですか？", "初めての店は、シッターが自宅に来る打ち合わせがあるので、出発の2〜3週間前には問い合わせるのが安心です。"),
       ("シッターが来る日に動物病院へ連れて行ってほしいときは？", "通院の付き添いを受ける店舗もあります。受けられるかどうかと料金は店舗ごとに違うので、前もって相談しておくと安心です。"),
+      ("散歩だけを頼むことはできますか？", "散歩代行だけを受けている店舗もあります。留守のお世話と散歩をまとめて頼める店舗も多いので、一覧の店舗ページで対応内容をご確認ください。"),
     ]
     faq_html = "".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in faq)
+    def _sk(ks):
+        return sum(1 for s in J["sitters"] if any((f.get("k") or "") in ks for f in s.get("facts", []) if isinstance(f, dict)))
+    stats_html = ('<div class="emg-tips"><h4>全国のペットシッターのデータ</h4><dl>'
+      f'<dt>掲載数</dt><dd>全国{total}店舗です。</dd>'
+      f'<dt>料金</dt><dd>料金の記載がある店舗は{_sk(("料金",))}店舗です。</dd>'
+      f'<dt>送迎と対応エリア</dt><dd>送迎の記載がある店舗は{_sk(("送迎",))}店舗、対応エリアの記載がある店舗は{_sk(("対応エリア",))}店舗です。</dd>'
+      '</dl><p class="emg-tips-note">件数は、公式サイトの記載を項目ごとに整理したデータから、その項目の記載がある店舗だけを数えています。実際の対応は店舗にご確認ください。</p></div>')
     ld = '<script type="application/ld+json">\n' + json.dumps([
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "ペットタクシー予約窓口", "item": SITE + "/"},
@@ -82,6 +95,7 @@ def render(ctx):
       <p class="emg-free">この一覧は無料の情報です。シッターからお金をもらっていません。順番は都道府県ごとで、おすすめ順ではありません。料金は載せていないので、それぞれの店舗ページでご確認ください。</p>
       <div class="emg-tips" style="margin-top:0"><h4>ペットシッターを頼む前に確かめること</h4><dl>{before}</dl>
       <p class="emg-tips-note">ここに書いたのは一般的な目安です。決まりは店舗ごとに違うので、必ず店舗ページでご確認ください。</p></div>
+      {stats_html}
       <div class="f"><label for="hospPref">都道府県でしぼりこむ</label><select id="hospPref">{ctx["emg_opts"]}</select></div>
       {FC.chips(e, FC.SITTER_CHIPS)}
       {body}
@@ -146,3 +160,20 @@ CAT = dict(slug=SLUG, name="ペットシッター", no_page=("富山県", "福�
 CAT["fac_chips"] = lambda e, pf: FC.chips(e, FC.SITTER_CHIPS, pf)
 CAT["fact_cols"] = [("料金", ("料金",)), ("交通費・初回の費用", ("交通費・出張費", "初回・契約")), ("鍵", ("鍵",)), ("動物", ("対応する動物",)), ("キャンセル料", ("キャンセル料",)), ("保険・登録", ("保険", "動物取扱業"))]
 CAT["fac_biz"] = lambda e: FC.biz(e, "ペットシッター")
+
+# 千葉県ページだけ。留守番と介護の公開情報を分け、市区ページを同じ検索語で複製しない。
+CAT["pref_overrides"] = {
+    "千葉県": {
+        "title": "千葉県のペットシッター｜留守番・老犬の訪問介護｜ペットのくらし窓口",
+        "desc": "千葉県のペットシッター。自宅での留守番や散歩と、老犬の訪問介護を分けて探せます。寝たきりの犬の食事・排泄の介助、訪問エリアと受け入れを確認するポイントも紹介します。",
+        "section": (
+            '<section class="emg-tips" id="senior-dog-care"><h2>千葉で老犬の訪問介護・寝たきり犬のシッターを探す</h2>'
+            '<p>ふだんの留守番と、介護を頼む訪問は別です。自力で立てるか、体重、頼みたい食事・排泄・体位交換の介助、訪問の時間帯を伝え、できる内容と空きを確認してください。</p>'
+            '<ul><li><a href="https://www.petsitterhappiness.com/price">ペットシッターハピネス</a>（八千代市・千葉市花見川区・佐倉市を中心に案内）：公式料金の「介護B」は、ほぼ寝たきりで食事や排泄の介助が必要な状態が対象。現在の受付と訪問範囲は要確認。</li>'
+            '<li><a href="https://intopet.jp/animalfam/contents/">ペットシッターあにまるfam</a>（船橋市・習志野市周辺）：訪問ペット介護を案内。寝たきりの子の介助内容は個別に確認してください。</li>'
+            '<li><a href="https://pet-hiirobiyori.p-kit.com/page0003.html">ひいろ日和。</a>（千葉市中心）：愛玩動物看護師が老犬の在宅サポートや不在時のお世話を相談受付。必要な介助ごとに対応を確認してください。</li></ul>'
+            '<p><a href="#ffPlace">シッター一覧を絞り込む</a> ・ <a href="/rojin-home/chiba/">訪問では足りないときは千葉の老犬ホーム</a></p>'
+            '</section>'
+        ),
+    },
+}

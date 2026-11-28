@@ -9,6 +9,7 @@ gen_areas.py の最後（faccard・portal のあと）に動く。何度動か�
 """
 import html as _h, os, re
 import prefkeep
+import decisionfit
 
 PILOT = ["hospital", "pet-hotel", "dogrun"]
 # 広げる先（2026-11-15 Nori「いいよ公開して」のあと、のこりのカテゴリへ）
@@ -27,6 +28,8 @@ CSS = """<style id="uicss">
 .pk-b button{border:1px solid #e3d3c6;background:#fff;border-radius:999px;padding:7px 11px;font-size:.88rem;color:#3c2f26;cursor:pointer;line-height:1.2}
 .pk-b button small{margin-left:4px;font-size:.76rem;color:#6b5f56}
 [data-ffi][hidden],[data-ffg][hidden]{display:none!important}
+.emg-pref.ff-sel>h4{display:none}
+.ff-load{margin:6px 0;font-size:.85rem;color:#7a6a5e}
 .ux-img{position:relative;aspect-ratio:3/2;overflow:hidden;background:#f4f1ee}
 .ux-img img{display:block;width:100%;height:100%;object-fit:cover}
 .ux-img::after{content:"イメージ";position:absolute;right:6px;bottom:6px;font-size:.66rem;line-height:1;padding:3px 6px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff}
@@ -42,7 +45,7 @@ body.ux .emg{border:0;padding:0;background:none;box-shadow:none;border-radius:0}
 .ux-w select{flex:1 1 100%;min-width:0;font-size:.95rem;padding:10px;border-radius:10px;border:1px solid #d9c9bb;background:#fff;color:#2b2622}
 .ux-w input{flex:1 1 100%;min-width:0;font-size:.95rem;padding:10px;border-radius:10px;border:1px solid #d9c9bb}
 .ux-w button{border:1px solid #e3d3c6;background:#fff;border-radius:999px;padding:8px 13px;font-size:.88rem;line-height:1.2;color:#3c2f26;cursor:pointer}
-.ux-need{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ux-need{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
 .ux-need button{border:1px solid #e3d3c6;background:#fff;border-radius:12px;padding:12px 8px;font-size:.93rem;font-weight:700;color:#3c2f26;cursor:pointer}
 .ux-find button[aria-pressed=true]{background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700}
 .ux-find button[hidden]{display:none}
@@ -68,7 +71,7 @@ a.ux-c-n{text-decoration:underline;text-decoration-color:#e3d3c6;text-underline-
 .ux-c .dr-tags{margin:0 0 6px}
 .ux-c .ux-c-l{margin:3px 0 0;font-size:.85rem;color:#4a3f37;display:flex;gap:6px;line-height:1.45}.ux-c-l i{font-style:normal;flex:0 0 1.2em;text-align:center}
 .ux-c-a{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.ux-c-a .ux-btn{justify-content:center;padding:10px 6px;font-size:.88rem}
+.ux-c-a .ux-btn{justify-content:center;padding:10px 6px;font-size:.88rem;text-align:center;line-height:1.3;word-break:keep-all;overflow-wrap:normal}.ux-c-rt{margin:6px 0 2px}.ux-c-rt a{color:#a8410a;font-weight:700;font-size:.88rem}
 .ux-btn.l{background:#fff;color:#2b2622!important;border:1px solid #d9c9bb}
 .ux-c-s{margin:8px 0 0;font-size:.82rem;text-align:center}.ux-c-s a{color:#a8410a}
 .ux-c-d{margin-top:8px;border-top:1px solid #f5ebe2;padding-top:4px}
@@ -118,11 +121,19 @@ def box(cat, *, q_ph, opts=None, animals=None, who=None, when=None, need=None, m
     rows.append(f'<div class="ux-r"><span class="ux-l">どこで探しますか？</span><div class="ux-w">{place}</div></div>')
     if animals and animals[1]: rows.append(f'<div class="ux-r"><span class="ux-l">{e(animals[0])}</span><div class="ux-w">{_b(animals[1], g="a")}</div></div>')
     if who and who[1]: rows.append(f'<div class="ux-r"><span class="ux-l">{e(who[0])}</span><div class="ux-w">{_b(who[1])}</div></div>')
-    if when and when[1]: rows.append(f'<div class="ux-r"><span class="ux-l">{e(when[0])}</span><div class="ux-w">{_b(when[1])}</div></div>')
-    if need and need[1]: rows.append(f'<div class="ux-r"><span class="ux-l">{e(need[0])}</span><div class="ux-need">{_b(need[1])}</div></div>')
-    if more:
-        inner = "".join(f'<span class="ux-l">{e(t)}</span><div class="ux-w">{_b(it)}</div>' for t, it in more if it)
-        rows.append(f'<details class="ux-det"><summary>詳しい条件で絞り込む<span></span></summary>{inner}</details>')
+    det = []
+    if when and when[1]: det.append(f'<span class="ux-l">{e(when[0])}</span><div class="ux-w">{_b(when[1])}</div>')
+    if need and need[1] and 2 <= len(need[1]) <= 6:  # 動物病院と同じ形：「どんな〇〇をお探しですか？」を2列の大きなボタンにして、詳しい条件の手前に出す
+        rows.append(f'<div class="ux-r"><span class="ux-l">{e(need[0])}</span><div class="ux-w"><div class="ux-need">{_b(need[1])}</div></div></div>')
+    elif need and need[1]: det.append(f'<span class="ux-l">{e(need[0])}</span><div class="ux-w">{_b(need[1])}</div>')
+    det += [f'<span class="ux-l">{e(t)}</span><div class="ux-w">{_b(it)}</div>' for t, it in more if it]
+    if det:
+        rows.append(f'<details class="ux-det"><summary>詳しい条件で絞り込む<span></span></summary>{"".join(det)}</details>')
+    rows.append('<div class="ux-r"><span class="ux-l">表示順</span><div class="ux-w"><select id="ffSort" aria-label="表示順"><option value="">標準の並び</option><option value="priceAsc">料金が安い順</option><option value="priceDesc">料金が高い順</option></select></div></div>')
+    if cat == "sougi":  # 施設の正確な場所は未確認（市区町村の中心で代用していた）ので、距離での絞り込みは出さない
+        rows.append('<div class="ux-r"><span class="ux-l">現在地から</span><div class="ux-w"><p style="margin:0;font-size:.8rem;color:#7a6a5e;line-height:1.6">施設の正確な場所は確認できていないため、近さでは絞れません。上の「どこで探しますか？」で都道府県・市区町村を選んでください。</p></div></div>')
+    else:
+        rows.append('<div class="ux-r"><span class="ux-l">現在地から</span><div class="ux-w"><select id="ffNear" aria-label="現在地からの距離"><option value="">指定なし</option><option value="3">3km以内</option><option value="5">5km以内</option><option value="10">10km以内</option><option value="20">20km以内</option><option value="30">30km以内</option></select></div></div>')
     attrs = f' data-ff="{e(cat)}" data-unit="{e(unit)}" data-noun="{e(noun)}"' + (" data-guess" if guess else "") + (" data-needpref" if needpref else "")
     return (f'<div class="ux-find"{attrs}>' + "".join(rows) + f'<button type="button" class="ux-go" id="ffGo">{e(go)}</button>'
             '<div class="ux-foot"><p class="ux-sum" id="ffSum" aria-live="polite"></p><button type="button" class="ux-clear" id="ffClear" hidden>条件をクリア</button></div>'
@@ -142,8 +153,15 @@ def write_place(ROOT):
 
 def write_js(ROOT):
     write_place(ROOT)
-    js = open(os.path.join(HERE, "find.js"), encoding="utf-8").read()
-    out = "// 生成：tools/uikit.py（元は tools/find.js と tools/prefkeep.py）\n" + prefkeep.FN + prefkeep.GUESS + "\n" + js
+    import json as _j
+    from prefs import PREFS
+    slug = {x[1]: x[0] for x in PREFS}
+    slug.update({"東京都": "tokyo", "神奈川県": "kanagawa", "埼玉県": "saitama", "千葉県": "chiba"})  # 4都県は prefs.PREFS の外（gen_dogrun.py の PSLUG と同じ足し方）
+    js = open(os.path.join(HERE, "find.js"), encoding="utf-8").read().replace("__SLUG__", _j.dumps(slug, ensure_ascii=False, separators=(",", ":")))
+    # 配信用はコメント行と行頭の空白だけを除き、改行と検索の処理は保つ（24KB 上限）。
+    src = prefkeep.FN + prefkeep.GUESS + "\n" + js
+    out = "// 生成：tools/uikit.py（元は tools/find.js と tools/prefkeep.py）\n"
+    out += "\n".join(line.strip() for line in src.split("\n") if line.strip() and not line.strip().startswith("//")) + "\n"
     open(os.path.join(ROOT, "find.js"), "w", encoding="utf-8").write(out)
     return len(out.encode())
 
@@ -193,10 +211,11 @@ def taxi(h, cat):
         title, href, cta, uls = m.group(1), m.group(2), m.group(3), m.group(4)
         guide, area = _split_links(uls)
         key = cat.replace("-bottom", "")
+        link_txt = "ペットタクシーを探す" if title.startswith("来館先が分かったら") else TX_LINK.get(key, "")
         if key in TX_LINK:
             out = ('<section style="padding-top:0" class="ux-tx-sec">\n  <div class="wrap">\n'
                    f'    <nav class="ux-nav" aria-label="関連のページ"><h2 class="ux-nav-h">{title}</h2><ul class="other">'
-                   f'<li><!--TAXICTA--><a href="{href}" data-taxi-cta="{cta}">{e(TX_LINK[key])}</a><!--/TAXICTA--></li>{"".join(guide)}</ul></nav>\n')
+                   f'<li><!--TAXICTA--><a href="{href}" data-taxi-cta="{cta}">{e(link_txt)}</a><!--/TAXICTA--></li>{"".join(guide)}</ul></nav>\n')
             if area: out += f'    <details class="ux-areas"><summary>地域のペットタクシー</summary><ul class="other">{"".join(area)}</ul></details>\n'
             return out
         out = ('<section style="padding-top:0" class="ux-tx-sec">\n  <div class="wrap">\n'
@@ -210,11 +229,13 @@ def taxi(h, cat):
 # ── ペットホテル（faccard のカードの一覧）の上を、さがす箱1つにまとめる ──
 HOTEL = dict(
     cat="pet-hotel", unit="件", noun="ホテル", q_ph="都道府県・市区町村",
-    # 軸を分ける（Nori 2026-11-16「意味不明」）：どの動物（1つ）／うちの子の条件／ホテルの内容。猫専用は「猫」に含まれ、犬では外れる
-    animals=("どの子を預けますか？", [("a:dog", "犬"), ("cat", "猫")]),
-    who=("うちの子にあてはまるもの", [("big", "大型犬（25kg以上）"), ("sen", "シニア・介護が必要"), ("pup", "子犬・子猫"), ("med", "薬・持病がある"), ("multi", "2頭以上いる"), ("shy", "かむ・ほえる・こわがり")]),
-    need=("どんなホテルをお探しですか？", [("vet", "病院が併設"), ("pickup", "送迎あり"), ("night_staff", "夜もスタッフ"), ("private_room", "個室")]),
-    more=[("設備", [("camera", "カメラで見守り"), ("run", "ドッグラン"), ("cagefree", "ケージフリー"), ("walk", "散歩つき")])],
+    # 軸を分ける（Nori 2026-11-16「意味不明」）：どの動物（1つ）／うちの子の条件／ホテルの内容。
+    # 猫専用は「どの動物」の軸に置く（Nori 2026-11-23 第2弾で採用。サービスの内容の軸に混ぜない）
+    animals=("どの子を預けますか？", [("a:dog", "犬"), ("cat", "猫"), ("cat_only", "猫専用")]),
+    who=("よく使用される項目", [("big", "大型犬（25kg以上）"), ("sen", "シニア・介護が必要"), ("pup", "子犬・子猫"), ("med", "薬・持病がある"), ("multi", "2頭以上いる"), ("shy", "かむ・ほえる・こわがり")]),
+    need=("どんなホテルをお探しですか？", [("vet", "病院が併設"), ("pickup", "送迎あり"), ("night_staff", "夜もスタッフ"), ("staff24", "24時間見守り・スタッフ常駐"), ("private_room", "個室")]),
+    more=[("設備", [("camera", "カメラで見守り"), ("run", "ドッグラン"), ("cagefree", "ケージフリー"), ("walk", "散歩つき"), ("longstay", "長期OK"), ("smallonly", "小型犬のみ"), *decisionfit.options("pet-hotel")]),
+          ("体重（上限が書いてあるホテルだけ）", [("wb5", "5kg未満"), ("wb10", "5〜10kg"), ("wb25", "10〜25kg")])],
     go="この条件でホテルを探す")
 
 def _end(h, i, tag="div"):
@@ -287,13 +308,19 @@ def facility_list(h, conf, hub):
     def card(t, url):
         fl = re.search(r'data-flags="([^"]*)"', t)
         ks = fl.group(1).split() if fl else []
+        ks += _ATTR(t, "data-decision").split()
         ks += [{"large": "big", "senior": "sen"}[k] for k in ks if k in ("large", "senior")]
         y, n = ownerfit.keys(conf["cat"], url)
-        ks = list(dict.fromkeys(ks + y))
-        n = [x for x in n if x not in ks] + (["a:dog"] if "cat_only" in ks else [])
+        blocked = {k for k, v in ownerfit.checked_condition_status(conf["cat"], url).items() if v != 1}
+        ks = [k for k in dict.fromkeys(ks + y) if k not in blocked]
+        # 猫専用かどうかはデータの項目（cat_only）ではっきり決まる。専用でないホテルは「猫専用ではない」として外す
+        n += _ATTR(t, "data-decision-no").split()
+        n = [x for x in n if x not in ks] + (["a:dog"] if "cat_only" in ks else ["cat_only"])
         no = f' data-no="{e(" ".join(n))}"' if n else ""
-        return t[:-1] + f' data-ffi data-k="{e(" ".join(ks))}"{no}>'
+        ks = _dedupe_k(t, ks)
+        return t[:-1] + " data-ffi" + (f' data-k="{e(" ".join(ks))}"' if ks else "") + f"{no}>"
     h = _sub_cards(h, card)
+    h = re.sub(r' data-decision(?:-no)?="[^"]*"', "", h)
     h = re.sub(r'(<div class="fc-name"><a href="([^"]*)"[^>]*>.*?</div>)((?:(?!class="fc-name").)*?)<div class="fc-acts">',
                lambda m: m.group(1) + m.group(3) + f'<div class="fc-acts"><a class="ux-btn" href="{m.group(2)}" target="_blank" rel="noopener">公式サイトを見る ↗</a>', h, flags=re.S)
     # 前の動き（fit.js・条件のチェック）を外して /find.js に
@@ -313,19 +340,20 @@ COND_SYN = {"big": {"大型犬", "大型犬OK"}, "sen": {"シニア", "シニア
 WHO_L = dict(ANIMAL + COND)
 # 分野ごと：(どの動物の質問 or None, サービスの質問, [(key, 表示, 似た言葉)], 詳しい条件 [(key, 表示, 似た言葉)])
 SVC = {
-    "pet-sitter": ("どの子のお世話ですか？", "お願いしたいこと", [("散歩", "犬の散歩も", ["お散歩"])], []),
-    "trimming": ("どの子ですか？", "どこでトリミングしますか？", [("お店で（サロン）", "お店で（サロン）", []), ("トリミングカー", "車の中で（トリミングカー）", []), ("家の中で", "家の中で", [])], []),
+    "pet-sitter": ("どの子のお世話ですか？", "お願いしたいこと", [("散歩", "犬の散歩も", ["お散歩"]), ("cert", "資格を持っている", [])],[]),
+    "trimming": ("どの子ですか？", "どこでトリミングしますか？", [("お店で（サロン）", "お店で（サロン）", []), ("トリミングカー", "車の中で（トリミングカー）", []), ("家の中で", "家の中で", []), ("pickup", "送迎あり", ["送迎"])], []),
     "dog-trainer": (None, "どんな形がいいですか？",
                     [("出張・訪問", "家に来てくれる", ["出張トレーニング", "出張訓練", "出張しつけ"]), ("教室・グループ", "教室・グループ", ["しつけ教室", "グループレッスン", "パピー教室", "パピークラス"]),
                      ("幼稚園・保育園", "犬の幼稚園", ["犬の幼稚園", "幼稚園", "デイケア"]), ("預かり訓練", "預かり訓練", ["お預かり", "一時預かり"])],
-                    [("オンライン", "オンライン", ["オンラインレッスン"])]),
+                    [("オンライン", "オンライン", ["オンラインレッスン"]), ("cert", "資格・認定を持っている", [])]),
     "rojin-home": ("どの子ですか？", "どんなホームをお探しですか？",
-                   [("long", "長期・終身のお預かり", []), ("menkai", "面会できる", []), ("mitori", "看取りまで対応", [])], []),
+                   [("long", "長期のお預かり", []), ("menkai", "面会できる", []), ("mitori", "看取りまで対応", []), ("pickup", "送迎あり", ["送迎"]), ("staff24", "24時間スタッフがいる", [])],[]),
     "sougi": (None, "どんな見送り方をお考えですか？",
-              [("個別火葬", "個別に火葬", ["立ち会い火葬"]), ("合同火葬", "合同で火葬", []), ("お迎え・訪問火葬", "家に来てくれる", ["お迎え"]), ("立ち会い", "立ち会える", ["立ち会い火葬"]), ("霊園・納骨", "霊園・納骨堂", ["霊園", "納骨堂", "納骨"])],
+              [("個別火葬", "個別に火葬", ["立ち会い火葬"]), ("合同火葬", "合同で火葬", []), ("お迎えまたは訪問火葬", "お迎えまたは訪問火葬", ["お迎え"]), ("立ち会い", "立ち会える", ["立ち会い火葬"]), ("霊園・納骨", "霊園・納骨堂", ["霊園", "納骨堂", "納骨"])],
               [("お骨を返してもらえる", "お骨を返してもらえる", []), ("料金を公開", "料金が書いてある", []),
-               ("p15", "〜15,000円ではじめられる", []), ("p25", "〜25,000円ではじめられる", []), ("p40", "〜40,000円ではじめられる", [])]),
-    "joto": ("迎えたい子は？", "", [], []),
+               ("p15", "〜15,000円ではじめられる", []), ("p25", "〜25,000円ではじめられる", []), ("p40", "〜40,000円ではじめられる", []),
+               ("深夜・早朝も受付", "深夜・早朝も受け付け", []), ("粉骨", "粉骨してもらえる", []), ("樹木葬", "樹木葬", []), ("散骨", "散骨してもらえる", [])]),
+    "joto": ("迎えたい子は？", "迎え方", [("event", "譲渡会がある", []), ("trial", "トライアル（お試し期間）がある", []), ("online", "オンラインで相談できる", []), ("visit", "見学ができる", [])], []),
 }
 LCONF = {
     "pet-sitter": ("シッター", "この条件でシッターを探す"),
@@ -335,15 +363,38 @@ LCONF = {
     "sougi": ("ところ", "この条件で探す"),
     "joto": ("窓口", "この条件で窓口を探す"),
 }
+# 詳しい条件の見出し（key は SVC・ownerfit の条件）。1つも出ない見出しは出さない
+GROUPS = {
+    "rojin-home": (["long", "mitori", "medical", "menkai", "pickup", "staff24"],
+                   [("預け方", ["trialstay", "tempstay"]), ("設備", ["nurse", "privroom", "dogrun"]), ("お金", ["fee"])]),
+    "pet-sitter": (["散歩", "stay", "nightcare", "earlycare", "sameday", "pickup"],
+                   [("頼み方", ["regular", "trial", "longstay"]), ("お金", ["discount", "fee"]), ("そのほか", ["cert"])]),
+    "sougi": (["個別火葬", "合同火葬", "お迎えまたは訪問火葬", "立ち会い", "霊園・納骨"],
+              [("お骨", ["お骨を返してもらえる"]), ("料金", ["料金を公開", "p15", "p25", "p40"]), ("そのほか", ["深夜・早朝も受付", "粉骨", "樹木葬", "散骨"])]),
+}
 _ATTR = lambda t, a: html_unescape((re.search(r'\b%s="([^"]*)"' % a, t) or [None, ""])[1])
 def html_unescape(x): return _h.unescape(x)
+
+def _dedupe_ft(t):
+    """data-ft の印のうち data-tags にもあるものを外す（find.js は両方を足して条件にするので、結果は同じで容量だけ減る）。"""
+    raw = [x for x in _ATTR(t, "data-ft").split("|") if x]
+    tg = {x.strip() for x in _ATTR(t, "data-tags").split("|") if x.strip()}
+    ft = [x for x in raw if x.strip() not in tg]
+    if len(ft) == len(raw): return t
+    t = re.sub(r' data-ft="[^"]*"', "", t, count=1)
+    return t[:-1] + (f' data-ft="{e("|".join(ft))}"' if ft else "") + ">"
+
+def _dedupe_k(t, ks):
+    """find.js はカードの data-k に data-ft・data-tags を足して条件にする。足されるものは data-k に書かない（結果は同じ・容量だけ減る）。"""
+    ex = {x.strip().replace(" ", "_") for x in (_ATTR(t, "data-ft") + "|" + _ATTR(t, "data-tags")).split("|") if x.strip()}
+    return [k for k in ks if k not in ex]
 
 def _keys(t, cat, url=""):
     """カード1枚の条件（決まった key だけ）と、はっきり合わない条件。公式サイトの文からの「うちの子」の条件（ownerfit）も足す。"""
     import json as _j, ownerfit
     k, no = [], []
     raw = {x.strip() for x in (_ATTR(t, "data-tags") + "|" + _ATTR(t, "data-ft")).split("|") if x.strip()}
-    try: f = _j.loads(_ATTR(t, "data-fit") or "{}")
+    try: f = _j.loads((_h.unescape(_m.group(1)) if (_m := re.search(r"\bdata-fit='([^']*)'", t)) else _ATTR(t, "data-fit")) or "{}")
     except Exception: f = {}
     a = f.get("a") or []
     for key, syn in ANIMAL_SYN.items():
@@ -360,13 +411,16 @@ def _keys(t, cat, url=""):
         elif f.get("s"): (k if "l" in f["s"] else no).append("big")
         if f.get("sen") or raw & COND_SYN["sen"]: k.append("sen")
         if f.get("pup") or raw & COND_SYN["pup"]: k.append("pup")
+    if f.get("fee"): k.append("fee")
     _, _, sv, mv = SVC[cat]
     for key, _l, syn in sv + mv:
         if key in raw or raw & set(syn): k.append(key)
     if cat == "dog-trainer" and raw & {"問題行動", "しつけ相談"}: k.append("shy")
     y, n = ownerfit.joto_keys(url) if cat == "joto" else ownerfit.keys(cat, url)
-    k += y
-    k = list(dict.fromkeys(k))
+    k += y + _ATTR(t, "data-decision").split()
+    n += _ATTR(t, "data-decision-no").split()
+    blocked = {key for key, val in ownerfit.checked_condition_status(cat, url).items() if val != 1}
+    k = [x for x in dict.fromkeys(k) if x not in blocked]
     no = [x for x in no + n if x not in k]
     return k, list(dict.fromkeys(no))
 
@@ -385,8 +439,11 @@ def generic_list(h, cat, hub):
         ks, no = _keys(t, cat, url)
         tot[0] += 1
         for x in ks: cnt[x] = cnt.get(x, 0) + 1
+        ks = _dedupe_k(t, ks)
+        if cat == "dog-trainer": t = _dedupe_ft(t)
         return t[:-1] + " data-ffi" + (f' data-k="{e(" ".join(ks))}"' if ks else "") + (f' data-no="{e(" ".join(no))}"' if no else "") + ">"
     h = _sub_cards(h, card)
+    h = re.sub(r' data-decision(?:-no)?="[^"]*"', "", h)
     n, lo = tot[0], (3 if hub else 1)
     use = lambda k: lo <= cnt.get(k, 0) and (cnt.get(k, 0) < n * 0.9 or n <= 3)  # 少なすぎる・ほぼ全部に当てはまる条件は出さない
     animals = None
@@ -400,12 +457,49 @@ def generic_list(h, cat, hub):
         wl = [(k, ownerfit.WHO[k]) for k in ownerfit.CAT_WHO.get(cat, [])]
         if cat == "sougi":  # 犬・猫はどこも受けるので、うさぎ・小鳥などだけを「うちの子」に
             wl += [("a:small", "うさぎ・ハムスターなど"), ("a:bird", "小鳥・インコ"), ("a:exotic", "爬虫類など")]
-        who = ("うちの子にあてはまるもの", [(k, l) for k, l in wl if use(k)])
-    when = ("いつ", [(k, l) for k, l in ownerfit.WHEN.items() if use(k)]) if cat == "sougi" else None
+        who = ("よく使用される項目", [(k, l) for k, l in wl if use(k)])
+    if cat == "sougi":
+        when = ("いつ", [(k, l) for k, l in ownerfit.WHEN.items() if use(k)])
+    elif cat == "dog-trainer":  # 困りごとは「詳しい条件」に隠さず、見える行に出す（Nori 2026-11-23 第2弾）
+        when = ("困りごとから探す", [(k, l) for k, l in ownerfit.CONCERNS.items() if use(k)])
+    elif cat == "trimming":
+        when = ("受けられること", [(k, l) for k, l in [("bubun", "部分ケア（爪切り・耳掃除だけ）"), ("nail", "爪切りだけ"), ("ear", "耳掃除だけ")] if use(k)])
+    else:
+        when = None
+    if when is not None and not when[1]: when = None
     need = [(k, l) for k, l, _ in sv if use(k)]
     more = [(k, l) for k, l, _ in mv if use(k)]
+    # 公式サイトの文から決める条件（ownerfit の FAC）を、サービスの内容・そのほかの条件にも出す（2026-11-24 全面改修）
+    if cat == "dog-trainer":
+        if use("private"): need.append(("private", "個別レッスン"))
+        for k, l in [("agility", "アジリティ"), ("dance", "ドッグダンス"), ("nosework", "ノーズワーク"),
+                     ("disc", "ディスクドッグ"), ("competition", "競技会・大会対策"), ("seminar", "セミナー・講座がある")]:
+            if use(k): need.append((k, l))
+    if cat == "rojin-home":
+        if use("medical"): need.append(("medical", "医療・投薬対応"))
+        for k, l in [("trialstay", "お試し・短期入所ができる"), ("tempstay", "一時預かり・ショートステイ"), ("nurse", "看護師がいる"), ("privroom", "個室がある"), ("dogrun", "ドッグランがある")]:
+            if use(k): need.append((k, l))
+    if cat == "pet-sitter":
+        more += [(k, l) for k, l in [("stay", "泊まりの留守番"), ("sameday", "当日も相談できる"), ("regular", "定期利用"),
+                                     ("nightcare", "夜間・深夜も対応"), ("earlycare", "早朝も対応"), ("pickup", "送迎あり"),
+                                     ("trial", "お試し・トライアル"), ("discount", "割引・回数券がある"), ("longstay", "長期利用")] if use(k)]
+    # 全国入口のカードは県ごとに数件だけ。県選択後の全件にある条件もここに出す。
+    available = {k for r in ownerfit._load(cat).values()
+                 for k, v in decisionfit.evidence(cat, r).items() if v[0] == 1} if hub and decisionfit.options(cat) else set()
+    added = [(k, l) for k, l in decisionfit.options(cat)
+             if k in available or (0 < cnt.get(k, 0) and (cnt[k] < n * 0.9 or n <= 3))]
+    more += added
+    if use("fee"): more.append(("fee", "料金の目安が分かる"))
+    mgroups = [("そのほかの条件", more)] if more else ()
+    if cat in GROUPS:  # 動物病院と同じ形：見える2列ボタン（最大6）＋詳しい条件を小見出しでまとめる。見出しは分野に中立
+        LAB = dict(need + more)
+        gneed, gdet = GROUPS[cat]
+        need = [(k, LAB[k]) for k in gneed if k in LAB and use(k)]
+        mgroups = [(h, [(k, LAB[k]) for k in ks if k in LAB and use(k)]) for h, ks in gdet]
+        if added: mgroups.append(("預け方・頼み方", added))
+        mgroups = [g for g in mgroups if g[1]]
     bx = box(cat, q_ph="都道府県・市区町村", opts=opts if (hub and opts) else None, animals=animals,
-             who=who, when=when, need=(qsv, need), more=[("そのほかの条件", more)] if more else (), unit="件", noun=noun, go=go, guess=bool(hub and opts))
+             who=who, when=when, need=(qsv, need), more=mgroups, unit="件", noun=noun, go=go, guess=bool(hub and opts))
     em = h.find('<div class="emg">')
     h = h[:em + len('<div class="emg">')] + bx + h[em + len('<div class="emg">'):]
     if "/facility.js" not in h:
@@ -498,7 +592,19 @@ def stock(h, ROOT, cat):
         return m.group(0) + f'<div class="ux-img"><img src="/img/stock/{STOCK_KEY[cat]}/{f}" alt="" loading="lazy"></div>'  # 「イメージ」の字は CSS で（ページを軽く）
     return _CARD_OPEN.sub(put, h)
 
+def pref_nav(h, cat, parts, slugs):
+    """施設の検索欄がない県・市区町村ページにも、別の県への入口を出す。"""
+    if len(parts) < 2 or parts[1] not in slugs or cat not in LIST_CATS + ["pet-hotel", "dogrun"]: return h
+    nav = f'<div class="ux-find" data-pref-nav="{e(cat)}"><span class="ux-l">ほかの都道府県で探す</span></div>'
+    if 'id="ffPlace"' in h or 'id="hfPlace"' in h: return h.replace(nav, "")
+    mark = '<div class="emg">'
+    if mark not in h: return h
+    if nav not in h: h = h.replace(mark, mark + nav, 1)
+    return h if PLACE_JS in h else h.replace("</body>", PLACE_JS + "\n</body>", 1)
+
 def build(ROOT):
+    from prefs import PREFS
+    slugs = {p[0] for p in PREFS} | {"tokyo", "chiba", "kanagawa", "saitama"}
     n = 0
     sz = write_js(ROOT)
     for d in ALL:
@@ -509,6 +615,7 @@ def build(ROOT):
             h = open(p, encoding="utf-8").read()
             old = h
             # /place.js を /find.js・/hosp.js の前に1回だけ
+            if "data-pref-nav=" in h: h = h.replace(PLACE_JS + "\n", "")
             h = h.replace(PLACE_JS, "").replace('<script src="/find.js" defer></script>', FIND_JS).replace('<script src="/hosp.js" defer></script>', PLACE_JS + '<script src="/hosp.js" defer></script>')
             cat = "hospital-night" if parts[:2] == ["hospital", "night"] else d
             h = taxi(h, cat)
@@ -517,6 +624,7 @@ def build(ROOT):
             if d == "inu-cafe" and len(parts) == 1: h = cafe_hub(h)
             if d == "jichitai" and len(parts) == 1: h = jichitai_hub(h)
             if 'data-ff="' in h and FIND_JS not in h: h = h.replace("</body>", FIND_JS + "\n</body>", 1)
+            h = pref_nav(h, d, parts, slugs)
             h = stock(h, ROOT, cat)
             h = head(h)
             if h != old:

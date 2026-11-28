@@ -21,16 +21,22 @@ ANIMALS = [("dog", "犬"), ("cat", "猫"), ("rabbit", "うさぎ"), ("hamster", 
 _AN_RX = {"rabbit": r"うさぎ|ウサギ|兎", "hamster": r"ハムスター|モルモット|チンチラ|デグー|ラット|マウス|リス",
           "ferret": r"フェレット", "bird": r"鳥|インコ|オウム|文鳥|トリ", "reptile": r"爬虫|は虫|カメ|亀|トカゲ|ヘビ|蛇|リクガメ",
           "fish": r"魚"}
-# いつ
-WHEN = [("night", "夜間・救急"), ("h24", "24時間"), ("late", "19時以降も"), ("early", "朝9時前から"),
+# いつ（open＝いま受付中。曜日で変わらない受付時間 t と休診の文から hosp_find.js がその場で判定する）
+WHEN = [("open", "いま受付中"), ("night", "夜間・救急"), ("h24", "24時間"), ("late", "19時以降も"), ("early", "朝9時前から"),
         ("sat", "土曜も"), ("sun", "日曜も"), ("hol", "祝日も"), ("nohol", "年中無休"), ("nolunch", "昼休みなし")]
 # 病院の種類・こんなとき
 KIND = [("visit", "家に来てくれる（往診）"), ("catspec", "猫専門"), ("exospec", "うさぎ・鳥などの専門"),
         ("large", "大型犬の設備"), ("catroom", "猫用の待合室"), ("noresv", "予約なしでも"), ("resv", "予約できる")]
 # 設備・サービス
-SVC = [("park", "駐車場"), ("card", "カード払い"), ("hotel", "ペットホテル"), ("trim", "トリミング"),
+SVC = [("park", "駐車場"), ("card", "カード払い"), ("ins", "ペット保険が使える"), ("hotel", "ペットホテル"), ("trim", "トリミング"),
        ("school", "しつけ教室・パピークラス"), ("ct", "CT・MRI")]
+# 症状・お悩みから探す（飼い主さんの言葉 → 診療科目。科目は公式サイトの文から depts_of が決めたものだけを見る）
+SYMPTOMS = [("吐く・下痢", ["消化器科"]), ("皮膚のかゆみ", ["皮膚科"]), ("咳", ["呼吸器科", "循環器科"]),
+            ("歩き方がおかしい", ["整形外科", "神経科"]), ("目・耳の異常", ["眼科", "耳鼻科"]),
+            # データに「内科」という科目は無い（2026-11-24 実測）。元気・食欲の相談先として実在する科目だけを当てる
+            ("元気・食欲がない", ["消化器科", "内分泌科", "腎臓・泌尿器"])]
 LABEL = dict(ANIMALS + WHEN + KIND + SVC)
+LABEL.update({"y:" + n: n for n, _ in SYMPTOMS})
 
 
 def _t(*xs):
@@ -60,6 +66,11 @@ def _tels():
     return {x["id"]: x for x in its if x.get("tel") and x.get("tel_src") and not x.get("closed")}
 _TEL = _tels()
 
+def has_detail(h):
+    """この病院に、一覧ページより詳しい項目（時間・動物・設備・支払いなど）があるか。ないなら「診療内容の詳細」は出さない。"""
+    return any(h.get(k) for k in ("hours", "closed", "animals", "spec", "services", "pay", "facts", "depts"))
+
+
 def record(h, pref, tags, depts_of):
     """1院を検索用の短い形にする。y＝書いてある（合う）、n＝はっきり合わない。どちらにもない項目は「書いていない」。"""
     y, n = set(tags), set()
@@ -78,6 +89,7 @@ def record(h, pref, tags, depts_of):
     only_dog = re.search(r"犬(のみ|だけ)", animals) and not re.search(r"猫", re.sub(r"犬(のみ|だけ)", "", animals))
     if only_cat: n.add("dog"); y.add("cat")
     elif only_dog: n.add("cat"); y.add("dog")
+    elif h.get("blank") and not (animals or spec or tags): pass  # blank=1（動物・時間などを未確認のまま足した病院）は、犬・猫を「書いてある」にしない（不明のまま。2026-11-27）
     else: y.update(("dog", "cat"))
     for k, rx in _AN_RX.items():
         if re.search(rx, a_txt): y.add(k)
@@ -119,8 +131,15 @@ def record(h, pref, tags, depts_of):
     # 設備・サービス
     if re.search(r"駐車場(\d+台|あり)|駐車場がある|提携(の)?(コイン)?(駐車場|パーキング)|専用駐車", svc + every): y.add("park")
     if re.search(r"駐車場なし|駐車場はありません", svc + every): n.add("park"); y.discard("park")
-    if re.search(r"カード|クレジット|キャッシュレス|電子マネー|QR", pay):
-        (n if re.search(r"不可|使えない|できない|ご利用いただけません", pay) else y).add("card")
+    # カード可否は文ごとに見る（支払いの文に「保険の窓口精算はできない」など別項目の否定が混ざると誤判定するため。2026-11-24）
+    for s in re.split(r"。", pay):
+        if re.search(r"カード|クレジット|キャッシュレス|電子マネー|QR", s):
+            (n if re.search(r"不可|使えない|できない|ご利用いただけません", s) else y).add("card")
+    # ペット保険：支払いの文と「動物保険」の項目だけを見る。窓口精算・保険会社名（アニコム等）も根拠にする。
+    # 「窓口精算はできない／なし」など、はっきり使えないと書いてある病院は付けない（保険証の持参だけでは付けない）
+    inst = _t(pay, _facts(h, "動物保険"))
+    if re.search(r"ペット保険|動物保険|窓口精算|窓口で精算|窓口払い|アニコム|アイペット", inst) and not re.search(
+            r"窓口精算は(なし|できません|できない|使えない|不可)|窓口精算でき(ません|ない)|精算は(できません|できない|なし|なく)|精算でき(ません|ない)|ペット保険は(使えない|使えません|不可|対象外)|保険は使え(ない|ません)|対応していません", inst): y.add("ins")
     if re.search(r"ペットホテル|ホテル|預かり", h.get("services", "") + svc): y.add("hotel")
     if re.search(r"トリミング", h.get("services", "") + svc): y.add("trim")
     if re.search(r"しつけ|パピークラス|パピー教室", h.get("services", "") + svc): y.add("school")
@@ -182,7 +201,7 @@ def build(ROOT, ctx, CONDS, rows_of, hhref_of, vet_by_pref, vet_page_of, pslug, 
         recs = []
         for name, x in m.items():
             r = record(x["h"], pf, x["tags"], depts_of)
-            pg = hhref_of(x["h"]) or vet_page_of(pf, x["h"])
+            pg = hhref_of(x["h"]) or (vet_page_of(pf, x["h"]) if not (x["h"].get("blank") and not has_detail(x["h"])) else "")
             home = x["h"].get("pref") or (x["h"].get("prefs") or [pf])[0]
             if "visit" in x["tags"] and home != pf: r["c"] = ""; r["vz"] = 1  # ほかの県のお店から、この県へも来てくれる往診
             if pg: r["pg"] = pg
@@ -211,6 +230,7 @@ CSS = """<style id="hfcss">
 .hf-c select{flex:1 1 9em;min-width:0;font-size:.95rem;padding:9px 10px;border-radius:10px;border:1px solid #d9c9bb;background:#fff;color:#2b2622}
 .hf-c button{border:1px solid #e3d3c6;background:#fff;border-radius:999px;padding:7px 11px;font-size:.86rem;line-height:1.2;color:#3c2f26;cursor:pointer}
 .hf-c button[aria-pressed=true]{background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700}
+.hf-c button[data-n]::after,.hf-need button[data-n]::after{content:"（" attr(data-n) "院）"}
 .hf-c button.hf-x{display:none}.hf-c.open button.hf-x{display:inline-block}.hf-c.open .hf-mo{display:none}
 .hf-w{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
 .hf-need{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -225,7 +245,7 @@ CSS = """<style id="hfcss">
 .hf-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid #f5ebe2}
 .hf-sum{flex:1;margin:0;font-weight:800;font-size:1rem;color:#2b2622}.hf-sum small{font-weight:400;color:#7a6a5e;font-size:.78rem;display:block}
 .hf-clear{white-space:nowrap;border:0;background:none;color:#7a6a5e;text-decoration:underline;font-size:.82rem;cursor:pointer}
-.hf-list{display:grid;gap:10px}
+.hf-list{display:grid;gap:10px;align-items:start}
 .hf-h{margin:14px 0 2px;font-size:.88rem;color:#7a6a5e;font-weight:700}
 .hc{background:#fff;border:1px solid #efe0d3;border-radius:14px;padding:12px 14px;overflow:hidden}
 .hc>.ux-img{position:relative;margin:-12px -14px 10px;aspect-ratio:2/1;overflow:hidden;background:#f4f1ee}.hc>.ux-img img{display:block;width:100%;height:100%;object-fit:cover}.hc>.ux-img span{position:absolute;right:6px;bottom:6px;font-size:.66rem;line-height:1;padding:3px 6px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff}
@@ -288,6 +308,7 @@ def html(e, emg_opts, depts, preset="", pref="", city="", night_href="/hospital/
             f'<div class="hf-r"><span class="hf-l">どの動物ですか？</span><div class="hf-c hf-w">{_btns("a", ANIMALS[:3] + [ANIMALS[5]], None)}<button type="button" class="hf-mo">その他</button>{_btns("a", ANIMALS[3:5] + ANIMALS[6:], None, True)}</div></div>'
             f'<div class="hf-r"><span class="hf-l">どんな病院をお探しですか？</span><div class="hf-need">{need}</div></div>'
             '<details class="hf-det" id="hfDet"><summary>詳しい条件で絞り込む<span id="hfDetN"></span></summary>'
+            f'<div class="hf-r"><span class="hf-l">症状・お悩みから探す</span><div class="hf-c">{_btns("y", [("y:" + n, n) for n, _ in SYMPTOMS])}</div></div>'
             f'<div class="hf-r"><span class="hf-l">診療科目</span><div class="hf-c">{_btns("d", d_items)}</div></div>'
             f'<div class="hf-r"><span class="hf-l">病院の種類</span><div class="hf-c">{_btns("k", KIND)}</div></div>'
             f'<div class="hf-r"><span class="hf-l">診療の日・時間</span><div class="hf-c">{_btns("w", WHEN)}</div></div>'
@@ -331,13 +352,16 @@ REGIONS = [("北海道・東北", ["北海道", "青森県", "岩手県", "宮�
 def write_js(ROOT, avail, pslug, counts=None):
     import prefkeep
     body = open(os.path.join(HERE, "hosp_find.js"), encoding="utf-8").read()
-    body = (body.replace("__SLUG__", json.dumps(pslug, ensure_ascii=False))
-                .replace("__LABEL__", json.dumps(LABEL, ensure_ascii=False))
+    body = (body.replace("__SLUG__", json.dumps(pslug, ensure_ascii=False, separators=(",", ":")))
+                .replace("__LABEL__", json.dumps(LABEL, ensure_ascii=False, separators=(",", ":")))
+                .replace("__SYM__", json.dumps({"y:" + n: ds for n, ds in SYMPTOMS}, ensure_ascii=False, separators=(",", ":")))
                 .replace("__NEAR__", json.dumps(near_prefs(), ensure_ascii=False, separators=(",", ":")))
                 .replace("__PICS__", json.dumps(_pics(ROOT), separators=(",", ":")))
                 .replace("__REG__", json.dumps([[g, [[pf, (counts or {}).get(pf, 0)] for pf in ps if (counts or {}).get(pf)]] for g, ps in REGIONS], ensure_ascii=False, separators=(",", ":"))))
-    # 行だけのコメントと行頭の空白を落として軽くする（/hosp.js は 24KB まで）
-    body = "\n".join(l.strip() for l in body.split("\n") if l.strip() and not l.strip().startswith("//"))
-    js = "// 生成ファイル（tools/hosp_find.py）。手で直さない\n(function(){" + prefkeep.FN + prefkeep.GUESS + body + "\n})();\n"
+    # 本体・共通部分ともに行だけのコメント・空白を落とす（/hosp.js は 24KB まで）。
+    def lite(src):
+        return "\n".join(line.strip() for line in src.split("\n") if line.strip() and not line.strip().startswith("//"))
+    js = "// generated: tools/hosp_find.py\n(function(){" + lite(prefkeep.FN + prefkeep.GUESS) + "\n" + lite(body) + "\n})();\n"
+    js = __import__("re").sub(r"var NAMES = \[[^\]]*\]", lambda m: m.group(0).replace('", "', '","'), js)  # 県名の並びの空白だけ詰める（/hosp.js は 24KB まで）
     open(os.path.join(ROOT, "hosp.js"), "w", encoding="utf-8").write(js)
     return len(js.encode())

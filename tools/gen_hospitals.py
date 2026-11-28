@@ -11,11 +11,11 @@ HOSP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 
 # 条件ごとのページ。slug は /hospital/<slug>/
 CONDS = [
- dict(slug="night", short="夜間・救急", h1="夜間・救急の動物病院", src="emg",
+ dict(slug="night", short="夜間・救急", h1="夜間動物病院・救急の動物病院", src="emg",
       # [B] SEO 11/8：表示21・クリックなし（15位）。数と「県を選ぶだけ」を先に出す。
-      title=f"夜間・救急の動物病院 全国{_NNIGHT}院｜都道府県を選んで受付時間・所在地を一覧で確認",
-      desc=f"夜間・休日に診てもらえる救急の動物病院を、全国47都道府県・{_NNIGHT}院から探せる無料の一覧です。都道府県を選ぶと、受付時間（何時まで受け付けるか）・所在地・どんな病院かと公式サイトへのリンクが出ます。行く前に必ず電話で受け入れを確かめてください。",
-      lede="夜中に具合が悪くなったとき、どこに行けばいいのか。各地の夜間・救急の動物病院を、受付時間と一緒にまとめました。行く前に必ず電話で受け入れを確かめてください。",
+      title=f"夜間動物病院・救急動物病院 全国{_NNIGHT}院｜都道府県を選んで受付時間・所在地を一覧で確認",
+      desc=f"夜間動物病院・救急の動物病院を、全国47都道府県・{_NNIGHT}院から探せる無料の一覧です。夜間・休日に診てもらえます。都道府県を選ぶと、受付時間（何時まで受け付けるか）・所在地・どんな病院かと公式サイトへのリンクが出ます。行く前に必ず電話で受け入れを確かめてください。",
+      lede="夜中に具合が悪くなったとき、どこに行けばいいのか。各地の夜間動物病院・救急の動物病院を、受付時間と一緒にまとめました。行く前に必ず電話で受け入れを確かめてください。",
       tips=[("まず電話を", "夜間の病院は手術中や混み合っていて受け入れられないことがあります。症状・いつからか・種類と体重・年齢を伝え、受け入れてもらえるか確かめてから出かけてください。"),
             ("持っていくもの", "かかりつけの診察券やお薬手帳、飲んでいる薬、吐いたものや便の写真、保険証があれば保険証。"),
             ("移動の手段がないとき", "<a href=\"/emergency/\">緊急の搬送をしている会社</a>に直接ご連絡ください。")]),
@@ -110,10 +110,10 @@ def _night_answer(e, rows):
     kv = [("夜間に診てもらえる動物病院は？", f"全国{len(hs)}院を都道府県ごとに載せています。下の都道府県をえらぶと、受付時間・所在地・公式サイトが出ます。県の中に見つからない{far}県は、近くの県の病院を載せています。"),
           ("夜間の診察料はいくら？", f"公式サイトに金額のある{_G.N_FEE}院では、基本の診察料のまん中が{_G.MED:,}円（税込にそろえて{_G.LO:,}〜{_G.HI:,}円）。検査や処置を合わせると2万〜5万円ほどが多いです。"),
           ("行く前にすることは？", f"必ず電話です。載せている{len(hf)}院のうち{call}院が、来院前の電話を求めています。症状・いつから・種類・体重を伝えてください。")]
-    tiles = [(f"{len(hs)}院", "載せている夜間・救急の動物病院"), (f"{n24}院", "受付時間に「24時間」と書いている病院"),
+    tiles = [(f"{len(hs)}院", "載せている夜間動物病院・救急の動物病院"), (f"{n24}院", "受付時間に「24時間」と書いている病院"),
              (f"{_G.MED:,}円", "夜間の基本の診察料のまん中（税込にそろえて）"), (f"{eq}院", "CT・MRIがあると書いている病院")]
     li = "".join(f'<li><b class="k">{e(q)}</b>{e(a)}</li>' for q, a in kv)
-    return (f'<div class="art pp-ans"><div class="answer"><h2 id="answer">夜間・救急の動物病院のポイント</h2><ul class="kv">{li}</ul></div>{_V.stats(tiles)}'
+    return (f'<div class="art pp-ans"><div class="answer"><h2 id="answer">夜間動物病院のポイント</h2><ul class="kv">{li}</ul></div>{_V.stats(tiles)}'
             f'<p>クレジットカードだけで現金が使えないと書いている病院が{card_only}院あります。料金と、夜に受診したほうがいい症状は'
             f'<a href="/guide/night-vet-fee/">夜間の動物病院の料金の相場と、夜に受診したほうがいい症状</a>にまとめました。都道府県のページには、病院ごとの料金・対象の動物・設備・お支払い・駐車場をくらべる表があります。</p></div>')
 
@@ -430,7 +430,25 @@ def write_all(ROOT, ctx):
         v = [c for c in cs if c["city"] == h["city"]]
         sl = gen_vetclinics.cslug(pf, h["city"])
         return f"/hospital/{gen_dogrun.PSLUG[pf]}/{sl}/" if gen_vetclinics._page_ok(v, gen_vetclinics.CITY_MIN) and sl else f"/hospital/{gen_dogrun.PSLUG[pf]}/"
-    avail, counts = hosp_find.build(ROOT, ctx, CONDS, lambda c: _rows(c, ctx["EMG"]), lambda h: fac.get(h.get("id"), ""),
+    # 夜間・救急の病院は、公式サイトで集めた項目（tools/night_hospital_facts.json）のうち支払い・保険だけを
+    # さがす欄にも渡す。今までは電話番号しか渡っておらず、支払いの文が届かないため
+    # 「ペット保険が使える」のボタンがほぼ全県で出なかった（2026-11-24 修正）
+    _HF = {x["id"]: x for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "night_hospital_facts.json"), encoding="utf-8"))["items"]
+           if x.get("ok", True) and not x.get("closed")}
+    def _rows_find(c, emg):
+        rows = _rows(c, emg)
+        if c["src"] != "emg": return rows
+        out = {}
+        for pf, lst in rows.items():
+            nl = []
+            for h in lst:
+                x = _HF.get(h.get("id"))
+                fs = [f for f in x.get("facts", []) if f["k"] in ("支払い方法", "動物保険")] if x else []
+                if fs and not h.get("facts"): h = dict(h, facts=fs)
+                nl.append(h)
+            out[pf] = nl
+        return out
+    avail, counts = hosp_find.build(ROOT, ctx, CONDS, lambda c: _rows_find(c, ctx["EMG"]), lambda h: fac.get(h.get("id"), ""),
                                gen_vetclinics.by_pref, vet_page, gen_dogrun.PSLUG, faccard.depts_of)
     hosp_find.write_js(ROOT, avail, gen_dogrun.PSLUG, counts)
     open(os.path.join(ROOT, "hospital", "index.html"), "w", encoding="utf-8").write(render_hub(ctx))

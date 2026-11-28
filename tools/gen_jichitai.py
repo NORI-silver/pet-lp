@@ -4,12 +4,13 @@
 # データ：tools/jichitai.json（都道府県47・政令指定都市20・中核市62。担当の分け方は環境省の一覧に合わせた）。
 import json, os
 import prefkeep
+import paused
 
 J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "jichitai.json"), encoding="utf-8"))
 
 SLUG = "jichitai"
-TITLE = "迷子・犬の登録・飼えなくなったとき｜困りごとから、次にやることと全国の動物愛護センター・保健所がわかる｜ペットのくらし窓口"
-DESC = "迷子になった、犬を迎えた、飼い続けるのが難しくなった。困りごとを選ぶと、その町で次にやることが順番にわかります。全国の動物愛護センター・保健所（47都道府県と政令市・中核市）も市区町村からさがせます。"
+TITLE = "迷子・飼えなくなったとき｜困りごとから、次にやることと全国の動物愛護センター・保健所がわかる｜ペットのくらし窓口"
+DESC = "迷子になった、飼い続けるのが難しくなった。困りごとを選ぶと、その町で次にやることが順番にわかります。全国の動物愛護センター・保健所（47都道府県と政令市・中核市）も市区町村からさがせます。"
 
 # どこに連絡するか（どれも法律と各自治体の案内に書いてあること）
 WHERE = [
@@ -75,7 +76,7 @@ CSS = ("<style>.jc-hub:not(.on) .emg-pref,.jc-hub:not(.on) .emg-region{display:n
  ".jc-br .t.c2{background:#2b211b}"
  ".jc-find{display:flex;gap:6px;margin:10px 0 0}.jc-find input{flex:1;min-width:0;padding:10px 12px;border:1px solid #e5d5c8;border-radius:10px;font-size:1rem}"
  ".jc-ans{margin:8px 0 0;font-size:.92rem;color:#2b211b}.jc-ans:empty{display:none}.jc-ans button{margin:4px 4px 0 0;padding:8px 12px;border:1px solid #c2410c;border-radius:999px;background:#fff;color:#c2410c;font-weight:700;font-size:.9rem}"
- ".jc-pick{display:grid;gap:8px;margin:0 0 6px}.jc-pk{display:block;background:#fff;border:1px solid #efe0d3;border-radius:14px;padding:12px 14px;text-decoration:none;color:#2b2622}.jc-pk b{display:block;font-size:1.05rem}.jc-pk span{display:block;font-size:.85rem;color:#4a3d34;line-height:1.55;margin-top:2px}.jc-pk.u{background:#c2410c;border-color:#c2410c;color:#fff}.jc-pk.u span{color:#fff}.jc-pk{position:relative;padding-right:34px}.jc-pk::after{content:'›';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.4rem}.jc-pq{font-size:1rem;font-weight:800;margin:4px 0 8px;color:#2b2622}"
+ ".jc-pick{display:grid;gap:8px;margin:0 0 6px}.jc-pk{display:block;background:#fff;border:1px solid #efe0d3;border-radius:14px;padding:12px 14px;text-decoration:none;color:#2b2622}.jc-pk b{display:block;font-size:1.05rem}.jc-pk span{display:block;font-size:.85rem;color:#4a3d34;line-height:1.55;margin-top:2px}.jc-pk.u{background:#c2410c;border-color:#c2410c;color:#fff}.jc-pk.u span{color:#fff}.jc-pk{position:relative;padding-right:34px}.jc-pk::after{content:'›';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.4rem}.jc-enb{margin:0 0 14px}.jc-enb h3{font-size:1.05rem;margin:0 0 2px}.jc-enb>p{font-size:.88rem;color:#4a3d34;margin:0 0 8px}.jc-pq{font-size:1rem;font-weight:800;margin:4px 0 8px;color:#2b2622}"
  ".jc-q1{background:#fff;border:2px solid #c2410c;border-radius:16px;padding:12px 14px;margin:6px 0 10px}.jc-q1 label{display:flex;gap:6px;align-items:center;font-weight:700;margin:0 0 6px}.jc-sub{margin:0 0 8px;font-size:.84rem;color:#4a3d34;line-height:1.6}.jc-q1 input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #e5d5c8;border-radius:10px;font-size:1rem}"
  ".jc-card{background:#fff;border:1px solid #f1e3d6;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}"
  ".jc-card.hit,.cs.jc-card.hit{border:2px solid #c2410c}"
@@ -89,14 +90,17 @@ CSS = ("<style>.jc-hub:not(.on) .emg-pref,.jc-hub:not(.on) .emg-region{display:n
  ".jc-pol{display:flex;gap:10px;align-items:center;background:#f5f7ff;border-radius:14px;padding:12px;margin:10px 0}.jc-pol p{margin:0;font-size:.88rem}"
  ".jc-pol b{display:block}</style>")
 
-# 住まいの市区町村を入れる → その人の窓口のカード1枚だけを出す（Nori 2026-11-16「どこの窓口って書いてあるところが何を言ってるかわからない」）。
+# 住まいの市区町村を入れる → その地域の窓口を一覧の中で目立たせて見せる（2026-11-24 全面改修：1枚だけ出して他を隠す独自の形をやめ、
+# ほかの分野と同じ「県・市区町村でしぼった縦の一覧」の形に。Nori 2026-11-16「どこの窓口って書いてあるところが何を言ってるかわからない」）。
 # 対応の図（住まい → 窓口）はやめた。市区町村の一覧は /jichitai/munis.json（入れはじめたときだけ読む。都道府県は名前から自動で選ぶ）
 FIND_JS = """<script>(function(){var i=document.getElementById('jcQ'),o=document.getElementById('jcA'),sel=document.getElementById('hospPref'),D=null;if(!i)return;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function show(pf,nm){if(sel.value!==pf){sel.value=pf;sel.dispatchEvent(new Event('change'))}var s=document.querySelector('.emg-pref[data-pref="'+pf+'"]');if(!s)return;var hit=null;
 s.querySelectorAll('.jc-card[data-city]').forEach(function(c){if(c.getAttribute('data-city')===nm)hit=c});if(!hit)hit=s.querySelector('.jc-card[data-main]');
-s.querySelectorAll('.jc-card').forEach(function(c){c.hidden=c!==hit;c.classList.toggle('hit',c===hit)});o.innerHTML='<b>'+esc(pf+nm)+'</b>の迷子・保護の窓口です。';if(hit){var c=hit.cloneNode(true);c.hidden=false;c.removeAttribute('data-city');c.removeAttribute('data-main');o.appendChild(c)}try{gtag('event','jichitai_find',{pref:pf})}catch(e){}}
-function reset(){document.querySelectorAll('.emg-pref .jc-card').forEach(function(c){c.hidden=false;c.classList.remove('hit')});o.textContent=''}
+document.querySelectorAll('.jc-card.hit').forEach(function(c){c.classList.remove('hit')});
+if(hit){hit.classList.add('hit');setTimeout(function(){hit.scrollIntoView({behavior:'smooth',block:'center'})},60)}
+o.innerHTML='<b>'+esc(pf+nm)+'</b>の迷子・保護の窓口は、一覧の中で目立つようにしたところです。';try{gtag('event','jichitai_find',{pref:pf})}catch(e){}}
+function reset(){document.querySelectorAll('.jc-card.hit').forEach(function(c){c.classList.remove('hit')});o.textContent=''}
 function go(){var v=i.value.replace(/[\\s　]/g,'');if(!v){reset();return}if(!D){fetch('/jichitai/munis.json').then(function(r){return r.json()}).then(function(j){D=j;go()});return}
 var h=[];Object.keys(D).forEach(function(pf){var w=v.indexOf(pf)===0?v.slice(pf.length):v;if(!w)return;D[pf].split(',').forEach(function(n){if(w===n||w.indexOf(n)===0||(w.length>=2&&n.indexOf(w)===0))h.push([pf,n])})});
 var ex=h.filter(function(x){return x[1]===v||x[0]+x[1]===v});if(ex.length===1)h=ex;
@@ -169,7 +173,7 @@ def render(ctx):
     slug = ctx.get("pref_slug", {})
     JOTO = {}
     try:
-        for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "joto.json"), encoding="utf-8"))["centers"]:
+        for x in ([] if paused.is_paused("/joto/") else json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "joto.json"), encoding="utf-8"))["centers"]):
             JOTO[(x["pref"], x.get("city") or "")] = x
     except Exception:
         pass
@@ -212,35 +216,46 @@ def render(ctx):
     ld = '<script type="application/ld+json">\n' + json.dumps([
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "ペットのくらし窓口", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": "迷子・登録・飼えなくなったとき", "item": url}]},
+        {"@type": "ListItem", "position": 2, "name": "迷子・飼えなくなったとき", "item": url}]},
       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}],
       ensure_ascii=False, indent=1) + "\n</script>"
+    register_entry = """<div class="jc-enb"><h3>犬の登録・予防注射</h3><p>市区町村と迎えた日で、期限と窓口が出ます。</p>
+        <div class="jc-pick">
+          <a class="jc-pk u" href="/jichitai/touroku/"><b>登録・予防注射の期限と窓口</b><span>市区町村・迎え方を選ぶ。いつまでに・どこで・いくら</span></a>
+        </div></div>""" if not paused.is_paused("/jichitai/touroku/") else ""
     return ctx["head"](TITLE, DESC, url, ld).replace("</head>", CSS + "</head>", 1) + f"""
 <main>
 <section class="area-hero">
   <div class="wrap">
-    <nav class="crumb" aria-label="パンくずリスト"><a href="/">ペットのくらし窓口</a> › 迷子・登録・飼えなくなったとき</nav>
-    <h1>迷子・犬の登録・飼えなくなったとき</h1>
-  </div>
-</section>
-<section style="padding-top:8px">
-  <div class="wrap">
-    <h2 class="jc-pq">いま、どれで困っていますか？</h2>
-    <div class="jc-pick">
-      <a class="jc-pk u" href="/jichitai/maigo/"><b>うちの子が迷子になった</b><span>今日やることを順番に。届け出先・チラシ作りも</span></a>
-      <a class="jc-pk" href="/jichitai/maigo/#found"><b>迷子の子を見つけた・保護した</b><span>どこに届けるか</span></a>
-      <a class="jc-pk" href="/jichitai/touroku/"><b>犬を迎えた（登録・予防注射）</b><span>いつまでに・どこで・いくら</span></a>
-      <a class="jc-pk" href="/jichitai/tebanasu/"><b>飼い続けるのが難しくなった</b><span>手放す前にできること</span></a>
-    </div>
+    <nav class="crumb" aria-label="パンくずリスト"><a href="/">ペットのくらし窓口</a> › 迷子・飼えなくなったとき</nav>
+    <h1>迷子・飼えなくなったとき</h1>
   </div>
 </section>
 <section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="jc-pq">目的を選んでください。それぞれ、地域と条件を選んで探せます</h2>
+    <div class="jc-ent">
+      <div class="jc-enb"><h3>迷子</h3><p>いなくなった市区町村を入れると、届け先と今日やることが出ます。</p>
+        <div class="jc-pick">
+          <a class="jc-pk u" href="/jichitai/maigo/"><b>迷子を探す・届け出る</b><span>市区町村・状況を選ぶ。届け先・チラシ</span></a>
+          <a class="jc-pk" href="/jichitai/maigo/#pro"><b>ペット探偵を探す</b><span>民間の捜索サービスと料金を比較</span></a>
+          <a class="jc-pk" href="/jichitai/maigo/#found"><b>迷子の子を見つけた・保護した</b><span>どこに届けるか</span></a>
+        </div></div>
+{register_entry}
+      <div class="jc-enb"><h3>飼い続けるのが難しいとき</h3>
+        <div class="jc-pick">
+          <a class="jc-pk" href="/jichitai/tebanasu/"><b>手放す前にできること</b><span>相談先と、引き取りの前に考えること</span></a>
+        </div></div>
+    </div>
+  </div>
+</section>
+<section style="padding-top:8px">
   <div class="wrap jc-hub">
-    <div class="sh"><h2>動物愛護センター・保健所をさがす</h2></div>
+    <div class="sh"><h2>自治体の窓口一覧</h2></div>
     <div class="emg">
+      <div class="f"><label for="hospPref">都道府県</label><select id="hospPref">{ctx["emg_opts"]}</select><p class="jc-hint">都道府県を選ぶか、市区町村を入れると、その地域の窓口が出ます。<button type="button" id="jcAll">全国の一覧を見る</button></p></div>
       <div class="jc-q1"><label for="jcQ"><i class="jc-ic i-pin"></i>市区町村から、受け持ちのセンター・保健所をさがす</label><input id="jcQ" type="text" placeholder="市区町村（例：佐倉市）" autocomplete="address-level2"><p id="jcA" class="jc-ans" aria-live="polite"></p></div>
-      <div class="f"><label for="hospPref">都道府県</label><select id="hospPref">{ctx["emg_opts"]}</select><p class="jc-hint">市区町村を入れるか、都道府県を選ぶと、その地域の窓口が出ます。<button type="button" id="jcAll">全国の一覧を見る</button></p></div>
       {body}
       <div class="emg-tips"><h4>窓口ごとに受け付けていること</h4>
       <div class="tbl"><table><thead><tr><th>窓口</th><th>おもに受け付けていること</th></tr></thead><tbody>{roles}</tbody></table></div>
@@ -251,6 +266,7 @@ def render(ctx):
     </div>
   </div>
 </section>
+
 <section style="padding-top:0">
   <div class="wrap">
     <div class="sh"><h2>保護された子のお迎えや、通院の移動に</h2><p>動物愛護センターや動物病院への移動は、ペットタクシーを予約できます。当日の依頼もできます。</p></div>

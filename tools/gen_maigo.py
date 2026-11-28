@@ -7,6 +7,9 @@
 # 自治体の情報は根拠として使い、ページの中心は「次に何をするか」と、くらべて決めるための材料にする。
 # 動き：/jichitai/jc.js（元は tools/jichitai.js）、データ：/jichitai/data.json（このファイルが作る）。電話番号は載せない。
 import json, os, re
+from facility_review_links import link as review_link
+import maigo_flags as _mf
+import paused
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT0 = os.path.dirname(HERE)
@@ -49,8 +52,25 @@ def detectives():
         ex = [x for x in ex if len(x) <= 50 and "記載なし" not in x and "預かる" not in x]
         if ex: txt += "。" + "。".join(dict.fromkeys(ex))
         ar = _areas(d)
-        out.append({"name": d["name"], "url": d.get("price_url") or d.get("url"), "areas": ar, "plan": txt,
-                    "animals": "" if "明記なし" in d.get("animals", "") else d.get("animals", ""), "near": d.get("near") or [], "pref_url": d.get("pref_url") or "", "near_note": d.get("near_note") or "", "area_text": "全国" if ar == ["全国"] else (d.get("area") if d.get("area") not in (None, "", "記載なし") else d.get("base", ""))})
+        _fl = []
+        if ar == ["全国"]: _fl.append("z")
+        if "円" in txt: _fl.append("p")
+        _an = d.get("animals", "")  # 公式に動物の種類が書いてあるものだけ。書いていない会社は「犬」「猫」「鳥など」のどれにも入れない
+        if "受けていない" in _an: _an = _an.split("（")[0]  # 「猫だけ（犬・亀・鳥は受けていない）」の括弧内は対象外の記載
+        if not _an or "明記なし" in _an: _fl.append("un")  # 動物の種類の記載がない
+        else:
+            if "犬" in _an: _fl.append("dg")
+            if "猫" in _an: _fl.append("ct")
+            if any(x in _an for x in ("鳥", "爬虫", "小動物", "うさぎ", "ハムスター")): _fl.append("ex")
+        if _mf.has_cancel(d): _fl.append("cx")      # キャンセル料が公式に書いてある
+        if _mf.has_separate_fee(d): _fl.append("ef")                          # 追加費用（出張費・経費など）が書いてある（「追加費用なし」ではない）
+        _fl += _mf.method_keys(d)
+        comparison = d.get("comparison") or {}
+        if all(comparison.get(key) for key in ("arrival", "src", "checked")):
+            _fl.append("eta")
+        methods = "・".join(d.get("methods") or []) if d.get("src") else ""
+        out.append({"name": d["name"], "url": d.get("price_url") or d.get("url"), "areas": ar, "plan": txt, "methods": methods, "comparison": comparison, "flags": " ".join(_fl),
+                    "review_html": review_link("detective", d, "jc-src", scope="company"), "animals": "" if "明記なし" in d.get("animals", "") else d.get("animals", ""), "near": d.get("near") or [], "pref_url": d.get("pref_url") or "", "near_note": d.get("near_note") or "", "area_text": "全国" if ar == ["全国"] else (d.get("area") if d.get("area") not in (None, "", "記載なし") else d.get("base", ""))})
     return out
 
 # 警察の遺失届（警察庁「落とし物の届出・検索」2026-11-17 時点：46道府県は警察庁の共通のオンラインの受付、東京都は警視庁の受付）
@@ -95,7 +115,7 @@ def data(ROOT, pref_slug):
                  "r": f"/rojin-home/{sl}/" if has("rojin-home", sl) else "",
                  "o": f"/pet-hotel/{sl}/" if has("pet-hotel", sl) else "",
                  "t": f"/pet-sitter/{sl}/" if has("pet-sitter", sl) else "",
-                 "j": f"/joto/{sl}/" if has("joto", sl) else "",
+                 "j": f"/joto/{sl}/" if not paused.is_paused("/joto/") and has("joto", sl) else "",
                  "sg": f"/sougi/{sl}/" if has("sougi", sl) else "/sougi/"}
     M = []
     for m in MUNIS:
@@ -113,18 +133,33 @@ def data(ROOT, pref_slug):
         x = {"areas": d["areas"], "near": d["near"]}
         if d["pref_url"]: x["u"] = {pf: d["pref_url"].format(slug=sl) for pf, sl in pref_slug.items()}  # 県ごとのページがある会社
         D.append(x)
-    return {"c": C, "p": P, "m": M, "d": D}
+    # City-specific overrides only where the municipality and receiving agency agree.
+    L = {"千葉県佐倉市": {
+        "center": ["千葉県動物愛護センター本所", "https://www.pref.chiba.lg.jp/aigo/sagashimasyou.html",
+                   "https://www.pref.chiba.lg.jp/aigo/pets/animal-info.html"],
+        "city": ["佐倉市 生活環境課", "https://www.city.sakura.lg.jp/soshiki/seikatsukankyoka/146/3573.html"],
+        "police": ["佐倉警察署・最寄りの交番", "https://www.police.pref.chiba.jp/kaikeika/window_lost.html"],
+        "hogo": "県の本所に収容された犬・猫と、個人が保護した動物は別の欄に掲載されます。収容情報は原則翌日更新（土日祝日・年末年始を除く）。掲載を待たず、センターに問い合わせてください。",
+        "return": "県の本所に収容された場合：返還手数料1頭3,890円と飼養管理費1日600円。登録番号が分かるもの・本人確認書類・リードやケージを用意します。",
+    }}
+    return {"c": C, "p": P, "m": M, "d": D, "l": L}
 
 
 # ---------- 見た目（共通のカード .cs は cardskin.py。ここは手順の線・チェック・チラシ） ----------
-CSS = ("<style>"
+FORM_JS = '''<script>(function(){var b=document.getElementById('jcGo');if(!b)return;var g=[].slice.call(document.querySelectorAll('.jcf [data-nb]'));
+function set(x){g.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});var n=document.getElementById('jcNone');if(n)n.setAttribute('aria-pressed',x?'false':'true');var v=document.querySelector('.jc-vs');if(v&&x&&x.getAttribute('data-vs')){[].forEach.call(v.children,function(c,k){c.style.display=(String(k)===x.getAttribute('data-vs'))?'':'none'})}else if(v){[].forEach.call(v.children,function(c){c.style.display=''})}}
+g.forEach(function(x){x.addEventListener('click',function(e){var on=x.getAttribute('aria-pressed')==='true';if(x.tagName==='A')e.preventDefault();set(on?null:x)})});var n=document.getElementById('jcNone');if(n)n.onclick=function(){set(null)};
+b.onclick=function(){var x=g.filter(function(y){return y.getAttribute('aria-pressed')==='true'})[0];var t=document.getElementById(x?(x.getAttribute('data-to')||'jcR'):(b.getAttribute('data-def')||'jcR'));if(t){if(t.tagName==='DETAILS')t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'});try{t.focus({preventScroll:true})}catch(e){}}}})();</script>'''
+CSS = ("<style>.jcf{background:#fff;border:1px solid #efe0d3;border-radius:18px;padding:14px 14px 12px;box-shadow:0 2px 12px rgba(0,0,0,.05);margin:4px 0 14px}.jcf-r{padding:8px 0;border-top:1px solid #f5ebe2}.jcf-r:first-child{border-top:0;padding-top:0}.jcf-l{display:block;font-weight:800;font-size:.95rem;margin:0 0 6px;color:#2b2622}.jcf .jc-q1{border:0;padding:0;margin:0;background:none}.jcf-need{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jc-nb{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #e3d3c6;background:#fff;border-radius:12px;padding:10px 8px;font-size:.92rem;font-weight:700;line-height:1.35;color:#3c2f26;text-decoration:none;cursor:pointer;min-height:48px;font-family:inherit}.jc-nb[aria-pressed=true]{background:#e8590c;border-color:#e8590c;color:#fff}.jcf-det{border-top:1px solid #f5ebe2;padding-top:8px;margin-top:2px}.jcf-det>summary{cursor:pointer;font-weight:800;padding:6px 0}.jcf-go{display:block;width:100%;margin:10px 0 2px;border:0;border-radius:999px;background:#2b2622;color:#fff;font-weight:800;font-size:1rem;padding:13px;cursor:pointer;font-family:inherit}.jcf .jc-ff{margin:0}.jcf select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d9c9bb;border-radius:12px;font-size:1rem;background:#fff;margin:0 0 8px;font-family:inherit}"
+ ".jc-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 8px}.jc-actions a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:8px 5px;text-align:center;border:1px solid #d9c9bb;border-radius:12px;color:#2b2622;background:#fff;text-decoration:none;line-height:1.3;overflow-wrap:anywhere}.jc-actions a.jc-primary{background:#a9390b;color:#fff;border-color:#a9390b}.jc-actions b{font-size:clamp(.8rem,3.4vw,1rem)}.jc-actions small{font-size:.72rem;margin-top:4px}.jc-short{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin-bottom:10px}.jc-short a{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}.jc-panel,#pro,#found,#jcFly{scroll-margin-top:90px}.jc-panel{margin-bottom:16px}.jc-panel h2{font-size:1.15rem;margin:0 0 7px}.jc-intro{font-size:.88rem;margin:0 0 7px;color:#4a3d34}.jc-local h3{font-size:.97rem;margin:10px 0 4px}.jc-local ul{margin:4px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.jc-local a{display:flex;align-items:center;min-height:44px;line-height:1.35;padding:6px 8px;border:1px solid #e5d5c8;border-radius:8px;font-size:.85rem;overflow-wrap:anywhere}.jc-local small{display:block;margin-top:6px}.jc-an-label{font-size:.85rem;margin:10px 0 0}.jc-an-label+.jc-an{margin-top:4px}@media(max-width:639px){.jc-maigo-hero{padding-top:10px;padding-bottom:10px}.jc-maigo-hero .crumb{margin-top:0;margin-bottom:4px}.jc-maigo-hero h1{margin:3px 0 6px}.jc-panel{margin-bottom:12px}.jc-short{margin-bottom:4px}}@media(min-width:640px){.jc-actions a{min-height:72px;padding:10px}.jc-actions small{font-size:.85rem}.jc-local ul{grid-template-columns:repeat(3,minmax(0,1fr))}}"
  ".jc-3{list-style:none;margin:4px 0 10px;padding:12px 14px;background:#fff;border:1px solid #efe0d3;border-radius:16px;display:grid;gap:8px}"
  ".jc-3 li{display:flex;gap:10px;align-items:center;font-size:1rem;line-height:1.45;font-weight:700;color:#2b2622}"
  ".jc-3 i{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#c2410c;color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}"
  ".jc-3 small{display:block;font-weight:400;font-size:.82rem;color:#5a4a3f}"
  ".jc-q1{background:#fff;border:2px solid #c2410c;border-radius:16px;padding:12px 14px;margin:6px 0 12px}"
  ".jc-q1 label{display:block;font-weight:800;margin:0 0 6px}.jc-q1 input[type=text]{width:100%;box-sizing:border-box;padding:12px;border:1px solid #e5d5c8;border-radius:10px;font-size:1rem}"
- ".jc-sg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.jc-sg:empty{display:none}.jc-sg button{padding:8px 12px;border:1px solid #c2410c;border-radius:999px;background:#fff;color:#c2410c;font-weight:700;font-size:.9rem}"
+ ".jc-sgl{flex:0 0 100%;font-size:.8rem;font-weight:800;color:#5a4a3f;margin-top:4px}"
+ ".jc-det{margin:10px 0 0}.jc-det>summary{cursor:pointer;font-weight:800;padding:10px 12px;border:1px solid #d9c9bb;border-radius:12px;background:#fff7f0}.jc-det[open]>summary{margin-bottom:6px}.jc-sg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.jc-sg:empty{display:none}.jc-sg button{padding:8px 12px;border:1px solid #c2410c;border-radius:999px;background:#fff;color:#c2410c;font-weight:700;font-size:.9rem}.jc-sg button[aria-pressed=true]{background:#c2410c;color:#fff;border-color:#c2410c}.jc-sg button[aria-pressed=true]::before{content:\"✓ \"}"
  ".jc-an{display:flex;gap:8px;margin:10px 0 0}.jc-an button{flex:1;padding:10px;border:1px solid #d9c9bb;border-radius:12px;background:#fff;font-weight:800;font-size:.95rem;color:#2b2622}.jc-an button[aria-pressed=true]{background:#2b2622;color:#fff;border-color:#2b2622}"
  ".jc-hd{font-size:.95rem;margin:10px 0 0;color:#2b2622}.jc-hd b{color:#c2410c}"
  ".jc-tl{list-style:none;margin:8px 0 0;padding:0;border-left:3px solid #f3d3bd;margin-left:9px}"
@@ -170,9 +205,11 @@ def _faq(e, faq):
     return "<dl>" + "".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in faq) + "</dl>"
 
 def _ask(kind, label, ph, animal=False):
-    an = ('<div class="jc-an" role="group" aria-label="どの子？"><button type="button" data-an="dog" aria-pressed="true">犬</button>'
+    an = ('<p class="jc-an-label" aria-hidden="true">さがしているのは？</p><div class="jc-an" role="group" aria-label="どの子？"><button type="button" data-an="dog" aria-pressed="true">犬</button>'
           '<button type="button" data-an="cat" aria-pressed="false">猫</button></div>') if animal else ""
-    return (f'<div class="jc-q1" data-jc="{kind}"><label for="jcQ">{label}</label>'
+    opts = "".join(f'<option>{p["pref"]}</option>' for p in J["prefs"])
+    return (f'<div class="jc-q1" data-jc="{kind}"><label for="jcP">都道府県</label>'
+            f'<select id="jcP"><option value="">すべての都道府県</option>{opts}</select><label for="jcQ">{label}</label>'
             f'<input id="jcQ" type="text" placeholder="{ph}" autocomplete="address-level2" enterkeyhint="search">'
             f'<div class="jc-sg" id="jcS" aria-live="polite"></div>{an}<p class="jc-hd" id="jcH" hidden></p></div>')
 
@@ -181,6 +218,10 @@ def _three(head, steps):
     li = "".join(f'<li><i>{n}</i><span>{t}<small>{s}</small></span></li>' for n, (t, s) in enumerate(steps, 1))
     return f'<ol class="jc-3" aria-label="{head}">{li}</ol>'
 
+def _official(links, title="公式の受付・連絡方法"):
+    return f'<details class="jc-cite"><summary>{title}</summary><div>{links}</div></details>' if links else ""
+
+
 def _li(slot, title, body, go="", a=""):
     aa = f' data-a="{a}"' if a else ""
     return (f'<li data-ck="{slot}"{aa}><label><input type="checkbox">{title}</label><p data-slot="{slot}-t">{body}</p>'
@@ -188,10 +229,24 @@ def _li(slot, title, body, go="", a=""):
 
 
 # ============ 迷子 ============
+MAIGO_CSS = """<style>
+.jc-route{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.6rem}
+.jc-route li{margin:0;padding:.8rem;border:1px solid #ead9cc;border-radius:10px;background:#fff}
+.jc-route h3{font-size:1rem;margin:0 0 .3rem}
+.jc-route p,.jc-cite p{margin:.2rem 0}
+.jc-cite{margin:.55rem 0;font-size:.9rem}
+.jc-cite summary{cursor:pointer;font-weight:700;padding:.35rem 0;color:#563f34}
+.jc-cite a,.jc-go .jc-cite a{background:none;border:0;border-radius:0;color:#804015;text-decoration:underline;display:inline-block;padding:.25rem;margin-right:.4rem;font-size:.9rem}
+.jc-cite a:focus-visible{outline:2px solid #a34316}
+.jc-template{margin:.8rem 0}
+.jc-template textarea{width:100%;box-sizing:border-box;margin:.4rem 0;padding:.6rem;border:1px solid #ae9384;border-radius:8px;resize:vertical;font:inherit;color:inherit;background:#fff}
+.jc-template button{border:1px solid #a34316;border-radius:8px;padding:.5rem .7rem;background:#fff;color:#6a351b;font:inherit;cursor:pointer}
+</style>"""
+
 MAIGO_FAQ = [
  ("迷子になった犬・猫は、どこに連絡すればいいですか？", "いなくなった場所の動物愛護センター・保健所（住んでいる所と違えば両方）、警察（遺失届。46道府県は警察庁の共通の受付からオンラインで、東京都は警視庁の受付から出せます）、市区町村、近くの動物病院です。このページで市区町村を入れると、その町の窓口が順番に出ます。"),
  ("保護された子は、何日待ってもらえますか？", "自治体ごとに違います。東京都は収容期限を7日間としています。日数がすぎると譲渡などに回ることがあるので、届け出はその日のうちに出し、問い合わせは7日以上あけないでください。"),
- ("ペット探偵に頼むと、いくらかかりますか？", "公式サイトに料金を出している会社では、1日8時間で1万円台後半から6万円台、3日間のまとめで9万円台から17万円台と、会社とやり方で大きく違います。見つかったときだけの成功報酬がある会社もあります。交通費・チラシ代・延長の料金が別のこともあるので、見積もりで総額を確かめてください。アニコム損保・ソニー損保のペット保険の契約者は、3日間の捜索と出張料が無料です。"),
+ ("ペット探偵に頼むと、いくらかかりますか？", "公式サイトに料金を出している会社では、1日8時間で1万円台後半から6万円台、3日間のまとめで9万円台から17万円台と、会社とやり方で大きく違います。見つかったときだけの成功報酬がある会社もあります。交通費・チラシ代・延長の料金が別のこともあるので、見積もりで総額を確かめてください。対象のペット保険に付帯する捜索を使う場合は、有料で依頼する前に契約内容と専用の申し込み方法を確かめてください。"),
  ("猫が外に出てしまいました。遠くまで行っていますか？", "室内飼いの猫は、家のまわりの狭くて暗い場所にじっと隠れていることが多いと、環境省は案内しています。まず家の中、次に物置・室外機の下・縁の下など、家の近くから順にさがしてください。"),
  ("迷子のチラシには何を書けばいいですか？", "全身と顔の写真、いなくなった日時と場所（丁目まで）、種類・毛色・大きさ・性別・年齢、首輪や目立つ特徴、見かけたときのお願い、連絡先です。このページのチラシ作りに入れると、そのまま印刷できます。入れた内容と写真はどこにも送られません。"),
  ("マイクロチップが入っていれば、連絡は来ますか？", "センター・保健所・警察が番号を読み取り、登録の連絡先に連絡します。引っ越しや電話番号の変更で登録が古いと届かないので、迷子に気づいたら登録の連絡先がいまの番号かを確かめてください。住所・連絡先の変更は無料です。"),
@@ -200,32 +255,74 @@ MAIGO_FAQ = [
 def maigo(ctx):
     e, SITE = ctx["e"], ctx["SITE"]
     url = f"{SITE}/jichitai/maigo/"
-    title = "ペットが迷子になったら：今日やること｜市区町村ごとの届け出先・さがし方・チラシ・ペット探偵の料金｜ペットのくらし窓口"
-    desc = "犬や猫が迷子になったら、いなくなった市区町村を入れるだけで、その町の動物愛護センター・保健所、警察のオンラインの遺失届、市役所、近くの動物病院と、今日・2日目・3日目・7日目にやることが順番に出ます。犬と猫のさがし方のちがい、印刷できる迷子チラシ、ペット探偵の料金のくらべも。"
-    dets = detectives()
+    title = "ペットが迷子になったら：今日やること｜市区町村ごとの届け出先・さがし方・チラシ｜ペットのくらし窓口"
+    desc = "犬や猫が迷子になったら、いなくなった市区町村を入れるだけで、その町の動物愛護センター・保健所、警察のオンラインの遺失届、市役所、近くの動物病院と、今日・2日目・3日目・7日目にやることが順番に出ます。犬と猫のさがし方のちがい、印刷できる迷子チラシと、ペット探偵を頼む前の判断ポイント。"
     wait = "".join(f'<tr><th>{e(a)}</th><td>{e(b)} <a class="jc-src" href="{e(u)}" target="_blank" rel="noopener">公式ページ ↗</a></td></tr>' for a, b, u in WAIT)
-    det_rows = "".join(
-        f'<tr><th><a href="{e(d.get("price_url") or d["url"])}" target="_blank" rel="noopener">{e(d["name"])}</a></th>'
-        f'<td>{e(d["plan"])}' + (f'<br><small>{e(d["animals"])}</small>' if d["animals"] else "") + '</td>'
-        f'<td>{e(d["area_text"])}' + (f'<br><small>{e(d["near_note"])}</small>' if d["near_note"] else "") + '</td></tr>' for d in dets)
-    det_tbl = (f'<div class="tbl"><table class="jc-cmp"><thead><tr><th>会社</th><th>料金と受ける動物</th><th>来てくれる地域</th></tr></thead><tbody>{det_rows}</tbody></table></div>'
-               f'<p class="jc-src">金額は税込（税別・税の記載がない会社は印つき）。各社の公式サイトの掲載情報をもとに、最低料金は「〜」で表示しています。順番に意味はありません。発見率など会社の発表の数字は、くらべ方がそろっていないので載せていません。</p>') if dets else ""
     ins = [i for i in PRIV.get("insurance", []) if not i.get("doubt")]
-    ins_html = "".join(f'<li><a href="{e(i["src"])}" target="_blank" rel="noopener">{e(i["name"])}</a>：{e(i.get("who", ""))}は、{e(i.get("free", ""))}が無料（{e(i.get("paid", ""))}）</li>' for i in ins)
+    def ins_row(i):
+        paid = f'（{e(i["paid"])}）' if i.get("paid") else ""
+        change = i.get("announced_change") or {}
+        if change.get("text") and change.get("src"):
+            benefit = f'捜索料と出張料が無料。{e(change["text"])}{paid} <a href="{e(change["src"])}">改定のお知らせ</a>'
+        else:
+            benefit = f'{e(i["free"])}が無料{paid}'
+        name = i["name"].split("の", 1)[0]
+        return f'<li><a href="{e(i["src"])}">{e(name)}</a>：{benefit}</li>'
+    ins_html = "".join(ins_row(i) for i in ins)
+    ins_box = ('<aside id="pro-insurance" class="emg-tips" aria-labelledby="pro-insurance-title">'
+               '<h3 id="pro-insurance-title">ペット保険に入っている方は、依頼前に確認</h3>'
+               '<p>アニコム損保・ソニー損保の対象契約なら、有料で頼む前に提携先のJLPRへ契約者であることと証券番号を伝えます。アニコム損保は、先に依頼してからの適用はできません。</p>'
+               f'<ul>{ins_html}</ul></aside>') if ins_html else ""
     boards = PRIV.get("boards", [])
     boards_go = "".join(f'<a class="l" href="{e(b["url"])}" target="_blank" rel="noopener">{e(re.sub(r"（.*?）", "", b["name"]))} ↗</a>' for b in boards)
     body = f"""
 <main>
-<section class="area-hero">
+<section class="area-hero jc-maigo-hero">
   <div class="wrap">
-    {_crumb(e, "迷子になったら")}
-    <h1>ペットが迷子になったら：今日やること</h1>
+    <nav class="crumb" aria-label="パンくずリスト"><a href="/">ペットのくらし窓口</a> › <a href="/guide/">ガイド</a> › 迷子になったら</nav>
+    <h1>ペットが迷子になったら</h1>
   </div>
 </section>
 <section style="padding-top:4px">
   <div class="wrap">
-    {_three("まず、この3つ", [("家のまわりを、近い所からさがす", "猫は家のすぐ近くに隠れていることが多い"), ("今日のうちに、センター・警察・市役所へ届け出る", "下に市区町村を入れると、その町の窓口が出ます"), ("チラシを作って、近所と動物病院に", "このページで作って印刷できます")])}
-    {_ask("maigo", "いなくなった場所の市区町村", "例：佐倉市・世田谷区", True)}
+    <div class="jcf">
+      <div class="jcf-r"><span class="jcf-l">どこで探しますか？</span>
+    {_ask("maigo", "いなくなった場所の市区町村", "例：佐倉市・世田谷区", True)}</div>
+      <div class="jcf-r"><span class="jcf-l">どんな状況ですか？</span>
+        <div class="jcf-need" role="group" aria-label="状況">
+          <a class="jc-nb" data-nb data-to="first" href="#first" aria-pressed="false">うちの子が迷子になった（今日やること）</a>
+          <a class="jc-nb" data-nb data-to="report" href="#report" aria-pressed="false">地域の届け先を調べる</a>
+          <a class="jc-nb" href="#pro">ペット探偵を頼むとき</a>
+          <a class="jc-nb" data-nb data-to="found" href="#found" aria-pressed="false">迷子の子を見つけた・保護した</a>
+        </div></div>
+      <button type="button" class="jcf-go" id="jcGo" data-def="report">この条件で探す</button>
+    </div>
+    <div class="jc-short"><a href="#jcFly">チラシを作る</a><a href="#found">迷子の子を保護した方へ</a></div>
+    <div class="jc-panel" id="first" tabindex="-1">
+      <h2>まず、この3つ</h2>
+    {_three("まず、この3つ", [("家のまわりを、近い所からさがす", "猫は家のすぐ近くに隠れていることが多い"), ("センター・警察・市役所に届ける", "市区町村を入れると窓口が出ます"), ("近所や動物病院にチラシを配る", "このページで作って印刷できます")])}
+    </div>
+    <div class="jc-panel" id="report" tabindex="-1">
+      <h2>地域の届け先を調べる</h2>
+      <p class="jc-intro" data-slot="intro-t">先に、いなくなった日時と場所、犬・猫の特徴、首輪、写真を確認してください。市区町村を選ぶと、担当の窓口がここに出ます。</p>
+      <div id="jcLocal" aria-live="polite" hidden></div>
+      <p><a href="#first">今日やること</a> ・ <a href="#jcFly">チラシを作る</a> ・ <a href="#pro">ペット探偵を頼むとき</a></p>
+      <details class="jc-template">
+        <summary>届け出に使う記入例をコピー</summary>
+        <p>写真を添えて各窓口に伝えてください。このサイトから提出はされません。</p>
+        <label for="jcReportText">記入例</label>
+        <textarea id="jcReportText" rows="8" readonly>種別：犬・猫
+いなくなった日時：
+いなくなった場所：
+特徴（毛色・模様・大きさ・性別）：
+首輪・迷子札：
+マイクロチップの有無：
+連絡先（窓口にのみ伝える）：</textarea>
+        <button id="jcReportCopy" type="button">記入例をコピー</button>
+        <span id="jcReportStatus" role="status"></span>
+      </details>
+    </div>
+    <h2>捜索と届け出のチェックリスト</h2>
     <div id="jcR" class="jc-dog">
     <ol class="jc-tl">
       <li><span class="jc-when">いなくなってすぐ</span><h3>家のまわりから、順番にさがす</h3>
@@ -234,14 +331,14 @@ def maigo(ctx):
           <li data-ck="near" data-a="cat"><label><input type="checkbox">まず家の中、次に家のまわりの狭くて暗い場所</label><p>室内飼いの猫は、こわくて動けず、家のすぐ近くでじっとしていることが多いです。押し入れ・家具のすき間・洗濯機の裏、外なら物置・エアコンの室外機の下・植え込み・縁の下・車の下。静かになる夜や早朝に、懐中電灯で目の光をさがし、小さな声で呼びます。</p></li>
           <li data-ck="photo"><label><input type="checkbox">写真を2〜3枚えらび、家族で手分けする</label><p>全身・顔・模様が分かる写真を。届け出とチラシに使います。だれか1人は家に残ります（自分で帰ってくることがあります）。</p></li>
         </ul></li>
-      <li><span class="jc-when">今日のうちに</span><h3>5か所に届け出る</h3>
-        <p class="jc-src">見つけた人がどこに届けるかは分かりません。センター・警察・市役所の全部に出しておくのが、いちばんの近道です。</p>
+      <li><span class="jc-when">今日のうちに</span><h3>届け出と連絡をする</h3>
+        <p class="jc-src">見つけた人がどこに届けるかは分かりません。センター・警察・市区町村にそれぞれ確認してください。</p>
         <ul class="jc-ck">
-          {_li("center", "動物愛護センター・保健所に迷子の届け出", "いま保護されていないかも、その場で聞けます。住んでいる所といなくなった所が違う市なら、両方に。", '<a href="#jcQ">市区町村を入れると窓口が出ます</a>')}
-          {_li("police", "警察に遺失届を出す", "犬・猫は、法律では「落とし物」として警察に届けられることがあります。46道府県は警察庁の共通の受付から、東京都は警視庁の受付から、オンラインで出せます。", f'<a href="{NPA_ONLINE}" target="_blank" rel="noopener">遺失届をオンラインで出す ↗</a><a class="l" href="{POLICE["東京都"]}" target="_blank" rel="noopener">東京都はこちら ↗</a>')}
-          {_li("city", "市区町村に知らせ、清掃の担当にも確かめる", "道路で亡くなった犬・猫は、市区町村の清掃の担当が引き取っています。つらい確認ですが、首輪の色などを伝えておくと、もしものときに連絡をもらえることがあります。", "")}
-          {_li("vet", "近くの動物病院に知らせる", "けがをした子が運ばれたり、見つけた人がまず動物病院に連れていったりします。チラシを貼らせてもらえることも。", '<a href="/hospital/">近くの動物病院をさがす</a>')}
-          {_li("chip", "マイクロチップの登録の連絡先を確かめる", "保護されると、センターや警察がチップの番号から登録の連絡先に連絡します。引っ越しや電話番号の変更をしていないかを確かめ、古ければ変えます（住所・連絡先の変更は無料）。", f'<a href="{CHIP}" target="_blank" rel="noopener">マイクロチップの登録を確かめる ↗</a>')}
+          {_li("center", "動物愛護センター・保健所に迷子を知らせる", "迷子登録と、すでに似た犬・猫が保護されていないかを確認します。失踪場所と自宅の担当が違うときは、両方に連絡してください。", '<a href="#report">地域の担当窓口を見る</a>')}
+          {_li("police", "警察に遺失届を出す", "いなくなった日時と場所、首輪などの特徴を伝えます。急ぐときは、オンラインの処理を待たず警察署・交番に相談してください。", _official(f'<a href="{NPA_ONLINE}" target="_blank" rel="noopener">警察のオンライン受付 ↗</a><a href="{POLICE["東京都"]}" target="_blank" rel="noopener">東京都の受付 ↗</a>'))}
+          {_li("city", "市区町村に保護・目撃情報を確認する", "環境・動物担当に保護や目撃の情報が入っていないかを確認します。道路で動物が見つかった場合の問い合わせ先は自治体に確認してください。", '<a href="#report">地域の担当窓口を見る</a>')}
+          {_li("vet", "近くの動物病院に知らせる", "保護した人が動物病院に連れて行くこともあります。写真を添え、特徴を伝えられるか、チラシを掲示できるかを相談します。", '<a href="/hospital/">近くの動物病院をさがす</a>')}
+          {_li("chip", "マイクロチップの登録の連絡先を確かめる", "登録した連絡先が古いままだと、保護されても連絡が届かないことがあります。登録証明書の番号を手元に用意します。", '<a href="/guide/microchip/">登録内容の確認・変更方法を見る</a>')}
         </ul></li>
       <li><span class="jc-when">今日のうちに</span><h3>迷子チラシを作って、近所に配る</h3>
         <ul class="jc-ck"><li data-ck="flyer"><label><input type="checkbox">チラシを作って、近所と動物病院・お店に</label>
@@ -260,13 +357,13 @@ def maigo(ctx):
           </div></details></li></ul></li>
       <li><span class="jc-when">2日目から毎日</span><h3>保護された子の情報を毎日見て、少しでも似ていたら問い合わせる</h3>
         <ul class="jc-ck">
-          {_li("hogo", "センター・保健所の保護情報を見る", "写真の毛色や年齢は見た目からの目安です。少しでも似ていたら、問い合わせてください。となりの市や県の情報も。", f'<a href="{ENV_LINK}" target="_blank" rel="noopener">全国の自治体の保護情報 ↗</a>')}
-          {_li("lost", "警察の落とし物の情報も見る", "遺失届と同じ受付で、届けられた落とし物を検索できます。", f'<a href="{NPA_PAGE}" target="_blank" rel="noopener">落とし物をさがす ↗</a>')}
-          <li data-ck="net"><label><input type="checkbox">迷子の掲示板・地域のSNSに、チラシと同じ内容を出す</label><p>無料で迷子・保護・目撃の情報を出し合える掲示板があります。自宅の住所や個人の電話番号は書かないほうが安心です。保護された子の情報を伝えるときは、画像を転載せず、そのページのURLを伝えます。</p><div class="jc-go">{boards_go}</div></li>
+          {_li("hogo", "センター・保健所の保護情報を見る", "写真の毛色や年齢は見た目からの目安です。少しでも似ていたら、問い合わせてください。となりの市や県の情報も。", _official(f'<a href="{ENV_LINK}" target="_blank" rel="noopener">全国の自治体の保護情報 ↗</a>', "最新の保護情報・出典"))}
+          {_li("lost", "警察の落とし物の情報も見る", "遺失届と同じ受付で、届けられた落とし物を検索できます。", _official(f'<a href="{NPA_PAGE}" target="_blank" rel="noopener">警察の落とし物検索 ↗</a>', "警察の検索窓口"))}
+          <li data-ck="net"><label><input type="checkbox">迷子の掲示板・地域のSNSに、チラシと同じ内容を出す</label><p>無料で迷子・保護・目撃の情報を出し合える掲示板があります。自宅の住所や個人の電話番号は書かないほうが安心です。保護された子の情報を伝えるときは、画像を転載せず、そのページのURLを伝えます。</p><div class="jc-go">{_official(boards_go, "外部の迷子掲示板に投稿する")}</div></li>
         </ul></li>
       <li><span class="jc-when">3日目</span><h3>見つからなければ、プロの捜索も考える</h3>
         <ul class="jc-ck">{_li("pro", "ペット探偵（迷子捜索の会社）に相談する", "捕獲器やカメラでの見張り、チラシの配り方など、家族だけでは難しいことを頼めます。料金は1日8時間で1万円台後半から6万円台、3日間のまとめで9万円台から17万円台と大きく違い、見つかったときだけの成功報酬（5万円・10万円）がある会社もあるので、交通費・チラシ代・延長をふくめた総額で見くらべます。", '<a class="l" href="#pro">料金をくらべる</a>')}
-          <li data-ck="ins"><label><input type="checkbox">ペット保険の契約を見直す</label><p>アニコム損保・ソニー損保のペット保険の契約者は、3日間の捜索と出張料が無料です（4日目からは自己負担）。ほかの保険も、証券やマイページで確かめてください。</p></li></ul></li>
+          <li data-ck="ins"><label><input type="checkbox">依頼する前に、ペット保険を確かめる</label><p>先に有料で頼むと保険の付帯サービスを使えないことがあります。<a href="#pro-insurance">保険ごとの使い方</a>を確認してください。</p></li></ul></li>
       <li><span class="jc-when">7日目</span><h3>問い合わせを続け、さがす範囲を広げる</h3>
         <ul class="jc-ck"><li data-ck="wide"><label><input type="checkbox">となりの市・県の窓口と警察にも届け出る</label><p>東京都は収容期限を7日間としています。問い合わせは7日以上あけず、届け出の内容が古くなっていないかも確かめます。チラシは雨でにじんだら貼りなおします。</p></li></ul></li>
       <li><span class="jc-when">見つかったら</span><h3>迎えに行き、出した届け出を取り下げる</h3>
@@ -280,14 +377,14 @@ def maigo(ctx):
     <div class="sh"><h2>保護された子は、何日待ってもらえる？町によってちがいます</h2></div>
     <p>待ってもらえる日数、迎えるときの費用、猫を収容するかどうかは、自治体ごとにかなり違います。届け出をその日のうちに出し、毎日問い合わせる理由はここにあります。</p>
     <div class="tbl"><table class="jc-cmp"><tbody>{wait}</tbody></table></div>
-    <div class="sh" id="pro"><h2>ペット探偵の料金は、1日8時間で1万円台後半から。成功報酬と交通費をふくめた総額で見くらべる</h2></div>
-    <p>迷子の捜索をしている会社は、料金のしくみ（1日ごと・数日のまとめ）も、交通費やチラシ代が入っているかも違います。いなくなった市区町村を上で入れると、その地域に来てくれる会社だけが先に出ます。</p>
-    <div id="jcPro">{det_tbl}</div>
-    {f'<h3>ペット保険の契約者が使える捜索</h3><ul>{ins_html}</ul>' if ins_html else ""}
+    <div class="sh" id="pro" tabindex="-1"><h2>ペット探偵を頼むとき</h2></div>
+    <p>近所を探しても手がかりがない、捕獲器や夜間の見張りが必要なときは、捜索会社に相談できます。依頼を決める前に、実際に来られる時間と、交通費などを含む総額を確かめます。</p>
+    {ins_box}
+    <p><a class="btn" data-go-detective href="/pet-detective/">ペット探偵を探す・比較する</a></p>
     <div class="sh"><h2>犬と猫で、さがし方がちがう</h2></div>
     <div class="jc-vs"><div><h4>犬</h4><ul><li>いなくなった場所から円をえがくように広げる</li><li>散歩道・公園・駅まで</li><li>大型犬は1日に何十kmも動くことがある</li><li>首輪や鑑札があれば、警察に届けられることもある</li></ul></div>
     <div><h4>猫</h4><ul><li>まず家の中を、もう一度</li><li>家の近くの狭くて暗い場所</li><li>夜や早朝に、小さな声で</li><li>猫を収容しない自治体もある</li></ul></div></div>
-    <div class="sh" id="found"><h2>迷子の犬・猫を見つけた・保護した方へ</h2></div>
+    <div class="sh" id="found" tabindex="-1"><h2>迷子の犬・猫を見つけた・保護した方へ</h2></div>
     <p>首輪や鑑札がある子は、飼い主がさがしているはずです。見つけた場所の警察に届けるか、動物愛護センター・保健所に連絡します。上で見つけた場所の市区町村を入れると、その町の窓口が出ます。けがをしているときは、近くの動物病院へ。くわしい流れは<a href="/guide/found-pet/">迷子の犬・猫を保護したら</a>に。</p>
     <div class="emg-tips"><h4>よくある質問</h4>{_faq(e, MAIGO_FAQ)}</div>
   </div>
@@ -296,13 +393,13 @@ def maigo(ctx):
   <div class="wrap">
     <div class="sh"><h2>保護された子のお迎えや、動物病院への移動に</h2><p>動物愛護センターや動物病院への移動は、ケージごと乗れるペットタクシーも使えます。</p></div>
     <ul class="other"><li><a href="/guide/lost-cat/">迷子の猫のさがし方</a></li><li><a href="/guide/lost-dog/">迷子の犬のさがし方</a></li><li><a href="/guide/lost-flyer/">迷子のチラシの書き方</a></li><li><a href="/guide/microchip/">マイクロチップの登録を確かめる・変更する</a></li></ul>
-    <p class="emg-note">窓口は環境省の地方自治体連絡先一覧の受け持ちに合わせ、各自治体と警察庁・警視庁の公式ページの情報をもとに（{CHECKED}時点）。電話番号は各窓口のページでご確認ください。</p>
+    <p class="emg-note">窓口は環境省の地方自治体連絡先一覧の受け持ちに合わせ、各自治体と警察庁・警視庁の公式ページの情報をもとに（{CHECKED}時点）。届出はこのサイトから送信されません。最新の保護情報・受付状況は各窓口でご確認ください。</p>
   </div>
 </section>
 <div id="jcPrint" aria-hidden="true"></div>
 </main>
 """
-    return ctx["head"](title, desc, url, _ld(SITE, url, "迷子になったら", MAIGO_FAQ)).replace("</head>", CSS + "</head>", 1) + body + '<script src="/jichitai/jc.js" defer></script>\n' + ctx["foot_noband"]()
+    return ctx["head"](title, desc, url, _ld(SITE, url, "迷子になったら", MAIGO_FAQ)).replace("</head>", CSS + MAIGO_CSS + "</head>", 1) + body + '<script src="/jichitai/jc.js" defer></script>\n' + FORM_JS + ctx["foot_noband"]()
 
 
 # ============ 犬の登録 ============
@@ -331,13 +428,25 @@ def touroku(ctx):
 <section style="padding-top:4px">
   <div class="wrap">
     {_three("やることは3つ", [("30日以内に、市区町村で登録する", "一生に1回。主な市は3,000円"), ("毎年4〜6月に、狂犬病の予防注射", "動物病院か、市区町村の集合注射で"), ("もらった鑑札と注射済票を首輪につける", "迷子のとき、飼い主が分かります")])}
-    {_ask("touroku", "住んでいる市区町村", "例：佐倉市・世田谷区")}
-    <div class="jc-q1" style="border-width:1px"><div class="jc-ff" style="margin:0"><label>迎えた日<input id="jcD" type="date"></label><label>生まれた日（生後90日より前に迎えたときだけ）<input id="jcB" type="date"></label></div>
+    <div class="jcf">
+      <div class="jcf-r"><span class="jcf-l">どこで探しますか？</span>
+    {_ask("touroku", "住んでいる市区町村", "例：佐倉市・世田谷区")}</div>
+      <div class="jcf-r"><span class="jcf-l">どこから迎えましたか？</span>
+        <div class="jcf-need" role="group" aria-label="迎え方">
+          <button type="button" class="jc-nb" data-nb data-vs="0" data-to="jcVs" aria-pressed="false">ペットショップ・ブリーダー</button>
+          <button type="button" class="jc-nb" data-nb data-vs="1" data-to="jcVs" aria-pressed="false">保護犬・知人から</button>
+          <button type="button" class="jc-nb" id="jcNone" aria-pressed="true">指定なし</button>
+        </div></div>
+      <details class="jcf-det" id="jcDet"><summary>詳しい条件で絞り込む（期限を知りたいとき）</summary>
+      <div class="jc-q1" style="border-width:1px"><div class="jc-ff" style="margin:0"><label>迎えた日<input id="jcD" type="date"></label><label>生まれた日（生後90日より前に迎えたときだけ）<input id="jcB" type="date"></label></div>
       <p class="jc-due" id="jcDue" aria-live="polite"></p></div>
+      </details>
+      <button type="button" class="jcf-go" id="jcGo" data-def="jcR">この条件で探す</button>
+    </div>
     <div id="jcR">
     <ol class="jc-tl">
       <li><span class="jc-when">まず確かめる</span><h3>どこから迎えた？で、やることが変わる</h3>
-        <div class="jc-vs"><div><h4>ペットショップ・ブリーダー</h4><ul><li>マイクロチップが入っている（2022年6月から義務）</li><li>環境省の登録の飼い主の変更をする</li><li>市区町村が特例に参加していれば、窓口の登録はいらない</li></ul></div>
+        <div class="jc-vs" id="jcVs" tabindex="-1"><div><h4>ペットショップ・ブリーダー</h4><ul><li>マイクロチップが入っている（2022年6月から義務）</li><li>環境省の登録の飼い主の変更をする</li><li>市区町村が特例に参加していれば、窓口の登録はいらない</li></ul></div>
         <div><h4>保護犬・知人から</h4><ul><li>チップが入っていないこともある</li><li>前の飼い主の鑑札があれば、新しい市区町村に届け出</li><li>なければ市区町村の窓口で新しく登録</li></ul></div></div></li>
       <li><span class="jc-when">30日以内</span><h3>市区町村で登録して、鑑札をもらう</h3>
         <ul class="jc-ck">
@@ -367,7 +476,7 @@ def touroku(ctx):
 </section>
 </main>
 """
-    return ctx["head"](title, desc, url, _ld(SITE, url, "犬の登録と予防注射", TOUROKU_FAQ)).replace("</head>", CSS + "</head>", 1) + body + '<script src="/jichitai/jc.js" defer></script>\n' + ctx["foot_noband"]()
+    return ctx["head"](title, desc, url, _ld(SITE, url, "犬の登録と予防注射", TOUROKU_FAQ)).replace("</head>", CSS + "</head>", 1) + body + '<script src="/jichitai/jc.js" defer></script>\n' + FORM_JS + ctx["foot_noband"]()
 
 
 # ============ 飼えなくなったとき ============
@@ -400,7 +509,7 @@ def tebanasu(ctx):
       <div><h3>入院・出張・介護で、しばらく世話ができない</h3><p>手放さずに、その間だけ預けられます。家族や知人のほか、ペットホテル、家に来てくれるペットシッター。</p><div class="jc-go" data-slot="tmp"><a href="/pet-hotel/">ペットホテル</a><a class="l" href="/pet-sitter/">ペットシッター</a></div></div>
       <div><h3>年をとって、介護が難しくなった</h3><p>老犬ホーム・老猫ホームは、月ごとの預かりから終生の預かりまであります。費用は施設ごとにまったく違うので、見学して見くらべます。かかりつけの動物病院にも相談を。</p><div class="jc-go" data-slot="rojin"><a href="/rojin-home/">老犬ホーム・老猫ホーム</a><a class="l" href="/guide/rojin-home-cost/">費用のしくみ</a></div></div>
       <div><h3>ほえる・かむなど、困りごとがある</h3><p>手放す理由が行動なら、直せることがあります。動物病院か、ドッグトレーナーに相談します。</p><div class="jc-go"><a href="/dog-trainer/">ドッグトレーナー</a></div></div>
-      <div><h3>どうしても、新しい家族をさがすしかない</h3><p>まず家族・親せき・友人に。譲渡の活動をしている団体は、団体ごとに受ける条件があります。ネットの里親募集を使うときは、相手と会い、飼う環境を確かめてから。</p><div class="jc-go" data-slot="joto"><a href="/joto/">譲渡の窓口と団体</a></div></div>
+      <div><h3>どうしても、新しい家族をさがすしかない</h3><p>まず家族・親せき・友人に。譲渡の活動をしている団体は、団体ごとに受ける条件があります。ネットの里親募集を使うときは、相手と会い、飼う環境を確かめてから。</p>{'<div class="jc-go" data-slot="joto"><a href="/joto/">譲渡の窓口と団体</a></div>' if not paused.is_paused("/joto/") else ""}</div>
       <div><h3>それでも難しいとき：動物愛護センター・保健所に相談</h3><p>いきなり連れていくのではなく、まず相談から。引き取りは有料のことが多く、次のような理由では断られることがあります。</p><div class="jc-go" data-slot="center"></div></div>
     </div>
     </div>
@@ -423,7 +532,8 @@ def tebanasu(ctx):
     return ctx["head"](title, desc, url, _ld(SITE, url, "飼えなくなったとき", TEBANASU_FAQ)).replace("</head>", CSS + "</head>", 1) + body + '<script src="/jichitai/jc.js" defer></script>\n' + ctx["foot_noband"]()
 
 
-PAGES = {"maigo": maigo, "touroku": touroku, "tebanasu": tebanasu}
+PAGES = {k: f for k, f in (("maigo", maigo), ("touroku", touroku), ("tebanasu", tebanasu))
+         if not paused.is_paused(f"/jichitai/{k}/")}
 
 def urls(SITE):
     return [f"{SITE}/jichitai/{k}/" for k in PAGES]
