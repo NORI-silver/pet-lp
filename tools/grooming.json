@@ -15632,13 +15632,6 @@
    "shop": true,
    "facts": [
     {
-     "k": "対象の動物",
-     "v": "小型犬のみ",
-     "src": "https://www.dogsalon-purumo.com/about",
-     "by": "site",
-     "checked": "2026-11-26"
-    },
-    {
      "k": "営業・受付時間",
      "v": "営業時間|10:00~18:00 定休日 | 水曜日",
      "src": "https://www.dogsalon-purumo.com/",
@@ -15681,11 +15674,7 @@
      "checked": "2026-11-23"
     }
    ],
-   "checked": "2026-11-23",
-   "fit_status": {
-    "big": 2,
-    "pickup": 1
-   }
+   "checked": "2026-11-23"
   },
   {
    "id": "G018",
@@ -31545,6 +31534,104 @@
      "checked": "2026-11-23"
     }
    ]
+  },
+  {
+   "id": "GSk92e311",
+   "name": "トリミング・ルーム らむ&らにぃ",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "堺市東区",
+   "url": "http://ramandrany-sakai.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 10:00~18:00 定休日 日曜日",
+     "src": "http://ramandrany-sakai.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "定休日",
+     "v": "営業時間 10:00~18:00 定休日 日曜日",
+     "src": "http://ramandrany-sakai.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "駐車場",
+     "v": "店舗ななめ前の駐車場のコインパーキング1番・2番",
+     "src": "http://ramandrany-sakai.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "用意するもの",
+     "v": "たとえ生後5ヶ月未満に2回目の混合ワクチン接種を終えているワンちゃんであっても、当店ではボディのカットは生後半年以降からの受け付けとなっています。 / ただし、2回目の混合ワクチン接種を終えているワンちゃんに限られます。くわえて、接種義務のある狂犬病ワクチン注射を終えていることも必須です。",
+     "src": "http://ramandrany-sakai.com/trimming-begin",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "尚、送迎は無料で行っております。",
+     "src": "http://ramandrany-sakai.com/fee",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSk355b51",
+   "name": "Dog salon CHOCOLA",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "大阪市西淀川区",
+   "url": "https://www.dogsalonchocola.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間:10:00~17:00",
+     "src": "https://www.dogsalonchocola.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日:不定休",
+     "src": "https://www.dogsalonchocola.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場:専用駐車場はありません。",
+     "src": "https://www.dogsalonchocola.com/index.php?access",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "用意するもの",
+     "v": "4. 各種ワクチン未接種・予防をされていない場合",
+     "src": "https://www.dogsalonchocola.com/index.php?menu",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "お支払い",
+     "v": "支払い:現金",
+     "src": "https://www.dogsalonchocola.com/index.php?access",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-29"
   },
   {
    "id": "G003",
@@ -48711,6 +48798,41 @@
     }
    ],
    "checked": "2026-11-26"
+  },
+  {
+   "id": "GSke105f7",
+   "name": "ペットサロン ルンルン",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "高槻市",
+   "url": "https://www.minato.in/blog/post-1193/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間:午前10時〜13時 午後14時〜20時",
+     "src": "https://www.minato.in/map",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日:日曜日 祝日",
+     "src": "https://www.minato.in/map",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "駐車場",
+     "v": "当院には駐車場がありませんので、近隣のコインパーキングをご利用下さい。",
+     "src": "https://www.minato.in/map",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-29"
   },
   {
    "id": "G010",
@@ -66407,6 +66529,111 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "GSk6cdac4",
+   "name": "トリミングハウス わんすけ",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "豊中市",
+   "url": "http://wansuke.nobody.jp/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "送迎",
+     "v": "送迎される方には 200円キャシュバック",
+     "src": "http://wansuke.nobody.jp/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSk24ee91",
+   "name": "Dog salon Lotti",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "大阪狭山市",
+   "url": "https://www.dog-lotti.com/salon.html",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "送迎",
+     "v": "※送迎時も対応可",
+     "src": "https://www.dog-lotti.com/salon.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSk293b7b",
+   "name": "YUTAAKESA",
+   "prefs": [
+    "京都府"
+   ],
+   "city": "〒610-0315 京都府京田辺市",
+   "url": "https://www.az-vet.com/menu.php",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "「1年以内のワクチン証明書」と「狂犬病予防注射済証」をご提示いただいた方のみシャンプーコース、カットコースの金額より / あず動物病院で1年以内に接種されたワクチンの証明書をご提示頂いた方は",
+     "src": "https://www.az-vet.com/menu.php",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSk40ffb7",
+   "name": "honeydog",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "員弁郡",
+   "url": "https://honeydog6711.jimdofree.com/%EF%BD%86%EF%BD%81%EF%BD%8D%EF%BD%89%EF%BD%8C%EF%BD%99%E6%8E%B2%E7%A4%BA%E6%9D%BF/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "小型犬(1回)・・・・・2,200円",
+     "src": "https://honeydog6711.jimdofree.com/%E3%83%88%E3%83%AA%E3%83%9F%E3%83%B3%E3%82%B0%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/%E3%83%8F%E3%83%BC%E3%83%96%E3%83%91%E3%83%83%E3%82%AF/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSk5ef9bb",
+   "name": "SHIRO",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "貝塚市",
+   "url": "https://site-1960828-4869-8260.mystrikingly.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "●トリミングは2~3回のワクチン接種を終了した生後4ヶ月~10歳までのワンちゃんがご利用可能です。",
+     "src": "https://site-1960828-4869-8260.mystrikingly.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "id": "G021",
    "name": "出張トリミングサービス D&T",
    "prefs": [
@@ -70679,6 +70906,136 @@
    "shop": true,
    "facts": [],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "GSkeecb4e",
+   "name": "ハッピーフィールド",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "柏原市",
+   "url": "https://happy-field.crayonsite.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSk3e70d7",
+   "name": "Dog Salon K&F",
+   "prefs": [
+    "京都府"
+   ],
+   "city": "京都市山科区",
+   "url": "https://dog-link-kf.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSkad2f97",
+   "name": "犬の美容室ジョン",
+   "prefs": [
+    "滋賀県"
+   ],
+   "city": "草津市",
+   "url": "http://www.eonet.ne.jp/~john-jp/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSkbc6778",
+   "name": "棚からぼくもち",
+   "prefs": [
+    "京都府"
+   ],
+   "city": "城陽市",
+   "url": "https://joyo-enjoy.jp/shop_cop/4223-2/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSka19f49",
+   "name": "ペットプラザアドバンスモール松阪店",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "松阪市",
+   "url": "https://kohnanpet-k1-tk.salon-de-one.com/booking/trimming/petplaza324",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSk0887eb",
+   "name": "ドッグサロン はち",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "鈴鹿市",
+   "url": "https://www.dd-bliss.jp/blog/v/6602/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSk984efc",
+   "name": "LUXBE DOG 阿倍野ルシアス店",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "大阪市阿倍野区",
+   "url": "http://landb-holdings.co.jp/luxbe/shop/luxbe-dog-%E9%98%BF%E5%80%8D%E9%87%8E%E3%83%AB%E3%82%B7%E3%82%A2%E3%82%B9%E5%BA%97/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSk118290",
+   "name": "Healthcare Pet Salon EDEN",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "大阪市西区",
+   "url": "https://www.eden-petsalon.com/philosophy",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSkca0b4b",
+   "name": "ドッグサロン ワンミー",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "高石市",
+   "url": "https://motsunabe-kassan.my.canva.site/dog-salon-wan-me",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [],
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "GSk2a5015",
+   "name": "わんわんの美容室 Perro",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "門真市",
+   "url": "http://www.eonet.ne.jp/~perro2019/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [],
+   "checked": "2026-11-29"
   }
  ]
 }
