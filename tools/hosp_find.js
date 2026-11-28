@@ -68,10 +68,17 @@
       if (on[k] && b.classList.contains("hf-x")) b.parentNode.classList.add("open");
     });
     var sos = box.querySelector(".hf-sos"); if (sos) sos.hidden = need === "night";
-    box.querySelectorAll("button[data-need]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.need === need ? "true" : "false"); });
     box.querySelectorAll(".hf-det .hf-r").forEach(function(r){ r.hidden = ![].some.call(r.querySelectorAll("button[data-v]"), function(b){ return !b.hidden; }); });
     var n = Object.keys(on).filter(function(k){ return !box.querySelector('.hf-det button[data-v="' + k + '"]') ? false : true; }).length;
     detN.textContent = n ? n : "";
+    // どのボタンも「いま押したら出る院の数」を data-n に入れる（CSS が（N院）と見せる）。押したあとの「合う病院 N院」と同じ数（2026-11-29）
+    var lv = data && data.filter(function(r){ return !r.far; });
+    box.querySelectorAll("button[data-v],button[data-need]").forEach(function(b){
+      var k = b.dataset.v, o = Object.assign({}, on), d = k ? need : b.dataset.need;
+      if (k) o[k] ? delete o[k] : o[k] = 1;
+      else b.setAttribute("aria-pressed", d === need ? "true" : "false");
+      lv ? b.setAttribute("data-n", match(lv, Object.keys(o).concat((NEED[d] || []).filter(function(y){ return !o[y]; })), true)[0].length) : b.removeAttribute("data-n");
+    });
   }
   // カードのイメージ写真（無料の写真素材。本物の病院の写真ではないので「イメージ」と書き、alt は空）。となりが同じ写真にならないよう順番に回す
   // カードの写真（使ってよいと確かめた写真だけ。tools/cardphoto.py と同じ形）。ない病院は共通の枠（Nori 2026-11-16）
