@@ -1,0 +1,363 @@
+diff --git a/booking/Code.gs b/booking/Code.gs
+index ec9d640..72923db 100644
+--- a/booking/Code.gs
++++ b/booking/Code.gs
+@@ -667,6 +667,7 @@ function cancelAfterText_(pt) {
+   return '確定後の取り消しには「' + pt.name + '」のキャンセル規定' + (rule ? '（' + rule + '）' : '') + 'が適用され、キャンセル料がかかることがあります。キャンセル料のお支払いは、ペットタクシーへ直接です（当サイトのキャンセル料はありません）。';
+ }
+ 
++/*ROJIN_REVIEWS*/var ROJIN_REVIEW_PLACES = {};/*/ROJIN_REVIEWS*/
+ /*PUBLIC_PAUSE*/var PUBLIC_PAUSE = ["D5598693", "P066"];/*/PUBLIC_PAUSE*/
+ function publicPaused_(id) { return PUBLIC_PAUSE.indexOf(id) >= 0; }
+ 
+@@ -4442,6 +4443,8 @@ function reviewTarget_(id) {
+   if (publicPaused_(id)) return null;
+   var key = SELECTION_FARES && Object.keys(SELECTION_FARES).filter(function(k) { return SELECTION_FARES[k].partner_id === id; })[0];
+   if (key && SELECTION_FARES[key].review_query) return {query:SELECTION_FARES[key].review_query, words:null, idKey:'PLACE_ID_' + id + '_' + SELECTION_FARES[key].review_query};
++  var rp = ROJIN_REVIEW_PLACES[id]; // 老犬・老猫ホーム：確かめ済みの場所IDだけ（名前だけの検索はしない）。取り寄せたとき地図の住所・電話が合わなければ出さない（reviewPlace_）
++  if (rp && rp.place) return {query:rp.name, words:null, place:rp.place, expect:rp, idKey:'PLACE_ID_RJ_' + id + '_' + rp.place};
+   var emg = EMG_REVIEWS[id];
+   if (emg && emg.query) return {query:emg.query, words:[].concat(emg.name), idKey:'PLACE_ID_' + id + '_' + emg.query, emg:true};
+   var dc = openDisplay_(id) || DISPLAY_COMPANIES.filter(function(c) { return c.id === id; })[0]; // 受け付けを始めた会社は、表示だけの会社と同じ場所で口コミを探す
+@@ -4504,6 +4507,28 @@ function placeDetailsRequest_(placeId, apiKey, fields) {
+     headers:{'X-Goog-Api-Key':apiKey,'X-Goog-FieldMask':fields}};
+ }
+ 
++// 老犬・老猫ホームの照合：地図の住所（formattedAddress）が、データの住所（都道府県から番地まで。建物・部屋は見ない）をふくむこと。
++// 電話はデータにあるときだけ：地図に電話があって数字が違えば出さない・地図に電話がなければ出さない。住所か電話が読めないときも出さない（fail-closed）
++function rojinAddr_(x) {
++  return String(x || '').normalize('NFKC').replace(/^日本[、,\s]*/, '').replace(/〒?\d{3}-?\d{4}/, '').replace(/[\s　]/g, '')
++    .replace(/[\u2010-\u2015\u2212\u30fc\uff0d]/g, '-').replace(/丁目|番地|番/g, '-').replace(/号/g, '').replace(/-+/g, '-').replace(/-$/, '').toLowerCase();
++}
++function rojinPlaceOk_(expect, v, placeId) {
++  if (!expect || !v || v.id !== placeId) return false;
++  var want = rojinAddr_(expect.addr), got = rojinAddr_(v.formattedAddress);
++  if (!want || !got) return false;
++  var at = -1, from = 0; // 番地の続き（1327-2 に対する 1327-20・1327-2-5）や、前に数字が付く（11327-2）ものは別の住所：境目も見る
++  while ((at = got.indexOf(want, from)) >= 0) {
++    var before = got.charAt(at - 1), after = got.slice(at + want.length, at + want.length + 2);
++    if (!/\d/.test(before) && !/^\d/.test(after) && !/^-\d/.test(after)) break;
++    from = at + 1;
++  }
++  if (at < 0) return false;
++  var etel = String(expect.tel || '').replace(/\D/g, '');
++  if (etel) { var gtel = String(v.nationalPhoneNumber || '').replace(/\D/g, ''); if (!gtel || gtel !== etel) return false; }
++  return true;
++}
++
+ // 口コミの場所の情報を取り寄せる（fields は取り寄せる項目）。月の回数の上限は点数と口コミ本文で共通
+ function reviewPlace_(partnerId, fields) {
+   var props = PropertiesService.getScriptProperties(), apiKey = props.getProperty('PLACES_API_KEY');
+@@ -4511,6 +4536,7 @@ function reviewPlace_(partnerId, fields) {
+   if (!apiKey || !t) { log_('口コミ：' + (!apiKey ? 'キーがない ' : '探すことばがない ') + partnerId); return null; }
+   var placeId = t.place || props.getProperty(t.idKey);
+   if (placeId === '-') return null; // 前に探して見つからなかった
++  if (t.expect && props.getProperty('RJ_BAD_' + partnerId + '_' + t.place)) return null; // 前に住所・電話が合わなかった：もう取り寄せない
+   if (!placeId) {
+     var q = placeSearchRequest_(t, apiKey), url = q.url; delete q.url;
+     placeId = placeFromSearch_(partnerId, t, UrlFetchApp.fetch(url, q).getContentText(), props, !!t.query2);
+@@ -4529,10 +4555,12 @@ function reviewPlace_(partnerId, fields) {
+     props.setProperty(emgMonth, String(emgUsed + 1));
+   }
+   props.setProperty(month, String(used + 1));
+-  var d = placeDetailsRequest_(placeId, apiKey, fields), durl = d.url; delete d.url;
++  var d = placeDetailsRequest_(placeId, apiKey, t.expect ? fields + ',id,formattedAddress,nationalPhoneNumber' : fields), durl = d.url; delete d.url;
+   var res = UrlFetchApp.fetch(durl, d);
+   if (res.getResponseCode() !== 200) { log_('口コミ：取り寄せ失敗 ' + partnerId + ' ' + res.getResponseCode()); return null; }
+-  return JSON.parse(res.getContentText());
++  var got = JSON.parse(res.getContentText());
++  if (t.expect && !rojinPlaceOk_(t.expect, got, placeId)) { props.setProperty('RJ_BAD_' + partnerId + '_' + t.place, '1'); log_('口コミ：老犬ホームの住所・電話が合わない ' + partnerId + ' ' + placeId); return null; }
++  return got;
+ }
+ 
+ // 候補カードの星と件数をまとめて取り寄せる（Nori 2026-10-31「口コミがあるものはちゃんと出して」）。ids はカンマ区切り、1回に40社まで。
+@@ -4575,14 +4603,15 @@ function selectionScores_(ids, demoId) {
+ // 候補カードの「口コミを見る」：口コミ本文（地図サービスが関連度の高い順に返す最大5件）をサイトの中で見せる。
+ // 規約により、書いた人（名前・アイコン・プロフィールへのリンク）と、口コミそれぞれの元のページへのリンクを一緒に返す。保存はしない
+ function selectionReviews_(partnerId, demoId) {
+-  if (!reviewTarget_(partnerId) || isAnon_(partnerId, demoId)) return {ok:false,error:'unknown'};
++  var rt = reviewTarget_(partnerId);
++  if (!rt || isAnon_(partnerId, demoId)) return {ok:false,error:'unknown'};
+   try {
+     // 月の取り寄せの上限に達しているときは、ページに「来月から」と出せるよう limit を返す（2026-11-17、12/1 まで上限のため）
+     var ym = Utilities.formatDate(new Date(), TZ, 'yyyyMM');
+     if ((Number(PropertiesService.getScriptProperties().getProperty('REVIEW_COUNT_' + ym)) || 0) >= CONFIG.REVIEW_MONTHLY_LIMIT) return {ok:false,error:'limit'};
+     var v = reviewPlace_(partnerId, 'rating,userRatingCount,reviews');
+     if (!v) return {ok:false,error:'reviews_unavailable'};
+-    return {ok:true, rating:v.rating || 0, count:Number(v.userRatingCount) || 0, reviews:(v.reviews || []).slice(0, 5).map(function(x) {
++    return {ok:true, guard:rt.expect ? 'rojin-place-v1' : undefined, verified:rt.expect ? partnerId : undefined, rating:v.rating || 0, count:Number(v.userRatingCount) || 0, reviews:(v.reviews || []).slice(0, 5).map(function(x) {
+       var a = x.authorAttribution || {};
+       return {rating:x.rating || 0, when:x.relativePublishTimeDescription || '', text:((x.text || x.originalText || {}).text || '').slice(0, 2000),
+         author:a.displayName || '', authorUrl:a.uri || '', photo:a.photoUri || '', url:x.googleMapsUri || ''};
+@@ -4598,6 +4627,7 @@ function selectionReviews_(partnerId, demoId) {
+ function facilityPhotos_(partnerId, demoId) {
+   var t = reviewTarget_(partnerId);
+   if (!t || isAnon_(partnerId, demoId)) return {ok:false,error:'unknown'};
++  if (t.expect) return {ok:true, photos:[]}; // 老犬・老猫ホームは地図の写真を出さない（住所の照合は口コミの取り寄せのときだけ）
+   var props = PropertiesService.getScriptProperties(), apiKey = props.getProperty('PLACES_API_KEY');
+   if (!apiKey) return {ok:false,error:'photos_unavailable'};
+   var placeId = t.place || props.getProperty(t.idKey);
+diff --git a/tests/rojin-review-guard.test.cjs b/tests/rojin-review-guard.test.cjs
+new file mode 100644
+index 0000000..0d58839
+--- /dev/null
++++ b/tests/rojin-review-guard.test.cjs
+@@ -0,0 +1,87 @@
++// 老犬・老猫ホームの口コミは、確かめ済みの場所ID＋取り寄せた地図の住所・電話の照合が通ったときだけ出す。名前だけの検索では出さない。
++// 本物の地図サービスは呼ばない（偽の返事で、booking/Code.gs の判定だけを確かめる）。
++const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
++const ctx = vm.createContext({ console, Date, JSON, Math, Number, String, Object, Array, isFinite });
++vm.runInContext(fs.readFileSync('booking/Code.gs', 'utf8'), ctx);
++let props, calls, reply;
++function reset(places, r) {
++  props = { PLACES_API_KEY: 'k' }; calls = []; reply = r;
++  ctx.ROJIN_REVIEW_PLACES = places;
++  ctx.PropertiesService = { getScriptProperties: () => ({ getProperty: k => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = v; } }) };
++  ctx.Utilities = { formatDate: () => '202611' };
++  ctx.log_ = () => {};
++  ctx.UrlFetchApp = { fetch: (url, o) => { calls.push({ url, mask: (o.headers || {})['X-Goog-FieldMask'] }); const x = reply(url); return { getResponseCode: () => x.code || 200, getContentText: () => JSON.stringify(x.body || {}) }; } };
++}
++const EGAO = { R105: { place: 'ChIJ81wI9zmHImARhtAOqSSG7xo', name: 'ペットケアサロンえがお', addr: '千葉県佐倉市井野1327-2', tel: '080-1351-9457' } };
++const MARU = { R048: { place: 'ChIJHXNDl1lhGGAROzTX8FtPFKk', name: 'まるねこ', addr: '東京都大田区羽田3-16-10', tel: '' } };
++const good = (id, addr, tel) => () => ({ body: { id, formattedAddress: addr, nationalPhoneNumber: tel, rating: 4.5, userRatingCount: 7, reviews: [{ rating: 5, text: { text: '合成データ' }, authorAttribution: {} }] } });
++const J = x => JSON.parse(JSON.stringify(x));
++
++// 0 いまの設定（全社準備中：SHOW_ALL_CANDIDATES）では、受け付け中でも見本でもない施設の口コミ本文は、そもそも返さない。地図サービスも呼ばない
++reset(EGAO, () => { throw new Error('no call'); });
++assert.deepEqual(J(ctx.selectionReviews_('R105')), { ok: false, error: 'unknown' }); assert.equal(calls.length, 0);
++// 以降は「見本の指定（第2引数）」で、その門を通したあとの、場所の照合だけを確かめる
++// 1 確かめ済み＋住所・電話が合う → 出る。取り寄せ先は場所IDで、名前の検索はしない
++reset(EGAO, good('ChIJ81wI9zmHImARhtAOqSSG7xo', '日本、〒285-0814 千葉県佐倉市井野１３２７−２', '080-1351-9457'));
++let r = J(ctx.selectionReviews_('R105', 'R105'));
++assert.equal(r.ok, true); assert.equal(r.count, 7);
++assert.equal(calls.length, 1); assert.ok(calls[0].url.includes('/places/ChIJ81wI9zmHImARhtAOqSSG7xo'), 'details by place id'); assert.ok(!calls[0].url.includes('searchText'));
++assert.ok(calls[0].mask.includes('formattedAddress') && calls[0].mask.includes('nationalPhoneNumber'));
++// 1b 返事に守りの印（guard・verified）が付く。古い名前だけの覚え（PLACE_ID_...）があっても使わない・取り寄せの項目は場所IDと住所・電話を含む
++assert.equal(r.guard, 'rojin-place-v1'); assert.equal(r.verified, 'R105');
++reset(EGAO, good('ChIJ81wI9zmHImARhtAOqSSG7xo', '千葉県佐倉市井野1327-2', '080-1351-9457'));
++props['PLACE_ID_R105_ペットケアサロンえがお 佐倉市井野'] = 'ChIJ-OLD-WRONG'; props['PLACE_ID_RJ_R105_ChIJ81wI9zmHImARhtAOqSSG7xo'] = 'ChIJ-OLD-WRONG';
++r = J(ctx.selectionReviews_('R105', 'R105')); assert.equal(r.ok, true);
++assert.ok(calls.every(c => c.url.includes('/places/ChIJ81wI9zmHImARhtAOqSSG7xo') && !c.url.includes('OLD-WRONG')), 'old cached place id is never used');
++assert.equal(calls[0].mask, 'rating,userRatingCount,reviews,id,formattedAddress,nationalPhoneNumber');
++// 1c 番地の続き・前に数字が付く住所は別の住所（前方一致のまちがい）
++for (const a of ['千葉県佐倉市井野1327-20', '千葉県佐倉市井野1327-2-5', '千葉県佐倉市井野11327-2']) {
++  reset(EGAO, good('ChIJ81wI9zmHImARhtAOqSSG7xo', a, '080-1351-9457')); assert.equal(J(ctx.selectionReviews_('R105', 'R105')).ok, false, a);
++}
++// 2 丁目・番の書き方がちがっても同じ番地は通る。電話がデータに無い施設は住所だけ
++reset(MARU, good('ChIJHXNDl1lhGGAROzTX8FtPFKk', '日本、〒144-0043 東京都大田区羽田３丁目１６−１０', undefined));
++assert.equal(J(ctx.selectionReviews_('R048', 'R048')).ok, true);
++// 3 同じ名前の別の市（住所がちがう）→ 出さない・覚えて二度と取り寄せない
++reset(EGAO, good('ChIJ81wI9zmHImARhtAOqSSG7xo', '日本、〒284-0003 千葉県四街道市鹿渡１３２７−２', '080-1351-9457'));
++assert.equal(J(ctx.selectionReviews_('R105', 'R105')).ok, false); assert.equal(calls.length, 1);
++assert.equal(J(ctx.selectionReviews_('R105', 'R105')).ok, false); assert.equal(calls.length, 1, 'no second fetch after mismatch');
++// 4 番地がちがう（同じ市）→ 出さない
++reset(EGAO, good('ChIJ81wI9zmHImARhtAOqSSG7xo', '千葉県佐倉市井野１３２７−３', '080-1351-9457'));
++assert.equal(J(ctx.selectionReviews_('R105', 'R105')).ok, false);
++// 5 別の場所IDが返る（あいまい・候補ちがい）→ 出さない
++reset(EGAO, good('ChIJ-someone-else', '千葉県佐倉市井野1327-2', '080-1351-9457'));
++assert.equal(J(ctx.selectionReviews_('R105', 'R105')).ok, false);
++// 6 電話：ちがう／地図に電話が無い → 出さない
++reset(EGAO, good('ChIJ81wI9zmHImARhtAOqSSG7xo', '千葉県佐倉市井野1327-2', '043-000-0000'));
++assert.equal(J(ctx.selectionReviews_('R105', 'R105')).ok, false);
++reset(EGAO, good('ChIJ81wI9zmHImARhtAOqSSG7xo', '千葉県佐倉市井野1327-2', undefined));
++assert.equal(J(ctx.selectionReviews_('R105', 'R105')).ok, false);
++// 7 データに住所が無い（照合できない）→ 出さない
++reset({ R105: { place: 'ChIJ81wI9zmHImARhtAOqSSG7xo', name: 'ペットケアサロンえがお', addr: '', tel: '' } }, good('ChIJ81wI9zmHImARhtAOqSSG7xo', '千葉県佐倉市井野1327-2', ''));
++assert.equal(J(ctx.selectionReviews_('R105', 'R105')).ok, false);
++// 8 取り寄せの失敗 → 出さない。失敗は「住所ちがい」として覚えない（次はまた試せる）
++reset(EGAO, () => ({ code: 500 }));
++assert.equal(J(ctx.selectionReviews_('R105', 'R105')).ok, false); assert.ok(!Object.keys(props).some(k => k.startsWith('RJ_BAD_')));
++// 9 場所IDが決まっていない施設（名前が短い・「老犬ホーム」だけ・同名の別施設・同名で別の市）→ 検索も取り寄せもしない
++reset(EGAO, () => { throw new Error('must not call the map service'); });
++for (const id of ['R108', 'R131', 'R147', 'R136', 'R004', 'R097', 'R068358e2e', 'R-unknown']) {
++  assert.equal(J(ctx.selectionReviews_(id, id)).ok, false, id);
++  assert.equal(J(ctx.selectionReview_({ id })), null, id);
++}
++assert.equal(calls.length, 0, 'unverified rojin ids never reach the map service');
++// 非老犬ホーム（緊急タブ等）の返事には守りの印を付けない（挙動を変えない）
++reset({}, good('X', 'x', ''));
++assert.equal(J(ctx.selectionReviews_('E04', 'E04')).guard, undefined);
++// 10 写真は出さない（老犬ホーム）
++reset(EGAO, () => { throw new Error('no call'); });
++assert.deepEqual(J(ctx.facilityPhotos_('R105', 'R105')), { ok: true, photos: [] }); assert.equal(calls.length, 0);
++// 11 生成された Code.gs：場所ID一覧は tools/rojin_review_places.json と同じ。名前の検索の一覧（EMG_REVIEWS）に老犬ホームは入れない
++const src = fs.readFileSync('booking/Code.gs', 'utf8');
++const rows = JSON.parse(fs.readFileSync('tools/rojin_review_places.json', 'utf8')).places;
++const gen = JSON.parse(src.match(/\/\*ROJIN_REVIEWS\*\/var ROJIN_REVIEW_PLACES = (.*?);\/\*\/ROJIN_REVIEWS\*\//s)[1]);
++assert.deepEqual(Object.keys(gen).sort(), rows.map(x => x.id).sort());
++for (const x of rows) { assert.ok(x.addr && x.evidence.length && x.checked && x.place.startsWith('ChIJ'), x.id); assert.deepEqual(gen[x.id], { place: x.place, name: x.name, addr: x.addr, tel: x.tel || '' }); }
++const emg = JSON.parse(src.match(/var EMG_REVIEWS = (\{.*?\});\/\*\/EMG_REVIEWS\*\//s)[1]);
++const homes = JSON.parse(fs.readFileSync('tools/rojin.json', 'utf8')).homes;
++assert.deepEqual(homes.filter(h => emg[h.id]).map(h => h.id), [], 'no rojin id in the name-search list');
++console.log('PASS: rojin reviews need a verified place id and a matching map address/phone; unverified, mismatched, ambiguous, failed all stay empty');
+diff --git a/tests/rojin-review-ui.test.cjs b/tests/rojin-review-ui.test.cjs
+new file mode 100644
+index 0000000..9d06f91
+--- /dev/null
++++ b/tests/rojin-review-ui.test.cjs
+@@ -0,0 +1,38 @@
++// 老犬・老猫ホームのカード：口コミの枠は「場所IDを確かめた施設」だけ。ほかは「口コミ：未確認」。点数・件数は作らない。外のページへのリンクは出さない。
++const {test}=require('node:test');
++const assert=require('node:assert/strict');
++const fs=require('fs');
++const ok=new Set(JSON.parse(fs.readFileSync('tools/rojin_review_places.json','utf8')).places.map(x=>x.id));
++const byId=Object.fromEntries(JSON.parse(fs.readFileSync('tools/rojin.json','utf8')).homes.map(h=>[h.id,h]));
++function pages(){const out=['rojin-home/index.html'];for(const d of fs.readdirSync('rojin-home',{withFileTypes:true}))if(d.isDirectory()&&fs.existsSync(`rojin-home/${d.name}/index.html`))out.push(`rojin-home/${d.name}/index.html`);return out;}
++test('rojin cards: review box only for verified place ids, explicit unknown otherwise',()=>{
++ let cards=0,boxes=0,unk=0;
++ for(const f of pages()){
++  const s=fs.readFileSync(f,'utf8');
++  const re=/data-cat="rojin" data-fid="([^"]+)"/g;let m,idx=[];
++  while((m=re.exec(s)))idx.push([m[1],m.index]);
++  let had=false;
++  idx.forEach(([id,at],i)=>{
++   assert.ok(byId[id],'unknown rojin id '+id);
++   if(!/class="[^"]*\bpc"[^>]*$/.test(s.slice(Math.max(0,at-400),at)))return;
++   const seg=s.slice(at,i+1<idx.length?idx[i+1][1]:s.length);
++   cards++;had=true;
++   const box=seg.includes(`<div class="emg-score" data-id="${id}" data-rg="1"></div>`);
++   if(ok.has(id)){assert.ok(box,`${f} ${id} verified: needs box`);boxes++;}
++   else{assert.ok(!box,`${f} ${id} not verified: no box`);assert.ok(seg.includes('口コミ：未確認'),`${f} ${id} must say 未確認`);unk++;}
++   assert.ok(!/google\.com\/maps/.test(seg),`${f} ${id} has no outside map link`);
++  });
++  if(had&&boxes)assert.ok(/<script src="\/reviews\.js"/.test(s)||!seg_has_box(s),f+' loads reviews.js');
++ }
++ assert.ok(cards>=100&&unk>=100,JSON.stringify({cards,boxes,unk}));
++ assert.ok(boxes>=1,'verified homes show a box somewhere');
++});
++function seg_has_box(s){return /class="emg-score" data-id="R/.test(s);}
++
++test('reviews.js: rojin boxes (data-rg) show nothing unless the response carries the guard attestation; never use the bulk score path',()=>{
++ const js=fs.readFileSync('reviews.js','utf8');
++ assert.ok(js.includes('box.dataset.rg && j && j.ok && !(j.guard === "rojin-place-v1" && j.verified === id)'),'attestation check');
++ assert.ok(js.includes('if (e === "unk") { box.replaceChildren(el("small", "rv-unk", "口コミ：未確認")); return; }'),'unknown fallback');
++ assert.ok(js.includes('if (box.dataset.rg) return;'),'no emg_scores for rg boxes');
++ assert.ok(js.indexOf('throw "unk"')<js.indexOf('memo[id] = {rating'),'attestation before any paint/memo');
++});
+diff --git a/tools/cardpolicy.py b/tools/cardpolicy.py
+index 5701016..50d4e47 100644
+--- a/tools/cardpolicy.py
++++ b/tools/cardpolicy.py
+@@ -439,6 +439,10 @@ def card(blk, h, cat, more=None, compact=False):
+     btn.append(f'<a class="l" href="{to}"' + ("" if compact else f' aria-label="{E(name)}までのペットタクシー料金"') + '>タクシー料金</a>')  # 大きいページ（compact）では、ボタンの文字だけにして容量を節約
+     score = re.search(r'<div class="emg-score" data-id="[^"]*"></div>', blk)  # サイトの中の口コミ（外へ飛ばさない）
+     body = top + f'<ul class="pc-f">{"".join(li)}</ul>' + "" + det + f'<div class="pc-a">{"".join(btn)}</div>'
++    if cat == "rojin":  # 口コミ：確かめ済みの場所IDがある施設だけ枠を付ける（押したときだけ取り寄せ・取り寄せた地図の住所が合わなければ何も出ない）。ほかは「未確認」。外へは飛ばさない・点数を作らない
++        import rojin_review
++        _rid = h.get("id")
++        body += (f'<div class="emg-score" data-id="{E(_rid)}" data-rg="1"></div>' if _rid in rojin_review.verified_ids() else '<small class="rv-unk">口コミ：未確認</small>')
+     if cat == "hotel":  # 施設ページ（tools/gen_facpages.py）があるホテルは、カードからつなぐ（夜間病院のカードのリンクと同じ文）
+         import gen_facpages as _FP
+         _ids = _FP.HOTEL_PAGE_IDS if _FP.HOTEL_PAGE_IDS is not None else _FP.HOTEL_IDS
+diff --git a/tools/gen_areas.py b/tools/gen_areas.py
+index 21548eb..93f6425 100644
+--- a/tools/gen_areas.py
++++ b/tools/gen_areas.py
+@@ -97,6 +97,8 @@ import gen_hotels
+ import gen_sougi
+ _EMG_RV = _EMG_RV + gen_hospitals.review_rows() + gen_rojin.review_rows() + gen_trainers.review_rows() + gen_sougi.review_rows()
+ booking_src = re.sub(r"/\*EMG_REVIEWS\*/.*?/\*/EMG_REVIEWS\*/", lambda m: "/*EMG_REVIEWS*/var EMG_REVIEWS = " + json.dumps({t["id"]: {"query": t["review_query"], "name": t["review_name"]} for t in _EMG_RV if t.get("review_query")}, ensure_ascii=False) + ";/*/EMG_REVIEWS*/", booking_src, count=1, flags=re.S)
++import rojin_review
++booking_src = re.sub(r"/\*ROJIN_REVIEWS\*/.*?/\*/ROJIN_REVIEWS\*/", lambda m: "/*ROJIN_REVIEWS*/var ROJIN_REVIEW_PLACES = " + json.dumps({r["id"]: {"place": r["place"], "name": r["name"], "addr": r["addr"], "tel": r.get("tel", "")} for r in rojin_review.places()}, ensure_ascii=False) + ";/*/ROJIN_REVIEWS*/", booking_src, count=1, flags=re.S)
+ # 候補カードに表示だけする会社（依頼は送れない）。tools/display_companies.py で作る
+ _DISP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "display_companies.json"), encoding="utf-8"))["companies"]
+ booking_src = re.sub(r"/\*PUBLIC_PAUSE\*/.*?/\*/PUBLIC_PAUSE\*/", lambda m: "/*PUBLIC_PAUSE*/var PUBLIC_PAUSE = " + json.dumps(_HIDDEN_PUBLIC_IDS) + ";/*/PUBLIC_PAUSE*/", booking_src, count=1, flags=re.S)
+@@ -2478,12 +2480,13 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
+       if (window.gtag) gtag("event", "open_reviews", {});
+       var body = new URLSearchParams(); body.set("kind", "reviews"); body.set("partner_id", id);
+       fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
++        if (box.dataset.rg && j && j.ok && !(j.guard === "rojin-place-v1" && j.verified === id)) throw "unk"; // 老犬ホーム（data-rg）：場所IDと住所・電話の照合を済ませた返事（guard・verified）だけ出す。古い返事・名前だけの返事は何も出さない
+         if (j && j.ok && (!(j.rating > 0) || !(j.count > 0))) throw "none"; // Googleマップに口コミがまだない（上限や不具合とは別）
+         if (!j || !j.ok) throw 0;
+         memo[id] = {rating: j.rating, count: j.count}; paint(box, memo[id]); if (window.__ratingSort) window.__ratingSort(box);
+         var panel = box.querySelector(".review-panel"), open = box.querySelector(".partner-review-open");
+         fill(panel, j); panel.hidden = false; open.setAttribute("aria-expanded", "true");
+-      }).catch(function(e){ if (e === "none") { box.remove(); return; } b.disabled = false; b.textContent = "口コミをもう一度"; });
++      }).catch(function(e){ if (e === "none") { box.remove(); return; } if (e === "unk") { box.replaceChildren(el("small", "rv-unk", "口コミ：未確認")); return; } b.disabled = false; b.textContent = "口コミをもう一度"; });
+     });
+   }
+   function paint(box, rv){
+@@ -2511,6 +2514,7 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
+     });
+   }
+   function want(box){
++    if (box.dataset.rg) return; // 老犬ホーム（data-rg）は、まとめての点数取り寄せ（emg_scores）には出さない。押したときの口コミだけ（上の lazy）
+     if (box.dataset.id in memo) { if (memo[box.dataset.id]) paint(box, memo[box.dataset.id]); return; }
+     queue.push(box.dataset.id); if (!timer) timer = setTimeout(flush, 300);
+   }
+diff --git a/tools/gen_rojin.py b/tools/gen_rojin.py
+index 87ac46c..b290d03 100644
+--- a/tools/gen_rojin.py
++++ b/tools/gen_rojin.py
+@@ -6,6 +6,8 @@
+ import json, os, re
+ import prefkeep
+ import facility_review_links as RL
++import rojin_review
++_RV_OK = rojin_review.verified_ids()
+ 
+ J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rojin.json"), encoding="utf-8"))
+ 
+@@ -61,8 +63,8 @@ def _card(e, h):
+         extra += f'<small>{e(label)}：{e(value)}</small>'
+     fa = f' data-cat="rojin" data-fid="{e(h["id"])}" data-name="{e(h["name"])}"' + (' data-partner="1"' if h.get("partner") else '')  # facility.js（問い合わせ文・提携先へは当サイトから送る）
+     review = RL.link("rojin", h, scope="facility")
+-    if not review and h.get("review_query"):
+-        review = f'<div class="emg-score" data-id="{e(h["id"])}"></div>'
++    if not review and h["id"] in _RV_OK:
++        review = f'<div class="emg-score" data-id="{e(h["id"])}" data-rg="1"></div>'
+     return (f'<div class="emg-item emg-co"{decisionfit.attrs("rojin-home", h)}{fa}><a href="{e(h["url"])}" target="_blank" rel="noopener"><b>{e(h["name"])}</b></a>'
+             f'<small>{e(h["city"])}</small>{extra}'
+             + review + "</div>")
+@@ -180,7 +182,7 @@ def apply_public_snippets(root):
+ 
+ def review_rows():
+     """口コミの場所を探すことば（booking/Code.gs の EMG_REVIEWS に足す）。"""
+-    return [h for h in J["homes"] if h.get("review_query")]
++    return []  # 名前だけの検索では口コミを出さない。確かめ済みの場所IDがある施設は tools/rojin_review_places.json（booking/Code.gs の ROJIN_REVIEW_PLACES）
+ 
+ def urls(SITE):
+     return [f"{SITE}/{SLUG}/"]
+diff --git a/tools/rojin_review.py b/tools/rojin_review.py
+new file mode 100644
+index 0000000..1d939d0
+--- /dev/null
++++ b/tools/rojin_review.py
+@@ -0,0 +1,22 @@
++"""老犬・老猫ホームの口コミを出してよい施設（確かめ済みの場所IDがあるものだけ）。名前だけの検索では出さない。"""
++import json, os, re
++
++_P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rojin_review_places.json")
++
++
++def places():
++    rows = json.load(open(_P, encoding="utf-8"))["places"]
++    homes = {h["id"]: h for h in json.load(open(os.path.join(os.path.dirname(_P), "rojin.json"), encoding="utf-8"))["homes"]}
++    seen = set()
++    for r in rows:
++        assert r["id"] in homes and r["id"] not in seen, ("不明・重複のID", r["id"])
++        seen.add(r["id"])
++        h = homes[r["id"]]
++        assert r.get("place", "").startswith("ChIJ") and r.get("name") and r.get("evidence") and r.get("checked"), ("場所ID・名前・出典・確認日が要る", r["id"])
++        assert r.get("addr") and h.get("addr", "").startswith(r["addr"]), ("住所がデータと合わない", r["id"], r.get("addr"), h.get("addr"))
++        assert r["name"] in h["name"] or h["name"] in r["name"] or r["name"] == h.get("review_name"), ("名前がデータと合わない", r["id"])
++    return rows
++
++
++def verified_ids():
++    return {r["id"] for r in places()}
+diff --git a/tools/rojin_review_places.json b/tools/rojin_review_places.json
+new file mode 100644
+index 0000000..75d4437
+--- /dev/null
++++ b/tools/rojin_review_places.json
+@@ -0,0 +1,9 @@
++{
++ "_about": "老犬・老猫ホームの口コミは、ここにある施設だけ出す。地図の場所ID（place）を使い、取り寄せたときに地図の住所（と電話）がここの住所（と電話）と合うときだけ出す（booking/Code.gs）。名前だけでは探さない。ここに無い施設は「口コミ：未確認」。",
++ "places": [
++  {"id": "R105", "place": "ChIJ81wI9zmHImARhtAOqSSG7xo", "name": "ペットケアサロンえがお", "addr": "千葉県佐倉市井野1327-2", "tel": "080-1351-9457",
++   "evidence": ["https://pet-care-egao.com/about"], "checked": "2026-11-29", "lead": "tools/facility_review_links.py _PLACES 2026-11-25（場所IDは地図で確かめた手がかり。取り寄せ時の住所・電話の照合が通らなければ何も出さない）"},
++  {"id": "R048", "place": "ChIJHXNDl1lhGGAROzTX8FtPFKk", "name": "まるねこ", "addr": "東京都大田区羽田3-16-10", "tel": "",
++   "evidence": ["https://maruneco.jp/cathotel/"], "checked": "2026-11-29", "lead": "tools/facility_review_links.py _PLACES 2026-11-25（公式の電話はこのページに無いため住所だけで照合。建物名・部屋は照合しない）"}
++ ]
++}
