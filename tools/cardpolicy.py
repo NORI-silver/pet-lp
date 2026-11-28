@@ -439,6 +439,9 @@ def card(blk, h, cat, more=None, compact=False):
     btn.append(f'<a class="l" href="{to}"' + ("" if compact else f' aria-label="{E(name)}までのペットタクシー料金"') + '>タクシー料金</a>')  # 大きいページ（compact）では、ボタンの文字だけにして容量を節約
     score = re.search(r'<div class="emg-score" data-id="[^"]*"></div>', blk)  # サイトの中の口コミ（外へ飛ばさない）
     body = top + f'<ul class="pc-f">{"".join(li)}</ul>' + "" + det + f'<div class="pc-a">{"".join(btn)}</div>'
+    if cat == "rojin":  # 口コミ：施設自身の口コミ枠（reviews.js・押したときだけ取り寄せ）。口コミの場所を決めてある施設だけ。決めていない施設は「未確認」と書く（外へは飛ばさない・点数を作らない）
+        _rid = h.get("id")
+        body += (f'<div class="emg-score" data-id="{E(_rid)}"></div>' if h.get("review_query") and _rid else '<small class="rv-unk">口コミ：未確認</small>')
     if cat == "hotel":  # 施設ページ（tools/gen_facpages.py）があるホテルは、カードからつなぐ（夜間病院のカードのリンクと同じ文）
         import gen_facpages as _FP
         _ids = _FP.HOTEL_PAGE_IDS if _FP.HOTEL_PAGE_IDS is not None else _FP.HOTEL_IDS
