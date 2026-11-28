@@ -106,10 +106,16 @@ b.hidden = !!av && k !== "dog" && k !== "cat" && !on[k] && !av[k];
 if (on[k] && b.classList.contains("hf-x")) b.parentNode.classList.add("open");
 });
 var sos = box.querySelector(".hf-sos"); if (sos) sos.hidden = need === "night";
-box.querySelectorAll("button[data-need]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.need === need ? "true" : "false"); });
 box.querySelectorAll(".hf-det .hf-r").forEach(function(r){ r.hidden = ![].some.call(r.querySelectorAll("button[data-v]"), function(b){ return !b.hidden; }); });
 var n = Object.keys(on).filter(function(k){ return !box.querySelector('.hf-det button[data-v="' + k + '"]') ? false : true; }).length;
 detN.textContent = n ? n : "";
+var lv = data && data.filter(function(r){ return !r.far; });
+box.querySelectorAll("button[data-v],button[data-need]").forEach(function(b){
+var k = b.dataset.v, o = Object.assign({}, on), d = k ? need : b.dataset.need;
+if (k) o[k] ? delete o[k] : o[k] = 1;
+else b.setAttribute("aria-pressed", d === need ? "true" : "false");
+lv ? b.setAttribute("data-n", match(lv, Object.keys(o).concat((NEED[d] || []).filter(function(y){ return !o[y]; })), true)[0].length) : b.removeAttribute("data-n");
+});
 }
 function picHtml(r){
 if (!r.ph) return '<div class="cs-ph cs-ph0"' + (r.rv ? ' data-gph="' + esc(r.rv) + '"' : '') + ' aria-hidden="true"></div>';

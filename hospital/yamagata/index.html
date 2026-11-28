@@ -277,6 +277,7 @@ body.ux ul.other a,body.ux ul.other li>span{display:inline;background:none!impor
 .hf-c select{flex:1 1 9em;min-width:0;font-size:.95rem;padding:9px 10px;border-radius:10px;border:1px solid #d9c9bb;background:#fff;color:#2b2622}
 .hf-c button{border:1px solid #e3d3c6;background:#fff;border-radius:999px;padding:7px 11px;font-size:.86rem;line-height:1.2;color:#3c2f26;cursor:pointer}
 .hf-c button[aria-pressed=true]{background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700}
+.hf-c button[data-n]::after,.hf-need button[data-n]::after{content:"（" attr(data-n) "院）"}
 .hf-c button.hf-x{display:none}.hf-c.open button.hf-x{display:inline-block}.hf-c.open .hf-mo{display:none}
 .hf-w{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
 .hf-need{display:grid;grid-template-columns:1fr 1fr;gap:8px}
