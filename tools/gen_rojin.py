@@ -114,7 +114,7 @@ def render(ctx):
         {"@type": "ListItem", "position": 1, "name": "ペットのくらし窓口", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": H1, "item": url}]},
       {"@context": "https://schema.org", "@type": "ItemList", "name": H1, "numberOfItems": len(shown),
-       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": h["name"], "url": h["url"]} for i, h in enumerate(shown[:100])]},
+       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": h["name"], "url": h["url"]} for i, h in enumerate(shown[:80])]},  # 80件まで（全国ページを gzip 60800 バイト未満に保つ。numberOfItems は全件数のまま。ページ本体のカードは全件）
       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}],
       ensure_ascii=False, separators=(",", ":")) + "\n</script>"
