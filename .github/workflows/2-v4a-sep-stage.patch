@@ -1,0 +1,54 @@
+diff --git a/tests/hosp-counts.test.cjs b/tests/hosp-counts.test.cjs
+new file mode 100644
+index 0000000..64fe489
+--- /dev/null
++++ b/tests/hosp-counts.test.cjs
+@@ -0,0 +1,13 @@
++// 動物病院のさがす欄：どのボタンにも「いま押したら出る院の数」を付ける（data-n）。数は押したあとの「合う病院 N院」と同じ。
++// 画面でのクリック確認は別。ここでは、数を付けるコードと見せるCSSが外れていないことを守る。
++const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
++test('hosp.js sets data-n on every filter button and stays within the size budget', ()=>{
++  const js=fs.readFileSync('hosp.js','utf8');
++  assert.ok(/setAttribute\("data-n"/.test(js),'hosp.js does not set data-n');
++  assert.ok(/button\[data-v\],button\[data-need\]/.test(js),'data-n is not set for both data-v and data-need buttons');
++  assert.ok(Buffer.byteLength(js)<=24576,'hosp.js is '+Buffer.byteLength(js)+' bytes (limit 24576)');
++});
++test('hospital pages show data-n as （N院）', ()=>{
++  const h=fs.readFileSync('hospital/tokyo/index.html','utf8');
++  assert.ok(h.includes('button[data-n]::after'),'hospital/tokyo has no data-n count CSS');
++});
+diff --git a/tools/hosp_find.js b/tools/hosp_find.js
+index fe30341..751d14d 100644
+--- a/tools/hosp_find.js
++++ b/tools/hosp_find.js
+@@ -68,10 +68,17 @@
+       if (on[k] && b.classList.contains("hf-x")) b.parentNode.classList.add("open");
+     });
+     var sos = box.querySelector(".hf-sos"); if (sos) sos.hidden = need === "night";
+-    box.querySelectorAll("button[data-need]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.need === need ? "true" : "false"); });
+     box.querySelectorAll(".hf-det .hf-r").forEach(function(r){ r.hidden = ![].some.call(r.querySelectorAll("button[data-v]"), function(b){ return !b.hidden; }); });
+     var n = Object.keys(on).filter(function(k){ return !box.querySelector('.hf-det button[data-v="' + k + '"]') ? false : true; }).length;
+     detN.textContent = n ? n : "";
++    // どのボタンも「いま押したら出る院の数」を data-n に入れる（CSS が（N院）と見せる）。押したあとの「合う病院 N院」と同じ数（2026-11-29）
++    var lv = data && data.filter(function(r){ return !r.far; });
++    box.querySelectorAll("button[data-v],button[data-need]").forEach(function(b){
++      var k = b.dataset.v, o = Object.assign({}, on), d = k ? need : b.dataset.need;
++      if (k) o[k] ? delete o[k] : o[k] = 1;
++      else b.setAttribute("aria-pressed", d === need ? "true" : "false");
++      lv ? b.setAttribute("data-n", match(lv, Object.keys(o).concat((NEED[d] || []).filter(function(y){ return !o[y]; })), true)[0].length) : b.removeAttribute("data-n");
++    });
+   }
+   // カードのイメージ写真（無料の写真素材。本物の病院の写真ではないので「イメージ」と書き、alt は空）。となりが同じ写真にならないよう順番に回す
+   // カードの写真（使ってよいと確かめた写真だけ。tools/cardphoto.py と同じ形）。ない病院は共通の枠（Nori 2026-11-16）
+diff --git a/tools/hosp_find.py b/tools/hosp_find.py
+index df3ce60..3ca0c14 100644
+--- a/tools/hosp_find.py
++++ b/tools/hosp_find.py
+@@ -230,6 +230,7 @@ CSS = """<style id="hfcss">
+ .hf-c select{flex:1 1 9em;min-width:0;font-size:.95rem;padding:9px 10px;border-radius:10px;border:1px solid #d9c9bb;background:#fff;color:#2b2622}
+ .hf-c button{border:1px solid #e3d3c6;background:#fff;border-radius:999px;padding:7px 11px;font-size:.86rem;line-height:1.2;color:#3c2f26;cursor:pointer}
+ .hf-c button[aria-pressed=true]{background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700}
++.hf-c button[data-n]::after,.hf-need button[data-n]::after{content:"（" attr(data-n) "院）"}
+ .hf-c button.hf-x{display:none}.hf-c.open button.hf-x{display:inline-block}.hf-c.open .hf-mo{display:none}
+ .hf-w{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+ .hf-need{display:grid;grid-template-columns:1fr 1fr;gap:8px}
