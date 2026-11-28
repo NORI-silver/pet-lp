@@ -707,7 +707,8 @@
     "payment": "支払い時点・方法は申込先へ。",
     "source": "https://kaihin-amc.com/discipline/#link03",
     "contact": "https://kaihin-amc.com/discipline/#link03",
-    "checked": "2026年11月29日"
+    "checked": "2026年11月29日",
+    "formatLabel": "預かりの前に来院"
   },
   {
     "id": "mobara-intro",
@@ -735,7 +736,7 @@
     "menu": "初回訪問・カウンセリング",
     "city": "松戸市",
     "mode": "visit",
-    "kind": "intro",
+    "kind": "counsel",
     "price": "2,980円",
     "priceType": "base",
     "feeNote": "出張費は往復15kmまで無料、超過分は往復1kmにつき100円。2027年1月1日から訪問料金改定予定のため、以降は事業者へ確認してください。",
@@ -765,7 +766,8 @@
       "walk",
       "toilet",
       "puppy"
-    ]
+    ],
+    "introDetailsUnconfirmed": true
   },
   {
     "id": "TC070-intro",
@@ -773,7 +775,7 @@
     "menu": "おためしレッスン・カウンセリング",
     "city": "船橋市",
     "mode": "school",
-    "kind": "intro",
+    "kind": "counsel",
     "price": "3,500円（税込）",
     "priceType": "known",
     "feeNote": "1回限り・40分。デイキャンプや継続コースは別料金。",
@@ -788,7 +790,8 @@
       "bite",
       "walk",
       "puppy"
-    ]
+    ],
+    "introDetailsUnconfirmed": true
   },
   {
     "id": "TC030-gym-trial",
@@ -813,7 +816,7 @@
     "menu": "訪問ドッグコーチングの初回相談",
     "city": "千葉市",
     "mode": "visit",
-    "kind": "intro",
+    "kind": "counsel",
     "price": "6,600円（税込）",
     "priceType": "base",
     "feeNote": "60分。千葉市中央区は訪問費無料、ほかは公式のエリア料金表で確認。駐車の実費などが発生する場合があります。",
@@ -825,13 +828,19 @@
     "checked": "2026年11月29日",
     "area": [
       "千葉市",
-      "市原市"
+      "市原市",
+      "四街道市",
+      "佐倉市",
+      "八街市",
+      "習志野市",
+      "船橋市"
     ],
     "topics": [
       "bark",
       "bite",
       "walk",
       "toilet"
-    ]
+    ],
+    "introDetailsUnconfirmed": true
   }
 ]

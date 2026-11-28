@@ -84,9 +84,9 @@ assert.ok(!active({city:'茂原市',mode:'school'},'mobara-intro'));
 assert.equal(active({city:'千葉市',mode:'school',age:'10'},'kaihin-puppy').m.price,'7,150円（税込）');
 assert.ok(!active({city:'千葉市',mode:'school',age:'11'},'kaihin-puppy'));
 assert.match(active({city:'千葉市',mode:'day'},'kaihin-day').m.first,/犬を預けるわけではありません/);
-assert.equal(active({city:'松戸市',mode:'visit'},'T130-intro').m.kind,'intro');
+assert.equal(active({city:'松戸市',mode:'visit'},'T130-intro').m.introDetailsUnconfirmed,true);
 assert.match(active({city:'成田市',mode:'visit'},'T130-intro').m.feeNote,/2027年1月1日/);
-assert.equal(active({city:'船橋市',mode:'school'},'TC070-intro').m.kind,'intro');
+assert.equal(active({city:'船橋市',mode:'school'},'TC070-intro').m.introDetailsUnconfirmed,true);
 assert.equal(active({city:'千葉市',mode:'school'},'TC030-gym-trial').m.price,'0円');
 assert.equal(active({city:'市原市',mode:'visit'},'TC030-visit-intro').m.price,'6,600円（税込）');
 for (const file of ['dog-trainer/index.html','dog-trainer/chiba/index.html'])
@@ -94,3 +94,6 @@ for (const file of ['dog-trainer/index.html','dog-trainer/chiba/index.html'])
 request = {...defaults,city:'松戸市',mode:'visit'};
 events.submit({preventDefault(){}});
 assert.ok(results.children.some(c=>c.children.some(e=>e.textContent==='初回の内容は要確認')));
+request = {...defaults,city:'千葉市',mode:'day'};
+events.submit({preventDefault(){}});
+assert.ok(results.children.some(c=>c.children.some(e=>e.textContent==='預かりの前に来院・千葉市')));
