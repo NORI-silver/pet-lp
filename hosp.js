@@ -129,19 +129,23 @@ function badge(l){ var x = '<span>' + esc(l) + '</span>'; if (l && b.indexOf(x) 
 keys().forEach(function(k){ if (k === "open" ? openNow(r) : has(r, k)) badge(LABEL[k] || NEEDL[k] || k.slice(2)); });
 FEAT.forEach(function(f){ if (b.length < 6 && has(r, f[0])) badge(f[1]); });
 unk.forEach(function(k){ b.push('<span class="u">' + esc(LABEL[k] || NEEDL[k] || k.slice(2)) + 'は不明</span>'); });
-var top = r.tel ? '<a href="tel:' + esc(r.tel) + '" data-k="tel" data-ga>📞 電話する</a>' : '<a href="' + esc(r.u) + '"' + TB + ' data-k="site" data-ga>公式サイト ↗</a>';
+var site = r.u || r.sr || "", siteL = r.u ? "公式サイト" : "獣医師会の掲載ページ";
+var top = r.tel ? '<a href="tel:' + esc(r.tel) + '" data-k="tel" data-ga>📞 電話する</a>' : (site ? '<a href="' + esc(site) + '"' + TB + ' data-k="site" data-ga>' + siteL + ' ↗</a>' : '');
 var route = r.ad ? '<a class="l" href="https://www.google.com/maps/dir/?api=1&destination=' + enc(r.ad) + '"' + TB + ' data-k="route">📍 経路を見る</a>' : '';
 var sub = [];
-if (r.tel) sub.push('<a href="' + esc(r.u) + '"' + TB + ' data-k="site" data-ga>公式サイト</a>');
-if (r.pg) sub.push('<a href="' + esc(r.pg) + '">診療内容の詳細</a>');
+if (r.tel && site) sub.push('<a href="' + esc(site) + '"' + TB + ' data-k="site" data-ga>' + siteL + '</a>');
+if (r.pg) sub.push('<a href="' + esc(r.pg) + '" data-k="detail" data-ga>診療内容の詳細</a>');
 if (r.ad && r.y.indexOf("visit") < 0) sub.push('<a href="/?to=' + enc(r.ad) + '#form" data-k="taxi" data-ga>🚕 ペットタクシーの料金</a>');
-return '<div class="hc">' + picHtml(r) + '<a class="hc-n" href="' + esc(r.pg || r.u) + '"' + (r.pg ? '' : TB) + '>' + esc(r.n) + '</a>'
+var more = (!r.pg && r.m && r.m.length) ? '<details class="hc-m"><summary>診療内容の詳細</summary>' + r.m.map(function(x){ return '<p><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</p>'; }).join("") + '</details>' : '';
+var nh = r.pg || site;
+return '<div class="hc">' + picHtml(r) + (nh ? '<a class="hc-n" href="' + esc(nh) + '"' + (r.pg ? '' : TB) + '>' + esc(r.n) + '</a>' : '<b class="hc-n">' + esc(r.n) + '</b>')
 + (b.length ? '<p class="hc-b">' + b.join("") + '</p>' : '')
 + ((r.ad || r.c) ? '<p class="hc-l"><i aria-hidden="true">📍</i><span>' + esc(r.ad || r.c) + '</span></p>' : '')
 + (r.h ? '<p class="hc-l"><i aria-hidden="true">🕘</i><span>診療時間：' + esc(r.h) + '</span></p>' : '')
 + (r.x ? '<p class="hc-l"><i aria-hidden="true">💤</i><span>休診：' + esc(r.x) + '</span></p>' : '')
 + (r.ar ? '<p class="hc-l"><i aria-hidden="true">🏠</i><span>来てくれる地域：' + esc(r.ar) + '</span></p>' : '')
-+ '<div class="hc-a2">' + top + route + '</div>'
++ more
++ ((top || route) ? '<div class="hc-a2' + (top && route ? '' : ' hc-a1') + '">' + top + route + '</div>' : '')
 + '<div class="hc-a fc-acts">' + (r.rv ? '<div class="emg-score" data-id="' + esc(r.rv) + '"></div>' : '') + sub.join("") + '</div></div>';
 }
 function match(arr, ks, usePlace){

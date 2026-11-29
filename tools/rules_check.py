@@ -76,6 +76,7 @@ OWNER_CATS = ["pet-hotel", "pet-sitter", "trimming", "dog-trainer", "rojin-home"
 SEARCH_MARK = re.compile(r'class="(?:[^"]*\s)?(?:ux-find|hf|hn-find|bf|ff-box|fit-box|pref-pick|ux-c|emg-item|fr|jc-pick)(?:\s[^"]*)?"|<select\b|<input\b(?![^>]*type="hidden")')
 REASONS = {
     "taxicta": "料金を見るボタンがペット情報と乗車条件の直後にない",
+    "cardlink": "カードのリンクがその施設のことでない先（一覧・行き先なしの料金ページ）へ行く（Nori 11/29）",
     "matchform": "タクシー候補の判定に使う入力欄が初期表示されていない（Nori 11/26）",
     "words": "使わない言葉", "hole": "下書きの穴（◯◯など）", "removed": "消した部品がもどった", "tally": "運営側の集計を見せている", "kv": "キービジュアルがない", "trust": "運営者と掲載の基準への表示がない",
     "prefgrid": f"都道府県のボタンを{PREFGRID_MAX + 1}個以上たたまずに並べている", "intro": f"さがす欄・見出しの前の文が{INTRO_MAX}字を超える",
@@ -271,8 +272,29 @@ def check_place_js(root):
     return {"/place.js": found} if found else {}
 
 
+# カードのリンクは、その施設だけの先へ（Nori 2026-11-29「診療内容の詳細をおしたらただの一覧ページに遷移します。これ意味ないよね？」）
+CARD_GENERIC_TAXI = re.compile(r'<a [^>]*href="/#form"[^>]*>(?:🚕 ?)?(?:タクシー料金|ペットタクシーの料金)</a>')
+
+
+def check_cardlink(root):
+    res = {}
+    import glob as _g, json as _j
+    for f in sorted(_g.glob(os.path.join(root, "hospital", "data", "*.json"))):
+        try: recs = _j.load(open(f, encoding="utf-8"))
+        except Exception: continue
+        bad = [r["n"] for r in recs if r.get("pg") and not r["pg"].startswith("/hospital/night/")]
+        if bad: res.setdefault("/hospital/data/" + os.path.basename(f), []).append(("cardlink", f"「診療内容の詳細」が一覧のページへ行く：{bad[0]} ほか{len(bad) - 1}院"))
+    for cat in FAC_CATS:
+        for f in _g.glob(os.path.join(root, cat, "**", "index.html"), recursive=True) + _g.glob(os.path.join(root, "find-data", cat, "*.json")):
+            raw = open(f, encoding="utf-8").read().replace('\\"', '"')
+            n = len(CARD_GENERIC_TAXI.findall(raw))
+            if n: res.setdefault("/" + os.path.relpath(f, root).replace("index.html", ""), []).append(("cardlink", f"行き先の入っていないタクシー料金のリンク {n}件（行き先がないなら出さない）"))
+    return res
+
+
 def run(root):
     res = {path: v for path in pages(root) if (v := check_page(root, path))}
+    res.update(check_cardlink(root))
     res.update(check_place_js(root))
     res.update(check_data(root))
     # タクシーの判定項目は初期表示。任意詳細へワクチンを戻さない（Nori 2026-11-26）。

@@ -435,8 +435,17 @@ def card(blk, h, cat, more=None, compact=False):
     btn = [f'<a href="{E(url)}" target="_blank" rel="noopener">公式サイト ↗</a>']
     from urllib.parse import quote
     # ペットタクシーの料金：行き先が公開されているときは行き先を入れて開く。公開されていない（個別案内など）ときは、行き先なしの通常の料金ページ
-    to = f"/?to={quote(h['addr'][:80], safe='')}#form" if cat != "sitter" and _taxi_ok(h) else "/#form"  # 出張型のシッターは行き先を入れない（お客様の自宅を特定しない）
-    btn.append(f'<a class="l" href="{to}"' + ("" if compact else f' aria-label="{E(name)}までのペットタクシー料金"') + '>タクシー料金</a>')  # 大きいページ（compact）では、ボタンの文字だけにして容量を節約
+    # Nori 2026-11-29「意味ないよね？」：行き先の入っていない料金ページへのリンクは出さない。
+    # 住所があればその住所、ホテルで市区町村まで分かれば「施設名（市区町村）」を行き先に入れる（フォームの例と同じ書き方）。
+    # シッターは家に来てくれるので出さない。所在地を個別に案内する施設も出さない
+    dest = ""
+    if cat != "sitter" and _taxi_ok(h): dest = h["addr"]
+    elif cat == "hotel" and h.get("city") and not re.search(r"個別|非公開|お問い合わせ", h.get("visit") or ""):
+        _pf = (h.get("prefs") or [""])[0] if len(h.get("prefs") or []) == 1 else ""
+        dest = f"{name}（{'' if h['city'].startswith(_pf) else _pf}{h['city']}）"
+    if dest:
+        to = "/?to=" + "".join(c if ord(c) > 127 or c.isalnum() else quote(c, safe="") for c in dest[:80]) + "#form"  # 日本語はそのまま（ページを重くしない。葬儀のカードと同じ書き方）
+        btn.append(f'<a class="l" href="{to}"' + ("" if compact else f' aria-label="{E(name)}までのペットタクシー料金"') + '>タクシー料金</a>')  # 大きいページ（compact）では、ボタンの文字だけにして容量を節約
     score = re.search(r'<div class="emg-score" data-id="[^"]*"></div>', blk)  # サイトの中の口コミ（外へ飛ばさない）
     body = top + f'<ul class="pc-f">{"".join(li)}</ul>' + "" + det + f'<div class="pc-a">{"".join(btn)}</div>'
     if cat == "rojin":  # 口コミ：確かめ済みの場所IDがある施設だけ枠を付ける（押したときだけ取り寄せ・取り寄せた地図の住所が合わなければ何も出ない）。ほかは「未確認」。外へは飛ばさない・点数を作らない
