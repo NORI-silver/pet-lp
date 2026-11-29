@@ -357,7 +357,7 @@ def trim_fields(h):
     sv = h.get("services", "")
     out_ = bool(re.search(r"出張|訪問|トリミングカー|シャンプーカー|ワゴン", sv)) or bool(h.get("car") or h.get("in_home"))
     kind = "・".join(x for x in (("お店（サロン）" if h.get("shop") or not out_ else ""), (("出張：" + (h.get("area") or _txt(area))) if (h.get("area") or area) else ("出張（来てくれる）" if out_ else ""))) if x)
-    pk = " ".join(x for x in (_txt(park), ("送迎：" + _txt(pick)) if pick and "送迎" not in _txt(pick) else _txt(pick)) if x)
+    pk = " ".join(x for x in ((("駐車場：" + _txt(park)) if park and "駐車" not in _txt(park) else _txt(park)), ("送迎：" + _txt(pick)) if pick and "送迎" not in _txt(pick) else _txt(pick)) if x)
     return [
         ("yen", "料金", _guard(_txt(price)), price),
         ("clock", "受付時間", _txt(hrs), hrs),
@@ -377,11 +377,20 @@ def trim_overlay(h):
     return out[:2]
 
 
+def trainer_detail(h):
+    rows = plain_detail(h)
+    al = h.get("assoc_listed") or {}
+    ls = [k for k in al if k != "checked"]
+    lab = {"JAHA": "JAHAのしつけ教室一覧に掲載", "JAPDT": "JAPDTの会員トレーナー一覧に掲載"}
+    if ls: rows.append(("団体の一覧", "・".join(lab.get(a, a) for a in ls) + "（" + al.get("checked", "") + "確認。一覧に載っているだけで、資格や認定の確認ではありません）", None, None))
+    return rows
+
+
 def plain_detail(h):
     return [(f["k"], f["v"], f.get("src"), f.get("checked")) for f in h.get("facts", [])]
 
 
-SPEC = {"rojin": (rojin_fields, rojin_overlay, rojin_detail), "hotel": (hotel_fields, hotel_overlay, hotel_detail), "sitter": (sitter_fields, sitter_overlay, sitter_detail), "trainer": (trainer_fields, trainer_overlay, plain_detail), "trim": (trim_fields, trim_overlay, plain_detail)}
+SPEC = {"rojin": (rojin_fields, rojin_overlay, rojin_detail), "hotel": (hotel_fields, hotel_overlay, hotel_detail), "sitter": (sitter_fields, sitter_overlay, sitter_detail), "trainer": (trainer_fields, trainer_overlay, trainer_detail), "trim": (trim_fields, trim_overlay, plain_detail)}
 DATA = {"rojin": ("rojin.json", "homes"), "hotel": ("hotels.json", "hotels"), "sitter": ("sitters.json", "sitters"), "trainer": ("trainers.json", "trainers"), "trim": ("grooming.json", "groomers")}
 
 
@@ -497,7 +506,8 @@ def card(blk, h, cat, more=None, compact=False):
         return (m_.group(1), m_.group(2)) if m_ else ("ほかの記載", x)
     rows = rows + [(*_lab(x), None, None) for x in kept]
     # 「項目名：中身」を1つの文として出す（元のカードの書き方と同じ）。項目名を別のタグに分けると、検索に出すかどうかの字数（thin_gate）が、同じ事実でも減る
-    dl = "".join((f"<p>{E(k)}：{E(v)}</p>" if k != "ほかの記載" else f"<p>{E(v)}</p>") for k, v, s, c in rows)
+    _nolab = lambda k, v: re.sub(r"^" + re.escape(k) + r"\s*[:：]\s*", "", v)  # 「定休日：定休日：…」のように値が項目名で始まるときは、項目名を1回だけ
+    dl = "".join((f"<p>{E(k)}：{E(_nolab(k, v))}</p>" if k != "ほかの記載" else f"<p>{E(v)}</p>") for k, v, s, c in rows)
     _cf = [f_ for _, _, _, f_ in fl if isinstance(f_, dict)] + [f_ for f_ in h.get("facts", []) if f_.get("v") and f_["v"] in shown]  # 行の文に組み込んだ項目（出張費・保険・登録など）の出典も集める
     _tr = h.get("trust") if isinstance(h.get("trust"), dict) else {}
     _cf += [x for k_, x in _tr.items() if k_ != "reg" and isinstance(x, dict) and x.get("v") and (x["v"] in shown or x["v"] in dl)]  # 判断項目の引用ごとの出典と確認日（引用ごとに日付がちがうときは、そのまま見せる）
@@ -514,11 +524,13 @@ def card(blk, h, cat, more=None, compact=False):
             lab = f'<a href="{E(s)}" target="_blank" rel="noopener">公式サイト{"" if i == 0 else i + 1}</a>' if not same else f'公式サイト{"" if i == 0 else i + 1}'
             return lab + (f"（確認日 {E(c)}）" if c else "")
         dl += "<small>出典：" + "／".join(one(i, s_, c) for i, (s_, c) in enumerate(srcs[:4])) + "</small>"
-    if cat in ("trainer", "trim") and dl and ' data-to="' in ot:  # 通う場所のある施設の経路は「くわしく見る」の中（tests/route-in-details。もとのカードのリンク）
+    _rt = ""
+    if cat in ("trainer", "trim") and ' data-to="' in ot:  # 通う場所のある施設の経路は「くわしく見る」の中（tests/route-in-details。もとのカードのリンク）
         rt = re.search(r'<a href="([^"]+)"[^>]*data-route>([^<]+)</a>', blk)
-        if rt: dl += f'<p><a href="{rt.group(1)}" target="_blank" rel="noopener" data-route>{rt.group(2)}</a></p>'
+        if rt: _rt = f'<p><a href="{rt.group(1)}" target="_blank" rel="noopener" data-route>{rt.group(2)}</a></p>'
+        if dl and not compact: dl += _rt  # 重いページ（compact）では、タクシー料金のボタン（行き先つき）があるカードの経路は省く（地図はタクシーのフォームでも見られる）
     if more:  # 全国のページが重いときは、くわしい中身を県のページのカードに置き、ここからリンクする（カードは減らさない）
-        det = f'<p class="pc-m"><a href="{E(more)}">県のページで詳しく見る（料金・条件の全文と出典）→</a></p>'
+        det = f'<p class="pc-m"><a href="{E(more)}">県のページで詳しく見る（料金・条件の全文と出典）→</a></p>' + (f'<details class="pc-d"><summary>経路</summary>{_rt}</details>' if _rt else "")
     else:
         det = f'<details class="pc-d"><summary>詳しく見る</summary><div class="pc-dl">{dl}</div></details>' if dl else ""  # 追加の項目がなくても、出典と確認日（元のデータにあるものだけ）は必ず見られるようにする
     btn = [f'<a href="{E(url)}" target="_blank" rel="noopener">公式サイト ↗</a>']
@@ -644,6 +656,38 @@ def page(h, cat, D):
     return _fin(h2)
 
 
+_PCD = re.compile(r'<details class="pc-d"><summary>詳しく見る</summary><div class="pc-dl">(.*?)</div></details>', re.S)
+_LAZY_JS = ('<script>document.addEventListener("toggle",function(v){var d=v.target;if(!d.open||!d.getAttribute||!d.getAttribute("data-more")||d.getAttribute("data-done"))return;'
+            'd.setAttribute("data-done","1");var b=d.querySelector(".fc-more-b");fetch(d.getAttribute("data-more")).then(function(r){return r.json()})'
+            '.then(function(j){var k=d.getAttribute("data-mid");if(b&&j[k])b.innerHTML=j[k]}).catch(function(){d.removeAttribute("data-done")})},true);</script>')
+
+
+def _lazy_pc(h, dp, root):
+    """施設の多い県のページ（東京のしつけなど）で、5行にしたカードが重さの上限を超えるときは、「詳しく見る」の中身だけを同じフォルダの more.json に分け、
+    開いたときに読む（faccard._lazy と同じしくみ・同じスクリプト。カードの5行・さがす欄・ボタンはそのまま）。"""
+    mp = os.path.join(dp, "more.json")
+    try: store = json.load(open(mp, encoding="utf-8"))
+    except Exception: store = {}
+    url = "/" + os.path.relpath(dp, root).replace(os.sep, "/") + "/"
+    out, i, k = [], 0, 0
+    for m in _PCD.finditer(h):
+        j = h.rfind('data-fid="', 0, m.start())
+        if j < 0: continue
+        fid = "pc:" + h[j + 10:h.find('"', j + 10)]
+        keep = "".join(re.findall(r"<p>団体の一覧：.*?</p>", m.group(1)))  # 「一覧に載っているだけ」の日付つきの文はページに残す（tests/trainer-assoc-listed）
+        store[fid] = m.group(1)
+        out.append(h[i:m.start()])
+        out.append(keep + f'<details class="pc-d" data-more="{url}more.json" data-mid="{E(fid)}"><summary>詳しく見る</summary><div class="pc-dl fc-more-b">読みこんでいます…</div></details>')
+        i = m.end(); k += 1
+    out.append(h[i:])
+    if not k: return h
+    json.dump(store, open(mp, "w", encoding="utf-8"), ensure_ascii=False)
+    h2 = "".join(out)
+    if 'getAttribute("data-more")' not in h2: h2 = h2.replace("</body>", _LAZY_JS + "\n</body>", 1)
+    print("cardpolicy: 重いので「詳しく見る」を more.json に", k, os.path.relpath(mp, root))
+    return h2
+
+
 def build(root, cats=("rojin", "hotel", "sitter", "trainer", "trim")):
     n = 0
     open(os.path.join(root, "pc.css"), "w", encoding="utf-8").write(CSS + "\n")
@@ -655,6 +699,8 @@ def build(root, cats=("rojin", "hotel", "sitter", "trainer", "trim")):
             f = os.path.join(dp, "index.html")
             t = open(f, encoding="utf-8").read()
             u = page(t, cat, D)
+            if u != t and 'id="pc-css"' in u and len(u) > 150000 and _gz(u) > 61440 - 400:
+                u = _lazy_pc(u, dp, root)
             if u != t: open(f, "w", encoding="utf-8").write(u); n += 1
     for cat in cats: _relink(root, top[cat])
     return n
