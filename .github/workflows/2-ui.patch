@@ -1,0 +1,50 @@
+diff --git a/tools/faccard.py b/tools/faccard.py
+index 1b7385c64..88b90607b 100644
+--- a/tools/faccard.py
++++ b/tools/faccard.py
+@@ -579,6 +579,7 @@ def build_card(card, conf, fit_by_name):
+     body += keep
+     # 下のボタンの列：写真（押したとき reviews.js が入れる）・口コミ・タクシーの料金・くわしいページ・そのほか（文は短く、アイコンつき）
+     acts = []
++    info_a = None
+     for x in tail:
+         if 'class="emg-taxi"' in x:
+             hm = re.search(r'href="([^"]*)"', x); hf = hm.group(1) if hm else ""
+@@ -586,13 +587,17 @@ def build_card(card, conf, fit_by_name):
+             if hf.startswith("/?") or "#form" in hf:
+                 acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="{hf}" aria-label="{html.escape(full)}">ペットタクシーの料金</a>')
+             else:
+-                acts.append(f'<a class="emg-taxi fc-a fc-a-info" href="{hf}" aria-label="{html.escape(full)}">くわしく</a>')
++                info_a = (hf, full)  # 「くわしく」の案内リンク。そのほかの箱があるときは箱の中に入れる（Nori 2026-11-29「くわしくにまとめたら」）
+         else: acts.append(x)
+     if meta and conf["key"] in ("hotel", "rojin", "sougi", "hospital") and meta.get("visit", "public") == "public" and not any("emg-taxi" in x for x in tail):  # 行き先までのタクシー料金（Nori 2026-11-26）
+         from urllib.parse import quote as _uq
+         _to = meta.get("addr") or ((meta.get("pref") or "") + (meta.get("city") or "") + name)
+         acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="/?to={_uq_compact(_to[:80])}#form" aria-label="{html.escape(name)}のタクシー料金">ペットタクシーの料金</a>')
+-    if more: acts.append('<details class="fc-more"><summary class="fc-a fc-a-more">そのほか</summary><div class="fc-more-b">' + "".join(more) + "</div></details>")
++    if info_a and more:  # 箱があるときは、くわしいページへのリンクを箱の最後に入れて、ボタンを1つにする
++        more = more + [f'<a class="emg-taxi fc-a-info" href="{info_a[0]}" aria-label="{html.escape(info_a[1])}">専用ページを見る →</a>']
++    elif info_a:
++        acts.append(f'<a class="emg-taxi fc-a fc-a-info" href="{info_a[0]}" aria-label="{html.escape(info_a[1])}">くわしく</a>')
++    if more: acts.append('<details class="fc-more"><summary class="fc-a fc-a-more">くわしく</summary><div class="fc-more-b">' + "".join(more) + "</div></details>")
+     if acts: body.append('<div class="fc-acts">' + "".join(acts) + "</div>")
+     return ot + ph + '<div class="fc-body">' + "".join(body) + "</div></div>"
+ 
+@@ -790,7 +795,7 @@ def _trim(h, keep, retained=()):
+     out.append(h[i:])
+     return "".join(out)
+ 
+-_MORE = re.compile(r'<details class="fc-more"><summary class="fc-a fc-a-more">そのほか</summary><div class="fc-more-b">(.*?)</div></details>', re.S)
++_MORE = re.compile(r'<details class="fc-more"><summary class="fc-a fc-a-more">くわしく</summary><div class="fc-more-b">(.*?)</div></details>', re.S)
+ 
+ def _lazy(h, url):
+     """施設の多い県のページ（東京など）で重さの上限を超えるときは、カードの「そのほか」の中身だけを同じフォルダの more.json に分け、
+@@ -803,7 +808,7 @@ def _lazy(h, url):
+         if fid in store: continue
+         store[fid] = m.group(1)
+         out.append(h[i:m.start()])
+-        out.append(f'<details class="fc-more" data-more="{url}more.json" data-mid="{html.escape(fid)}"><summary class="fc-a fc-a-more">そのほか</summary><div class="fc-more-b">読みこんでいます…</div></details>')
++        out.append(f'<details class="fc-more" data-more="{url}more.json" data-mid="{html.escape(fid)}"><summary class="fc-a fc-a-more">くわしく</summary><div class="fc-more-b">読みこんでいます…</div></details>')
+         i = m.end()
+     out.append(h[i:])
+     if not store: return h, {}
