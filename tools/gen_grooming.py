@@ -3,23 +3,25 @@
 # [C][E] 条件（large・cat・senior・car・in_home・max_kg）は公式サイトに書いてあるときだけ持つ Boolean/数値で、ページの「条件でしぼりこむ」に使う（書いていない＝不明で、対応しないという意味ではない）。
 # 守ること：事業者からお金をもらわない。順位・おすすめをつけない。料金を書かない。電話番号を載せない。公式サイトの情報だけ書く。
 # データ：tools/grooming.json。口コミの星はまだ付けない（あとで EMG_REVIEWS に足せる形にしておく）。
+from facility_review_links import link as review_link
 import json, os
 import prefkeep
 
 J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "grooming.json"), encoding="utf-8"))
 
 SLUG = "trimming"
-H1 = "全国の出張トリミング・訪問トリミング"
-TITLE = "全国の出張トリミング・訪問トリミング｜トリミングカー・大型犬・シニア犬・猫に対応を都道府県でさがせる一覧｜ペットタクシー予約窓口"
-DESC = "家の前まで来るトリミングカーや、家の中で施術する訪問トリミングを、都道府県ごとにまとめた無料の一覧です。公式サイトに書いてある出張エリア・内容と、大型犬・猫・シニア犬への対応で条件をしぼりこめます。料金は公式サイトに書いてある事業者だけ載せています。順位はつけていません。"
+H1 = "全国の出張トリミング・トリミングサロン"
+TITLE = "全国の出張トリミング・トリミングサロン｜トリミングカー・お店・大型犬・シニア犬・猫に対応を都道府県でさがせる一覧｜ペットタクシー予約窓口"
+DESC = "家の前まで来るトリミングカー、家の中で施術する訪問トリミング、近くのトリミングサロン（お店）を、都道府県ごとにまとめた無料の一覧です。公式サイトに書いてある出張エリア・内容と、大型犬・猫・シニア犬への対応で条件をしぼりこめます。料金は公開している事業者だけ載せています。順位はつけていません。"
 
-CONDS = [("large", "大型犬に対応"), ("senior", "シニア犬・介護中の子に対応"), ("cat", "猫に対応"), ("car", "トリミングカーで来る"), ("in_home", "家の中で施術")]
+CONDS = [("shop", "お店で（サロン）"), ("large", "大型犬に対応"), ("senior", "シニア犬・介護中の子に対応"), ("cat", "猫に対応"), ("car", "トリミングカーで来る"), ("in_home", "家の中で施術")]
 
 BEFORE = [
  ("トリミングカーと家の中での施術", "トリミングカー（車の中に台・浴槽・ドライヤーがある）で家の前で施術する形と、トリマーが道具を持って家に来て浴室などで施術する形があります。車を停める場所や、水・電気を家から借りるかは事業者ごとに違うので、最初に確かめてください。"),
  ("「登録」を受けた事業者か", "ペットの美容は、動物の愛護及び管理に関する法律の第一種動物取扱業の登録は不要な業種ですが、預かりを伴うときは「保管」の登録が必要です。登録番号を公式サイトに書いている事業者もあります。"),
  ("シニア犬・介護中の子", "立っていられる時間、持病、心臓や呼吸の不安、皮膚の状態を先に伝えましょう。短い時間に分ける、立たせずに寝たまま洗うなどの工夫をする事業者もあります。体調が心配なときは、かかりつけの動物病院に先に相談してください。"),
  ("大型犬・猫", "車の大きさや台の耐荷重で、受けられる体重に上限があることがあります。猫は受けない事業者も多いので、一覧の「条件」と公式サイトでご確認ください。"),
+ ("お店（サロン）に連れていくとき", "予約の時間と、預けてからお迎えまでの時間（数時間かかることがあります）、ワクチンの証明書が要るか、駐車場があるかを先に確かめましょう。送り迎えをしているお店もあります。"),
  ("当日までに準備すること", "車を停める場所（駐車場・家の前の道）、家の中で施術するなら浴室の広さと水回り、ワクチンやノミ・ダニ予防の状況、こわがり・かみつきの有無。"),
 ]
 
@@ -28,17 +30,24 @@ def _tags(g):
     if g.get("max_kg"): t.append(f'{g["max_kg"]}kgまで')
     return t
 
+import decisionfit
+
 def _card(e, g):
     flags = " ".join(k for k, _ in CONDS if g.get(k))
     extra = ""
     if g.get("services"): extra += f'<small>内容：{e(g["services"])}</small>'
     if g.get("area"): extra += f'<small>出張エリア：{e(g["area"])}</small>'
+    for f in g.get("facts", []):
+        if f["k"] in ("料金", "出張費", "営業・受付時間", "定休日", "予約", "予約のしかた", "お支払い", "犬・猫・大きさ", "受け入れ条件", "施術の配慮", "送迎", "駐車場", "用意するもの"):
+            extra += f'<small>{e(f["k"])}：{e(f["v"])}</small>'
+    for label, value in decisionfit.rows("trimming", g):
+        extra += f'<small>{e(label)}：{e(value)}</small>'
     tags = _tags(g)
     if tags: extra += '<small class="emg-spec">公式サイトに書いてある条件：' + e("・".join(tags)) + '</small>'
     city = f'<small>{e(g["city"])}</small>' if g.get("city") else ""
     fa = f' data-cat="trim" data-fid="{e(g["id"])}" data-name="{e(g["name"])}"' + (' data-partner="1"' if g.get("partner") else '')  # facility.js
-    return (f'<div class="emg-item emg-co" data-flags="{e(flags)}"{fa}><a href="{e(g["url"])}" target="_blank" rel="noopener"><b>{e(g["name"])}</b></a>'
-            f'{city}{extra}</div>')
+    return (f'<div class="emg-item emg-co" data-flags="{e(flags)}"{fa}{decisionfit.attrs("trimming", g)}><a href="{e(g["url"])}" target="_blank" rel="noopener"><b>{e(g["name"])}</b></a>'
+            f'{city}{extra}{review_link("trim", g)}</div>')
 
 # 都道府県の選択（prefkeep）と、条件のしぼりこみを合わせて動かす
 JS = "<script>\n(function(){" + prefkeep.FN + r"""
@@ -98,6 +107,14 @@ def render(ctx):
       ("サロンに連れていきたいけど車がないときは？", "出張トリミングなら、サロンへ行かずに家やトリミングカーで受けられます。送迎をしているサロンもあるので、まずお店にたずねてみてください。"),
     ]
     faq_html = "".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in faq)
+    def _gf(fld):
+        return sum(1 for g in J["groomers"] if g.get(fld))
+    n_noshop = sum(1 for g in J["groomers"] if not g.get("shop"))
+    stats_html = ('<div class="emg-tips"><h4>全国の出張トリミング・トリミングサロンのデータ</h4><dl>'
+      f'<dt>掲載数</dt><dd>全国{total}事業者です。</dd>'
+      f'<dt>出張の形</dt><dd>お店を持たず出張・訪問だけの事業者は{n_noshop}事業者、トリミングカーで来る事業者は{_gf("car")}事業者、家の中で施術する事業者は{_gf("in_home")}事業者です。</dd>'
+      f'<dt>うちの子の条件</dt><dd>大型犬に対応する事業者は{_gf("large")}事業者、シニア犬・介護中の子に対応する事業者は{_gf("senior")}事業者、猫に対応する事業者は{_gf("cat")}事業者です。</dd>'
+      '</dl><p class="emg-tips-note">条件の件数は、公式サイトにはっきり書いてある場合だけを数えています（書いていない事業者は数に入っていません）。</p></div>')
     ld = '<script type="application/ld+json">\n' + json.dumps([
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "ペットタクシー予約窓口", "item": SITE + "/"},
@@ -112,7 +129,7 @@ def render(ctx):
   <div class="wrap">
     <nav class="crumb" aria-label="パンくずリスト"><a href="/">ペットタクシー予約窓口</a> › {e(H1)}</nav>
     <h1><small>全国{total}件・{npref}都道府県・条件でしぼりこめます</small>{e(H1)}</h1>
-    <p class="lede">サロンまで連れていくのが大変な大型犬、車に長く乗るのがつらいシニアの子、外がこわい子。トリマーさんが家まで来てくれる出張トリミング・訪問トリミングを、公式サイトの情報をもとに都道府県ごとにまとめました。</p>
+    <p class="lede">サロンまで連れていくのが大変な大型犬、車に長く乗るのがつらいシニアの子、外がこわい子。トリマーさんが家まで来てくれる出張トリミング・訪問トリミングと、近くのトリミングサロン（お店）を、公式サイトの情報をもとに都道府県ごとにまとめました。</p>
   </div>
 </section>
 <section style="padding-top:8px">
@@ -121,8 +138,9 @@ def render(ctx):
       <p class="emg-free">この一覧は無料の情報です。事業者からお金をもらっていません。順番は都道府県ごとで、おすすめ順や点数順ではありません。料金は載せていないので、それぞれの事業者に直接おたずねください。</p>
       <div class="f"><label for="hospPref">都道府県でしぼりこむ</label><select id="hospPref">{ctx["emg_opts"]}</select></div>
       <div class="f"><span>条件でしぼりこむ（公式サイトに書いてある条件だけで判定しています）</span><div class="trim-cond">{conds}</div><span id="trimCount" aria-live="polite"></span></div>
+      {stats_html}
       {body}
-      <div class="emg-tips"><h4>出張トリミングを頼む前に確かめること</h4><dl>{before}</dl>
+      <div class="emg-tips"><h4>トリミングを頼む前に確かめること</h4><dl>{before}</dl>
       <p class="emg-tips-note">ここに書いたのは一般的な目安です。犬や猫の様子にあわせて、事業者や動物病院に相談してください。</p></div>
       <div class="emg-tips"><h4>よくある質問</h4><dl>{faq_html}</dl></div>
       <p class="emg-note">当サイトとは別の事業者です（{e(J["checked"])}時点の情報）。出張エリアや内容は変わることがあるので、頼む前に必ずリンク先でご確認ください。掲載の内容の誤りや、掲載をやめたいご希望は、<a href="/contact/">お問い合わせ</a>からお知らせください。</p>
@@ -166,14 +184,19 @@ def _faq(pf, rs, n):
      (f"{pf}で猫の出張トリミングはありますか？", f"猫に対応すると公式サイトに書いているのは{c('cat')}件です。"),
      ("料金はいくらですか？", _fee(pf, rs)),
     ]
+def _has_shop(pf):
+    return any(g.get("shop") and (pf in g.get("prefs", []) or (g.get("city") or "").startswith(pf)) for g in J["groomers"])  # 市のページ（gen_prefpages.split_pref）では市の名前が来る
+
 CAT = dict(slug=SLUG, name="出張トリミング・訪問トリミング", unit="件", h1=H1, items=J["groomers"], card=_card, checked=J["checked"], reviews=False,
   title_word="出張トリミング・訪問トリミング", title_tail="トリミングカー・大型犬・シニア犬・猫",
-  desc_tail="出張エリアと、トリミングカー・家の中での施術・大型犬・シニア犬・猫への対応を載せています。料金は公式サイトに書いてある事業者だけ載せています。順位はつけていません。",
-  lede=lambda pf, n: f"{pf}で家まで来てくれる出張トリミング・訪問トリミングを{n}件まとめました。",
-  facts=_facts, faq=_faq, before_title="出張トリミングを頼む前に確かめること", before=BEFORE,
+  desc_tail="出張エリアと、トリミングカー・家の中での施術・大型犬・シニア犬・猫への対応を載せています。料金は公開している事業者だけ載せています。順位はつけていません。",
+  lede=lambda pf, n: (f"{pf}のトリミングサロン（お店）と、家まで来てくれる出張トリミングを{n}件まとめました。" if _has_shop(pf) else f"{pf}で家まで来てくれる出張トリミング・訪問トリミングを{n}件まとめました。"),
+  facts=_facts, faq=_faq, before_title="トリミングを頼む前に確かめること", before=BEFORE,
   taxi_h="サロンへの送り迎えは、ペットタクシーで", taxi_p="大型犬やシニアの子も、飼い主さまと一緒に家の前からサロンの前まで移動できます。",
   links=[("トリミング・ペットホテルへの送迎ガイド", "/guide/grooming-hotel/"), ("シニア犬・シニア猫、介護中の子の移動", "/guide/senior/"), ("大型犬の移動のガイド", "/guide/large-dog/"), ("全国のペットシッター", "/pet-sitter/")])
 
+# 2026-11-22：件数は足りても中身が薄い県（新しい薄いページは作らない。全国のページには載る）。中身を足したら外す
+CAT["no_page"] = ('三重県', '熊本県', '沖縄県', '石川県')
 CAT["fact_cols"] = [("料金", ("料金",)), ("出張費", ("出張費",)), ("犬・猫・大きさ", ("犬・猫・大きさ",)), ("お支払い", ("支払い", "予約")), ("用意するもの", ("用意するもの",)), ("キャンセル料", ("キャンセル料",))]
 CAT["price_title"] = "いちばん安いコースの料金（小型犬のシャンプーなど・公式サイトの表示どおり）"
 CAT["table"] = [(lab.replace("に対応", "").replace("・介護中の子", ""), (lambda k: lambda g: "○" if g.get(k) else "")(k)) for k, lab in CONDS] + [("最大の体重", lambda g: f'{g["max_kg"]}kg' if g.get("max_kg") else "")]
@@ -186,5 +209,21 @@ def _title(pf, rs, n):
              f"大型犬{c('large')}件" if c('large') else "", f"シニア犬{c('senior')}件" if c('senior') else ""]
     mid = "・".join(x for x in parts if x)
     # [B] 11/13：悩みと「あきらめずに済むこと」を先に（Nori 11/12）
+    if _has_shop(pf):
+        return f"{pf}のトリミングサロン・出張トリミング{n}件｜近くのお店も、家まで来てくれるトリマーさんも｜ペットタクシー予約窓口"
     return f"{pf}の出張トリミング・訪問トリミング{n}件｜お店に連れて行けない子も、家の前や家の中でシャンプー・カット｜ペットタクシー予約窓口"
 CAT["title_fn"] = _title
+# 2026-11-23：柏市はサロンの事実が少なく市のページが900字に足りない（県のページに載せる）。中身を足したら外す
+CAT["no_city"] = (("千葉県", "柏市"),)
+CAT["name_fn"] = lambda pf: "トリミングサロン・出張トリミング" if _has_shop(pf) else CAT["name"]
+
+from pet_sprint_choices import OSAKA_GROOMING
+
+# 大阪府ページだけ。来てもらう場所と犬の条件で、車内と自宅内の施術を選び分ける。
+CAT["pref_overrides"] = {
+    "大阪府": {
+        "title": "大阪の出張トリミング｜トリミングカー・老犬の訪問サロン｜ペットのくらし窓口",
+        "desc": "大阪で出張トリミングを探す方へ。自宅前に来るトリミングカーと家の中での訪問施術を比較。枚方・守口の例と、老犬の年齢や体調、駐車場所、出張費を確認するポイントを紹介します。",
+        "section": OSAKA_GROOMING,
+    },
+}

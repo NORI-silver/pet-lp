@@ -7,6 +7,7 @@
 import json, os
 import gen_dogrun, gen_sougi
 import facility_cards as FC
+import faccard as _FCARD
 import guides_sougi as GS
 
 PSLUG = gen_dogrun.PSLUG
@@ -99,9 +100,14 @@ def _cmp(e, f):
         body += (f"<tr><td>{nm}</td><td>{e(x['city'])}</td><td>{yen(x, 'kobetsu')}</td><td>{yen(x, 'tachiai')}</td><td>{yen(x, 'goudou')}</td>"
                  f"<td>{mark(x, '立ち会い火葬')}</td><td>{'○' if _has(x, 'お迎え') or _has(x, '訪問火葬') else ''}</td><td>{'○' if _has(x, '霊園') or _has(x, '納骨堂') else ''}</td></tr>")
     nat = "、".join(f"{lab}{n['med']}（{n['n']}か所）" for k, lab, n in TYP)
+    cmp_price_note = (
+        "料金は各施設が公開している掲載例です。どうぶつの森霊園の個別火葬欄は8kg以下の例で、最安値ではありません。"
+        if any(x["id"] == "S50a5de" for x in same)
+        else f"料金は公式サイトに書いてある、猫や小型犬など「いちばん小さい区分」の金額です（全国の真ん中は {e(nat)}）。"
+    )
     return (f'<div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">{e(f["pref"])}のほかのペット火葬・霊園とくらべる</h2><div class="tbl"><table class="pp-tbl cmp"><thead><tr>'
             '<th>名前</th><th>市区町村</th><th>個別（おまかせ）</th><th>立ち会い火葬</th><th>合同火葬</th><th>立ち会い</th><th>お迎え</th><th>霊園・納骨堂</th></tr></thead>'
-            f'<tbody>{body}</tbody></table></div><p class="emg-tips-note">料金は公式サイトに書いてある、猫や小型犬など「いちばん小さい区分」の金額です（全国の真ん中は {e(nat)}）。'
+            f'<tbody>{body}</tbody></table></div><p class="emg-tips-note">{cmp_price_note}'
             '体重の区分・税込かどうか・お迎えの料金の含み方は施設ごとに違います。○は公式サイトの情報、空欄は書いていない・見つからないという意味です。並びは順位ではありません。</p></div>')
 
 
@@ -114,15 +120,48 @@ def render(ctx, f):
     tparts = [w for w, ok in (("料金", f.get("price")), ("立ち会い", _has(f, "立ち会い火葬")), ("お迎え", _has(f, "お迎え") or _has(f, "訪問火葬")), ("納骨", _has(f, "納骨") or _has(f, "納骨堂"))) if ok]
     title = f"{nm}（{f['city']}）｜{'・'.join(tparts)}｜ペットタクシー予約窓口"
     lead1 = f"{nm}は、{pf}{f['city']}の{kind}で、公式サイトに{'・'.join(can)}を書いています（{ck}に確認）。"
+    desc = lead1
+    # 指名検索の表示があり、火葬と納骨の両方を明記する施設。料金は本文と同じ掲載例を使う。
+    if f["id"] in {"S220475", "S70883b", "S50a5de"} and f.get("price") and _has(f, "個別火葬") and (_has(f, "納骨") or _has(f, "納骨堂")):
+        title = f"{nm}（{f['city']}）｜ペット火葬の料金・納骨｜ペットタクシー予約窓口"
+        desc = f"{pf}{f['city']}の{nm}。火葬料金の例：{f['price'].rstrip('。')}。立ち会い・お迎えの可否、納骨、所在地をまとめています。"
+    choice = ""
+    if f["id"] == "S0b9ae7":
+        title = f"{nm}（香川・多度津）｜火葬料金・納骨｜ペットタクシー予約窓口"
+        desc = f"{nm}の火葬料金。猫と1.5〜4kgの犬は合同15,400円・個別23,100円（税込）。25kg以上は合同料金の掲載なし。大型犬・超大型犬の個別葬と、予約前に確認したいことを紹介します。"
+        choice = (
+            '<section class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">体重と見送り方で火葬を選ぶ</h2>'
+            '<ul class="fac-pts"><li>猫・1.5〜4kgの小型犬では、合同葬が15,400円、個別葬が23,100円（税込）。'
+            '費用だけでなく、自分たちで見送りたいか、お骨を持ち帰りたいかも分けて考えます。</li>'
+            '<li>25〜34kgは個別葬52,800円、50kgでは個別葬74,800円（税込）。料金表に25kg以上の合同葬はありません。'
+            '50kgを超えると加算があるため、予約時に体重を伝えて確認しましょう。</li>'
+            '<li>お骨を家に持ち帰るか、霊園に納めるかが決まっていない場合は、火葬方法と返骨の可否を先に確認し、'
+            '立ち会い、お迎え、骨つぼ、納骨を頼む場合は、別々の金額も聞いておくと選びやすくなります。</li></ul>'
+            '<p class="emg-note"><a href="https://kagawa-pet.com/pages/26/" target="_blank" rel="noopener">海岸寺ペット霊園の料金表</a>'
+            '（2026年11月25日確認）</p></section>'
+        )
+    if f["id"] == "S50a5de":
+        title = f"{nm}（静岡市）｜ペット火葬料金・返骨・納骨｜ペットタクシー予約窓口"
+        desc = "静岡市葵区のどうぶつの森霊園。8kg以下の個別火葬36,300円（税込）の掲載例と体重別料金、合同との返骨・立ち会いの違い、納骨とお迎えを確認できます。"
+        choice = (
+            '<section class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">返骨や立ち会いを希望する場合</h2>'
+            '<p>お骨を持ち帰りたい場合は個別火葬。合同火葬ではお骨は返りません。'
+            '体重別料金で区分を確認し、家族で収骨するか、霊園に納めるか、お迎えを頼むかを分けて相談すると費用を比べやすくなります。</p>'
+            '<p><a href="/sougi/shizuoka/">静岡県のほかの火葬場・霊園を比較</a> · '
+            '<a href="/guide/pet-memorial/">納骨・手元供養の選び方</a></p></section>'
+        )
     pts = [lead1]
     g = GS._prices(f.get("price"))
     for k, lab, nat in TYP:
-        if k in g:
+        if k in g and f["id"] == "S50a5de":
+            pts.append(f"料金の掲載例：{f['price']}。最安値ではありません。体重別料金は下の表で確認できます。")
+        elif k in g:
             pts.append(f"{nm}の{lab}は、公式サイトの料金の例で{g[k]:,}円からです（いちばん小さい区分。ほかの施設の真ん中は{nat['med']}）。")
     if _has(f, "お迎え") or _has(f, "訪問火葬"):
         pts.append(f"{nm}は、{'家までのお迎え' if _has(f, 'お迎え') else ''}{'・' if _has(f, 'お迎え') and _has(f, '訪問火葬') else ''}{'家の近くでの訪問火葬' if _has(f, '訪問火葬') else ''}を公式サイトに書いています。")
     pts = pts[:5]
-    ld = '<script type="application/ld+json">\n' + json.dumps([
+    fq = _faq(f)
+    _lds = [
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "ペットタクシー予約窓口", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "ペットが亡くなったら", "item": SITE + "/sougi/"},
@@ -131,17 +170,27 @@ def render(ctx, f):
       dict({"@context": "https://schema.org", "@type": "LocalBusiness", "additionalType": kind, "name": nm, "url": f["u"],
             "address": {"@type": "PostalAddress", "addressRegion": pf, "addressLocality": f["city"], "addressCountry": "JP"}},
            **({"priceRange": f["price"]} if f.get("price") else {})),
-      {"@context": "https://schema.org", "@type": "WebPage", "name": nm, "url": url, "dateModified": _iso(ck), "isBasedOn": f["u"]}],
-      ensure_ascii=False, indent=1) + "\n</script>"
+      {"@context": "https://schema.org", "@type": "WebPage", "name": nm, "url": url, "dateModified": _iso(ck), "isBasedOn": f["u"]}]
+    if fq:  # 表示している「よくある質問」を FAQPage 構造化データとしても出す（2026-11-26 SEO強化 第2弾）
+        _lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in fq]})
+    ld = '<script type="application/ld+json">\n' + json.dumps(_lds, ensure_ascii=False, indent=1) + "\n</script>"
     src = f'<a href="{e(f["u"])}" target="_blank" rel="noopener">公式サイト（{e(ck)}に確認）</a>'
     rows = "".join(f"<tr><th scope=\"row\">{e(k)}</th><td>{e(v)}</td><td>{src}</td></tr>" for k, v in facts(f))
-    to = f'{nm} {pf}{f["city"]}'
+    to = (f["addr"] if f.get("addr") else f'{nm} {pf}{f["city"]}') if f.get("visit", "public") == "public" else ""
     card = (f'<div class="emg-item emg-co sg-pv" data-pref="{e(pf)}"{FC.attrs(e, "sougi", f, FC.sougi_tags(f), nm, to, "この施設")}>'
             f'<a href="{e(f["u"])}" target="_blank" rel="noopener"><b>{e(nm)}の公式サイト</b></a><small>{e(pf)}{e(f["city"])}</small>'
             + (f'<div class="emg-score" data-id="{e(f["id"])}"></div>' if f.get("review_query") else "") + '</div>')
+    _vis = f.get("visit", "public")
+    _nt = f.get("notice") or (_FCARD._VISIT_TXT.get(_vis, "") if _vis != "public" else "")
+    vis_html = f'<p class="emg-note" data-visit="{e(_vis)}">{e(_nt)}</p>' if _nt else ""
+    if _vis == "public":
+        move_h, move_p = "火葬場や霊園への移動は、ペットタクシーで", "車がないとき、家族と一緒に、家の前から施設の前まで移動できます。当日の依頼もできます。"
+    else:
+        move_h, move_p = "来館先が分かったら、ペットタクシーで", "来館できる場所が確認できたら、その場所まで、家族と一緒にペットタクシーで移動できます。このカードでは来館先が確認できていないため、行き先は入れていません。"
     faq_html = "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in _faq(f))
     css = "<style>.emg .tbl{overflow-x:auto;max-width:100%}.pp-tbl th,.pp-tbl td{font-size:13px;padding:5px 6px;text-align:left;vertical-align:top}.pp-tbl.cmp td,.pp-tbl.cmp th{white-space:nowrap}.pp-tbl.cmp td:first-child{white-space:normal;min-width:9em}.fac-pts{margin:6px 0 4px;padding-left:1.2em}.fac-pts li{margin:3px 0}</style>"
-    return ctx["head"](title, lead1, url, ld) + css + f"""
+    return ctx["head"](title, desc, url, ld) + css + f"""
 <main>
 <section class="area-hero">
   <div class="wrap">
@@ -154,19 +203,20 @@ def render(ctx, f):
     <div class="emg">
       <div class="emg-tips" style="margin-top:0"><h2 style="font-size:1.05em;margin:0 0 4px">要点</h2><ul class="fac-pts">{"".join(f"<li>{e(x)}</li>" for x in pts)}</ul></div>
       <div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">基本の情報</h2><div class="tbl"><table class="pp-tbl"><thead><tr><th>項目</th><th>内容</th><th>出どころ</th></tr></thead><tbody>{rows}</tbody></table></div></div>
-      {card}
+      {choice + chr(10) + "      " if choice else ""}{card}
+      {vis_html}
       {_cmp(e, f)}
       <div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">よくある質問</h2><dl>{faq_html}</dl></div>
       <div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">関連するページ</h2><ul class="other"><li><a href="/sougi/{slug}/">{e(pf)}のペット火葬・霊園と市区の受け付け</a></li><li><a href="/guide/pet-cremation-types/">ペットの火葬の種類と料金</a></li><li><a href="/guide/pet-died-first/">ペットが亡くなったら、すぐにすること</a></li><li><a href="/guide/pet-memorial/">お骨の供養と、ペット霊園・納骨堂の選び方</a></li><li><a href="/guide/farewell/">お別れの日の移動</a></li></ul></div>
       <p class="emg-free">当サイトは{e(nm)}とは別の運営で、施設からお金をもらっていません。おすすめや順位ではありません。内容は変わることがあるので、頼む前に必ず公式サイトでご確認ください。</p>
-      {FC.biz(e, "ペット火葬・霊園")}
+      {FC.biz(e, "ペット葬儀・火葬・霊園")}
       <p class="emg-note">掲載の内容の誤りや、掲載をやめたいご希望は、<a href="/contact/">お問い合わせ</a>からお知らせください。</p>
     </div>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="sh"><h2>火葬場や霊園への移動は、ペットタクシーで</h2><p>車がないとき、家族と一緒に、家の前から施設の前まで移動できます。当日の依頼もできます。</p></div>
+    <div class="sh"><h2>{move_h}</h2><p>{move_p}</p></div>
   </div>
 </section>
 </main>

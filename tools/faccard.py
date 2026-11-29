@@ -11,6 +11,8 @@
 # - 文字は消さない・隠さない（くわしくは <details> の中。検索・AIにも読める）。電話番号・順位・点数順はなし。
 import os, re, json, html, hashlib
 
+import decisionfit
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # 分野ごとの設定。kinds＝「どの子？」に出す動物、size＝大きさ（犬）を聞く、senior／puppy＝シニア・介護／子犬を聞く
@@ -18,9 +20,9 @@ CATS = {
     "dog-trainer": dict(key="trainer", noun="しつけ教室", icon="dog", kinds=["dog"], puppy=True, label="ドッグトレーナー・しつけ教室"),
     "pet-sitter": dict(key="sitter", noun="ペットシッター", icon="home", kinds=["dog", "cat", "small", "bird"], label="ペットシッター"),
     "rojin-home": dict(key="rojin", noun="老犬ホーム", icon="home", kinds=["dog", "cat"], size=True, label="老犬ホーム・老猫ホーム"),
-    "trimming": dict(key="trimming", noun="出張トリミング", icon="scissors", kinds=["dog", "cat"], size=True, senior=True, label="出張トリミング"),
+    "trimming": dict(key="trimming", noun="トリミング", icon="scissors", kinds=["dog", "cat"], size=True, senior=True, label="出張トリミング・トリミングサロン"),
     "pet-hotel": dict(key="hotel", noun="ペットホテル", icon="bed", kinds=["dog", "cat"], size=True, senior=True, label="ペットホテル"),
-    "sougi": dict(key="sougi", noun="ペット火葬・霊園", icon="flower", kinds=[], label="ペット火葬・霊園"),
+    "sougi": dict(key="sougi", noun="ペット葬儀・火葬・霊園", icon="flower", kinds=[], label="ペット葬儀・火葬・霊園"),
     "hospital": dict(key="hospital", noun="動物病院", icon="cross", kinds=["dog", "cat", "small", "bird", "exotic"], size=True, label="動物病院"),
     "joto": dict(key="joto", noun="譲渡の窓口", icon="heart", kinds=["dog", "cat"], want=True, label="譲渡の窓口・保護団体"),
 }
@@ -81,21 +83,39 @@ _SVC = re.compile(r"^(提供内容|内容|できること|サービス)$")
 # 条件の印（data-flags）を、カードのチップと「こんな人に」の言葉にする（公式サイトの情報から作った印だけ）
 FLAG_CHIP = {
     "large": "大型犬OK", "cat_only": "猫専用", "cat": "猫OK", "vet": "病院が併設", "pickup": "送迎あり", "senior": "シニア・介護OK",
-    "night_staff": "夜もスタッフ", "camera": "カメラで見守り", "run": "ドッグラン", "private_room": "個室", "car": "トリミングカー", "in_home": "家の中で",
+    "night_staff": "夜もスタッフ", "camera": "カメラで見守り", "run": "ドッグラン", "private_room": "個室", "car": "トリミングカー", "in_home": "家の中で", "shop": "お店で（サロン）",
 }
 FOR_TEXT = {
     # 印・タグ → こんな人に（短く。言い切りすぎない）
     "large": "大型犬の子", "cat_only": "犬の声が苦手な猫", "senior": "シニアや持病のある子", "pickup": "送り迎えしてほしい人",
     "vet": "病院が近いと安心な人", "camera": "留守中も様子を見たい人", "private_room": "静かな個室がいい子", "run": "体を動かしたい子",
-    "night_staff": "夜も人がいると安心な人", "car": "家の前でトリミングしたい人", "in_home": "家の中でしてほしい人",
+    "night_staff": "夜も人がいると安心な人", "car": "家の前でトリミングしたい人", "in_home": "家の中でしてほしい人", "shop": "近くのお店に連れていける人",
     "出張・訪問": "家での困りごとを家で見てほしい人", "教室・グループ": "ほかの犬と一緒に練習したい人", "パピー": "子犬を迎えたばかりの人", "問題行動": "吠え・かみ癖に困っている人",
     "幼稚園・保育園": "日中あずけて社会性を育てたい人", "預かり訓練": "まとめて預けて練習したい人", "オンライン": "近くに教室がない人",
     "猫": "猫を家で留守番させたい人", "小動物": "うさぎ・小動物の飼い主", "鳥": "鳥の飼い主", "散歩": "散歩も頼みたい人",
-    "個別火葬": "お骨を返してほしい人", "立ち会い": "最後まで見送りたい人", "お迎え・訪問火葬": "家まで来てほしい人", "霊園・納骨": "納骨の場所もさがしている人",
+    "個別火葬": "お骨を返してほしい人", "立ち会い": "最後まで見送りたい人", "お迎えまたは訪問火葬": "お迎え、または訪問火葬を探している人", "霊園・納骨": "納骨の場所もさがしている人",
 }
 
 # ---- 公式サイトの情報から「合う・合わない」のデータを作る ----
-def fit_attr(animals=None, only=False, sizes=None, max_kg=None, senior=None, puppy=None, animals_text=""):
+def fit_attr_str(d):
+    """data-fit をシングルクォートで書く（値はDOM上まったく同じ。JSONの " を &quot; にしない分だけ小さくなる）。& ' < > は必ずエスケープする。"""
+    v = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+    v = v.replace("&", "&amp;").replace("'", "&#39;").replace("<", "&lt;").replace(">", "&gt;")
+    return " data-fit='" + v + "'"
+
+def fit_attr_values(h):
+    """HTMLの中の data-fit の値（ダブル・シングルどちらの書き方でも）を取り出す。"""
+    return [html.unescape(a or b) for a, b in re.findall(r'data-fit="([^"]*)"|data-fit=\'([^\']*)\'', h)]
+
+def fit_single_quote(h):
+    """ダブルクォートで書かれた data-fit を、同じ値のままシングルクォートの書き方にそろえる（DOM上の値は変わらない。& ' < > はエスケープ）。"""
+    def sub(m):
+        v = html.unescape(m.group(1))
+        v = v.replace("&", "&amp;").replace("'", "&#39;").replace("<", "&lt;").replace(">", "&gt;")
+        return " data-fit='" + v + "'"
+    return re.sub(r' data-fit="([^"]*)"', sub, h)
+
+def fit_attr(animals=None, only=False, sizes=None, max_kg=None, senior=None, puppy=None, animals_text="", fee=False, closed=False):
     """生成側からカードに足す属性（' data-fit="…"'）。書いていないことは渡さない（＝要確認）。"""
     d = {}
     if animals: d["a"] = list(dict.fromkeys(animals))
@@ -105,8 +125,24 @@ def fit_attr(animals=None, only=False, sizes=None, max_kg=None, senior=None, pup
     if max_kg: d["kg"] = max_kg
     if senior: d["sen"] = 1
     if puppy: d["pup"] = 1
+    if fee: d["fee"] = 1
+    if closed: d["cl"] = 1  # いま受け入れを休止している（公式サイトの表示）。動物の識別は消さず、「合うところ」では合わない扱い
     if not d: return ""
-    return ' data-fit="' + html.escape(json.dumps(d, ensure_ascii=False, separators=(",", ":"))) + '"'
+    return fit_attr_str(d)
+
+
+def _fee_of(r):
+    """料金が数字で分かるか（facts の「料金」に金額がある）。"""
+    return any(isinstance(f, dict) and f.get("k") == "料金" and f.get("yen") for f in (r.get("facts") or []))
+
+
+def _sizes_in(t):
+    """公式サイトの文から受けられる大きさを読む（大型犬の受け入れが書いてあるか中心。お断りの文は除く）。"""
+    if re.search(r"大型犬[^、。]{0,4}(不可|お断り|NG|対象外)", t): return None
+    if re.search(r"大型犬|大型の犬|25kg", t): return ["s", "m", "l"]
+    if re.search(r"中型犬(まで|以下|〜|まで可)", t): return ["s", "m"]
+    if re.search(r"小型犬(のみ|だけ|専門|限定)", t): return ["s"]
+    return None
 
 def _kinds_in(t):
     a = []
@@ -117,9 +153,62 @@ def _kinds_in(t):
     if re.search(r"エキゾ|爬虫|は虫|カメ|トカゲ|ヘビ", t): a.append("exotic")
     return a
 
+def rojin_only(a, t):
+    """「要確認」「記載なし」「など」は他の動物を断った印にしない。"""
+    return bool(a) and "など" not in t and not re.search(r"要確認|記載なし", t)
+
 def _load(name):
     try: return json.load(open(os.path.join(HERE, name), encoding="utf-8"))
     except Exception: return None
+
+# カードに付ける補助情報（料金の目安＝facts の最安値、座標＝geodata、住所・市区町村）。
+# 並び替え（料金）・半径の絞り込み・口コミリンク・タクシー料金リンクに使う（Nori 2026-11-26）。
+_META = {}
+
+def _uq_compact(s):
+    # 日本語はそのまま（ブラウザが送るときに符号化する。意味は同じ）。ASCII の記号だけ % 符号化する。
+    from urllib.parse import quote
+    return "".join(c if (ord(c) > 127 or c.isalnum() or c in "-_.~") else quote(c) for c in s)
+
+def _yen_of(r):
+    facts = [f for f in (r.get("facts") or []) if isinstance(f, dict)]
+    base = [f["yen"] for f in facts if f.get("k") == "料金" and isinstance(f.get("yen"), int) and 300 <= f["yen"] <= 1000000]
+    if base: return min(base)
+    if any(f.get("k") == "料金" and "yen" in f and f["yen"] is None for f in facts): return None  # 並べ替えの基準にできる金額がない（「yen: null」と明記した施設）。文中の上限・加算・預かり金・面会費の最小値を拾わない
+    vals = []
+    def walk(v):
+        if isinstance(v, str): vals.extend(int(x.replace(",", "")) for x in re.findall(r"(\d[\d,]*)\s*円", v))
+        elif isinstance(v, list):
+            for x in v: walk(x)
+        elif isinstance(v, dict):
+            for x in v.values(): walk(x)
+    for f in (r.get("facts") or []):
+        if isinstance(f, dict): walk(f.get("v", ""))
+    if not vals:
+        for k in ("fee", "services", "more"):
+            if r.get(k): walk(r[k])
+    vals = [v for v in vals if 300 <= v <= 1000000]
+    return min(vals) if vals else None
+
+# 葬儀・火葬：visit = 来館して使える場所が公式サイトで確認できているか（public＝確認済み。ほかは経路・タクシーを出さずに、理由をカードに書く）
+_VISIT_TXT = {
+    "unconfirmed": "来館できる場所（火葬場・霊園）は、このカードでは確認できていません。行く前に公式サイトでご確認ください。",
+    "none": "訪問火葬対応：ご自宅などへ火葬車が来て火葬します。来館して使える施設は、このカードでは確認できていません。",
+    "office": "受付の事務所です。来館して使える施設は、このカードでは確認できていません。",
+}
+
+def _meta_put(key, fname, r):
+    if not r.get("name"): return
+    ll, prec = None, None
+    try:
+        import geodata
+        ll, prec = geodata.facility_ll(fname, r)
+    except Exception:
+        pass
+    _META.setdefault(key, {})[r["name"]] = dict(
+        yen=_yen_of(r), ll=ll, prec=prec, addr=r.get("addr") or "",
+        city=r.get("city") or "", pref=r.get("pref") or (r.get("prefs") or [""])[0],
+        cremation_summary=r.get("cremation_summary"), visit=r.get("visit"), notice=r.get("notice"))
 
 def _fit_table():
     """分野ごとに、名前 → data-fit の文字列。"""
@@ -127,43 +216,58 @@ def _fit_table():
     T = {k: {} for k in ("trainer", "sitter", "rojin", "trimming", "hotel", "hospital")}
     tr = _load("trainers.json") or {}
     for t in tr.get("trainers", []):
+        _meta_put("trainer", "trainers.json", t)
         tags = FC.trainer_tags(t)
-        T["trainer"][t["name"]] = fit_attr(["dog"], True, puppy=bool({"パピー", "幼稚園・保育園"} & set(tags)), animals_text="犬")
+        ttxt = (t.get("services") or "") + " " + " ".join(f.get("v", "") for f in (t.get("facts") or []) if isinstance(f, dict))
+        T["trainer"][t["name"]] = fit_attr(["dog"], True, _sizes_in(ttxt), puppy=bool({"パピー", "幼稚園・保育園"} & set(tags)), animals_text="犬", fee=_fee_of(t))
     si = _load("sitters.json") or {}
     for s in si.get("sitters", []):
+        _meta_put("sitter", "sitters.json", s)
         ch = si.get("chains", {}).get(s.get("chain"), {})
         txt = (s.get("animals") or "") + (" " + ch.get("note", "") if s.get("chain") != "indie" else "")
         a = _kinds_in(txt)
         only = bool(re.search(r"専門|のみ|専用|だけ", s.get("animals") or ""))
-        if a: T["sitter"][s["name"]] = fit_attr(a, only, animals_text="・".join(KIND_LABEL[k] for k in a))
+        if s.get("no_new_dog"):
+            a = [k for k in _kinds_in(s.get("animals", "")) if k != "dog"]
+            only = True
+        stxt = txt + " " + " ".join(f.get("v", "") for f in (s.get("facts") or []) if isinstance(f, dict))
+        if a: T["sitter"][s["name"]] = fit_attr(a, only, _sizes_in(stxt), animals_text="・".join(KIND_LABEL[k] for k in a), fee=_fee_of(s))
     ro = _load("rojin.json") or {}
     for h in ro.get("homes", []):
+        _meta_put("rojin", "rojin.json", h)
         t = h.get("animals", "")
         a = _kinds_in(t)
         if "猫は受けていません" in t: a = [k for k in a if k != "cat"]
         sizes, kg = None, None
-        if "小型犬5kg未満" in t: sizes = ["s"]
+        if "小型犬5kg未満" in t: sizes = ["s", "m"] if "中型犬15kg未満" in t else ["s"]  # 中型犬（15kg未満）も受けると公式サイトにあれば、中型の子で絞っても出す
         elif re.search(r"大型|小型・中型・大型", t): sizes = ["s", "m", "l"]
         m = re.search(r"(\d+)kgまで", t)
         if m: kg = int(m.group(1))
-        T["rojin"][h["name"]] = fit_attr(a, bool(a) and "など" not in t, sizes, kg, senior=True, animals_text="・".join(KIND_LABEL[k] for k in a))
+        T["rojin"][h["name"]] = fit_attr(a, rojin_only(a, t), sizes, kg, senior=True, animals_text="・".join(KIND_LABEL[k] for k in a), fee=_fee_of(h), closed=bool(h.get("closed")))
     gr = _load("grooming.json") or {}
     for g in gr.get("groomers", []):
+        _meta_put("trimming", "grooming.json", g)
         a = ["dog"] + (["cat"] if g.get("cat") else [])
-        T["trimming"][g["name"]] = fit_attr(a, False, ["s", "m", "l"] if g.get("large") else None, g.get("max_kg"), g.get("senior"))
+        T["trimming"][g["name"]] = fit_attr(a, False, ["s", "m", "l"] if g.get("large") else None, g.get("max_kg"), g.get("senior"), fee=_fee_of(g))
     ho = _load("hotels.json") or {}
     for h in ho.get("hotels", []):
+        _meta_put("hotel", "hotels.json", h)
         if h.get("cat_only"): a, only = ["cat"], True
         else: a, only = ["dog"] + (["cat"] if h.get("cat") else []), False
         T["hotel"][h["name"]] = fit_attr(a, only, ["s", "m", "l"] if h.get("large") and not h.get("cat_only") else None, h.get("max_kg"), h.get("senior"),
-                                         animals_text="猫だけ" if h.get("cat_only") else "")
+                                         animals_text="猫だけ" if h.get("cat_only") else "", fee=_fee_of(h))
     hp = _load("hospitals.json") or {}
     for kind in ("visit", "cat", "exotic", "large"):
         for h in hp.get(kind, []):
+            _meta_put("hospital", "hospitals.json", h)
             t = h.get("animals", "")
             a = _kinds_in(t)
             T["hospital"][h["name"]] = fit_attr(a, bool(a) and not re.search(r"など|ほか|その他|相談", t), ["s", "m", "l"] if kind == "large" else None,
-                                                animals_text=t[:40])
+                                                animals_text=t[:40], fee=_fee_of(h))
+    sg = _load("sougi_facilities.json") or {}
+    for f in sg.get("facilities", []): _meta_put("sougi", "sougi_facilities.json", f)
+    jt = _load("joto.json") or {}
+    for c in jt.get("centers", []): _meta_put("joto", "joto.json", c)
     return T
 
 # ---- カードを1枚ずつ作りかえる ----
@@ -292,7 +396,10 @@ def _edge_line(ic, lab, val, conf):
     if ic != "paw": return (ic, lab, val)
     ks = _kinds_in(val)
     other = [x for x in _split_items(val) if not re.fullmatch(r"(犬|猫|イヌ|ネコ|ドッグ|キャット|犬猫|わんちゃん|ねこちゃん)(OK|可)?", x)]  # 条件つき（「犬（5kg未満）」など）は残す
-    if other: return (ic, lab, "・".join(other))
+    if other:
+        # 病院の対象動物の行では、犬猫も明記されている場合に対象外と読ませない。
+        prefix = "犬・猫のほか " if conf["key"] == "hospital" and {"犬", "猫"} <= set(_split_items(val)) else ""
+        return (ic, lab, prefix + "・".join(other))
     if ks == ["cat"] and "dog" in conf["kinds"]: return (ic, lab, "猫だけ")
     if ks == ["dog"] and "cat" in conf["kinds"] and len(conf["kinds"]) > 1: return (ic, lab, "犬だけ")
     return None
@@ -345,15 +452,43 @@ def build_card(card, conf, fit_by_name):
     # 安心の材料（ペットホテルの動物取扱業の登録・夜のスタッフなど。Nori 2026-11-16「どこが信用できるかわからない」）：緑のチェックの札で、名前のすぐ下に
     trust = [v for l, v, _ in rows if l == "安心の材料"]
     rows = [r for r in rows if r[0] != "安心の材料"]
+    # 比較に使う具体的な条件は、件数を絞ってカードに直接残す。
+    cat = next((k for k in decisionfit.DISPLAY if CATS[k] is conf), "")
+    decisions = []
+    priorities = decisionfit.DISPLAY.get(cat, ())
+    priorities = tuple(label for _, label in decisionfit.options(cat)) + priorities
+    prices = {val for lab, val, _ in rows if _PRICE.search(lab)} if cat else set()
+    shown_values = set()
+    for lab in priorities:
+        for i, (k, val, _) in enumerate(rows):
+            if k == lab and len(decisions) < 2 and val and val not in shown_values and val not in prices:
+                decisions.append((i, k, val))
+                shown_values.add(val)
+                break
     # 見せる行：場所 → 料金 → 時間 → 動物 → 資格（4行まで）。のこりは「くわしく」
-    pick, used = [], set()
+    pick, used = [], {i for i, (k, val, _) in enumerate(rows)
+                      if val in shown_values or val in prices and any(k == label for _, label in decisionfit.options(cat))}
     def take(rx, ic):
         for i, (lab, val, x) in enumerate(rows):
             if i in used or not rx.search(lab): continue
             used.add(i); pick.append((ic, lab, val)); return True
         return False
     if not take(_AREA, "car"): take(_ADDR, "pin")
-    take(_PRICE, "yen"); take(_TIME, "clock"); take(_ANIM, "paw")
+    take(_PRICE, "yen"); take(_TIME, "clock")
+    if conf["key"] == "hotel": take(re.compile(r"^受け入れの注意$"), "list")
+    # 老犬ホームは見学や預かりの可否、家族が見られるかを変える条件を折りたたまない。
+    care_rows = []
+    if conf["key"] == "rojin":
+        for i, (lab, val, _) in enumerate(rows):
+            if lab in ("大型犬の条件", "予約の条件", "見守りカメラ") or (
+                    lab == "見学・面会" and "所在地" in val and "個別" in val):
+                used.add(i); care_rows.append((lab, val))
+    # ホテルの送迎が対象外でも、併設サービスだけの送迎条件はカード上で見せる。
+    if conf["key"] == "hotel":
+        for i, (lab, val, _) in enumerate(rows):
+            if lab == "送迎" and "のみの利用は対象外" in val:
+                used.add(i); care_rows.append((lab, val))
+    take(_ANIM, "paw")
     if len(pick) < 4: take(_CERT, "badge")
     if conf["key"] == "trainer": take(_CAREER, "clock")
     dp = []
@@ -365,7 +500,7 @@ def build_card(card, conf, fit_by_name):
     # チップ：印（data-flags）・タグ（data-tags）・提供内容の短い言葉
     flags = (re.search(r'data-flags="([^"]*)"', opentag) or [None, ""])[1].split()
     tags = [html.unescape(x) for x in (re.search(r'data-tags="([^"]*)"', opentag) or [None, ""])[1].split("|") if x]
-    ch = [FLAG_CHIP[f] for f in flags if f in FLAG_CHIP and f != "cat"] + [t for t in tags + chips if not re.fullmatch(r"(犬|猫|犬・猫)(OK|可|も)?", t)]  # 犬OK・猫OK はだれでも分かるので出さない
+    ch = [FLAG_CHIP[f] for f in flags if f in FLAG_CHIP and f != "cat"] + [t for t in tags + chips if not re.fullmatch(r"(犬|猫|犬・猫)(OK|可|も)?", t) and not re.fullmatch(r"p\d+", t)]  # 犬OK・猫OK はだれでも分かるので出さない。p◯◯ は費用の帯のしぼりこみ専用の印（facility_cards.sougi_tags）で、チップには出さない
     ch += [s for s in svc_items if len(s) <= 12]
     if trust:  # 緑のチェックに出したことは札にくり返さない（「夜もスタッフ」など）
         _tl = [x.strip() for x in re.split(r"[、,]", trust[0])]
@@ -399,6 +534,10 @@ def build_card(card, conf, fit_by_name):
     ft = list(dict.fromkeys(features(rows, rest, ch) + [c for c in ch if len(c) <= 10 and "|" not in c and c not in dp]))
     if ft: ot = ot[:-1] + f' data-ft="{html.escape("|".join(ft))}">'
     if dp: ot = ot[:-1] + f' data-dp="{html.escape("|".join(dp))}">'
+    meta = _META.get(conf["key"], {}).get(name)
+    if meta:
+        if meta.get("yen"): ot = ot[:-1] + f' data-yen="{meta["yen"]}">'
+        if meta.get("ll"): ot = ot[:-1] + f' data-lat="{meta["ll"][0]}" data-lng="{meta["ll"][1]}" data-geo="{meta["prec"]}">' 
     # 見出しの「◯◯市の動物病院」は地域の見出しと重なるので出さない（Nori 2026-11-15「柏市の下に柏市の動物病院って全てのカードに入れてるけど不要」）
     body = [f'<div class="fc-name">{head}</div>']
     if fors: body.append(f'<p class="fc-catch">{html.escape("・".join(fors[:2]))}に</p>')
@@ -420,6 +559,19 @@ def build_card(card, conf, fit_by_name):
         body.append(f'<p class="fc-line" title="{html.escape(_short(lab))}">{icon(ic)}<span>{html.escape(v)}</span></p>')
     for ic, lab, val in pick:
         if ic == "yen": body.append(f'<p class="fc-price" title="{html.escape(_short(lab))}">{icon("yen")}<span>{html.escape(val)}</span></p>')
+    for lab, val in care_rows:
+        # 併設サービスだけの送迎は、末尾の「ホテルは対象外」をスマホでも省略しない。
+        span_attr = ' style="display:block;overflow:visible"' if conf["key"] == "hotel" and lab == "送迎" else ""
+        body.append(f'<p class="fc-line" title="{html.escape(lab)}">{icon("list")}<span{span_attr}>{html.escape(lab)}：{html.escape(val)}</span></p>')
+    for _, lab, val in decisions:
+        if (lab, val) in care_rows: continue
+        body.append(f'<p class="fc-line" title="{html.escape(lab)}">{icon("list")}<span style="display:block;overflow:visible">{html.escape(lab)}：{html.escape(val)}</span></p>')
+    if meta and (meta.get("visit") in _VISIT_TXT or meta.get("notice")):  # 来館できる場所が確認できていない・訪問だけ・受付だけ・休止中などを、カードに見えるように書く
+        _nt = meta.get("notice") or _VISIT_TXT[meta["visit"]]
+        body.append(f'<p class="fc-line" title="ご利用の前に">{icon("badge")}<span>{html.escape(_nt)}</span></p>')
+    if meta and meta.get("cremation_summary"):
+        summary = html.escape(meta["cremation_summary"])
+        body.append(f'<p class="fc-line" title="返骨・立ち会い">{icon("badge")}<span>返骨・立ち会い：{summary}</span></p>')
     more = [f'<small>{html.escape(lab)}：{html.escape(val)}</small>' for ic, lab, val in lines[3:]] + more
     if ch: body.append('<ul class="fc-tags">' + "".join(f"<li>{html.escape(c)}</li>" for c in ch[:4]) + "</ul>")
     body.append('<p class="fc-fit" hidden></p>')
@@ -431,10 +583,14 @@ def build_card(card, conf, fit_by_name):
             hm = re.search(r'href="([^"]*)"', x); hf = hm.group(1) if hm else ""
             full = _txt(x).rstrip(" →")
             if hf.startswith("/?") or "#form" in hf:
-                acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="{hf}" aria-label="{html.escape(full)}">タクシー料金</a>')
+                acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="{hf}" aria-label="{html.escape(full)}">ペットタクシーの料金</a>')
             else:
                 acts.append(f'<a class="emg-taxi fc-a fc-a-info" href="{hf}" aria-label="{html.escape(full)}">くわしく</a>')
         else: acts.append(x)
+    if meta and conf["key"] in ("hotel", "rojin", "sougi", "hospital") and meta.get("visit", "public") == "public" and not any("emg-taxi" in x for x in tail):  # 行き先までのタクシー料金（Nori 2026-11-26）
+        from urllib.parse import quote as _uq
+        _to = meta.get("addr") or ((meta.get("pref") or "") + (meta.get("city") or "") + name)
+        acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="/?to={_uq_compact(_to[:80])}#form" aria-label="{html.escape(name)}のタクシー料金">ペットタクシーの料金</a>')
     if more: acts.append('<details class="fc-more"><summary class="fc-a fc-a-more">そのほか</summary><div class="fc-more-b">' + "".join(more) + "</div></details>")
     if acts: body.append('<div class="fc-acts">' + "".join(acts) + "</div>")
     return ot + ph + '<div class="fc-body">' + "".join(body) + "</div></div>"
@@ -454,7 +610,7 @@ def panel(conf, kinds_used, has_size, has_sen, has_pup, n, fts=(), box=False, dp
     if has_size and "dog" in conf["kinds"]: ex.append('<button type="button" data-v="big" aria-pressed="false">大型犬</button>')
     if has_sen and conf.get("senior"): ex.append('<button type="button" data-v="sen" aria-pressed="false">シニア・介護</button>')
     if has_pup and conf.get("puppy"): ex.append('<button type="button" data-v="pup" aria-pressed="false">子犬</button>')
-    if ex: rows.append('<div class="fp-row"><span class="fp-l">うちの子は</span><div class="fp-btns" data-g="x">' + "".join(ex) + "</div></div>")
+    if ex: rows.append('<div class="fp-row"><span class="fp-l">よく使用される項目</span><div class="fp-btns" data-g="x">' + "".join(ex) + "</div></div>")
     if dps: rows.append('<div class="fp-row"><span class="fp-l">診療科目</span><div class="fp-btns fp-ft" data-g="d">' +
                         "".join(f'<button type="button" data-v="{html.escape(v)}" aria-pressed="false">{html.escape(v)}</button>' for v in dps) + "</div></div>")
     if fts: rows.append('<div class="fp-row"><span class="fp-l">しぼる</span><div class="fp-btns fp-ft" data-g="f">' +
@@ -469,9 +625,8 @@ CSS = """<style id="fccss">
 .fr{margin:4px 0 18px}
 .fr-h{font-size:1.05rem!important;font-weight:800;margin:10px 0 8px!important;display:flex;align-items:baseline;gap:8px}
 .fr-h small{font-size:.78rem;font-weight:600;color:var(--ink-3,#6b625b)}
-.fr-s{display:flex;align-items:stretch;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.fr-s{display:grid;gap:12px;padding:2px 2px 12px}
 .fr-more{margin:4px 0 18px;font-size:14px}.fr-more a{color:#c2410c;font-weight:600}
-.fr-s>.emg-item.fc{flex:0 0 80%;max-width:330px;scroll-snap-align:start}
 .fr-s>.emg-item.fc[hidden],.fr-s>.emg-item.fac-off,.emg-item.fc.fc-off{display:none}
 .fr:not(:has(.emg-item.fc:not([hidden]):not(.fac-off):not(.fc-hid):not(.fc-off))),.fr-empty{display:none!important}
 .fc-ph{position:relative;aspect-ratio:4/3;background:#f4f1ee;overflow:hidden}
@@ -536,7 +691,7 @@ CSS = """<style id="fccss">
 .fp-now b{font-weight:800}
 .fp-hide{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--ink-2,#5a524b)}
 .fp-hide input{width:18px;height:18px}
-@media (min-width:760px){.fr-s>.emg-item.fc{flex-basis:300px}}
+@media (min-width:760px){.fr-s{grid-template-columns:1fr 1fr}}
 </style>"""
 
 FIT_JS = '<script src="/fit.js" defer></script>'
@@ -583,12 +738,29 @@ def rows(h):
     out.append(h[pos:])
     return "".join(out)
 
+def _star_pad(h):
+    """外したマップの口コミリンクと同じ長さの見積もり（件数の決め方を変えないためだけに使い、ページには入れない）。"""
+    out = []
+    for m in _OPEN.finditer(h):
+        hd = m.group(0)
+        nm = (re.search(r'data-name="([^"]*)"', hd) or [None, ""])[1]
+        pf = (re.search(r'data-pref="([^"]*)"', hd) or [None, ""])[1]
+        out.append('<a class="fc-a fc-a-star" href="https://www.google.com/maps/search/?api=1&query=' + _uq_compact(nm + pf) + '" target="_blank" rel="noopener">リンクの文字の分の見積もり用の文字列</a>')
+    return "".join(out)
+
+_EST_BASE = 52 * 1024
+_EST_ROJIN_NATIONAL = 54528  # 老犬ホームの全国のページだけ：県ごと3件の見積もりが料金の項目を足すと53,608になり、52*1024（53,248）を360バイト超えて2件に落ちるため。実際の上限（61,440・cardpolicy 60,800）は変えない。2026-11-28 さらに4施設（R027・R036・R142・R122）の料金の項目を足すと3件の見積もりが53,865になり、前の上限53,760を105バイト超えて2件に落ち20施設が消えるため、54,016（53,248+768）にした。出来上がりの全国のページは gzip 60,659（実際の上限60,800の内） 2026-11-28 #926 が全国のページに集計の箱（stats_html）を足し、見積もりが54,016を超えて県ごと2件に落ち20施設が消えるため、54,528（54,016+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。出来上がりの全国のページは gzip 60,233、data-fid 115のまま
+_EST_LIMIT = _EST_BASE
+_ROJIN_NATIONAL_KEEP = ("R068", "R070", "R138", "R037")  # 2026-11-29 公式サイトで確かめた8施設を足したとき、県ごとの3件の枠から押し出された3件（R068・R070・R138。足す前に全国のページに出ていた）と、同じ福岡県の枠にいるR037。tests/rojin-national-baseline.test.cjs が全国のページから消えた施設を検出する
+_SOUGI_NATIONAL_KEEP = ("S70883b", "S11d757", "S117e63")  # 88件を足したとき、県ごとの2件の枠から押し出された3件（足す前に全国のページに出ていた）
+
 def _too_big(h):
     """情報ページの重さの上限（tests/info-light.test.cjs の60KB）を超えるなら作りかえない（全部の施設を並べる全国のページ。県のページで見せる）"""
     import gzip
-    return len(gzip.compress(h.encode("utf-8"), 9)) > 52 * 1024  # あとで cardskin.py がカードの形をそろえて少し重くなるので、余裕を残す
+    # 2026-11-27 マップへ飛ぶ口コミのリンクを外した。以前の件数の決め方（リンクの分だけ重い前提で作った余裕）を変えないよう、外す前と同じ重さの見積もりを足して測る。
+    return len(gzip.compress((h + _star_pad(h)).encode("utf-8"), 9)) > _EST_LIMIT  # あとで cardskin.py がカードの形をそろえて少し重くなるので、余裕を残す
 
-def _trim(h, keep):
+def _trim(h, keep, retained=()):
     """全国のページで重すぎるとき、都道府県ごとの箱（emg-pref、見出しに県のページへのリンク）に最初の keep 件だけ残し、のこりは県のページへのリンクにする（施設は県のページにすべて載っている。tests/info-light の「上限を超えたら県のページへのリンクに」）"""
     out, i = [], 0
     for sm in re.finditer(r'<section class="emg-pref"[^>]*>', h):
@@ -599,12 +771,15 @@ def _trim(h, keep):
         cards = [m for m in _OPEN.finditer(sec)]
         if not lk or len(cards) <= keep:
             out.append(h[i:se]); i = se; continue
-        parts, j, k, cut = [], 0, 0, 0
-        for m in cards:
+        pinned = {n for n, m in enumerate(cards) if any(
+            f'data-fid="{fid}"' in sec[m.start():_end(sec, m.start(), "div")] for fid in retained)}
+        normal = (n for n in range(len(cards)) if n not in pinned)
+        included = pinned | {next(normal) for _ in range(max(0, keep - len(pinned)))}
+        parts, j, cut = [], 0, 0
+        for n, m in enumerate(cards):
             if m.start() < j: continue
             e = _end(sec, m.start(), "div")
-            k += 1
-            if k > keep:
+            if n not in included:
                 parts.append(sec[j:m.start()]); j = e; cut += 1
         parts.append(sec[j:])
         sec2 = "".join(parts)
@@ -618,7 +793,7 @@ _MORE = re.compile(r'<details class="fc-more"><summary class="fc-a fc-a-more">�
 
 def _lazy(h, url):
     """施設の多い県のページ（東京など）で重さの上限を超えるときは、カードの「そのほか」の中身だけを同じフォルダの more.json に分け、
-    開いたときに /facility.js が読む（中身は消さない。カード・さがす欄・行はそのまま）。返り値は (ページ, more.json の中身)"""
+    開いたときにページの中の小さなスクリプトが読む（中身は消さない。カード・さがす欄・行はそのまま）。返り値は (ページ, more.json の中身)"""
     store, out, i = {}, [], 0
     for m in _MORE.finditer(h):
         k = h.rfind('data-fid="', 0, m.start())
@@ -630,8 +805,11 @@ def _lazy(h, url):
         out.append(f'<details class="fc-more" data-more="{url}more.json" data-mid="{html.escape(fid)}"><summary class="fc-a fc-a-more">そのほか</summary><div class="fc-more-b">読みこんでいます…</div></details>')
         i = m.end()
     out.append(h[i:])
-    if "/facility.js" not in h: return h, {}
-    return "".join(out), store
+    if not store: return h, {}
+    js = ('<script>document.addEventListener("toggle",function(v){var d=v.target;if(!d.open||!d.getAttribute||!d.getAttribute("data-more")||d.getAttribute("data-done"))return;'
+          'd.setAttribute("data-done","1");var b=d.querySelector(".fc-more-b");fetch(d.getAttribute("data-more")).then(function(r){return r.json()})'
+          '.then(function(j){var k=d.getAttribute("data-mid");if(b&&j[k])b.innerHTML=j[k]}).catch(function(){d.removeAttribute("data-done")})},true);</script>')
+    return "".join(out).replace("</body>", js + "\n</body>", 1), store
 
 def _one(h, conf, fbn):
     """1ページを作りかえる。重すぎれば None"""
@@ -652,7 +830,7 @@ def _one(h, conf, fbn):
         h2 = h2.replace("</head>", CSS + "\n</head>", 1)
         h2 = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + sprite_for(h2), h2, count=1)
     if "data-fp" not in h2 and "data-hf" not in h2:  # 動物病院は /hosp.js のさがす欄（tools/hosp_find.py）
-        fits = [json.loads(html.unescape(x)) for x in re.findall(r'data-fit="([^"]+)"', h2)]
+        fits = [json.loads(x) for x in fit_attr_values(h2)]
         ku = {k for f in fits for k in f.get("a", [])}
         fl = [html.unescape(x).split("|") for x in re.findall(r'data-ft="([^"]*)"', h2)]
         nc = len(re.findall(r'class="emg-item emg-co fc', h2))
@@ -694,7 +872,51 @@ def _one(h, conf, fbn):
         h2 = h2[:ff] + h2[fe:]
         h2 = h2[:fn] + box + h2[fn:]
     h2 = list_first(h2)
-    return None if h2 != h and _too_big(h2) else h2
+    if h2 != h and _too_big(h2):
+        # 県のページ（県ごとの箱が1つ）だけ、全部のカードを残したまま地図の口コミリンクと座標を外して軽くする。外したものは RICH に覚え、
+        # /find-data/ のカード（さがす欄）には find_data.py が戻す。全国のページは今まで通り件数を減らす（_trim）。
+        if len(re.findall(r'<section class="emg-pref"', h2)) > 1: return None
+        h3 = _lean(h2)
+        return None if _too_big(h3) else h3
+    return h2
+
+_LEAN_A = re.compile(r'<a class="fc-a fc-a-star" href="https://www\.google\.com/maps/search/[^"]*"[^>]*>[^<]*</a>')
+_LEAN_G = re.compile(r' data-(?:lat|lng|geo)="[^"]*"')
+RICH = {}  # data-fid -> 県のページのカードから外したもの（座標の属性・地図の口コミリンクと、戻す位置の手がかり）
+
+def _lean(h):
+    out, i = [], 0
+    for m in _OPEN.finditer(h):
+        if m.start() < i: continue
+        s = m.start(); e = _end(h, s, "div")
+        c = h[s:e]; hd = c[:c.find(">") + 1]
+        fid = (re.search(r'data-fid="([^"]*)"', hd) or [None, ""])[1]
+        ent = {}
+        gs = list(_LEAN_G.finditer(hd))
+        if gs: ent["geo"] = "".join(x.group(0) for x in gs); ent["geo_ctx"] = hd[:gs[0].start()][-40:]
+        am = _LEAN_A.search(c)
+        if am:
+            ent["a"] = am.group(0); ent["a_ctx"] = c[:am.start()][-60:]
+            if c[:am.start()].endswith('<div class="fc-acts">'): ent["a_ctx"] = '<div class="fc-acts">'  # 後の処理で前後が変わっても残る手がかり
+        if fid and ent: RICH[fid] = ent
+        out.append(h[i:s]); out.append(_LEAN_A.sub("", _LEAN_G.sub("", hd)) + _LEAN_A.sub("", c[len(hd):])); i = e
+    out.append(h[i:])
+    return "".join(out)
+
+def restore(card):
+    """find-data のカードに、_lean が外したものを戻す（カードの形は後の処理で変わるので、手がかりの文字列の直後に入れる）"""
+    hd = card[:card.find(">") + 1]
+    fid = (re.search(r'data-fid="([^"]*)"', hd) or [None, ""])[1]
+    ent = RICH.get(fid)
+    if not ent: return card
+    if "geo" in ent and "data-lat=" not in hd:
+        k = hd.find(ent["geo_ctx"]) if ent["geo_ctx"] else -1
+        k = k + len(ent["geo_ctx"]) if k >= 0 else len(hd) - 1
+        card = card[:k] + ent["geo"] + card[k:]
+    if "a" in ent and ent["a"] not in card:
+        k = card.find(ent["a_ctx"])
+        if k >= 0: card = card[:k + len(ent["a_ctx"])] + ent["a"] + card[k + len(ent["a_ctx"]):]
+    return card
 
 def list_first(h):
     """一覧（さがす欄とカード）を、ポイントの箱・数字・グラフより前に出す（タクシーのページのフォームと同じく、さがすものを先に。
@@ -729,11 +951,18 @@ def build(ROOT):
             p = os.path.join(base, "index.html")
             h = open(p, encoding="utf-8").read()
             if 'class="emg-item emg-co' not in h: continue
-            h2 = _one(h, conf, fbn)
+            national = os.path.normpath(base) == os.path.normpath(os.path.join(ROOT, d))
+            summary_max = {"dog-trainer": 3, "pet-hotel": 3}.get(d) if national else None
+            retained = ("T114",) if national and d == "dog-trainer" else ()
+            if national and d == "rojin-home": retained = _ROJIN_NATIONAL_KEEP
+            if national and d == "sougi": retained = _SOUGI_NATIONAL_KEEP  # 葬儀の全国のページ：取り込みで施設が増えても、すでに見えていた施設を県ごとの2件の枠から押し出さない
+            global _EST_LIMIT
+            _EST_LIMIT = _EST_ROJIN_NATIONAL if (national and d == "rojin-home") else _EST_BASE
+            h2 = None if summary_max else _one(h, conf, fbn)
             # 全部の施設を並べる全国のページが重すぎるときは、県ごとに数件だけ残して県のページへのリンクにする（写真のない古い形のまま残さない）
-            for keep in (8, 6, 4, 3, 2):
+            for keep in (n for n in (8, 6, 4, 3, 2) if summary_max is None or n <= summary_max):
                 if h2 is not None: break
-                h2 = _one(_trim(h, keep), conf, fbn)
+                h2 = _one(_trim(h, keep, retained), conf, fbn)
                 if h2 is not None: print(f"faccard: 重いので県ごとに{keep}件まで", os.path.relpath(p, ROOT))
             mp = os.path.join(base, "more.json")
             if h2 is None and base != os.path.join(ROOT, d):  # 県のページは全部の施設を残し、「そのほか」の中身だけ別のファイルに
@@ -752,7 +981,22 @@ def build(ROOT):
                 open(p, "w", encoding="utf-8").write(h2); n += 1
     return n
 
+def quote_all(ROOT):
+    """全ページの data-fit の書き方だけをシングルクォートにそろえる（ほかは何も変えない）。"""
+    n = 0
+    for d in sorted(DIRS):
+        for base, _, files in os.walk(os.path.join(ROOT, d)):
+            if "index.html" not in files: continue
+            p = os.path.join(base, "index.html")
+            h = open(p, encoding="utf-8").read()
+            h2 = fit_single_quote(h)
+            if h2 != h:
+                open(p, "w", encoding="utf-8").write(h2); n += 1
+    return n
+
 if __name__ == "__main__":
     import sys
     sys.path.insert(0, HERE)
+    if "--quote-only" in sys.argv:
+        print("faccard quote-only", quote_all(os.path.dirname(HERE)), "pages"); sys.exit(0)
     print("faccard", build(sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)), "pages")

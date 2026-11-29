@@ -44,11 +44,12 @@ WORDS = [
     (r"最大5社", "社数の上限はない（Nori 11/01）"),
     (r"\d+分以内に(?:返|ご連絡|お返事)", "返事の時間を約束しない（Nori 10/31）"),
     (r"先に答え", "「先に答え」の札は使わない（答えの文を見出しに。Nori 11/14）"),
+    (r"公式(?:サイト|ページ)?の?情報(?:だけ|のみ)を?(?:載せ|掲載|のせ)", "「公式の情報だけ載せています」と言わず、くらべる表・おすすめの理由など独自の価値を出す（Nori 11/22）"),
     (r"この子OK|この子オッケー", "札は何が合うかをそのまま書く（Nori 11/15）"),
     (r"(?:くわしく|詳しく|詳細)は(?:リンク先|公式(?:サイト|ページ)|各(?:自治体|施設)のページ)(?:で|を|へ)", "読む人には価値がない。書いてあることを読んで書く（Nori 11/16「詳しくはリンク先では価値ゼロです」）"),
 ]
 # ○ は表の印にも使うので、穴は「◯◯」（「」の中の例は除く）と TODO などだけ
-HOLES = re.compile(r"(?<![「『])◯◯(?![」』一])|TODO|FIXME|XXX|\{\{|\}\}")
+HOLES = re.compile(r"(?<![「『])◯◯(?![」』一])|(?<![A-Za-z])(?:TODO|FIXME|XXX)(?![A-Za-z])|\{\{|\}\}")
 # 消した部品（クラス・属性・文）。Nori さんが消すように言ったもの
 REMOVED = [
     (re.compile(r'class="hf-sos"|\bdata-sos\b|いま具合が悪いとき'), "動物病院の「いま具合が悪いとき」の箱（Nori 11/16 で消した）"),
@@ -56,8 +57,8 @@ REMOVED = [
     (re.compile(r'/img/stock/|\bdata-pics="|class="ux-img"'), "カードの汎用の「イメージ」写真（Nori 11/16「その施設のやつ使って」。その施設の写真だけ）"),
     (re.compile(r'(?:くわしく|詳しく)はリンク先'), "「くわしくはリンク先で」（スクリプトの中も。Nori 11/16「価値ゼロ」）"),
     (re.compile(r'data-k="？"|\[\'？\',\'不明\''), "「？不明」の印を並べる（分からないことは並べず1行に。Nori 11/16）"),
-    (re.compile(r'<select id="(?:ffPref|hospPref)" aria-label="都道府県"(?![^>]*\bhidden\b)|id="hfQ"|id="ffQ"|<datalist id="hfCities"'), "さがす欄の「どこで」を県の選択欄＋文字の欄に戻した（1つの入力で県をいくつでも・市区町村の候補。Nori 11/16。/place.js）"),
-    (re.compile(r'data-k="(?:a:small|a:bird|big|sen)"[^>]*>[^<]*</button>(?:(?!</div>).)*data-k="猫"|data-k="cat_only" data-l="猫専用"'), "さがす欄の軸がまざっている（どの動物・うちの子の条件・サービスの内容を分ける。Nori 11/16「意味不明」）"),
+    (re.compile(r'<select id="(?:ffPref|hospPref)" aria-label="都道府県"(?![^>]*\bhidden\b)|id="hfQ"|id="ffQ"|<datalist id="hfCities"'), "さがす欄の「どこで」を県の選択欄＋文字の欄に戻した（県と市区町村の2ボックスで、県はいくつでも・市区町村の候補。Nori 11/16・11/24。/place.js）"),
+    (re.compile(r'data-k="(?:a:small|a:bird|big|sen)"[^>]*>[^<]*</button>(?:(?!</div>).)*data-k="猫"|data-k="cat_only" data-l="猫専用"(?! data-g="a")'), "さがす欄の軸がまざっている（どの動物・うちの子の条件・サービスの内容を分ける。Nori 11/16「意味不明」。猫専用は「どの動物」の軸＝data-g=\"a\" の中だけ。Nori 2026-11-23 第2弾で採用）"),
     (re.compile(r'の案内には書かれていません|class="hn-unk"'), "「どの動物を受け入れるかは…書かれていません」の箱（Nori 11/16 佐倉市のスクショ。書いていないことは出さない）"),
     (re.compile(r'<h1>[^<]*迷子・犬の登録・引取りの窓口'), "迷子・登録・引取りを1つの窓口の一覧にまとめたページ（Nori 11/17「全然違うテーマ」。/jichitai/maigo/・touroku/・tebanasu/ に分け、困りごとから次にやることを出す）"),
     (re.compile(r'class="jc-br"|のページの中）を見る'), "迷子の窓口の「住まい → 窓口」の図・分かりにくいボタン（Nori 11/16「何を言ってるかわからない」。市区町村を入れて窓口1枚）"),
@@ -72,13 +73,18 @@ PREFGRID_MAX = 19    # たたまずに並べてよい都道府県のボタン・
 FAC_CATS = ["hospital", "pet-hotel", "dogrun", "pet-sitter", "trimming", "dog-trainer", "rojin-home", "sougi", "joto",
             "inu-yado", "pet-yado", "inu-cafe", "jichitai", "hinan", "emergency"]
 OWNER_CATS = ["pet-hotel", "pet-sitter", "trimming", "dog-trainer", "rojin-home", "sougi"]  # tools/ownerfit.py の CAT_WHO と同じ
-SEARCH_MARK = re.compile(r'class="(?:[^"]*\s)?(?:ux-find|hf|hn-find|bf|ff-box|fit-box|pref-pick|ux-c|emg-item|fr)(?:\s[^"]*)?"|<select\b|<input\b(?![^>]*type="hidden")')
+SEARCH_MARK = re.compile(r'class="(?:[^"]*\s)?(?:ux-find|hf|hn-find|bf|ff-box|fit-box|pref-pick|ux-c|emg-item|fr|jc-pick)(?:\s[^"]*)?"|<select\b|<input\b(?![^>]*type="hidden")')
 REASONS = {
+    "taxicta": "料金を見るボタンがペット情報と乗車条件の直後にない",
+    "matchform": "タクシー候補の判定に使う入力欄が初期表示されていない（Nori 11/26）",
     "words": "使わない言葉", "hole": "下書きの穴（◯◯など）", "removed": "消した部品がもどった", "tally": "運営側の集計を見せている", "kv": "キービジュアルがない", "trust": "運営者と掲載の基準への表示がない",
     "prefgrid": f"都道府県のボタンを{PREFGRID_MAX + 1}個以上たたまずに並べている", "intro": f"さがす欄・見出しの前の文が{INTRO_MAX}字を超える",
     "search": "施設の分野で、さがす欄より前に記事・目次がある",
-    "owner": "施設の一覧のさがす欄に「うちの子にあてはまるもの」がない（Nori 11/17「自分の子にあてはまるものを探してる」。tools/ownerfit.py）",
+    "rival": "ほかのペット情報サイト・まとめサイト（競合）へリンクしている（Nori 11/22「老犬ケアのサイトにとばすとか強豪にリンクしてどうすんの？やめて」。施設の公式サイトに替えるか、公式サイトがなければ載せない。競合の一覧は rules_check.py の RIVALS）",
+    "contact": "公式サイトも問い合わせ先もない施設を載せている（Nori 11/22「サイト開けなくて問い合わせないところは掲載しない」。データから外すか、公式サイト・獣医師会の一覧の電話（tel・tel_src）を入れる）",
+    "owner": "施設の一覧のさがす欄に「よく使用される項目」がない（Nori 11/17「自分の子にあてはまるものを探してる」→ 2026-11-26 本人の指示で「よく使用される項目」に改名。tools/ownerfit.py）",
     "card": "タクシー以外の施設のカードが共通のカード（tools/cardskin.py の形）になっていない", "wall": f"図・表・箇条書きのない文が{WALL_MAX}字を超えて続く",
+    "placebox": "「どこで」が県と市区町村の2ボックスになっていない（生成された /place.js に pp-pref / pp-city がない。tools/place.js）",
 }
 BLOCK_BREAK = {"h2", "h3", "h4", "ul", "ol", "table", "figure", "img", "svg", "picture", "details", "dl", "blockquote", "form", "select", "button"}
 VOID = {"br", "img", "input", "meta", "link", "hr", "source", "wbr", "area", "col", "embed", "param", "track"}
@@ -186,6 +192,8 @@ def check_page(root, path):
     if m: found.append(("hole", f"「{body[max(0, m.start() - 12):m.end() + 12].strip()}」"))
     for pat, why in REMOVED:
         if pat.search(raw): found.append(("removed", why))
+    m = RIVAL_RE.search(raw)
+    if m: found.append(("rival", m.group(1)))
     m = TALLY.search(body)
     if m: found.append(("tally", f"「{body[max(0, m.start() - 10):m.end() + 10].strip()}」"))
     if len(p.prefs) > PREFGRID_MAX: found.append(("prefgrid", f"{len(p.prefs)}個（<details> でたたむか、選択欄にする）"))
@@ -197,7 +205,7 @@ def check_page(root, path):
     if parts and parts[0] in FAC_CATS and (len(parts) == 1 or len(parts) == 2 and (parts[1] in PREF_SLUGS or parts[0] == "hospital" and parts[1] in HOSP_SUB)) and p.first_toc is not None and (p.first_search is None or p.first_toc < p.first_search):
         found.append(("search", "さがす欄がない" if p.first_search is None else "目次・記事のリンクがさがす欄より前"))
     # 施設の一覧は、うちの子のこと（大きさ・シニア・薬・2頭以上など）でしぼれる（Nori 2026-11-17。tools/ownerfit.py の CAT_WHO）
-    if len(parts) == 1 and parts[0] in OWNER_CATS and 'class="ux-find"' in raw and "うちの子にあてはまるもの" not in raw:
+    if len(parts) == 1 and parts[0] in OWNER_CATS and 'class="ux-find"' in raw and "よく使用される項目" not in raw:
         found.append(("owner", "全国の一覧のさがす欄"))
     # タクシー以外のカードは共通のカード1つ（Nori 2026-11-16「タクシー以外のカードは共通のやつにして」）。
     # 施設1つのページの入口の枠（data-cat つきの emg-co）だけは除く
@@ -216,9 +224,82 @@ def check_page(root, path):
     return found
 
 
-def run(root):
-    return {path: v for path in pages(root) if (v := check_page(root, path))}
+# 掲載するのは、公式サイトがあるか問い合わせ先（病院は獣医師会の一覧の電話）があるところだけ
+# （Nori 2026-11-22「サイト開けなくて問い合わせないところは掲載しない」）。開けるかは tools/site_snap.py の alive で見る
+CONTACT_DATA = {"hotels.json": "url", "rojin.json": "url", "grooming.json": "url", "trainers.json": "url", "sitters.json": "url",
+                "dogrun.json": "url", "joto_groups.json": "url", "sougi_facilities.json": "u", "vet_clinics.json": "url"}
 
+
+# 競合のペット情報サイト・まとめサイト（Nori 11/22）。施設の公式サイトの代わりにリンクしない。見つけたら足す
+RIVALS = ("rouken-care.jp", "trimeet.jp", "trimmingfan.com", "scarecrow-inc.jp", "ikeruwan.com", "uchinokono.jp", "cosewa.jp", "hotlines.shop", "wanco-professional.com", "inugoe.com", "rou-ken.com", "roukenhome-navi.com", "roukenhome.or.jp", "petlife.asia", "ipetclub.jp", "1-2-pet.com",
+          "goodbreeder.jp", "ekiten.jp", "trimtrim.jp", "localplace.jp", "inudia.com", "wanstown.com", "kyoshippo.jp",
+          "dogparkjp.com", "wannyan-navi.jp", "miokuri-navi.com", "hug-u.pet", "catcafemap.com", "petpedia.jp", "epark.jp",
+          "hotpepper.jp", "curama.jp", "zehitomo.com", "meetsmore.com", "itsumo.dog", "petpet.ne.jp", "torepet.com", "petsitter-search.com",
+          "petokoto.com", "pet-home.jp", "jmty.jp", "satoya-boshu.net", "omusubi-pet.com", "godog-run.com", "dogrun-uzuz.com", "animaru-navi.com",
+          "animalpark-pv.com", "uchinoshippo.jp", "rouken.rulez.jp", "olddogcat.com", "withdog.iconia.co.jp", "jalan.net", "ikyu.com",
+          "tabelog.com", "retty.me", "e-sogi.com", "breeder-navi.jp", "minnanobreeder.jp")
+RIVAL_RE = re.compile(r'href="https?://(?:[\w-]+\.)*(' + "|".join(re.escape(r) for r in RIVALS) + r')[/"?]')
+
+def check_data(root):
+    out = {}
+    for fn, k in CONTACT_DATA.items():
+        try:
+            d = json.load(open(os.path.join(root, "tools", fn), encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        L = d if isinstance(d, list) else max([v for v in d.values() if isinstance(v, list)], key=len)
+        for x in L:
+            if not isinstance(x, dict) or x.get(k) or x.get("url") or (x.get("tel") and x.get("tel_src")):
+                continue
+            out.setdefault(f"/data/{fn}/{x.get('id') or x.get('name')}", []).append(("contact", x.get("name", "")))
+        for x in L:  # url だけでなく facts の src なども見る
+            if not isinstance(x, dict): continue
+            m = RIVAL_RE.search(" ".join(f'href="{u}"' for u in re.findall(r'https?://[^"\s]+', json.dumps(x, ensure_ascii=False))))
+            if m: out.setdefault(f"/data/{fn}/{x.get('id') or x.get('name')}", []).append(("rival", m.group(1)))
+    return out
+
+
+def check_place_js(root):
+    # 「どこで」は県と市区町村の2ボックス（Nori 2026-11-24「県と市町村は分けた方がいいんじゃない。ボックス。」）。生成された /place.js で確かめる
+    found = []
+    try:
+        js = open(os.path.join(root, "place.js"), encoding="utf-8").read()
+    except OSError:
+        return {}
+    if "pp-pref" not in js or "pp-city" not in js:
+        found.append(("placebox", "「どこで」が県と市区町村の2ボックスになっていない（tools/place.js）"))
+    return {"/place.js": found} if found else {}
+
+
+def run(root):
+    res = {path: v for path in pages(root) if (v := check_page(root, path))}
+    res.update(check_place_js(root))
+    res.update(check_data(root))
+    # タクシーの判定項目は初期表示。任意詳細へワクチンを戻さない（Nori 2026-11-26）。
+    source = open(os.path.join(root, "index.html"), encoding="utf-8").read()
+    found = []
+    if re.search(r'<form\b[^>]*id="petForm"[^>]*class="[^"]*\b(?:s1|lite)\b', source) or re.search(r'classList\.(?:add|toggle)\("(?:s1|lite)"', source):
+        found.append(("matchform", "ペット情報を初期状態や県の変更で隠している"))
+    vaccine = source.find('予防接種<span')
+    if vaccine < 0 or source.rfind('<details', 0, vaccine) > source.rfind('</details>', 0, vaccine):
+        found.append(("matchform", "ワクチン欄が任意の折りたたみ内にあるか、なくなっている"))
+    if found:
+        res.setdefault("/", []).extend(found)
+    for path in pages(root):
+        if path != "/" and not re.match(r"^/(?:area|tokyo|kanagawa|chiba|saitama)/", path):
+            continue
+        file_path = os.path.join(root, path.lstrip("/"), "index.html")
+        if not os.path.isfile(file_path):
+            continue
+        html = source if path == "/" else open(file_path, encoding="utf-8").read()
+        if path != "/" and 'id="petForm"' not in html:
+            continue
+        keys = ('id="petCount"', 'id="pets"', 'id="luggage"', 'id="seeBtn"', 'id="partnerResults"')
+        order = [html.find(k) for k in keys]
+        if -1 in order or order != sorted(order) or html.count('id="seeBtn"') != 1:
+            found = res.setdefault(path, [])
+            found.append(("taxicta", "会社と料金を見るボタンは、ペット・荷物の入力の後、候補の前に1つ置く"))
+    return res
 
 def key(path, rule):
     return f"{path} {rule}"

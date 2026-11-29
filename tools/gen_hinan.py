@@ -137,9 +137,9 @@ def no_text(t):
     return "" if (not t or GENERIC_NO.match(t.strip())) else first(t)
 
 def arows(e, it):
-    cage = "持っていく（ケージの中で飼う）" if it.get("cage_req") else first(it.get("cage"))
+    cage = it.get("decision_cage") or ("持っていく（ケージの中で飼う）" if it.get("cage_req") else first(it.get("cage")))
     lk, la = large_answer(it)
-    rows = [("🦮", "大型犬は？", large_short(it)), ("🧺", "ケージ", cage), ("🏠", "飼う場所", first(it.get("place"))),
+    rows = [("🦮", "大型犬は？", large_short(it)), ("🧺", "ケージ", cage), ("🏠", "飼う場所", it.get("decision_place_short") or first(it.get("place"))),
             ("⚠️", "受け入れない動物", no_text(it.get("no")))]
     rows = [r for r in rows if r[2]]
     if not rows: return ""
@@ -221,11 +221,15 @@ def large_answer(it):
 
 def large_short(it):
     """大型犬の答えを1文で（一覧の行・さがす欄用）。「書いていません」とは言わない"""
+    if it.get("decision_large_short"):
+        return it["decision_large_short"]
     k, a = large_answer(it)
     if k == "none": return "犬の大きさによる区別はありません。"
     return a.split("。")[0].replace(it["name"] + "は、", "") + "。"
 
 LARGE_TIP = {
+    "allowed": "持ち物と過ごす場所は、開設する避難所の案内に従いましょう。",
+    "check": "受け入れと過ごす場所を確認し、必要なら別の預け先も考えておきましょう。",
     "ok": "じょうぶなリード（つなぐ用の長いもの）・マット・ふんの袋を持って行きましょう。屋外につなぐことが多いので、雨や暑さ・寒さの対策もしておくと安心です。",
     "cage": "大型犬は、車の中で過ごす・親戚や知人の家・ペットホテルや動物病院など、避難所のほかの行き先を前もって決めておきましょう。",
     "nobig": "大型犬は、車の中で過ごす・親戚や知人の家・ペットホテルや動物病院など、避難所のほかの行き先を前もって決めておきましょう。",
@@ -243,12 +247,14 @@ def faq_for(pf, its):
         if it.get("policy"):
             out.append((f"{nm}では、ペットと一緒に避難できますか？", f"{nm}では、{it['policy']}"))
         k, ans = large_answer(it)
-        out.append((f"{nm}の避難所に、大型犬は連れて行けますか？", ans + LARGE_TIP[k]))
-        if it.get("place"):
+        out.append((f"{nm}の避難所に、大型犬は連れて行けますか？", ans + (it.get("decision_large_tip") or LARGE_TIP[k])))
+        if it.get("decision_place_short"):
+            out.append((f"{nm}の避難所で、ペットはどこで過ごしますか？", it["decision_place_short"]))
+        elif it.get("place"):
             out.append((f"{nm}の避難所で、ペットはどこで過ごしますか？",
                         f"{nm}では、{it['place']}" + ("" if "避難所ごと" in it["place"] else "くわしい場所は避難所ごとに決まります。")))
         if it.get("cage") or it.get("cage_req"):
-            out.append((f"{nm}の避難所に、ケージは持って行きますか？", f"{nm}では、" + (it.get("cage") or "ケージを持って行きます。")))
+            out.append((f"{nm}の避難所に、ケージは持って行きますか？", f"{nm}では、" + (it.get("decision_cage") or it.get("cage") or "ケージを持って行きます。")))
         a = it.get("animals")
         if a:
             out.append((f"{nm}の避難所には、どんな動物を連れて行けますか？", f"{nm}では、{a}" + (f"なお、{it['no']}" if it.get("no") else "")))
@@ -339,7 +345,7 @@ def render_top(ctx):
     <div class="sh"><h2>くわしい記事</h2><p>避難のしかたと、日ごろの備えを記事でまとめています。</p></div>
     {_guides(e)}
     <div class="sh"><h2>ほかの窓口の案内</h2><p>はぐれたときの届け出先や、預け先もまとめています。</p></div>
-    <ul class="other"><li><a href="/jichitai/">ペットの迷子・犬の登録・引取りの窓口</a></li><li><a href="/guide/lost-pet/">ペットが迷子になったら</a></li><li><a href="/pet-hotel/">大型犬OK・猫専用のペットホテル</a></li><li><a href="/hospital/night/">夜間・救急の動物病院</a></li><li><a href="/emergency/">緊急のときの連絡先</a></li></ul>
+    <ul class="other"><li><a href="/jichitai/">ペットの迷子・犬の登録・引取りの窓口</a></li><li><a href="/guide/lost-pet/">ペットが迷子になったら</a></li><li><a href="/pet-hotel/">ペットホテル</a></li><li><a href="/hospital/night/">夜間・救急の動物病院</a></li><li><a href="/emergency/">緊急のときの連絡先</a></li></ul>
   </div>
 </section>
 {_taxi(e)}
@@ -621,7 +627,9 @@ def write_finder(ROOT):
     for m in MUNI:
         pf, nm, top = m["pref"], m["name"], m.get("url") or ""
         it = have.get((pf, nm))
-        fc = ("".join(CODE[it["flags"].get(k)] for k, _ in KINDS) + ("1" if it.get("cage_req") else "0")) if it else ""
+        # A municipality-specific cage answer travels in t[1] instead of the generic finder label.
+        generic_cage = it and it.get("cage_req") and not it.get("decision_cage")
+        fc = ("".join(CODE[it["flags"].get(k)] for k, _ in KINDS) + ("1" if generic_cage else "0")) if it else ""
         if it and has_page(it) and pf in pref_page: row = [nm, "page", href_city(it), top, "", fc]
         elif it and pf in pref_page: row = [nm, "card", href(pf) + "#" + nm, top, "", fc]
         elif it and it.get("links"): row = [nm, "link", it["links"][0][1], top, it["links"][0][0], fc]
@@ -630,7 +638,8 @@ def write_finder(ROOT):
         else: row = [nm, "todo", "", top, "", ""]
         row.append(m["code"] if os.path.exists(os.path.join(ROOT, SLUG, "s", m["code"] + ".json")) else "")
         if it:  # 書いてあること（考え方・ケージ・飼う場所・受け入れない動物）を短く。分からない項目は空
-            row.append(["", "" if it.get("cage_req") else first(it.get("cage")), first(it.get("place")), no_text(it.get("no")),
+            row.append(["", it.get("decision_cage") or ("" if it.get("cage_req") else first(it.get("cage"))),
+                        it.get("decision_place_short") or first(it.get("place")), no_text(it.get("no")),
                         large_short(it)])
         v = site_src(pf, nm)
         if v:
@@ -662,7 +671,7 @@ function fill(){{M.innerHTML='<option value="">市区町村をえらぶ</option>
 function load(cb){{if(D)return cb();fetch('/{SLUG}/munis.json').then(function(r){{return r.json()}}).then(function(j){{D=j;cb()}}).catch(function(){{O.textContent='読み込めませんでした。時間をおいてお試しください。'}})}}
 P.addEventListener('change',function(){{load(fill)}});if(P.value)load(fill);
 M.addEventListener('change',function(){{var r=(D[P.value]||[])[M.value];if(!r){{O.innerHTML='';return}}var n=esc(r[0]),top=r[3]?'<a href="'+esc(r[3])+'" target="_blank" rel="noopener">'+n+'の公式サイト ↗</a>':'',h='';
-if(r[1]=='page'||r[1]=='card')h='<a href="'+esc(r[2])+'">'+n+'の決まりをくわしく →</a>';
+if(r[1]=='page'||r[1]=='card')h='<div class="hn-full" data-u="'+esc(r[2])+'" data-n="'+n+'"><p class="hn-shn">決まりを読み込んでいます…</p></div>';
 else if(r[1]=='link')h=n+'の決まり：<a href="'+esc(r[2])+'" target="_blank" rel="noopener">'+esc(r[4]||'ペットと避難')+' ↗</a>';
 else if(r[1]=='none')h=n+'では、ペットと避難の決まりが見つかりませんでした。'+top+'の防災のページか、お問い合わせ（防災・危機管理の担当）でご確認ください。';
 else h=n+'の決まりは、まだまとめていません。'+top+'で「ペット 避難」とさがすか、お問い合わせ（防災・危機管理の担当）でご確認ください。';
@@ -675,6 +684,9 @@ h=g+(w?'<ul class="hn-rows">'+w+'</ul>':'')+h}}
 O.innerHTML=h;if(r[6]){{var sw=document.createElement('div');sw.className='hn-shw';sw.innerHTML='<p class="hn-shn">避難所の一覧を読みこんでいます…</p>';O.appendChild(sw);
 fetch('/{SLUG}/s/'+r[6]+'.json').then(function(x){{return x.json()}}).then(function(L){{function li(s){{var q=s[2]+','+s[3];return '<li data-ll="'+q+'"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span>'+(s[5]?'<em>🐾 '+esc(s[5])+'</em>':'')+'<a href="https://www.google.com/maps/search/?api=1&amp;query='+q+'" target="_blank" rel="noopener">地図 ↗</a></li>'}}
 var t='<h2>🏫 '+n+'の指定避難所 <small class="hn-n">'+L.length+'か所</small></h2><button type="button" class="hn-near">📍 近い避難所をさがす</button><div class="hn-nearout" aria-live="polite"></div><ol class="hn-sh">'+L.slice(0,5).map(li).join('')+'</ol>';
-if(L.length>5)t+=(r[1]=='page'?'<p class="hn-shn"><a href="'+esc(r[2])+'#shelters">'+n+'の避難所をすべて見る（'+L.length+'か所）→</a></p><ol class="hn-sh" hidden>'+L.slice(5).map(li).join('')+'</ol>':'<details class="hn-ward"><summary>ほかの'+(L.length-5)+'か所</summary><ol class="hn-sh">'+L.slice(5).map(li).join('')+'</ol></details>');
+if(L.length>5)t+='<details class="hn-ward"><summary>ほかの'+(L.length-5)+'か所</summary><ol class="hn-sh">'+L.slice(5).map(li).join('')+'</ol></details>';
 sw.innerHTML=t+(r[8]?'<p class="hn-src">🐾ペットの場所：<a href="'+esc(r[8][1])+'" target="_blank" rel="noopener">'+esc(r[8][0])+'</a>をもとに作成。</p>':'')+'{SH_SRC_JS}'}}).catch(function(){{sw.innerHTML='<p class="hn-shn">避難所の一覧を読みこめませんでした。</p>'}})}}
+var fu=O.querySelector('.hn-full');
+if(fu){{var fuU=fu.getAttribute('data-u'),fuN=fu.getAttribute('data-n'),fuBack='<a href="'+fuU+'">'+fuN+'の決まりをくわしく →</a>';
+fetch(fuU).then(function(x){{return x.text()}}).then(function(t){{var d=new DOMParser().parseFromString(t,'text/html');var c=d.querySelector('.hn-card[id="'+fuN+'"]')||d.querySelector('.hn-card');if(!c){{fu.innerHTML=fuBack;return}}var cl=c.cloneNode(true);var h3=cl.querySelector('h3');if(h3)h3.remove();fu.innerHTML='';fu.appendChild(cl)}}).catch(function(){{fu.innerHTML=fuBack}})}}
 try{{gtag('event','hinan_find',{{pref:P.value,status:r[1]}})}}catch(e){{}}}})}})();</script>""" + SH_CSS + NEAR_JS

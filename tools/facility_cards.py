@@ -7,7 +7,7 @@ import re
 
 SCRIPT = '<script src="/facility.js" defer></script>'
 
-SOUGI_CHIPS = ["個別火葬", "立ち会い", "お迎え・訪問火葬", "霊園・納骨", "料金を公開"]
+SOUGI_CHIPS = ["個別火葬", "立ち会い", "お迎えまたは訪問火葬", "霊園・納骨", "料金を公開"]
 TRAINER_CHIPS = ["出張・訪問", "教室・グループ", "パピー", "問題行動", "幼稚園・保育園", "預かり訓練", "オンライン"]
 SITTER_CHIPS = ["猫", "小動物", "鳥", "散歩"]
 
@@ -16,10 +16,28 @@ def sougi_tags(f):
     s = set(f.get("kinds", [])) | set(f.get("services", []))
     t = []
     if "個別火葬" in s: t.append("個別火葬")
+    if "合同火葬" in s: t.append("合同火葬")
     if "立ち会い火葬" in s: t.append("立ち会い")
-    if "お迎え" in s or "訪問火葬" in s: t.append("お迎え・訪問火葬")
+    if "お骨を返してもらえる" in s: t.append("お骨を返してもらえる")
+
+    if "お迎え" in s or "訪問火葬" in s: t.append("お迎えまたは訪問火葬")
     if s & {"霊園", "納骨", "納骨堂"}: t.append("霊園・納骨")
-    if f.get("price"): t.append("料金を公開")
+    _wt = (f.get("web") or {}).get("text", "") if isinstance(f.get("web"), dict) else ""
+    if _wt:
+        if (f.get("fit_status") or {}).get("深夜・早朝も受付") != 2 and re.search(r"深夜|早朝", _wt): t.append("深夜・早朝も受付")
+        if "粉骨" in _wt: t.append("粉骨")
+        if "樹木葬" in _wt: t.append("樹木葬")
+        if re.search(r"海洋散骨|散骨", _wt): t.append("散骨")
+    if f.get("price"):
+        t.append("料金を公開")
+        # 費用の帯：公式の料金の文に出てくる一番小さい金額（◯円から始められるか）。帯は累積で付ける（uikit の SVC と対）
+        amounts = [int(x.replace(",", "")) for x in re.findall(r"([\d,]{4,})\s*(?:円|〜|～)", f["price"])]  # 「24,750〜30,030円」の下限も取る
+        if f.get("budget_example_only"): amounts = []
+
+        if amounts:
+            m = min(amounts)
+            for band, key in ((15000, "p15"), (25000, "p25"), (40000, "p40")):
+                if m <= band: t.append(key)
     # 公式サイトの文（more）に書いてあるときだけ。24時間受付は「いつ」（ownerfit.WHEN）、お骨の持ち帰りは個別火葬と同じなので札にしない（Nori 2026-11-22「他のサイトにいって追加で調べることがないように」）
     mt = {x["k"]: x["v"] for x in f.get("more", [])}
     al = " ".join(mt.values())
@@ -54,7 +72,7 @@ def trainer_tags(t):
 
 def sitter_tags(s, chains):
     ch = chains.get(s.get("chain"), {})
-    txt = s.get("animals", "") + " " + (ch.get("note", "") if s.get("chain") != "indie" else "")
+    txt = s.get("animals", "") + " " + (ch.get("note", "") if s.get("chain") != "indie" and not s.get("no_new_dog") else "")
     out = []
     if "猫" in txt: out.append("猫")
     if re.search(r"小動物|うさぎ|ハムスター|フェレット", txt): out.append("小動物")
@@ -63,10 +81,25 @@ def sitter_tags(s, chains):
     return out
 
 
+# 行き先（data-to）を入れないカード（Nori 2026-11-28：行き先が1つに決まらないときは入れない・通常の料金ページへ）。
+# ID を1件ずつ指定する（「／」の入った文字を全部はずす、のではない）。実際の値は 2026-11-28 に find-data で確認。
+# branch：支店・会場が2つ以上あり、どれに行くか決められない（住所が「／」で2つ以上）。
+# area：町名・市区町村までで、番地や建物がない（行き先の場所として正確でない）。
+NO_DEST = {
+    "T050": "branch", "T004": "branch", "T005": "branch", "T023": "branch", "T185": "branch",
+    "T184": "branch", "T015": "branch", "T118": "branch", "T037": "branch",
+    "T029": "area", "T031": "area", "T034": "area", "T060": "area",
+    "T070": "area", "T109": "area", "T145": "area", "T189": "area",
+}
+NO_DEST_NOTE = {"branch": "支店により行き先が異なります", "area": "住所未確定のため行き先なし"}
+
+
 def attrs(e, cat, item, tags, name, to="", to_label=""):
     a = f' data-cat="{e(cat)}" data-fid="{e(item.get("id", ""))}" data-name="{e(name)}" data-tags="{e("|".join(tags))}"'
     if item.get("partner"): a += ' data-partner="1"'
-    if to: a += f' data-to="{e(to[:80])}" data-to-label="{e(to_label)}"'
+    why = NO_DEST.get(item.get("id", "")) if cat == "trainer" and to else None
+    if why: a += f' data-to-note="{why}"'
+    elif to: a += f' data-to="{e(to[:80])}" data-to-label="{e(to_label)}"'
     return a
 
 

@@ -8,6 +8,7 @@
 import json, os, re
 import prefkeep
 import facility_cards as FC
+import facility_review_links as RL
 from guides_sougi import SOUGI_GUIDES
 from gen_dogrun import PSLUG as _PS
 
@@ -15,8 +16,8 @@ J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sou
 F = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sougi_facilities.json"), encoding="utf-8"))
 
 SLUG = "sougi"
-TITLE = "ペットが亡くなったら｜まずすること・火葬の種類と料金・死亡届・自治体の受付（全国）｜ペットタクシー予約窓口"
-DESC = "ペットが亡くなったときに、まずすること（安置・保冷）、合同・個別・立ち会い・訪問火葬のちがい、自治体の引き取りの料金とお骨が返るか、犬の死亡届とマイクロチップの手続き、納骨・手元供養、ペットロスの相談先と、全国52の市区の受け付け・民間のペット火葬場や霊園" + str(len(F["facilities"])) + "か所をまとめました。"
+TITLE = "ペット葬儀・ペット火葬・霊園を探す｜火葬の料金・自治体の受付・亡くなったときの手順｜ペットタクシー予約窓口"
+DESC = "ペットが亡くなったときに、まずすること（安置・保冷）、合同・個別・立ち会い・訪問火葬のちがい、自治体の引き取りの料金とお骨が返るか、犬の死亡届とマイクロチップの手続き、納骨・手元供養、ペットロスの相談先と、全国52の市区の受け付け・民間のペット葬儀・火葬場や霊園" + str(len(F["facilities"])) + "か所をまとめました。"
 PUBLISHED = "2026-11-02"
 MODIFIED = "2026-11-02"
 
@@ -39,7 +40,9 @@ def _card(e, c):
 def _fcard(e, f):
     tags = "".join(f'<span class="sg-tag">{e(x)}</span>' for x in f.get("kinds", []) + [y for y in f.get("services", []) if y not in f.get("kinds", [])])
     price = f'<small><b class="sg-k">料金の例</b>{e(f["price"])}（公式サイトの記載）</small>' if f.get("price") else ""
-    to = f'{f["name"]} {f["pref"]}{f["city"]}' if f.get("city") else ""
+    hours = f'<small>受付時間：{e(f["reception"])}</small>' if f.get("reception") else ""
+    # 来館できる場所が確認できていない施設（visit が public 以外）には、経路・タクシーの行き先を付けない
+    to = (f["addr"] if f.get("addr") else f'{f["name"]} {f["pref"]}{f["city"]}') if f.get("city") and f.get("visit", "public") == "public" else ""
     import gen_sougi_fac  # 施設ページ（試しの30施設）があれば、カードからつなぐ
     more = f'<a class="emg-taxi" href="{gen_sougi_fac.href(f)}">{e(f["name"])}のくわしい情報（できること・料金の比較）→</a>' if f["id"] in gen_sougi_fac.IDS else ""
     # 施設ページのない施設も、公式サイトに書いてあるくわしい項目（more）をカードの中に出す（県のページを濃くする。2026-11-15）
@@ -55,9 +58,13 @@ def _fcard(e, f):
     if rest and f["id"] not in gen_sougi_fac.IDS:
         more = ('<dl class="sg-more">' + "".join(f'<dt>{e(x["k"])}</dt><dd>{e(x["v"])}</dd>' for x in rest)
                 + f'</dl><small class="sg-src">{e(f.get("checked", ""))}時点の公式サイト</small>')
+    if "受付</b>" in rows: hours = ""  # more の「受付」を行に出したときは重ねない
+    review = RL.link("sougi", f)
+    if not review and f.get("review_query"):
+        review = f'<div class="emg-score" data-id="{e(f["id"])}"></div>'
     return (f'<div class="emg-item emg-co sg-pv"{FC.attrs(e, "sougi", f, FC.sougi_tags(f), f["name"], to, "この施設")}><a href="{e(f["u"])}" target="_blank" rel="noopener"><b>{e(f["name"])}</b></a>'
-            f'<small>{e(f["city"])}</small><div class="sg-tags">{tags}</div>{rows}{price}'
-            + (f'<div class="emg-score" data-id="{e(f["id"])}"></div>' if f.get("review_query") else "") + more + '</div>')
+            f'<small>{e(f["city"])}</small><div class="sg-tags">{tags}</div>{rows}{price}{hours}'
+            + review + more + '</div>')
 
 
 def _tbl(e, head, rows):
@@ -244,6 +251,15 @@ def render(ctx):
         return f'<p>くわしくは：<a href="/guide/{more[i]}/">{e(gt[more[i]])}</a></p>' if i in more else ""
     art = toc + "".join(f'<h2 id="{i}">{e(h)}</h2>{b}{_more(i)}' for i, h, b in S)
     faq_html = "".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in FAQ)
+    def _sv(val):
+        return sum(1 for f in F["facilities"] if val in (f.get("services") or []))
+    def _kd(val):
+        return sum(1 for f in F["facilities"] if val in (f.get("kinds") or []))
+    sougi_stats = ('<div class="emg-tips"><h4>全国のペット葬儀・火葬・霊園のデータ</h4><dl>'
+      f'<dt>掲載数</dt><dd>民間のペット火葬場・霊園・納骨堂は、全国{len(F["facilities"])}か所です。</dd>'
+      f'<dt>火葬の方法</dt><dd>個別火葬に対応する施設は{_sv("個別火葬")}か所、立ち会い火葬ができる施設は{_sv("立ち会い火葬")}か所、自宅に来る訪問火葬の施設は{_sv("訪問火葬")}か所です。</dd>'
+      f'<dt>その後の供養</dt><dd>納骨ができる施設は{_sv("納骨")}か所、霊園がある施設は{_kd("霊園")}か所です。</dd>'
+      '</dl><p class="emg-tips-note">件数は、各施設でできることの一覧（公式サイトの記載から整理した項目）に、その項目がある施設だけを数えています。対応の実際は施設にご確認ください。</p></div>')
 
     ld = '<script type="application/ld+json">\n' + json.dumps([
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -263,7 +279,7 @@ def render(ctx):
 <section class="area-hero">
   <div class="wrap">
     <nav class="crumb" aria-label="パンくずリスト"><a href="/">ペットタクシー予約窓口</a> › ペットが亡くなったら</nav>
-    <h1><small>まずすること・火葬の種類と料金・死亡届・自治体の受付（全国）</small>ペットが亡くなったら</h1>
+    <h1><small>ペットが亡くなったときの手順・料金と自治体の受付</small>ペット葬儀・火葬・霊園を探す</h1>
     <p class="lede">あわてなくて大丈夫です。お住まいの都道府県をえらぶと、近くのペット火葬場・霊園と市区の受け付けが出ます。まずすることは<a href="#after">下の記事</a>に。</p>
   </div>
 </section>
@@ -274,9 +290,19 @@ def render(ctx):
       <p class="emg-free">並びは順位ではなく、市区町村の順です。料金は変わることがあるので、公式サイトでご確認ください。市区の受け付けは県庁所在地と政令指定都市の分で、ほかの市町村はお住まいの市町村のサイトでご確認ください。</p>
       <div class="f"><label for="hospPref">都道府県でしぼりこむ</label><select id="hospPref">{ctx["emg_opts"]}</select></div>
       {FC.chips(e, FC.SOUGI_CHIPS)}
+      <details class="emg-tips" id="fit-farewell">
+        <summary>うちの子に合う火葬・霊園の選び方</summary>
+        <dl>
+          <dt>お骨を連れて帰りたい、家族で見送りたい</dt><dd>返骨のある個別火葬が候補です。火葬に立ち会えるか、家族でお骨を拾えるかは別々に確かめます。<a href="/guide/pet-cremation-types/">火葬の種類と料金</a></dd>
+          <dt>車がない、体が大きくて運びにくい</dt><dd>自宅近くで見送れる訪問火葬と、お迎え後に施設で火葬する方法があります。体重と体の長さを伝え、炉に入る大きさか、ご自宅からの搬送を手伝ってもらえるかを確認します。うさぎ・鳥などは動物の種類と、お骨を拾えるかも聞きます。<a href="/guide/pet-cremation-visit/">訪問火葬</a>・<a href="/guide/pet-cremation-large-dog/">大型犬の火葬</a></dd>
+          <dt>費用を抑えたい、お骨は持ち帰らなくてよい</dt><dd>自治体の受け付けと民間の合同火葬を比べます。自治体によって持ち込みと引き取り、返骨の有無、対象となる住民が異なります。<a href="/guide/pet-cremation-city/">市区町村に頼むとき</a></dd>
+          <dt>火葬は済んでいて、納骨先だけ探したい</dt><dd>ほかの施設で火葬したお骨も受け入れるかを先に確認します。個別で納めたい場合は、契約期間・更新料と、将来お骨を取り出せるか。合同を選ぶ場合は、ほかの子のお骨と一緒に納めるかを聞いておきます。<a href="/guide/pet-memorial/">霊園・納骨堂と手元供養の違い</a></dd>
+        </dl>
+      </details>
       {body}
+      {sougi_stats}
       <div class="emg-tips" id="faq"><h4>よくある質問</h4><dl>{faq_html}</dl></div>
-      {FC.biz(e, "ペット火葬・霊園")}
+      {FC.biz(e, "ペット葬儀・火葬・霊園")}
       <p class="emg-note">{e(J["checked"])}時点の、各自治体の公式ページに書いてある情報です。受け付けの方法や費用は変わることがあるので、必ずリンク先でご確認ください。掲載の内容の誤りは、<a href="/contact/">お問い合わせ</a>からお知らせください。</p>
     </div>
   </div>

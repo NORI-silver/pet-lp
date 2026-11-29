@@ -11,6 +11,7 @@ function walk(d){ for(const f of fs.readdirSync(d,{withFileTypes:true})){ const 
 function check(p){
   const h=fs.readFileSync(p,'utf8');
   if(/http-equiv="refresh"/.test(h)) return;  // 県のページへ移した病院の案内（tools/thin_hosp.py）
+  if (p.startsWith('dog-trainer/')) assert.ok(!/id="first-lesson"|\/dog-trainer\/first-lesson[.-]/.test(h), p+' restores the removed first-lesson comparison');
   pages++;
   const gz=zlib.gzipSync(h,{level:9}).length; if(gz>big[0]) big=[gz,p];
   assert.ok(gz<=MAX_GZ, p+' is '+gz+' bytes gzipped (limit '+MAX_GZ+'): link to prefecture pages instead of listing everything');

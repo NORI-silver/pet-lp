@@ -3,7 +3,10 @@
 """
 import json, os, re, sys, html
 
+import paused
+
 ROOT = sys.argv[1]
+paused.remove_outputs(ROOT)
 # [B] 前の公開でサイトマップにあったURLを覚えておく（ページをまとめて消えたURLは、最後に近いページへ移す案内を書く。tools/moved.json）
 try:
     _OLD_URLS = re.findall(r"<loc>https://pet\.shiokonbu\.com(/[^<]*)</loc>", open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read())
@@ -22,9 +25,12 @@ def _apply_provider():
     import display_companies as _dc
     _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "display_companies.json")
     _j = json.load(open(_p, encoding="utf-8")); _before = json.dumps(_j, ensure_ascii=False)
+    _j["companies"] = [r for r in _j["companies"] if r["id"] not in _dc.PUBLIC_PAUSES.values()]
     for _r in _j["companies"]: _dc.apply_provider(_r)
     if json.dumps(_j, ensure_ascii=False) != _before: json.dump(_j, open(_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 _apply_provider()
+from display_companies import PUBLIC_PAUSES
+_HIDDEN_PUBLIC_IDS = sorted(set(PUBLIC_PAUSES) | set(PUBLIC_PAUSES.values()))
 FARES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fares.json"), encoding="utf-8"))
 CO = FARES["companies"]
 ALL_PREFS = list(FARES["areas"])
@@ -75,6 +81,8 @@ _EMG_RV = _EMG_J["taxis"] + [h for l in _EMG_J["hospitals"].values() for h in l]
 # 条件でさがす動物病院（/hospital/、tools/hospitals.json）の往診・猫専門の病院も同じしくみで口コミを出す
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import visual as _V  # 図で読む部品（2026-11-14 Nori「文字ばかりで読むのに疲れます」）
+# [E] 並び順：情報が多い施設を先に出す（tools/richsort.py。Nori 2026-11-25）。生成器が読む前に施設データを並び替える
+import richsort as _richsort; _richsort.sort_all()
 import gen_hospitals
 from page_images import GUIDE_ALT, AREA_ALT, AREA_POS, area_key
 import prefkeep
@@ -89,8 +97,11 @@ import gen_hotels
 import gen_sougi
 _EMG_RV = _EMG_RV + gen_hospitals.review_rows() + gen_rojin.review_rows() + gen_trainers.review_rows() + gen_sougi.review_rows()
 booking_src = re.sub(r"/\*EMG_REVIEWS\*/.*?/\*/EMG_REVIEWS\*/", lambda m: "/*EMG_REVIEWS*/var EMG_REVIEWS = " + json.dumps({t["id"]: {"query": t["review_query"], "name": t["review_name"]} for t in _EMG_RV if t.get("review_query")}, ensure_ascii=False) + ";/*/EMG_REVIEWS*/", booking_src, count=1, flags=re.S)
+import rojin_review
+booking_src = re.sub(r"/\*ROJIN_REVIEWS\*/.*?/\*/ROJIN_REVIEWS\*/", lambda m: "/*ROJIN_REVIEWS*/var ROJIN_REVIEW_PLACES = " + json.dumps({r["id"]: {"place": r["place"], "name": r["name"], "addr": r["addr"], "tel": r.get("tel", "")} for r in rojin_review.places()}, ensure_ascii=False) + ";/*/ROJIN_REVIEWS*/", booking_src, count=1, flags=re.S)
 # 候補カードに表示だけする会社（依頼は送れない）。tools/display_companies.py で作る
 _DISP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "display_companies.json"), encoding="utf-8"))["companies"]
+booking_src = re.sub(r"/\*PUBLIC_PAUSE\*/.*?/\*/PUBLIC_PAUSE\*/", lambda m: "/*PUBLIC_PAUSE*/var PUBLIC_PAUSE = " + json.dumps(_HIDDEN_PUBLIC_IDS) + ";/*/PUBLIC_PAUSE*/", booking_src, count=1, flags=re.S)
 booking_src = re.sub(r"/\*DISPLAY_COMPANIES\*/.*?/\*/DISPLAY_COMPANIES\*/", lambda m: "/*DISPLAY_COMPANIES*/var DISPLAY_COMPANIES = " + json.dumps(_DISP, ensure_ascii=False) + ";/*/DISPLAY_COMPANIES*/", booking_src, count=1, flags=re.S)
 # 掲載情報のページで、はじめから入れておく内容（受付中の会社だけ。公式サイト・提携の申し込みでうかがったこと。Nori 2026-11-15「すでに回答もらってるものは入力済みになってるんだよね？」）
 def _pinfo_known():
@@ -399,14 +410,25 @@ def _creds():
     lic = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "licenses.json"), encoding="utf-8"))["companies"]
     gs = open(os.path.join(ROOT, "booking", "Code.gs"), encoding="utf-8").read()
     m = re.search(r"OPEN_PARTNERS:\s*\{([^}]*)\}", gs)
-    out = {k: {x: v[x] for x in ("reg", "transport", "ins", "quals") if x in v} for k, v in lic.items()}
+    out = {k: {x: v[x] for x in ("reg", "transport", "ins", "quals") if x in v} for k, v in lic.items() if k not in _HIDDEN_PUBLIC_IDS}
     for p, d in (re.findall(r"'([^']+)'\s*:\s*'([^']+)'", m.group(1)) if m else []):
         if d in out: out[p] = out[d]
     return out
 src = re.sub(r"/\*CREDS\*/.*?/\*/CREDS\*/", lambda m: "/*CREDS*/var CREDS = " + json.dumps(_creds(), ensure_ascii=False) + ";/*/CREDS*/", src, count=1, flags=re.S)
 import cardphoto as _cp  # タクシーの候補カードの写真（事業者が登録した掲載情報の写真がないときに使う。Nori 2026-11-16）
-src = re.sub(r"/\*CO_PH\*/.*?/\*/CO_PH\*/", lambda m: "/*CO_PH*/var CO_PH = " + json.dumps(_cp.taxi_map(), ensure_ascii=False) + ";/*/CO_PH*/", src, count=1, flags=re.S)
+photo_open = re.search(r"OPEN_PARTNERS:\s*\{([^}]*)\}", booking_src)
+photo_alias = dict(re.findall(r"'([^']+)'\s*:\s*'([^']+)'", photo_open.group(1))) if photo_open else {}
+photo_map = _cp.taxi_map()
+for open_id, listing_id in photo_alias.items():
+    if listing_id in photo_map and listing_id not in _HIDDEN_PUBLIC_IDS:
+        photo_map.setdefault(open_id, photo_map[listing_id])
+src = re.sub(r"/\*CO_PH\*/.*?/\*/CO_PH\*/", lambda m: "/*CO_PH*/var CO_PH = " + json.dumps({k: v for k, v in photo_map.items() if k not in _HIDDEN_PUBLIC_IDS}, ensure_ascii=False) + ";/*/CO_PH*/", src, count=1, flags=re.S)
+src = re.sub(r"/\*PUBLIC_PAUSE\*/.*?/\*/PUBLIC_PAUSE\*/", lambda m: "/*PUBLIC_PAUSE*/var PUBLIC_PAUSE = " + json.dumps(_HIDDEN_PUBLIC_IDS) + ";/*/PUBLIC_PAUSE*/", src, count=1, flags=re.S)
 src = re.sub(r"/\*CO_SITE\*/.*?/\*/CO_SITE\*/", lambda m: "/*CO_SITE*/var CO_SITE = " + json.dumps(_co_site(), ensure_ascii=False) + ";/*/CO_SITE*/", src, count=1, flags=re.S)
+# お気に入りでは、受付開始の前後で公開の会社IDが同じになるようにする。
+_fav_public = _co_site()
+_fav_alias = {p: d for p, d in photo_alias.items() if p not in _HIDDEN_PUBLIC_IDS and d not in _HIDDEN_PUBLIC_IDS and d in _fav_public}
+src = re.sub(r"/\*TAXI_FAVORITE_ALIASES\*/.*?/\*/TAXI_FAVORITE_ALIASES\*/", lambda m: "/*TAXI_FAVORITE_ALIASES*/var TAXI_FAVORITE_ALIASES = " + json.dumps(_fav_alias, sort_keys=True) + ";/*/TAXI_FAVORITE_ALIASES*/", src, count=1, flags=re.S)
 # 会社が見つかっている都道府県（お迎えの都道府県の選択欄で、県の中に会社がない県は「（県外の会社のみ）」を付けるか、選択欄から消す）
 src = re.sub(r"/\*AREA_PREFS\*/.*?/\*/AREA_PREFS\*/", lambda m: "/*AREA_PREFS*/var AREA_PREFS = " + json.dumps(sorted({a for x in _DISP for a in x.get("areas", [])} | {"東京", "神奈川", "埼玉", "千葉"}), ensure_ascii=False) + ";/*/AREA_PREFS*/", src, count=1, flags=re.S)
 # 県の中にお店はないが、県の外の会社が「お迎えに行く」と書いている都道府県（「（県外の会社のみ）」を付ける）。どちらでもない県は選択欄から消す（Nori 2026-11-14）
@@ -559,11 +581,33 @@ AIRPORT_OF = {"東京都": "羽田空港", "神奈川県": "羽田空港", "千�
               "北海道": "新千歳空港", "宮城県": "仙台空港", "愛知県": "中部国際空港（セントレア）", "大阪府": "伊丹空港・関西国際空港",
               "兵庫県": "神戸空港・伊丹空港", "広島県": "広島空港", "福岡県": "福岡空港", "沖縄県": "那覇空港"}
 def scene_desc(where, pref):
-    return (f"{where}で、動物病院、トリミング、ペットホテル、{AIRPORT_OF.get(pref, '空港')}への送迎、お引っ越し、家族でのお出かけに。"
-            "犬・猫を乗せてくれるペットタクシーの料金の目安を、お迎えの場所を入れて会社ごとに無料でくらべられます。")
+    d = (f"{where}で、動物病院、トリミング、ペットホテル、{AIRPORT_OF.get(pref, '空港')}への送迎、お引っ越し、家族でのお出かけに。"
+         "犬・猫を乗せてくれるペットタクシーの料金の目安を、お迎えの場所を入れて会社ごとに無料でくらべられます。")
+    # [B] SEO 11/23：検索結果で料金の数字が見えるように（「ペットタクシー 料金」は7〜8位でクリック0）。数字は県のページの「10kmの運賃のまんなか」と同じ計算。160字に収まるときだけ
+    key = pref if pref == "北海道" else pref[:-1]
+    fs = [x for x in _DISP if key in x.get("areas", []) and x.get("fare") and x["fare"].get("kind", "dist") == "dist" and x["fare"].get("base")]
+    if len(fs) >= 3:
+        v = sorted(_r100(_nat_ride(x["fare"], 10)) for x in fs)
+        add = f"10km乗ったときの運賃は、{len(fs)}社のまんなかで{v[(len(v) - 1) // 2]:,}円（概算）。"
+        if len(d) + len(add) <= 160: d = d.replace("家族でのお出かけに。", "家族でのお出かけに。" + add, 1)
+    return d
 def clone_top(title, desc, url, ld_html, kicker, lede, pref, area_html, crumb):
     t = re.sub(r"\s*<!--NAT_STATS-->.*?<!--/NAT_STATS-->", "", TOP_HTML, flags=re.S)
     t = re.sub(r"\s*<!--KURASHI-->.*?<!--/KURASHI-->", "", t, flags=re.S)  # 全分野の入口はトップだけ（tools/portal.py）
+    # トップは総合の入口。地域のタクシーページには、これまでのタクシーのヘッダー・ヒーローをそのまま戻す（tools/taxi_header.html, taxi_hero.html）
+    _th = open(os.path.join(ROOT, "tools", "taxi_header.html"), encoding="utf-8").read()
+    _tv = open(os.path.join(ROOT, "tools", "taxi_hero.html"), encoding="utf-8").read()
+    t = re.sub(r"<!--PHEAD-->.*?<!--/PHEAD-->", lambda m: _th, t, count=1, flags=re.S)
+    t = re.sub(r"<!--PHERO-->.*?<!--/PHERO-->\s*", lambda m: _tv + "\n\n", t, count=1, flags=re.S)
+    t = re.sub(r"<!--PTAXI-->.*?<!--/PTAXI-->", "", t, count=1, flags=re.S)
+    t = re.sub(r"\n?<!--PABOUT-->.*?<!--/PABOUT-->", "", t, count=1, flags=re.S)  # 総合サイトの説明はトップだけ
+    _fn = open(os.path.join(ROOT, "tools", "taxi_footernav.html"), encoding="utf-8").read()
+    t = re.sub(r"\n    <!--PFNAV-->.*?<!--/PFNAV-->\n    ", lambda m: _fn, t, count=1, flags=re.S)  # 地域のタクシーページの下は元のまま
+    # トップの下の名前は「ペットのくらし窓口」だけにした。地域のタクシーページは従来どおり別名を添える（tools/portal.py）
+    t = t.replace("<p>ペットのくらし窓口</p>\n    <!--TRUST-->", "<p>ペットのくらし窓口（ペットタクシーは「ペットタクシー予約窓口」）</p>\n    <!--TRUST-->", 1)
+    t = t.replace("<!--PPB--><!--/PPB-->", '<aside class="partner-band"><div class="wrap"><p><b>ペットタクシー会社の方へ</b>いっしょにペットと飼い主さんをお迎えしてくださる会社を探しています。</p><a href="/partner/">提携のご案内</a></div></aside>', 1)  # 事業者向けの帯は地域のタクシーページだけ（トップは全分野なので外す）
+    t = re.sub(r'<!--PTO--><div id="taxiWrap" class="taxi-wrap" hidden>\n', "", t, count=1)
+    t = t.replace("\n</div><!--PTC-->", "", 1)
     t = re.sub(r"<title>.*?</title>", lambda m: f"<title>{e(title)}</title>", t, count=1, flags=re.S)
     t = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{e(desc)}">', t, count=1)
     t = re.sub(r'<link rel="canonical" href="[^"]*">', lambda m: f'<link rel="canonical" href="{url}">', t, count=1)
@@ -640,6 +684,8 @@ AREAS = [
   desc=scene_desc("神奈川県（横浜・川崎・相模原など）", "神奈川県"),
   lede="横浜・川崎から湘南エリアまで。動物病院への通院や、都内の専門病院への移動、羽田空港への送迎に。お迎えの場所を入れると、来てもらえる会社と料金の目安が出ます。",
   body=[
+   ("川崎・横浜で犬を乗せるとき、普通のタクシーとどう選ぶ？", "キャリーに入る子でも、一般のタクシーは動物やキャリーの条件が会社ごとに違います。配車前に、動物の種類とキャリーの大きさを伝えて確認してください。キャリーに入れない大型犬、乗り降りに介助が要る子、多頭で荷物がある場合は、車の広さや設備を事前に聞けるペットタクシーも比べてください。"),
+   ("川崎発の見積もり：運賃とお迎え料金を分けて見る", "同じ距離でも、お迎えの場所から車を出す営業所までの距離、診察中の待機、県外への移動で総額が変わることがあります。例えば「武蔵小杉駅周辺から高津区の動物病院へ。犬1頭、飼い主1人同乗。帰りは診察後」のように入れて、往復で待ってもらう場合と帰りに迎え直してもらう場合を比べると条件をそろえられます。"),
    ("神奈川・横浜・川崎でペットタクシーを使う理由", "横浜市や川崎市は坂道や丘の上の住宅地が多く、大型犬やシニアの子を連れて歩いたり、公共交通で移動したりするのは大変です。ペットタクシーなら玄関先まで迎えに来てくれるので、抱っこやキャリーで長く歩かせる必要がありません。"),
    ("横浜市内（18区）の通院・移動", f"横浜市は鶴見区・神奈川区・西区・中区・南区・港南区・保土ケ谷区・旭区・磯子区・金沢区・港北区・緑区・青葉区・都筑区・戸塚区・栄区・泉区・瀬谷区の18区があり、区をまたいでかかりつけや専門の動物病院へ通う方も多い地域です。神奈川県のお迎えに対応している{_ncos('神奈川')}社のうち、公式サイトの対応エリアに「横浜」と書いている会社は{_ccos('神奈川','横浜')}社でした。区の中や隣の区への5kmの移動で{nat_text(5)}、区をまたぐ10kmで{nat_text(10)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。"),
    ("川崎市（7区）の通院・移動", f"川崎市は川崎区・幸区・中原区・高津区・宮前区・多摩区・麻生区の7区です。神奈川県のお迎えに対応している{_ncos('神奈川')}社のうち、公式サイトの対応エリアに「川崎」と書いている会社は{_ccos('神奈川','川崎')}社、そのうち24時間受け付けている会社は{len([x for x in _DISP if '神奈川' in x.get('areas', []) and '川崎' in (x.get('area_text') or '') and x.get('hours') == '0-24'])}社でした。高津区久地には日本動物高度医療センター川崎本院があり、夜間・救急の病院は中原区（24時間）と高津区（川崎市獣医師会の夜間の病院、診療日が限られます）にあります。区の中や隣の区への5kmの移動で{nat_text(5)}、市の南北をまたぐ15kmで{nat_text(15)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。"),
@@ -662,6 +708,8 @@ AREAS = [
   desc=scene_desc("千葉県（千葉・船橋・松戸など）", "千葉県"),
   lede="船橋・松戸・柏の住宅街から、佐倉・四街道・成田まで。動物病院への通院や成田空港への送迎に。お迎えの場所を入れると、来てもらえる会社と料金の目安が出ます。",
   body=[
+   ("千葉で動物病院へ通院するとき：往復と待機時間", "片道だけか、診察後に家へ戻る往復かを先に決めます。帰りの時刻が読めない場合は、目安の時間と変わる可能性を伝え、病院で待ってもらう場合と帰りに迎え直してもらう場合を比べます。片道の目安に、帰りの運賃や待機料が含まれているとは限りません。"),
+   ("大型犬の通院でフォームに入れること", "お迎えの場所、病院の名前か住所、日時に加え、体重、ケージ、付き添う人数、介助の要否を入れます。例えば「佐倉市の自宅からかかりつけへ。40kg、1人同乗、自力で車の段差を上がれない。往復希望」のように、持ち上げずに乗れる方法が必要なら明記してください。車・スロープ・担架の有無と、乗り降りを手伝えるかは会社に確認します。"),
    ("千葉でペットタクシーを使う理由", "千葉県は車での移動が中心の地域が多く、車を持っていないご家庭や、運転できない日には通院の手段が限られます。佐倉・四街道・富里などでは、近くに夜間の動物病院が少なく、離れた病院まで移動することもあります。ペットタクシーなら、自宅から病院まで直接送ってもらえます。"),
    ("成田空港・都内への長距離移動にも", "成田空港からの帰省やお引っ越し、都内の専門病院への通院など、長い距離の移動も多い地域です。長い距離は、会社のお見積りになることがあります。"),
   ],
@@ -763,7 +811,7 @@ PARTNER_BAND = '''<aside class="partner-band"><div class="wrap"><p><b>ペット�
 def foot(cta_href, band=True):
     return (PARTNER_BAND if band else '') + f'''<footer>
   <div class="wrap">
-    <nav><a href="/">トップ</a><a href="/#how">使い方</a><a href="/#price">料金の目安</a><a href="/guide/">ペットの移動ガイド</a><a href="/#faq">よくある質問</a><a href="/emergency/">緊急のときの連絡先</a><a href="/hospital/">条件でさがす動物病院</a><a href="/jichitai/">迷子・犬の登録の窓口</a><a href="/dogrun/">全国のドッグラン</a><a href="/rojin-home/">老犬ホーム・老猫ホーム</a><a href="/dog-trainer/">ドッグトレーナー・しつけ教室</a><a href="/pet-sitter/">ペットシッター</a><a href="/trimming/">出張トリミング</a><a href="/pet-hotel/">大型犬OK・猫専用のペットホテル</a><a href="/sougi/">ペットが亡くなったら</a><a href="/area/">全国のペットタクシー情報</a><a href="/#policy">キャンセルについて</a><a href="/#privacy">個人情報の取り扱い</a><a href="/terms/">利用規約</a><a href="/about/">運営者と掲載の基準</a><a href="/contact/">お問い合わせ</a><a href="/partner/">提携をご希望の会社さま</a></nav>
+    <nav><a href="/">トップ</a><a href="/#how">使い方</a><a href="/#price">料金の目安</a><a href="/guide/">ペットの移動ガイド</a><a href="/#faq">よくある質問</a><a href="/emergency/">緊急のときの連絡先</a><a href="/hospital/">条件でさがす動物病院</a><a href="/jichitai/maigo/">迷子</a><a href="/dogrun/">全国のドッグラン</a><a href="/rojin-home/">老犬ホーム・老猫ホーム</a><a href="/dog-trainer/">ドッグトレーナー・しつけ教室</a><a href="/pet-sitter/">ペットシッター</a><a href="/trimming/">出張トリミング</a><a href="/pet-hotel/">ペットホテル</a><a href="/sougi/">ペットが亡くなったら</a><a href="/area/">全国のペットタクシー情報</a><a href="/#policy">キャンセルについて</a><a href="/#privacy">個人情報の取り扱い</a><a href="/terms/">利用規約</a><a href="/about/">運営者と掲載の基準</a><a href="/contact/">お問い合わせ</a><a href="/partner/">提携をご希望の会社さま</a></nav>
     <nav><a href="/area/">全国</a>{''.join(f'<a href="/{a["slug"]}/">{e(a["short"])}</a>' for a in AREAS)}</nav>
     <p>ペットタクシー予約窓口</p>
     <p>&copy; 2026 ペットタクシー予約窓口</p>
@@ -878,7 +926,7 @@ def pref_company_table(pf, short, cs, cities=()):
         home = "都内" if c["pref"] == pf and pf.endswith("都") else "府内" if c["pref"] == pf and pf.endswith("府") else ("道内" if c["pref"] == pf and pf == "北海道" else ("県内" if c["pref"] == pf else c["pref"]))
         rows.append((0 if c["pref"] == pf else 1, _nat_ride(F, 5) if F else 10**9, f'<tr><td>{e(home)}</td><td>{e(c.get("area_text") or "")}</td><td>{e(ht)}</td><td>{e(r5)}</td><td>{e("—" if c.get("hide_formula") else _pick_txt(F))}</td><td>{e("—" if c.get("hide_formula") else _night_txt(F))}</td></tr>'))
     rows.sort(key=lambda r: (r[0], r[1]))
-    out = f'<h2>{e(short)}に来てくれるペットタクシー{len(cs)}社の、対応エリアと料金のしくみ</h2>'
+    out = f'<h2 id="cos">{e(short)}に来てくれるペットタクシー{len(cs)}社の、対応エリアと料金のしくみ</h2>'
     out += f'<p>{e(pf)}のお迎えに対応している{len(cs)}社について、公式サイトに書かれている対応エリア・受付時間・料金のしくみを1社ずつ並べました。お住まいの市や区が書かれている会社があるか、夜の割増がどう決まっているかを、問い合わせる前の参考にしてください。</p>'
     if summ:  # 数は棒で見せる（文字はラベルとして残す。図で読む、2026-11-14）
         out += _V.bars({"title": f"公式サイトに書いている内容を数えると（{len(cs)}社のうち）", "max": len(cs),
@@ -957,7 +1005,7 @@ for a in AREAS:
 
 <section id="area-companies">
   <div class="wrap prose">
-    {pref_company_table(a["pref"], a["short"], [x for x in _DISP if a["pref"][:-1] in x.get("areas", [])], a["cities"])}
+    {'<p><a href="#form">千葉の通院・大型犬送迎の料金をくらべる</a> ・ <a href="/guide/large-dog/">大型犬の乗り降り・車両の確認項目</a></p>' + chr(10) + "    " if a["slug"] == "chiba" else ""}{pref_company_table(a["pref"], a["short"], [x for x in _DISP if a["pref"][:-1] in x.get("areas", [])], a["cities"])}
     {city_links(a["pref"])}
     <h3>{e(a["pref"])}の夜間・救急の動物病院</h3>
     <p>夜や休日に具合が悪くなったときのために、{e(a["pref"])}の夜間・救急の動物病院を受付時間つきで<a href="/hospital/night/#pref={quote(a["pref"])}">夜間・救急の動物病院の一覧</a>にまとめています。往診専門の動物病院（家まで来てくれる獣医さん）は<a href="/hospital/visit/#pref={quote(a["pref"])}">往診の一覧</a>、猫だけを診る病院は<a href="/hospital/cat/#pref={quote(a["pref"])}">猫専門の動物病院</a>にあります。</p>
@@ -1007,7 +1055,7 @@ def _related_info(g):
 def taxi_intent(g): return g.get("category") not in NON_TAXI_CATS
 def guide_hub(slug):
     if slug.startswith(("lost-", "found-")) or slug in ("microchip", "dog-registration", "moving-with-pet", "cant-keep-pet"):
-        return ("/jichitai/maigo/", "迷子になったら：今日やること", "いなくなった市区町村で、今日やることを見る") if slug.startswith(("lost-", "found-")) else ("/jichitai/", "迷子・犬の登録・飼えなくなったとき", "困りごとから、次にやることを見る")
+        return ("/jichitai/maigo/", "迷子になったら：今日やること", "いなくなった市区町村で、今日やることを見る") if slug.startswith(("lost-", "found-")) else ("/jichitai/", "迷子・飼えなくなったとき", "困りごとから、次にやることを見る")
     if slug.startswith(("pet-cremation", "pet-died", "pet-death", "pet-memorial", "pet-loss", "pet-funeral", "pet-ashes")):
         return "/sougi/", "ペットが亡くなったら", "近くのペット火葬・霊園と、自治体の受付をさがす"
     if slug in ("rojin-home-cost", "rojin-home-prepare", "roneko-home"):
@@ -1017,7 +1065,7 @@ def guide_hub(slug):
     if slug in ("how-to-use-pet-sitter", "sitter-or-hotel", "cat-sitter"):
         return "/pet-sitter/", "ペットシッター", "都道府県ごとのペットシッターを見る"
     if slug in ("large-dog-hotel", "cat-hotel"):
-        return "/pet-hotel/", "ペットホテル", "大型犬OK・猫専用のペットホテルを見る"
+        return "/pet-hotel/", "ペットホテル", "ペットホテル（大型犬OK・猫専用もしぼれる）を見る"
     if slug in ("pet-evacuation", "pet-disaster-prep", "pet-evacuation-survey"):
         return "/hinan/", "ペットと避難（同行避難）", "都道府県・市区の避難所の決まりを見る"
     if slug in ("adopt-pet", "adopt-senior-survey"):
@@ -1212,7 +1260,7 @@ def _gh_topics():
          _basic_first([g["slug"] for g in G if cat(g) not in ("facility", "procedure", "care", "money")])),
         ("bye", "flower", "亡くなったとき", "火葬・お葬式・供養・手続き・ペットロス", death),
         ("care", "home", "預ける・しつけ・迎える", "老犬ホーム・しつけ・シッター・ホテル・保護犬", [g["slug"] for g in G if cat(g) == "care"]),
-        ("proc", "map", "迷子・登録・避難", "迷子・犬の登録・マイクロチップ・引っ越し・防災",
+        ("proc", "map", "迷子・手続き・避難", "迷子・マイクロチップ・引っ越し・防災",
          [g["slug"] for g in G if cat(g) == "procedure" and g["slug"] not in death]),
         ("money", "yen", "病院代とペット保険", "手術・夜間の料金と保険の考え方", [g["slug"] for g in G if cat(g) == "money"]),
         ("fac", "pin", "病院・施設への行き方", "大きな病院・夜間の病院・施設ごとの乗り降り", [g["slug"] for g in G if cat(g) == "facility"]),
@@ -1269,6 +1317,7 @@ hub = head("ペットの移動ガイド｜犬・猫の通院、引っ越し、�
     <p class="lede">通院、引っ越し、帰省、お別れのとき。家族の一員だからこそ、移動もその子にとって楽な方法を選んであげたい。そのためのヒントをまとめました。</p>
   </div>
 </section>
+<section style="padding-top:0"><div class="wrap"><div class="emg-tips"><h2>ペットが迷子になったら</h2><p>地域の届け先、今日やること、チラシ作りをまとめています。</p><p><a href="/jichitai/maigo/">迷子の初動ガイドを開く</a> ・ <a href="/pet-detective/">ペット探偵を比較する</a></p></div></div></section>
 {_gh_body()}
 <section style="padding-top:0">
   <div class="wrap">
@@ -2195,13 +2244,21 @@ for slug, pf, short, cities in PREFS:
     _np = no_pick(pf if pf == "北海道" else pf[:-1])
     _flag = (f'<p class="fare-flag"><b>{e(pf)}にお迎えに行けるペットタクシーの会社は、まだ見つかっていません。</b>見つかったら、上のフォームでさがせるようにします。</p>' if _np else
              f'<p class="fare-flag"><b>{e(pf)}からのお迎えも、上のフォームでさがせます。</b>{NOT_YET}会社ごとに対応する地域が違うので、近くに会社が見つからないこともあります。</p>')
+    # 京都店は事業者情報として案内する。料金計算と当サイトの受付設定には使わない。
+    direct_listing = (
+        '<h2 id="cocotaku-kyoto">COCOタク 京都店</h2>'
+        '<p>京都市東山区が拠点で、京都府・滋賀県を中心にペットを送迎します。飼い主さんなどの付き添いが必要です。'
+        '予約の相談は24時間受け付けています。当サイトからはこの会社に予約できません。</p>'
+        '<p>ペットの大きさ・頭数・希望日時を伝え、空き状況と料金を直接ご確認ください。'
+        '<a href="https://pet-taxi-kyoto.com/">COCOタク 京都店の公式サイト</a></p>'
+    ) if pf == "京都府" else ""
     area_html = f'''<!-- 地域の説明（gen_areas.py の PREFS） -->
 <section id="area-info" style="padding-top:8px">
   <div class="wrap"><article class="art">
     {_flag}
     <p class="small">ペットタクシー予約窓口　更新 {TODAY.replace("-", ".")}</p>
     <h2>{e(short)}のペットタクシーの料金{"の例" if has_fare else ""}</h2>
-    {pref_fare_html(pf)}
+    {pref_fare_html(pf)}{direct_listing}
     {local_html}
     <p><a href="/guide/what-is-pet-taxi/">ペットタクシーとは？電車・タクシー・マイカーとの違い</a>では、料金のしくみをくわしく説明しています。キャリーに入る小さな子なら、<a href="/guide/taxi-with-pet/">ふつうのタクシーに乗れることもあります</a>。</p>
 
@@ -2423,12 +2480,13 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
       if (window.gtag) gtag("event", "open_reviews", {});
       var body = new URLSearchParams(); body.set("kind", "reviews"); body.set("partner_id", id);
       fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
-        if (j && j.ok && !(j.rating > 0)) throw "none"; // Googleマップに口コミがまだない（上限や不具合とは別）
+        if (box.dataset.rg && j && j.ok && !(j.guard === "rojin-place-v1" && j.verified === id)) throw "unk"; // 老犬ホーム（data-rg）：場所IDと住所・電話の照合を済ませた返事（guard・verified）だけ出す。古い返事・名前だけの返事は何も出さない
+        if (j && j.ok && (!(j.rating > 0) || !(j.count > 0))) throw "none"; // Googleマップに口コミがまだない（上限や不具合とは別）
         if (!j || !j.ok) throw 0;
-        memo[id] = {rating: j.rating, count: j.count}; paint(box, memo[id]);
+        memo[id] = {rating: j.rating, count: j.count}; paint(box, memo[id]); if (window.__ratingSort) window.__ratingSort(box);
         var panel = box.querySelector(".review-panel"), open = box.querySelector(".partner-review-open");
         fill(panel, j); panel.hidden = false; open.setAttribute("aria-expanded", "true");
-      }).catch(function(e){ box.replaceChildren(el("p", "partner-review-src", e === "none" ? "Googleマップの口コミはまだありません" : "口コミを読み込めませんでした。時間をおいてもう一度お試しください")); });
+      }).catch(function(e){ if (e === "none") { box.remove(); return; } if (e === "unk") { box.replaceChildren(el("small", "rv-unk", "口コミ：未確認")); var cc = box.closest("[data-fid]"); if (cc) cc.querySelectorAll(".rs-unk").forEach(function(u){ u.remove(); }); return; } b.disabled = false; b.textContent = "口コミをもう一度"; });
     });
   }
   function paint(box, rv){
@@ -2456,11 +2514,59 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
     });
   }
   function want(box){
+    if (box.dataset.rg) return; // 老犬ホーム（data-rg）は、まとめての点数取り寄せ（emg_scores）には出さない。押したときの口コミだけ（上の lazy）
     if (box.dataset.id in memo) { if (memo[box.dataset.id]) paint(box, memo[box.dataset.id]); return; }
     queue.push(box.dataset.id); if (!timer) timer = setTimeout(flush, 300);
   }
   // 後から並べたカード（/hosp.js の病院さがし）にも「口コミ」を付ける
   window.petReviews = function(root){ root.querySelectorAll(".emg-score[data-id]").forEach(function(b){ if (!b.firstChild) lazy(b); }); };
+  // 口コミの並べ替え（2026-11-28 Nori 11/26「口コミが高い順・低い順」「初期は口コミが高い順」）。
+  // 並べるのは、いま読み込み済みの星だけ。星を取り寄せていないところは「未取得」として最後に、元の順のまま並べる（0点とは扱わない）。新しい取り寄せはしない。
+  (function(){
+    var sel = document.getElementById("ffSort"), hl = document.getElementById("hfList"), own = null;
+    // 病院さがし（/hosp.js）には並び順の欄が無いので、ここで足す。カードは /hosp.js が何度も作り直す
+    if (!sel && hl && hl.parentNode) { own = el("p", "ff-ord"); own.hidden = true; own.style.cssText = "margin:8px 0 4px;font-size:.85rem"; sel = el("select"); sel.id = "rsSort"; sel.setAttribute("aria-label", "表示順"); sel.style.cssText = "margin-left:6px;font-size:1rem;padding:6px"; own.append("表示順", sel); [["", "標準の並び"]].forEach(function(o){ var op = el("option", "", o[1]); op.value = o[0]; sel.appendChild(op); }); hl.parentNode.insertBefore(own, hl); }
+    if (!sel || !(own || document.querySelector(".emg-score[data-id]"))) return;
+    var MODE = {ratingDesc: 1, ratingAsc: 1}, note = el("p", "ff-note", "口コミの並べ替えは、星を読み込んだ施設だけが対象です。未取得の施設は最後に、もとの順で並びます。");
+    note.style.cssText = "margin:4px 0 0;font-size:.8rem;color:#6b625b";
+    [["ratingAsc", "口コミが低い順"], ["ratingDesc", "口コミが高い順"]].forEach(function(o){ var op = el("option", "", o[1]); op.value = o[0]; sel.insertBefore(op, sel.firstChild); });
+    sel.value = "ratingDesc";
+    if (own) own.appendChild(note); else if (sel.parentNode) sel.parentNode.appendChild(note);
+    function cid(c){ var b = c.querySelector(".emg-score[data-id]"); return b ? b.dataset.id : ""; }
+    function rate(c){ var m = memo[cid(c)]; return m && m.rating > 0 ? m.rating : 0; }
+    var busy = false;
+    // find.js の「もっと見る」(loadFull) は施設カードを作り直す。作り直した枠には口コミが入らないので、読み込み済みの星は戻し、ほかは「口コミ」ボタンを付ける（新しい取り寄せはしない）
+    function fillBoxes(){ document.querySelectorAll(".emg-score[data-id]").forEach(function(b){ var m = memo[b.dataset.id]; if (m && m.rating > 0) { if (!b.querySelector(".stars")) paint(b, m); } else if (!b.firstChild) lazy(b); }); }
+    function apply(anchor){
+      var mode = sel.value; if (busy) return; busy = true;
+      try {
+      fillBoxes();
+      if (own) own.hidden = !hl.querySelector(".hc");
+      if (!MODE[mode] && !own) return;
+      var cards = [].slice.call(document.querySelectorAll(".emg-item.fc[data-ffi], .ux-c.dr-card[data-ffi], #hfList .hc"));
+      var top0 = anchor ? anchor.getBoundingClientRect().top : 0, act = document.activeElement, groups = [], seen = [];
+      cards.forEach(function(c){ var p = c.parentNode; if (seen.indexOf(p) < 0) seen.push(p); });
+      // 同じ親の中でも、見出しなどで区切られた「つづきのカード」ごとに並べる（見出しの位置は動かさない）
+      seen.forEach(function(p){ var run = []; [].forEach.call(p.children, function(ch){ if (cards.indexOf(ch) >= 0) run.push(ch); else { if (run.length) groups.push([p, run, ch]); run = []; } }); if (run.length) groups.push([p, run, null]); });
+      groups.forEach(function(g){
+        var arr = g[1].map(function(c, i){ if (c._idx == null && c._o == null) c._o = i; return {c: c, r: rate(c), i: c._idx != null ? c._idx : c._o}; });
+        arr.sort(function(a, b){ if (!MODE[mode]) return a.i - b.i; if ((a.r > 0) !== (b.r > 0)) return a.r > 0 ? -1 : 1; if (a.r !== b.r) return mode === "ratingDesc" ? b.r - a.r : a.r - b.r; return a.i - b.i; });
+        var same = arr.every(function(x, i){ return x.c === g[1][i]; });
+        if (!same) arr.forEach(function(x){ g[0].insertBefore(x.c, g[2]); });
+        if (MODE[mode]) arr.forEach(function(x){ var u = x.c.querySelector(".rs-unk"); if (x.r > 0) { if (u) u.remove(); } else if (!u && cid(x.c) && !x.c.querySelector(".rv-unk")) { var s = el("span", "rs-unk", "口コミ未取得"); s.style.cssText = "display:inline-block;margin:2px 0;font-size:.75rem;color:#6b625b"; var a = x.c.querySelector(".fc-acts"); (a || x.c).appendChild(s); } });
+      });
+      if (act && act !== document.activeElement && document.contains(act) && act.focus) act.focus({preventScroll: true});
+      if (anchor) { var d = anchor.getBoundingClientRect().top - top0; if (d) window.scrollBy(0, d); }
+      } finally { busy = false; }
+    }
+    function clear(){ document.querySelectorAll(".rs-unk").forEach(function(u){ u.remove(); }); note.hidden = !MODE[sel.value]; }
+    window.__ratingSort = function(box){ apply(box.closest(".emg-item.fc, .ux-c.dr-card") || box); };
+    // find.js が並べ直したあと（しぼりこみ・並び順の変更）にもういちど口コミ順にする
+    ["change", "click", "input"].forEach(function(t){ document.addEventListener(t, function(e){ if (e.target === sel) clear(); setTimeout(function(){ apply(null); }, 0); }, true); });
+    window.addEventListener("load", function(){ setTimeout(function(){ apply(null); }, 0); });
+    // find.js が「もっと見る」で後から足したカードや、しぼりこみで並べ直したあとにも口コミ順を保つ（動かすものが無ければ何もしない）
+    if (window.MutationObserver) { var tm = 0; new MutationObserver(function(){ if (busy) return; clearTimeout(tm); tm = setTimeout(function(){ apply(null); }, 60); }).observe(document.body, {childList: true, subtree: true}); }
+  })();
   var boxes = document.querySelectorAll(".emg-score[data-id]");
   if (!boxes.length) return;
   boxes.forEach(photos);
@@ -2488,6 +2594,10 @@ import gen_maigo
 gen_maigo.write_all(ROOT, dict(head=head, e=e, SITE=SITE, pref_slug=PREF_SLUG,
   foot_noband=lambda: re.sub(r'<div class="sticky">.*?</div>\n', "", foot("/#form", band=False))))
 hosp_urls = hosp_urls + gen_maigo.urls(SITE)
+import gen_pet_detective
+gen_pet_detective.write_all(ROOT, dict(head=head, e=e, SITE=SITE,
+  foot_noband=lambda: re.sub(r'<div class="sticky">.*?</div>\n', "", foot("/#form", band=False))))
+hosp_urls = hosp_urls + [SITE + gen_pet_detective.PATH]
 # 運営者と掲載の基準（/about/、tools/gen_about.py。どのページの下からも portal.py の TRUST で来られる）
 import gen_about
 gen_about.write_all(ROOT, dict(head=head, e=e, SITE=SITE, foot_noband=lambda: re.sub(r'<div class="sticky">.*?</div>\n', "", foot("/#form", band=False))))
@@ -2516,14 +2626,15 @@ for _cat in (gen_prefcats.SOUGI, gen_prefcats.NIGHT):
     gen_prefpages.write_all(ROOT, _pp_ctx0, _cat); gen_prefpages.link_national(ROOT, _pp_ctx0, _cat)
     hosp_urls = hosp_urls + gen_prefpages.urls(SITE, _cat)
 # [B] 保護犬・保護猫を迎える（譲渡・里親）（/joto/ と /joto/<県>/。tools/gen_joto.py、データ tools/joto.json。2026-11-14）
-import gen_joto
-gen_joto.write_all(ROOT, dict(head=head, e=e, SITE=SITE, emg_regions=emg_regions, emg_opts=emg_opts, area_links=area_links,
-  foot_noband=lambda: re.sub(r'<div class="sticky">.*?</div>\n', "", foot("/#form", band=False))))
-hosp_urls = hosp_urls + gen_joto.urls(SITE)
-gen_prefpages.write_all(ROOT, _pp_ctx0, gen_joto.CAT); gen_prefpages.link_national(ROOT, _pp_ctx0, gen_joto.CAT)
-hosp_urls = hosp_urls + gen_prefpages.urls(SITE, gen_joto.CAT)
-gen_joto.write_cities(ROOT, _pp_ctx0)  # 市のページ（/joto/<県>/<市>/、2026-11-14 第2弾）
-hosp_urls = hosp_urls + gen_joto.city_urls(SITE)
+if not paused.is_paused("/joto/"):
+    import gen_joto
+    gen_joto.write_all(ROOT, dict(head=head, e=e, SITE=SITE, emg_regions=emg_regions, emg_opts=emg_opts, area_links=area_links,
+      foot_noband=lambda: re.sub(r'<div class="sticky">.*?</div>\n', "", foot("/#form", band=False))))
+    hosp_urls = hosp_urls + gen_joto.urls(SITE)
+    gen_prefpages.write_all(ROOT, _pp_ctx0, gen_joto.CAT); gen_prefpages.link_national(ROOT, _pp_ctx0, gen_joto.CAT)
+    hosp_urls = hosp_urls + gen_prefpages.urls(SITE, gen_joto.CAT)
+    gen_joto.write_cities(ROOT, _pp_ctx0)  # 市のページ（/joto/<県>/<市>/、2026-11-14 第2弾）
+    hosp_urls = hosp_urls + gen_joto.city_urls(SITE)
 # [B] SEO：ペット火葬場・霊園の施設ごとのページ（試しの30施設。tools/gen_sougi_fac.py）
 import gen_sougi_fac
 gen_sougi_fac.write_all(ROOT, _pp_ctx0)
@@ -2567,7 +2678,7 @@ _pp_ctx = dict(head=head, e=e, SITE=SITE, emg_regions=emg_regions, area_links=ar
   foot_noband=lambda: re.sub(r'<div class="sticky">.*?</div>\n', "", foot("/#form", band=False)))
 gen_prefpages.write_all(ROOT, _pp_ctx, gen_grooming.CAT); gen_prefpages.link_national(ROOT, _pp_ctx, gen_grooming.CAT)
 hosp_urls = hosp_urls + gen_prefpages.urls(SITE, gen_grooming.CAT)
-# [B] 大型犬OK・猫専用のペットホテル（/pet-hotel/、tools/gen_hotels.py、データ tools/hotels.json）
+# [B] ペットホテル（全部。大型犬OK・猫専用はしぼりこみ）（/pet-hotel/、tools/gen_hotels.py、データ tools/hotels.json）
 gen_hotels.write_all(ROOT, dict(head=head, e=e, SITE=SITE, emg_regions=emg_regions, emg_opts=emg_opts, area_links=area_links,
   foot_noband=lambda: re.sub(r'<div class="sticky">.*?</div>\n', "", foot("/#form", band=False))))
 hosp_urls = hosp_urls + gen_hotels.urls(SITE)
@@ -2646,6 +2757,7 @@ for c in CITIES:
 # sitemap / robots / 404
 urls = [SITE + "/"] + [f'{SITE}/{a["slug"]}/' for a in AREAS] + [hub_url] + [f'{SITE}/guide/{g["slug"]}/' for g in GUIDES] + [emg_url] + hosp_urls + [pref_hub_url] + [f'{SITE}/area/{x[0]}/' for x in PREFS] + [terms_url, contact_url, partner_url, pterms_url]
 urls += [SITE + c["path"] for c in CITIES]
+urls = [u for u in urls if not paused.is_paused(u)]
 # [B] 検索に出さないページ（tools/noindex.json。Nori 2026-11-13「全部やって」）。サイトマップから外し、最後に noindex,follow を入れる。
 NOINDEX = json.load(open(os.path.join(ROOT, "tools", "noindex.json"), encoding="utf-8"))["pages"]
 # [B] 薄いページは中身が足りるまで検索に出さない（tools/thin_gate.py。Nori 2026-11-14「じゃあそうしてよ」）。
@@ -2692,7 +2804,7 @@ open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
 # 登録数が出るので、分野ごとの登録率（品質の関門）を数えられる。分野はURLの最初のフォルダで決める（ペットタクシーの地域・トップ・規約などは taxi）。
 SITEMAP_CATS = {"guide": "guide", "sougi": "sougi", "dogrun": "dogrun", "hospital": "hospital", "pet-hotel": "pet-hotel",
                 "pet-sitter": "pet-sitter", "dog-trainer": "dog-trainer", "rojin-home": "rojin-home", "trimming": "trimming", "jichitai": "jichitai", "hinan": "hinan", "joto": "joto",
-                "inu-yado": "yado", "pet-yado": "yado"}
+                "inu-yado": "yado", "pet-yado": "yado", "pet-detective": "pet-detective"}
 def _sm_cat(u):
   return SITEMAP_CATS.get(u[len(SITE) + 1:].split("/")[0], "taxi")
 _sm_groups = {}
@@ -2772,10 +2884,34 @@ print("tidy", tidy.build(ROOT), "pages")
 # 事業者カードの写真（使ってよいと確かめた写真だけ・ない施設は共通の枠。tools/cardphoto.py、Nori 2026-11-16「事業者カードへの写真表示」）
 import cardphoto
 print("cardphoto", cardphoto.build(ROOT))
+# [B] タクシー以外のカードの共通の形（骨組み＋分野の項目3〜5・たたんだ「詳しく見る」・公式／タクシー料金のボタン・写真の上の強み。tools/cardpolicy.py、Nori 2026-11-27 00:05）。find_data の前に動かして、県を選んだあとのカードも同じ形にする
+import cardpolicy
+print("cardpolicy", cardpolicy.build(ROOT))
 # 各分野の入口にキービジュアル（気持ちに合う写真＋解決の1行。tools/keyvisual.py、Nori 2026-11-16「各カテゴリでキービジュアルいれて」）
 import keyvisual
 print("keyvisual", keyvisual.build(ROOT), "pages")
+# 県を選んだら全部その場に出すためのデータ（県ページ・市区町村ページのカードを /find-data/ に。tools/find_data.py、Nori 2026-11-24）
+import find_data
+print("find_data", find_data.build(ROOT))
+gen_rojin.apply_public_snippets(ROOT)
 print("ok", len(AREAS), "areas,", len(PREFS), "prefs")
+# [B] 後処理（カードの形・tidy など）で本文が短くなり、薄くなったページも検索に出さない（上で数えたのは後処理の前。
+# 2026-11-23 近畿：三重のシッターのページが後処理のあと 796 字になり、seo_check で止まった）。サイトマップからも外す。
+import glob
+_THIN2, _ = thin_gate.thin(ROOT, [u[len(SITE):] for u in urls])
+_late = {p: c for p, c in _THIN2.items() if p not in NOINDEX}
+if _late:
+  for _p, _c in _late.items(): NOINDEX[_p] = f"そのページだけの字数が {_c} 字（後処理のあと。{thin_gate.MIN_CHARS} 字に足りない。tools/thin_gate.py）"
+  _THIN.update(_late)
+  open(os.path.join(ROOT, "tools", "thin_auto.json"), "w", encoding="utf-8").write(json.dumps(
+    {"_note": "gen_areas.py が毎回作る。薄くて検索に出していないページと字数（tools/thin_gate.py）。手で直さない", "min_chars": thin_gate.MIN_CHARS,
+     "pages": dict(sorted(_THIN.items()))}, ensure_ascii=False, indent=1) + "\n")
+  _late_u = {SITE + p for p in _late}
+  for _sf in [os.path.join(ROOT, "sitemap.xml")] + glob.glob(os.path.join(ROOT, "sitemaps", "*.xml")):
+    _s = open(_sf, encoding="utf-8").read()
+    _s2 = re.sub(r"  <url><loc>([^<]+)</loc>.*?</url>\n", lambda m: "" if m.group(1) in _late_u else m.group(0), _s)
+    if _s2 != _s: open(_sf, "w", encoding="utf-8").write(_s2)
+  print("thin (後処理のあと)", len(_late), "pages noindex")
 # [B] noindex.json のページに noindex,follow を入れる（ほかの後処理のあと）
 for _p in NOINDEX:
   _f = os.path.join(ROOT, _p.strip("/"), "index.html")
@@ -2787,7 +2923,6 @@ for _p in NOINDEX:
 print("noindex", len(NOINDEX), "pages")
 # [B] 消えたURLに、いちばん近い上のページへ移す案内（noindex・サイトマップに入れない）を書く。一度消えたURLは tools/moved.json に覚えて毎回書く
 _mv_f = os.path.join(ROOT, "tools", "moved.json")
-import paused  # いったん外した分野（宿・カフェ）は案内を書かず 404 にする（検索から外す）
 try: _MOVED = json.load(open(_mv_f, encoding="utf-8"))
 except Exception: _MOVED = {"_note": "gen_areas.py が作る。前の公開にあって、いまはない（まとめた）ページのURLと、移す先。手で直さない", "pages": {}}
 for _u in _OLD_URLS:
@@ -2805,6 +2940,9 @@ for _u, _to in sorted(_MOVED["pages"].items()):
   _nm += 1
 json.dump(_MOVED, open(_mv_f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("moved", _nm, "pages")
+# 生成元のない古いページのさがす欄の見出しをそろえる（tools/orphan_labels.py。べき等）
+import orphan_labels
+print("orphan_labels", orphan_labels.normalize(ROOT), "pages")
 # [G] 品質の決まりの点検（tools/rules_check.py、Nori 2026-11-16「指示しなくてもできるようにしたい」）。直った前からの違反を
 # tools/rules_baseline.json から消す（いちばん最後。新しい違反で止めるのは seo-check.yml の rules_check.py）
 import rules_check

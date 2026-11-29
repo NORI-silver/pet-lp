@@ -173,11 +173,18 @@
       var ic = el("span", "fac-ic"); ic.setAttribute("role", "img"); ic.setAttribute("aria-label", "このサイトから問い合わせできる事業者"); ic.title = "このサイトから問い合わせできる事業者"; ic.innerHTML = ICON;
       var b = a.querySelector("b") || a; b.insertBefore(ic, b.firstChild);
     }
-    var acts = card.querySelector(".fc-acts"), row = el("div", "fac-act");
+    var acts = card.querySelector(".fc-acts"), row = el("div", "fac-act"), pca = card.querySelector(".pc-a");
+    if (pca) {
+      var pb = pca.querySelector("a[href^='http']"), pt = pca.querySelector("a.l"), nm = (card.getAttribute("data-name") || "").slice(0, 80);
+      if (pb && href) { pb.setAttribute("data-ga", ""); pb.href = siteUrl(href, cat); pb.addEventListener("click", function(){ track("official_site", {company_name: nm, host: hostOf(href), cat: cat, id: fid, pref: prefOf(card), from: "button"}); }); }
+      if (pt) { pt.setAttribute("data-ga", ""); pt.addEventListener("click", function(){ track("facility_taxi", {cat: cat, id: fid, pref: prefOf(card)}); }); }
+      if (CONF[cat]) { var pq = el("button", "pc-ask", "問い合わせ文"); pq.setAttribute("aria-label", "問い合わせ文をつくる"); pq.type = "button"; pq.addEventListener("click", function(){ openAsk(card); }); pca.appendChild(pq); }
+      return;
+    }
     if (href) { var s = el("a", "fac-site", acts ? "公式サイト ↗" : "公式サイトを見る ↗"); s.setAttribute("data-ga", ""); s.href = siteUrl(href, cat); s.target = "_blank"; s.rel = "noopener"; s.addEventListener("click", function(){ track("official_site", {company_name: (card.getAttribute("data-name") || "").slice(0, 80), host: hostOf(href), cat: cat, id: fid, pref: prefOf(card), from: "button"}); }); row.appendChild(s); }
     if (CONF[cat]) { var q = el("button", acts ? "fc-a fc-a-note" : "", acts ? "問い合わせ文" : "問い合わせ文をつくる"); if (acts) q.setAttribute("aria-label", "問い合わせ文をつくる"); q.type = "button"; q.addEventListener("click", function(){ openAsk(card); }); row.appendChild(q); }
     var to = card.getAttribute("data-to");
-    if (to) {
+    if (to && !card.querySelector(".emg-taxi:not(.fc-a-info)")) {  // 生成ずみのカードに料金のリンクがあるときは、もう1つ足さない（「くわしく」の案内リンクは数えない）
       var tl = (card.getAttribute("data-to-label") || "ここ") + "までのペットタクシーの料金をくらべる";
       var t = el("a", acts ? "fac-taxi fc-a fc-a-car" : "fac-taxi", acts ? "タクシー料金" : tl + " →"); if (acts) t.setAttribute("aria-label", tl);
       var pf = prefOf(card);
@@ -231,10 +238,3 @@
   box.appendChild(chips); box.appendChild(cnt);
   var sel = document.getElementById("hospPref"); if (sel) sel.addEventListener("change", function(){ setTimeout(apply, 0); });
 })();
-// 施設の多い県のページは「そのほか」の中身を別のファイル（more.json）にして、開いたときに読む（ページを軽くする。tools/faccard.py の _lazy）
-document.addEventListener("toggle", function(ev){
-  var d = ev.target; if (!d.open || !d.getAttribute || !d.getAttribute("data-more") || d.getAttribute("data-done")) return;
-  d.setAttribute("data-done", "1"); var b = d.querySelector(".fc-more-b");
-  fetch(d.getAttribute("data-more")).then(function(r){ return r.json(); }).then(function(j){ var k = d.getAttribute("data-mid"); if (b && j[k]) b.innerHTML = j[k]; })
-    .catch(function(){ d.removeAttribute("data-done"); });
-}, true);

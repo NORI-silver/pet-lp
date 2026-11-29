@@ -22,7 +22,7 @@ _TYPES = [("kobetsu", "個別火葬（おまかせ）", _gs.SK), ("tachiai", "�
 def _price_lines(rs):
     out = []
     for k, lab, nat in _TYPES:
-        v = sorted(g[k] for g in (_gs._prices(f.get("price")) for f in rs) if k in g)
+        v = sorted(g[k] for g in (_gs._prices(f.get("price")) for f in rs if not f.get("budget_example_only")) if k in g)
         if len(v) >= 2:
             out.append((lab, len(v), f"{v[0]:,}円〜{v[-1]:,}円", nat["med"]))
     return out
@@ -38,6 +38,57 @@ def _sougi_extra(e, pf):
     return (f'<section class="emg-pref" data-pref="{e(pf)}"><h2 style="font-size:1.15em">{e(pf)}の自治体の受け付け（{len(cs)}市区）</h2>'
             '<p class="emg-free" style="margin-top:0">市や区でも、ペットの火葬や引き取りを受け付けていることがあります。料金が安いかわりに、ほかの動物と一緒に火葬してお骨が返らないことが多いので、お骨の扱いを確かめてください。</p>'
             + "".join(gen_sougi._card(e, c) for c in cs) + "</section>")
+
+def _sougi_chiba_cost(e, pf):
+    """Compare the same example weights, not providers' smallest advertised tiers."""
+    if pf != "千葉県":
+        return ""
+    # Each price is the tier containing the exact example weight, not a range estimate.
+    # 「税込」は明記された市川・動物苑だけ。八千代は料金表の表記のまま。
+    rows = (
+        ("市川ペット霊園（市川市）", "一任個別／立ち会い個別", (23650, 29150), (31350, 36850),
+         "一任はスタッフが収骨。立ち会いは家族が収骨。返骨を選べ、骨つぼ・カバー込み。お迎えは別料金、共同墓地への埋葬は11,000円追加。",
+         "https://ichikawa-pet.co.jp/price", "https://ichikawa-pet.co.jp/qa"),
+        ("動物苑（柏市）", "一任個別／家族が収骨", (21500, 27000), (25000, 30500),
+         "骨つぼ・カバー込み。骨つぼの大きさにより1,000円追加の場合あり。家族葬は家族が収骨します（火葬中の同席とは別）。",
+         "https://www.pet594.com/plan/pet-kobetsuso/", "https://www.pet594.com/plan/pet-kazokusou/"),
+        ("八千代ペット霊園（八千代市）", "合同・返骨なし／一任個別・後日返骨", (22000, 27500), (25300, 30800),
+         "一任個別は出棺まで立ち会え、収骨はスタッフに任せます。お迎え・お骨のお届けは30分以内5,500円の案内。16:30以降の時間外料金は5,500円から。税区分は要確認。",
+         "https://ypet.info/price", ""),
+    )
+
+    def item(row, weight_i):
+        name, plans, a, b, terms, price_url, detail_url = row
+        p0, p1 = (a, b)[weight_i]
+        plan0, plan1 = plans.split("／", 1)
+        return (
+            f'<h4>{e(name)}</h4><p>{e(plan0)} <b>{p0:,}円</b> ／ {e(plan1)} <b>{p1:,}円</b></p>'
+            f'<p>{e(terms)} '
+            f'<a href="{e(price_url)}" aria-label="{e(name)}の料金表を見る">料金表</a>'
+            + (f'・<a href="{e(detail_url)}" aria-label="{e(name)}のプラン詳細を見る">プラン詳細</a>' if detail_url else "")
+            + "</p>"
+        )
+
+    def group(weight_i, weight):
+        return (
+            f'<details class="pp-fold"{" open" if weight_i == 0 else ""}>'
+            f'<summary><b>{weight}kgの犬・猫の料金例を見る</b></summary>'
+            + "".join(item(row, weight_i) for row in rows) + "</details>"
+        )
+
+    return (
+        '<section class="emg-tips" id="chiba-cremation-cost">'
+        '<h2 style="font-size:1.15em">千葉県のペット火葬料金：4kg・8kgでくらべる</h2>'
+        '<p>同じ体重で、返骨と立ち会い・収骨の違いをくらべます。料金は持ち込み・追加サービスなしでの例です。'
+        '市川と動物苑の表示は税込（2026年11月27日確認）。</p>'
+        '<h3>4kg・8kgで、お骨を持ち帰れる個別火葬はいくら？</h3>'
+        '<p>持ち込みで収骨をスタッフに任せる場合、4kgなら動物苑（柏市）で21,500円、市川ペット霊園で23,650円。'
+        '8kgなら順に25,000円、31,350円です。いずれも税込で骨つぼ・カバー込みですが、動物苑では骨つぼの大きさにより追加費用がかかる場合があります。'
+        '下の料金例では、持ち帰りと家族による収骨の条件も施設ごとに確認できます。</p>'
+        + group(0, 4) + group(1, 8)
+        + '<p>頼む前に、火葬料に骨つぼ・カバーが入るか、お迎えや時間外料金を足した総額、いつお骨を受け取れるかを確認してください。</p></section>'
+    )
+
 
 def _sougi_faq(pf, rs, n):
     cs = _CITIES.get(pf, [])
@@ -55,13 +106,13 @@ def _sougi_faq(pf, rs, n):
      ("亡くなってから火葬までに、まずすることは？", "体をきれいにして、保冷剤などで体を冷やし、涼しい部屋で安置します。くわしくは全国のページ「ペットが亡くなったら」にまとめました。"),
     ]
 
-SOUGI = dict(slug="sougi", name="ペット火葬・霊園", unit="か所", h1="ペットが亡くなったら", items=_FAC, card=gen_sougi._fcard,
+SOUGI = dict(slug="sougi", name="ペット葬儀・火葬・霊園", unit="か所", h1="ペットが亡くなったら", items=_FAC, card=gen_sougi._fcard,
   checked=gen_sougi.F.get("checked", gen_sougi.J["checked"]), reviews=True, min=1, css=gen_sougi.CSS,
   free="この一覧は無料の情報です。火葬場・霊園や自治体からお金をもらっていません。おすすめ順や点数順ではありません。料金は公式サイトに書いてある例だけで、体重や内容で変わります。", list_h="民間のペット火葬場・霊園・納骨堂",
   title_word="ペット火葬・ペット霊園", title_tail="個別火葬・立ち会い・お迎え・自治体の受け付け",
   desc_tail="個別火葬・立ち会い火葬・お迎え・霊園・納骨堂のどれをしているか、公式サイトに書いてある料金の例、市区の受け付け（料金・お骨が返るか）を載せています。順位やおすすめはつけていません。",
   lede=lambda pf, n: f"大切な家族が亡くなったとき、{pf}でどこに頼めばいいか。民間のペット火葬場・霊園・納骨堂{n}か所と、市や区の受け付けを、公式サイトの情報をもとにまとめました。お骨を返してもらえるか、家まで来てくれるかも書いています。",
-  facts=_sougi_facts, faq=_sougi_faq, extra=_sougi_extra, before_title="火葬の種類と、えらぶときに確かめること",
+  facts=_sougi_facts, faq=_sougi_faq, extra=_sougi_extra, extra_after=_sougi_chiba_cost, before_title="火葬の種類と、えらぶときに確かめること",
   before=[("合同火葬", "ほかの子と一緒に火葬します。費用はおさえられますが、お骨は返らないことが多いです。"),
           ("個別火葬", "1頭ずつ火葬します。お骨を返してもらえます。スタッフにまかせる形と、家族が立ち会ってお骨を拾う「立ち会い火葬」があります。"),
           ("訪問火葬・お迎え", "火葬炉のある車で家の近くまで来る形や、家まで迎えに来て火葬場へ運ぶ形があります。近所への配慮や駐車の場所を確かめてください。"),
@@ -78,7 +129,7 @@ import re
 def _far(h): return bool(re.search(r"（[^）]+[都道府県]）$", h.get("city", "")))
 def _night_facts(rs):
     far = sum(_far(h) for h in rs)
-    out = [f"県の中にある夜間・救急の病院：{len(rs) - far}院"]
+    out = [f"県の中にある夜間動物病院・救急の病院：{len(rs) - far}院"]
     if far: out.append(f"県の中に見つからないため、近くの県の病院も載せています：{far}院（所在地の県をカードに書いています）")
     return out
 
@@ -88,19 +139,23 @@ def _night_facts(rs):
 # ④その県のほかの条件の病院（hospitals.json）の数。
 _DC = json.load(open(os.path.join(_D, "display_companies.json"), encoding="utf-8"))["companies"]
 _HJ = gen_hospitals.HOSP
-_HOURS_RE = re.compile(r"(\d+)時(?:\d+分)?〜(翌)?(\d+)時")
+_HOURS_RE = re.compile(r"(\d+)時(?:(\d+)分)?〜(翌)?(\d+)時(?:(\d+)分)?")
+_ALL_DAY = 48 * 60
 def _late(h):
-    """受付時間の書き方（最初の時間帯）から、終わりの時刻を「翌◯時」なら24＋◯で返す。24時間は48。読めないときは None。"""
+    """最初の受付枠の終了を分で返す。翌日の0時30分は24時30分。24時間は専用値。"""
     t = h.get("hours", "")
-    if "24時間" in t: return 48
+    if "24時間" in t: return _ALL_DAY
     m = _HOURS_RE.search(t)
     if not m: return None
-    a, nxt, b = int(m.group(1)), m.group(2), int(m.group(3))
-    return b + 24 if (nxt or b < a) else b
+    h1, m1, nxt, h2, m2 = m.groups()
+    start = int(h1) * 60 + int(m1 or 0)
+    end = int(h2) * 60 + int(m2 or 0)
+    return end + 24 * 60 if (nxt or end < start) and int(h2) < 24 else end
+
 def _hours_counts(rs):
     ls = [_late(h) for h in rs]
-    return dict(all=sum(1 for x in ls if x == 48), past0=sum(1 for x in ls if x is not None and x > 24),
-                till5=sum(1 for x in ls if x is not None and x >= 29), unknown=sum(1 for x in ls if x is None))
+    return dict(all=sum(x == _ALL_DAY for x in ls), past0=sum(x is not None and x > 24 * 60 for x in ls),
+                till5=sum(x is not None and x >= 29 * 60 for x in ls), unknown=sum(x is None for x in ls))
 def _key(pf): return pf if pf == "北海道" else pf[:-1]
 def _taxi_cos(pf): return [c for c in _DC if _key(pf) in c.get("areas", [])]
 def _emg_cos(pf): return [t for t in EMG["taxis"] if pf in t.get("prefs", [])]
@@ -279,8 +334,8 @@ def _night_title(pf, rs, n):
     if far == n:
         return f"{pf}から行ける夜間・救急動物病院｜近くの県の{n}院{cl}・{mid}"
     if far:
-        return f"{pf}の夜間・救急動物病院{n - far}院と近くの県の{far}院｜{mid}{cl}"
-    return f"{pf}の夜間・救急動物病院{n}院｜{mid}{cl}"
+        return f"{pf}の夜間動物病院・救急動物病院{n - far}院と近くの県の{far}院｜{mid}{cl}"
+    return f"{pf}の夜間動物病院・救急動物病院{n}院｜{mid}{cl}"
 def _night_desc(pf, rs, n):
     hc = _hours_counts(rs); cs = _night_cities(rs); far = sum(_far(h) for h in rs)
     if far == n:
@@ -291,7 +346,7 @@ def _night_desc(pf, rs, n):
         head = f"{pf}で夜間・休日に診てもらえる動物病院{n}院の受付時間と所在地"
     return (head + (f"（{'・'.join(cs[:4])}など）" if cs else "") + "。"
             + ((f"24時間受付は{hc['all']}院、" if hc["all"] else "") + f"朝5時以降まで受け付けるのは{hc['till5']}院です。" if hc["till5"] else "")
-            + "公式サイトの情報をもとに、順位をつけずに載せています。行く前に必ず電話で受け入れを確かめてください。")
+            + "順位をつけずに載せています。行く前に必ず電話で受け入れを確かめてください。")
 
 # [B] 2026-11-15 GSC：県のページに「ペット火葬 無料」「市役所 ペット火葬」で3〜8位に出るのにクリックがない。説明文で、市の受け付けの安い例を先に答える。
 def _fee_min(c):
@@ -302,16 +357,34 @@ def _fee_min(c):
 def _sougi_desc(pf, rs, n):
     cs = [(v, c) for c in _CITIES.get(pf, []) for v in [_fee_min(c)] if v is not None]
     cs.sort(key=lambda x: x[0])
-    head = f"{pf}のペット火葬・霊園{n}か所と、市の受け付けを公式サイトの情報をもとにまとめた無料の一覧です。"
+    head = f"{pf}のペット葬儀・火葬・霊園{n}か所と、市の受け付けを公式サイトの情報をもとにまとめた無料の一覧です。"
     if cs:
         ex = "、".join(f"{c['city']}は" + ("無料の受け付けあり" if v == 0 else f"{v:,}円から") for v, c in cs[:3])
         head += f"市の火葬・引き取りは{ex}（お骨が返るかも記載）。"
     return head + "個別火葬・立ち会い・お迎え・納骨堂の有無と公式サイトの料金の例。順位やおすすめはつけていません。"
+def _sougi_title(pf, rs, n):
+    # 大分市と別府市の自治体の受付を実際に掲載している場合にだけ、検索結果で案内する。
+    cities = {c["city"] for c in _CITIES.get(pf, []) if c.get("fee")}
+    if pf == "大分県" and {"大分市", "別府市"} <= cities:
+        return "大分県のペット葬儀・ペット火葬・霊園｜大分市・別府市の受付と料金｜ペットタクシー予約窓口"
+    return f"{pf}のペット葬儀・ペット火葬・ペット霊園｜{n}か所の一覧（個別火葬・立ち会い・お迎え・自治体の受け付け）｜ペットタクシー予約窓口"
+SOUGI["pref_overrides"] = {"千葉県": {"section": '<p class="emg-tips-note"><a href="#chiba-cremation-cost">4kg・8kgの料金と立ち会い・返骨を比較する</a></p>'}}
+SOUGI["title_fn"] = _sougi_title
 SOUGI["desc_fn"] = _sougi_desc
 NIGHT["title_fn"] = _night_title
 NIGHT["desc_fn"] = _night_desc
+# Nori 2026-11-26: the current Shizuoka night listing stays as published while paused.
+NIGHT["pref_overrides"] = {
+    "静岡県": {
+        "title": _night_title("静岡県", [h for h in _HOS if "静岡県" in h.get("prefs", [])],
+                              len([h for h in _HOS if "静岡県" in h.get("prefs", [])])).replace(
+                                  "夜間動物病院・救急動物病院", "夜間・救急動物病院"),
+        "facts_fn": lambda rs: [v.replace("夜間動物病院・救急の病院", "夜間・救急の病院") for v in _night_facts(rs)],
+        "crumb_h1": "夜間・救急の動物病院",
+    },
+}
 SOUGI["table"] = [("個別火葬", lambda f: "○" if _has(f, "個別火葬") else ""), ("立ち会い", lambda f: "○" if _has(f, "立ち会い火葬") else ""), ("お迎え", lambda f: "○" if _has(f, "お迎え") or _has(f, "訪問火葬") else ""), ("霊園", lambda f: "○" if _has(f, "霊園") else ""), ("納骨堂", lambda f: "○" if _has(f, "納骨堂") else ""), ("料金の例", lambda f: "○" if f.get("price") else "")]
 NIGHT["table"] = [("受付時間", lambda h: h.get("hours", "")), ("所在地", lambda h: h.get("city", ""))]
 import facility_cards as _FC
 SOUGI["fac_chips"] = lambda e, pf: _FC.chips(e, _FC.SOUGI_CHIPS, pf)
-SOUGI["fac_biz"] = lambda e: _FC.biz(e, "ペット火葬・霊園")
+SOUGI["fac_biz"] = lambda e: _FC.biz(e, "ペット葬儀・火葬・霊園")

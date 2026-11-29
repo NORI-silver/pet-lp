@@ -5,6 +5,7 @@
 # 守ること：公式サイトに書いてある項目が5つ以上の施設だけ。書くのはデータの facts（k・v・src・checked）と、そこから数えたことだけ。
 # 電話番号・個人名・順位・「おすすめ」は書かない。書いていない項目は行ごと出さない（「不明」と書かない）。
 # 宿は予約・申し込みの受付をしない（公式サイトへのリンクだけ）。「手配」「代理」などの言葉は使わない。
+import geodata  # 構造化データに座標（tools/geo.json、国土地理院で取得）を足す
 import json, os, re
 from urllib.parse import quote
 import gen_dogrun
@@ -28,6 +29,7 @@ EMG = _load("emergency.json")
 HF = _load("night_hospital_facts.json")
 INN = _load("inns.json")
 CAFE = _load("cafes.json")
+HOTELJ = _load("hotels.json")
 
 
 def _ok(x): return x.get("ok", True) and not x.get("closed") and len(x.get("facts", [])) >= MIN_FACTS
@@ -49,6 +51,36 @@ def fact(x, k):
 
 
 CAFES = [x for x in CAFE.get("cafes", []) if _ok(x) and fact(x, "犬と入れる席")]
+
+
+# ---- ペットホテル（/pet-hotel/<県>/<id>/。AI検索対策の第1弾 2026-11-28） ----
+# hotels.json のレコードは pref でなく prefs（県のリスト。複数県は1件だけ）を持つので、先頭の県を pref にした写しで扱う。
+def _hotel_rec(h):
+    x = dict(h)
+    x["pref"] = h["prefs"][0]
+    x["page"] = True  # write_all が薄さの判定後に直す（宿の x["page"] と同じ扱い）
+    return x
+
+
+HOTELS = [_hotel_rec(h) for h in HOTELJ.get("hotels", []) if _ok(h)]
+HOTEL_IDS = {x["id"] for x in HOTELS}
+HOTEL_PAGE_IDS = None  # write_all が薄さの判定を終えたら、実際にページがある施設の id が入る
+HOTEL_MIN_CHARS = 1050  # サイト全体で数えると県・市のページの表と重なって減る（実測で最大160字ほど）ので、宿の INN_MIN_CHARS(1000) より少し余裕をもたせる
+
+
+def hthref(x): return f"/pet-hotel/{PSLUG[x['pref']]}/{x['id'].lower()}/"
+
+
+_HOTEL_PREF_PAGES = None
+
+
+def _hotel_pref_pages():
+    """県のページ（/pet-hotel/<県>/）がある県。gen_prefpages.by_pref が正（no_page の県・件数の足りない県はページがない）。"""
+    global _HOTEL_PREF_PAGES
+    if _HOTEL_PREF_PAGES is None:
+        import gen_hotels, gen_prefpages
+        _HOTEL_PREF_PAGES = set(gen_prefpages.by_pref(gen_hotels.CAT))
+    return _HOTEL_PREF_PAGES
 
 
 def _jdate(iso):
@@ -92,14 +124,21 @@ CSS = ("<style>.emg .tbl{overflow-x:auto;max-width:100%}.pp-tbl th,.pp-tbl td{fo
        ".pp-tbl.cmp td,.pp-tbl.cmp th{white-space:nowrap}.pp-tbl.cmp td:first-child{white-space:normal;min-width:9em}.fac-pts{margin:6px 0 4px;padding-left:1.2em}.fac-pts li{margin:3px 0}</style>")
 
 
-def _page(ctx, *, title, desc, url, crumbs, nm, pts, rows, card, cmp, faq, related, note, cta, ld_main, src_url, ck_iso):
+
+def _geo(fname, x):
+    ll, _p = geodata.facility_ll(fname, x)
+    return {"@type": "GeoCoordinates", "latitude": ll[0], "longitude": ll[1]} if ll else None
+def _page(ctx, *, title, desc, url, crumbs, nm, pts, rows, card, cmp, faq, related, note, cta, ld_main, src_url, ck_iso, quick_src=""):
     e, SITE = ctx["e"], ctx["SITE"]
-    ld = '<script type="application/ld+json">\n' + json.dumps([
+    _lds = [
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + h} for i, (n, h) in enumerate(crumbs + [(nm, url[len(SITE):])])]},
         dict({"@context": "https://schema.org"}, **ld_main),
-        {"@context": "https://schema.org", "@type": "WebPage", "name": nm, "url": url, "dateModified": ck_iso, "isBasedOn": src_url}],
-        ensure_ascii=False, indent=1) + "\n</script>"
+        {"@context": "https://schema.org", "@type": "WebPage", "name": nm, "url": url, "dateModified": ck_iso, "isBasedOn": src_url}]
+    if faq:  # 表示している「よくある質問」を FAQPage 構造化データとしても出す（2026-11-26 SEO強化 第2弾）
+        _lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
+    ld = '<script type="application/ld+json">\n' + json.dumps(_lds, ensure_ascii=False, indent=1) + "\n</script>"
     crumb = " › ".join(f'<a href="{h}">{e(n)}</a>' for n, h in crumbs) + f" › {e(nm)}"
     faq_html = "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in faq)
     rel = "".join(f'<li><a href="{h}">{e(n)}</a></li>' for n, h in related)
@@ -114,7 +153,7 @@ def _page(ctx, *, title, desc, url, crumbs, nm, pts, rows, card, cmp, faq, relat
 <section style="padding-top:8px">
   <div class="wrap">
     <div class="emg">
-      <div class="emg-tips" style="margin-top:0"><h2 style="font-size:1.05em;margin:0 0 4px">要点</h2><ul class="fac-pts">{"".join(f"<li>{e(p)}</li>" for p in pts)}</ul></div>
+      <div class="emg-tips" style="margin-top:0"><h2 style="font-size:1.05em;margin:0 0 4px">要点</h2><ul class="fac-pts">{"".join(f"<li>{e(p)}</li>" for p in pts)}</ul></div>{f'<p class="emg-note"><a href="{e(quick_src)}">来院前の電話・受付を病院の公式案内で確認</a></p>' if quick_src else ""}
       <div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">基本の情報</h2><div class="tbl"><table class="pp-tbl"><thead><tr><th>項目</th><th>内容</th><th>出どころ</th></tr></thead><tbody>{rows}</tbody></table></div><p class="emg-tips-note">書いていない項目は、公式サイトに見つからなかったものです（「しない」という意味ではありません）。</p></div>
       {card}
       {cmp}
@@ -158,6 +197,31 @@ def _emg_row(x):
     return {}
 
 
+# 検索で名前から来る人向け。受付と費用を受付保証・確定料金として読めない短い要点にする。
+_NIGHT_QUICK = {
+    "H077": {
+        "title": "大阪夜間ペットクリニック｜最終受付3時・夜間診察料1万円（目安）",
+        "desc": "大阪市東成区の大阪夜間ペットクリニックは犬・猫を対象に20:00〜翌3:00、最終受付は3:00と案内。夜間診察料1万円は目安。検査・処置で費用は変わるため、向かう前に電話で受け入れを確認してください。",
+        "points": [
+            "受付：20:00〜翌3:00（最終受付3:00）。犬・猫が対象。向かう前に電話で確認してください。",
+            "基本の夜間診察料：10,000円（目安、税の扱いは公式に明記なし）。必要な検査・処置等で支払額は変わります。",
+            "保険の窓口精算は行っていないと案内。昼間の診察とは窓口が異なります。",
+        ],
+        "src": "https://osaka-pet911.com/",
+    },
+    "H059": {
+        "title": "長野夜間どうぶつ病院（千曲市）｜平日19時半〜翌0時半・診察料9,000円（税別）",
+        "desc": "長野夜間どうぶつ病院（千曲市）の受付は平日19:30〜翌0:30、土日は休診と案内。基本診察料9,000円（税別）と、診察料込みの公表例は別。来院前に病院へ電話してください。",
+        "points": [
+            "受付：平日19:30〜翌0:30。土曜・日曜は休診。臨時休診や受け入れは来院前に公式の連絡先で確認してください。",
+            "基本の夜間診察料は9,000円（税別）。対症療法のみ20,000円などの公式例には診察料が含まれます。",
+            "現金・クレジットカード・QR決済を案内。保険の窓口精算は対象の保険会社を公式案内で確認してください。",
+        ],
+        "src": "https://naganoyakan-ah.com/about.html",
+    },
+}
+
+
 def render_hosp(ctx, x):
     e, SITE = ctx["e"], ctx["SITE"]
     pf, slug, nm = x["pref"], PSLUG[x["pref"]], x["name"]
@@ -169,6 +233,16 @@ def render_hosp(ctx, x):
     # [B] 11/14 Nori「ユーザが何を求めていて、それにたいするアンサーがあるのか」：「病院名 料金」の検索が多いので、
     # 公式サイトの夜間の料金が短く書けるときは題名と説明文に入れる（数字は公式サイトのまま）。
     fee = fact(x, "夜間の料金").rstrip("。") if fact(x, "夜間の料金") else ""
+    if fee and len(fee) > 22:
+        # [B] SEO 11/24：「病院名」で4〜5位なのに押されにくい（大阪夜間ペットクリニック 表示163・1クリック）。
+        # 料金の文が長い病院も、最初の金額（診察料など）だけを題名に出す。説明文と本文は今までどおり全文。
+        # 「＋時間外加算・割増」のように診察料そのものが変わる病院は短くしない。
+        s1 = re.sub(r"（[^）]*(記載なし|目安|最低)[^）]*）", "", fee).split("。")[0]
+        head, _, rest = s1.partition("＋")
+        head = head.strip()
+        ok = (len(head) <= 22 and re.match(r"(夜間|診察|初診|診療|救急|直接)", head) and re.search(r"\d円", head)
+              and "、" not in head and not re.search(r"加算|割増", rest))
+        fee = head if ok else fee
     if fee and len(fee) <= 22 and re.search(r"\d", fee):
         t2 = f"{nm}（{x.get('city', '')}）｜{fee if fee.startswith('夜間') else '夜間の' + fee}・{'・'.join(w for w in tparts if w != '料金')}｜ペットタクシー予約窓口"
         if len(t2) <= 68: title = t2
@@ -208,17 +282,25 @@ def render_hosp(ctx, x):
     ld_main = {"@type": "VeterinaryCare", "name": nm, "url": x["url"],
                "address": dict({"@type": "PostalAddress", "addressRegion": pf, "addressCountry": "JP"},
                                **({"addressLocality": x["city"]} if x.get("city") else {}), **({"streetAddress": fact(x, "所在地")} if fact(x, "所在地") else {}))}
+    _g = _geo("night_hospital_facts.json", x)
+    if _g: ld_main["geo"] = _g
     rid = emg.get("id") if emg.get("review_query") else ""
     hdesc = lead + (f"夜間の料金は「{fee}」。" if fee else "") + (f"{fact(x, '来院前の連絡').rstrip('。')}。" if fact(x, "来院前の連絡") else "")
     if len(hdesc) > 160: hdesc = lead
+    quick = _NIGHT_QUICK.get(x["id"], {})
+    if quick:
+        title = quick["title"] + "｜ペットのくらし窓口"
+        hdesc = quick["desc"]
+        pts = quick["points"]
     return _page(ctx, title=title, desc=hdesc, url=url,
                  crumbs=[("ペットタクシー予約窓口", "/"), ("条件でさがす動物病院", "/hospital/"), ("夜間・救急", "/hospital/night/"), (pf, f"/hospital/night/{slug}/")],
                  nm=nm, pts=pts, rows=_rows(e, x, H_KEYS), card=_card(e, "hosp", x, "病院", rid), cmp=cmp, faq=faq,
                  related=[(f"{pf}の夜間・救急の動物病院", f"/hospital/night/{slug}/"), ("夜間・救急の動物病院（全国）", "/hospital/night/"),
-                          ("緊急の連絡先・搬送の会社", "/emergency/"), ("ペットを病院へ連れて行くときの移動", "/guide/hospital/")],
+                          ("緊急の連絡先・搬送の会社", "/emergency/"), ("ペットを病院へ連れて行くときの移動", "/guide/hospital/")]
+                          + ([("夜間の動物病院の診察料と支払い総額の違い", "/guide/night-vet-fee/")] if quick else []),
                  note=f"当サイトは{e(nm)}とは別の運営で、病院からお金をもらっていません。おすすめや順位ではありません。受付時間や受け入れは変わることがあるので、行く前に必ず病院に電話で確かめてください。",
                  cta="<h2>急ぎでない通院は、ペットタクシーで</h2><p>再診や検査など急ぎでない通院は、ペットタクシーを前もって頼めます。夜間の急病で移動の手段がないときは、下の「緊急の連絡先・搬送の会社」から搬送の会社に直接ご連絡ください。</p>",
-                 ld_main=ld_main, src_url=x["url"], ck_iso=ck_iso)
+                 ld_main=ld_main, src_url=x["url"], ck_iso=ck_iso, quick_src=quick.get("src", ""))
 
 
 # ---- 犬と泊まれる宿 ----
@@ -262,6 +344,8 @@ def render_inn(ctx, x):
     ld_main = {"@type": "LodgingBusiness", "additionalType": f"{with_}と泊まれる宿", "name": nm, "url": x["url"], "petsAllowed": True,
                "address": dict({"@type": "PostalAddress", "addressRegion": pf, "addressCountry": "JP"},
                                **({"addressLocality": x["city"]} if x.get("city") else {}), **({"streetAddress": fact(x, "所在地")} if fact(x, "所在地") else {}))}
+    _g = _geo("inns.json", x)
+    if _g: ld_main["geo"] = _g
     desc = lead + (pts[1] if len(pts) > 1 else "")
     if len(desc) > 150: desc = lead
     crumbs = ([("ペットのくらし窓口", "/"), ("犬と泊まれる宿", "/inu-yado/")] + ([(pf, Y.pref_href(pf))] if pf in Y.PREFS else [])) if dog else \
@@ -319,6 +403,8 @@ def render_cafe(ctx, x):
     ld_main = {"@type": "Restaurant" if kind == "レストラン" else "CafeOrCoffeeShop", "name": nm, "url": x["url"],
                "address": dict({"@type": "PostalAddress", "addressRegion": pf, "addressCountry": "JP"},
                                **({"addressLocality": x["city"]} if x.get("city") else {}), **({"streetAddress": fact(x, "所在地")} if fact(x, "所在地") else {}))}
+    _g = _geo("cafes.json", x)
+    if _g: ld_main["geo"] = _g
     desc = lead if len(lead) <= 150 else lead[:148] + "…"
     return _page(ctx, title=title, desc=desc, url=url,
                  crumbs=[("ペットタクシー予約窓口", "/"), ("犬と一緒に入れるカフェ・ランチ", "/inu-cafe/")],
@@ -328,6 +414,103 @@ def render_cafe(ctx, x):
                  note=f"当サイトは{e(nm)}とは別の運営で、お店からお金をもらっていません。おすすめや順位ではありません。当サイトでは予約は受け付けていません。犬の条件や営業時間は変わることがあるので、行く前に必ず公式サイトかお店でご確認ください。",
                  cta="<h2>お店までの移動は、ペットタクシーで</h2><p>車がないとき、大きな犬や何頭もいるときは、家の前からお店の前までペットタクシーで移動できます。</p>",
                  ld_main=ld_main, src_url=x["url"], ck_iso=ck_iso)
+
+
+P_KEYS = ["所在地", "料金", "営業・受付時間", "定休日", "対象の動物", "送迎", "駐車場", "予約のしかた", "お支払い", "用意するもの", "受け入れの注意", "受け入れ条件", "預かり期間", "対応エリア", "予約"]
+
+
+def render_hotel(ctx, x):
+    e, SITE = ctx["e"], ctx["SITE"]
+    pf, slug, nm = x["pref"], PSLUG[x["pref"]], x["name"]
+    ck_iso = _latest(x); ck = _jdate(ck_iso)
+    url = SITE + hthref(x)
+    tparts = [w for w, k in (("料金", "料金"), ("受付時間", "営業・受付時間"), ("送迎", "送迎"), ("駐車場", "駐車場")) if fact(x, k)]
+    title = f"{nm}（{x.get('city', '')}）｜ペットホテルの{'・'.join(tparts) or '条件'}｜ペットタクシー予約窓口"
+    if len(title) > 60: title = f"{nm}（{x.get('city', '') or pf}）｜ペットホテル｜ペットタクシー予約窓口"
+    lead = f"{nm}は、{pf}{x.get('city', '')}のペットホテルです（{ck}時点の公式サイトの情報）。"
+    pts = [lead]
+    # 公式サイトに書いてある条件（データの印。全国の一覧のカードと同じ条件）を、名前を主語にした1文で要点にも出す
+    cond = []
+    if x.get("large"): cond.append("大型犬も泊められます" + (f"（{x['max_kg']}kgまで）" if x.get("max_kg") else ""))
+    if x.get("cat_only"): cond.append("猫専用のホテルです")
+    elif x.get("separate"): cond.append("猫は犬とは別の場所で預かります")
+    elif x.get("cat"): cond.append("猫も泊められます")
+    if x.get("vet"): cond.append("動物病院が併設・運営しています")
+    if x.get("pickup"): cond.append("送迎があります")
+    if x.get("senior"): cond.append("シニア・介護・投薬の子も受けます")
+    if x.get("night_staff"): cond.append("夜もスタッフがいます")
+    if x.get("camera"): cond.append("カメラで様子を見られます")
+    if x.get("run"): cond.append("ドッグランがあります")
+    if x.get("private_room"): cond.append("個室があります")
+    if cond: pts.append(f"{nm}は、" + "。".join(cond) + "。")
+    pts += [_sent(nm, k, fact(x, k), ck) for k in ("料金", "営業・受付時間", "対象の動物", "送迎", "用意するもの", "受け入れの注意", "受け入れ条件") if fact(x, k)]
+    pts = pts[:6]
+    # 同じ県のホテルとくらべる（個別ページがあるホテルだけ。列は全国の一覧と同じ gen_hotels.CAT["table"]）
+    import gen_hotels as GH
+    same = [x] + [y for y in HOTELS if y["pref"] == pf and y["page"] and y is not x][:9]
+    cols = GH.CAT["table"]
+    head = "".join(f"<th>{e(h)}</th>" for h, _ in cols)
+    body = ""
+    for y in same:
+        n = e(y["name"])
+        if y is x: n = f"<b>{n}</b>"
+        elif y["page"]: n = f'<a href="{hthref(y)}">{n}</a>'
+        body += f"<tr><td>{n}</td><td>{e(y.get('city', ''))}</td>" + "".join(f"<td>{e(f(y))}</td>" for _, f in cols) + "</tr>"
+    cmp = (f'<div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">{e(pf)}のほかのペットホテルとくらべる</h2><div class="tbl"><table class="pp-tbl cmp">'
+           f'<thead><tr><th>名前</th><th>市区町村</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+           f'<p class="emg-tips-note">条件は各ホテルの公式サイトの情報です。空欄は公式サイトに載っていないもの（「しない」という意味ではありません）。並びは順位ではありません。</p></div>') if len(same) >= 2 else ""
+    faq = []
+    if fact(x, "料金"): faq.append((f"{nm}の料金はいくらですか？", f"{nm}の公式サイトには「{fact(x, '料金').rstrip('。')}」と書いてあります（{ck}に確認）。体の大きさ・泊まる日数・季節で変わるので、預ける前に公式サイトで確かめてください。"))
+    if fact(x, "営業・受付時間"): faq.append((f"{nm}の受付時間は？", f"{nm}の公式サイトには「{fact(x, '営業・受付時間').rstrip('。')}」と書いてあります（{ck}に確認）。"))
+    if fact(x, "用意するもの"): faq.append((f"{nm}に預けるときに必要なものは？", f"{nm}の公式サイトには「{fact(x, '用意するもの').rstrip('。')}」と書いてあります（{ck}に確認）。"))
+    if fact(x, "受け入れの注意") or fact(x, "受け入れ条件"):
+        a = "".join(f"「{fact(x, k).rstrip('。')}」" for k in ("受け入れの注意", "受け入れ条件") if fact(x, k))
+        faq.append((f"{nm}に預けられない子はいますか？", f"{nm}の公式サイトには{a}と書いてあります（{ck}に確認）。"))
+    if fact(x, "送迎"): faq.append((f"{nm}に送迎はありますか？", f"{nm}の公式サイトには「{fact(x, '送迎').rstrip('。')}」と書いてあります（{ck}に確認）。"))
+    if fact(x, "お支払い"): faq.append((f"{nm}の支払い方法は？", f"{nm}の公式サイトには「{fact(x, 'お支払い').rstrip('。')}」と書いてあります。"))
+    faq = faq[:6]
+    ld_main = {"@type": "LocalBusiness", "additionalType": "ペットホテル", "name": nm, "url": x["url"],
+               "address": dict({"@type": "PostalAddress", "addressRegion": pf, "addressCountry": "JP"},
+                               **({"addressLocality": x["city"]} if x.get("city") else {}), **({"streetAddress": fact(x, "所在地")} if fact(x, "所在地") else {}))}
+    ll, prec = geodata.facility_ll("hotels.json", x)  # 座標は住所の地点が取れた施設だけ（市区町村の中心は入れない。docs/facility-page.md）
+    if ll and prec == "f": ld_main["geo"] = {"@type": "GeoCoordinates", "latitude": ll[0], "longitude": ll[1]}
+    desc = lead + (pts[1] if len(pts) > 1 else "")
+    if len(desc) > 150: desc = lead
+    has_pref = pf in _hotel_pref_pages()
+    crumbs = [("ペットタクシー予約窓口", "/"), ("ペットホテル", "/pet-hotel/")] + ([(pf, f"/pet-hotel/{slug}/")] if has_pref else [])
+    rel = ([(f"{pf}のペットホテル", f"/pet-hotel/{slug}/")] if has_pref else []) + [("全国のペットホテル", "/pet-hotel/"),
+           ("ペットホテルのえらび方（登録・見学・預ける前の準備）", "/guide/choose-pet-hotel/")]
+    if x.get("large"): rel.append(("大型犬を預けられるペットホテルの探し方", "/guide/large-dog-hotel/"))
+    if x.get("cat") or x.get("cat_only"): rel.append(("猫をペットホテルに預けるとき", "/guide/cat-hotel/"))
+    rel.append(("全国のペットシッター", "/pet-sitter/"))
+    return _page(ctx, title=title, desc=desc, url=url, crumbs=crumbs,
+                 nm=nm, pts=pts, rows=_rows(e, x, P_KEYS), card=_card(e, "hotel", x, "ホテル"), cmp=cmp, faq=faq, related=rel,
+                 note=f"当サイトは{e(nm)}とは別の運営で、ホテルからお金をもらっていません。おすすめや順位ではありません。当サイトでは予約は受け付けていません。受け入れの条件や料金は変わることがあるので、預ける前に必ず公式サイトかホテルでご確認ください。",
+                 cta="<h2>ホテルまでの送り迎えは、ペットタクシーで</h2><p>大型犬やキャリーの猫も、飼い主さまと一緒に家の前からホテルの前まで移動できます。送迎をしていないホテルや、送迎の範囲の外のときの行き帰りに使えます。</p>",
+                 ld_main=ld_main, src_url=x["url"], ck_iso=ck_iso)
+
+
+def _write_hotels(ROOT, ctx, w):
+    """ホテルの個別ページを書く。そのページだけの字数（tools/thin_gate.py と同じ数え方）が足りないホテルは作らない（宿と同じ扱い）。"""
+    global HOTEL_PAGE_IDS
+    import thin_gate as TG
+    from collections import Counter
+    for _ in range(3):
+        pages = {x["id"]: render_hotel(ctx, x) for x in HOTELS if x["page"]}
+        segs = {k: set(TG._segments(v)) for k, v in pages.items()}
+        df = Counter(t for v in segs.values() for t in v)
+        short = {k for k, v in segs.items() if sum(len(t) for t in v if df[t] < TG.TEMPLATE_DF) < HOTEL_MIN_CHARS}
+        if not short: break
+        for x in HOTELS:
+            if x["id"] in short: x["page"] = False
+    HOTEL_PAGE_IDS = {x["id"] for x in HOTELS if x["page"]}
+    for x in HOTELS:
+        f = os.path.join(ROOT, hthref(x).strip("/"), "index.html")
+        if x["page"]: w(hthref(x), render_hotel(ctx, x))
+        elif os.path.exists(f):
+            os.remove(f)
+            try: os.rmdir(os.path.dirname(f))
+            except OSError: pass
 
 
 def render_cafe_hub(ctx):
@@ -393,9 +576,10 @@ def render_cafe_hub(ctx):
 
 
 def urls(SITE):
-    if paused.PAUSED: return [SITE + hhref(x) for x in HOSPS]  # 宿・カフェはいったん外した（tools/paused.py）
+    hotel_urls = [SITE + hthref(x) for x in HOTELS if HOTEL_PAGE_IDS is None or x["id"] in HOTEL_PAGE_IDS]
+    if paused.TRAVEL_PAUSED: return [SITE + hhref(x) for x in HOSPS] + hotel_urls  # 宿・カフェはいったん外した（tools/paused.py）
     return ([SITE + hhref(x) for x in HOSPS] + Y.urls(SITE) + [SITE + ihref(x) for x in INNS if x.get("page", True)]
-            + ([SITE + "/inu-cafe/"] if CAFES else []) + [SITE + chref(x) for x in CAFES])
+            + ([SITE + "/inu-cafe/"] if CAFES else []) + [SITE + chref(x) for x in CAFES] + hotel_urls)
 
 
 def write_all(ROOT, ctx):
@@ -410,10 +594,11 @@ def write_all(ROOT, ctx):
         w(hhref(x), f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">'
                     f'<link rel="canonical" href="{ctx["SITE"]}{to}"><meta http-equiv="refresh" content="0; url={to}">'
                     f'<title>{x["pref"]}の夜間・救急の動物病院</title></head><body><p><a href="{to}">{x["pref"]}の夜間・救急の動物病院</a>に移しました。</p></body></html>\n')
-    if paused.PAUSED:
+    _write_hotels(ROOT, ctx, w)  # ペットホテルの施設ページ（宿・カフェの一時停止とは別の分野）
+    if paused.TRAVEL_PAUSED:
         # 宿・カフェはいったんサイトから外した（Nori 2026-11-16）。前のページは消して 404 にし、検索から外す
         import shutil
-        for d in paused.PAUSED: shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
+        for d in paused.TRAVEL_PAUSED: shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
         return
     # 宿1軒のページは、そのページだけの字数（tools/thin_gate.py と同じ数え方）が足りるときだけ作る（Nori 2026-11-14「そもそも薄い記事作らないで」）。
     # 足りない宿は県・全国の一覧のカードに入れ、名前は公式サイトへ。サイト全体ではひな形の文がもっと多いので、余裕をみて INN_MIN_CHARS で切る。
