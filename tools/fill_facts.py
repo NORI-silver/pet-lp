@@ -45,7 +45,7 @@ RULES = [
     ("用意するもの", re.compile(r"^(?!.*(?:全国|検索|口コミ|QRコード)).*(?:ワクチン|狂犬病)"), re.compile(r"証明|接種済|済票|抗体"), 2, 90),
     ("駐車場", re.compile(r"駐車場|駐車"), re.compile(r"あり|\d+\s*台|完備|無料|なし|無し|ございません|パーキング|有り"), 1, 60),
     ("お支払い", re.compile(r"お支払い|支払|決済|お会計"), re.compile(r"現金|カード|PayPay|ペイペイ|電子マネー|QR|振込|交通系"), 1, 80),
-    ("対象の動物", re.compile(r"(?:猫|ねこ|ネコ|うさぎ|ウサギ|フェレット|小動物|小鳥|インコ|鳥類|ハムスター|爬虫類|大型犬|超大型犬|中型犬|小型犬|\d+\s*(?:kg|ｋｇ|キロ)|犬種|頭まで)[^。]{0,25}(?:お預かり(?:でき|可能|可|いたし|します|しており|しません|できません)|受け入れ(?:可|でき|ており|ません)|宿泊(?:でき|可)|お泊(?:り)?(?:でき|可)|対応(?:可|でき|しており|しません))"),
+    ("対象の動物", re.compile(r"(?:猫|ねこ|ネコ|うさぎ|ウサギ|フェレット|小動物|小鳥|インコ|鳥類|ハムスター|爬虫類|大型犬|超大型犬|中型犬|小型犬|\d+\s*(?:kg|ｋｇ|キロ)|頭まで)[^。]{0,25}(?:お預かり(?:でき|可能|可|いたし|します|しており|しません|できません)|受け入れ(?:可|でき|ており|ません)|宿泊(?:でき|可)|お泊(?:り)?(?:でき|可)|対応(?:可|でき|しており|しません))"),
      re.compile(r"^(?!.*(?:ワクチン|狂犬病|ノミ|ダニ|生理|ヒート|病気|攻撃|トリミング|カット|シャンプー|保育園|幼稚園|しつけ|トレーニング|下記|以下|募集|支援|全国|検索))"), 2, 70),
 ]
 ANIMAL = r"(?:犬|猫|ねこ|ネコ|うさぎ|ウサギ|フェレット|小動物|小鳥|インコ|鳥|ハムスター|爬虫類|熱帯魚|カメ)"
@@ -82,11 +82,12 @@ def clip(s, n=MAXLEN):
 
 
 SEO = re.compile(r"お探しなら|おすすめ|オススメ|口コミ|ランキング|診療|獣医師による|全国\d")
+JUNK = re.compile(r"[0-9１-９一]\s*[かヶヵケ]?月|支給|限度額|募集|時給|給与|求人|\d+\s*g\b|\d+g |頂戴|行っておりません|しておりません|できません|お断り|[+＋]\s*[¥￥]?\s*\d|[?？]|オプション|カメラ|シャンプー|ドライ|フード")
 ODD = re.compile(r"加算|レンタル|会員|更新|OFF|ＯＦＦ|オフ|地区|合計|→|プラス|貸し|以降|日目|目から|継続|特典|時間外|アーリー|レイト|延長|追加|割増|増し|割引|キャンセル")
 
 
 def ok_line(l, n=200):
-    return 4 <= len(l) <= n and not QUESTION.search(l) and not PHONE.search(l) and not SEO.search(l)
+    return 4 <= len(l) <= n and not re.search(r"[:：]\s*$|^[?？]", l) and not QUESTION.search(l) and not PHONE.search(l) and not SEO.search(l)
 
 
 def prices(cat, lines, page_ok=False):
@@ -116,7 +117,9 @@ def prices(cat, lines, page_ok=False):
                 continue
         if not (ctx.search(txt) or i - heading <= (14 if page_ok else 5)):
             continue
-        if not any(1000 <= v <= 200000 for v in yens(txt)):
+        if not any((2000 if cat == "pet-hotel" else 1000) <= v <= 200000 for v in yens(txt)):
+            continue
+        if JUNK.search(txt) or (head_txt and JUNK.search(head_txt)):
             continue
         if not (SIZE.search(txt) or re.search(r"泊|宿泊|1日|一日|日帰り|24時間|時間", txt) or (not out and head_txt)):
             continue
@@ -129,8 +132,11 @@ def prices(cat, lines, page_ok=False):
     if not out:
         return None
     # ホテルは「泊・宿泊・1日・ホテル」がどこかにはっきりある料金だけ
-    if cat == "pet-hotel" and not any(re.search(r"泊|宿泊|1日|一日|日帰り|24時間|ホテル", t) for t in out):
-        return None
+    if cat == "pet-hotel":
+        # 1泊・1日の料金だけ（時間ごとの一時預かりだけの行は出さない）
+        out = [t for t in out if re.search(r"泊|宿泊|1日|一日|24時間", t) or (SIZE.search(t) and re.search(r"泊|宿泊|1日|一日|24時間", head_txt))]
+        if not out:
+            return None
     v = "／".join(clip(t, 60) for t in out)
     yen = min((x for t in out for x in yens(t) if 1000 <= x <= 200000), default=None)
     return clip(v, 160), yen
