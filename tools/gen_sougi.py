@@ -51,14 +51,15 @@ def _fcard(e, f):
     for x in f.get("more", []):
         k = x["k"]
         if re.search(r"来てくれる|対応エリア|訪問エリア|お迎えの地域|出張エリア", k): lab = "来てくれる地域"
-        elif re.fullmatch(r"受付(時間)?|受付・(営業|休み)|営業(時間)?|いつ", k): lab = "受付"
+        elif re.fullmatch(r"受付(時間)?|受付・(営業|休み)|営業(時間)?|いつ", k):
+            if f.get("reception"): continue  # 受付時間（reception）があればそちらを出す
+            lab = "受付"
         elif re.fullmatch(r"対応する動物|受ける動物", k): lab = "受ける動物"
         else: rest.append(x); continue
         rows += f'<small><b class="sg-k">{lab}</b>{e(x["v"])}</small>'
     if rest and f["id"] not in gen_sougi_fac.IDS:
         more = ('<dl class="sg-more">' + "".join(f'<dt>{e(x["k"])}</dt><dd>{e(x["v"])}</dd>' for x in rest)
                 + f'</dl><small class="sg-src">{e(f.get("checked", ""))}時点の公式サイト</small>')
-    if "受付</b>" in rows: hours = ""  # more の「受付」を行に出したときは重ねない
     review = RL.link("sougi", f)
     if not review and f.get("review_query"):
         review = f'<div class="emg-score" data-id="{e(f["id"])}"></div>'
@@ -136,9 +137,7 @@ def render(ctx):
         for pf in prefs:
             cs = by_pref.get(pf, [])
             fs = sorted(by_fac.get(pf, []), key=lambda f: f["city"])
-            # 全国のページは軽く保つ（tests/info-light の60KB）。施設は県のページに全部、ここは3か所と県のページへのリンクだけ（2026-11-22 全国の網羅で件数が増えるため）
-            more_link = (f'<a class="emg-taxi" href="/{SLUG}/{_PS[pf]}/">{e(pf)}のペット火葬・霊園をすべて見る（{len(fs)}か所）→</a>' if len(fs) > 3 and pf in _PS else "")
-            pv = (f'<p class="sg-pvh">民間のペット火葬場・霊園・納骨堂（{len(fs)}か所・公式サイトの情報）</p>' + "".join(_fcard(e, f) for f in fs[:3]) + more_link) if fs else ""
+            pv = (f'<p class="sg-pvh">民間のペット火葬場・霊園・納骨堂（{len(fs)}か所・公式サイトの情報）</p>' + "".join(_fcard(e, f) for f in fs)) if fs else ""  # 重いときは faccard が県ごとに数件へしぼり、県のページへのリンクにする
             inner = ("".join(_card(e, c) for c in cs) + pv) if cs else f'<p class="emg-none">{e(pf)}の案内は、まだ載せていません。お住まいの市町村のサイトで「ペット 亡くなった」と検索すると見つかることがあります。</p>'
             body += f'<section class="emg-pref" data-pref="{e(pf)}"><h4>{e(pf)}</h4>{inner}</section>\n'
 
