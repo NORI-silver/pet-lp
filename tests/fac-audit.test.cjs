@@ -45,6 +45,12 @@ assert.ok(rows.slice(1).every(r => /^ok/.test(r[2]) && r[3] === "ChIJ-" + r[0]))
 // 次の動き：同じ施設をもう一度さがさない
 const before = searches.length; ctx.CONFIG.FAC_SEARCH_TOTAL = 300; clock = 0; ctx.facAuditTick();
 assert.strictEqual(new Set(searches).size, searches.length, "同じ施設を2回さがさない"); assert.ok(searches.length > before);
+// ルールを変えたら、合わなかった施設（ok 以外）だけもう一度さがす。合った施設はさがさない
+rows[2][2] = "name"; rows[2][3] = ""; rows[2][6] = "r2"; rows[3][6] = "r2";
+const again = rows[2][0], kept = rows[3][0], nb = searches.length; ctx.CONFIG.FAC_SEARCH_TOTAL = 301 + 20; clock = 0; ctx.facAuditTick();
+assert.ok(searches.slice(nb).some(q => q.startsWith(recs[again].n + " ")), "合わなかった施設をさがし直す");
+assert.ok(!searches.slice(nb).some(q => q === recs[kept].n + " " + (recs[kept].a || recs[kept].p + recs[kept].c)), "合った施設はさがし直さない");
+assert.strictEqual(rows[2][2].slice(0, 2), "ok"); assert.strictEqual(rows[2][6], "r3");
 // 押したとき：タブで決まった場所のIDを使い、検索しない
 const id = rows[1][0], n0 = searches.length;
 assert.strictEqual(ctx.facPlaceId_(id, { fac: ctx.facRec_(id), idKey: "G_" + id }, "k", ctx.PropertiesService.getScriptProperties()), "ChIJ-" + id);
