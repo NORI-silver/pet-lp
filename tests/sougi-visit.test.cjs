@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const D = JSON.parse(fs.readFileSync('tools/sougi_facilities.json', 'utf8')).facilities;
 const H = JSON.parse(fs.readFileSync('tools/sougi_hold.json', 'utf8')).facilities;
-const TXT = { unconfirmed: '来館できる場所（火葬場・霊園）は、このカードでは確認できていません。', none: '訪問火葬対応：ご自宅などへ火葬車が来て火葬します。来館して使える施設は、このカードでは確認できていません。', office: '受付の事務所です。' };
+const NG = 'このカードでは確認できていません'; // 来館先が未確認でも「確認できていません」は見せない（未確認・不明は出さない）
+const TXT = { none: '訪問火葬対応：ご自宅などへ火葬車が来て火葬します。', office: '受付の事務所です。' };
 const esc = (t) => t.replace(/&/g, '&amp;');
 const pages = {};
 for (const d of fs.readdirSync('sougi', { withFileTypes: true })) if (d.isDirectory() && fs.existsSync(`sougi/${d.name}/index.html`)) pages[d.name] = fs.readFileSync(`sougi/${d.name}/index.html`, 'utf8');
@@ -29,7 +30,8 @@ for (const f of D) {
     assert.ok(!/ data-to="/.test(b.slice(0, b.indexOf('>') + 1)), f.name + ': data-to を持たない');
     assert.ok(!/href="\/\?to=/.test(b), f.name + ': タクシーの行き先を入れない（href で確認）');
     assert.ok(!/class="emg-taxi[^"]*"[^>]*href="\/\?to=/.test(b), f.name + ': タクシーの行き先を入れない');
-    assert.ok(b.includes(esc(f.notice || TXT[f.visit])), f.name + ': 理由をカードに書く');
+    if (f.notice || TXT[f.visit]) assert.ok(b.includes(esc(f.notice || TXT[f.visit])), f.name + ': 理由をカードに書く');
+    if (f.visit === 'unconfirmed' && !f.notice) assert.ok(!b.includes('来館できる場所（火葬場・霊園）は、' + NG), f.name + ': 未確認の文を出さない');
     assert.ok(b.includes('href="' + f.u.replace(/&/g, '&amp;') + '"') || b.includes('公式サイト'), f.name + ': 公式サイトのリンクは残す');
   }
 }
@@ -123,7 +125,7 @@ console.log('sougi-visit ok', nPub, nOther, nHold);
         nNon++;
         assert.ok(!/ data-to="/.test(m[0]), f.name + ': 詳しいページのカードに行き先を入れない');
         assert.ok(!/href="\/\?to=/.test(html) && !/data-route/.test(html), f.name + ': 詳しいページに経路・タクシーの行き先を入れない');
-        assert.ok(html.includes(esc(f.notice || TXT[f.visit])), f.name + ': 詳しいページに来館先未確認の注記');
+        if (f.notice || TXT[f.visit]) assert.ok(html.includes(esc(f.notice || TXT[f.visit])), f.name + ': 詳しいページに注記');
         assert.ok(!html.includes('家の前から施設の前まで'), f.name + ': 施設までの移動を前提にした文を出さない');
         assert.ok(!html.includes('火葬場や霊園への移動に、ペットタクシーを探す'), f.name + ': 施設への移動を前提にしたボタン文を出さない');
         assert.ok(!html.includes('火葬場や霊園への移動は、ペットタクシーで'), f.name + ': 移動の見出し（施設への移動を前提にした文）を出さない');
