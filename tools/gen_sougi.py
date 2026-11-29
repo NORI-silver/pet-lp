@@ -61,8 +61,8 @@ def _fcard(e, f):
         more = ('<dl class="sg-more">' + "".join(f'<dt>{e(x["k"])}</dt><dd>{e(x["v"])}</dd>' for x in rest)
                 + f'</dl><small class="sg-src">{e(f.get("checked", ""))}時点の公式サイト</small>')
     review = RL.link("sougi", f)
-    if not review and f.get("review_query"):
-        review = f'<div class="emg-score" data-id="{e(f["id"])}"></div>'
+    if not review:
+        review = __import__("gmap_reviews").box(e, f.get("id"))  # 名前と住所で照らし合わせる（tools/gmap_reviews.py）
     return (f'<div class="emg-item emg-co sg-pv"{FC.attrs(e, "sougi", f, FC.sougi_tags(f), f["name"], to, "この施設")}><a href="{e(f["u"])}" target="_blank" rel="noopener"><b>{e(f["name"])}</b></a>'
             f'<small>{e(f["city"])}</small><div class="sg-tags">{tags}</div>{rows}{price}{hours}'
             + review + more + '</div>')
