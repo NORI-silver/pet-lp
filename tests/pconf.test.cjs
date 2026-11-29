@@ -41,7 +41,7 @@ assert.ok(mails[0][1].includes('受付を始めるのは、運営者が確かめ
 // 会社にも受付のメール（控え）を送る（Nori 2026-11-29）。お金の話は書かない・署名は塩田
 assert.equal(receipts.length,1); assert.equal(receipts[0][0],'booking+pet@example.test');
 assert.match(receipts[0][1],/公式サイトの内容のご確認を受け付けました/);
-assert.match(receipts[0][2],/内容を確認し、あらためてご連絡します。\n\nペットタクシー予約窓口\npettaxi\.yoyaku@gmail\.com/); assert.doesNotMatch(receipts[0][2],/塩田/);
+assert.match(receipts[0][2],/確認し、あらためてご連絡します。[^]*破棄してください。\n\nペットタクシー予約窓口\npettaxi\.yoyaku@gmail\.com/); assert.doesNotMatch(receipts[0][2],/塩田/);
 assert.doesNotMatch(receipts[0][2],/手数料|費用|％|%|割引/);
 assert.equal(JSON.parse(rows[0][6]).terms.version, ctx.PTERMS_VER.hash);
 assert.equal(JSON.parse(rows[0][6]).terms.at, rows[0][0].toISOString());

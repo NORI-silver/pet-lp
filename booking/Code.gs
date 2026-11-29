@@ -3125,8 +3125,13 @@ function pconfReceipt_(to, coName, name, isNew) {
   var what = isNew ? '提携のお申し込み' : '公式サイトの内容のご確認';
   return mail_(to, '【' + CONFIG.SERVICE_NAME + '】' + what + 'を受け付けました',
     coName + '\nご担当の ' + name + ' さま\n\n' +
-    what + 'を受け付けました。ありがとうございます。\n' +
-    '内容を確認し、あらためてご連絡します。\n\n' +
+    'このたびは、' + CONFIG.SERVICE_NAME + 'への' + what + 'をいただき、ありがとうございます。\n' +
+    'お送りいただいた内容を、たしかに受け付けました。\n\n' +
+    'これから、いただいた内容（お迎えに行ける地域・時間帯・乗せられる子・料金表など）と公式サイトを照らし合わせて確認し、あらためてご連絡します。\n' +
+    '確かめたいところがあれば、そのときにまとめておうかがいします。\n' +
+    'ご連絡するまでは、ご依頼は届きません。\n\n' +
+    '内容を直したいところがあれば、このメールにそのままご返信ください。\n' +
+    'お心当たりのないメールでしたら、お手数ですが破棄してください。\n\n' +
     CONFIG.SERVICE_NAME + '\n' + CONFIG.FROM_EMAIL + '\n');
 }
 function pconfTermsUrl_() { return CONFIG.SITE_URL.replace(/\/$/, '') + '/partner/terms/'; }
