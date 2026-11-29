@@ -18,6 +18,13 @@ function price(a) {
     route_details: JSON.stringify({ km: a.ride, backKm: a.ride, from, to, backFrom: to, backTo: from }) });
 }
 let checked = 0;
+// measured：候補カードと同じはかり方の距離（Google の道のり・ページの道）で計算したときのずれも見る
+for (const a of A.filter(x => x.measured)) {
+  const m = { ...a, pick: a.measured.pick, ride: a.measured.ride }, got = price(m).amount;
+  const line = `${a.case} ${a.name}（候補カードの距離）：返事 ${a.yen}円・式 ${got}円（差 ${got - a.yen}円）`;
+  if (a.measured.status === '内訳待ち') { console.log('内訳待ち ' + line); continue; }
+  assert.ok(Math.abs(got - a.yen) <= a.measured.tol, line);
+}
 for (const a of A) {
   const r = price(a), got = r && r.amount;
   const line = `${a.case} ${a.name}：返事 ${a.yen}円・式 ${got}円（差 ${got - a.yen}円）`;
