@@ -4196,27 +4196,35 @@ var GMAP_KM = null;
 function loadGmapKm_(shop, pts) {
   GMAP_KM = GMAP_KM || {};
   if (typeof Maps === 'undefined' || !shop) return;
-  var cache = null, day = '', used = 0;
-  try { cache = CacheService.getScriptCache(); day = 'gkm-n-' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyyMMdd'); used = Number(cache.get(day) || 0); } catch (e) { cache = null; }
+  var cache = null, day = '', used = 0, failed = false;
+  try { cache = CacheService.getScriptCache(); day = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyyMMdd'); used = Number(cache.get('gkm-n-' + day) || 0); } catch (e) { cache = null; }
   var one = function(a, b) {
     if (!a || !b || !isFinite(a.lat) || !isFinite(a.lng) || !isFinite(b.lat) || !isFinite(b.lng)) return;
     var k = roadKey_(a, b);
-    if (GMAP_KM[k] != null) return;
-    try { var hit = cache && cache.get('gkm:' + k); if (hit) { GMAP_KM[k] = Number(hit); return; } } catch (e) {}
+    if (GMAP_KM[k] !== undefined) return; // null＝前に取れなかった（同じ道を何度も聞かない）
+    try { var hit = cache && cache.get('gkm:' + k); if (hit) { GMAP_KM[k] = hit === 'x' ? null : Number(hit); return; } } catch (e) {}
     if (used >= (CONFIG.GMAP_DAILY || 0)) return;
+    var km = null, err = '';
     try {
-      used++;
+      // setAvoid は1つだけ受け付ける（'tolls|highways' は「無効な引数: avoid」になる。2026-11-29 @162 のログ）。高速道路を使わない道
       var r = Maps.newDirectionFinder().setOrigin(a.lat, a.lng).setDestination(b.lat, b.lng)
-        .setMode(Maps.DirectionFinder.Mode.DRIVING).setAvoid('tolls|highways').setLanguage('ja').getDirections();
+        .setMode(Maps.DirectionFinder.Mode.DRIVING).setAvoid(Maps.DirectionFinder.Avoid.HIGHWAYS).setLanguage('ja').getDirections();
       var leg = r && r.status === 'OK' && r.routes && r.routes[0] && r.routes[0].legs && r.routes[0].legs[0];
-      if (leg && leg.distance && isFinite(leg.distance.value)) {
-        GMAP_KM[k] = leg.distance.value / 1000;
-        try { if (cache) cache.put('gkm:' + k, String(GMAP_KM[k]), 21600); } catch (e) {}
-      }
-    } catch (e) { try { log_('地図の道のり：取れない ' + e); } catch (e2) {} }
+      if (leg && leg.distance && isFinite(leg.distance.value)) km = leg.distance.value / 1000;
+      else err = 'status ' + (r && r.status);
+    } catch (e) { err = String(e); }
+    GMAP_KM[k] = km;
+    if (km != null) used++; // 1日の回数は取れた分だけ数える
+    try { if (cache) cache.put('gkm:' + k, km != null ? String(km) : 'x', 21600); } catch (e) {} // 取れなかった道も6時間覚える
+    if (err) failed = err;
   };
   pts.forEach(function(pt) { one(shop, pt); one(pt, shop); });
-  try { if (cache) cache.put(day, String(used), 90000); } catch (e) {}
+  try { if (cache) cache.put('gkm-n-' + day, String(used), 90000); } catch (e) {}
+  if (failed) { // 失敗のログは1日1回
+    var logged = false;
+    try { logged = !!(cache && cache.get('gkm-log-' + day)); if (cache) cache.put('gkm-log-' + day, '1', 90000); } catch (e) {}
+    if (!logged) { try { log_('地図の道のり：取れない（今日はじめて。OSRM で計算） ' + failed); } catch (e2) {} }
+  }
 }
 function legKm_(shop, at, back) { var r = roadKm_(shop, at, back); return r != null ? r : kmBetween_(shop, at) * 1.3; }
 // お店たち×場所たちの車の道のりを1回でまとめて聞く（お店→場所と場所→お店の両方）。場所は約10mに丸める。結果は6時間覚えておく
