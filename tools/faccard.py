@@ -183,7 +183,7 @@ def _yen_of(r):
         elif isinstance(v, dict):
             for x in v.values(): walk(x)
     for f in (r.get("facts") or []):
-        if isinstance(f, dict): walk(f.get("v", ""))
+        if isinstance(f, dict) and not f.get("extra") and not ("yen" in f and f["yen"] is None and f.get("k") != "料金"): walk(f.get("v", ""))  # extra: true または 料金以外の事実の yen: null＝基本の料金ではない追加分・加算の金額だけの事実。並べ替えの金額に使わない
     if not vals:
         for k in ("fee", "services", "more"):
             if r.get(k): walk(r[k])
