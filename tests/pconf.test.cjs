@@ -100,8 +100,8 @@ delete ctx.PCONF[id];
   const fields={f_origin:'佐倉市',f_radius:'上限なし',f_dest:'全国どこへでも',f_hours:'そのほか（下に書いてください）',f_hours_more:'毎日 9時〜17時',
     f_animals_0:'1',f_animals_1:'1',f_maxkg:'50kgまで',f_riders:'2人まで',f_bigmax:'1頭まで',f_petonly:'できない',f_tax:'税別',f_ride:'下に書く（下に書いてください）',f_ride_more:'5kmまで3000円',
     f_pick:'かからない',f_pick2:'往復は受けない',f_back:'かからない',f_wait:'待機は受けない',f_night:'割増なし',
-    f_toll_4:'1',f_long:'同じ料金表で計算',f_plate:'黒ナンバー（貨物軽自動車の届出）',f_car:'ミニバン・ワゴン',f_same:'空いていれば受ける',f_big_adults:'1人まで',f_cage:'お客さまのケージが必要',f_extra_pet:'なし',f_fixed:'なし',f_round:'計算どおり（1円単位）',f_other:'なし',f_cancel:'かからない',f_animal_no:'なし',};
-  for (const changed of [{f_round:''},{f_extra_pet:'2頭目から加算（下に書いてください）',f_extra_pet_more:'別途'},{f_wait:'時間でかかる（下に書いてください）',f_wait_more:'200円'},{f_animals_0:'',f_animals_1:''},{f_hours_more:''},{f_bigmax:''},{f_plate:'緑ナンバー（旅客の許可）'},{f_radius:'架空'},{f_maxkg:'0kg'},{f_pick:'〇km以上なら、距離のぜんぶ×単価'},{f_toll_0:'1'},{f_night:'22時から割増'},{f_plate:'白ナンバー'},{f_long:'〇kmを超えるとお見積もり（下に書いてください）',f_long_more:'0km'}]) {
+    f_toll_4:'1',f_long:'同じ料金表で計算',f_plate:'黒ナンバー（貨物軽自動車の届出）',f_car:'ミニバン・ワゴン',f_same:'空いていれば受ける',f_kmhow:'地図アプリの車のいちばん短い道',f_kmfrom:'上の「お迎えの起点」から',f_big_adults:'1人まで',f_cage:'お客さまのケージが必要',f_extra_pet:'なし',f_fixed:'なし',f_round:'計算どおり（1円単位）',f_other:'なし',f_cancel:'かからない',f_animal_no:'なし',};
+  for (const changed of [{f_round:''},{f_kmhow:''},{f_kmfrom:'起点とちがう、お店・車庫の住所から（下に書いてください）'},{f_extra_pet:'2頭目から加算（下に書いてください）',f_extra_pet_more:'別途'},{f_wait:'時間でかかる（下に書いてください）',f_wait_more:'200円'},{f_animals_0:'',f_animals_1:''},{f_hours_more:''},{f_bigmax:''},{f_plate:'緑ナンバー（旅客の許可）'},{f_radius:'架空'},{f_maxkg:'0kg'},{f_pick:'〇km以上なら、距離のぜんぶ×単価'},{f_toll_0:'1'},{f_night:'22時から割増'},{f_plate:'白ナンバー'},{f_long:'〇kmを超えるとお見積もり（下に書いてください）',f_long_more:'0km'}]) {
     const rejected=send({a:'pconf','new':'1',step:'2',co:'新しい会社',email:'a@b.jp',site:'https://example.com/',name:'山田',...fields,...changed});
     assert.match(rejected,/まだ送信できていません/); assert.match(rejected,/佐倉市/); assert.equal(rows.length,n);
   }
@@ -174,7 +174,7 @@ console.log('PASS: every company with site data gets a prefilled confirm page; n
     f_pick2:'行きの1回だけ',f_back:'かからない',f_wait:fields.wait.v,
     f_night:'割増あり（下に書いてください）',f_night_more:'22時〜7時は100円',f_night_how:'乗る時刻がその時間帯のとき',
     f_toll_5:'1',f_long:'〇kmを超えるとお見積もり（下に書いてください）',f_long_more:'30km',
-    f_plate:fields.plate.v,f_car:'そのほか（下に書いてください）',f_car_more:'テスト車両1台',f_same:'空いていれば受ける',f_big_adults:'1人まで',f_cage:'お客さまのケージが必要',f_extra_pet:'なし',f_fixed:'なし',f_round:'計算どおり（1円単位）',f_other:'なし',f_animal_no:'なし',f_cancel:fields.cancel.v,f_cancel_more:fields.cancel.mv,f_pay_0:'1'};
+    f_plate:fields.plate.v,f_car:'そのほか（下に書いてください）',f_car_more:'テスト車両1台',f_same:'空いていれば受ける',f_kmhow:'地図アプリの車のいちばん短い道',f_kmfrom:'上の「お迎えの起点」から',f_big_adults:'1人まで',f_cage:'お客さまのケージが必要',f_extra_pet:'なし',f_fixed:'なし',f_round:'計算どおり（1円単位）',f_other:'なし',f_animal_no:'なし',f_cancel:fields.cancel.v,f_cancel_more:fields.cancel.mv,f_pay_0:'1'};
   assert.match(send({...q,f_night:''}),/まだ送信できていません/);
   assert.match(send({...q,f_radius_more:'要相談'}),/対象の地域名か/);
   assert.match(send({...q,f_pick2:''}),/まだ送信できていません/);
@@ -209,7 +209,7 @@ console.log('PASS: IR only, same schema, public values, no speculative examples,
   const q={a:'pconf',t:ctx.demoToken_(c.id),go:'1'}, pre=h, hid=k=>pre.match(new RegExp('name="'+k+'" value="([^"]*)"'))?.[1];
   const r=ctx.doPost({parameter:{...q,kind:'pconf',name:'テスト',intake_email:'a@b.jp',terms_accept:'1',details_reviewed:'1',terms_version:hid('terms_version'),terms_proof:hid('terms_proof')}}).html;
   assert.match(r,/まだ送信できていません/); assert.match(r,/href="#e_ex0">料金の例/);   // 料金の例を答えないと送れない・どこか分かる
-  assert.match(r,/href="#e_maxkg">/); assert.match(r,/href="#e_round">/);
+  assert.match(r,/href="#e_maxkg">/); assert.match(r,/href="#e_kmhow">/); assert.match(r,/href="#e_round">/);
   assert.match(h,/@supports selector\(:has\(a\)\)\{\.pt input\.pm\{display:none\}/);   // 補足の欄は選んだときだけ（:has がない端末ではいつも出す）
 }
 console.log('PASS: tap-first form: only origin (and license for green plates) are free text; site values are preselected');

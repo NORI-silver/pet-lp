@@ -2704,6 +2704,8 @@ function pconfAuto_(c) {
       site(R('tax', '料金表の金額', ['税込（消費税なしも含む）', '税別']), F && F.tax ? (/税抜|税別/.test(F.tax) && !/税込/.test(F.tax) ? '税別' : '税込（消費税なしも含む）') : ''),
       pconfRide_(F) ? site(R('ride', '乗る距離の料金', ['ちがう' + D], { more: '正しい料金' }), pconfRide_(F))
         : R('ride', '乗る距離の料金', ['料金表のページがある（URLを下に）', '下に書く' + D], { more: '料金表のURLか、料金（例：5kmまで3,000円、その先1kmごとに200円）' }),
+      R('kmhow', '料金の距離の数え方（お迎え・乗車とも）', ['地図アプリの車のいちばん短い道', '地図アプリで最初に出る道（ふだん走る道）', 'まっすぐの距離（直線）', '車のメーター（実際に走った距離）', 'そのほか' + D], { more: '例：お迎えは直線、乗車はメーター' }),
+      R('kmfrom', 'お迎えの距離を数えはじめる場所', ['上の「お迎えの起点」から', '起点とちがう、お店・車庫の住所から' + D, 'その日の前の送迎の場所から'], { more: 'お店・車庫の市区町村と町名' }),
       site(R('pick', 'お迎えに向かう距離の料金', ['かからない', '距離で（〇kmまで無料・定額、その先1kmごと）', '〇km以上なら、距離のぜんぶ×単価', 'そのほか' + D], {
         more: '金額（例：5kmまで無料、その先1kmごとに100円）', mv: F ? pconfPickText_(F.pick) : '', moreOn: ['距離で（〇kmまで無料・定額、その先1kmごと）', '〇km以上なら、距離のぜんぶ×単価', 'そのほか' + D] }), pickT),
       site(R('pick2', '往復のときのお迎えの料金', ['行きの1回だけ', '行きと帰りで2回', '往復は受けない']), F && F.pickOnce ? '行きの1回だけ' : F && F.pickEachLeg ? '行きと帰りで2回' : ''),
@@ -2761,7 +2763,7 @@ function pconfFind_(site) {
 function pconfUrl_(id) { return linkBase_() + '?a=pconf&t=' + encodeURIComponent(demoToken_(id)); }
 var PCONF_TAG = { site: ['サイトより', '#2e8b57'], chk: ['ご確認ください', '#b7791f'], need: ['入力してください', '#c0392b'], pick: ['えらんでください', '#c0392b'], opt: ['あれば', '#5b5650'] };
 function pconfValidate_(c, q) {
-  var issues = {}, need = ['origin','radius','dest','hours','same','animals','maxkg','riders','bigmax','big_adults','cage','petonly','tax','ride','pick','pick2','back','wait','night','toll','long','extra_pet','fixed','round','other','cancel','plate','car','animal_no'];
+  var issues = {}, need = ['origin','radius','dest','hours','same','animals','maxkg','riders','bigmax','big_adults','cage','petonly','tax','ride','kmhow','kmfrom','pick','pick2','back','wait','night','toll','long','extra_pet','fixed','round','other','cancel','plate','car','animal_no'];
   var noNight = /^(なし|無し|かからない|割増なし|夜間・早朝は受けない)$/;
   function read(k) { return String(q['f_' + k] || '').trim(); }
   function nonempty(v) { return !!v && !/^(?:未定|不明|あとで|未回答|[-ー?？]+)$/.test(v); }
