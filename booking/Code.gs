@@ -4847,14 +4847,27 @@ function facSig_(r) { return Utilities.base64EncodeWebSafe(Utilities.computeDige
 function facName_(x) { return placeNorm_(x).replace(/株式会社|有限会社|合同会社|一般社団法人|\(株\)|㈱|㈲/g, ''); }
 function facAddrNorm_(x) { return rojinAddr_(String(x || '').normalize('NFKC').replace(/^日本[、,\s]*/, '').replace(/\s+/g, '|')).replace(/大字|字/g, ''); } // 空白は区切りとして残す（番地と建物の数字がつながらないように）
 // 名前：地図の名前とデータの名前（または地図での名前 rn）の片方がもう片方をふくむ（短すぎる名前どうしは同じときだけ）
-function facNameOk_(r, disp) {
-  var d = facName_(disp || '');
-  if (!d) return false;
+function facNameKeys_(x) { // 名前の比べ方：そのまま／かっこの中・店や営業所の終わり・会社の種類を外し、ひらがなをカタカナにそろえたもの
+  var a = facName_(x || ''), b = String(x || '').normalize('NFKC').replace(/[（(【\[][^）)】\]]*[）)】\]]/g, '').replace(/[|｜/].*$/, '');
+  b = facName_(b).replace(/(本店|支店|営業所|店)$/, '').replace(/[ぁ-ゖ]/g, function(c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); });
+  return [a, b].filter(function(v, i, l) { return v && l.indexOf(v) === i; });
+}
+function facLcs_(a, b) { // いちばん長い共通の文字の並び（短い名前どうしなので素直に数える）
+  var best = 0;
+  for (var i = 0; i < a.length; i++) for (var j = 0; j < b.length; j++) { var k = 0; while (a[i + k] && a[i + k] === b[j + k]) k++; if (k > best) best = k; }
+  return best;
+}
+// loose：番地まで合う場所だけに使う。短い名前（3文字）のふくみ、共通の並びが4文字以上かつ短い方の6割以上でも合うとする（「ペットメモリアル デイジー」と「デイジー ペット葬儀」など）
+function facNameOk_(r, disp, loose) {
+  var ds = facNameKeys_(disp);
+  if (!ds.length) return false;
   return [r.n, r.rn].filter(String).some(function(w) {
-    var n = facName_(w);
-    if (!n) return false;
-    if (n === d) return true;
-    return Math.min(n.length, d.length) >= 4 && (d.indexOf(n) >= 0 || n.indexOf(d) >= 0);
+    return facNameKeys_(w).some(function(n) { return ds.some(function(d) {
+      if (n === d) return true;
+      var m = Math.min(n.length, d.length);
+      if (m >= (loose ? 3 : 4) && (d.indexOf(n) >= 0 || n.indexOf(d) >= 0)) return true;
+      return !!loose && m >= 4 && facLcs_(n, d) >= Math.max(4, Math.ceil(m * 0.6));
+    }); });
   });
 }
 // 住所：番地まで分かるときは、地図の住所が番地までふくむこと（1327-2 に対する 1327-20・11327-2 は別の住所）。分からないときは都道府県と市区町村
@@ -4887,13 +4900,23 @@ function facPick_(r, places) { return facReason_(r, places).pid; }
 function facReason_(r, places) {
   places = (places || []).filter(function(x) { return x && x.id; });
   if (!places.length) return {pid:null, code:'none'};
-  var named = places.filter(function(x) { return facNameOk_(r, (x.displayName || {}).text); });
-  if (!named.length) return {pid:null, code:'name'};
+  var nm = function(x) { return (x.displayName || {}).text; };
+  var named = places.filter(function(x) { return facNameOk_(r, nm(x)); });
   var ok = named.filter(function(x) { return facAddrOk_(r, x.formattedAddress); });
-  if (!ok.length) return {pid:null, code:'addr'};
   var strong = ok.filter(function(x) { return facAddrOk_(r, x.formattedAddress) === true; });
   if (r.a && strong.length) return {pid:strong[0].id, code:'ok'}; // 番地まで合う場所を先に
-  if (ok.length > 1) return {pid:null, code:'multi'}; // 番地が分からない・地図が丁目まで：名前も合う候補が1件だけのときだけ
+  if (r.a) { // 番地まで合う場所が1つだけで、名前の書き方が少しちがう（支店名・かっこ・ひらがな）ときも通す
+    var ls = places.filter(function(x) { return facAddrOk_(r, x.formattedAddress) === true && facNameOk_(r, nm(x), true); });
+    if (ls.length === 1) return {pid:ls[0].id, code:'ok_loose'};
+  }
+  if (!named.length) return {pid:null, code:'name'};
+  if (!ok.length) return {pid:null, code:'addr'};
+  if (ok.length > 1) { // 名前がまったく同じ候補が1つだけなら、それを選ぶ（「城東動物霊園」と「城東動物霊園 別館」など）
+    var keys = facNameKeys_(r.n).concat(r.rn ? facNameKeys_(r.rn) : []);
+    var exact = ok.filter(function(x) { return facNameKeys_(nm(x)).some(function(k) { return keys.indexOf(k) >= 0; }); });
+    if (exact.length === 1) return {pid:exact[0].id, code:r.a ? 'ok_chome' : 'ok_city'};
+    return {pid:null, code:'multi'}; // 番地が分からない・地図が丁目まで：名前も合う候補が1件だけのときだけ
+  }
   return {pid:ok[0].id, code:r.a ? 'ok_chome' : 'ok_city'};
 }
 function facSearch_(id, t, apiKey, props) {
@@ -4926,9 +4949,10 @@ function facPlaceId_(id, t, apiKey, props) { // 覚えている場所のID（デ
 // 上限に来たら止まり、次の月の1日から続きをする。全部終わったらトリガーを消す。
 // 始め方：Apps Script で facAuditStart を1回実行（10分ごとに facAuditTick が動く）。結果：/exec?kind=fac_audit（件数）、&rows=1&from=0（id・結果・場所ID）
 var FAC_AUDIT_SHEET = '口コミの照合';
+var FAC_RULE = 'r3'; // 照合のルールを変えたら上げる：合わなかった施設（ok 以外）だけ、もう一度さがす
 var FAC_AUDIT_ORDER = ['sougi', 'trainer', 'sitter', 'trim', 'hotel', 'hospital', 'dogrun']; // 力を入れる順（AGENTS.md：葬儀 → しつけ → 老犬ホーム → シッター → トリミング）
 function facAuditStart() {
-  ensureSheet_(SpreadsheetApp.getActive(), FAC_AUDIT_SHEET, ['施設のID', '分野', '結果', '場所のID', '照合データの署名', '日時']);
+  ensureSheet_(SpreadsheetApp.getActive(), FAC_AUDIT_SHEET, ['施設のID', '分野', '結果', '場所のID', '照合データの署名', '日時', 'ルール']);
   ScriptApp.getProjectTriggers().forEach(function(t) { if (t.getHandlerFunction() === 'facAuditTick') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('facAuditTick').timeBased().everyMinutes(10).create();
   log_('口コミの照合：開始');
@@ -4948,7 +4972,7 @@ function facAuditAll_() { // 全部の照合データ（32ファイル）を1回
 function facAuditRows_() { // {id: {code, pid, sig, row}}
   var sh = sheet_(FAC_AUDIT_SHEET), out = {};
   if (!sh || sh.getLastRow() < 2) return out;
-  sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues().forEach(function(v, i) { if (v[0]) out[String(v[0])] = {code:String(v[2]), pid:String(v[3] || ''), sig:String(v[4]), row:i + 2}; });
+  sh.getRange(2, 1, sh.getLastRow() - 1, 7).getValues().forEach(function(v, i) { if (v[0]) out[String(v[0])] = {code:String(v[2]), pid:String(v[3] || ''), sig:String(v[4]), rule:String(v[6] || ''), row:i + 2}; });
   return out;
 }
 function facAuditGet_(id) { // 押したとき：照合のタブで決まった場所のID（6時間覚える）
@@ -4971,7 +4995,7 @@ function facAuditTick() {
     var ym = Utilities.formatDate(new Date(), TZ, 'yyyyMM'), akey = 'FAC_AUDIT_COUNT_' + ym;
     var used = function() { return (Number(props.getProperty(akey)) || 0) + (Number(props.getProperty('REVIEW_SEARCH_COUNT_' + ym)) || 0); };
     var recs = facAuditAll_(), done = facAuditRows_(), sh = sheet_(FAC_AUDIT_SHEET);
-    var todo = Object.keys(recs).filter(function(id) { var d = done[id]; return !(d && d.sig === facSig_(recs[id])); });
+    var todo = Object.keys(recs).filter(function(id) { var d = done[id]; return !(d && d.sig === facSig_(recs[id]) && (/^ok/.test(d.code) || d.rule === FAC_RULE)); });
     todo.sort(function(a, b) { return (FAC_AUDIT_ORDER.indexOf(recs[a].k) - FAC_AUDIT_ORDER.indexOf(recs[b].k)) || (a < b ? -1 : 1); });
     if (!todo.length) {
       ScriptApp.getProjectTriggers().forEach(function(t) { if (t.getHandlerFunction() === 'facAuditTick') ScriptApp.deleteTrigger(t); });
@@ -4990,13 +5014,16 @@ function facAuditTick() {
       var now = new Date(), add = [];
       batch.forEach(function(id, i) {
         var r = recs[id], code = 'err', pid = '';
-        if (res[i].getResponseCode() === 200) { var x = facReason_(r, (JSON.parse(res[i].getContentText()) || {}).places); code = x.code; pid = x.pid || ''; }
+        if (res[i].getResponseCode() === 200) {
+          var ps = (JSON.parse(res[i].getContentText()) || {}).places, x = facReason_(r, ps); code = x.code; pid = x.pid || '';
+          if (!pid) log_('口コミの照合：' + code + ' ' + id + ' ' + r.n + '（' + (r.a || r.p + r.c) + '） 候補：' + (ps || []).slice(0, 3).map(function(c) { return ((c.displayName || {}).text || '') + '（' + (c.formattedAddress || '') + '）'; }).join('／')); // 直すための手がかり（ログだけ。タブには書かない）
+        }
         else log_('口コミの照合：検索の失敗 ' + id + ' ' + res[i].getResponseCode());
         if (code === 'err') return; // 一時的な失敗は書かない（次にもう一度）
-        var row = [id, r.k, code, pid, facSig_(r), now], d = done[id];
-        if (d) sh.getRange(d.row, 1, 1, 6).setValues([row]); else add.push(row);
+        var row = [id, r.k, code, pid, facSig_(r), now, FAC_RULE], d = done[id];
+        if (d) sh.getRange(d.row, 1, 1, 7).setValues([row]); else add.push(row);
       });
-      if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, 6).setValues(add);
+      if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, 7).setValues(add);
       n += batch.length;
     }
     try { var c = CacheService.getScriptCache(); for (var i = 0; i < 32; i++) c.remove('FAC_AU_' + i); } catch (e) {}
@@ -5159,7 +5186,8 @@ function facDetails_(id, t, apiKey, props, fields) {
   var res = UrlFetchApp.fetch(durl, d);
   if (res.getResponseCode() !== 200) { log_('口コミ：取り寄せ失敗 ' + id + ' ' + res.getResponseCode()); return null; }
   var got = JSON.parse(res.getContentText());
-  if (got.id !== placeId || !facNameOk_(t.fac, (got.displayName || {}).text) || !facAddrOk_(t.fac, got.formattedAddress)) {
+  var gAddr = facAddrOk_(t.fac, got.formattedAddress), gName = (got.displayName || {}).text;
+  if (got.id !== placeId || !gAddr || !(facNameOk_(t.fac, gName) || (gAddr === true && facNameOk_(t.fac, gName, true)))) {
     props.setProperty(t.idKey, '-|' + facSig_(t.fac)); log_('口コミ：取り寄せた場所の名前・住所が合わない ' + id + ' ' + placeId); return null;
   }
   return got;

@@ -187,7 +187,7 @@ def render(ctx, f):
     if _vis == "public":
         move_h, move_p = "火葬場や霊園への移動は、ペットタクシーで", "車がないとき、家族と一緒に、家の前から施設の前まで移動できます。当日の依頼もできます。"
     else:
-        move_h, move_p = "来館先が分かったら、ペットタクシーで", "来館できる場所が確認できたら、その場所まで、家族と一緒にペットタクシーで移動できます。このカードでは来館先が確認できていないため、行き先は入れていません。"
+        move_h, move_p = "来館先が分かったら、ペットタクシーで", "施設の公式サイトで来館する場所を見たら、その場所まで、家族と一緒にペットタクシーで移動できます。"
     faq_html = "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in _faq(f))
     css = "<style>.emg .tbl{overflow-x:auto;max-width:100%}.pp-tbl th,.pp-tbl td{font-size:13px;padding:5px 6px;text-align:left;vertical-align:top}.pp-tbl.cmp td,.pp-tbl.cmp th{white-space:nowrap}.pp-tbl.cmp td:first-child{white-space:normal;min-width:9em}.fac-pts{margin:6px 0 4px;padding-left:1.2em}.fac-pts li{margin:3px 0}</style>"
     return ctx["head"](title, desc, url, ld) + css + f"""
