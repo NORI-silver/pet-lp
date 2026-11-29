@@ -93,7 +93,7 @@
     function badge(l){ var x = '<span>' + esc(l) + '</span>'; if (l && b.indexOf(x) < 0) b.push(x); }
     keys().forEach(function(k){ if (k === "open" ? openNow(r) : has(r, k)) badge(LABEL[k] || NEEDL[k] || k.slice(2)); });
     FEAT.forEach(function(f){ if (b.length < 6 && has(r, f[0])) badge(f[1]); });
-    unk.forEach(function(k){ b.push('<span class="u">' + esc(LABEL[k] || NEEDL[k] || k.slice(2)) + 'は不明</span>'); });
+    // 書いていない条件は札にしない（「◯◯は不明」と出さない。Nori 2026-11-29）。合う病院の後ろに並ぶだけ
     // 公式サイトがない病院は、獣医師会のその病院だけのページ（r.sr）。どちらもない病院にはリンクを出さない（空のリンクにしない）
     var site = r.u || r.sr || "", siteL = r.u ? "公式サイト" : "獣医師会の掲載ページ";
     var top = r.tel ? '<a href="tel:' + esc(r.tel) + '" data-k="tel" data-ga>📞 電話する</a>' : (site ? '<a href="' + esc(site) + '"' + TB + ' data-k="site" data-ga>' + siteL + ' ↗</a>' : '');

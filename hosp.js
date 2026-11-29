@@ -128,7 +128,6 @@ if (r.a) b.push('<span>' + esc(r.a.length > 22 ? r.a.slice(0, 22) + "…" : r.a)
 function badge(l){ var x = '<span>' + esc(l) + '</span>'; if (l && b.indexOf(x) < 0) b.push(x); }
 keys().forEach(function(k){ if (k === "open" ? openNow(r) : has(r, k)) badge(LABEL[k] || NEEDL[k] || k.slice(2)); });
 FEAT.forEach(function(f){ if (b.length < 6 && has(r, f[0])) badge(f[1]); });
-unk.forEach(function(k){ b.push('<span class="u">' + esc(LABEL[k] || NEEDL[k] || k.slice(2)) + 'は不明</span>'); });
 var site = r.u || r.sr || "", siteL = r.u ? "公式サイト" : "獣医師会の掲載ページ";
 var top = r.tel ? '<a href="tel:' + esc(r.tel) + '" data-k="tel" data-ga>📞 電話する</a>' : (site ? '<a href="' + esc(site) + '"' + TB + ' data-k="site" data-ga>' + siteL + ' ↗</a>' : '');
 var route = r.ad ? '<a class="l" href="https://www.google.com/maps/dir/?api=1&destination=' + enc(r.ad) + '"' + TB + ' data-k="route">📍 経路を見る</a>' : '';

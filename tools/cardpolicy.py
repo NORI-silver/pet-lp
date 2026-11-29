@@ -96,7 +96,7 @@ def rojin_fields(h):
     acc = " ".join(x for x in (h.get("animals", ""), _txt(cond), ("大型犬の条件：" + _txt(big)) if big else "") if x)
     vis = " ".join(x for x in (visit, ("予約の条件：" + _txt(resv)) if resv else "") if x)
     return [
-        ("yen", "費用例（内訳未確認）" if re.search(r"入所金・月額", _txt(price)) else "料金", _guard(_txt(price), True), price),
+        ("yen", "費用例" if re.search(r"入所金・月額", _txt(price)) else "料金", _guard(_txt(price), True), price),
         ("paw", "受け入れ", acc, cond),
         ("eye", "見学・面会", vis, None),
         ("med", "医療・見守り", medv, med),
@@ -193,9 +193,9 @@ def _nobase_rojin(v):
 
 def _guard(v, rojin=False):
     if v and rojin and _nobase_rojin(v):
-        return "基本の月額：未確認（入所金・預かり金・追加料金などの記載のみ。内容は「詳しく見る」）"
+        return "入所金・追加料金など：" + v  # 「未確認」とは出さない（Nori 11/29）。公式サイトに書いてある文をそのまま
     if rojin: return v  # 老犬ホームは上の専用の判定だけを使う（シッター用の判定には回さない）
-    return ("基本料金：未確認（延長・追加・別料金などの記載のみ。内容は「詳しく見る」）" if v and _addon_only(v) else v)
+    return ("延長・追加料金など：" + v if v and _addon_only(v) else v)
 
 
 def _base_price(t):
@@ -216,7 +216,7 @@ def hotel_fields(h):
     pv = _txt(price)
     if not pv: pr = ""
     elif _base_price(pv) and not _addon_only(pv): pr = pv
-    else: pr = "1泊の基本料金：未確認／追加料金（公式の記載）：" + pv
+    else: pr = "追加料金など：" + pv
     tv = (h.get("trust") or {}).get("vet", {}) if isinstance(h.get("trust"), dict) else {}
     eq = []
     # 絞り込みの印（data-flags）は「その言葉が書いてある」だけで、可否の根拠にならない（「送迎なし」「大型犬不可」でも付く）。事実として出さない。もとのカードの施設ごとの文は「詳しく見る」に残す
@@ -270,7 +270,7 @@ def sitter_fields(h):
     key = _fact(h, "鍵")
     hrs = _fact(h, "営業・受付時間")
     pay = _fact(h, "お支払い")
-    pv = " ".join(x for x in (_guard(_txt(price)) if price else ("基本料金：未確認" if trip else ""), ("出張費：" + _txt(trip)) if trip else "") if x)  # 料金の項目がなく出張費・交通費だけのときは、出張費を料金として見せない
+    pv = " ".join(x for x in (_guard(_txt(price)) if price else "", ("出張費：" + _txt(trip)) if trip else "") if x)  # 料金の項目がなく出張費・交通費だけのときは、出張費を料金として見せない
     av = h.get("area") or _txt(area)
     an = _txt(animal) or h.get("animals", "")
     sv = " ".join(x for x in (("保険：" + _txt(ins)) if ins else "", ("動物取扱業：" + _txt(reg)) if reg else "") if x)
@@ -370,7 +370,8 @@ def card(blk, h, cat, more=None, compact=False):
     top = f'<div class="pc-top"><a class="pc-n" href="{E(url)}" target="_blank" rel="noopener"><b>{E(name)}</b></a>' + (f'<span class="pc-cl">{E(cl)}中</span>' if cl else "") + f'{loc}</div>'
     li = []
     for icn, lab, val, f in fl:
-        v = E(val) if val else '<i>未確認</i>'
+        if not val: continue  # 公式サイトに書いていない項目は出さない（「未確認」「不明」と出さない。Nori 2026-11-29）
+        v = E(val)
         li.append(f'<li class="{icn}"><b>{lab}</b><span>{v}</span></li>')  # 項目の絵はCSS（::before）。1枚ずつSVGを置かない（重いページの容量のため。ラベルの文字が意味を持つ）
     shown = " ".join(v for _, _, v, _ in fl)
     rows = [r for r in detail(h) if r[1] not in shown]  # カードの項目にそのまま出した文は、くり返さない
@@ -451,7 +452,7 @@ def card(blk, h, cat, more=None, compact=False):
     if cat == "rojin":  # 口コミ：確かめ済みの場所IDがある施設だけ枠を付ける（押したときだけ取り寄せ・取り寄せた地図の住所が合わなければ何も出ない）。ほかは「未確認」。外へは飛ばさない・点数を作らない
         import rojin_review
         _rid = h.get("id")
-        body += (f'<div class="emg-score" data-id="{E(_rid)}" data-rg="1"></div>' if _rid in rojin_review.verified_ids() else '<small class="rv-unk">口コミ：未確認</small>')
+        body += (f'<div class="emg-score" data-id="{E(_rid)}" data-rg="1"></div>' if _rid in rojin_review.verified_ids() else '')  # 口コミの場所が確かめられない施設は何も出さない
     if cat == "hotel":  # 施設ページ（tools/gen_facpages.py）があるホテルは、カードからつなぐ（夜間病院のカードのリンクと同じ文）
         import gen_facpages as _FP
         _ids = _FP.HOTEL_PAGE_IDS if _FP.HOTEL_PAGE_IDS is not None else _FP.HOTEL_IDS
@@ -509,7 +510,7 @@ def _fin(h2):
     return h2.replace("</head>", CSS_LINK + "</head>", 1)  # 見た目は /pc.css（ページごとに重ねない。build が書く）
 
 
-_UNV = "<small>出典：未確認（登録時の分類）。公式サイトでご確認ください</small>"
+_UNV = "<small>出典：登録時の分類</small>"
 
 
 def _fixbare(h, cat, D):
