@@ -22,7 +22,7 @@ test('oppotoは公式サイトの記載だけを出し、送迎・しつけの�
   const txt = card.replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(txt, /10km|月曜|しつけ|無料送迎/);
   assert.match(txt, /1泊¥5,500〜/);
-  assert.match(txt, /送迎\s*未確認/);
+  assert.doesNotMatch(txt, /送迎\s*未確認/); // 書いていない項目は行ごと出さない（Nori 2026-11-29）
 });
 test('青森のわんぷろは公式サイトの1件にだけ施設写真を掲載する', () => {
   const result = cards('find-data/dog-trainer/aomori.json').filter(x => x.includes('わんぷろ'));
