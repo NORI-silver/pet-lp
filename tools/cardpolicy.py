@@ -423,8 +423,11 @@ def card(blk, h, cat, more=None, compact=False):
     if srcs:
         from urllib.parse import urlparse
         host = urlparse(url).netloc
+        _sl = {f_["src"]: f_["srclabel"] for f_ in _cf if f_.get("src") and f_.get("srclabel")}  # 公式サイトではない出典（県の公表名簿など）は、項目に srclabel を書いたものだけ、その名前で見せる。書いていない出典は今までどおり「公式サイト」
         def one(i, s, c):
             same = compact and urlparse(s).netloc == host  # 重いページだけ：公式サイトと同じサイトの出典は、リンクを重ねず「公式サイト」と確認日だけ（カードの公式サイトのボタンと同じ）
+            if s in _sl:
+                return f'<a href="{E(s)}" target="_blank" rel="noopener">{E(_sl[s])}</a>' + (f"（確認日 {E(c)}）" if c else "")
             lab = f'<a href="{E(s)}" target="_blank" rel="noopener">公式サイト{"" if i == 0 else i + 1}</a>' if not same else f'公式サイト{"" if i == 0 else i + 1}'
             return lab + (f"（確認日 {E(c)}）" if c else "")
         dl += "<small>出典：" + "／".join(one(i, s_, c) for i, (s_, c) in enumerate(srcs[:4])) + "</small>"
