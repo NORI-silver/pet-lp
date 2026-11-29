@@ -3118,6 +3118,19 @@ function pconfAnswers_(c, q) {
   }); });
   return { obj: out, text: lines.join('\n') };
 }
+// 申し込み・確認を受け付けたら、その場で会社に受付のメールを送る（Nori 2026-11-29「提携の申し込み来たらひとまずの自動返信してる？」）。
+// 送り先は、新しい申し込みは最初の画面のメール、お誘いした会社は「予約依頼の通知を受け取るメール」。お金の話は書かない。
+function pconfReceipt_(to, coName, name, isNew) {
+  if (!to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return false;
+  var what = isNew ? '提携のお申し込み' : '公式サイトの内容のご確認';
+  return mail_(to, '【' + CONFIG.SERVICE_NAME + '】' + what + 'を受け付けました',
+    coName + '\nご担当の ' + name + ' さま\n\n' +
+    'ペットタクシー予約窓口の塩田です。\n' + what + 'を受け付けました。お時間をいただき、ありがとうございます。\n\n' +
+    'いただいた内容をもとに、料金の計算と、お送りするご依頼の条件をこちらでそろえます。確かめたいところがあれば、このメールアドレスからおうかがいします。\n' +
+    'ご依頼をお送りできるようになりましたら、あらためてご連絡します。それまでは、ご依頼は届きません。\n\n' +
+    '内容を直したいときや、お心当たりがないときは、このメールにそのままご返信ください。\n\n' +
+    CONFIG.SERVICE_NAME + ' 塩田\n' + CONFIG.FROM_EMAIL + '\n');
+}
 function pconfTermsUrl_() { return CONFIG.SITE_URL.replace(/\/$/, '') + '/partner/terms/'; }
 function pconfTermsReady_() {
   return !!(PTERMS_VER && PTERMS_VER.revised && /^[a-f0-9]{12}$/.test(PTERMS_VER.hash || ''));
@@ -3191,6 +3204,7 @@ function pconfPage_(q, fromPost) {
         sh.getRange(sh.getLastRow(), 1).setNumberFormat('yyyy/MM/dd HH:mm:ss');
       } finally { lock.releaseLock(); }
       log_('提携の確認：' + (id || '新規') + ' ' + coName + ' ' + name);
+      pconfReceipt_(isNew ? email : intakeEmail, coName, name, isNew && !id);
       notifyAdmin_((isNew ? '提携の申し込みが届きました：' : '提携の確認が届きました：') + coName, coName + (id ? '（' + id + '）' : '') + 'から、' + (isNew ? '提携の申し込み' : '公式サイトの内容の確認') + 'が届きました。\nご担当：' + name + '\n' + head + '\n■ 答え\n' + a.text +
         (memo ? '\n\n■ ほかに伝えたいこと\n' + memo : '') + (ex ? '\n\n■ 料金の例\n' + ex : '') + '\n\n記録：予約シートの「' + SHEET_PCONF + '」タブ\n受付を始めるのは、運営者が確かめてからです。');
       return page_('ありがとうございました', '<p>' + esc_(coName) + ' さま、お答えを受け付けました。</p><p>いただいた内容で登録し、料金の計算と、お送りするご依頼の条件をそろえます。わからないところがあれば、メールでおうかがいします。</p>');
@@ -3224,7 +3238,7 @@ function pconfPage_(q, fromPost) {
   html += '<label>ほかに伝えたいこと（あれば）<textarea name="memo" maxlength="2000">' + esc_(q.memo || '') + '</textarea></label>' +
     '<label id="e_name">ご担当のお名前（必須）<input name="name" required maxlength="60" value="' + esc_(q.name || '') + '"></label>' +
     (!isNew ? '<label id="e_intake">予約依頼の通知を受け取るメールアドレス（必須）<input name="intake_email" type="email" autocomplete="email" required maxlength="120" value="' + esc_(String(q.intake_email || '').slice(0, 120)) + '"></label>' +
-      '<p class="note">予約受付を始める場合の通知先を確認するために使います。このフォームを送っても、通知先の設定は変わらず、このアドレスにメールは送られません。</p>' +
+      '<p class="note">このアドレスに、受付のメールをお送りします。ご依頼の通知先は、運営者が確かめてから設定します。</p>' +
       (fieldErrors.intake_email ? '<p role="alert">' + esc_(fieldErrors.intake_email) + '</p>' : '') :
       (fieldErrors.intake_email ? '<p role="alert" id="e_intake">' + esc_(fieldErrors.intake_email) + ' 最初の画面で連絡先をご確認ください。</p>' : '')) +
     (c.auto ? (fieldErrors.details_reviewed ? '<p role="alert" id="e_reviewed">' + esc_(fieldErrors.details_reviewed) + '</p>' : '') +
