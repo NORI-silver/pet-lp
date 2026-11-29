@@ -287,7 +287,7 @@ function doPost(e) {
    一覧のカードの「問い合わせ文」から、提携した施設（「施設の提携先」タブで受付中が○）にだけ送る。飼い主さまがお名前・メールを入れ、
    送ることに同意したときだけ（facility.js）。記録は「施設の問い合わせ」タブ。2026-11-29 からはタクシーと同じく、施設の返事も申込みもこのサイトを通す（下の facAsk_）。
    受付中が○でない・タブにない施設には送らない（許可のない事業者に転送しない）。お名前が「テスト」で始まる・運営のアドレスからの問い合わせは運営者あて。 */
-var FAC_CATS = { sougi: '火葬・霊園', trainer: 'しつけ・トレーニング', rojin: '老犬ホーム', sitter: 'ペットシッター', trim: 'トリミング' };
+var FAC_CATS = { sougi: '火葬・葬儀', trainer: 'しつけ・トレーニング', rojin: '老犬ホーム', sitter: 'ペットシッター', trim: 'トリミング', hotel: 'ペットホテル', detective: 'ペット探偵' };
 var FAC_SITE_NAME = 'ペットのくらし窓口';
 function facPartner_(cat, fid) {
   var sh = ensureSheet_(SpreadsheetApp.getActive(), '施設の提携先', ['分野', 'ID', '名前', 'メール', '受付中', 'メモ']);
@@ -304,6 +304,7 @@ function facPartner_(cat, fid) {
    1つの施設への問い合わせ＝1行（「施設の問い合わせ」タブ）。お支払いは今までどおり当日に施設へ直接（当サイトはお金を受け取らない）。 */
 var FREQ_COLS = ['受付日時', '受付番号', '分野', '施設ID', '施設', 'お名前', 'メール', '内容', 'ページ', 'テスト', '結果', '返事JSON', '確定日時'];
 var FREQ_ST = { WAIT: '返事待ち', REPLIED: '返事あり', NO: '受けられない', DONE: '申込み確定' };
+function facCatKey_(label) { for (var k in FAC_CATS) if (FAC_CATS[k] === label) return k; return ''; }
 function freqSheet_() { return ensureSheet_(SpreadsheetApp.getActive(), '施設の問い合わせ', FREQ_COLS); }
 function freqFind_(id) {
   var sh = freqSheet_(), n = sh.getLastRow();
@@ -323,22 +324,73 @@ function fchooseUrl_(id) { return linkBase_() + '?a=fchoose&id=' + encodeURIComp
 function freqContactIn_(t) { return /0\d{1,4}[-‐ー−\s]?\d{1,4}[-‐ー−\s]?\d{3,4}|@|https?:\/\/|www\.|LINE ?ID/i.test(String(t || '')); }
 function freqStrip_(text) { return String(text || '').replace(/^.*御中\s*/m, '').replace(/（pet\.shiokonbu\.com で見て、問い合わせました）/, '').trim(); }
 
+/* 施設あてのお問い合わせのメール（2026-11-29 Nori「わかりやすい依頼がしたいね」）。タクシーの requestHtml_ と同じ部品で、
+   ①何をすればいいか（返事のページのボタン・目安の時刻）→ ②内容（アイコンの行）→ ③このあとの流れ、の順。
+   rows：[アイコン, 見出し, facility.js の欄のキー（いくつか）]。ask：返事で書いてほしいこと。fee：返事のページの料金の例。 */
+var FAC_MAIL = {
+  sougi: { word: '火葬・葬儀', hours: 6, hurry: true, ask: 'お受けできる日時と料金（この体重での金額・お迎えの費用を含むか）',
+    fee: '例：個別立ち会い火葬 28,000円（お迎え込み）', when: '例：12月1日（月）14時から',
+    rows: [['🐾', 'ペット', ['animal', 'weight']], ['🕊', '希望の見送り方', ['plan', 'pick']], ['🕙', '希望の日', ['date']], ['📍', '場所', ['city']], ['📝', 'そのほか', ['memo']]] },
+  sitter: { word: 'ペットシッター', hours: 24, ask: 'お受けできる日程・料金（1回あたりと合計の目安）・事前の打ち合わせの候補日',
+    fee: '例：1回 3,300円×7日＝23,100円（交通費込み）', when: '例：12月28日〜1月3日、1日1回。打ち合わせは12月20日（土）午前',
+    rows: [['🐾', 'ペット', ['animal']], ['🕙', 'お世話の日', ['days', 'times']], ['🍚', 'お世話の内容', ['care']], ['📍', '訪問先', ['city']], ['🤝', '打ち合わせの希望', ['meet']], ['📝', 'そのほか', ['memo']]] },
+  trainer: { word: 'しつけ・トレーニング', hours: 24, ask: '初回の内容と日時・料金（入会金・出張費があれば別に）',
+    fee: '例：初回カウンセリング 5,500円（出張費 1,100円）', when: '例：12月6日（土）10時から60分',
+    rows: [['🐾', 'わんちゃん', ['dog']], ['💬', '困っていること', ['worry']], ['🏫', '希望の形', ['style']], ['🕙', '希望の曜日・時間', ['when']], ['📍', '場所', ['city']], ['📝', 'そのほか', ['memo']]] },
+  rojin: { word: '老犬ホーム', hours: 48, ask: '受け入れられるか・見学できる日・料金（入居金と月額など）',
+    fee: '例：入居金 50,000円、月額 88,000円（医療費は別）', when: '例：見学 12月7日（日）13時から。入居は1月から',
+    rows: [['🐾', 'わんちゃん', ['dog']], ['🩺', 'いまの様子', ['state']], ['🏡', '希望の預け方', ['stay']], ['🕙', 'いつから', ['when']], ['📍', 'お住まい', ['city']], ['📝', 'そのほか', ['memo']]] },
+  trim: { word: 'トリミング', hours: 24, ask: '空いている日時と料金',
+    fee: '例：シャンプー＋カット 6,600円（税込）', when: '例：12月13日（土）10時から',
+    rows: [['🐾', 'わんちゃん', ['dog']], ['✂', '希望のメニュー', ['menu']], ['🕙', '希望の日時', ['when']], ['📝', 'そのほか', ['memo']]] },
+  hotel: { word: 'ペットホテル', hours: 24, ask: '空いているか・料金（1泊あたりと合計）・必要なもの（ワクチンの証明など）',
+    fee: '例：1泊 4,400円×3泊＝13,200円', when: '例：12月29日 10時〜1月1日 17時',
+    rows: [['🐾', 'ペット', ['animal', 'weight', 'n']], ['🕙', '預ける日〜迎える日', ['days']], ['💉', 'ワクチン・避妊去勢', ['vaccine']], ['🩺', '持病・薬・性格', ['health']], ['📝', 'そのほか', ['memo']]] },
+  detective: { word: 'ペット探偵', hours: 6, hurry: true, ask: 'お受けできるか・いつから動けるか・料金（基本料金と日数）',
+    fee: '例：基本プラン 3日間 99,000円（チラシ込み）', when: '例：12月1日（月）の朝から',
+    rows: [['🐾', 'いなくなった子', ['animal', 'feature']], ['📍', 'いなくなった場所', ['city']], ['🕙', 'いついなくなったか', ['date']], ['🏠', 'そのときの様子', ['state']], ['📝', 'そのほか', ['memo']]] }
+};
+function facFields_(p) { try { var a = JSON.parse(String(p.fields || '[]').slice(0, 4000)); var o = {}; (a || []).forEach(function (x) { if (x && x[1]) o[clip_(x[0], 20)] = clip_(x[1], 200); }); return o; } catch (e) { return {}; } }
+function facRows_(cat, fv) {
+  return (FAC_MAIL[cat] || { rows: [] }).rows.map(function (x) { return [x[0], x[1], x[2].map(function (k) { return fv[k]; }).filter(Boolean).join('・')]; }).filter(function (x) { return x[2]; });
+}
+function facDue_(cat) { var h = (FAC_MAIL[cat] || {}).hours || 24; return Utilities.formatDate(new Date(Date.now() + h * 3600e3), 'Asia/Tokyo', 'M月d日 H時'); }
+function facSubject_(cat, fv, id) {
+  var m = FAC_MAIL[cat] || { word: FAC_CATS[cat] || '' }, sum = facRows_(cat, fv).slice(0, 2).map(function (x) { return x[2]; }).join('｜');
+  return '【空き状況と料金のお問い合わせ】' + m.word + (sum ? '｜' + sum : '') + '（' + id + '）';
+}
+function facMailText_(cat, fac, id, fv, body) {
+  var m = FAC_MAIL[cat] || { word: FAC_CATS[cat], ask: 'お受けできるか・日時・料金' }, rows = facRows_(cat, fv);
+  return fac.name + ' ご担当者さま\n\n' + FAC_SITE_NAME + '（pet.shiokonbu.com）を見た飼い主さまから、' + m.word + 'のお問い合わせです。\n\n' +
+    '■ お願いしたいこと\n下のページで「お受けできるか」を選び、' + m.ask + 'を入れて送るだけです。\n▼ お返事のページ\n' + freplyUrl_(id) + '\n' +
+    '■ お返事の目安：' + facDue_(cat) + 'ごろまで' + (m.hurry ? '（お急ぎのことが多いため、なるべく早めにお願いします）' : '') + '\n　ご都合が合わない場合は、お返事は不要です。\n\n' +
+    '■ お問い合わせの内容（受付番号 ' + id + '）\n' + (rows.length ? rows.map(function (x) { return '・' + x[1] + '：' + x[2]; }).join('\n') : body) + '\n\n' +
+    '■ このあとの流れ\n1. 貴社がお返事する\n2. 飼い主さまがお返事を見て「この内容で申し込む」を押す\n3. 申込みが確定し、飼い主さまのお名前とメールアドレスをお知らせします\n\n' +
+    '※飼い主さまのお名前・ご連絡先は、申込みが確定するまでお伝えしません。ご質問は、確定したあとに飼い主さまへ直接どうぞ。\n※お支払いは当日、飼い主さまから貴社へ直接です。\n\n――――――――――\n' + FAC_SITE_NAME + '　https://pet.shiokonbu.com/\nこのメールへの返信は、運営者に届きます。';
+}
+function facMailHtml_(cat, fac, id, fv, body) {
+  var m = FAC_MAIL[cat] || { word: FAC_CATS[cat], ask: 'お受けできるか・日時・料金' }, rows = facRows_(cat, fv);
+  return mailPage_(
+    mailHead_('お名前・連絡先は、申込みが決まったらお知らせします', esc_(m.word) + 'の<br>空き状況と料金のお問い合わせです', MAIL_C.blue) +
+    mailButton_('空き状況と料金を返事する', freplyUrl_(id), m.ask + 'を入れるだけ\nお返事の目安：' + facDue_(cat) + 'ごろまで' + (m.hurry ? '（お急ぎです）' : '')) +
+    (rows.length ? mailCard_(rows) : mailDetail_('お問い合わせの内容', body)) +
+    mailSteps_(['貴社が\nお返事する', '飼い主さまが\n申し込む', '確定・\n連絡先をお知らせ']) +
+    mailFine_(['受付番号：' + id, 'お支払いは当日、飼い主さまから貴社へ直接です。', 'ペットの様子などのご質問は、確定したあとに飼い主さまへ直接どうぞ。ご都合が合わない場合は、お返事は不要です。']));
+}
+
 function facAsk_(p) {
+  PAGE_BRAND = FAC_SITE_NAME;
   var cat = clip_(p.cat, 20), fid = clip_(p.fid, 40), name = clip_(p.name, 60).trim(), email = clip_(p.email, 120).trim(), text = clip_(p.text, 3000).trim();
   if (!FAC_CATS[cat] || !fid || !name || !text || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'missing' };
   var fac = facPartner_(cat, fid);
   if (!fac) return { ok: false, error: 'not_partner' };
   var test = /^\s*テスト/.test(name) || email.toLowerCase() === String(adminEmail_()).toLowerCase();
   var to = test ? adminEmail_() : fac.email, id = 'F' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'MMddHHmmss');
-  var body = freqStrip_(text);
+  var body = freqStrip_(text), fv = facFields_(p);
   freqSheet_().appendRow([new Date(), id, FAC_CATS[cat], fid, fac.name, name, email, text, clip_(p.page, 200), test ? '○' : '', FREQ_ST.WAIT, '', '']);
-  // 施設へ：条件だけ（お名前・メールは申込みが決まるまでお伝えしない）
-  MailApp.sendEmail({ to: to, name: FAC_SITE_NAME,
-    subject: (test ? '[テスト] ' : '') + '【' + FAC_SITE_NAME + '】空き状況と料金のお問い合わせ（' + FAC_CATS[cat] + '・' + id + '）',
-    body: fac.name + ' ご担当者さま\n\n' + FAC_SITE_NAME + '（pet.shiokonbu.com）をご覧になった飼い主さまから、空き状況と料金のお問い合わせが届きました。\n' +
-      '下のページから「お受けできるか・日時・料金」をお知らせください。お返事は飼い主さまにお届けし、飼い主さまが「この内容で申し込む」を押した時点で申込みが確定します。\n' +
-      '確定したときに、飼い主さまのお名前とメールアドレスをお知らせします。\n\n■ 受付番号：' + id + '\n\n' + body +
-      '\n\n▼ お返事のページ\n' + freplyUrl_(id) + '\n\n――――――――――\nこのメールへの返信は、' + FAC_SITE_NAME + 'の運営者に届きます。\n' + FAC_SITE_NAME });
+  // 施設へ：条件だけ（お名前・メールは申込みが決まるまでお伝えしない）。何をすればいいかを最初に
+  MailApp.sendEmail({ to: to, name: FAC_SITE_NAME, subject: (test ? '[テスト] ' : '') + facSubject_(cat, fv, id),
+    body: facMailText_(cat, fac, id, fv, body), htmlBody: facMailHtml_(cat, fac, id, fv, body) });
   MailApp.sendEmail({ to: email, name: FAC_SITE_NAME,
     subject: '【' + FAC_SITE_NAME + '】' + fac.name + ' に空き状況と料金をお問い合わせしました',
     body: name + ' 様\n\n' + FAC_SITE_NAME + 'をご利用いただき、ありがとうございます。\n次の内容を ' + fac.name + ' にお送りしました（お名前・メールアドレスは、まだお伝えしていません）。\n' +
@@ -382,8 +434,8 @@ function facReplyPage_(q) {
   return page_('空き状況と料金のお返事', (notice ? '<p class="note"><b>' + esc_(notice) + '</b></p>' : '') + cond +
     '<form method="get" action="' + esc_(linkBase_()) + '" target="_top">' + hidden_('a', 'freply') + hidden_('id', q.id) + hidden_('k', q.k) + hidden_('go', '1') +
     '<label for="fr_ok">お受けできますか</label><select id="fr_ok" name="ok"><option value="">えらんでください</option><option value="yes"' + (prev.ok === true ? ' selected' : '') + '>お受けできます</option><option value="no"' + (prev.ok === false ? ' selected' : '') + '>今回はお受けできません</option></select>' +
-    '<label for="fr_when">お受けできる日時</label><input id="fr_when" name="when" maxlength="120" placeholder="例：12月1日（月）14時から" value="' + esc_(prev.when || '') + '">' +
-    '<label for="fr_fee">料金（税込）</label><input id="fr_fee" name="fee" maxlength="120" placeholder="例：個別火葬 28,000円（お迎え込み）" value="' + esc_(prev.fee || '') + '">' +
+    '<label for="fr_when">お受けできる日時</label><input id="fr_when" name="when" maxlength="120" placeholder="' + esc_((FAC_MAIL[facCatKey_(d['分野'])] || {}).when || '例：12月1日（月）14時から') + '" value="' + esc_(prev.when || '') + '">' +
+    '<label for="fr_fee">料金（税込）</label><input id="fr_fee" name="fee" maxlength="120" placeholder="' + esc_((FAC_MAIL[facCatKey_(d['分野'])] || {}).fee || '例：28,000円') + '" value="' + esc_(prev.fee || '') + '">' +
     '<label for="fr_msg">ひとこと（なくてもかまいません）</label><textarea id="fr_msg" name="msg" maxlength="400" placeholder="例：当日は首輪を外してお待ちください">' + esc_(prev.msg || '') + '</textarea>' +
     '<p class="note">電話番号・メールアドレス・URLは書かないでください。申込みが確定したら、飼い主さまのご連絡先をお知らせします。</p>' +
     '<button type="submit">この内容で返事する</button></form>');
@@ -2158,9 +2210,9 @@ function mailPage_(inner) {
   return '<!doctype html><html><body style="margin:0;padding:0;background:' + MAIL_C.bg + '">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + MAIL_C.bg + '"><tr><td align="center" style="padding:16px 12px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:-apple-system,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif;color:' + MAIL_C.ink + '">' +
-    '<tr><td style="text-align:center;font-size:13px;font-weight:700;color:' + MAIL_C.orange + ';padding:4px 0 12px">' + esc_(CONFIG.SERVICE_NAME) + '</td></tr>' +
+    '<tr><td style="text-align:center;font-size:13px;font-weight:700;color:' + MAIL_C.orange + ';padding:4px 0 12px">' + esc_(PAGE_BRAND || CONFIG.SERVICE_NAME) + '</td></tr>' +
     inner +
-    '<tr><td style="font-size:11px;color:#8A857E;line-height:1.6;padding:20px 4px 8px;text-align:center">' + esc_(CONFIG.SERVICE_NAME) + '　<a href="' + esc_(CONFIG.SITE_URL) + '" style="color:#8A857E">' + esc_(CONFIG.SITE_URL) + '</a><br>このメールに返信すると運営に届きます。</td></tr>' +
+    '<tr><td style="font-size:11px;color:#8A857E;line-height:1.6;padding:20px 4px 8px;text-align:center">' + esc_(PAGE_BRAND || CONFIG.SERVICE_NAME) + '　<a href="' + esc_(CONFIG.SITE_URL) + '" style="color:#8A857E">' + esc_(CONFIG.SITE_URL) + '</a><br>このメールに返信すると運営に届きます。</td></tr>' +
     '</table></td></tr></table></body></html>';
 }
 function mailHead_(badge, title, color) {

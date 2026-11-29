@@ -144,7 +144,7 @@
         if (!nm.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { ms.textContent = "お名前とメールアドレスを入れてください。"; return; }
         if (!ag.checked) { ms.textContent = "お送りしてよいかの印を付けてください。"; return; }
         sd.disabled = true; ms.textContent = "送っています…";
-        var b = new URLSearchParams({kind: "fac_ask", cat: cat, fid: card.getAttribute("data-fid") || "", fname: name, name: nm.value.trim(), email: em.value.trim(), text: ta.value, page: location.pathname});
+        var b = new URLSearchParams({kind: "fac_ask", cat: cat, fid: card.getAttribute("data-fid") || "", fname: name, name: nm.value.trim(), email: em.value.trim(), text: ta.value, page: location.pathname, fields: JSON.stringify(c.fields.map(function(x){ return [x[0], (vals[cat + "." + x[0]] || "").trim()]; }))});
         fetch(GAS, {method: "POST", body: b}).then(function(r){ return r.json(); }).then(function(j){
           if (j && j.ok) { ms.textContent = "お送りしました。お返事が届いたらメールでお知らせします。その内容で申し込むまで、確定しません。"; track("generate_lead", {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"}); }
           else { sd.disabled = false; ms.textContent = "送れませんでした。文をコピーして公式サイトからお問い合わせください。"; }
