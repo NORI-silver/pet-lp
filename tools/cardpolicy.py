@@ -439,6 +439,7 @@ def card(blk, h, cat, more=None, compact=False):
     btn.append(f'<a class="l" href="{to}"' + ("" if compact else f' aria-label="{E(name)}までのペットタクシー料金"') + '>タクシー料金</a>')  # 大きいページ（compact）では、ボタンの文字だけにして容量を節約
     score = re.search(r'<div class="emg-score" data-id="[^"]*"></div>', blk)  # サイトの中の口コミ（外へ飛ばさない）
     body = top + f'<ul class="pc-f">{"".join(li)}</ul>' + "" + det + f'<div class="pc-a">{"".join(btn)}</div>'
+    if cat != "rojin" and score: body += score.group(0)  # 口コミの枠（tools/gmap_reviews.py。名前と住所で照らし合わせ、押したときだけ取り寄せる）
     if cat == "rojin":  # 口コミ：確かめ済みの場所IDがある施設だけ枠を付ける（押したときだけ取り寄せ・取り寄せた地図の住所が合わなければ何も出ない）。ほかは「未確認」。外へは飛ばさない・点数を作らない
         import rojin_review
         _rid = h.get("id")

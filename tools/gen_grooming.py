@@ -47,7 +47,7 @@ def _card(e, g):
     city = f'<small>{e(g["city"])}</small>' if g.get("city") else ""
     fa = f' data-cat="trim" data-fid="{e(g["id"])}" data-name="{e(g["name"])}"' + (' data-partner="1"' if g.get("partner") else '')  # facility.js
     return (f'<div class="emg-item emg-co" data-flags="{e(flags)}"{fa}{decisionfit.attrs("trimming", g)}><a href="{e(g["url"])}" target="_blank" rel="noopener"><b>{e(g["name"])}</b></a>'
-            f'{city}{extra}{review_link("trim", g)}</div>')
+            f'{city}{extra}{review_link("trim", g)}{__import__("gmap_reviews").box(e, g.get("id"))}</div>')  # 口コミ（tools/gmap_reviews.py）
 
 # 都道府県の選択（prefkeep）と、条件のしぼりこみを合わせて動かす
 JS = "<script>\n(function(){" + prefkeep.FN + r"""

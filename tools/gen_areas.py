@@ -2480,7 +2480,7 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
       if (window.gtag) gtag("event", "open_reviews", {});
       var body = new URLSearchParams(); body.set("kind", "reviews"); body.set("partner_id", id);
       fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
-        if (box.dataset.rg && j && j.ok && !(j.guard === "rojin-place-v1" && j.verified === id)) throw "unk"; // 老犬ホーム（data-rg）：場所IDと住所・電話の照合を済ませた返事（guard・verified）だけ出す。古い返事・名前だけの返事は何も出さない
+        if (box.dataset.rg && j && j.ok && !(j.guard === "rojin-place-v1" && j.verified === id)) throw "unk"; if (j && j.ok && j.guard === "place-addr-v1" && j.verified !== id) throw "unk"; // 施設カード（名前と住所の照合）：ちがう施設への返事は出さない // 老犬ホーム（data-rg）：場所IDと住所・電話の照合を済ませた返事（guard・verified）だけ出す。古い返事・名前だけの返事は何も出さない
         if (j && j.ok && (!(j.rating > 0) || !(j.count > 0))) throw "none"; // Googleマップに口コミがまだない（上限や不具合とは別）
         if (!j || !j.ok) throw 0;
         memo[id] = {rating: j.rating, count: j.count}; paint(box, memo[id]); if (window.__ratingSort) window.__ratingSort(box);
@@ -2520,6 +2520,14 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
   }
   // 後から並べたカード（/hosp.js の病院さがし）にも「口コミ」を付ける
   window.petReviews = function(root){ root.querySelectorAll(".emg-score[data-id]").forEach(function(b){ if (!b.firstChild) lazy(b); }); };
+  // data-fid のある施設カードは、ページを軽くするため枠をここで作る（tools/gmap_reviews.py の slim。照合データのないカードは data-norv）
+  function mkBoxes(){ document.querySelectorAll(".emg-item.fc[data-fid]:not([data-norv])").forEach(function(c){
+    if (c.querySelector(".emg-score") || c.querySelector(".rv-unk")) return;
+    var b = el("div", "emg-score"); b.dataset.id = c.dataset.fid;
+    var acts = c.querySelector(".fc-acts"), pa = c.querySelector(".pc-a"), car = acts && acts.querySelector(".fc-a-car");
+    if (car) car.after(b); else if (acts) acts.prepend(b); else if (pa) pa.after(b); else (c.querySelector(".fc-body") || c).appendChild(b);
+  }); }
+  mkBoxes();
   // 口コミの並べ替え（2026-11-28 Nori 11/26「口コミが高い順・低い順」「初期は口コミが高い順」）。
   // 並べるのは、いま読み込み済みの星だけ。星を取り寄せていないところは「未取得」として最後に、元の順のまま並べる（0点とは扱わない）。新しい取り寄せはしない。
   (function(){
@@ -2553,7 +2561,7 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
         arr.sort(function(a, b){ if (!MODE[mode]) return a.i - b.i; if ((a.r > 0) !== (b.r > 0)) return a.r > 0 ? -1 : 1; if (a.r !== b.r) return mode === "ratingDesc" ? b.r - a.r : a.r - b.r; return a.i - b.i; });
         var same = arr.every(function(x, i){ return x.c === g[1][i]; });
         if (!same) arr.forEach(function(x){ g[0].insertBefore(x.c, g[2]); });
-        if (MODE[mode]) arr.forEach(function(x){ var u = x.c.querySelector(".rs-unk"); if (x.r > 0) { if (u) u.remove(); } else if (!u && cid(x.c) && !x.c.querySelector(".rv-unk")) { var s = el("span", "rs-unk", "口コミ未取得"); s.style.cssText = "display:inline-block;margin:2px 0;font-size:.75rem;color:#6b625b"; var a = x.c.querySelector(".fc-acts"); (a || x.c).appendChild(s); } });
+        if (MODE[mode]) arr.forEach(function(x){ var u = x.c.querySelector(".rs-unk"); if (x.r > 0) { if (u) u.remove(); } else if (!u && cid(x.c) && !x.c.querySelector(".rv-unk") && document.querySelector(".emg-score .stars")) { var s = el("span", "rs-unk", "口コミ未取得"); s.style.cssText = "display:inline-block;margin:2px 0;font-size:.75rem;color:#6b625b"; var a = x.c.querySelector(".fc-acts"); (a || x.c).appendChild(s); } });
       });
       if (act && act !== document.activeElement && document.contains(act) && act.focus) act.focus({preventScroll: true});
       if (anchor) { var d = anchor.getBoundingClientRect().top - top0; if (d) window.scrollBy(0, d); }
@@ -2567,6 +2575,8 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
     // find.js が「もっと見る」で後から足したカードや、しぼりこみで並べ直したあとにも口コミ順を保つ（動かすものが無ければ何もしない）
     if (window.MutationObserver) { var tm = 0; new MutationObserver(function(){ if (busy) return; clearTimeout(tm); tm = setTimeout(function(){ apply(null); }, 60); }).observe(document.body, {childList: true, subtree: true}); }
   })();
+  // あとから並んだカード（県を選んだ・もっと見る）にも「口コミ」を付ける（取り寄せは押したときだけ）
+  if (%s && window.MutationObserver) { var mt = 0; new MutationObserver(function(){ clearTimeout(mt); mt = setTimeout(function(){ mkBoxes(); document.querySelectorAll(".emg-score[data-id]").forEach(function(b){ if (!b.firstChild && !b.dataset.lz) { b.dataset.lz = "1"; lazy(b); } }); }, 80); }).observe(document.body, {childList: true, subtree: true}); }
   var boxes = document.querySelectorAll(".emg-score[data-id]");
   if (!boxes.length) return;
   boxes.forEach(photos);
@@ -2576,7 +2586,7 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
   var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting && x.target.offsetParent) { io.unobserve(x.target); want(x.target.querySelector(".emg-score")); } }); }, {rootMargin: "200px"});
   boxes.forEach(function(b){ io.observe(b.parentElement); });
 })();
-""" % (json.dumps(GAS), "true" if faccard.PHOTO_AUTO else "false", "true" if REVIEW_ON_CLICK else "false"))
+""" % (json.dumps(GAS), "true" if faccard.PHOTO_AUTO else "false", "true" if REVIEW_ON_CLICK else "false", "true" if REVIEW_ON_CLICK else "false"))
 
 # 条件でさがす動物病院（/hospital/）：お金を取らない情報ページ（tools/gen_hospitals.py）
 gen_hospitals.write_all(ROOT, dict(head=head, e=e, SITE=SITE, EMG=EMG, emg_regions=emg_regions, emg_opts=emg_opts, area_links=area_links,
@@ -2823,7 +2833,7 @@ for _c, _us in _sm_groups.items():
 open(os.path.join(ROOT, "sitemap_index.xml"), "w", encoding="utf-8").write(
   '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   "".join(f'  <sitemap><loc>{SITE}/sitemaps/{_c}.xml</loc><lastmod>{max(_lastmod(u) for u in _sm_groups[_c])}</lastmod></sitemap>\n' for _c in sorted(_sm_groups)) + '</sitemapindex>\n')
-open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /booking/\nDisallow: /docs/\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap_index.xml\n")
+open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /booking/\nDisallow: /docs/\nDisallow: /rv/\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap_index.xml\n")
 nf = head("ページが見つかりません｜ペットタクシー予約窓口", "お探しのページは見つかりませんでした。", SITE + "/404.html", '<meta name="robots" content="noindex">') + f'''
 <main><section class="area-hero"><div class="wrap" style="text-align:center">
 <h1>ページが見つかりませんでした</h1><p class="lede">URLが変わったか、削除された可能性があります。</p>
@@ -2891,6 +2901,9 @@ print("cardpolicy", cardpolicy.build(ROOT))
 import keyvisual
 print("keyvisual", keyvisual.build(ROOT), "pages")
 # 県を選んだら全部その場に出すためのデータ（県ページ・市区町村ページのカードを /find-data/ に。tools/find_data.py、Nori 2026-11-24）
+# 全部の分野の施設カードの口コミ：照合データ /rv/ と、口コミの枠があるページの /reviews.js（tools/gmap_reviews.py、Nori 2026-11-29）
+import gmap_reviews
+print("gmap_reviews", gmap_reviews.write(ROOT), "records,", gmap_reviews.ensure_scripts(ROOT), "pages got reviews.js,", gmap_reviews.slim(ROOT), "pages slimmed")
 import find_data
 print("find_data", find_data.build(ROOT))
 gen_rojin.apply_public_snippets(ROOT)

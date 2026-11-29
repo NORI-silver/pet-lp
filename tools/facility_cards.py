@@ -38,6 +38,10 @@ def sougi_tags(f):
             m = min(amounts)
             for band, key in ((15000, "p15"), (25000, "p25"), (40000, "p40")):
                 if m <= band: t.append(key)
+    # 公式サイトの文（more）に書いてあるときだけ。24時間受付は「いつ」（ownerfit.WHEN）、お骨の持ち帰りは個別火葬と同じなので札にしない（Nori 2026-11-22「他のサイトにいって追加で調べることがないように」）
+    mt = {x["k"]: x["v"] for x in f.get("more", [])}
+    al = " ".join(mt.values())
+    if any(re.search(r"支払", k) and re.search(r"カード", v) and not re.search(r"カード[^。、]{0,4}(不可|使えません|使えない)", v) for k, v in mt.items()): t.append("カード払い")
     return t
 
 

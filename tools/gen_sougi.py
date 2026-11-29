@@ -5,11 +5,12 @@
 # 言い方はやさしく（「死体」などのことばは自分の文では使わない。ペットは家族）。
 # 料金の数字は、自治体（tools/sougi.json）と民間の施設（tools/sougi_facilities.json）の公式ページに書いてある数字だけを使う。
 # データ：tools/sougi.json（県庁所在地（東京都は新宿区、見つからない県はほかの市）と政令指定都市。how/fee/bone/k）。
-import json, os
+import json, os, re
 import prefkeep
 import facility_cards as FC
 import facility_review_links as RL
 from guides_sougi import SOUGI_GUIDES
+from gen_dogrun import PSLUG as _PS
 
 J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sougi.json"), encoding="utf-8"))
 F = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sougi_facilities.json"), encoding="utf-8"))
@@ -45,14 +46,25 @@ def _fcard(e, f):
     import gen_sougi_fac  # 施設ページ（試しの30施設）があれば、カードからつなぐ
     more = f'<a class="emg-taxi" href="{gen_sougi_fac.href(f)}">{e(f["name"])}のくわしい情報（できること・料金の比較）→</a>' if f["id"] in gen_sougi_fac.IDS else ""
     # 施設ページのない施設も、公式サイトに書いてあるくわしい項目（more）をカードの中に出す（県のページを濃くする。2026-11-15）
-    if f.get("more") and f["id"] not in gen_sougi_fac.IDS:
-        more = ('<dl class="sg-more">' + "".join(f'<dt>{e(x["k"])}</dt><dd>{e(x["v"])}</dd>' for x in f["more"])
+    # 来てくれる地域・受付・受ける動物は、カードの行（🚗・🕒・🐾）に出して、さがす欄の「どこで」「いつ」で使う（Nori 2026-11-22「マッチング精度を上げられるように」）
+    rows, rest = "", []
+    for x in f.get("more", []):
+        k = x["k"]
+        if re.search(r"来てくれる|対応エリア|訪問エリア|お迎えの地域|出張エリア", k): lab = "来てくれる地域"
+        elif re.fullmatch(r"受付(時間)?|受付・(営業|休み)|営業(時間)?|いつ", k):
+            if f.get("reception"): continue  # 受付時間（reception）があればそちらを出す
+            lab = "受付"
+        elif re.fullmatch(r"対応する動物|受ける動物", k): lab = "受ける動物"
+        else: rest.append(x); continue
+        rows += f'<small><b class="sg-k">{lab}</b>{e(x["v"])}</small>'
+    if rest and f["id"] not in gen_sougi_fac.IDS:
+        more = ('<dl class="sg-more">' + "".join(f'<dt>{e(x["k"])}</dt><dd>{e(x["v"])}</dd>' for x in rest)
                 + f'</dl><small class="sg-src">{e(f.get("checked", ""))}時点の公式サイト</small>')
     review = RL.link("sougi", f)
-    if not review and f.get("review_query"):
-        review = f'<div class="emg-score" data-id="{e(f["id"])}"></div>'
+    if not review:
+        review = __import__("gmap_reviews").box(e, f.get("id"))  # 名前と住所で照らし合わせる（tools/gmap_reviews.py）
     return (f'<div class="emg-item emg-co sg-pv"{FC.attrs(e, "sougi", f, FC.sougi_tags(f), f["name"], to, "この施設")}><a href="{e(f["u"])}" target="_blank" rel="noopener"><b>{e(f["name"])}</b></a>'
-            f'<small>{e(f["city"])}</small><div class="sg-tags">{tags}</div>{price}{hours}'
+            f'<small>{e(f["city"])}</small><div class="sg-tags">{tags}</div>{rows}{price}{hours}'
             + review + more + '</div>')
 
 
@@ -125,7 +137,7 @@ def render(ctx):
         for pf in prefs:
             cs = by_pref.get(pf, [])
             fs = sorted(by_fac.get(pf, []), key=lambda f: f["city"])
-            pv = (f'<p class="sg-pvh">民間のペット火葬場・霊園・納骨堂（{len(fs)}か所・公式サイトの情報）</p>' + "".join(_fcard(e, f) for f in fs)) if fs else ""
+            pv = (f'<p class="sg-pvh">民間のペット火葬場・霊園・納骨堂（{len(fs)}か所・公式サイトの情報）</p>' + "".join(_fcard(e, f) for f in fs)) if fs else ""  # 重いときは faccard が県ごとに数件へしぼり、県のページへのリンクにする
             inner = ("".join(_card(e, c) for c in cs) + pv) if cs else f'<p class="emg-none">{e(pf)}の案内は、まだ載せていません。お住まいの市町村のサイトで「ペット 亡くなった」と検索すると見つかることがあります。</p>'
             body += f'<section class="emg-pref" data-pref="{e(pf)}"><h4>{e(pf)}</h4>{inner}</section>\n'
 
