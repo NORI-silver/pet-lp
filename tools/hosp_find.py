@@ -163,7 +163,7 @@ def record(h, pref, tags, depts_of):
     if st: r["st"] = st[:120]
     if dps: r["d"] = dps
     r["y"] = sorted(y); r["no"] = sorted(n - y)
-    if h.get("review_query") and h.get("id"): r["rv"] = h["id"]
+    if __import__("gmap_reviews").has(h.get("id")): r["rv"] = h["id"]  # 口コミ（名前と住所で照らし合わせる。tools/gmap_reviews.py）
     # 電話番号は、公式サイトか獣医師会の一覧にある番号だけ（tel_src つき）。Nori 2026-11-15 判断のカード「出す」
     tl = h if h.get("tel") else _TEL.get(h.get("id"), {})
     if tl.get("tel") and tl.get("tel_src"): r["tel"] = re.sub(r"[^0-9\-]", "", tl["tel"])

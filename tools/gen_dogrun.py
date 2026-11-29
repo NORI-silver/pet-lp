@@ -155,7 +155,7 @@ def ff_card(e, d, full=False):
     if _ll: _geo += f' data-lat="{_ll[0]}" data-lng="{_ll[1]}" data-geo="{_prec}"' 
     return (f'<div class="ux-c dr-card"{idattr} data-ffi{_geo} data-k="{" ".join(k)}" data-no="{" ".join(no)}" data-q="{e(q)}">{hd}'
             f'<p class="ux-c-m">{e(d.get("city", "") or pf)}</p>{tags_html(e, d)}{lines}<div class="ux-c-a">{acts}</div>'
-            + (f'<p class="ux-c-s">{sub}</p>' if sub else "") + det + "</div>")
+            + (f'<p class="ux-c-s">{sub}</p>' if sub else "") + det + __import__("gmap_reviews").box(e, d.get("id")) + "</div>")  # 口コミ（tools/gmap_reviews.py）
 
 def ff_box(e, opts=None):
     import uikit

@@ -76,7 +76,7 @@ def _card(e, t):
     rv = review_link("trainer", t)
     return (f'<div class="emg-item emg-co"{decisionfit.attrs("dog-trainer", t)}{FC.attrs(e, "trainer", t, tags, t["name"], to, "教室")}><a href="{e(t["url"])}" target="_blank" rel="noopener"><b>{e(t["name"])}</b></a>'
             f'<small>{e(t["city"])}</small>{extra}'
-            + (rv or (f'<div class="emg-score" data-id="{e(t["id"])}"></div>' if t.get("review_query") else "")) + "</div>")
+            + (rv or __import__("gmap_reviews").box(e, t.get("id"))) + "</div>")
 
 def render(ctx):
     e, SITE = ctx["e"], ctx["SITE"]

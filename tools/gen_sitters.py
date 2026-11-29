@@ -37,7 +37,7 @@ def _card(e, s):
     extra += (f'<small>{e(ch["name"])}の店舗一覧より</small>' if s["chain"] != "indie" else '<small>公式サイトより</small>')
     if not s.get("url"):
         return f'<div class="emg-item emg-co"><b>{e(s["name"])}</b>{extra}</div>'
-    return (f'<div class="emg-item emg-co"{decisionfit.attrs("pet-sitter", s)}{FC.attrs(e, "sitter", s, FC.sitter_tags(s, J["chains"]), s["name"])}><a href="{e(s["url"])}" target="_blank" rel="noopener"><b>{e(s["name"])}</b></a>{extra}{review_link("sitter", s)}</div>')
+    return (f'<div class="emg-item emg-co"{decisionfit.attrs("pet-sitter", s)}{FC.attrs(e, "sitter", s, FC.sitter_tags(s, J["chains"]), s["name"])}><a href="{e(s["url"])}" target="_blank" rel="noopener"><b>{e(s["name"])}</b></a>{extra}{review_link("sitter", s)}{__import__("gmap_reviews").box(e, s.get("id"))}</div>')  # 口コミ（tools/gmap_reviews.py）
 
 def render(ctx):
     e, SITE = ctx["e"], ctx["SITE"]

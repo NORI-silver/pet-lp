@@ -1,0 +1,30 @@
+// 施設カードの口コミ：地図の検索の結果を名前と住所で照らし合わせる booking/Code.gs の facPick_ の確認（外には何も送らない）
+const fs = require("fs"), vm = require("vm"), assert = require("assert"), path = require("path");
+const src = fs.readFileSync(path.join(__dirname, "../booking/Code.gs"), "utf8");
+const ctx = { Utilities: {}, PropertiesService: {}, CacheService: {}, UrlFetchApp: {}, Logger: { log() {} }, console };
+vm.createContext(ctx); vm.runInContext(src, ctx);
+const { facPick_, facNameOk_, facAddrOk_, facShard_ } = ctx;
+const P = (id, name, addr) => ({ id, displayName: { text: name }, formattedAddress: addr });
+// 番地まで分かる施設
+const a = { n: "伊奈獣医科", p: "東京都", c: "あきる野市", a: "東京都あきる野市伊奈487-10" };
+assert.strictEqual(facPick_(a, [P("x1", "伊奈獣医科", "日本、〒190-0142 東京都あきる野市伊奈４８７−１０")]), "x1");
+assert.strictEqual(facPick_(a, [P("x2", "伊奈獣医科", "日本、〒190-0142 東京都あきる野市伊奈４８７−１００")]), null, "番地の数字が違う");
+assert.strictEqual(facPick_(a, [P("x3", "あきる野動物病院", "日本、〒190-0142 東京都あきる野市伊奈４８７−１０")]), null, "同じ建物の別の施設");
+const b = { n: "ハミング動物病院", p: "静岡県", c: "浜松市", a: "静岡県浜松市中央区志都呂町1-36-64" };
+assert.strictEqual(facPick_(b, [P("y", "ハミング動物病院", "日本、〒432-8066 静岡県浜松市中央区志都呂町１丁目３６−６４")]), "y", "丁目の書き方");
+const c = { n: "城東動物霊園", p: "東京都", c: "江戸川区", a: "東京都江戸川区春江町4-23" };
+assert.strictEqual(facPick_(c, [P("z", "城東動物霊園 光西寺", "日本、〒134-0003 東京都江戸川区春江町４丁目２３−１")]), "z", "地図の名前が長い");
+// 番地が分からない施設：名前がほぼ同じで、同じ市区町村に1件だけ
+const d = { n: "ペットシッターるる", p: "埼玉県", c: "深谷市" };
+assert.strictEqual(facPick_(d, [P("s1", "ペットシッター るる", "日本、埼玉県深谷市")]), "s1");
+assert.strictEqual(facPick_(d, [P("s2", "ペットシッターるる", "日本、埼玉県熊谷市")]), null, "ほかの市");
+assert.strictEqual(facPick_(d, [P("s3", "ペットシッターるる", "日本、埼玉県深谷市上柴町"), P("s4", "ペットシッターるる 本店", "日本、埼玉県深谷市西島町")]), null, "2件あれば決めない");
+const e = { n: "PET-SPA 調布仙川店", p: "東京都", c: "調布市", a: "東京都調布市仙川町3-4-1" };
+assert.strictEqual(facPick_(e, [P("h1", "PET-SPA 調布店", "日本、〒182-0002 東京都調布市仙川町３丁目４−１")]), null, "支店名が違う");
+assert.strictEqual(facPick_(e, [P("h2", "PET-SPA 調布仙川店", "日本、〒182-0002 東京都調布市仙川町３丁目４−１ 2F")]), "h2");
+// 短い名前どうしは同じときだけ
+assert.strictEqual(facNameOk_({ n: "わん" }, "わんわん"), false);
+assert.strictEqual(facNameOk_({ n: "SUNSHINE", rn: "SUNSHINE" }, "SUNSHINE"), true);
+// tools/gmap_reviews.py の shard と同じ計算
+assert.strictEqual(facShard_("G13101"), [..."G13101"].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 32);
+console.log("fac-review-match ok");
