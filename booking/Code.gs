@@ -4838,7 +4838,7 @@ function facRec_(id) {
   var r = FAC_REC_MEMO_[n][id];
   return r && r.n && r.p && r.c ? r : null;
 }
-function facSig_(r) { return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, [r.n, r.rn || '', r.p, r.c, r.a || ''].join('|'), Utilities.Charset.UTF_8)).slice(0, 6); } // データが変わったら探し直す
+function facSig_(r) { return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, ['v2', r.n, r.rn || '', r.p, r.c, r.a || ''].join('|'), Utilities.Charset.UTF_8)).slice(0, 6); } // データが変わったら探し直す。v2：丁目までの地図の住所も通すようにしたので、前に合わなかった施設も探し直す（2026-11-29）
 function facName_(x) { return placeNorm_(x).replace(/株式会社|有限会社|合同会社|一般社団法人|\(株\)|㈱|㈲/g, ''); }
 function facAddrNorm_(x) { return rojinAddr_(String(x || '').normalize('NFKC').replace(/^日本[、,\s]*/, '').replace(/\s+/g, '|')).replace(/大字|字/g, ''); } // 空白は区切りとして残す（番地と建物の数字がつながらないように）
 // 名前：地図の名前とデータの名前（または地図での名前 rn）の片方がもう片方をふくむ（短すぎる名前どうしは同じときだけ）
@@ -4864,6 +4864,12 @@ function facAddrOk_(r, addr) {
       if (!/\d/.test(before) && !/^\d/.test(after)) return true; // 地図の方が号まで細かい（4-23 に対する 4-23-1）のはよい。名前も合うときだけなので別の施設にはならない
       from = at + 1;
     }
+    // 地図の住所が「◯丁目」で終わり番地がないとき（城東動物霊園：春江町４丁目、2026-11-29）は、都道府県・市区町村・丁目までが合えば 'chome'（弱い一致）。
+    // facPick_ は名前も合う候補が1件だけのときだけ選ぶ
+    if (/\d+丁目$/.test(String(addr).normalize('NFKC').trim())) {
+      var tail = got.split('|').filter(String).pop() || '';
+      if (tail && want.indexOf(tail) === 0 && /^-\d/.test(want.slice(tail.length))) return 'chome';
+    }
     return false;
   }
   var city = facAddrNorm_(r.c).replace(/[(（].*$/, ''), pref = facAddrNorm_(r.p);
@@ -4873,7 +4879,9 @@ function facAddrOk_(r, addr) {
 function facPick_(r, places) {
   var ok = (places || []).filter(function(x) { return x.id && facNameOk_(r, (x.displayName || {}).text) && facAddrOk_(r, x.formattedAddress); });
   if (!ok.length) return null;
-  if (!r.a && ok.length > 1) return null;
+  var strong = ok.filter(function(x) { return facAddrOk_(r, x.formattedAddress) === true; });
+  if (r.a && strong.length) return strong[0].id; // 番地まで合う場所を先に
+  if (ok.length > 1) return null; // 番地が分からない・地図が丁目まで：名前も合う候補が1件だけのときだけ
   return ok[0].id;
 }
 function facSearch_(id, t, apiKey, props) {
