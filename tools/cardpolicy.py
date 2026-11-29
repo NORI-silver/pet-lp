@@ -355,6 +355,10 @@ def card(blk, h, cat, more=None, compact=False):
     name, url = h["name"], h["url"]
     locv = h.get("addr") or h.get("area") or "".join(h.get("prefs", [])) + h.get("city", "")
     fl = fields(h)
+    from price_sort import base_yen
+    yen = base_yen(h, cat) if fl and fl[0][2] and '未確認' not in fl[0][2] else None
+    ot = re.sub(r' data-yen="[^"]*"', '', ot)
+    if yen is not None: ot = ot[:-1] + f' data-yen="{yen}">'
     # 料金の文が長い施設：カードの上には「代表の料金＋必ずかかる別料金」の要約（facts の sum）、全文は「詳しく見る」の最初に置く（事実は1つも消さない）
     _full = []
     _fl2 = []
@@ -436,7 +440,7 @@ def card(blk, h, cat, more=None, compact=False):
     from urllib.parse import quote
     # ペットタクシーの料金：行き先が公開されているときは行き先を入れて開く。公開されていない（個別案内など）ときは、行き先なしの通常の料金ページ
     to = f"/?to={quote(h['addr'][:80], safe='')}#form" if cat != "sitter" and _taxi_ok(h) else "/#form"  # 出張型のシッターは行き先を入れない（お客様の自宅を特定しない）
-    btn.append(f'<a class="l" href="{to}"' + ("" if compact else f' aria-label="{E(name)}までのペットタクシー料金"') + '>タクシー料金</a>')  # 大きいページ（compact）では、ボタンの文字だけにして容量を節約
+    btn.append(f'<a class="l" href="{to}"' + ("" if compact else f' aria-label="{E(name)}のペットタクシーの料金"') + '>ペットタクシーの料金</a>')  # 大きいページ（compact）では、ボタンの文字だけにして容量を節約
     score = re.search(r'<div class="emg-score" data-id="[^"]*"></div>', blk)  # サイトの中の口コミ（外へ飛ばさない）
     body = top + f'<ul class="pc-f">{"".join(li)}</ul>' + "" + det + f'<div class="pc-a">{"".join(btn)}</div>'
     if cat == "rojin":  # 口コミ：確かめ済みの場所IDがある施設だけ枠を付ける（押したときだけ取り寄せ・取り寄せた地図の住所が合わなければ何も出ない）。ほかは「未確認」。外へは飛ばさない・点数を作らない

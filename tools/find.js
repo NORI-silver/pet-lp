@@ -34,7 +34,8 @@ it._cl = it.hasAttribute("data-closed");
     it._p = at(it,"data-pref") || (p ? at(p,"data-pref") : "") || routePf;
     it._q = (at(it,"data-q") || it.textContent).toLowerCase();
     it._near = it.hasAttribute("data-near") || !!it.closest("[data-near]");
-    it._yen = +(at(it,"data-yen") || 0) || null;
+    var y = at(it,"data-yen");
+    it._yen = y !== null && y.trim() !== "" && isFinite(+y) && +y >= 0 ? +y : null;
     it._ll = it.hasAttribute("data-lat") ? [+at(it,"data-lat"), +at(it,"data-lng")] : null;
     // 来てくれる地域（🚗 の行）。出張・訪問の施設は、所在地ではなくこの地域でしぼる（Nori 2026-11-16）
     it._area = "";
@@ -49,10 +50,11 @@ it._cl = it.hasAttribute("data-closed");
     groups.forEach(function(g){
       var arr = g[1].slice();
       arr.sort(function(a, b){
-        if (mode === "photo") { var pa = a.querySelector('img[src*="/img/fac/"]') ? 0 : 1, pb = b.querySelector('img[src*="/img/fac/"]') ? 0 : 1; if (pa !== pb) return pa - pb; }
-        else if (mode === "name") { var na = at(a,"data-name") || "", nb = at(b,"data-name") || ""; if (na !== nb) return na < nb ? -1 : 1; }
-        else if (mode === "priceAsc") { var ya = a._yen || 1e12, yb = b._yen || 1e12; if (ya !== yb) return ya - yb; }
-        else if (mode === "priceDesc") { var za = a._yen || -1, zb = b._yen || -1; if (za !== zb) return zb - za; }
+        if (mode === "priceAsc" || mode === "priceDesc") {
+          if (a._yen === null) return b._yen === null ? a._idx - b._idx : 1;
+          if (b._yen === null) return -1;
+          if (a._yen !== b._yen) return (mode === "priceAsc" ? 1 : -1) * (a._yen - b._yen);
+        }
         return a._idx - b._idx;
       });
       arr.forEach(function(it){ g[0].appendChild(it); });
