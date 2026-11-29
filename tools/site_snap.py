@@ -54,7 +54,8 @@ def title_of(h):
     return html.unescape(re.sub(r'\s+', ' ', m.group(1))).strip() if m else ''
 
 
-def links_of(h, base, n=4):
+def links_of(h, base, n=4, sub=None):
+    sub = re.compile(sub, re.I) if sub else SUB
     host = urllib.parse.urlparse(base).netloc
     out = []
     for href, label in re.findall(r'(?is)<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', h):
@@ -66,7 +67,7 @@ def links_of(h, base, n=4):
         if p.netloc != host or re.search(r'\.(jpg|png|pdf|gif|zip)$', p.path, re.I):
             continue
         lab = re.sub(r'<[^>]+>', '', label)
-        if (SUB.search(p.path) or SUB.search(lab)) and u not in out and u.rstrip('/') != base.rstrip('/'):
+        if (sub.search(p.path) or sub.search(lab)) and u not in out and u.rstrip('/') != base.rstrip('/'):
             out.append(u)
     return out[:n]
 
@@ -224,8 +225,11 @@ def snap(item):
     r['title'] = title_of(h)
     nl = item.get('nlines', 60)  # 料金表の多いページ（トリミングサロンなど）は多めに取る
     keep = (lambda l: len(l) < 220) if item.get('all') else (lambda l: KEY.search(l) and len(l) < 220)
+    if item.get('grep'):  # 決まったことばの行だけ（動物病院の大型犬・体重など。2026-11-30）
+        _g = re.compile(item['grep'])
+        keep = lambda l: _g.search(l) and len(l) < 300
     pages = [{'url': final, 'lines': [l for l in text_of(h) if keep(l)][:max(80, nl)]}]
-    for u in links_of(h, final, item.get('subs', 4)):
+    for u in links_of(h, final, item.get('subs', 4), item.get('subre')):
         try:
             hh, f2 = get(u)
             pages.append({'url': f2, 'title': title_of(hh), 'lines': [l for l in text_of(hh) if keep(l)][:nl]})
