@@ -1,4 +1,4 @@
-// 行き先が1つに決まらないしつけ教室のカードには、行き先（data-to）を入れず、通常の料金ページへのリンクと理由を出す。
+// 行き先が1つに決まらないしつけ教室のカードには、行き先（data-to）を入れず、ペットタクシーの料金のリンクも出さない（行き先のない料金ページにはつながない。Nori 2026-11-29）。
 // 対象は ID で決める（「／」の入った文字を全部はずすのではない）。値は 2026-11-28 に find-data で確認。
 const fs = require("fs"), path = require("path"), assert = require("assert");
 const BRANCH = ["T050", "T004", "T005", "T023", "T185", "T184", "T015", "T118", "T037"];
@@ -27,9 +27,8 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) {
       assert.ok(!to, fid + ": 行き先を入れない: " + to);
       assert.ok(ot.includes('data-to-note="' + kind + '"'), fid + ": 理由の印");
       assert.ok(!/data-to-label/.test(ot), fid + ": data-to-label もない");
-      assert.strictEqual(links.length, 1, fid + ": 料金リンクは1つ");
-      assert.ok(/href="\/#form"/.test(links[0]), fid + ": 通常の料金ページ（行き先なし）: " + links[0]);
-            assert.ok(h.includes("<span style=\"display:block;overflow:visible\">" + NOTE[kind] + "</span>"), fid + ": カードに理由が見える");
+      assert.strictEqual(links.length, 0, fid + ": 行き先のない料金リンクは出さない");
+      assert.ok(!h.includes(NOTE[kind]), fid + ": リンクがないので理由の行も出さない");
       assert.ok(!/data-route/.test(h), fid + ": 経路のリンクは出さない");
       assert.strictEqual(areaOf(h), AREA_ROW[fid], fid + ": 来てくれる地域が理由の行で上書きされない");
       assert.ok(!h.includes("<i aria-hidden=\"true\">🚗</i><span style=\"display:block"), fid + ": 理由の行に🚗は付けない");

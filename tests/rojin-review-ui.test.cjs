@@ -1,4 +1,4 @@
-// 老犬・老猫ホームのカード：口コミの枠は「場所IDを確かめた施設」だけ。ほかは「口コミ：未確認」。点数・件数は作らない。外のページへのリンクは出さない。
+// 老犬・老猫ホームのカード：口コミの枠は「場所IDを確かめた施設」だけ。ほかは何も出さない（Nori 2026-11-29：未確認は出さない）。点数・件数は作らない。外のページへのリンクは出さない。
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('fs');
@@ -19,7 +19,7 @@ test('rojin cards: review box only for verified place ids, explicit unknown othe
    cards++;had=true;
    const box=seg.includes(`<div class="emg-score" data-id="${id}" data-rg="1"></div>`);
    if(ok.has(id)){assert.ok(box,`${f} ${id} verified: needs box`);boxes++;}
-   else{assert.ok(!box,`${f} ${id} not verified: no box`);assert.ok(seg.includes('口コミ：未確認'),`${f} ${id} must say 未確認`);unk++;}
+   else{assert.ok(!box,`${f} ${id} not verified: no box`);assert.ok(!seg.includes('未確認'),`${f} ${id} must not say 未確認`);unk++;}
    assert.ok(!/google\.com\/maps/.test(seg),`${f} ${id} has no outside map link`);
   });
   if(had&&boxes)assert.ok(/<script src="\/reviews\.js"/.test(s)||!seg_has_box(s),f+' loads reviews.js');
@@ -32,13 +32,14 @@ function seg_has_box(s){return /class="emg-score" data-id="R/.test(s);}
 test('reviews.js: rojin boxes (data-rg) show nothing unless the response carries the guard attestation; never use the bulk score path',()=>{
  const js=fs.readFileSync('reviews.js','utf8');
  assert.ok(js.includes('box.dataset.rg && j && j.ok && !(j.guard === "rojin-place-v1" && j.verified === id)'),'attestation check');
- assert.ok(js.includes('if (e === "unk") { box.replaceChildren(el("small", "rv-unk", "口コミ：未確認"));'),'unknown fallback');
+ assert.ok(js.includes('if (e === "unk") { box.remove();'),'unknown fallback removes the box (no 未確認)');
  assert.ok(js.includes('cc.querySelectorAll(".rs-unk").forEach(function(u){ u.remove(); }); return; }'),'unknown fallback drops the sort mark (no duplicate 未確認/未取得)');
  assert.ok(js.includes('if (box.dataset.rg) return;'),'no emg_scores for rg boxes');
  assert.ok(js.indexOf('throw "unk"')<js.indexOf('memo[id] = {rating'),'attestation before any paint/memo');
 });
 
-test('reviews.js: the sort-by-rating "口コミ未取得" mark is not added to a card that already says 口コミ：未確認 (no double status)',()=>{
+test('reviews.js: never paints a 「口コミ未取得」 or 「口コミ：未確認」 status (Nori 2026-11-29)',()=>{
  const js=fs.readFileSync('reviews.js','utf8');
- assert.ok(js.includes('!u && cid(x.c) && !x.c.querySelector(".rv-unk")'));
+ const code=js.split('\n').map(l=>l.replace(/\s\/\/ .*$/,'')).join('\n');
+ assert.ok(!/口コミ未取得|口コミ：未確認/.test(code));
 });

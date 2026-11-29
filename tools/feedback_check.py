@@ -22,7 +22,7 @@ def codes(root):
     rp = _read(root, "tools/report_check.cjs")
     return {
         "report": set(re.findall(r"ng\.push\(`?'?(\w+):", rp)),
-        "rules": set(re.findall(r'(?:found|\)|\]|res)\.append\(\("(\w+)"', rc)),
+        "rules": set(re.findall(r'\.append\(\("(\w+)"', rc)),
         "phone": set(re.findall(r"['\"](\w+)['\"]", pc)),
         "seo": set(re.findall(r"\b([A-Za-z_]\w*)\b", sc)),
     }
