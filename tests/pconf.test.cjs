@@ -10,6 +10,7 @@ const ctx=vm.createContext({Date,JSON,Math,Number,String,Object,Array,isFinite,i
   SpreadsheetApp:{getActive:()=>({})}});
 vm.runInContext(fs.readFileSync('booking/Code.gs','utf8'),ctx);
 ctx.ensureSheet_=()=>sheet; ctx.log_=()=>{}; ctx.notifyAdmin_=(s,t)=>mails.push([s,t]);
+const receipts=[]; ctx.mail_=(to,sub,body)=>{receipts.push([to,sub,body]);return true;};
 const id='De5faaf3', tok=ctx.demoToken_(id);
 assert.ok(ctx.DISPLAY_COMPANIES.some(c=>c.id===id));
 ctx.PCONF[id] = {name:'テスト会社', sections:[{h:'条件', items:[
@@ -37,6 +38,11 @@ assert.doesNotMatch(page, /name="terms_accept"[^>]+checked/);
 assert.ok(done.includes('ありがとうございました') && rows.length===1 && mails.length===1);
 assert.ok(rows[0][4].includes('行けない地域：沖縄県　←') && rows[0][4].includes('確認用') && rows[0][5].includes('ちがう（4,600円）'));
 assert.ok(mails[0][1].includes('受付を始めるのは、運営者が確かめてから'));
+// 会社にも受付のメール（控え）を送る（Nori 2026-11-29）。お金の話は書かない・署名は塩田
+assert.equal(receipts.length,1); assert.equal(receipts[0][0],'booking+pet@example.test');
+assert.match(receipts[0][1],/公式サイトの内容のご確認を受け付けました/);
+assert.match(receipts[0][2],/確認のうえ、あらためてご連絡申し上げます。[^]*破棄していただけますと幸いです。\n\n今後ともどうぞよろしくお願い申し上げます。\n\nペットタクシー予約窓口\npettaxi\.yoyaku@gmail\.com/); assert.doesNotMatch(receipts[0][2],/塩田/);
+assert.doesNotMatch(receipts[0][2],/手数料|費用|％|%|割引/);
 assert.equal(JSON.parse(rows[0][6]).terms.version, ctx.PTERMS_VER.hash);
 assert.equal(JSON.parse(rows[0][6]).terms.at, rows[0][0].toISOString());
 assert.equal(JSON.parse(rows[0][6]).terms.surface, 'pconf-application');

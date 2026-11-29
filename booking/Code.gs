@@ -3118,6 +3118,23 @@ function pconfAnswers_(c, q) {
   }); });
   return { obj: out, text: lines.join('\n') };
 }
+// 申し込み・確認を受け付けたら、その場で会社に受付のメールを送る（Nori 2026-11-29「提携の申し込み来たらひとまずの自動返信してる？」）。
+// 送り先は、新しい申し込みは最初の画面のメール、お誘いした会社は「予約依頼の通知を受け取るメール」。お金の話は書かない。
+function pconfReceipt_(to, coName, name, isNew) {
+  if (!to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return false;
+  var what = isNew ? '提携のお申し込み' : '公式サイトの内容のご確認';
+  return mail_(to, '【' + CONFIG.SERVICE_NAME + '】' + what + 'を受け付けました',
+    coName + '\nご担当 ' + name + ' 様\n\n' +
+    'このたびは、' + CONFIG.SERVICE_NAME + 'へ' + what + 'をいただき、誠にありがとうございます。\n' +
+    'お送りいただいた内容を、確かに受け付けいたしました。\n\n' +
+    'これより、いただいた内容を確認のうえ、あらためてご連絡申し上げます。\n' +
+    '確認の中で、念のためおうかがいしたい点がございましたら、その際にまとめてお尋ねさせていただきます。お手数をおかけいたしますが、何卒よろしくお願い申し上げます。\n' +
+    'なお、こちらからご連絡を差し上げるまでは、ご依頼のご案内はお控えいたします。\n\n' +
+    'お送りいただいた内容に修正がございましたら、本メールにそのままご返信くださいませ。\n' +
+    '本メールにお心当たりのない場合は、お手数ですが破棄していただけますと幸いです。\n\n' +
+    '今後ともどうぞよろしくお願い申し上げます。\n\n' +
+    CONFIG.SERVICE_NAME + '\n' + CONFIG.FROM_EMAIL + '\n');
+}
 function pconfTermsUrl_() { return CONFIG.SITE_URL.replace(/\/$/, '') + '/partner/terms/'; }
 function pconfTermsReady_() {
   return !!(PTERMS_VER && PTERMS_VER.revised && /^[a-f0-9]{12}$/.test(PTERMS_VER.hash || ''));
@@ -3191,6 +3208,7 @@ function pconfPage_(q, fromPost) {
         sh.getRange(sh.getLastRow(), 1).setNumberFormat('yyyy/MM/dd HH:mm:ss');
       } finally { lock.releaseLock(); }
       log_('提携の確認：' + (id || '新規') + ' ' + coName + ' ' + name);
+      pconfReceipt_(isNew ? email : intakeEmail, coName, name, isNew && !id);
       notifyAdmin_((isNew ? '提携の申し込みが届きました：' : '提携の確認が届きました：') + coName, coName + (id ? '（' + id + '）' : '') + 'から、' + (isNew ? '提携の申し込み' : '公式サイトの内容の確認') + 'が届きました。\nご担当：' + name + '\n' + head + '\n■ 答え\n' + a.text +
         (memo ? '\n\n■ ほかに伝えたいこと\n' + memo : '') + (ex ? '\n\n■ 料金の例\n' + ex : '') + '\n\n記録：予約シートの「' + SHEET_PCONF + '」タブ\n受付を始めるのは、運営者が確かめてからです。');
       return page_('ありがとうございました', '<p>' + esc_(coName) + ' さま、お答えを受け付けました。</p><p>いただいた内容で登録し、料金の計算と、お送りするご依頼の条件をそろえます。わからないところがあれば、メールでおうかがいします。</p>');
@@ -3224,7 +3242,7 @@ function pconfPage_(q, fromPost) {
   html += '<label>ほかに伝えたいこと（あれば）<textarea name="memo" maxlength="2000">' + esc_(q.memo || '') + '</textarea></label>' +
     '<label id="e_name">ご担当のお名前（必須）<input name="name" required maxlength="60" value="' + esc_(q.name || '') + '"></label>' +
     (!isNew ? '<label id="e_intake">予約依頼の通知を受け取るメールアドレス（必須）<input name="intake_email" type="email" autocomplete="email" required maxlength="120" value="' + esc_(String(q.intake_email || '').slice(0, 120)) + '"></label>' +
-      '<p class="note">予約受付を始める場合の通知先を確認するために使います。このフォームを送っても、通知先の設定は変わらず、このアドレスにメールは送られません。</p>' +
+      '<p class="note">このアドレスに、受付のメールをお送りします。ご依頼の通知先は、運営者が確かめてから設定します。</p>' +
       (fieldErrors.intake_email ? '<p role="alert">' + esc_(fieldErrors.intake_email) + '</p>' : '') :
       (fieldErrors.intake_email ? '<p role="alert" id="e_intake">' + esc_(fieldErrors.intake_email) + ' 最初の画面で連絡先をご確認ください。</p>' : '')) +
     (c.auto ? (fieldErrors.details_reviewed ? '<p role="alert" id="e_reviewed">' + esc_(fieldErrors.details_reviewed) + '</p>' : '') +
@@ -4847,10 +4865,22 @@ function facSig_(r) { return Utilities.base64EncodeWebSafe(Utilities.computeDige
 function facName_(x) { return placeNorm_(x).replace(/株式会社|有限会社|合同会社|一般社団法人|\(株\)|㈱|㈲/g, ''); }
 function facAddrNorm_(x) { return rojinAddr_(String(x || '').normalize('NFKC').replace(/^日本[、,\s]*/, '').replace(/\s+/g, '|')).replace(/大字|字/g, ''); } // 空白は区切りとして残す（番地と建物の数字がつながらないように）
 // 名前：地図の名前とデータの名前（または地図での名前 rn）の片方がもう片方をふくむ（短すぎる名前どうしは同じときだけ）
-function facNameKeys_(x) { // 名前の比べ方：そのまま／かっこの中・店や営業所の終わり・会社の種類を外し、ひらがなをカタカナにそろえたもの
-  var a = facName_(x || ''), b = String(x || '').normalize('NFKC').replace(/[（(【\[][^）)】\]]*[）)】\]]/g, '').replace(/[|｜/].*$/, '');
-  b = facName_(b).replace(/(本店|支店|営業所|店)$/, '').replace(/[ぁ-ゖ]/g, function(c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); });
-  return [a, b].filter(function(v, i, l) { return v && l.indexOf(v) === i; });
+// 分野ごとのよくある言葉（「ペット火葬」「訪問」など）。名前の芯（core）を比べるときだけ外す（カタカナにそろえたあとの形）
+var FAC_GENERIC = {
+  sougi: /訪問|出張|移動|ペット|動物|火葬|葬儀|葬祭|霊園|納骨堂|セレモニー|花葬|斎場|供養|永代|お葬式|葬式/g,
+  trainer: /ドッグスクール|ドッグトレーニング|ドッグトレーナー|シツケ方?教室|犬ノシツケ|シツケ|訓練所|訓練|出張|訪問/g,
+  hotel: /ペットホテル|ドッグホテル|キャットホテル|ペット|ホテル/g,
+  trim: /トリミングサロン|トリミング|ドッグサロン|ペットサロン|グルーミング|サロン|出張|訪問/g,
+  sitter: /ペットシッター|シッター|ペット|出張|訪問/g,
+  dogrun: /ドッグラン/g
+};
+function facKata_(x) { return String(x).replace(/[ぁ-ゖ]/g, function(c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }); }
+function facNameKeys_(x, k) { // 名前の比べ方：そのまま／かっこの中・店や営業所の終わり・会社の種類・句読点を外し、ひらがなをカタカナにそろえたもの／分野のよくある言葉も外した芯
+  var a = facName_(x || '').replace(/[。、．，!！?？]/g, ''), b = String(x || '').normalize('NFKC').replace(/[（(【\[][^）)】\]]*[）)】\]]/g, '').replace(/[|｜/].*$/, '');
+  b = facKata_(facName_(b).replace(/[。、．，!！?？]/g, '').replace(/(本店|支店|営業所|店)$/, ''));
+  var out = [a, b];
+  if (k && FAC_GENERIC[k]) { var c = b.replace(FAC_GENERIC[k], ''); if (c.length >= 3) out.push(c); }
+  return out.filter(function(v, i, l) { return v && l.indexOf(v) === i; });
 }
 function facLcs_(a, b) { // いちばん長い共通の文字の並び（短い名前どうしなので素直に数える）
   var best = 0;
@@ -4859,16 +4889,26 @@ function facLcs_(a, b) { // いちばん長い共通の文字の並び（短い�
 }
 // loose：番地まで合う場所だけに使う。短い名前（3文字）のふくみ、共通の並びが4文字以上かつ短い方の6割以上でも合うとする（「ペットメモリアル デイジー」と「デイジー ペット葬儀」など）
 function facNameOk_(r, disp, loose) {
-  var ds = facNameKeys_(disp);
+  var ds = facNameKeys_(disp, r.k);
   if (!ds.length) return false;
   return [r.n, r.rn].filter(String).some(function(w) {
-    return facNameKeys_(w).some(function(n) { return ds.some(function(d) {
+    return facNameKeys_(w, r.k).some(function(n) { return ds.some(function(d) {
       if (n === d) return true;
       var m = Math.min(n.length, d.length);
       if (m >= (loose ? 3 : 4) && (d.indexOf(n) >= 0 || n.indexOf(d) >= 0)) return true;
       return !!loose && m >= 4 && facLcs_(n, d) >= Math.max(4, Math.ceil(m * 0.6));
-    }); });
+    }); }) || facTokOk_(w, disp, r.k);
   });
+}
+// 名前を空白・かっこ・「｜」で区切った言葉の組で比べる：こちらの言葉（分野のよくある言葉だけのものは除く）が2つ以上あり、全部が地図の名前にある
+// （「北陸ペット葬儀社 魚津営業所」と「ペット火葬 魚津営業所【北陸ペット葬儀社】」）
+function facToks_(x, k) {
+  return String(x || '').normalize('NFKC').split(/[\s　（）()【】\[\]「」『』|｜/・,、]+/).map(function(t) { return facKata_(facName_(t)); })
+    .filter(function(t) { return t.length >= 2 && (!k || !FAC_GENERIC[k] || t.replace(FAC_GENERIC[k], '').length >= 2); });
+}
+function facTokOk_(w, disp, k) {
+  var a = facToks_(w, k), b = facToks_(disp, k);
+  return a.length >= 2 && a.every(function(t) { return b.indexOf(t) >= 0; });
 }
 // 住所：番地まで分かるときは、地図の住所が番地までふくむこと（1327-2 に対する 1327-20・11327-2 は別の住所）。分からないときは都道府県と市区町村
 function facAddrOk_(r, addr) {
@@ -4912,16 +4952,22 @@ function facReason_(r, places) {
   if (!named.length) return {pid:null, code:'name'};
   if (!ok.length) return {pid:null, code:'addr'};
   if (ok.length > 1) { // 名前がまったく同じ候補が1つだけなら、それを選ぶ（「城東動物霊園」と「城東動物霊園 別館」など）
-    var keys = facNameKeys_(r.n).concat(r.rn ? facNameKeys_(r.rn) : []);
-    var exact = ok.filter(function(x) { return facNameKeys_(nm(x)).some(function(k) { return keys.indexOf(k) >= 0; }); });
+    var keys = facNameKeys_(r.n, r.k).concat(r.rn ? facNameKeys_(r.rn, r.k) : []);
+    var exact = ok.filter(function(x) { return facNameKeys_(nm(x), r.k).slice(0, 2).some(function(k) { return keys.indexOf(k) >= 0; }); });
     if (exact.length === 1) return {pid:exact[0].id, code:r.a ? 'ok_chome' : 'ok_city'};
+    // 同じ住所に同じ施設が2つ登録されている（地図の重なり）：名前がいちばん近い1つ（共通の並びの割合）がほかより近ければそれ
+    if (ok.every(function(x) { return facAddrNorm_(x.formattedAddress) === facAddrNorm_(ok[0].formattedAddress); })) {
+      var me = facNameKeys_(r.n, r.k)[1] || facName_(r.n), sc = ok.map(function(x) { var d = facNameKeys_(nm(x), r.k)[1] || facName_(nm(x)); return facLcs_(me, d) / Math.max(me.length, d.length); });
+      var top = Math.max.apply(null, sc), at = sc.indexOf(top);
+      if (sc.filter(function(v) { return v === top; }).length === 1) return {pid:ok[at].id, code:r.a ? 'ok_chome' : 'ok_city'};
+    }
     return {pid:null, code:'multi'}; // 番地が分からない・地図が丁目まで：名前も合う候補が1件だけのときだけ
   }
   return {pid:ok[0].id, code:r.a ? 'ok_chome' : 'ok_city'};
 }
 function facSearch_(id, t, apiKey, props) {
   var ym = Utilities.formatDate(new Date(), TZ, 'yyyyMM'), key = 'REVIEW_SEARCH_COUNT_' + ym, used = Number(props.getProperty(key)) || 0;
-  var audit = Number(props.getProperty('FAC_AUDIT_COUNT_' + ym)) || 0; // 全件の照合（facAuditTick）と合わせて、無料の月5,000回を超えない（4,900で止める）
+  var audit = 0; try { audit = facAuditUsed_(props, ym); } catch (e) {} // 全件の照合（facAuditTick）と合わせて、無料の月5,000回を超えない（4,900で止める）
   if (used >= CONFIG.REVIEW_SEARCH_MONTHLY_LIMIT || used + audit >= 4900) { log_('口コミ：場所をさがす月の上限 ' + id); return null; }
   props.setProperty(key, String(used + 1));
   var res = UrlFetchApp.fetch('https://places.googleapis.com/v1/places:searchText', {method:'post', contentType:'application/json', muteHttpExceptions:true,
@@ -4949,7 +4995,7 @@ function facPlaceId_(id, t, apiKey, props) { // 覚えている場所のID（デ
 // 上限に来たら止まり、次の月の1日から続きをする。全部終わったらトリガーを消す。
 // 始め方：Apps Script で facAuditStart を1回実行（10分ごとに facAuditTick が動く）。結果：/exec?kind=fac_audit（件数）、&rows=1&from=0（id・結果・場所ID）
 var FAC_AUDIT_SHEET = '口コミの照合';
-var FAC_RULE = 'r3'; // 照合のルールを変えたら上げる：合わなかった施設（ok 以外）だけ、もう一度さがす
+var FAC_RULE = 'r4'; // 照合のルールを変えたら上げる：合わなかった施設（ok 以外）だけ、もう一度さがす
 var FAC_AUDIT_ORDER = ['sougi', 'trainer', 'sitter', 'trim', 'hotel', 'hospital', 'dogrun']; // 力を入れる順（AGENTS.md：葬儀 → しつけ → 老犬ホーム → シッター → トリミング）
 function facAuditStart() {
   ensureSheet_(SpreadsheetApp.getActive(), FAC_AUDIT_SHEET, ['施設のID', '分野', '結果', '場所のID', '照合データの署名', '日時', 'ルール']);
@@ -4987,13 +5033,29 @@ function facAuditGet_(id) { // 押したとき：照合のタブで決まった�
   try { m = JSON.parse(txt || '{}')[id]; } catch (e) { m = null; }
   return m ? {pid:m[0], sig:m[1]} : null;
 }
+// 月の検索の回数（照合の分）：うまく返事があった検索だけ数える（429＝混みあいで断られた検索は数えない・お金もかからない）。
+// FAC_AUDIT_N_：2026-11-29 に 429 を数えてしまい上限に届いた FAC_AUDIT_COUNT_ の代わり。はじめはタブの今月の行の数から始める
+function facAuditUsed_(props, ym) {
+  var k = 'FAC_AUDIT_N_' + ym, v = props.getProperty(k);
+  if (v === null || v === undefined) {
+    var sh = sheet_(FAC_AUDIT_SHEET), n = 0;
+    if (sh && sh.getLastRow() > 1) sh.getRange(2, 6, sh.getLastRow() - 1, 1).getValues().forEach(function(x) { if (x[0] && Utilities.formatDate(new Date(x[0]), TZ, 'yyyyMM') === ym) n++; });
+    props.setProperty(k, String(n)); v = n;
+  }
+  return Number(v) || 0;
+}
+var FAC_AUDIT_BATCH = 5, FAC_AUDIT_GAP_MS = 3000; // 1分に100回ほどまで（地図の検索の1分の上限より十分少なく）
 function facAuditTick() {
   var lock = LockService.getScriptLock(); if (!lock.tryLock(1000)) return;
   try {
     var t0 = Date.now(), props = PropertiesService.getScriptProperties(), apiKey = props.getProperty('PLACES_API_KEY');
     if (!apiKey) { log_('口コミの照合：PLACES_API_KEY がない'); return; }
-    var ym = Utilities.formatDate(new Date(), TZ, 'yyyyMM'), akey = 'FAC_AUDIT_COUNT_' + ym;
-    var used = function() { return (Number(props.getProperty(akey)) || 0) + (Number(props.getProperty('REVIEW_SEARCH_COUNT_' + ym)) || 0); };
+    var ym = Utilities.formatDate(new Date(), TZ, 'yyyyMM'), capKey = 'FAC_AUDIT_CAP_' + ym;
+    if (props.getProperty(capKey)) return; // 今月の上限に届いた：来月の1日まで何もしない（ログも増やさない）
+    var pause = Number(props.getProperty('FAC_AUDIT_PAUSE_UNTIL')) || 0;
+    if (Date.now() < pause) return; // 混みあい（429）のあと少し休む
+    var used = function() { return facAuditUsed_(props, ym) + (Number(props.getProperty('REVIEW_SEARCH_COUNT_' + ym)) || 0); };
+    if (CONFIG.FAC_SEARCH_TOTAL - used() <= 0) { props.setProperty(capKey, '1'); log_('口コミの照合：今月の検索の上限（' + CONFIG.FAC_SEARCH_TOTAL + '）。来月の1日から続き'); return; }
     var recs = facAuditAll_(), done = facAuditRows_(), sh = sheet_(FAC_AUDIT_SHEET);
     var todo = Object.keys(recs).filter(function(id) { var d = done[id]; return !(d && d.sig === facSig_(recs[id]) && (/^ok/.test(d.code) || d.rule === FAC_RULE)); });
     todo.sort(function(a, b) { return (FAC_AUDIT_ORDER.indexOf(recs[a].k) - FAC_AUDIT_ORDER.indexOf(recs[b].k)) || (a < b ? -1 : 1); });
@@ -5001,30 +5063,38 @@ function facAuditTick() {
       ScriptApp.getProjectTriggers().forEach(function(t) { if (t.getHandlerFunction() === 'facAuditTick') ScriptApp.deleteTrigger(t); });
       log_('口コミの照合：全部終わり ' + JSON.stringify(facAuditSummary_().codes)); return;
     }
-    var n = 0;
+    var n = 0, busy = 0, nk = 'FAC_AUDIT_N_' + ym;
     while (todo.length && Date.now() - t0 < 270000) {
       var room = CONFIG.FAC_SEARCH_TOTAL - used();
-      if (room <= 0) { log_('口コミの照合：今月の検索の上限（' + CONFIG.FAC_SEARCH_TOTAL + '）。来月の1日から続き。のこり ' + todo.length); break; }
-      var batch = todo.splice(0, Math.min(10, room));
+      if (room <= 0) { props.setProperty(capKey, '1'); log_('口コミの照合：今月の検索の上限（' + CONFIG.FAC_SEARCH_TOTAL + '）。来月の1日から続き。のこり ' + todo.length); break; }
+      var batch = todo.slice(0, Math.min(FAC_AUDIT_BATCH, room));
       var res = UrlFetchApp.fetchAll(batch.map(function(id) { var r = recs[id];
         return {url:'https://places.googleapis.com/v1/places:searchText', method:'post', contentType:'application/json', muteHttpExceptions:true,
           headers:{'X-Goog-Api-Key':apiKey, 'X-Goog-FieldMask':'places.id,places.displayName,places.formattedAddress'},
           payload:JSON.stringify({textQuery:r.n + ' ' + (r.a || r.p + r.c), languageCode:'ja', regionCode:'JP', pageSize:10})}; }));
-      props.setProperty(akey, String((Number(props.getProperty(akey)) || 0) + batch.length));
-      var now = new Date(), add = [];
+      var now = new Date(), add = [], answered = 0, limited = 0;
       batch.forEach(function(id, i) {
-        var r = recs[id], code = 'err', pid = '';
-        if (res[i].getResponseCode() === 200) {
+        var r = recs[id], code = 'err', pid = '', st = res[i].getResponseCode();
+        if (st !== 200) { limited++; if (st !== 429) log_('口コミの照合：検索の失敗 ' + id + ' ' + st); return; } // 混みあい（429）・失敗：数えない・書かない・あとでもう一度
+        answered++;
+        {
           var ps = (JSON.parse(res[i].getContentText()) || {}).places, x = facReason_(r, ps); code = x.code; pid = x.pid || '';
           if (!pid) log_('口コミの照合：' + code + ' ' + id + ' ' + r.n + '（' + (r.a || r.p + r.c) + '） 候補：' + (ps || []).slice(0, 3).map(function(c) { return ((c.displayName || {}).text || '') + '（' + (c.formattedAddress || '') + '）'; }).join('／')); // 直すための手がかり（ログだけ。タブには書かない）
         }
-        else log_('口コミの照合：検索の失敗 ' + id + ' ' + res[i].getResponseCode());
-        if (code === 'err') return; // 一時的な失敗は書かない（次にもう一度）
         var row = [id, r.k, code, pid, facSig_(r), now, FAC_RULE], d = done[id];
         if (d) sh.getRange(d.row, 1, 1, 7).setValues([row]); else add.push(row);
       });
+      props.setProperty(nk, String(facAuditUsed_(props, ym) + answered));
       if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, 7).setValues(add);
-      n += batch.length;
+      n += answered;
+      todo = todo.filter(function(id, i) { return i >= batch.length || res[i].getResponseCode() !== 200; }); // 断られた施設は残す
+      if (limited) {
+        busy++;
+        if (busy >= 2) { props.setProperty('FAC_AUDIT_PAUSE_UNTIL', String(Date.now() + 15 * 60000)); log_('口コミの照合：混みあい（429）・失敗が続くので15分休む'); break; }
+        Utilities.sleep(20000); continue;
+      }
+      busy = 0;
+      Utilities.sleep(FAC_AUDIT_GAP_MS);
     }
     try { var c = CacheService.getScriptCache(); for (var i = 0; i < 32; i++) c.remove('FAC_AU_' + i); } catch (e) {}
     log_('口コミの照合：' + n + '件 のこり ' + todo.length);

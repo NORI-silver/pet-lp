@@ -50,7 +50,7 @@ const ctx={LABEL:{late:'19時以降も',open:'いま受付中'},NEEDL:{night:'�
 vm.createContext(ctx);vm.runInContext(body,ctx);
 const text=ctx.card({n:'病院',u:'https://example.org',y:['night','late']},['open']);
 assert.equal((text.match(/19時以降も/g)||[]).length,1);
-assert.match(text,/class="u">いま受付中は不明/);
+assert.doesNotMatch(text,/不明/); // 書いていない条件は札にしない（Nori 2026-11-29）
 });
 
 test('regional navigation is independent of prefecture data on individual cards',()=>{

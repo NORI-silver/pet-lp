@@ -579,6 +579,7 @@ def build_card(card, conf, fit_by_name):
     body += keep
     # 下のボタンの列：写真（押したとき reviews.js が入れる）・口コミ・タクシーの料金・くわしいページ・そのほか（文は短く、アイコンつき）
     acts = []
+    info_a = None
     for x in tail:
         if 'class="emg-taxi"' in x:
             hm = re.search(r'href="([^"]*)"', x); hf = hm.group(1) if hm else ""
@@ -586,13 +587,17 @@ def build_card(card, conf, fit_by_name):
             if hf.startswith("/?") or "#form" in hf:
                 acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="{hf}" aria-label="{html.escape(full)}">ペットタクシーの料金</a>')
             else:
-                acts.append(f'<a class="emg-taxi fc-a fc-a-info" href="{hf}" aria-label="{html.escape(full)}">くわしく</a>')
+                info_a = (hf, full)  # 「くわしく」の案内リンク。そのほかの箱があるときは箱の中に入れる（Nori 2026-11-29「くわしくにまとめたら」）
         else: acts.append(x)
     if meta and conf["key"] in ("hotel", "rojin", "sougi", "hospital") and meta.get("visit", "public") == "public" and not any("emg-taxi" in x for x in tail):  # 行き先までのタクシー料金（Nori 2026-11-26）
         from urllib.parse import quote as _uq
         _to = meta.get("addr") or ((meta.get("pref") or "") + (meta.get("city") or "") + name)
         acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="/?to={_uq_compact(_to[:80])}#form" aria-label="{html.escape(name)}のタクシー料金">ペットタクシーの料金</a>')
-    if more: acts.append('<details class="fc-more"><summary class="fc-a fc-a-more">そのほか</summary><div class="fc-more-b">' + "".join(more) + "</div></details>")
+    if info_a and more:  # 箱があるときは、くわしいページへのリンクを箱の最後に入れて、ボタンを1つにする
+        more = more + [f'<a class="emg-taxi fc-a-info" href="{info_a[0]}" aria-label="{html.escape(info_a[1])}">専用ページを見る →</a>']
+    elif info_a:
+        acts.append(f'<a class="emg-taxi fc-a fc-a-info" href="{info_a[0]}" aria-label="{html.escape(info_a[1])}">くわしく</a>')
+    if more: acts.append('<details class="fc-more"><summary class="fc-a fc-a-more">くわしく</summary><div class="fc-more-b">' + "".join(more) + "</div></details>")
     if acts: body.append('<div class="fc-acts">' + "".join(acts) + "</div>")
     return ot + ph + '<div class="fc-body">' + "".join(body) + "</div></div>"
 
@@ -752,7 +757,7 @@ def _star_pad(h):
 _EST_BASE = 52 * 1024
 _EST_ROJIN_NATIONAL = 54528  # 老犬ホームの全国のページだけ：県ごと3件の見積もりが料金の項目を足すと53,608になり、52*1024（53,248）を360バイト超えて2件に落ちるため。実際の上限（61,440・cardpolicy 60,800）は変えない。2026-11-28 さらに4施設（R027・R036・R142・R122）の料金の項目を足すと3件の見積もりが53,865になり、前の上限53,760を105バイト超えて2件に落ち20施設が消えるため、54,016（53,248+768）にした。出来上がりの全国のページは gzip 60,659（実際の上限60,800の内） 2026-11-28 #926 が全国のページに集計の箱（stats_html）を足し、見積もりが54,016を超えて県ごと2件に落ち20施設が消えるため、54,528（54,016+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。出来上がりの全国のページは gzip 60,233、data-fid 115のまま
 _EST_LIMIT = _EST_BASE
-_ROJIN_NATIONAL_KEEP = ("R068", "R070", "R138", "R037")  # 2026-11-29 公式サイトで確かめた8施設を足したとき、県ごとの3件の枠から押し出された3件（R068・R070・R138。足す前に全国のページに出ていた）と、同じ福岡県の枠にいるR037。tests/rojin-national-baseline.test.cjs が全国のページから消えた施設を検出する
+_ROJIN_NATIONAL_KEEP = ("R068", "R070", "R138", "R037", "R072", "R011", "R043", "R019", "R027", "R001", "R057", "R026", "R018", "R025")  # 2026-11-29 老犬ホームの写真を9施設足したとき押し出された10件（R072・R011・R043・R019・R027・R001・R057・R026・R018・R025）も固定。 2026-11-29 公式サイトで確かめた8施設を足したとき、県ごとの3件の枠から押し出された3件（R068・R070・R138。足す前に全国のページに出ていた）と、同じ福岡県の枠にいるR037。tests/rojin-national-baseline.test.cjs が全国のページから消えた施設を検出する
 _SOUGI_NATIONAL_KEEP = ("S0b9ae7", "S0d9e61", "S117e63", "S11d757", "S1b8c6d", "S1f8f5f", "S2a5368", "S2de21d", "S3f334a", "S41c14a", "S5222d0", "S546706", "S57a0db", "S611d1d", "S6940fc", "S6f6b42", "S70883b", "S7755d5", "S7c8f28", "S822672", "S8cafa0", "S932ef2", "S971a58", "Sa4611d", "Sb4f878", "Sbcaec6", "Scce51a", "Sd0edb1", "Sda5bf8", "Sf259f2", "Sf73179", "Sfb3759", "Sfff2f8")  # 2026-11-28 に全国のページに出ていた施設（tests/sougi-national-baseline.test.cjs）。取り込みで施設が増えても県ごとの枠から押し出さない
 
 def _too_big(h):
@@ -790,7 +795,7 @@ def _trim(h, keep, retained=()):
     out.append(h[i:])
     return "".join(out)
 
-_MORE = re.compile(r'<details class="fc-more"><summary class="fc-a fc-a-more">そのほか</summary><div class="fc-more-b">(.*?)</div></details>', re.S)
+_MORE = re.compile(r'<details class="fc-more"><summary class="fc-a fc-a-more">くわしく</summary><div class="fc-more-b">(.*?)</div></details>', re.S)
 
 def _lazy(h, url):
     """施設の多い県のページ（東京など）で重さの上限を超えるときは、カードの「そのほか」の中身だけを同じフォルダの more.json に分け、
@@ -803,7 +808,7 @@ def _lazy(h, url):
         if fid in store: continue
         store[fid] = m.group(1)
         out.append(h[i:m.start()])
-        out.append(f'<details class="fc-more" data-more="{url}more.json" data-mid="{html.escape(fid)}"><summary class="fc-a fc-a-more">そのほか</summary><div class="fc-more-b">読みこんでいます…</div></details>')
+        out.append(f'<details class="fc-more" data-more="{url}more.json" data-mid="{html.escape(fid)}"><summary class="fc-a fc-a-more">くわしく</summary><div class="fc-more-b">読みこんでいます…</div></details>')
         i = m.end()
     out.append(h[i:])
     if not store: return h, {}

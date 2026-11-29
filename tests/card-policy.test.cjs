@@ -14,14 +14,16 @@ for (const top of ['rojin-home', 'pet-hotel', 'pet-sitter']) {
       assert(!/<details class="pc-d" open/.test(b), id + ': 「詳しく見る」は閉じたまま');
       assert(!/fc-a-star|google\.com\/maps|emg-score/.test(b), id + ': 外部の口コミリンク・押して読み込む口コミは置かない');
       assert(/class="pc-n" href="https?:[^"]+"/.test(b) && />公式サイト ↗</.test(b), id + ': 公式サイトのボタン');
-      assert(/class="l" href="\/(\?to=[^"#]+)?#form"/.test(b), id + ': ペットタクシーの料金のリンク（行き先は公開の住所のときだけ）');
-      if (top === 'pet-sitter') assert(/class="l" href="\/#form"/.test(b), id + ': 出張型シッターのタクシー料金リンクは行き先なし');
-      assert((b.match(/<li class="[a-z]+"><b>/g) || []).length === 5, id + ': 判断の項目は5つ');
+      // ペットタクシーの料金のリンクは行き先があるときだけ。行き先のない料金ページにはつながない（Nori 2026-11-29）
+      assert(!/class="l" href="\/#form"/.test(b), id + ': 行き先のないタクシー料金リンクは出さない');
+      if (top === 'pet-sitter') assert(!/href="\/\?to=/.test(b), id + ': 出張型シッターにはタクシー料金リンクを出さない');
+      assert(!/未確認/.test(b.split('pc-d')[0]), id + ': 未確認の項目は出さない');
+      const nli = (b.match(/<li class="[a-z]+"><b>/g) || []).length; assert(nli <= 5, id + ': 判断の項目は5つまで（書いていない項目は出さない）');
       if (!/県のページで詳しく見る/.test(b) && /pc-d/.test(b)) assert(/<summary>詳しく見る<\/summary>/.test(b), id + ': 詳しく見る');
       assert(!/不可<\/span>/.test(b.split('pc-f')[1] || '') || true);
       if (top === 'pet-hotel') {
         const price = (b.match(/<b>料金<\/b><span>(.*?)<\/span>/) || [])[1] || '';
-        if (/^(時間外|延長|追加)/.test(price)) assert(false, id + ': 時間外・延長だけの料金を基本料金として出さない');
+        if (/^(時間外|延長|追加)/.test(price) && !/^(延長・)?追加料金など：/.test(price)) assert(false, id + ': 時間外・延長だけの料金を基本料金として出さない');
         if (/1泊の基本料金：未確認／追加料金/.test(price)) assert(/追加料金（公式の記載）：/.test(price), id + ': 追加料金の表示');
       }
     }
@@ -31,7 +33,7 @@ for (const top of ['rojin-home', 'pet-hotel', 'pet-sitter']) {
 {
   const fs = require("fs");
   const ak = fs.readFileSync("pet-sitter/akita/index.html", "utf8"), i = ak.indexOf('data-fid="S249"');
-  if (i >= 0) { const b = ak.slice(i, i + 6000); assert(/基本料金：未確認/.test(b) && /出典：/.test(b), "S249: 延長料金だけを料金に出さない・出典を出す"); }
+  if (i >= 0) { const b = ak.slice(i, i + 6000); assert(!/<b>料金<\/b><span>延長(?!・追加料金など：)/.test(b) && !/未確認/.test(b.split('pc-d')[0]) && /出典：/.test(b), "S249: 延長料金だけを料金に出さない・出典を出す"); }
   const ai = fs.readFileSync("pet-hotel/aichi/index.html", "utf8");
   assert(!/（・）/.test(ai), "登録番号に空の（・）を出さない");
   if (/第031132号/.test(ai)) assert(/第031132号[^<]{0,12}有効期限：2027-02-23/.test(ai), "登録番号の有効期限を残す");
@@ -40,7 +42,7 @@ for (const top of ['rojin-home', 'pet-hotel', 'pet-sitter']) {
   const fs = require("fs");
   for (const [pg, fid] of [["pet-sitter/mie/index.html", "Sk9e4c92"], ["pet-sitter/gunma/index.html", "S240"]]) {
     const t = fs.readFileSync(pg, "utf8"), i = t.indexOf('data-fid="' + fid + '"');
-    if (i >= 0) { const b = t.slice(i, i + 7000); assert(/基本料金：未確認/.test(b), fid + ": 上乗せ・別の料金だけを料金に出さない"); }
+    if (i >= 0) { const b = t.slice(i, i + 7000); assert(!/基本料金：未確認/.test(b), fid + ": 「基本料金：未確認」は出さない"); }
   }
 }
 // 「料金」の行に、金額のあとに追加・アップ・増し・プラスが続くだけの文（上乗せの額）を基本料金として出さない（3カテゴリ共通）
@@ -54,7 +56,7 @@ for (const top of ['rojin-home', 'pet-hotel', 'pet-sitter']) {
     const t = fs.readFileSync(f, "utf8");
     for (const m of t.matchAll(/<li class="yen"><b>[^<]*<\/b><span>([^<]*)<\/span>/g)) {
       n++;
-      if (/^(1泊の)?基本(料金|の月額)：未確認/.test(m[1])) continue;
+      if (/^((延長|入所金)・)?追加料金など：/.test(m[1])) continue;  // 上乗せの額だと書いて出している（基本料金としては出していない）
       const a = /[0-9,，０-９]+円/.exec(m[1]);  // いちばん最初の金額が上乗せの額なら、基本料金として出していない
       assert(!(a && /^(追加|アップ|増し|プラス|UP)(?![^0-9０-９]{0,6}[0-9０-９])/.test(m[1].slice(a.index + a[0].length))), f + ": 上乗せの額を料金に出さない: " + m[1].slice(0, 40));
     }
