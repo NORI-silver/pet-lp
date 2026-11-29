@@ -5083,7 +5083,8 @@ function selectionScores_(ids, demoId) {
 // 規約により、書いた人（名前・アイコン・プロフィールへのリンク）と、口コミそれぞれの元のページへのリンクを一緒に返す。保存はしない
 function selectionReviews_(partnerId, demoId) {
   var rt = reviewTarget_(partnerId);
-  if (!rt || isAnon_(partnerId, demoId)) return {ok:false,error:'unknown'};
+  // 施設カード（名前と住所で照らし合わせる fac）はタクシー会社ではないので、名前を伏せる門（isAnon_：全社準備中のタクシー会社用）を通さない（2026-11-29、星が出なかった）
+  if (!rt || (!rt.fac && isAnon_(partnerId, demoId))) return {ok:false,error:'unknown'};
   try {
     // 月の取り寄せの上限に達しているときは、ページに「来月から」と出せるよう limit を返す（2026-11-17、12/1 まで上限のため）
     var ym = Utilities.formatDate(new Date(), TZ, 'yyyyMM');
@@ -5106,7 +5107,7 @@ function selectionReviews_(partnerId, demoId) {
 // 写真の住所（photoUri）はキーを含まない一時的な住所。月の回数は口コミとは別に数える（PHOTO_MONTHLY_LIMIT）
 function facilityPhotos_(partnerId, demoId) {
   var t = reviewTarget_(partnerId);
-  if (!t || isAnon_(partnerId, demoId)) return {ok:false,error:'unknown'};
+  if (!t || (!t.fac && isAnon_(partnerId, demoId))) return {ok:false,error:'unknown'}; // 施設カードは isAnon_ を通さない（selectionReviews_ と同じ）
   if (t.expect) return {ok:true, photos:[]}; // 老犬・老猫ホームは地図の写真を出さない（住所の照合は口コミの取り寄せのときだけ）
   var props = PropertiesService.getScriptProperties(), apiKey = props.getProperty('PLACES_API_KEY');
   if (!apiKey) return {ok:false,error:'photos_unavailable'};
@@ -5140,7 +5141,7 @@ function facilityPhotos_(partnerId, demoId) {
 // 緊急タブの搬送の会社・病院の星と件数（ids はカンマ区切り。画面に出てきたところだけ、1回に12件まで）。点数は保存せず毎回取り寄せる
 function emgScores_(ids) {
   var out = {}, unknown = [];
-  ids.split(',').filter(function(id, i, a) { if (!EMG_REVIEWS[id]) { unknown.push(id); return false; } return a.indexOf(id) === i; }).slice(0, 12).forEach(function(id) {
+  ids.split(',').map(function(x) { return x.trim(); }).filter(String).filter(function(id, i, a) { if (!EMG_REVIEWS[id]) { unknown.push(id); return false; } return a.indexOf(id) === i; }).slice(0, 12).forEach(function(id) {
     var v = selectionReview_({id:id});
     if (v) out[id] = v;
   });
