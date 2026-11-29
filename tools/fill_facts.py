@@ -34,7 +34,7 @@ CTX = {
 NOT_PRICE = {
     "pet-hotel": re.compile(r"カット|シャンプー|トリミング|爪切|パック|フード|食\b|/食|入会|ワクチン|診察|しつけ|トレーニング|レッスン|送迎|タクシー|駐車|交通費|手数料"),
     "pet-sitter": re.compile(r"トリミング|カット|シャンプー|ホテル|宿泊|入会金なし|打合せ|打ち合わせ|登録料|ストレージ|カルテ|入会|年会費|キャンセル|×|合計"),
-    "rojin-home": re.compile(r"トリミング|カット|シャンプー|しつけ"),
+    "rojin-home": re.compile(r"トリミング|カット|シャンプー|しつけ|パンツ|オムツ|おむつ|シーツ|ヘア|お伺い|シッター|マナー"),
 }
 
 RULES = [
@@ -57,7 +57,7 @@ EXTRA = {
         ("交通費・出張費", re.compile(r"交通費|出張費|出張料|出張費用"), re.compile(r"無料|\d+\s*円|[¥￥]\s*\d|km|ｋｍ|キロ|実費|込み"), 1, 70),
     ],
     "rojin-home": [
-        ("見学・面会", re.compile(r"見学|面会"), re.compile(r"可能|できます|受付|予約|随時|曜|\d+\s*[:：時]|自由|いつでも"), 1, 70),
+        ("見学・面会", re.compile(r"^(?!.*(?:フォーム|返金|引き取り|引取)).*(?:見学|面会)"), re.compile(r"可能|できます|受付|予約|随時|曜|\d+\s*[:：時]|自由|いつでも"), 1, 70),
     ],
 }
 SKIP = {"pet-sitter": {"送迎", "対象の動物", "駐車場"}, "rojin-home": {"対象の動物"}}
@@ -86,8 +86,16 @@ JUNK = re.compile(r"[0-9１-９一]\s*[かヶヵケ]?月|支給|限度額|募集
 ODD = re.compile(r"加算|レンタル|会員|更新|OFF|ＯＦＦ|オフ|地区|合計|→|プラス|貸し|以降|日目|目から|継続|特典|時間外|アーリー|レイト|延長|追加|割増|増し|割引|キャンセル")
 
 
+try:  # seo_check.py の BAN（読みこむと点検が動くので、行だけを読む）
+    import ast
+    _BAN = ast.literal_eval(re.search(r"^BAN = (\[.*?\])$", open(os.path.join(HERE, "seo_check.py"), encoding="utf-8").read(), re.M).group(1))
+except Exception:
+    _BAN = []
+BANRX = re.compile("|".join(re.escape(w) for w in _BAN + ["完全予約制", "代理", "手配"]))
+
+
 def ok_line(l, n=200):
-    return 4 <= len(l) <= n and not re.search(r"[:：]\s*$|^[?？]", l) and not QUESTION.search(l) and not PHONE.search(l) and not SEO.search(l)
+    return 4 <= len(l) <= n and not re.search(r"[:：]\s*$|^[?？]", l) and not QUESTION.search(l) and not PHONE.search(l) and not SEO.search(l) and not BANRX.search(l)
 
 
 def prices(cat, lines, page_ok=False):
