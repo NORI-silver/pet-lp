@@ -7751,8 +7751,27 @@
     "tax": "税込",
     "src": "https://pettaxi-osanpo.com/pettaxi",
     "pick": {
-     "yen": 1800,
-     "unknownOver": 20
+     "base": [
+      1800,
+      20
+     ],
+     "tiers": [
+      [
+       21,
+       25,
+       480
+      ],
+      [
+       26,
+       70,
+       330
+      ],
+      [
+       71,
+       null,
+       230
+      ]
+     ]
     },
     "back": {},
     "wait": {
