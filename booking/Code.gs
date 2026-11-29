@@ -2561,7 +2561,7 @@ function pconfIrPublic_(company) {
   var schema = pconfAuto_({ name: company.name, url: 'https://www.i-and-r.com/pettaxi.html', pref: '大阪府' });
   // 車両 https://www.i-and-r.com/car.html ／ 利用規約 https://www.i-and-r.com/gaiyou.html
   const item=k=>schema.sections.flatMap(s=>s.items).find(x=>x.k===k);
-  const p=(k,v,note)=>Object.assign(item(k),{tag:'site',v,...(note?{note}:{})});
+  const p=(k,v,note)=>{ const it=pconfSite_(item(k),v,'site'); if(note) it.note=note; return it; };
   const u=(k,note)=>Object.assign(item(k),{tag:'need',v:undefined,note});
   const c=(k,note)=>Object.assign(item(k),{tag:'chk',v:undefined,note});
   const rows=[[10,3000,5400],[15,3950,7100],[20,4900,8800],[25,5850,10500],[30,6800,12200]];
@@ -2570,9 +2570,9 @@ function pconfIrPublic_(company) {
   u('radius','公式サイトの大阪府内対応先には大阪市・堺・東大阪・高槻・豊中などと関西空港・伊丹空港を記載。地域欄の列挙は距離上限として扱っていません。');
   c('dest','近畿・関東・中部・中国・四国・九州などの掲載あり。遠方地域をお迎えと行き先のどちらに使えるか確認。');
   u('hours','電話受付は年中無休8:00〜22:00。利用規約の会社概要には営業時間8:00〜20:00・24時間活動とあり、送迎できる時間は未確認。');
-  p('animals','犬（大型犬も可）・猫・うさぎ・ハムスター・鳥・爬虫類・熱帯魚');
+  p('animals',['犬','猫','うさぎ・小動物','鳥','爬虫類'],'公式サイト：犬（大型犬も可）・猫・うさぎ・ハムスター・鳥・爬虫類・熱帯魚');
   u('riders','飼い主の付き添い同乗可。上限は公式サイトに記載なし。');
-  u('big1','大型犬と座席で同乗可。30kg以上1頭に大人が何人まで乗れるかは未確認。');
+  u('big_adults','大型犬と座席で同乗可。30kg以上1頭に大人が何人まで乗れるかは未確認。');
   p('cage','なくても乗せられる','ケージが必要なときはお客さまが用意。動物ごとの容器・安全条件があれば追記してください。');
   c('via','走行途中に散歩できるとの記載。別の立ち寄り・経由の可否は未確認。');
   p('luggage','載せられる','積載可能な範囲。ペット用品・スーツケース・ゴルフバッグの掲載あり。大型犬と大きな荷物を同時に載せられる条件は未確認。');
@@ -2585,7 +2585,9 @@ function pconfIrPublic_(company) {
   c('night_how','乗る時刻・割増時間内の走行分・時間帯にかかる全体のどれかと、加算する対象を確認。');
   c('long','100km以上の長距離割引は相談。通常計算と見積もりの境目、30km超の式は未確認。');
   c('other','頭数追加料金なし。駐車料金などの実費、利用者都合の経路変更・待機延長は別途。その他は該当時だけ補足してください。');
-  p('cancel','現金払い（カード・後日請求不可）。前日までのキャンセルは無料、当日は料金の半額。','搬送途中の取消扱いは公開規約に明記なし。');
+  p('cancel','当日だけかかる'+PCONF_D,'前日までは無料。搬送途中の取消扱いは公開規約に明記なし。');
+  item('cancel').mv='当日は料金の半額';
+  p('pay',['現金'],'現金払い（カード・後日請求不可）。');
   p('plate','黒ナンバー（貨物軽自動車の届出）','公式サイトに事業の届出を記載。今回のご依頼で使う車に当てはまらなければ訂正してください。');
   p('insurance',['貨物保険'],'貨物賠償責任保険の掲載あり。運ぶ動物が対象となる条件・範囲は未確認。');
   c('car','後部はフラットまたは座席に変更可能。車種・台数の明記は確認できません。');
@@ -2621,11 +2623,12 @@ function pconfPickType_(q) {
   if (q.whole) return '〇km以上なら、距離のぜんぶ×単価';
   if (q.per != null) return '距離で（〇kmまで無料・定額、その先1kmごと）';
   if (q.yen === 0) return 'かからない';
-  if (q.yen != null || q.places || q.table || q.bands || q.tiers) return 'そのほか（下に書いてください）';
+  if (q.yen != null || q.places || q.table || q.bands || q.tiers || q.base) return 'そのほか（下に書いてください）';
   return '';
 }
 function pconfPickText_(q) {
   if (!q) return '';
+  if (q.base && q.tiers) return pconfRide_(q);   // 距離の段階つき（おさんぽ：20kmまで1,800円、その先は乗車の料金表）
   if (q.whole) return q.km + 'km以上なら、距離のぜんぶ×' + yen_(q.per);
   if (q.per != null) return (q.freeWithin ? q.freeWithin + 'kmまで無料、' : q.km ? q.km + 'kmまで' + yen_(q.yen || 0) + '、' : '') + 'その先1kmごとに' + yen_(q.per) + (q.cap != null ? '（上限' + yen_(q.cap) + '）' : '');
   if (q.yen != null && q.yen > 0) return '定額 ' + yen_(q.yen);
@@ -2639,68 +2642,95 @@ function pconfNightText_(N) {
   if (N.bands) return '時間帯で ' + N.bands.map(function(b) { return b[0] + '〜' + b[1] + '時 ' + yen_(b[2]); }).join('、');
   return span + 'は割増あり';
 }
+// サイトの内容を、選ぶ項目の先頭の選択肢にして先に選んでおく（自由記入をへらす。Nori 2026-11-29「定型フォームも作り直して」→ 選ぶだけで1分）
+function pconfSite_(it, v, tag) {
+  if (v == null || v === '' || (Array.isArray(v) && !v.length)) return it;
+  if (it.type === 'radio' && it.o.indexOf(v) < 0) { v = 'サイトのとおり：' + v; it.o = [v].concat(it.o); }
+  it.v = v; it.tag = tag || 'site';
+  return it;
+}
+var PCONF_D = '（下に書いてください）';
 function pconfAuto_(c) {
-  var F = c.fare || null, S = function(v) { return v ? 'site' : 'need'; };
+  var F = c.fare || null, D = PCONF_D;
   var lim = (c.limits || []).join('・'), pts = (c.points || []).join('・');
   var riders = (lim.match(/同乗は(\d+)人まで/) || [])[1];
   var big = (lim.match(/大型犬(\d+)頭まで/) || [])[1];
   var pickT = F && F.pick ? pconfPickType_(F.pick) : '', backT = F && F.back ? pconfPickType_(F.back) : '';
   var nightT = F && F.night ? pconfNightText_(F.night) : '';
   var item = function(k, l, tag, type, ex) { var o = { k: k, l: l, tag: tag, type: type }; for (var x in ex || {}) o[x] = ex[x]; return o; };
+  var R = function(k, l, o, ex) { return item(k, l, 'need', 'radio', Object.assign({ o: o }, ex || {})); };
+  var K = function(k, l, o, ex) { return item(k, l, 'need', 'check', Object.assign({ o: o }, ex || {})); };
+  var site = pconfSite_;
+  var a = c.animals || {}, an = [];
+  if (a.only) an = ['犬', '猫'];
+  else if (a.all) an = ['犬', '猫', 'うさぎ・小動物', '鳥', '爬虫類'];
+  else if ((a.ok || []).length) an = ['犬', '猫'].concat((a.ok || []).map(function(x) { return { small: 'うさぎ・小動物', bird: '鳥', reptile: '爬虫類' }[x]; }).filter(Boolean));
+  var pays = ['現金', 'カード', 'QRコード決済', '電子マネー', '振込'];
+  var payV = c.pay ? pays.filter(function(p) { return String(c.pay).indexOf(p === '振込' ? '振込' : p) >= 0; }) : [];
+  var hoursT = pconfHours_(c.hours), rk = Number(c.radius_km) || 0;
+  var rides = riders ? (Number(riders) >= 3 ? '3人以上' : riders + '人まで') : '';
   return { name: c.name, site: c.url || '', read: '', auto: true, shop: c.shop || null, sections: [
     { h: '1. どこへ行けるか', items: [
       item('origin', 'お迎えの起点（お店・車庫のある市区町村か最寄り駅。番地は不要です）', 'need', 'text', { ph: '例：横浜市泉区（相鉄線 緑園都市駅）', note: c.pref ? '公式サイトの所在地：' + c.pref + (c.area_text ? '。対応エリア：' + c.area_text : '') : '' }),
-      item('radius', 'お迎えに行ける範囲', c.anywhere ? 'site' : 'need', 'radio', { o: ['起点から〇kmまで（下に書いてください）', '都道府県・市区町村を指定', '依頼ごとに判断', '上限なし'], v: c.anywhere ? '上限なし' : undefined, more: '距離・具体的な地域・判断条件（例：30km）' }),
-      item('dest', '行き先の範囲', c.long ? 'chk' : 'need', 'radio', { o: ['お迎えの都道府県の中だけ', '距離に上限がある（下に書いてください）', '都道府県・市区町村を指定', '依頼ごとに判断', '全国どこへでも'], v: c.long ? '全国どこへでも' : undefined, more: '距離・具体的な地域・判断条件（例：大阪府内と関西空港）' }),
-      item('ng_area', '行けない地域', 'need', 'check', { o: ['沖縄県', '離島'], v: c.ng_prefs && c.ng_prefs.indexOf('沖縄') >= 0 ? ['沖縄県'] : [], more: 'ほかに行けない都道府県があれば' }),
-      item('ng_short', '受けない依頼', 'need', 'check', { o: ['乗る距離が、お迎えに向かう距離より短い依頼', 'お迎えも行き先も、お店の地域の外の依頼'], v: (c.ride_ge_pick ? ['乗る距離が、お迎えに向かう距離より短い依頼'] : []).concat(c.need_prefs ? ['お迎えも行き先も、お店の地域の外の依頼'] : []) })
+      site(R('radius', 'お迎えに行ける範囲（起点から）', ['10kmまで', '20kmまで', '30kmまで', '50kmまで', '100kmまで', '上限なし', '地域を指定' + D], { more: '地域名（例：横浜市・川崎市・町田市）' }),
+        c.anywhere ? '上限なし' : rk ? rk + 'kmまで' : ''),
+      site(R('dest', '行き先の範囲', ['お迎えの都道府県の中だけ', '50kmまで', '100kmまで', '全国どこへでも', '地域を指定' + D], { more: '地域名（例：大阪府内と関西空港）' }), c.long ? '全国どこへでも' : '', 'chk'),
+      site(K('ng_area', '行けない地域（あれば）', ['沖縄県', '離島', 'ほかにもある' + D], { more: '行けない都道府県' }), c.ng_prefs && c.ng_prefs.indexOf('沖縄') >= 0 ? ['沖縄県'] : []),
+      site(K('ng_short', '受けない依頼（あれば）', ['乗る距離が、お迎えに向かう距離より短い依頼', 'お迎えも行き先も、お店の地域の外の依頼']),
+        (c.ride_ge_pick ? ['乗る距離が、お迎えに向かう距離より短い依頼'] : []).concat(c.need_prefs ? ['お迎えも行き先も、お店の地域の外の依頼'] : []))
     ]},
     { h: '2. いつ行けるか', items: [
-      item('hours', '送迎できる曜日・時間帯', S(c.hours), 'text', { v: pconfHours_(c.hours) + ((c.closed || []).length ? '（定休日あり）' : ''), ph: '例：毎日 24時間／月〜土 8時〜20時' }),
-      item('same', '当日の依頼', c.lead_days != null ? 'site' : 'need', 'radio', { o: ['受けない（前日まで）', '空いていれば受ける'], v: c.lead_days === 0 ? '空いていれば受ける' : c.lead_days > 0 ? '受けない（前日まで）' : undefined,
-        more: '当日を受けるときは、何時までの受付か・お迎えの何時間前までか', mv: c.cut != null ? '当日の受付は' + c.cut + '時まで' : '' }),
-      item('prep', '依頼を受けてから出発できるまで', 'need', 'radio', { o: ['30分くらい', '1時間くらい', '2時間くらい', '3時間以上'] }),
-      item('emg', '夜間の救急・緊急の搬送', 'need', 'radio', { o: ['受ける', '受けない'] })
+      site(R('hours', '送迎できる曜日・時間帯', ['毎日 24時間', '毎日 朝〜夜（8時〜20時ごろ）', '平日だけ', 'そのほか' + D], { more: '例：月〜土 9時〜18時' }), hoursT ? hoursT + ((c.closed || []).length ? '（定休日あり）' : '') : ''),
+      site(R('same', '当日の依頼', ['受けない（前日まで）', '空いていれば受ける'], { more: '何時まで受け付けるか（任意）', moreOn: ['空いていれば受ける'], mv: c.cut != null ? '当日の受付は' + c.cut + '時まで' : '' }),
+        c.lead_days === 0 ? '空いていれば受ける' : c.lead_days > 0 ? '受けない（前日まで）' : ''),
+      R('prep', '依頼を受けてから出発できるまで', ['30分くらい', '1時間くらい', '2時間くらい', '3時間以上']),
+      R('emg', '夜間の救急・緊急の搬送', ['受ける', '受けない'])
     ]},
     { h: '3. 何を乗せられるか', items: [
-      item('animals', '乗せられる動物', S(pconfAnimals_(c)), 'text', { v: pconfAnimals_(c), ph: '例：犬・猫・うさぎ・鳥' }),
-      item('maxkg', '乗せられる体重の上限', 'need', 'text', { ph: '例：50kgまで' }),
-      item('riders', '一緒に乗れる飼い主さん', S(riders), 'text', { v: riders ? riders + '人まで' : '', ph: '例：2人まで' }),
-      item('big1', '大型犬（30kg以上）1頭のとき、一緒に乗れる大人', 'need', 'text', { ph: '例：2人／乗せられない' }),
-      item('big2', '大型犬2頭のとき、一緒に乗れる大人', big === '1' ? 'site' : 'need', 'text', { v: big === '1' ? '乗せられない（大型犬1頭まで）' : '', ph: '例：1人／乗せられない' }),
-      item('big3', '大型犬3頭以上のとき、一緒に乗れる大人', 'need', 'text', { ph: '例：乗せられない' }),
-      item('small', '小さい子だけで、いちばん多い頭数のとき、一緒に乗れる大人', 'need', 'text', { ph: '例：4頭で2人' }),
-      item('bigbag', '大型犬と大きな荷物（車いす・カートなど）を一緒に', 'need', 'radio', { o: ['載せられる', '載せられない', '相談して決める'] }),
-      item('cage', 'ケージ', 'need', 'radio', { o: ['なくても乗せられる', 'お客さまのケージが必要', 'ケージの貸し出しあり'], more: '貸し出しのケージの大きさ・体重の上限' }),
-      item('care', '介護が必要な子', /介助|介護/.test(pts) ? 'chk' : 'need', 'radio', { o: ['受けられる', '相談して決める', '受けられない'], v: /介助|介護/.test(pts) ? '受けられる' : undefined, more: 'できること（抱っこ・担架・酸素など）' }),
-      item('petonly', 'ペットだけの送迎（飼い主さんが乗らない）', 'need', 'radio', { o: ['できる', 'できない'] }),
-      item('vaccine', 'ワクチン', 'need', 'radio', { o: ['接種していなくても乗せられる', '接種していれば証明はいらない', '証明が必要'] }),
-      item('via', '途中で寄る', 'need', 'radio', { o: ['できる', 'できない'] }),
-      item('luggage', '大きな荷物', 'need', 'radio', { o: ['載せられる', '少しなら載せられる', '載せられない'] })
+      site(K('animals', '乗せられる動物', ['犬', '猫', 'うさぎ・小動物', '鳥', '爬虫類']), an),
+      R('maxkg', '乗せられる体重の上限（1頭）', ['10kgまで', '20kgまで', '30kgまで', '50kgまで', '上限なし', '車の大きさで決める']),
+      site(R('riders', '一緒に乗れる飼い主さん', ['乗れない', '1人まで', '2人まで', '3人以上']), rides),
+      site(R('bigmax', '大型犬（30kg以上）は何頭まで', ['乗せられない', '1頭まで', '2頭まで', '3頭以上']), big ? (Number(big) >= 3 ? '3頭以上' : big + '頭まで') : ''),
+      R('big_adults', '大型犬がいるとき、一緒に乗れる大人', ['乗れない', '1人まで', '2人まで', '3人以上']),
+      R('bigbag', '大型犬と大きな荷物（車いす・カートなど）を一緒に', ['載せられる', '載せられない', '相談して決める']),
+      R('cage', 'ケージ', ['なくても乗せられる', 'お客さまのケージが必要', 'ケージの貸し出しあり'], { more: '貸し出しのケージの大きさ（任意）', moreOn: ['ケージの貸し出しあり'] }),
+      /介助|介護/.test(pts) ? site(R('care', '介護が必要な子', ['受けられる', '相談して決める', '受けられない']), '受けられる', 'chk') : R('care', '介護が必要な子', ['受けられる', '相談して決める', '受けられない']),
+      R('petonly', 'ペットだけの送迎（飼い主さんが乗らない）', ['できる', 'できない']),
+      R('vaccine', 'ワクチン', ['接種していなくても乗せられる', '接種していれば証明はいらない', '証明が必要']),
+      R('via', '途中で寄る', ['できる', 'できない']),
+      R('luggage', '大きな荷物', ['載せられる', '少しなら載せられる', '載せられない'])
     ]},
     { h: '4. 料金', items: [
-      item('tax', '料金表の金額', F && F.tax ? 'site' : 'need', 'radio', { o: ['税込（消費税なしも含む）', '税別'], v: F && F.tax ? (/税抜|税別/.test(F.tax) && !/税込/.test(F.tax) ? '税別' : '税込（消費税なしも含む）') : undefined }),
-      item('ride', '乗る距離の料金', S(pconfRide_(F)), 'text', { v: pconfRide_(F), ph: '例：5kmまで3,000円、その先1kmごとに200円' }),
-      item('pick', 'お迎えに向かう距離の料金', S(pickT), 'radio', { o: ['かからない', '距離で（〇kmまで無料・定額、その先1kmごと）', '〇km以上なら、距離のぜんぶ×単価', 'そのほか（下に書いてください）'], v: pickT || undefined,
-        more: '金額（例：5kmまで無料、その先1kmごとに100円）', mv: F ? pconfPickText_(F.pick) : '' }),
-      item('pick2', '往復のときのお迎えの料金', 'need', 'radio', { o: ['行きの1回だけ', '行きと帰りで2回', '往復は受けない'], v: F && F.pickOnce ? '行きの1回だけ' : F && F.pickEachLeg ? '行きと帰りで2回' : undefined }),
-      item('back', '送ったあと戻る分の料金', F && F.back ? 'site' : 'need', 'radio', { o: ['かからない', '距離で（〇kmまで無料・定額、その先1kmごと）', '往復のときだけかかる', 'そのほか（下に書いてください）'], v: backT === 'かからない' || (F && F.back && !backT) ? 'かからない' : backT || undefined,
-        more: '金額', mv: F ? pconfPickText_(F.back) : '' }),
-      item('wait', '待ち時間の料金', F && F.wait ? 'site' : 'need', 'text', { v: F && F.wait ? (F.wait.free ? F.wait.free + '分まで無料、' : '') + 'その先' + (F.wait.unit || 10) + '分ごとに' + yen_(F.wait.yen) : '', ph: '例：10分まで無料、その先10分ごとに200円' }),
-      item('night', '夜間・早朝の割増', F && F.night ? 'site' : 'need', 'text', { v: nightT, ph: '例：22時〜5時は2割増し／なし' }),
-      item('night_how', '夜間・早朝の割増のかかり方', F && F.night && F.night.by ? 'chk' : 'need', 'radio', { o: ['乗る時刻がその時間帯のとき', 'その時間帯に走った分だけ', '少しでもかかれば、ぜんぶ'], v: F && F.night ? (F.night.by === 'start' ? '乗る時刻がその時間帯のとき' : F.night.by === 'driven' ? 'その時間帯に走った分だけ' : undefined) : undefined }),
-      item('toll', '高速料金（実費）をいただく区間', 'need', 'check', { o: ['乗せている区間', 'お迎えに向かう分', '戻る分', '料金に含んでいる', '有料道路は使わない', '個別見積もり'] }),
-      item('long', '長い距離', c.long ? 'chk' : 'need', 'radio', { o: ['同じ料金表で計算', '〇kmを超えるとお見積もり（下に書いてください）'], v: c.long ? '同じ料金表で計算' : undefined, more: '何kmを超えるとお見積もりか' }),
-      item('other', 'そのほかの料金（頭数・体重・同乗の追加、立て替え手数料、地域の加算、フェリー代など）', 'need', 'text', { ph: '例：2頭目から1,000円、立替手数料 5%、なし' }),
-      item('cancel', 'キャンセル料・お支払い', S(c.pay), 'text', { v: c.pay ? 'お支払い：' + c.pay : '', ph: '例：前日まで無料、当日50%。現金・カード' })
+      site(R('tax', '料金表の金額', ['税込（消費税なしも含む）', '税別']), F && F.tax ? (/税抜|税別/.test(F.tax) && !/税込/.test(F.tax) ? '税別' : '税込（消費税なしも含む）') : ''),
+      pconfRide_(F) ? site(R('ride', '乗る距離の料金', ['ちがう' + D], { more: '正しい料金' }), pconfRide_(F))
+        : R('ride', '乗る距離の料金', ['料金表のページがある（URLを下に）', '下に書く' + D], { more: '料金表のURLか、料金（例：5kmまで3,000円、その先1kmごとに200円）' }),
+      site(R('pick', 'お迎えに向かう距離の料金', ['かからない', '距離で（〇kmまで無料・定額、その先1kmごと）', '〇km以上なら、距離のぜんぶ×単価', 'そのほか' + D], {
+        more: '金額（例：5kmまで無料、その先1kmごとに100円）', mv: F ? pconfPickText_(F.pick) : '', moreOn: ['距離で（〇kmまで無料・定額、その先1kmごと）', '〇km以上なら、距離のぜんぶ×単価', 'そのほか' + D] }), pickT),
+      site(R('pick2', '往復のときのお迎えの料金', ['行きの1回だけ', '行きと帰りで2回', '往復は受けない']), F && F.pickOnce ? '行きの1回だけ' : F && F.pickEachLeg ? '行きと帰りで2回' : ''),
+      site(R('back', '送ったあと戻る分の料金', ['かからない', '距離で（〇kmまで無料・定額、その先1kmごと）', '往復のときだけかかる', 'そのほか' + D], {
+        more: '金額', mv: F ? pconfPickText_(F.back) : '', moreOn: ['距離で（〇kmまで無料・定額、その先1kmごと）', '往復のときだけかかる', 'そのほか' + D] }),
+        backT === 'かからない' || (F && F.back && !backT) ? 'かからない' : backT),
+      site(R('wait', '待ち時間の料金', ['かからない', '待機は受けない', '時間でかかる' + D], { more: '例：10分まで無料、その先10分ごとに200円' }),
+        F && F.wait ? (F.wait.free ? F.wait.free + '分まで無料、' : '') + 'その先' + (F.wait.unit || 10) + '分ごとに' + yen_(F.wait.yen) : ''),
+      site(R('night', '夜間・早朝の割増', ['割増なし', '夜間・早朝は受けない', '割増あり' + D], { more: '例：22時〜5時は2割増し' }), nightT),
+      site(R('night_how', '夜間・早朝の割増のかかり方', ['乗る時刻がその時間帯のとき', 'その時間帯に走った分だけ', '少しでもかかれば、ぜんぶ']),
+        F && F.night ? (F.night.by === 'start' ? '乗る時刻がその時間帯のとき' : F.night.by === 'driven' ? 'その時間帯に走った分だけ' : '') : '', 'chk'),
+      K('toll', '高速料金（実費）をいただく区間', ['乗せている区間', 'お迎えに向かう分', '戻る分', '料金に含んでいる', '有料道路は使わない', '個別見積もり']),
+      site(R('long', '長い距離', ['同じ料金表で計算', '〇kmを超えるとお見積もり（下に書いてください）'], { more: '何kmを超えるとお見積もりか（例：100km）' }), c.long ? '同じ料金表で計算' : '', 'chk'),
+      R('extra_pet', '頭数・大きさでの加算', ['なし', '2頭目から加算' + D, '大きさ・体重で加算' + D, '両方ある' + D], { more: '例：2頭目から1頭1,000円、20kg以上は1,000円' }),
+      R('fixed', '区間の定額（空港・病院など）', ['なし', 'ある' + D], { more: '例：羽田空港まで片道15,000円（高速代込み）' }),
+      R('round', '料金の端数', ['計算どおり（1円単位）', '10円未満を切り捨て', '100円単位にまるめる', 'そのほか' + D], { more: '例：50円単位で切り上げ' }),
+      R('other', 'そのほかの料金（同乗の追加・介助・立て替え手数料・フェリー代など）', ['なし', 'あり' + D], { more: '例：介助1回1,000円、立替手数料5%' }),
+      R('cancel', 'キャンセル料', ['かからない', '当日だけかかる' + D, '前日からかかる' + D], { more: '例：当日50%' }),
+      site(K('pay', 'お支払い方法', pays), payV)
     ]},
     { h: '5. 車と許可', items: [
-      item('plate', 'このサイトのご依頼で使う車のナンバー', 'need', 'radio', { o: ['黒ナンバー（貨物軽自動車の届出）', '緑ナンバー（旅客の許可）', '白ナンバー'], note: '白ナンバーの車では、提携をお受けできません' }),
-      item('car', '車種・台数', c.car_type ? 'chk' : 'need', 'text', { v: c.car_type || '', ph: '例：スズキ エブリイ 1台' }),
-      item('license', '旅客の許可番号（緑ナンバーの会社だけ。黒ナンバーの届出には番号がないので空けてください）', 'need', 'text', { ph: '黒ナンバーなら空けてください' }),
-      item('animal_no', '動物取扱業の登録番号', 'need', 'text', { ph: 'なければ「なし」' }),
-      item('insurance', '保険', 'need', 'check', { o: ['動物（運ぶ子）の賠償保険', '貨物保険', '事業用の自動車保険'] }),
-      item('quals', 'スタッフの資格', 'need', 'text', { ph: '例：愛玩動物飼養管理士、ペット介護士' })
+      R('plate', 'このサイトのご依頼で使う車のナンバー', ['黒ナンバー（貨物軽自動車の届出）', '緑ナンバー（旅客の許可）', '白ナンバー'], { note: '白ナンバーの車では、提携をお受けできません' }),
+      site(R('car', '車', ['軽バン（エブリイ・N-VANなど）', 'ミニバン・ワゴン', 'そのほか' + D], { more: '車種' }), c.car_type || '', 'chk'),
+      item('license', '旅客の許可番号', 'need', 'text', { ph: '例：関自旅二第〇〇号', showIf: ['plate', '緑ナンバー（旅客の許可）'] }),
+      R('animal_no', '動物取扱業の登録', ['登録あり（番号を下に）', 'なし'], { more: '登録番号' }),
+      K('insurance', '保険（あれば）', ['動物（運ぶ子）の賠償保険', '貨物保険', '事業用の自動車保険']),
+      K('quals', 'スタッフの資格（あれば）', ['愛玩動物飼養管理士', 'ペット介護・ケアの資格', '動物看護師', 'そのほか' + D], { more: '資格の名前' })
     ]}
   ], examples: pconfExamples_(c) };
 }
@@ -2729,53 +2759,88 @@ function pconfFind_(site) {
   return c ? c.id : '';
 }
 function pconfUrl_(id) { return linkBase_() + '?a=pconf&t=' + encodeURIComponent(demoToken_(id)); }
-var PCONF_TAG = { site: ['サイトより', '#2e8b57'], chk: ['ご確認ください', '#b7791f'], need: ['入力してください', '#c0392b'] };
+var PCONF_TAG = { site: ['サイトより', '#2e8b57'], chk: ['ご確認ください', '#b7791f'], need: ['入力してください', '#c0392b'], pick: ['えらんでください', '#c0392b'], opt: ['あれば', '#5b5650'] };
 function pconfValidate_(c, q) {
-  var issues = {}, need = ['origin','radius','dest','hours','animals','maxkg','riders','petonly','tax','ride','pick','pick2','back','wait','night','toll','long','plate','car'];
+  var issues = {}, need = ['origin','radius','dest','hours','same','animals','maxkg','riders','bigmax','big_adults','cage','petonly','tax','ride','pick','pick2','back','wait','night','toll','long','extra_pet','fixed','round','other','cancel','plate','car','animal_no'];
   var noNight = /^(なし|無し|かからない|割増なし|夜間・早朝は受けない)$/;
   function read(k) { return String(q['f_' + k] || '').trim(); }
   function nonempty(v) { return !!v && !/^(?:未定|不明|あとで|未回答|[-ー?？]+)$/.test(v); }
+  function vague(v) { return /^(相談|応相談|要相談|その都度|個別判断|依頼ごとに判断|案件による)$/.test(v); }
   function range(v) { return /^(?:[0-9]+(?:\.[0-9]+)?)\s*(?:km|キロ)?(?:まで)?$/i.test(v.normalize('NFKC')) && parseFloat(v.normalize('NFKC')) > 0; }
+  var plate = read('plate');
   c.sections.forEach(function(s) { s.items.forEach(function(it) {
-    var k = it.k, v = read(k), detail = read(k + '_more'), mandatory = need.indexOf(k) >= 0;
+    var k = it.k, v = read(k), detail = read(k + '_more'), mandatory = need.indexOf(k) >= 0, on = pconfMoreOn_(it), text = it.type === 'text';
+    if (it.showIf && read(it.showIf[0]) !== it.showIf[1]) return;   // 緑ナンバーのときだけの欄など
     if (it.type === 'check') {
       var bits = it.o.map(function(o, i) { var raw = q['f_' + k + '_' + i]; return raw == null ? '' : String(raw); });
       if (bits.some(function(x) { return x !== '' && x !== '1'; })) issues[k] = '選択肢から選んでください。';
       var selected = it.o.filter(function(o, i) { return bits[i] === '1'; });
-      if (mandatory && !selected.length) issues[k] = '該当する項目を選んでください。';
+      if (mandatory && !selected.length) issues[k] = '当てはまるものを選んでください。';
       if (k === 'toll' && selected.length > 1 && selected.some(function(x) { return /含んでいる|使わない|個別見積もり/.test(x); })) issues[k] = '実費の区間を選ぶか、下の選択肢のどれか1つを選んでください。';
+      if (!issues[k] && /下に/.test((on || []).filter(function(o) { return selected.indexOf(o) >= 0; }).join('')) && !nonempty(detail)) issues[k] = '下の欄に書いてください。';
       return;
     }
     if (it.type === 'radio' && v && it.o.indexOf(v) < 0) issues[k] = '選択肢から選んでください。';
-    else if (mandatory && !nonempty(v)) issues[k] = 'この項目を入力するか、該当する選択肢を選んでください。';
-    if (k === 'wait' && v && !/^(なし|無し|かからない|無料|待機は受けない|待機なし|個別見積もり)$/.test(v) && !( /[0-9]\s*分/.test(v.normalize('NFKC')) && /[0-9]\s*円/.test(v.normalize('NFKC')) )) issues[k] = '無料・待機は受けない・個別見積もり、または時間と金額を入力してください。';
-    if (k === 'night' && v && !noNight.test(v) && v !== '個別見積もり' && !( /[0-9](?:\s*時|:)/.test(v.normalize('NFKC')) && /[0-9]\s*(?:円|%|割)/.test(v.normalize('NFKC')) )) issues[k] = '割増なし・夜間は受けない・個別見積もり、または時間帯と金額を入力してください。';
+    else if (mandatory && !nonempty(v)) issues[k] = text ? 'この項目を入力するか、当てはまる選択肢を選んでください。' : '当てはまるものを選んでください。';
+    if (issues[k]) return;
+    if (/^(radius|dest)$/.test(k) && /地域|市区町村|依頼ごと/.test(v) && (!nonempty(detail) || vague(detail))) issues[k] = '対象の地域名か、受付の判断に使う条件を具体的に入力してください。';
+    else if (/^(radius|dest|long)$/.test(k) && /km.*下に書いて/.test(v) && !range(detail)) issues[k] = '距離を0より大きい数字で入力してください（例：30km）。';
+    else if (/^(pick|back)$/.test(k) && v && v !== 'かからない' && !/^サイトのとおり/.test(v) && !nonempty(detail)) issues[k] = '料金の金額と適用条件を入力してください。';
+    else if (it.type === 'radio' && on && on.indexOf(v) >= 0 && /下に/.test(v) && !nonempty(detail)) issues[k] = '下の欄に書いてください。';
+    // 料金の補足は、計算に使える数字があるかを見る（「別途」「相談」だけでは料金がずれる）
+    else if (!text && /^(pick|back|wait|night|extra_pet|fixed|other|cancel)$/.test(k) && v && v !== 'かからない' && !/^サイトのとおり/.test(v) && on && on.indexOf(v) >= 0 && !/[0-9０-９]\s*(?:円|%|％|割)|半額|全額/.test(detail)) issues[k] = '金額（円・%）を数字で書いてください。';
+    else if (!text && k === 'wait' && /下に/.test(v) && !/[0-9０-９]\s*分/.test(detail)) issues[k] = '何分ごとにいくらかを書いてください（例：10分ごとに200円）。';
+    else if (!text && k === 'night' && /下に/.test(v) && !/[0-9０-９]\s*(?:時|:)/.test(detail)) issues[k] = '割増の時間帯を書いてください（例：22時〜5時）。';
+    if (text && k === 'wait' && v && !/^(なし|無し|かからない|無料|待機は受けない|待機なし|個別見積もり)$/.test(v) && !( /[0-9]\s*分/.test(v.normalize('NFKC')) && /[0-9]\s*円/.test(v.normalize('NFKC')) )) issues[k] = '無料・待機は受けない・個別見積もり、または時間と金額を入力してください。';
+    if (text && k === 'night' && v && !noNight.test(v) && v !== '個別見積もり' && !( /[0-9](?:\s*時|:)/.test(v.normalize('NFKC')) && /[0-9]\s*(?:円|%|割)/.test(v.normalize('NFKC')) )) issues[k] = '割増なし・夜間は受けない・個別見積もり、または時間帯と金額を入力してください。';
     if (k === 'night_how' && nonempty(read('night')) && !noNight.test(read('night')) && read('night') !== '個別見積もり' && !v) issues[k] = '割増がかかる条件を選んでください。';
-    if (/^(radius|dest)$/.test(k) && /地域|市区町村|依頼ごと/.test(v) && (!nonempty(detail) || /^(相談|応相談|要相談|その都度|個別判断|依頼ごとに判断|案件による)$/.test(detail))) issues[k] = '対象の地域名か、受付の判断に使う条件を具体的に入力してください。';
-    if (/^(radius|dest|long)$/.test(k) && /下に書いて/.test(v) && !range(detail)) issues[k] = '距離を0より大きい数字で入力してください（例：30km）。';
-    if (/^(pick|back)$/.test(k) && v && v !== 'かからない' && !nonempty(detail)) issues[k] = '料金の金額と適用条件を入力してください。';
-    if (k === 'maxkg' && v && !/^(?:上限なし|体重の上限なし|個別に判断(?:[：:]\s*.+)?|(?:[0-9]+(?:\.[0-9]+)?)\s*kg(?:まで)?|(?:[0-9]+(?:\.[0-9]+)?)\s*キロ(?:まで)?)$/i.test(v.normalize('NFKC'))) issues[k] = '例：50kgまで、上限なし、個別に判断：車の寸法で確認。';
-    if (k === 'maxkg' && /^0(?:\.0+)?\s*(?:kg|キロ)/i.test(v.normalize('NFKC'))) issues[k] = '上限は0より大きい数を入力してください。';
+    if (text && k === 'maxkg' && v && !/^(?:上限なし|体重の上限なし|個別に判断(?:[：:]\s*.+)?|(?:[0-9]+(?:\.[0-9]+)?)\s*kg(?:まで)?|(?:[0-9]+(?:\.[0-9]+)?)\s*キロ(?:まで)?)$/i.test(v.normalize('NFKC'))) issues[k] = '例：50kgまで、上限なし、個別に判断：車の寸法で確認。';
+    if (text && k === 'maxkg' && /^0(?:\.0+)?\s*(?:kg|キロ)/i.test(v.normalize('NFKC'))) issues[k] = '上限は0より大きい数を入力してください。';
     if (k === 'plate' && v === '白ナンバー') issues[k] = '白ナンバーの車ではお申し込みを受けられません。';
-    if (k === 'license' && /^緑ナンバー/.test(read('plate')) && !nonempty(v)) issues[k] = '旅客の許可番号を入力してください。';
+    if (k === 'license' && /^緑ナンバー/.test(plate) && !nonempty(v)) issues[k] = '旅客の許可番号を入力してください。';
   }); });
   return issues;
 }
+// 「下に書いてください」などの補足の欄を開く選択肢（ない項目は、補足の欄をいつも出す）
+function pconfMoreOn_(it) {
+  if (it.moreOn) return it.moreOn;
+  if (it.type !== 'radio' && it.type !== 'check') return null;
+  var on = (it.o || []).filter(function(o) { return /下に/.test(o); });
+  return on.length ? on : null;
+}
 function pconfItem_(it, q, error) {
-  var t = PCONF_TAG[it.tag] || PCONF_TAG.need, nm = 'f_' + it.k, html = '<div class="pt" id="e_' + it.k + '"><b>' + esc_(it.l) + '</b> <span style="font-size:.75rem;font-weight:700;color:' + t[1] + ';border:1px solid ' + t[1] + ';border-radius:999px;padding:0 8px;white-space:nowrap">' + t[0] + '</span>';
+  var tagKey = it.tag === 'need' && /（あれば）/.test(it.l) ? 'opt' : it.tag === 'need' && (it.type === 'radio' || it.type === 'check') ? 'pick' : it.tag;
+  var t = PCONF_TAG[tagKey] || PCONF_TAG.need, nm = 'f_' + it.k, on = pconfMoreOn_(it);
+  var html = '<div class="pt' + (it.showIf ? ' sif sif-' + it.k : '') + '" id="e_' + it.k + '"><b>' + esc_(it.l) + '</b> <span style="font-size:.75rem;font-weight:700;color:' + t[1] + ';border:1px solid ' + t[1] + ';border-radius:999px;padding:0 8px;white-space:nowrap">' + t[0] + '</span>';
   if (it.note) html += '<div class="note">' + esc_(it.note) + '</div>';
   if (error) html += '<p role="alert" style="color:#c0392b;font-weight:700">' + esc_(error) + '</p>';
   if (it.type === 'text') html += '<input name="' + nm + '" maxlength="400" value="' + esc_(q[nm] != null ? q[nm] : it.v || '') + '" placeholder="' + esc_(it.ph || '') + '">';
-  if (it.type === 'radio') it.o.forEach(function(o) {
-    var on = q.go === '1' ? q[nm] === o : it.v === o;
-    html += '<label style="font-weight:400;margin:6px 0"><input type="radio" name="' + nm + '" value="' + esc_(o) + '"' + (on ? ' checked' : '') + '>' + esc_(o) + '</label>';
+  var opts = '';
+  if (it.type === 'radio') it.o.forEach(function(o, i) {
+    var sel = q.go === '1' ? q[nm] === o : it.v === o;
+    opts += '<label class="ch"><input type="radio" id="' + nm + '_r' + i + '" name="' + nm + '" value="' + esc_(o) + '"' + (on && on.indexOf(o) >= 0 ? ' data-more' : '') + (sel ? ' checked' : '') + '>' + esc_(o) + '</label>';
   });
   if (it.type === 'check') it.o.forEach(function(o, i) {
-    var cn = nm + '_' + i, on = q.go === '1' ? q[cn] === '1' : (it.v || []).indexOf(o) >= 0;
-    html += '<label style="font-weight:400;margin:6px 0"><input type="checkbox" name="' + cn + '" value="1"' + (on ? ' checked' : '') + '>' + esc_(o) + '</label>';
+    var cn = nm + '_' + i, sel = q.go === '1' ? q[cn] === '1' : (it.v || []).indexOf(o) >= 0;
+    opts += '<label class="ch"><input type="checkbox" name="' + cn + '" value="1"' + (on && on.indexOf(o) >= 0 ? ' data-more' : '') + (sel ? ' checked' : '') + '>' + esc_(o) + '</label>';
   });
-  if (it.more) html += '<input name="' + nm + '_more" maxlength="200" value="' + esc_(q[nm + '_more'] != null ? q[nm + '_more'] : it.mv || '') + '" placeholder="' + esc_(it.more) + '">'; // mv：サイトから読んだ補足
+  if (opts) html += '<div class="chs">' + opts + '</div>';
+  if (it.more) html += '<input class="' + (on ? 'pm' : '') + '" name="' + nm + '_more" maxlength="200" value="' + esc_(q[nm + '_more'] != null ? q[nm + '_more'] : it.mv || '') + '" placeholder="' + esc_(it.more) + '">'; // mv：サイトから読んだ補足
   return html + '</div>';
+}
+// 選ぶ形のための見た目。補足の欄と「緑ナンバーのときだけ」の欄は、選んだときだけ出す（:has が使えない端末では、いつも出す）
+function pconfCss_(c) {
+  var css = '.chs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pt label.ch{display:inline-flex;align-items:center;gap:6px;margin:0;border:1.5px solid #e6ded6;border-radius:999px;padding:8px 14px;font-weight:400;background:#fff;cursor:pointer}' +
+    '.pt label.ch input{width:auto;display:inline;margin:0;padding:0}.pt label.ch:has(input:checked){border-color:#ff6a1a;background:#fff1e8;font-weight:700}';
+  var hide = '.pt input.pm{display:none}.pt:has(input[data-more]:checked) input.pm{display:block}';
+  c.sections.forEach(function(s) { s.items.forEach(function(it) {
+    if (!it.showIf) return;
+    var src = null;
+    c.sections.forEach(function(s2) { s2.items.forEach(function(x) { if (x.k === it.showIf[0]) src = x; }); });
+    var i = src ? src.o.indexOf(it.showIf[1]) : -1;
+    if (i >= 0) hide += '.sif-' + it.k + '{display:none}form:has(#f_' + src.k + '_r' + i + ':checked) .sif-' + it.k + '{display:block}';
+  }); });
+  return '<style>' + css + '@supports selector(:has(a)){' + hide + '}</style>';
 }
 // 答えを読みやすい文にする（メールと「提携の確認」タブ用）
 function pconfAnswers_(c, q) {
@@ -2842,6 +2907,10 @@ function pconfPage_(q, fromPost) {
     if (!name || (isNew && (!coName || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)))) q.err = 1;
     if (fromPost && c.auto && q.details_reviewed !== '1') fieldErrors.details_reviewed = '事前に入っている項目も含め、入力内容を確認してからチェックしてください。';
     if (isNew && siteValue === null) fieldErrors.site = 'ホームページは有効なURLかドメインを入力してください。';
+    // 料金の例は、どれも「合っている／ちがう」を選んでもらう（ちがうときは正しい金額。料金のずれをここで見つける）
+    (c.examples || []).forEach(function(e, i) { var v = String(q['ex' + i] || ''), fix = String(q['ex' + i + '_fix'] || '').trim();
+      if (v !== '合っている' && v !== 'ちがう') fieldErrors['ex' + i] = '「合っている」か「ちがう」を選んでください。';
+      else if (v === 'ちがう' && !/[0-9０-９]/.test(fix)) fieldErrors['ex' + i] = '正しい金額を書いてください。'; });
     if (!q.err && !termsError && !Object.keys(fieldErrors).length) {
       var a = pconfAnswers_(c, q);
       var ex = (c.examples || []).map(function(e, i) { var v = String(q['ex' + i] || ''), fix = String(q['ex' + i + '_fix'] || '').trim().slice(0, 200);
@@ -2871,22 +2940,23 @@ function pconfPage_(q, fromPost) {
   if (q.go === '1' && (q.err || termsError || Object.keys(fieldErrors).length)) {
     if (isNew && fieldErrors.site) errList.push({ id: 'e_site', l: 'ホームページのURL', m: fieldErrors.site });
     c.sections.forEach(function(s) { s.items.forEach(function(it) { if (fieldErrors[it.k]) errList.push({ id: 'e_' + it.k, l: it.l, m: fieldErrors[it.k] }); }); });
+    (c.examples || []).forEach(function(e, i) { if (fieldErrors['ex' + i]) errList.push({ id: 'e_ex' + i, l: '料金の例：' + e.l, m: fieldErrors['ex' + i] }); });
     if (q.err) errList.push({ id: 'e_name', l: (isNew ? '会社名・メールアドレス・' : '') + 'ご担当のお名前', m: '入れてください。' });
     if (fieldErrors.intake_email) errList.push({ id: 'e_intake', l: isNew ? 'メールアドレス' : '予約依頼の通知を受け取るメールアドレス', m: fieldErrors.intake_email });
     if (fieldErrors.details_reviewed) errList.push({ id: 'e_reviewed', l: '入力内容の確認', m: fieldErrors.details_reviewed });
     if (termsError) errList.push({ id: 'e_terms', l: '提携規約への同意', m: termsError });
     if (errList.length) log_('提携の確認：送信エラー ' + coName + '：' + errList.map(function(e) { return e.l; }).join('／'));
   }
-  var html = '<p>' + esc_(coName) + ' さま</p>' + (c.site
-    ? '<p>公式サイト（<a href="' + esc_(c.site) + '" target="_blank">' + esc_(c.site.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a>' + (c.read ? '、' + esc_(c.read) + '時点' : '') + '）の内容を、先に入れておきました。まちがいがあれば直して、「入力してください」のところだけ埋めてください。' + ((c.examples || []).length ? '最後に、この内容で計算した料金の例を確かめてください。' : '') + '</p>'
-    : '<p>ご依頼をお送りする条件と、料金の計算に使う内容をうかがいます。選ぶところがほとんどです。</p>') +
+  var html = pconfCss_(c) + '<p>' + esc_(coName) + ' さま</p>' + (c.auto && c.site ? '<p style="font-weight:800">ほとんどが、えらぶだけです（1分ほど）。</p>' : '') + (c.site
+    ? '<p>公式サイト（<a href="' + esc_(c.site) + '" target="_blank">' + esc_(c.site.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a>' + (c.read ? '、' + esc_(c.read) + '時点' : '') + '）の内容を、先に入れておきました。まちがいがあれば直して、「えらんでください」「入力してください」のところだけ答えてください。' + ((c.examples || []).length ? '最後に、この内容で計算した料金の例を確かめてください。' : '') + '</p>'
+    : '<p>ご依頼をお送りする条件と、料金の計算に使う内容をうかがいます。ほとんどが、えらぶだけです（1分ほど）。</p>') +
     (errList.length ? '<div role="alert" style="border:2px solid #c0392b;border-radius:12px;padding:12px 14px;margin:12px 0"><p style="color:#c0392b;font-weight:700;margin:0 0 6px">まだ送信できていません。次の' + errList.length + '件を直して、もう一度送ってください。</p><ul style="margin:0;padding-left:1.2em">' + errList.map(function(e) { return '<li><a href="#' + e.id + '">' + esc_(e.l) + '</a>：' + esc_(e.m) + '</li>'; }).join('') + '</ul></div>' : '') +
     '<form method="post" action="' + esc_(webUrl_()) + '" target="_top">' + hidden_('kind', 'pconf') + (isNew ? hidden_('new', '1') + hidden_('step', '2') + hidden_('co', coName) + hidden_('email', email) : hidden_('t', q.t)) + hidden_('go', '1') +
     (isNew ? '<label id="e_site">ホームページのURL（あれば）<input name="site" maxlength="200" value="' + esc_(q.site || '') + '" placeholder="example.jp"></label>' +
       (fieldErrors.site ? '<p role="alert">' + esc_(fieldErrors.site) + '</p>' : '') : '');
   c.sections.forEach(function(s) { html += '<h2>' + esc_(s.h) + '</h2>' + s.items.map(function(it) { return pconfItem_(it, q, fieldErrors[it.k]); }).join(''); });
   if ((c.examples || []).length) html += '<h2>6. 料金の例</h2><p class="note">上の内容で計算しました。高速料金は含みません。</p>' + c.examples.map(function(e, i) {
-    return '<div class="pt"><b>' + esc_(e.l) + '</b><div style="font-size:1.1rem;font-weight:800;margin:4px 0">' + esc_(e.yen) + '</div><div class="note">' + esc_(e.d) + '</div>' +
+    return '<div class="pt" id="e_ex' + i + '"><b>' + esc_(e.l) + '</b>' + (fieldErrors['ex' + i] ? '<p role="alert" style="color:#c0392b;font-weight:700">' + esc_(fieldErrors['ex' + i]) + '</p>' : '') + '<div style="font-size:1.1rem;font-weight:800;margin:4px 0">' + esc_(e.yen) + '</div><div class="note">' + esc_(e.d) + '</div>' +
       ['合っている', 'ちがう'].map(function(o) { return '<label style="font-weight:400;margin:6px 0;display:inline-block;margin-right:16px"><input type="radio" name="ex' + i + '" value="' + o + '"' + (q['ex' + i] === o ? ' checked' : '') + '>' + o + '</label>'; }).join('') +
       '<input name="ex' + i + '_fix" maxlength="200" value="' + esc_(q['ex' + i + '_fix'] || '') + '" placeholder="ちがうときは、正しい金額や理由"></div>';
   }).join('');
