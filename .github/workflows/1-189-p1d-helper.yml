@@ -1,0 +1,58 @@
+# 一時の補助。写真の候補を集めるだけ（公式サイトを読む。何も送らない）。終わったら消す。
+name: photo-p1-helper
+on:
+  push:
+    branches: ['NORI-silver-photo-p1d']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pillow "opencv-python-headless<5"
+      - name: 許可の行を足して、公式サイトを読む
+        run: |
+          cp .github/workflows/*p1-ids.txt /tmp/p1-ids.txt
+          git fetch origin main
+          git reset -q --hard origin/main
+          git log -1 --format='base %H'
+          wc -l /tmp/p1-ids.txt
+          python3 - <<'PY'
+          import json
+          f='tools/photo_permits.json'; d=json.load(open(f,encoding='utf8'))
+          have={(x['cat'],x['id']) for x in d['permits']}
+          off={(x['cat'],x['id']) for k in ('declined','waiting') for x in d.get(k,[])}
+          SRC={'emergency':("emergency.json","taxis"),'rojin':("rojin.json","homes"),'night':("night_hospital_facts.json","items"),'dogrun':("dogrun.json","dogruns")}
+          want=[l.strip().split(':',1) for l in open('/tmp/p1-ids.txt') if l.strip()]
+          names={}
+          for c,(fn,k) in SRC.items():
+              for r in json.load(open('tools/'+fn,encoding='utf8'))[k]: names[(c,r['id'])]=r.get('name') or r.get('n') or r['id']
+          n=0
+          for c,i in want:
+              if (c,i) in have or (c,i) in off or (c,i) not in names: continue
+              nm=names[(c,i)]
+              d['permits'].append({"cat":c,"id":i,"name":nm,"scope":"公式サイトの写真（ユーザー指示）","by":"ユーザー（塩田）の指示","date":"2026-11-24","ref":"2026-11-24 ユーザー（塩田）が「許可は全部出てる」と伝達（WhatsApp 1:22）。事業者ごとの許可書ではない","credit":"写真："+nm}); n+=1
+          json.dump(d,open(f,'w',encoding='utf8'),indent=1,ensure_ascii=False)
+          print('permit rows added',n)
+          PY
+          python3 tools/photo_harvest.py out $(tr '\n' ' ' < /tmp/p1-ids.txt) 2>&1 | tail -40
+          cat out/summary.md | head -40
+      - name: 候補を photo-cand-p1 に置く
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp tools/photo_permits.json /tmp/out_permits.json
+          mv out /tmp/out; cp /tmp/out_permits.json /tmp/out/photo_permits.json
+          git checkout -q --orphan photo-cand-p1
+          git rm -rq --cached . && git clean -fdq
+          cp -r /tmp/out/. .
+          git add -A
+          git commit -qm "写真の候補（第1回）"
+          git push -q -f origin photo-cand-p1
