@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""[B] 施設カードの空いている項目を、公式サイトの文から埋める（Nori 2026-11-29「申込みに必要な情報はフィルターに」、coordinator「公式サイトの事実だけ」）。
+
+site_snap.py の結果（crawl-out-<ブランチ>/snap_*.json、`all: true` で読んだページの行）を読み、
+まだその項目がない施設にだけ、公式サイトの行をそのまま（短く切って）facts に足す。推測はしない・言いかえない。
+足すのは：料金（ホテルは宿泊・1日の料金の行だけ）・営業・受付時間・定休日・送迎・用意するもの・駐車場・お支払い・対象の動物。
+「Q」「？」で終わる行（よくある質問の問い）は使わない。数字や文がない行は使わない。
+
+使い方：python3 tools/fill_facts.py <snap.json> [<snap.json> ...] --cat pet-hotel [--dry]
+"""
+import json, os, re, sys, unicodedata, urllib.parse
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FILES = {"pet-hotel": ("hotels.json", "hotels"), "pet-sitter": ("sitters.json", "sitters"), "rojin-home": ("rojin.json", "homes")}
+TODAY = __import__("datetime").date.today().isoformat()
+
+YEN = re.compile(r"[¥￥]\s*(\d{1,3}(?:[,，]\d{3})+|\d{3,6})|(\d{1,3}(?:[,，]\d{3})+|\d{3,6})\s*円")
+PHONE = re.compile(r"\d{2,4}\s*[-－ー‐]\s*\d{2,4}\s*[-－ー‐]\s*\d{3,4}|0120|フリーダイヤル|TEL|Tel|tel|電話")
+HOTEL_PAGE = re.compile(r"hotel|ホテル|宿泊|stay|お泊|預か|azukari|price|料金|ryokin", re.I)
+
+
+def yens(t):
+    return [int((a or b).replace(",", "").replace("，", "")) for a, b in YEN.findall(t)]
+TIME = re.compile(r"\d{1,2}\s*[:：時]\s*\d{0,2}\s*[〜～~\-－ー―から]+\s*\d{1,2}\s*[:：時]")
+QUESTION = re.compile(r"[？?]\s*$|^\s*(?:Q|Ｑ)[\.．:：\s]")
+SIZE = re.compile(r"小型|中型|大型|超大型|特大|猫|ねこ|ネコ|うさぎ|ウサギ|小動物|フェレット|鳥|\d+\s*(?:kg|ｋｇ|キロ)")
+
+# 分野ごとの料金の行。HOTEL は「泊・宿泊・1日」が行かその直前の見出しにあるときだけ。
+CTX = {
+    "pet-hotel": re.compile(r"泊|宿泊|ホテル|お預かり|一時預かり|日帰り|デイケア|1日|一日|24時間"),
+    "pet-sitter": re.compile(r"訪問|お世話|シッター|1回|１回|分|散歩|出張"),
+    "rojin-home": re.compile(r"月額|1か月|1ヶ月|1ヵ月|ひと月|入所|終生|生涯|老犬|老猫|1日|一日|年"),
+}
+NOT_PRICE = {
+    "pet-hotel": re.compile(r"カット|シャンプー|トリミング|爪切|パック|フード|食\b|/食|入会|ワクチン|診察|しつけ|トレーニング|レッスン|送迎|タクシー|駐車|交通費|手数料"),
+    "pet-sitter": re.compile(r"トリミング|カット|シャンプー|ホテル|宿泊|入会金なし"),
+    "rojin-home": re.compile(r"トリミング|カット|シャンプー|しつけ"),
+}
+
+RULES = [
+    # (項目, 行に要る語, あわせて要る語, いくつまで, 行の長さの上限)
+    ("営業・受付時間", re.compile(r"営業時間|受付時間|お預かり時間|お迎え時間|お預け|お引き?取り|チェックイン|チェックアウト|営業"), TIME, 2, 80),
+    ("定休日", re.compile(r"定休日|休業日|店休日|休館日|定休"), re.compile(r"曜|なし|無休|不定休|祝"), 1, 60),
+    ("送迎", re.compile(r"^(?!.*(?:代行|出張料金|徒歩|全国|検索)).*(?:送迎|送り迎え|ピックアップ)"), re.compile(r"無料|\d+\s*円|[¥￥]\s*\d|km|ｋｍ|キロ|エリア|市内|区内|町内|行っておりません|しておりません|行っていません|していません|不可|対応しておりません"), 2, 70),
+    ("用意するもの", re.compile(r"^(?!.*(?:全国|検索|口コミ|QRコード)).*(?:ワクチン|狂犬病)"), re.compile(r"証明|接種済|済票|抗体"), 2, 90),
+    ("駐車場", re.compile(r"駐車場|駐車"), re.compile(r"あり|\d+\s*台|完備|無料|なし|無し|ございません|パーキング|有り"), 1, 60),
+    ("お支払い", re.compile(r"お支払い|支払|決済|お会計"), re.compile(r"現金|カード|PayPay|ペイペイ|電子マネー|QR|振込|交通系"), 1, 80),
+    ("対象の動物", re.compile(r"(?:猫|ねこ|ネコ|うさぎ|ウサギ|フェレット|小動物|小鳥|インコ|鳥類|ハムスター|爬虫類|大型犬|超大型犬|中型犬|小型犬|\d+\s*(?:kg|ｋｇ|キロ)|犬種|頭まで)[^。]{0,25}(?:お預かり(?:でき|可能|可|いたし|します|しており|しません|できません)|受け入れ(?:可|でき|ており|ません)|宿泊(?:でき|可)|お泊(?:り)?(?:でき|可)|対応(?:可|でき|しており|しません))"),
+     re.compile(r"^(?!.*(?:ワクチン|狂犬病|ノミ|ダニ|生理|ヒート|病気|攻撃|トリミング|カット|シャンプー|保育園|幼稚園|しつけ|トレーニング|下記|以下|募集|支援|全国|検索))"), 2, 70),
+]
+LABEL = re.compile(r"^(?:営業時間|受付時間|営業|定休日|休業日|店休日|駐車場|送迎|お支払い|お支払方法|支払方法|決済方法|チェックイン|チェックアウト)[\s:：]*$")
+MAXLEN = 120
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", s)).strip()
+
+
+def _host(u):
+    try:
+        return urllib.parse.urlparse(u).netloc.lower().removeprefix("www.")
+    except Exception:
+        return ""
+
+
+def clip(s, n=MAXLEN):
+    s = s.strip(" 　・●◆■□◎○※")
+    return s if len(s) <= n else s[: n - 1].rstrip("、。・ ") + "…"
+
+
+SEO = re.compile(r"お探しなら|おすすめ|オススメ|口コミ|ランキング|診療|獣医師による|全国\d")
+ODD = re.compile(r"加算|レンタル|会員|更新|OFF|ＯＦＦ|オフ|地区|合計|→|プラス|貸し|以降|日目|目から|継続|特典|時間外|アーリー|レイト|延長|追加|割増|増し|割引|キャンセル")
+
+
+def ok_line(l, n=200):
+    return 4 <= len(l) <= n and not QUESTION.search(l) and not PHONE.search(l) and not SEO.search(l)
+
+
+def prices(cat, lines, page_ok=False):
+    """料金の行。見出し（直前の短い行に分野の語・料金）か行そのものに分野の語があり、料金でない語のない行だけ。"""
+    ctx, bad = CTX[cat], NOT_PRICE[cat]
+    out, heading, head_txt = [], -99, ""
+    for i, raw in enumerate(lines):
+        l = norm(raw)
+        if len(l) <= 22 and not l.endswith("。") and not YEN.search(l) and (ctx.search(l) or (page_ok and re.search(r"料金|price|プラン|PRICE", l))):
+            if bad.search(l) or ODD.search(l):
+                heading, head_txt = -99, ""
+            else:
+                heading, head_txt = i, (l if ctx.search(l) else head_txt)
+        if not YEN.search(l) or not ok_line(l):
+            continue
+        if bad.search(l) and not re.search(r"泊|宿泊", l):
+            continue
+        if ODD.search(l) or re.search(r"経過|超過|引き", l):
+            continue
+        txt = l
+        # 「小型犬」→次の行「¥4,000」の形は、ラベルをつなぐ
+        if re.fullmatch(r"[\s\d,，円¥￥〜～~/／()（）税込抜別+＋・泊日回分時間込み]+", l) and i > 0:
+            prev = norm(lines[i - 1])
+            if len(prev) <= 20 and SIZE.search(prev) and not YEN.search(prev):
+                txt = prev + " " + l
+            elif out or not (len(prev) <= 20 and not YEN.search(prev) and (prev == head_txt or ctx.search(prev))):
+                continue
+        if not (ctx.search(txt) or i - heading <= (14 if page_ok else 5)):
+            continue
+        if not any(1000 <= v <= 200000 for v in yens(txt)):
+            continue
+        if not (SIZE.search(txt) or re.search(r"泊|宿泊|1日|一日|日帰り|24時間|時間", txt) or (not out and head_txt)):
+            continue
+        if head_txt and not ctx.search(txt) and not out:
+            txt = head_txt + "：" + txt
+        if txt not in out:
+            out.append(txt)
+        if len(out) >= 4:
+            break
+    if not out:
+        return None
+    # ホテルは「泊・宿泊・1日・ホテル」がどこかにはっきりある料金だけ
+    if cat == "pet-hotel" and not any(re.search(r"泊|宿泊|1日|一日|日帰り|24時間|ホテル", t) for t in out):
+        return None
+    v = "／".join(clip(t, 60) for t in out)
+    yen = min((x for t in out for x in yens(t) if 1000 <= x <= 200000), default=None)
+    return clip(v, 160), yen
+
+
+def joined(lines):
+    """「営業時間」「10:00〜19:00」のように見出しと値が別の行のときは1行にする。"""
+    out = []
+    for i, raw in enumerate(lines):
+        l = norm(raw)
+        if LABEL.match(l) and i + 1 < len(lines):
+            nx = norm(lines[i + 1])
+            if nx and len(nx) <= 60 and not LABEL.match(nx):
+                out.append(l.rstrip(":： ") + "：" + nx)
+                continue
+        out.append(l)
+    return out
+
+
+def facts_from(cat, pages):
+    found = {}
+    # 分野のページ（ホテルなら /hotel/ や「ペットホテル」の見出しのページ）を先に見る
+    def score(pg):
+        return 0 if HOTEL_PAGE.search((pg.get("url") or "") + " " + (pg.get("title") or "")) else 1
+    for pg in sorted(pages, key=score):
+        lines = pg.get("lines") or []
+        src = pg.get("url")
+        if not lines or not src:
+            continue
+        if "料金" not in found:
+            p = prices(cat, lines, page_ok=score(pg) == 0)
+            if p:
+                found["料金"] = (p[0], src, p[1])
+        L = joined(lines)
+        for k, need, also, n, mx in RULES:
+            if k in found:
+                continue
+            hit = []
+            for l in L:
+                if ok_line(l, mx) and need.search(l) and also.search(l) and l not in hit:
+                    hit.append(l)
+                    if len(hit) >= n:
+                        break
+            if hit:
+                found[k] = ("／".join(clip(h) for h in hit), src, None)
+    return found
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    cat = sys.argv[sys.argv.index("--cat") + 1] if "--cat" in sys.argv else "pet-hotel"
+    args = [a for a in args if a != cat]
+    dry = "--dry" in sys.argv
+    fn, key = FILES[cat]
+    path = os.path.join(HERE, fn)
+    D = json.load(open(path, encoding="utf-8"))
+    recs = {r["id"]: r for r in D[key]}
+    byurl = {}
+    for r in D[key]:
+        byurl.setdefault(r.get("url", "").split("#")[0], []).append(r)
+    added, touched = {}, set()
+    for a in args:
+        for item in json.load(open(a, encoding="utf-8")):
+            if item.get("error") or not item.get("pages"):
+                continue
+            # 公式サイトの外（ほかのサイトへ移った）の行は使わない
+            home = _host(item["url"])
+            pages = [p for p in item["pages"] if _host(p.get("url", "")) == home or _host(item.get("final", "")) == _host(p.get("url", ""))]
+            found = facts_from(cat, pages)
+            if not found:
+                continue
+            targets = [recs[item["id"]]] if item.get("id") in recs else []
+            targets += [r for r in byurl.get(item["url"], []) if r not in targets]
+            for r in targets:
+                have = {f.get("k") for f in r.get("facts", [])}
+                for k, (v, src, yen) in found.items():
+                    if k in have:
+                        continue
+                    f = {"k": k, "v": v, "src": src, "by": "site", "checked": TODAY}
+                    if yen:
+                        f["yen"] = yen
+                    r.setdefault("facts", []).append(f)
+                    added[k] = added.get(k, 0) + 1
+                    touched.add(r["id"])
+    print("施設", len(touched), "項目", sum(added.values()), added)
+    if not dry:
+        txt = json.dumps(D, ensure_ascii=False, indent=1)
+        open(path, "w", encoding="utf-8").write(txt)
+
+
+if __name__ == "__main__":
+    main()
