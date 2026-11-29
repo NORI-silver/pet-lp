@@ -26944,6 +26944,36 @@
    "pickup": true
   },
   {
+   "id": "PH-HT057",
+   "name": "ぺっとはうす あるポカ",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://arupoka.com/",
+   "city": "札幌市",
+   "services": "ペットホテル、トリミング",
+   "addr": "北海道札幌市豊平区豊平5条3丁目2-26スギテックビル1階",
+   "cat": true,
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "※駐車場代金が別途かかります。",
+     "src": "https://arupoka.com/service/petsitter.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎をご希望されるお客様へ",
+     "src": "https://arupoka.com/service/trimming.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ]
+  },
+  {
    "id": "PH016",
    "name": "七里動物病院",
    "prefs": [
@@ -57136,36 +57166,6 @@
      "k": "お支払い",
      "v": "当店では現金の他に各種クレジットカード、電子マネー、QRコード決済をご利用いただけます。",
      "src": "https://chura.life/about/price/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "PH-HT057",
-   "name": "ぺっとはうす あるポカ",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://arupoka.com/",
-   "city": "札幌市",
-   "services": "ペットホテル、トリミング",
-   "addr": "北海道札幌市豊平区豊平5条3丁目2-26スギテックビル1階",
-   "cat": true,
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "※駐車場代金が別途かかります。",
-     "src": "https://arupoka.com/service/petsitter.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎をご希望されるお客様へ",
-     "src": "https://arupoka.com/service/trimming.html",
      "by": "site",
      "checked": "2026-11-23"
     }

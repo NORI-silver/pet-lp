@@ -31645,6 +31645,33 @@
    "checked": "2026-11-29"
   },
   {
+   "id": "G-HT053",
+   "name": "ぺっとはうす あるポカ",
+   "prefs": [
+    "北海道"
+   ],
+   "city": "札幌市",
+   "url": "https://arupoka.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "※駐車場代金が別途かかります。",
+     "src": "https://arupoka.com/service/petsitter.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎をご希望されるお客様へ",
+     "src": "https://arupoka.com/service/trimming.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ]
+  },
+  {
    "id": "G003",
    "name": "出張 犬の美容室 もふのこ",
    "prefs": [
@@ -55600,33 +55627,6 @@
      "k": "送迎",
      "v": "【9月の臨時休業や送迎に関して】",
      "src": "http://www.ringodog.info/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "G-HT053",
-   "name": "ぺっとはうす あるポカ",
-   "prefs": [
-    "北海道"
-   ],
-   "city": "札幌市",
-   "url": "https://arupoka.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "※駐車場代金が別途かかります。",
-     "src": "https://arupoka.com/service/petsitter.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎をご希望されるお客様へ",
-     "src": "https://arupoka.com/service/trimming.html",
      "by": "site",
      "checked": "2026-11-23"
     }
