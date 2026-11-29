@@ -66,7 +66,7 @@ def _card(e, h):
     if not review and h["id"] in _RV_OK:
         review = f'<div class="emg-score" data-id="{e(h["id"])}" data-rg="1"></div>'
     elif not review:
-        review = '<small class="rv-unk">口コミ：未確認</small>'  # 確かめ済みの場所IDがない施設。カードの形（faccard の「そのほか」）を保つ役目もある
+        review = '<small class="rv-unk" hidden></small>'  # 「未確認」の文字は出さない（Nori 2026-11-29）  # 確かめ済みの場所IDがない施設。カードの形（faccard の「そのほか」）を保つ役目もある
     return (f'<div class="emg-item emg-co"{decisionfit.attrs("rojin-home", h)}{fa}><a href="{e(h["url"])}" target="_blank" rel="noopener"><b>{e(h["name"])}</b></a>'
             f'<small>{e(h["city"])}</small>{extra}'
             + review + "</div>")
