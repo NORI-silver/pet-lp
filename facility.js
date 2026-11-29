@@ -7,7 +7,7 @@
 //  - 条件のしぼりこみ（公式サイトに書いてあることから作ったタグだけ）。押した条件と県は facility_filter（どんな条件の人が多いか＝提携のお誘いに使う。個人の情報は送らない）
 //  - 所在地の分かる施設は「ここまでのペットタクシーの料金をくらべる」（トップのフォームの行き先に入れる）。数は facility_taxi
 //  - 提携した事業者（カードの data-partner="1"）は、名前の前にオレンジの丸にチェックのアイコンだけを付ける（文字は付けない）
-// 提携した事業者（data-partner="1"）にだけ、飼い主さまがお名前・メールを入れて同意したときに当サイトから問い合わせを送る（kind=fac_ask、booking/Code.gs の facAsk_。2026-11-17 Nori「売上を作れ」）。
+// 提携した事業者（data-partner="1"）にだけ、同意したときに当サイトから問い合わせを送る（kind=fac_ask、Code.gs の facAsk_）。施設の返事も申込みもサイトを通す（2026-11-29）。
 // 提携していない事業者には今までどおり送らない（文をコピーして公式サイトに貼るだけ）。
 (function(){
   function track(n, p){ if (window.gtag) gtag("event", n, p || {}); }
@@ -115,7 +115,7 @@
     if (!dlg) { dlg = el("dialog", "fac-dlg"); document.body.appendChild(dlg); }
     var f = el("form"); f.method = "dialog";
     f.appendChild(el("h3", "", c.title));
-    f.appendChild(el("p", "", "あて先：" + name + "。" + c.lead + (card.getAttribute("data-partner") === "1" ? "下の「このサイトから問い合わせる」から、そのままお送りできます。" : "お名前・連絡先は入れていないので、公式サイトのお問い合わせ欄に貼ったあと、ご自分で書き足してください。当サイトからは何も送りません。")));
+    f.appendChild(el("p", "", "あて先：" + name + "。" + c.lead + (card.getAttribute("data-partner") === "1" ? "下から、このサイトを通して空き状況と料金を問い合わせられます。" : "お名前・連絡先は入れていないので、公式サイトのお問い合わせ欄に貼ったあと、ご自分で書き足してください。当サイトからは何も送りません。")));
     var ta = el("textarea"); ta.setAttribute("aria-label", "問い合わせ文");
     function sync(){ ta.value = buildText(cat, name); }
     c.fields.forEach(function(fd){
@@ -136,17 +136,17 @@
     });
     btns.appendChild(bc);
     if (card.getAttribute("data-partner") === "1") { // 提携した事業者だけ：当サイトから送る
-      var sb = el("div", "fac-send"), nm = el("input"), em = el("input"), ag = el("input"), ms = el("p", "fac-msg"), sd = el("button", "fac-copy", "この内容で問い合わせる");
-      nm.placeholder = "お名前（必須）"; nm.maxLength = 60; em.type = "email"; em.placeholder = "メールアドレス（必須・お返事が届きます）"; em.maxLength = 120; ag.type = "checkbox"; ag.id = "facAg"; sd.type = "button";
-      var al = el("label", "", " 上の文とお名前・メールを " + name + " にお送りすることに同意します"); al.htmlFor = "facAg"; al.prepend(ag); al.style.fontWeight = "400";
-      sb.append(el("h3", "", "このサイトから問い合わせる"), nm, em, al, sd, ms);
+      var sb = el("div", "fac-send"), nm = el("input"), em = el("input"), ag = el("input"), ms = el("p", "fac-msg"), sd = el("button", "fac-copy", "空き状況と料金を問い合わせる");
+      nm.placeholder = "お名前（必須）"; nm.maxLength = 60; em.type = "email"; em.placeholder = "メールアドレス（必須・お返事をお知らせします）"; em.maxLength = 120; ag.type = "checkbox"; ag.id = "facAg"; sd.type = "button";
+      var al = el("label", "", " 上の条件を " + name + " に送ることに同意します（お名前・メールは申込みが決まるまで伝えません）"); al.htmlFor = "facAg"; al.prepend(ag); al.style.fontWeight = "400";
+      sb.append(el("h3", "", "このサイトから問い合わせる（無料）"), nm, em, al, sd, ms);
       sd.addEventListener("click", function(){
         if (!nm.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { ms.textContent = "お名前とメールアドレスを入れてください。"; return; }
         if (!ag.checked) { ms.textContent = "お送りしてよいかの印を付けてください。"; return; }
         sd.disabled = true; ms.textContent = "送っています…";
         var b = new URLSearchParams({kind: "fac_ask", cat: cat, fid: card.getAttribute("data-fid") || "", fname: name, name: nm.value.trim(), email: em.value.trim(), text: ta.value, page: location.pathname});
         fetch(GAS, {method: "POST", body: b}).then(function(r){ return r.json(); }).then(function(j){
-          if (j && j.ok) { ms.textContent = "お送りしました。" + name + " から、入れたメールアドレスにお返事が届きます。確認のメールもお送りしました。"; track("generate_lead", {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"}); }
+          if (j && j.ok) { ms.textContent = "お送りしました。お返事が届いたらメールでお知らせします。その内容で申し込むまで、確定しません。"; track("generate_lead", {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"}); }
           else { sd.disabled = false; ms.textContent = "送れませんでした。文をコピーして公式サイトからお問い合わせください。"; }
         }).catch(function(){ sd.disabled = false; ms.textContent = "送れませんでした。文をコピーして公式サイトからお問い合わせください。"; });
       });

@@ -285,7 +285,7 @@ function doPost(e) {
 
 /* ───────── 施設（葬儀・しつけ・老犬ホーム・シッター・トリミング）への問い合わせ（2026-11-17 Nori「売上を作れ」） ─────────
    一覧のカードの「問い合わせ文」から、提携した施設（「施設の提携先」タブで受付中が○）にだけ送る。飼い主さまがお名前・メールを入れ、
-   送ることに同意したときだけ（facility.js）。施設あてのメールは返信先を飼い主さまにし、飼い主さまにも控えを送る。記録は「施設の問い合わせ」タブ。
+   送ることに同意したときだけ（facility.js）。記録は「施設の問い合わせ」タブ。2026-11-29 からはタクシーと同じく、施設の返事も申込みもこのサイトを通す（下の facAsk_）。
    受付中が○でない・タブにない施設には送らない（許可のない事業者に転送しない）。お名前が「テスト」で始まる・運営のアドレスからの問い合わせは運営者あて。 */
 var FAC_CATS = { sougi: '火葬・霊園', trainer: 'しつけ・トレーニング', rojin: '老犬ホーム', sitter: 'ペットシッター', trim: 'トリミング' };
 var FAC_SITE_NAME = 'ペットのくらし窓口';
@@ -297,6 +297,32 @@ function facPartner_(cat, fid) {
     return String(v[i][4]).trim() === '○' && /@/.test(v[i][3]) ? { name: String(v[i][2]), email: String(v[i][3]).trim() } : null;
   return null;
 }
+/* 2026-11-29 Nori 決定カード「タクシーと同じ形」：施設もサイトを通す。
+   ① 飼い主さまが条件を入れて問い合わせ（facility.js）→ 施設には条件だけを送る（お名前・メールは伏せる）
+   ② 施設が返事のページ（a=freply）で「受けられるか・日時・料金」を入れる → 飼い主さまにメール
+   ③ 飼い主さまが a=fchoose で「この内容で申し込む」を押した時点で確定 → 施設にお名前・メールを知らせる
+   1つの施設への問い合わせ＝1行（「施設の問い合わせ」タブ）。お支払いは今までどおり当日に施設へ直接（当サイトはお金を受け取らない）。 */
+var FREQ_COLS = ['受付日時', '受付番号', '分野', '施設ID', '施設', 'お名前', 'メール', '内容', 'ページ', 'テスト', '結果', '返事JSON', '確定日時'];
+var FREQ_ST = { WAIT: '返事待ち', REPLIED: '返事あり', NO: '受けられない', DONE: '申込み確定' };
+function freqSheet_() { return ensureSheet_(SpreadsheetApp.getActive(), '施設の問い合わせ', FREQ_COLS); }
+function freqFind_(id) {
+  var sh = freqSheet_(), n = sh.getLastRow();
+  if (n < 2 || !id) return null;
+  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0], v = sh.getRange(2, 1, n - 1, head.length).getValues();
+  for (var i = 0; i < v.length; i++) if (String(v[i][1]) === String(id)) {
+    var d = {}; head.forEach(function (h, k) { d[h] = v[i][k]; });
+    return { sh: sh, row: i + 2, head: head, data: d };
+  }
+  return null;
+}
+function freqSet_(f, col, val) { var k = f.head.indexOf(col); if (k >= 0) f.sh.getRange(f.row, k + 1).setValue(val); f.data[col] = val; }
+function freqReply_(f) { try { return JSON.parse(f.data['返事JSON'] || 'null'); } catch (e) { return null; } }
+function freplyUrl_(id) { return linkBase_() + '?a=freply&id=' + encodeURIComponent(id) + '&k=' + sign_(id + ':freply'); }
+function fchooseUrl_(id) { return linkBase_() + '?a=fchoose&id=' + encodeURIComponent(id) + '&k=' + sign_(id + ':fchoose'); }
+// 返事に電話番号・メール・URLを入れない（連絡はサイトを通す。Nori 2026-11-22「事業者同士にやらせたら介在価値なくなる」と同じ考え）
+function freqContactIn_(t) { return /0\d{1,4}[-‐ー−\s]?\d{1,4}[-‐ー−\s]?\d{3,4}|@|https?:\/\/|www\.|LINE ?ID/i.test(String(t || '')); }
+function freqStrip_(text) { return String(text || '').replace(/^.*御中\s*/m, '').replace(/（pet\.shiokonbu\.com で見て、問い合わせました）/, '').trim(); }
+
 function facAsk_(p) {
   var cat = clip_(p.cat, 20), fid = clip_(p.fid, 40), name = clip_(p.name, 60).trim(), email = clip_(p.email, 120).trim(), text = clip_(p.text, 3000).trim();
   if (!FAC_CATS[cat] || !fid || !name || !text || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'missing' };
@@ -304,19 +330,102 @@ function facAsk_(p) {
   if (!fac) return { ok: false, error: 'not_partner' };
   var test = /^\s*テスト/.test(name) || email.toLowerCase() === String(adminEmail_()).toLowerCase();
   var to = test ? adminEmail_() : fac.email, id = 'F' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'MMddHHmmss');
-  var sh = ensureSheet_(SpreadsheetApp.getActive(), '施設の問い合わせ', ['受付日時', '受付番号', '分野', '施設ID', '施設', 'お名前', 'メール', '内容', 'ページ', 'テスト', '結果']);
-  sh.appendRow([new Date(), id, FAC_CATS[cat], fid, fac.name, name, email, text, clip_(p.page, 200), test ? '○' : '', '']);
-  MailApp.sendEmail({ to: to, replyTo: email, name: FAC_SITE_NAME,
-    subject: (test ? '[テスト] ' : '') + '【' + FAC_SITE_NAME + '】' + name + ' 様からのお問い合わせ（' + FAC_CATS[cat] + '）',
-    body: fac.name + ' ご担当者さま\n\n' + FAC_SITE_NAME + '（pet.shiokonbu.com）をご覧になった飼い主さまから、お問い合わせが届きました。\n' +
-      'このメールにそのまま返信すると、飼い主さま（' + email + '）に届きます。\n\n■ お名前：' + name + ' 様\n■ メール：' + email + '\n■ 受付番号：' + id + '\n\n' + text +
-      '\n\n――――――――――\n飼い主さまは、このお問い合わせを貴社にお送りすることに同意していらっしゃいます。お名前・連絡先は、このお問い合わせへのお返事のためだけにお使いください。\n' + FAC_SITE_NAME });
+  var body = freqStrip_(text);
+  freqSheet_().appendRow([new Date(), id, FAC_CATS[cat], fid, fac.name, name, email, text, clip_(p.page, 200), test ? '○' : '', FREQ_ST.WAIT, '', '']);
+  // 施設へ：条件だけ（お名前・メールは申込みが決まるまでお伝えしない）
+  MailApp.sendEmail({ to: to, name: FAC_SITE_NAME,
+    subject: (test ? '[テスト] ' : '') + '【' + FAC_SITE_NAME + '】空き状況と料金のお問い合わせ（' + FAC_CATS[cat] + '・' + id + '）',
+    body: fac.name + ' ご担当者さま\n\n' + FAC_SITE_NAME + '（pet.shiokonbu.com）をご覧になった飼い主さまから、空き状況と料金のお問い合わせが届きました。\n' +
+      '下のページから「お受けできるか・日時・料金」をお知らせください。お返事は飼い主さまにお届けし、飼い主さまが「この内容で申し込む」を押した時点で申込みが確定します。\n' +
+      '確定したときに、飼い主さまのお名前とメールアドレスをお知らせします。\n\n■ 受付番号：' + id + '\n\n' + body +
+      '\n\n▼ お返事のページ\n' + freplyUrl_(id) + '\n\n――――――――――\nこのメールへの返信は、' + FAC_SITE_NAME + 'の運営者に届きます。\n' + FAC_SITE_NAME });
   MailApp.sendEmail({ to: email, name: FAC_SITE_NAME,
-    subject: '【' + FAC_SITE_NAME + '】' + fac.name + ' にお問い合わせをお送りしました',
-    body: name + ' 様\n\n' + FAC_SITE_NAME + 'をご利用いただき、ありがとうございます。\n次の内容を ' + fac.name + ' にお送りしました。お返事は ' + fac.name + ' から、このメールアドレスに直接届きます。\n\n■ 受付番号：' + id + '\n\n' + text +
-      '\n\n――――――――――\n料金や日程は、' + fac.name + ' からのお返事でご確認ください。このメールへのご返信は、' + FAC_SITE_NAME + 'の運営者に届きます。\n' + FAC_SITE_NAME + '　https://pet.shiokonbu.com/' });
+    subject: '【' + FAC_SITE_NAME + '】' + fac.name + ' に空き状況と料金をお問い合わせしました',
+    body: name + ' 様\n\n' + FAC_SITE_NAME + 'をご利用いただき、ありがとうございます。\n次の内容を ' + fac.name + ' にお送りしました（お名前・メールアドレスは、まだお伝えしていません）。\n' +
+      'お返事が届いたら、このメールアドレスにお知らせします。そのお返事を見て「この内容で申し込む」を押すまで、申込みは確定しません。\n\n■ 受付番号：' + id + '\n\n' + body +
+      '\n\n――――――――――\nこのメールへのご返信は、' + FAC_SITE_NAME + 'の運営者に届きます。\n' + FAC_SITE_NAME + '　https://pet.shiokonbu.com/' });
   try { notifyAdmin_((test ? '[テスト] ' : '') + '[施設の問い合わせ] ' + fac.name, id + ' ' + FAC_CATS[cat] + ' / ' + name + ' 様\n\n' + text); } catch (err) {}
   return { ok: true, id: id };
+}
+
+// 施設の返事のページ（a=freply）
+function facReplyPage_(q) {
+  if (!q.id || q.k !== sign_(q.id + ':freply')) return page_('リンクが正しくありません', '<p>届いたメールのリンクから、もう一度開いてください。</p>');
+  var f = freqFind_(q.id);
+  if (!f) return page_('見つかりません', '<p>このお問い合わせは見つかりませんでした。</p>');
+  var d = f.data, st = d['結果'];
+  if (st === FREQ_ST.DONE) return page_('申込みは確定しています', '<p>確定のメールをご確認ください。</p>');
+  var cond = '<div class="box">' + nl2br_(esc_('受付番号：' + d['受付番号'] + '\n\n' + freqStrip_(d['内容']))) + '</div>';
+  var notice = '';
+  if (q.go === '1') {
+    var ok = q.ok === 'yes', when = clip_(q.when, 120).trim(), fee = clip_(q.fee, 120).trim(), msg = clip_(q.msg, 400).trim();
+    if (q.ok !== 'yes' && q.ok !== 'no') notice = 'お受けできるかを選んでください。';
+    else if (ok && (!when || !fee)) notice = 'お受けできる日時と料金を入れてください。';
+    else if (freqContactIn_(when + fee + msg)) notice = '電話番号・メールアドレス・URLは書かずにお送りください（ご連絡はこのサイトを通してお届けします。申込みが確定したら、飼い主さまのご連絡先をお知らせします）。';
+    else {
+      var rep = { ok: ok, when: when, fee: fee, msg: msg, at: new Date().toISOString() };
+      freqSet_(f, '返事JSON', JSON.stringify(rep)); freqSet_(f, '結果', ok ? FREQ_ST.REPLIED : FREQ_ST.NO);
+      var test = d['テスト'] === '○', to = test ? adminEmail_() : d['メール'];
+      MailApp.sendEmail({ to: to, name: FAC_SITE_NAME,
+        subject: (test ? '[テスト] ' : '') + '【' + FAC_SITE_NAME + '】' + d['施設'] + ' からお返事が届きました（' + d['受付番号'] + '）',
+        body: d['お名前'] + ' 様\n\n' + d['施設'] + ' から、お問い合わせへのお返事が届きました。\n\n' +
+          (ok ? '■ お受けできる日時：' + when + '\n■ 料金：' + fee + (msg ? '\n■ ひとこと：' + msg : '') +
+            '\n\nこの内容でよければ、下のページで「この内容で申し込む」を押してください。押した時点で申込みが確定し、' + d['施設'] + ' にお名前とメールアドレスをお知らせします。\n' + fchooseUrl_(d['受付番号']) +
+            '\n\n※料金は施設のお返事のままです。当日の内容で変わることがあります。お支払いは当日、' + d['施設'] + ' に直接お願いします。'
+            : '残念ながら、今回はお受けできないとのお返事でした。' + (msg ? '\n■ ひとこと：' + msg : '') + '\n\nほかの施設は、一覧からお探しいただけます。\nhttps://pet.shiokonbu.com/') +
+          '\n\n――――――――――\nこのメールへのご返信は、' + FAC_SITE_NAME + 'の運営者に届きます。\n' + FAC_SITE_NAME });
+      try { notifyAdmin_('[施設の返事] ' + d['施設'], d['受付番号'] + ' ' + (ok ? '受けられる / ' + when + ' / ' + fee : '受けられない') + (msg ? '\n' + msg : '')); } catch (err) {}
+      return page_('お返事をお送りしました', '<p>飼い主さまにお届けしました。' + (ok ? '飼い主さまが申し込むと、確定のメールでお名前とメールアドレスをお知らせします。' : 'ご確認ありがとうございました。') + '</p>' + cond);
+    }
+  }
+  var prev = freqReply_(f) || {};
+  return page_('空き状況と料金のお返事', (notice ? '<p class="note"><b>' + esc_(notice) + '</b></p>' : '') + cond +
+    '<form method="get" action="' + esc_(linkBase_()) + '" target="_top">' + hidden_('a', 'freply') + hidden_('id', q.id) + hidden_('k', q.k) + hidden_('go', '1') +
+    '<label for="fr_ok">お受けできますか</label><select id="fr_ok" name="ok"><option value="">えらんでください</option><option value="yes"' + (prev.ok === true ? ' selected' : '') + '>お受けできます</option><option value="no"' + (prev.ok === false ? ' selected' : '') + '>今回はお受けできません</option></select>' +
+    '<label for="fr_when">お受けできる日時</label><input id="fr_when" name="when" maxlength="120" placeholder="例：12月1日（月）14時から" value="' + esc_(prev.when || '') + '">' +
+    '<label for="fr_fee">料金（税込）</label><input id="fr_fee" name="fee" maxlength="120" placeholder="例：個別火葬 28,000円（お迎え込み）" value="' + esc_(prev.fee || '') + '">' +
+    '<label for="fr_msg">ひとこと（なくてもかまいません）</label><textarea id="fr_msg" name="msg" maxlength="400" placeholder="例：当日は首輪を外してお待ちください">' + esc_(prev.msg || '') + '</textarea>' +
+    '<p class="note">電話番号・メールアドレス・URLは書かないでください。申込みが確定したら、飼い主さまのご連絡先をお知らせします。</p>' +
+    '<button type="submit">この内容で返事する</button></form>');
+}
+
+// 飼い主さまが申し込むページ（a=fchoose）
+function facChoosePage_(q) {
+  if (!q.id || q.k !== sign_(q.id + ':fchoose')) return page_('リンクが正しくありません', '<p>届いたメールのリンクから、もう一度開いてください。</p>');
+  var f = freqFind_(q.id), rep = f && freqReply_(f);
+  if (!f) return page_('見つかりません', '<p>このお問い合わせは見つかりませんでした。</p>');
+  var d = f.data;
+  if (d['結果'] === FREQ_ST.DONE) return page_('申込みは確定しています', '<p>' + esc_(d['施設']) + 'への申込みは確定しています。確定のメールをご確認ください。</p>');
+  if (!rep || !rep.ok) return page_('まだ申し込めません', '<p>' + esc_(d['施設']) + 'からのお返事がまだないか、今回はお受けできないとのお返事です。</p>');
+  var box = '<div class="box">■ 施設：' + esc_(d['施設']) + '<br>■ 日時：' + esc_(rep.when) + '<br>■ 料金：' + esc_(rep.fee) + (rep.msg ? '<br>■ ひとこと：' + esc_(rep.msg) : '') + '<br>■ お支払い：当日、' + esc_(d['施設']) + 'に直接</div>';
+  if (q.go === '1') {
+    freqSet_(f, '結果', FREQ_ST.DONE); freqSet_(f, '確定日時', new Date());
+    var test = d['テスト'] === '○', fac = facPartnerByName_(d['施設ID']);
+    var facTo = test || !fac ? adminEmail_() : fac.email, ownTo = test ? adminEmail_() : d['メール'];
+    MailApp.sendEmail({ to: facTo, name: FAC_SITE_NAME,
+      subject: (test ? '[テスト] ' : '') + '【' + FAC_SITE_NAME + '】申込みが確定しました（' + d['受付番号'] + '）',
+      body: d['施設'] + ' ご担当者さま\n\n飼い主さまが、お返事の内容で申し込みました。\n\n■ お名前：' + d['お名前'] + ' 様\n■ メール：' + d['メール'] +
+        '\n■ 日時：' + rep.when + '\n■ 料金：' + rep.fee + '\n\n' + freqStrip_(d['内容']) +
+        '\n\nお名前・メールアドレスは、この申込みのご連絡のためだけにお使いください。\n――――――――――\n' + FAC_SITE_NAME });
+    MailApp.sendEmail({ to: ownTo, name: FAC_SITE_NAME,
+      subject: '【' + FAC_SITE_NAME + '】' + d['施設'] + ' への申込みが確定しました',
+      body: d['お名前'] + ' 様\n\n次の内容で申込みが確定しました。' + d['施設'] + ' から、このメールアドレスにご連絡があります。\n\n■ 受付番号：' + d['受付番号'] +
+        '\n■ 日時：' + rep.when + '\n■ 料金：' + rep.fee + '\n■ お支払い：当日、' + d['施設'] + ' に直接\n\n日時の変更・取り消しは、' + d['施設'] + ' からのご連絡にご返信ください。\n――――――――――\n' + FAC_SITE_NAME + '　https://pet.shiokonbu.com/' });
+    try { notifyAdmin_('[施設の申込み確定] ' + d['施設'], d['受付番号'] + ' ' + d['お名前'] + ' 様 / ' + rep.when + ' / ' + rep.fee); } catch (err) {}
+    return page_('申込みが確定しました', '<p>確定のメールをお送りしました。' + esc_(d['施設']) + 'からご連絡があります。</p>' + box);
+  }
+  return page_('この内容で申し込みますか？', box +
+    '<p>押すと申込みが確定し、' + esc_(d['施設']) + 'にお名前とメールアドレスをお知らせします。</p>' +
+    '<form method="get" action="' + esc_(linkBase_()) + '" target="_top">' + hidden_('a', 'fchoose') + hidden_('id', q.id) + hidden_('k', q.k) + hidden_('go', '1') +
+    '<button type="submit">この内容で申し込む</button></form>');
+}
+// 施設ID から提携先（受付中○）を引く（分野は問わない。確定の連絡先に使う）
+function facPartnerByName_(fid) {
+  var sh = ensureSheet_(SpreadsheetApp.getActive(), '施設の提携先', ['分野', 'ID', '名前', 'メール', '受付中', 'メモ']);
+  if (sh.getLastRow() < 2) return null;
+  var v = sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues();
+  for (var i = 0; i < v.length; i++) if (String(v[i][1]).trim() === String(fid)) return /@/.test(v[i][3]) ? { name: String(v[i][2]), email: String(v[i][3]).trim() } : null;
+  return null;
 }
 
 /* ───────── お問い合わせ（LPの /contact/） ───────── */
@@ -1096,6 +1205,7 @@ function doGet(e) {
     if (q.a === 'accept') return acceptPage_(q);
     if (q.a === 'cancel') return cancelPage_(q);
     if (q.a === 'choose') return choosePage_(q);
+    if (q.a === 'freply' || q.a === 'fchoose') { PAGE_BRAND = FAC_SITE_NAME; return q.a === 'freply' ? facReplyPage_(q) : facChoosePage_(q); }
     if (q.a === 'withdraw') return withdrawPage_(q);
     if (q.a === 'pcancel') return partnerCancelPage_(q);
     if (q.a === 'ride') return ridePage_(q);
@@ -2468,6 +2578,7 @@ function payForPartner_(pt) {
 
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
+var PAGE_BRAND = ''; // 施設の返事・申込みのページは「ペットのくらし窓口」（タクシー以外の分野のサイト名）
 function page_(title, inner) {
   var css = 'body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fff8f2;color:#1c1a18;margin:0;padding:24px 16px;line-height:1.7}' +
     '.card{max-width:560px;margin:0 auto;background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 8px 24px rgba(0,0,0,.06)}' +
@@ -2481,9 +2592,9 @@ function page_(title, inner) {
     return ContentService.createTextOutput(JSON.stringify({ ok: true, title: title, html: inner }))
       .setMimeType(ContentService.MimeType.JSON);
   }
-  var html = '<!doctype html><html><head><meta charset="utf-8"><base target="_top"><style>' + css + '</style></head><body><div class="brand">' + esc_(CONFIG.SERVICE_NAME) +
+  var html = '<!doctype html><html><head><meta charset="utf-8"><base target="_top"><style>' + css + '</style></head><body><div class="brand">' + esc_(PAGE_BRAND || CONFIG.SERVICE_NAME) +
     '</div><div class="card"><h1>' + esc_(title) + '</h1>' + inner + '</div></body></html>';
-  return HtmlService.createHtmlOutput(html).setTitle(title + '｜' + CONFIG.SERVICE_NAME)
+  return HtmlService.createHtmlOutput(html).setTitle(title + '｜' + (PAGE_BRAND || CONFIG.SERVICE_NAME))
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
