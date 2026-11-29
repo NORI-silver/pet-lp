@@ -3125,11 +3125,9 @@ function pconfReceipt_(to, coName, name, isNew) {
   var what = isNew ? '提携のお申し込み' : '公式サイトの内容のご確認';
   return mail_(to, '【' + CONFIG.SERVICE_NAME + '】' + what + 'を受け付けました',
     coName + '\nご担当の ' + name + ' さま\n\n' +
-    'ペットタクシー予約窓口の塩田です。\n' + what + 'を受け付けました。お時間をいただき、ありがとうございます。\n\n' +
-    'いただいた内容をもとに、料金の計算と、お送りするご依頼の条件をこちらでそろえます。確かめたいところがあれば、このメールアドレスからおうかがいします。\n' +
-    'ご依頼をお送りできるようになりましたら、あらためてご連絡します。それまでは、ご依頼は届きません。\n\n' +
-    '内容を直したいときや、お心当たりがないときは、このメールにそのままご返信ください。\n\n' +
-    CONFIG.SERVICE_NAME + ' 塩田\n' + CONFIG.FROM_EMAIL + '\n');
+    what + 'を受け付けました。ありがとうございます。\n' +
+    '内容を確認し、あらためてご連絡します。\n\n' +
+    CONFIG.SERVICE_NAME + '\n' + CONFIG.FROM_EMAIL + '\n');
 }
 function pconfTermsUrl_() { return CONFIG.SITE_URL.replace(/\/$/, '') + '/partner/terms/'; }
 function pconfTermsReady_() {
