@@ -576,7 +576,9 @@ def _relink(root, top):
     parts = re.split(r'(?=<div class="emg-item[^>]*? data-fid=")', t)
     for k, blk in enumerate(parts):
         if 'class="pc-m"' not in blk: continue
-        fid = re.match(r'<div class="emg-item[^>]*? data-fid="([^"]+)"', blk).group(1)
+        m = re.match(r'<div class="emg-item[^>]*? data-fid="([^"]+)"', blk)
+        if not m: continue  # data-fid のないカード（ホテルなど）は、県の箱の見出しのリンクのまま（_convert の more が同じ県のページ）
+        fid = m.group(1)
         c = sorted(set(where.get(fid, [])), key=lambda r: (r.count("/"), r))
         if not c: raise SystemExit(f"relink: {top} {fid} 宛先のページがない")
         parts[k] = re.sub(r'(<p class="pc-m"><a href=")[^"]*"', lambda q: q.group(1) + c[0] + "#c-" + fid + '"', blk, count=1)
