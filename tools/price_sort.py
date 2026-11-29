@@ -29,6 +29,7 @@ def base_yen(record, category=None):
     facts = [f for f in record.get('facts', []) if isinstance(f, dict) and re.match(r'^(?:料金|基本料金|宿泊料金)', f.get('k', ''))]
     # 条件付きの別プランから最低額を借りない。最初の通常料金の項目を使う。
     for fact in facts:
+        if 'yen' in fact and fact['yen'] is None: return None
         text = fact.get('v', '')
         if isinstance(text, str) and _CONDITIONAL.search(text): continue
         return amount(text, category)

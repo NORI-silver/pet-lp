@@ -1376,8 +1376,8 @@ table.t2s.t2s.t2s.t2s td:empty,table.t2s.t2s.t2s.t2s td:has(>div:empty){display:
     <h3>神奈川県の市ごとのペットタクシー</h3><ul><li><a href="/kanagawa/yokohama/">横浜市のペットタクシー（よく行く区間の料金の目安）</a></li><li><a href="/kanagawa/kawasaki/">川崎市のペットタクシー（よく行く区間の料金の目安）</a></li><li><a href="/kanagawa/sagamihara/">相模原市のペットタクシー（よく行く区間の料金の目安）</a></li><li><a href="/kanagawa/fujisawa/">藤沢市のペットタクシー（よく行く区間の料金の目安）</a></li></ul>
     <h3>神奈川県の夜間・救急の動物病院</h3>
     <p>夜や休日に具合が悪くなったときのために、神奈川県の夜間・救急の動物病院を受付時間つきで<a href="/hospital/night/#pref=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C">夜間・救急の動物病院の一覧</a>にまとめています。往診専門の動物病院（家まで来てくれる獣医さん）は<a href="/hospital/visit/#pref=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C">往診の一覧</a>、猫だけを診る病院は<a href="/hospital/cat/#pref=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C">猫専門の動物病院</a>にあります。</p>
-    <h3>神奈川県のドッグラン</h3><p>神奈川県には、ドッグランが13か所あります（公営9・お店・施設4。東扇島東公園 わんわん広場（ドッグラン）、新横浜公園ドッグラン、ドッグアイランド瀬谷店など）。料金・利用登録・利用時間・小型犬エリアの有無は<a href="/dogrun/kanagawa/">神奈川県のドッグラン</a>にまとめています。</p>
-    <h3>神奈川県のペットのサービス</h3><p>載せている一覧：<a href="/hospital/night/kanagawa/">神奈川県の夜間・救急の動物病院（8院）</a>、<a href="/sougi/kanagawa/">神奈川県のペット葬儀・火葬・霊園（18か所）</a>、<a href="/rojin-home/kanagawa/">神奈川県の老犬ホーム・老猫ホーム（14施設）</a>、<a href="/dog-trainer/kanagawa/">神奈川県のドッグトレーナー・しつけ教室（126件）</a>、<a href="/pet-sitter/kanagawa/">神奈川県のペットシッター（181店）</a>、<a href="/trimming/kanagawa/">神奈川県の出張トリミング・訪問トリミング（472件）</a>、<a href="/pet-hotel/kanagawa/">神奈川県のペットホテル（338件）</a>。</p>
+    <h3>神奈川県のドッグラン</h3><p>神奈川県には、ドッグランが13か所あります（公営9・お店・施設4。ドッグアイランド瀬谷店、DOG DEPT + CAFE 湘南江ノ島店のドッグラン、東扇島東公園 わんわん広場（ドッグラン）など）。料金・利用登録・利用時間・小型犬エリアの有無は<a href="/dogrun/kanagawa/">神奈川県のドッグラン</a>にまとめています。</p>
+    <h3>神奈川県のペットのサービス</h3><p>載せている一覧：<a href="/hospital/night/kanagawa/">神奈川県の夜間・救急の動物病院（8院）</a>、<a href="/sougi/kanagawa/">神奈川県のペット葬儀・火葬・霊園（29か所）</a>、<a href="/rojin-home/kanagawa/">神奈川県の老犬ホーム・老猫ホーム（14施設）</a>、<a href="/dog-trainer/kanagawa/">神奈川県のドッグトレーナー・しつけ教室（126件）</a>、<a href="/pet-sitter/kanagawa/">神奈川県のペットシッター（181店）</a>、<a href="/trimming/kanagawa/">神奈川県の出張トリミング・訪問トリミング（472件）</a>、<a href="/pet-hotel/kanagawa/">神奈川県のペットホテル（338件）</a>。</p>
   </div>
 </section>
 
@@ -2623,6 +2623,23 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     } else if (e.key === "Escape") closeList(e.target);
   });
   // 種類を変えたら、合わない犬種・猫種は消す
+  // [E] 11/28 問い合わせの分析：「猫100kg」で送られた（1124-2406）。動物ごとにありえる体重の上限を付け、超えたらその場で直してもらう
+  var WMAX = {"犬": 100, "猫": 15, "うさぎ": 10, "フェレット": 3, "ハムスター・モルモットなどの小動物": 3, "鳥": 5, "爬虫類・両生類": 100, "魚": 50, "そのほかの動物": 120};
+  function weightCheck(card){
+    if (!card) return "";
+    var inp = card.querySelector("input[name$=_weight]"), sp = card.querySelector("input[name$=_species]:checked"), kind = card.querySelector("select[name$=_kind]");
+    if (!inp) return "";
+    var name = sp ? (sp.value === "その他" ? (kind && kind.value) || "" : sp.value) : "", lim = WMAX[name] || 120, v = Number(inp.value);
+    inp.max = String(lim);
+    var msg = inp.value !== "" && isFinite(v) && v > lim ? (name || "ペット") + "の体重が" + v + "kgになっています。" + lim + "kgまでで入れ直してください。" : "";
+    inp.setCustomValidity(msg);
+    var note = card.querySelector(".werr");
+    if (!note) { note = document.createElement("p"); note.className = "werr"; note.style.cssText = "margin:6px 0 0;font-size:.84rem;font-weight:700;color:#c0392b"; inp.parentNode.appendChild(note); }
+    note.textContent = msg; note.hidden = !msg;
+    return msg;
+  }
+  petsBox.addEventListener("input", function(e){ if (/_weight$/.test(e.target.name || "")) weightCheck(e.target.closest(".pet")); });
+  petsBox.addEventListener("change", function(e){ if (/_(species|kind|weight)$/.test(e.target.name || "")) weightCheck(e.target.closest(".pet")); });
   petsBox.addEventListener("change", function(e){
     if (/_(species|care)$/.test(e.target.name)) syncPetCard(e.target.closest(".pet"));
     if (!/_species$/.test(e.target.name)) return;
@@ -3960,6 +3977,8 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
       err.textContent = msg; err.style.display = "block";
       if (el) jumpTo(el);
     }
+    var wbad = Array.prototype.map.call(petsBox.querySelectorAll(".pet"), function(c){ return [c, weightCheck(c)]; }).filter(function(x){ return x[1]; })[0];
+    if (wbad) { openRefine("pet", true); return fail(wbad[1], wbad[0].querySelector("input[name$=_weight]")); }
     if (!form.checkValidity()) {
       var miss = missingFields(null);
       if (miss.some(function(x){ return x.el.closest(".s1-hide"); })) openRefine("send", true);

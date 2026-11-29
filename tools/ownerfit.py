@@ -169,6 +169,8 @@ def _find(t, key):
         if not m: continue
         if re.search(NEG, s[m.start():]) and not re.search(r"相談", s[m.start():]):
             return 2
+        if key == "mitori" and (re.match(r"[^、。]{0,6}(では|とは)(ない|ありません|書いていない|書いていません)", s[m.end():]) or re.match(r"(の)?ボランティア", s[m.end():])):
+            continue  # 「看取りの預かりではない」は、その施設の内容に当たらない言い方。合うにも合わないにも数えない（2026-11-29 WILL。「看取りボランティア募集」は施設のサービスではない、Rc8b985c。ほかの項目は変えない）
         if key == "pickup" and re.search(r"(行っ|して)(て(い)?|ており)ません|行っておらず", s[m.start():]):
             return 2  # 「送迎は行っておりません」は送迎なし（2026-11-27）
         hit = 1

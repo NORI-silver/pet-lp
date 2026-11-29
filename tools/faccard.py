@@ -224,7 +224,7 @@ def _fit_table():
         a = _kinds_in(t)
         if "猫は受けていません" in t: a = [k for k in a if k != "cat"]
         sizes, kg = None, None
-        if "小型犬5kg未満" in t: sizes = ["s"]
+        if "小型犬5kg未満" in t: sizes = ["s", "m"] if "中型犬15kg未満" in t else ["s"]  # 中型犬（15kg未満）も受けると公式サイトにあれば、中型の子で絞っても出す
         elif re.search(r"大型|小型・中型・大型", t): sizes = ["s", "m", "l"]
         m = re.search(r"(\d+)kgまで", t)
         if m: kg = int(m.group(1))
@@ -733,11 +733,17 @@ def _star_pad(h):
         out.append('<a class="fc-a fc-a-star" href="https://www.google.com/maps/search/?api=1&query=' + _uq_compact(nm + pf) + '" target="_blank" rel="noopener">リンクの文字の分の見積もり用の文字列</a>')
     return "".join(out)
 
+_EST_BASE = 52 * 1024
+_EST_ROJIN_NATIONAL = 54528  # 老犬ホームの全国のページだけ：県ごと3件の見積もりが料金の項目を足すと53,608になり、52*1024（53,248）を360バイト超えて2件に落ちるため。実際の上限（61,440・cardpolicy 60,800）は変えない。2026-11-28 さらに4施設（R027・R036・R142・R122）の料金の項目を足すと3件の見積もりが53,865になり、前の上限53,760を105バイト超えて2件に落ち20施設が消えるため、54,016（53,248+768）にした。出来上がりの全国のページは gzip 60,659（実際の上限60,800の内） 2026-11-28 #926 が全国のページに集計の箱（stats_html）を足し、見積もりが54,016を超えて県ごと2件に落ち20施設が消えるため、54,528（54,016+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。出来上がりの全国のページは gzip 60,233、data-fid 115のまま
+_EST_LIMIT = _EST_BASE
+_ROJIN_NATIONAL_KEEP = ("R068", "R070", "R138", "R037")  # 2026-11-29 公式サイトで確かめた8施設を足したとき、県ごとの3件の枠から押し出された3件（R068・R070・R138。足す前に全国のページに出ていた）と、同じ福岡県の枠にいるR037。tests/rojin-national-baseline.test.cjs が全国のページから消えた施設を検出する
+_SOUGI_NATIONAL_KEEP = ("S70883b", "S11d757", "S117e63")  # 88件を足したとき、県ごとの2件の枠から押し出された3件（足す前に全国のページに出ていた）
+
 def _too_big(h):
     """情報ページの重さの上限（tests/info-light.test.cjs の60KB）を超えるなら作りかえない（全部の施設を並べる全国のページ。県のページで見せる）"""
     import gzip
     # 2026-11-27 マップへ飛ぶ口コミのリンクを外した。以前の件数の決め方（リンクの分だけ重い前提で作った余裕）を変えないよう、外す前と同じ重さの見積もりを足して測る。
-    return len(gzip.compress((h + _star_pad(h)).encode("utf-8"), 9)) > 52 * 1024  # あとで cardskin.py がカードの形をそろえて少し重くなるので、余裕を残す
+    return len(gzip.compress((h + _star_pad(h)).encode("utf-8"), 9)) > _EST_LIMIT  # あとで cardskin.py がカードの形をそろえて少し重くなるので、余裕を残す
 
 def _trim(h, keep, retained=()):
     """全国のページで重すぎるとき、都道府県ごとの箱（emg-pref、見出しに県のページへのリンク）に最初の keep 件だけ残し、のこりは県のページへのリンクにする（施設は県のページにすべて載っている。tests/info-light の「上限を超えたら県のページへのリンクに」）"""
@@ -911,6 +917,10 @@ def build(ROOT):
             national = os.path.normpath(base) == os.path.normpath(os.path.join(ROOT, d))
             summary_max = {"dog-trainer": 3, "pet-hotel": 3}.get(d) if national else None
             retained = ("T114",) if national and d == "dog-trainer" else ()
+            if national and d == "rojin-home": retained = _ROJIN_NATIONAL_KEEP
+            if national and d == "sougi": retained = _SOUGI_NATIONAL_KEEP  # 葬儀の全国のページ：取り込みで施設が増えても、すでに見えていた施設を県ごとの2件の枠から押し出さない
+            global _EST_LIMIT
+            _EST_LIMIT = _EST_ROJIN_NATIONAL if (national and d == "rojin-home") else _EST_BASE
             h2 = None if summary_max else _one(h, conf, fbn)
             # 全部の施設を並べる全国のページが重すぎるときは、県ごとに数件だけ残して県のページへのリンクにする（写真のない古い形のまま残さない）
             for keep in (n for n in (8, 6, 4, 3, 2) if summary_max is None or n <= summary_max):

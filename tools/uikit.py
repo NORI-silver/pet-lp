@@ -71,7 +71,7 @@ a.ux-c-n{text-decoration:underline;text-decoration-color:#e3d3c6;text-underline-
 .ux-c .dr-tags{margin:0 0 6px}
 .ux-c .ux-c-l{margin:3px 0 0;font-size:.85rem;color:#4a3f37;display:flex;gap:6px;line-height:1.45}.ux-c-l i{font-style:normal;flex:0 0 1.2em;text-align:center}
 .ux-c-a{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.ux-c-a .ux-btn{justify-content:center;padding:10px 6px;font-size:.88rem}
+.ux-c-a .ux-btn{justify-content:center;padding:10px 6px;font-size:.88rem;text-align:center;line-height:1.3;word-break:keep-all;overflow-wrap:normal}.ux-c-rt{margin:6px 0 2px}.ux-c-rt a{color:#a8410a;font-weight:700;font-size:.88rem}
 .ux-btn.l{background:#fff;color:#2b2622!important;border:1px solid #d9c9bb}
 .ux-c-s{margin:8px 0 0;font-size:.82rem;text-align:center}.ux-c-s a{color:#a8410a}
 .ux-c-d{margin-top:8px;border-top:1px solid #f5ebe2;padding-top:4px}
@@ -347,7 +347,7 @@ SVC = {
                      ("幼稚園・保育園", "犬の幼稚園", ["犬の幼稚園", "幼稚園", "デイケア"]), ("預かり訓練", "預かり訓練", ["お預かり", "一時預かり"])],
                     [("オンライン", "オンライン", ["オンラインレッスン"]), ("cert", "資格・認定を持っている", [])]),
     "rojin-home": ("どの子ですか？", "どんなホームをお探しですか？",
-                   [("long", "長期・終身のお預かり", []), ("menkai", "面会できる", []), ("mitori", "看取りまで対応", []), ("pickup", "送迎あり", ["送迎"]), ("staff24", "24時間スタッフがいる", [])],[]),
+                   [("long", "長期のお預かり", []), ("menkai", "面会できる", []), ("mitori", "看取りまで対応", []), ("pickup", "送迎あり", ["送迎"]), ("staff24", "24時間スタッフがいる", [])],[]),
     "sougi": (None, "どんな見送り方をお考えですか？",
               [("個別火葬", "個別に火葬", ["立ち会い火葬"]), ("合同火葬", "合同で火葬", []), ("お迎えまたは訪問火葬", "お迎えまたは訪問火葬", ["お迎え"]), ("立ち会い", "立ち会える", ["立ち会い火葬"]), ("霊園・納骨", "霊園・納骨堂", ["霊園", "納骨堂", "納骨"])],
               [("お骨を返してもらえる", "お骨を返してもらえる", []), ("料金を公開", "料金が書いてある", []),

@@ -6,13 +6,15 @@
 import json, os, re
 import prefkeep
 import facility_review_links as RL
+import rojin_review
+_RV_OK = rojin_review.verified_ids()
 
 J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rojin.json"), encoding="utf-8"))
 
 SLUG = "rojin-home"
 H1 = "全国の老犬ホーム・老猫ホーム"
-TITLE = "老犬ホーム・老猫ホームを探す｜短期・長期預かりと費用｜ペットのくらし窓口"
-DESC = "老犬ホームは、シニア犬を預かり、食事や排せつの介助、見守りなどを行う施設です。短期・長期・生涯預かりの違いや費用、受け入れ条件を地域別に比較できます。老猫ホームも探せます。"
+TITLE = "老犬ホーム・老猫ホームを探す｜老犬介護・短期・長期預かりと費用｜ペットのくらし窓口"
+DESC = "老犬ホームは、シニア犬を預かり、食事や排せつの介助、見守りなどを行う施設です。短期・長期・生涯預かりの違いや費用、受け入れ条件を地域別に比較できます。老猫ホームも探せます。犬の介護施設や猫の介護先を探す方にも。"
 CHIBA_DESC = "千葉県でシニア犬や猫を預けられる老犬ホーム・老猫ホームを比較。短期・長期・生涯預かり、大型犬や寝たきりの子の受け入れ、入所金・月額、見学の条件を確認できます。料金は公開されている施設のみ掲載しています。"
 
 BEFORE = [
@@ -56,13 +58,15 @@ def _card(e, h):
     # [B] 2026-11-22 Nori「他のサイトにいって追加で調べることがないように」：公式サイトに書いてある料金・条件・時間などもカードに
     for f in h.get("facts", []):
         if (f["k"] in ("料金", "ふくまれるお世話", "別料金", "受け入れ条件", "見学・面会", "病院", "用意するもの", "営業・受付時間", "お支払い", "部屋", "お世話", "1泊・日帰り", "定休日", "駐車場") and not (f["k"] == "見学・面会" and h.get("visit"))) or (f.get("show") and not (f["k"] in ("見学", "面会") and h.get("visit"))):
-            extra += f'<small>{e(f["k"])}：{e(f["v"])}</small>'
+            extra += f'<small>{e(f["k"])}：{e(f["sum"] if f["k"] == "料金" and f.get("cardsum") and f.get("sum") else f["v"])}</small>'  # 長い条件つきの料金（cardsum: true の施設）：一覧のもとのカードには要約。全文（出典つき）は tools/cardpolicy.py が rojin.json から県のページのカードの「料金（全文）」に置く
     for label, value in decisionfit.rows("rojin-home", h):
         extra += f'<small>{e(label)}：{e(value)}</small>'
     fa = f' data-cat="rojin" data-fid="{e(h["id"])}" data-name="{e(h["name"])}"' + (' data-partner="1"' if h.get("partner") else '')  # facility.js（問い合わせ文・提携先へは当サイトから送る）
     review = RL.link("rojin", h, scope="facility")
-    if not review and h.get("review_query"):
-        review = f'<div class="emg-score" data-id="{e(h["id"])}"></div>'
+    if not review and h["id"] in _RV_OK:
+        review = f'<div class="emg-score" data-id="{e(h["id"])}" data-rg="1"></div>'
+    elif not review:
+        review = '<small class="rv-unk">口コミ：未確認</small>'  # 確かめ済みの場所IDがない施設。カードの形（faccard の「そのほか」）を保つ役目もある
     return (f'<div class="emg-item emg-co"{decisionfit.attrs("rojin-home", h)}{fa}><a href="{e(h["url"])}" target="_blank" rel="noopener"><b>{e(h["name"])}</b></a>'
             f'<small>{e(h["city"])}</small>{extra}'
             + review + "</div>")
@@ -101,12 +105,20 @@ def render(ctx):
       ("入所の日や面会の日の移動はどうすれば？", "施設によっては送迎をしているところもあるので、まず施設にたずねてみてください。寝たきりの子は、体を支えられるクッションやバスタオルを用意すると安心です。"),
     ]
     faq_html = "".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in faq)
+    def _rk(ks):
+        return sum(1 for h in J["homes"] if any((f.get("k") or "") in ks for f in h.get("facts", []) if isinstance(f, dict)))
+    n_cat = sum(1 for h in J["homes"] if _cat_ok(h))
+    stats_html = ('<div class="emg-tips"><h4>全国の老犬ホーム・老猫ホームのデータ</h4><dl>'
+      f'<dt>掲載数</dt><dd>全国{len(J["homes"])}施設。猫を受け入れる老猫ホームは{n_cat}施設です。</dd>'
+      f'<dt>料金と受け入れ条件</dt><dd>料金の記載がある施設は{_rk(("料金",))}施設、受け入れ条件の記載がある施設は{_rk(("受け入れ条件",))}施設です。</dd>'
+      f'<dt>見学・面会</dt><dd>見学・面会の案内の記載がある施設は{_rk(("見学・面会", "見学", "面会"))}施設です。</dd>'
+      '</dl><p class="emg-tips-note">件数は、公式サイトの記載を項目ごとに整理したデータから、その項目の記載がある施設だけを数えています。受け入れの実際は施設にご確認ください。</p></div>')
     ld = '<script type="application/ld+json">\n' + json.dumps([
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "ペットのくらし窓口", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": H1, "item": url}]},
       {"@context": "https://schema.org", "@type": "ItemList", "name": H1, "numberOfItems": len(shown),
-       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": h["name"], "url": h["url"]} for i, h in enumerate(shown[:100])]},
+       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": h["name"], "url": h["url"]} for i, h in enumerate(shown[:80])]},  # 80件まで（全国ページを gzip 60800 バイト未満に保つ。numberOfItems は全件数のまま。ページ本体のカードは全件）
       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}],
       ensure_ascii=False, separators=(",", ":")) + "\n</script>"
@@ -136,6 +148,7 @@ def render(ctx):
       </details>
       {body}
       <div class="emg-tips" id="rojin-overview"><h2>老犬ホームとは</h2><p>{e(DESC)}</p></div>
+      {stats_html}
       {criteria_html(e)}
       <div class="emg-tips"><h4>老犬ホームをえらぶときに確かめること</h4><dl>{before}</dl>
       <p class="emg-tips-note">くわしくは<a href="/guide/rojin-home/">老犬ホーム・老猫ホームを見学するときに確かめること</a>にまとめています。</p></div>
@@ -171,7 +184,7 @@ def apply_public_snippets(root):
 
 def review_rows():
     """口コミの場所を探すことば（booking/Code.gs の EMG_REVIEWS に足す）。"""
-    return [h for h in J["homes"] if h.get("review_query")]
+    return []  # 名前だけの検索では口コミを出さない。確かめ済みの場所IDがある施設は tools/rojin_review_places.json（booking/Code.gs の ROJIN_REVIEW_PLACES）
 
 def urls(SITE):
     return [f"{SITE}/{SLUG}/"]
@@ -235,7 +248,7 @@ def _bf_keys(h):
     a = h["animals"]
     k = ["cat"] if _cat_ok(h) else []
     if not a.startswith("猫"):
-        k += ["s"] if "小型犬5kg未満" in a else ["s", "m", "l"]
+        k += (["s", "m"] if "中型犬15kg未満" in a else ["s"]) if "小型犬5kg未満" in a else ["s", "m", "l"]
     return k
 CAT["bf_keys"] = _bf_keys
 CAT["bf_lead"] = "公式サイトに書いてある「受け入れる動物」で分けています（犬だけ・猫だけ・小型犬だけの施設など）。大きさの決まりを書いていない施設は、犬ならどの大きさでも表示します。"

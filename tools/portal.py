@@ -59,7 +59,12 @@ def catbar(path):
     items = CATBAR
     if path in _DETECTIVE_NAV:
         items = [(n,u) if u!="/jichitai/maigo/" else ("ペット探偵","/pet-detective/") for n,u in items]
-        if path=="/": items = [("迷子ガイド","/jichitai/maigo/")] + items
+        if path=="/":
+            act = None  # トップは総合の入口。分野のどれもハイライトしない
+            # 並びは下の「分野からえらぶ」と同じ（病院、移動、預ける、迷子、手続き、お別れ）。タクシーだけ前に出さない
+            _o = ["/hospital/", "/#form", "/dogrun/", "/pet-hotel/", "/pet-sitter/", "/trimming/", "/dog-trainer/", "/rojin-home/", "/jichitai/maigo/", "/pet-detective/", "/hinan/", "/sougi/", "/guide/"]
+            items = [("迷子ガイド","/jichitai/maigo/")] + items
+            items = sorted(items, key=lambda c: _o.index(c[1]) if c[1] in _o else 99)
         if path=="/pet-detective/": act=path
         if path=="/jichitai/maigo/": act="/guide/"
     a = "".join(f'<a href="{u}"' + (' aria-current="page"' if u == act else "") + f'>{n}</a>' for n, u in items)
@@ -174,8 +179,9 @@ def apply(s, path, hub=None):
     # 下の名前
     s = s.replace(f'<p>{TAXI}</p>\n    <p>&copy; 2026 {TAXI}</p>',
                   f'<p>{INFO}（ペットタクシーは「{TAXI}」）</p>\n    <p>&copy; 2026 {INFO}</p>')
-    s = s.replace(f'<p>{INFO}</p>\n    <p>&copy; 2026 {INFO}</p>',
-                  f'<p>{INFO}（ペットタクシーは「{TAXI}」）</p>\n    <p>&copy; 2026 {INFO}</p>')
+    if path != "/":  # トップは総合の入口：名前はそのまま（タクシーだけ別名を添えない）
+        s = s.replace(f'<p>{INFO}</p>\n    <p>&copy; 2026 {INFO}</p>',
+                      f'<p>{INFO}（ペットタクシーは「{TAXI}」）</p>\n    <p>&copy; 2026 {INFO}</p>')
     # 分野のメニュー（上）
     s = re.sub(r'<!--CATBAR-->.*?<!--/CATBAR-->\n?', '', s, flags=re.S)
     if '<header class="top">' in s:
@@ -204,7 +210,14 @@ def apply(s, path, hub=None):
     # トップの全分野の入口（トップだけ）
     s = re.sub(r'<!--KURASHI-->.*?<!--/KURASHI-->\n*', '', s, flags=re.S)
     if hub:
-        s = s.replace('<section id="how">', hub + "\n\n" + '<section id="how">', 1)
+        if path == "/" and "<!--/PHERO-->" in s:
+            # トップは総合の入口：検索の下にそのまま全分野（下に同じ一覧をもう一度出さない）
+            hub_home = hub.replace('<span class="eyebrow">PET LIFE</span><h2 id="kurashiTitle">ペットとのくらしの窓口</h2>', '<h2 id="kurashiTitle">分野からえらぶ</h2>')
+            hub_home = re.sub(r'<em>[^<]*件</em>', '', hub_home)  # 件数は出さない（サイト内の集計で、検索の結果とずれうる）
+            hub_home = re.sub(r'<p>ペットタクシーのほかにも.*?</p></div>', '</div>', hub_home, count=1, flags=re.S)
+            s = s.replace("<!--/PHERO-->", "<!--/PHERO-->\n" + hub_home, 1)
+        else:
+            s = s.replace('<section id="how">', hub + "\n\n" + '<section id="how">', 1)
     return s
 
 

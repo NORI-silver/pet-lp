@@ -104,15 +104,6 @@ navigator.geolocation.getCurrentPosition(function(p){ geoPos = [p.coords.latitud
 }
 apply(false);
 });
-var pics = (at(box,"data-pics") || "").split("|");
-if (pics[1]) {
-var pf = pics[1].split(",");
-each(qa(".emg-item.fc[data-ffi], .ux-c.dr-card[data-ffi], .yd-card[data-ffi]"), function(c, i){
-if (c.querySelector(".ux-img")) return;
-var d = el("div", "ux-img"), im = document.createElement("img");
-im.src = pics[0] + pf[i % pf.length]; im.alt = ""; im.loading = "lazy"; d.appendChild(im); c.insertBefore(d, c.firstChild);
-});
-}
 var showUnk = false;
 var fullState = {};
 function loadFull(p){
@@ -274,6 +265,8 @@ mb.textContent = "のこり" + (vis.length - N) + unit + "を見る"; mb.hidden 
 var all0 = count([], pf, qs)[0];
 btns.forEach(function(b){
 var k = at(b,"data-k"), n = count([k], pf, qs)[0], an = at(b,"data-g") === "a";
+var on1 = ks.indexOf(k) >= 0, t = ks.filter(function(x){ return on1 ? x !== k : !(an && x.indexOf("a:") === 0); }); if (!on1) t.push(k);
+b.textContent = idle ? LBL[k] : LBL[k] + "（" + count(t, pf, qs)[0] + unit + "）";
 b.hidden = at(b,"aria-pressed") !== "true" && !idle && (an ? !n : (!n || (n >= all0 && all0 > 3)));
 });
 each(box.querySelectorAll(".ux-r, .ux-det"), function(r){ var bs = r.querySelectorAll("button[data-k]"); if (bs.length) r.hidden = ![].some.call(bs, function(b){ return !b.hidden; }); });
@@ -281,7 +274,7 @@ if (det) { var dn = det.querySelectorAll('button[aria-pressed="true"]').length; 
 sum.textContent = ""; alt.textContent = "";
 if (idle) { sum.append(el("b", "", "都道府県を選ぶか、市区町村の名前を入れると並びます")); }
 else {
-sum.append(el("b", "", c[0] + unit));
+sum.append(el("b", "", "条件に合う掲載先 " + c[0] + unit));
 var where = pf.map(PlacePick.label).concat(qs ? ["「" + qs + "」"] : []).filter(Boolean).join("・");
 var mine = ks.map(function(k){ return LBL[k] ? "「" + LBL[k] + "」" : ""; }).filter(Boolean).join("");
 if (where || mine) sum.append(el("small", "", (where ? where + (mine ? "で、" : "") : "") + (mine ? mine + "に合うところ（公式サイトの情報をもとに）" : "")));

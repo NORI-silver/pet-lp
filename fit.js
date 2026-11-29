@@ -56,19 +56,23 @@
     if (sel) sel.value = st.size;
     if (dogRow) dogRow.hidden = !!st.a && st.a !== "dog";
     var w = kg(), any = !!(st.a || w || st.x.length || dpOn), cnt = {ok: 0, unk: 0, ng: 0};
+    // 前回「0件の地域」として隠した見出しを戻してから数える（隠れたままだと、合うカードまで0件と数えてしまう）
+    [].forEach.call(document.querySelectorAll(".fr-empty"), function(x){ x.classList.remove("fr-empty"); });
     cards.forEach(function(c){
       c._fit._dp = c._dp; var p = c.querySelector(".fc-fit"), r = any ? judge(c._fit, w) : (c._fit.cl ? [["ng", "いま受け入れを休止中"]] : []);
       var s = !r.length ? "" : r.some(function(x){ return x[0] === "ng"; }) ? "ng" : r.every(function(x){ return x[0] === "ok"; }) ? "ok" : "unk";
       c._rank = s ? RANK[s] : 1;
+      c._s = s;
       c.classList.toggle("fc-ng", s === "ng");
       c.classList.toggle("fc-hid", s === "ng" && hide && hide.checked);
       c.classList.toggle("fc-off", !ftOn.every(function(v){ return c._ft.indexOf("|" + v + "|") >= 0; }));
+      // 札の欄（.fc-fit）がないカードも数える（ないと「合う 0件」と出ていた）
+      if (s && !c.classList.contains("fc-off") && (c.offsetParent || c.classList.contains("fc-hid"))) cnt[s]++;
       if (!p) return;
       if (!s) { p.hidden = true; return; }
       // 何が合うかを、そのまま短い札で出す（「この子OK」のようなまとめの言葉は出さない。Nori 2026-11-15「この子オッケーって意味わからん」）
       p.className = "fc-fit"; p.hidden = false; p.textContent = "";
       r.forEach(function(x){ var b = document.createElement("span"); b.className = "fc-fb " + x[0]; b.textContent = (x[0] === "ok" ? "✓ " : x[0] === "ng" ? "× " : "？ ") + x[1]; p.appendChild(b); });
-      if (!c.classList.contains("fc-off") && (c.offsetParent || c.classList.contains("fc-hid"))) cnt[s]++;
     });
     // 合う順に並べかえる（同じなら元の順）。選ぶのをやめたら元の順に戻す
     var parents = [];
@@ -87,6 +91,17 @@
       var n = cards.filter(function(c){ return !c.classList.contains("fc-off") && (c.offsetParent || !c.closest(".emg-pref[hidden]")); }).length;
       var b2 = document.createElement("b"); b2.textContent = n + "件"; now.append(b2, "（カードに書いてあることで判定）");
     }
+    // 「しぼる」の各ボタンに、押したあとに出る件数を付ける（押したあとの「合う N件」「N件」と同じ数え方）。見せ方は下の style
+    var fo = cards.filter(function(c){ return c.classList.contains("fc-off"); });
+    fo.forEach(function(c){ c.classList.remove("fc-off"); });
+    cards.forEach(function(c){ c._vis = any ? !!(c.offsetParent || c.classList.contains("fc-hid")) : !c.closest(".emg-pref[hidden]"); });
+    fo.forEach(function(c){ c.classList.add("fc-off"); });
+    box.querySelectorAll(".fp-btns[data-g=f] button").forEach(function(b){
+      var v = b.getAttribute("data-v"), t = ftOn.indexOf(v) >= 0 ? ftOn.filter(function(x){ return x !== v; }) : ftOn.concat(v);
+      b.setAttribute("data-n", cards.filter(function(c){
+        return c._vis && t.every(function(x){ return c._ft.indexOf("|" + x + "|") >= 0; }) && (!any || c._s === "ok");
+      }).length);
+    });
     save();
     if (track && window.gtag) gtag("event", "fit_filter", {a: st.a || "", size: st.size || "", x: st.x.join(","), f: ftOn.join(","), d: dpOn});
   }
@@ -118,5 +133,6 @@
   if (st.a && !box.querySelector('[data-g="a"] [data-v="' + st.a + '"]')) st.a = "";
   if (st.size && !(sel && sel.querySelector('option[value="' + st.size + '"]'))) st.size = "";
   st.x = st.x.filter(function(v){ return box.querySelector('[data-g="x"] [data-v="' + v + '"]'); });
+  var sty = document.createElement("style"); sty.textContent = '.fp-btns[data-g=f] button[data-n]::after{content:"（" attr(data-n) "件）"}'; document.head.appendChild(sty);
   run(false);
 })();

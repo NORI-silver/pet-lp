@@ -17,6 +17,7 @@ for cat,id,expected in [('sitter','Snk001',2750),('sitter','S175',4700),('rojin'
  assert 'data-yen="'+str(expected)+'"' in out.split('>',1)[0]
 rows=[r for rr in cardpolicy._load('hotel').values() for r in rr if r.get('id')=='PH-HT202']
 assert rows and p.base_yen(rows[0],'hotel')==3300
+assert p.base_yen({'facts':[{'k':'料金','v':'月額55,000円','yen':None}]},'rojin') is None
 assert p.amount('時間外加算550円') is None
 assert p.amount('超大型犬（40kg以上）は1泊1,000円追加') is None
 assert p.amount('1日につき1,000円の追加料金が発生します') is None
