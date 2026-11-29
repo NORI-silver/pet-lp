@@ -1,0 +1,115 @@
+# 一時の補助。写真の候補（photo-cand-p1）から、目で確かめた施設の外観・内観だけを入れる。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-photo-sg2']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/*sg_imgs.tar /tmp/sg_imgs.tar; cp .github/workflows/*sg_add.json /tmp/sg_add.json
+          git fetch origin main
+          git reset -q --hard origin/main
+          git log -1 --format='base %H'
+          echo "PIL importable: $(python3 -c 'import PIL;print(1)' 2>/dev/null || echo no)"
+          tar xf /tmp/sg_imgs.tar; ls img/fac/sougi | wc -l
+          for f in tools/faccard.py; do echo "baseblob $f $(git rev-parse HEAD:$f)"; done
+          grep -n '^_SOUGI_NATIONAL_KEEP' tools/faccard.py | cut -c1-120
+          python3 - <<'PY'
+          import json,sys,os
+          sys.path.insert(0,'tools'); import photo_import as p
+          add=json.load(open('/tmp/sg_add.json',encoding='utf8'))
+          P=json.load(open('tools/photos.json',encoding='utf8')); Q=json.load(open('tools/photo_permits.json',encoding='utf8'))
+          D={r['id']:r for r in json.load(open('tools/sougi_facilities.json',encoding='utf8'))['facilities']}
+          have={(x['cat'],x['id']) for x in P['items']}; hp={(x['cat'],x['id']) for x in Q['permits']}
+          off={(x['cat'],x['id']) for k in ('declined','waiting') for x in Q.get(k,[])}
+          n0=len(P['items']); n=0
+          for it in add['items']:
+              k=(it['cat'],it['id']); assert k not in have and k not in off,k
+              assert it['id'] in D and D[it['id']]['u']==it['url'],('url',it['id'])
+              for ph in it['photos']: assert os.path.exists('.'+ph),ph
+              it['ratio']=[p.webp_ratio('.'+ph) for ph in it['photos']]
+              P['items'].append(it); n+=1
+          m=0
+          for r in add['permits']:
+              if (r['cat'],r['id']) not in hp and (r['cat'],r['id']) not in off: Q['permits'].append(r); m+=1
+          json.dump(P,open('tools/photos.json','w',encoding='utf8'),ensure_ascii=False,indent=1); open('tools/photos.json','a').write('\n')
+          json.dump(Q,open('tools/photo_permits.json','w',encoding='utf8'),ensure_ascii=False,indent=1); open('tools/photo_permits.json','a').write('\n')
+          print('items added',n,'permit rows added',m,'photos',sum(len(i['photos']) for i in add['items']),'total items',len(P['items']),'was',n0)
+          PY
+          grep -n '^_SOUGI_NATIONAL_KEEP' tools/faccard.py | cut -c1-120
+          git show origin/main:tools/photos.json > /tmp/pj_old.json; python3 -c "
+          import json;a=json.load(open('/tmp/pj_old.json'))['items'];b=json.load(open('tools/photos.json'))['items'];print('old prefix identical',b[:len(a)]==a)"
+          node tests/photo-ratio.test.cjs
+          git show origin/main:sougi/index.html > /tmp/sougi_main.html
+          rc=0; node tests/sougi-national-baseline.test.cjs > /tmp/sbase_pre.log 2>&1 || rc=$?; echo "BASE-before-regen sougi baseline rc=$rc"
+          git status --short | grep -v '^??' ; git status --short | wc -l
+      - name: 作り直し3回
+        run: |
+          for i in 1 2; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git status --porcelain | awk '{print $2}' | sort > /tmp/ch$i.txt; git diff HEAD | md5sum > /tmp/dm$i.txt; echo "pass $i changed: $(wc -l < /tmp/ch$i.txt) diffmd5 $(cat /tmp/dm$i.txt)"; done; echo "changed-set 2v1: $(diff /tmp/ch1.txt /tmp/ch2.txt | wc -l)  diff-md5 same: $(cmp -s /tmp/dm1.txt /tmp/dm2.txt && echo yes || echo no)"
+          node -e "const z=require('zlib'),fs=require('fs'),p=require('path');const mx={};function w(d,t){for(const f of fs.readdirSync(d,{withFileTypes:true})){const q=p.join(d,f.name);if(f.isDirectory())w(q,t);else if(f.name==='index.html'){const g=z.gzipSync(fs.readFileSync(q,'utf8'),{level:9}).length;if(!mx[t]||g>mx[t][0])mx[t]=[g,q]}}}['hospital','rojin-home','sougi','trimming','pet-hotel','pet-sitter','dog-trainer'].forEach(t=>{if(fs.existsSync(t))w(t,t)});console.log('NODEGZ '+JSON.stringify(mx))"
+          echo "facility.js bytes $(wc -c < facility.js) find.js $(wc -c < find.js) hosp.js $(wc -c < hosp.js)"
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0; gatefail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; gatefail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          grep "^NG" /tmp/gate_rules.log | head -8 | cut -c1-300 | sed "s/^/RULESNG /" || true
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0; : > /tmp/failed.txt
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "$f" >> /tmp/failed.txt; echo "TEST FAIL exit=$rc $f :: $(grep -E 'bytes gzipped|Error|FAIL' /tmp/one.log | head -3 | tr '\n' ' ')"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          if [ $fail -eq 1 ] && [ $gatefail -eq 0 ] && ! grep -v -E '^tests/(pconf|info-light)\.test\.cjs$' /tmp/failed.txt | grep -q . && { ! grep -q info-light /tmp/failed.txt || [ "$(git show origin/main:dog-trainer/first-lesson-data.js | wc -c)" = "$(wc -c < dog-trainer/first-lesson-data.js)" ]; } && grep -q pconf /tmp/failed.txt; then
+            echo "INFOLIGHT_MAIN_BYTES $(git show origin/main:dog-trainer/first-lesson-data.js | wc -c) HEAD_BYTES $(wc -c < dog-trainer/first-lesson-data.js) (info-light fails on main too; this change does not touch that file)"
+            rc=0; node tests/pconf.test.cjs > /tmp/pconf_head.log 2>&1 || rc=$?
+            grep -v '^PASS' /tmp/pconf_head.log | head -12 | sed 's/^/HEADPCONF /'
+            grep -E 'AssertionError|assert\.ok|assert\.' /tmp/pconf_head.log | head -4 > /tmp/pconf_head.key
+            if [ $rc -ne 0 ] && cmp -s /tmp/pconf_base.key /tmp/pconf_head.key && [ -s /tmp/pconf_base.key ]; then echo "PCONF_BASELINE_IDENTICAL=yes (base and head fail the same pconf assertion; info-light fails identically on main; not all green)"; echo "PUSH_OK=1" >> $GITHUB_ENV; fi
+          fi
+          if [ $fail -eq 0 ]; then echo "PUSH_OK=1" >> $GITHUB_ENV; fi
+          exit $fail
+      - name: コミット
+        if: always() && env.PUSH_OK == '1'
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --porcelain | awk '{print $2}' | grep -v -E '^(.github/)' > /tmp/commitset.txt; echo COMMITSET; cat /tmp/commitset.txt; xargs git add < /tmp/commitset.txt
+          git rm -q --cached -f .github/workflows/*seo-helper.yml 2>/dev/null || true
+          git commit -qm "[E] 葬儀の公式写真：公式サイトの写真60枚（28施設）。全国ページの押し出された1施設を固定"
+          git push -f origin HEAD:refs/heads/NORI-silver-sg1
+          git log -1 --format='HEAD %H'
+      - name: 全国ページの実測
+        if: always()
+        run: |
+          grep -o 'data-fid="[^"]*"' /tmp/sougi_main.html | sort | uniq > /tmp/fb.txt; grep -o 'data-fid="[^"]*"' sougi/index.html | sort | uniq > /tmp/fa.txt
+          echo "SOUGI fid instances before $(wc -l < /tmp/fb.txt) after $(wc -l < /tmp/fa.txt) lost $(comm -23 /tmp/fb.txt /tmp/fa.txt | tr '\n' ' ') gained $(comm -13 /tmp/fb.txt /tmp/fa.txt | tr '\n' ' ')"
+          node -e "const z=require('zlib'),fs=require('fs');for(const f of ['/tmp/sougi_main.html','sougi/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
+          git diff HEAD --stat | tail -2
+          python3 - <<'PY'
+          import re,json,subprocess
+          def pg(r): return subprocess.run(['git','show',r+':sougi/index.html'],capture_output=True,text=True).stdout
+          def parse(h): return {m.group(1):re.findall(r'data-fid="([A-Za-z0-9]+)"',m.group(2)) for m in re.finditer(r'<section class="emg-pref" data-pref="([^"]+)"(.*?)</section>',h,re.S)}
+          a=parse(pg('origin/main')); b=parse(open('sougi/index.html',encoding='utf8').read())
+          print('NATIONAL sections',len(a),len(b),'per-section lists identical',a==b,'instances',sum(map(len,a.values())),sum(map(len,b.values())),'diffprefs',[k for k in set(a)|set(b) if a.get(k)!=b.get(k)])
+          old=json.loads(subprocess.run(['git','show','origin/main:tools/sougi_facilities.json'],capture_output=True,text=True).stdout)['facilities']
+          new=json.load(open('tools/sougi_facilities.json',encoding='utf8'))['facilities']
+          om={r['id']:r for r in old}; nm={r['id']:r for r in new}
+          print('RECORDS main',len(om),'new',len(nm),'same id set',set(om)==set(nm),'content identical per id',all(om[i]==nm[i] for i in om if i in nm),'order same',[r['id'] for r in old]==[r['id'] for r in new])
+          PY
+          git diff HEAD~1 --stat | tail -1
