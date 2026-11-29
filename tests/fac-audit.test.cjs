@@ -60,6 +60,14 @@ assert.strictEqual(rows[2][2].slice(0, 2), "ok"); assert.strictEqual(rows[2][6],
   ctx.CONFIG.FAC_SEARCH_TOTAL = 5000; delete props.FAC_AUDIT_CAP_202611; clock = 0; ctx.facAuditTick();
   assert.strictEqual(rows.length, rowsN, "429 は書かない"); assert.strictEqual(props.FAC_AUDIT_N_202611, cnt, "429 は数えない");
   assert.ok(Number(props.FAC_AUDIT_PAUSE_UNTIL) > 0, "続けば休む"); ctx.UrlFetchApp.fetchAll = save; delete props.FAC_AUDIT_PAUSE_UNTIL; }
+// 1日の割り当て（429の本文に PerDay）：理由をログに出し、次の日本時間17時すぎまで休む
+{ const save = ctx.UrlFetchApp.fetchAll, body = JSON.stringify({ error: { code: 429, status: "RESOURCE_EXHAUSTED", message: "Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequestPerDayPerProject'", details: [{ metadata: { quota_limit: "SearchTextRequestPerDayPerProject" } }] } });
+  ctx.UrlFetchApp.fetchAll = reqs => reqs.map(q => (q.url.includes("/rv/") ? save([q])[0] : { getResponseCode: () => 429, getContentText: () => body }));
+  const nl = logs.length; clock = 0; ctx.facAuditTick();
+  const until = Number(props.FAC_AUDIT_PAUSE_UNTIL), h = (until - realNow()) / 3600000;
+  assert.ok(h > 0 && h <= 24.1, "次の17時すぎまで"); assert.strictEqual(new Date(until).getUTCHours(), 8);
+  assert.ok(logs.slice(nl).some(m => /1日の割り当て.*SearchTextRequestPerDayPerProject/.test(m)), "理由をログに");
+  ctx.UrlFetchApp.fetchAll = save; delete props.FAC_AUDIT_PAUSE_UNTIL; }
 // 押したとき：タブで決まった場所のIDを使い、検索しない
 const id = rows[1][0], n0 = searches.length;
 assert.strictEqual(ctx.facPlaceId_(id, { fac: ctx.facRec_(id), idKey: "G_" + id }, "k", ctx.PropertiesService.getScriptProperties()), "ChIJ-" + id);

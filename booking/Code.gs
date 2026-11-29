@@ -5026,6 +5026,18 @@ function facAuditUsed_(props, ym) {
   }
   return Number(v) || 0;
 }
+// 断られた理由（429の本文）：割り当ての名前（1日か1分か）を短く。ログで原因が分かるように
+function facQuotaWhy_(st, body) {
+  var e = {}, txt = String(st), lim = '';
+  try { e = (JSON.parse(body || '{}') || {}).error || {}; } catch (x) {}
+  (e.details || []).forEach(function(d) { if (d && d.metadata) lim = lim || d.metadata.quota_limit || d.metadata.quota_metric || ''; });
+  txt += ' ' + (e.status || '') + ' ' + (lim || String(e.message || '').slice(0, 160));
+  return {text:txt.replace(/\s+/g, ' ').trim(), day:/per ?day|PerDay|daily/i.test(lim + ' ' + (e.message || ''))};
+}
+function facNextPacificMidnight_() { // 日本時間の17時（夏時間は16時）。ずれても1時間なので、日本時間の17時5分にする
+  var d = new Date(), jst = new Date(d.getTime() + 9 * 3600000), t = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate(), 17 - 9, 5);
+  return t > d.getTime() ? t : t + 86400000;
+}
 var FAC_AUDIT_BATCH = 5, FAC_AUDIT_GAP_MS = 3000; // 1分に100回ほどまで（地図の検索の1分の上限より十分少なく）
 function facAuditTick() {
   var lock = LockService.getScriptLock(); if (!lock.tryLock(1000)) return;
@@ -5054,10 +5066,10 @@ function facAuditTick() {
         return {url:'https://places.googleapis.com/v1/places:searchText', method:'post', contentType:'application/json', muteHttpExceptions:true,
           headers:{'X-Goog-Api-Key':apiKey, 'X-Goog-FieldMask':'places.id,places.displayName,places.formattedAddress'},
           payload:JSON.stringify({textQuery:r.n + ' ' + (r.a || r.p + r.c), languageCode:'ja', regionCode:'JP', pageSize:10})}; }));
-      var now = new Date(), add = [], answered = 0, limited = 0;
+      var now = new Date(), add = [], answered = 0, limited = 0, why = null;
       batch.forEach(function(id, i) {
         var r = recs[id], code = 'err', pid = '', st = res[i].getResponseCode();
-        if (st !== 200) { limited++; if (st !== 429) log_('口コミの照合：検索の失敗 ' + id + ' ' + st); return; } // 混みあい（429）・失敗：数えない・書かない・あとでもう一度
+        if (st !== 200) { limited++; if (!why) why = facQuotaWhy_(st, res[i].getContentText()); if (st !== 429) log_('口コミの照合：検索の失敗 ' + id + ' ' + st); return; } // 混みあい（429）・失敗：数えない・書かない・あとでもう一度
         answered++;
         {
           var ps = (JSON.parse(res[i].getContentText()) || {}).places, x = facReason_(r, ps); code = x.code; pid = x.pid || '';
@@ -5072,7 +5084,11 @@ function facAuditTick() {
       todo = todo.filter(function(id, i) { return i >= batch.length || res[i].getResponseCode() !== 200; }); // 断られた施設は残す
       if (limited) {
         busy++;
-        if (busy >= 2) { props.setProperty('FAC_AUDIT_PAUSE_UNTIL', String(Date.now() + 15 * 60000)); log_('口コミの照合：混みあい（429）・失敗が続くので15分休む'); break; }
+        if (why && why.day) { // 1日の割り当て（Google の日付＝太平洋時間の0時に戻る）：その時刻まで休む。ほかの検索を無駄に断られないように
+          props.setProperty('FAC_AUDIT_PAUSE_UNTIL', String(facNextPacificMidnight_()));
+          log_('口コミの照合：1日の割り当てに届いた（' + why.text + '）。太平洋時間の0時（日本時間の17時）まで休む'); break;
+        }
+        if (busy >= 2) { props.setProperty('FAC_AUDIT_PAUSE_UNTIL', String(Date.now() + 15 * 60000)); log_('口コミの照合：混みあい（429）・失敗が続くので15分休む' + (why ? '（' + why.text + '）' : '')); break; }
         Utilities.sleep(20000); continue;
       }
       busy = 0;
