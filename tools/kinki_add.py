@@ -3,6 +3,7 @@
 元：tools/kinki_add.json（登録簿にある事業者のうち、公式サイトが開けて分野が分かったもの。
 facts は公式サイトの文のまま、出どころ src と確認日つき）。
 何度動かしても同じ結果（id がすでにあれば足さない。同じ公式サイトがあれば足さない）。
+入れたあとの行はほかのスレッドが公式サイトを読んで直すので、すでにある行は置きかえない。
   python3 tools/kinki_add.py
 """
 import json, os, re
@@ -47,10 +48,6 @@ def main():
         names = {re.sub(r"\s", "", r["name"]) for r in L}
         n = 0
         for x in add.get(k, []):
-            if x["id"] in ids and x["id"] not in gone:  # 近畿で入れた行は、新しい読み取りで置きかえる
-                i = next(j for j, r in enumerate(L) if r["id"] == x["id"])
-                if L[i] != x: L[i] = x; n += 1
-                continue
             if x["id"] in ids or x["id"] in gone or key(x["url"]) in keys or key(x["url"]) in gone \
                     or re.sub(r"\s", "", x["name"]) in names:
                 continue
@@ -70,10 +67,6 @@ def main():
         names = {re.sub(r"\s", "", r["name"]) for r in L}
         n = 0
         for x in add.get("salons", []):
-            if x["id"] in ids and x["id"] not in gone:  # 近畿で入れた行は、新しい読み取りで置きかえる
-                i = next(j for j, r in enumerate(L) if r["id"] == x["id"])
-                if L[i] != x: L[i] = x; n += 1
-                continue
             if x["id"] in ids or x["id"] in gone or key(x["url"]) in keys or key(x["url"]) in gone \
                     or re.sub(r"\s", "", x["name"]) in names:
                 continue
