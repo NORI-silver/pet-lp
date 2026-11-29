@@ -125,8 +125,7 @@ def rojin_detail(h):
     rows = []
     for f in h.get("facts", []):
         rows.append((f["k"], f["v"], f.get("src"), f.get("checked")))
-    if any(re.search(r"入所金・月額", f.get("v", "")) for f in h.get("facts", [])):
-        rows.insert(0, ("費用の内訳について", "公式サイトに「入所金・月額は各」とだけ書かれており、入所金と月額が別々の金額か同じ金額かは確認できていません。月額の目安として読まず、公式サイトをご覧ください。", None, None))
+    # 「入所金・月額は各」の書き方の施設に付けていた「確認できていません」の注記は出さない（Nori 2026-11-29。公式サイトの文はそのまま上に出ている）
     if h.get("reg"): rows.append(("動物取扱業の登録番号", h["reg"], h.get("url"), None))
     return rows
 

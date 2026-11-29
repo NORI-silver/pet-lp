@@ -192,9 +192,10 @@ def _yen_of(r):
 
 # 葬儀・火葬：visit = 来館して使える場所が公式サイトで確認できているか（public＝確認済み。ほかは経路・タクシーを出さずに、理由をカードに書く）
 _VISIT_TXT = {
-    "unconfirmed": "来館できる場所（火葬場・霊園）は、このカードでは確認できていません。行く前に公式サイトでご確認ください。",
-    "none": "訪問火葬対応：ご自宅などへ火葬車が来て火葬します。来館して使える施設は、このカードでは確認できていません。",
-    "office": "受付の事務所です。来館して使える施設は、このカードでは確認できていません。",
+    # 「確認できていません」とは出さない（Nori 2026-11-29。分からないことは書かない）
+    "unconfirmed": "",
+    "none": "訪問火葬：ご自宅などへ火葬車が来て火葬します。",
+    "office": "この住所は受付の事務所です。",
 }
 
 def _meta_put(key, fname, r):
@@ -567,8 +568,8 @@ def build_card(card, conf, fit_by_name):
         if (lab, val) in care_rows: continue
         body.append(f'<p class="fc-line" title="{html.escape(lab)}">{icon("list")}<span style="display:block;overflow:visible">{html.escape(lab)}：{html.escape(val)}</span></p>')
     if meta and (meta.get("visit") in _VISIT_TXT or meta.get("notice")):  # 来館できる場所が確認できていない・訪問だけ・受付だけ・休止中などを、カードに見えるように書く
-        _nt = meta.get("notice") or _VISIT_TXT[meta["visit"]]
-        body.append(f'<p class="fc-line" title="ご利用の前に">{icon("badge")}<span>{html.escape(_nt)}</span></p>')
+        _nt = meta.get("notice") or _VISIT_TXT.get(meta.get("visit"), "")
+        if _nt: body.append(f'<p class="fc-line" title="ご利用の前に">{icon("badge")}<span>{html.escape(_nt)}</span></p>')
     if meta and meta.get("cremation_summary"):
         summary = html.escape(meta["cremation_summary"])
         body.append(f'<p class="fc-line" title="返骨・立ち会い">{icon("badge")}<span>返骨・立ち会い：{summary}</span></p>')

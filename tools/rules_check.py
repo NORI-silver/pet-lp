@@ -291,7 +291,7 @@ def check_cardlink(root):
             n = len(CARD_GENERIC_TAXI.findall(raw))
             if n: res.setdefault("/" + os.path.relpath(f, root).replace("index.html", ""), []).append(("cardlink", f"行き先の入っていないタクシー料金のリンク {n}件（行き先がないなら出さない）"))
     # カードの項目に「未確認」「不明」を出さない（Nori 2026-11-29。AGENTS.md B14「不明とは出さない」）
-    UNK = re.compile(r'<i>未確認</i>|class="rv-unk">[^<]+<|口コミ未取得|基本料金：未確認|基本の月額：未確認|(?:は|：)不明</span>')
+    UNK = re.compile(r'<i>未確認</i>|class="rv-unk">[^<]+<|口コミ未取得|基本料金：未確認|基本の月額：未確認|(?:は|：)不明</span>|確認できていません|確認できていない')
     for cat in FAC_CATS:
         for f in _g.glob(os.path.join(root, cat, "**", "index.html"), recursive=True) + _g.glob(os.path.join(root, "find-data", cat, "*.json")):
             raw = open(f, encoding="utf-8").read().replace('\\"', '"')
