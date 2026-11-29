@@ -6,6 +6,8 @@
 import json, os, re
 import prefkeep
 import facility_review_links as RL
+import rojin_review
+_RV_OK = rojin_review.verified_ids()
 
 J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rojin.json"), encoding="utf-8"))
 
@@ -61,8 +63,10 @@ def _card(e, h):
         extra += f'<small>{e(label)}：{e(value)}</small>'
     fa = f' data-cat="rojin" data-fid="{e(h["id"])}" data-name="{e(h["name"])}"' + (' data-partner="1"' if h.get("partner") else '')  # facility.js（問い合わせ文・提携先へは当サイトから送る）
     review = RL.link("rojin", h, scope="facility")
-    if not review and h.get("review_query"):
-        review = f'<div class="emg-score" data-id="{e(h["id"])}"></div>'
+    if not review and h["id"] in _RV_OK:
+        review = f'<div class="emg-score" data-id="{e(h["id"])}" data-rg="1"></div>'
+    elif not review:
+        review = '<small class="rv-unk">口コミ：未確認</small>'  # 確かめ済みの場所IDがない施設。カードの形（faccard の「そのほか」）を保つ役目もある
     return (f'<div class="emg-item emg-co"{decisionfit.attrs("rojin-home", h)}{fa}><a href="{e(h["url"])}" target="_blank" rel="noopener"><b>{e(h["name"])}</b></a>'
             f'<small>{e(h["city"])}</small>{extra}'
             + review + "</div>")
@@ -180,7 +184,7 @@ def apply_public_snippets(root):
 
 def review_rows():
     """口コミの場所を探すことば（booking/Code.gs の EMG_REVIEWS に足す）。"""
-    return [h for h in J["homes"] if h.get("review_query")]
+    return []  # 名前だけの検索では口コミを出さない。確かめ済みの場所IDがある施設は tools/rojin_review_places.json（booking/Code.gs の ROJIN_REVIEW_PLACES）
 
 def urls(SITE):
     return [f"{SITE}/{SLUG}/"]

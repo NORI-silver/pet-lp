@@ -1,0 +1,9 @@
+{
+ "_about": "老犬・老猫ホームの口コミは、ここにある施設だけ出す。地図の場所ID（place）を使い、取り寄せたときに地図の住所（と電話）がここの住所（と電話）と合うときだけ出す（booking/Code.gs）。名前だけでは探さない。ここに無い施設は「口コミ：未確認」。",
+ "places": [
+  {"id": "R105", "place": "ChIJ81wI9zmHImARhtAOqSSG7xo", "name": "ペットケアサロンえがお", "addr": "千葉県佐倉市井野1327-2", "tel": "080-1351-9457",
+   "evidence": ["https://pet-care-egao.com/about"], "checked": "2026-11-29", "lead": "tools/facility_review_links.py _PLACES 2026-11-25（場所IDは地図で確かめた手がかり。取り寄せ時の住所・電話の照合が通らなければ何も出さない）"},
+  {"id": "R048", "place": "ChIJHXNDl1lhGGAROzTX8FtPFKk", "name": "まるねこ", "addr": "東京都大田区羽田3-16-10", "tel": "",
+   "evidence": ["https://maruneco.jp/cathotel/"], "checked": "2026-11-29", "lead": "tools/facility_review_links.py _PLACES 2026-11-25（公式の電話はこのページに無いため住所だけで照合。建物名・部屋は照合しない）"}
+ ]
+}
