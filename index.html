@@ -1843,7 +1843,8 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
   function roadKey(shop, at){ return shop[0].toFixed(4) + "," + shop[1].toFixed(4) + ">" + at.lat.toFixed(5) + "," + at.lng.toFixed(5); }
   function pickupAt(leg){ var d = routeDetails || {}; return leg === "back" ? d.backFrom : d.from; }
   function roadOf(card, leg){ // 数値＝km／null＝分からない／undefined＝調べている途中
-    var at = pickupAt(leg);
+    var at = pickupAt(leg), pr = card.price || {}, g = leg === "back" ? pr.backPickKm : pr.pickKm;
+    if (typeof g === "number" && isFinite(g)) return g; // 受付中の会社は、料金の計算に使った道のり（会社と同じ地図・高速を使わない）を出す
     if (!card.shop || !at) return null;
     var k = roadKey(card.shop, at);
     return Object.prototype.hasOwnProperty.call(roadMemo, k) ? roadMemo[k] : roadBusy[k] ? undefined : null;

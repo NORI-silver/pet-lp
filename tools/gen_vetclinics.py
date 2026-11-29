@@ -72,6 +72,9 @@ def _how(srcname):
     return "に書いてある" if "公式サイト" in srcname else "に病院が登録した"
 
 
+import gmap_reviews as _GR
+
+
 def card(e, c, srcname):
     href = c["url"] or c["src"]
     rows = [("所在地", c["addr"]), ("診療時間", c["hours"]), ("休診日", c["closed"] or ("なし（年中無休）" if "年中無休" in c["hours"] else "")),
@@ -83,7 +86,7 @@ def card(e, c, srcname):
     fit = faccard.fit_attr(animals=faccard._kinds_in(at), only=bool(at) and "その他" not in at, animals_text=at) if at else ""
     return (f'<div class="emg-item emg-co"{fit}><a href="{e(href)}" target="_blank" rel="noopener"><b>{e(c["name"])}</b></a>{sm}'
             f'<small class="hosp-src sg-src"><a href="{e(c["src"])}" target="_blank" rel="noopener">{e(c.get("src_name") or srcname)}</a>より（{int(ck[5:7])}月{int(ck[8:10])}日に確認）</small>'
-            f'<a class="emg-taxi" href="/?to={quote(c["addr"])}#form">この病院までのペットタクシーの料金をくらべる →</a></div>')
+            f'<a class="emg-taxi" href="/?to={quote(c["addr"])}#form">この病院までのペットタクシーの料金をくらべる →</a>' + _GR.box(e, c.get("id")) + '</div>')  # 口コミ（tools/gmap_reviews.py）
 
 
 def _facts(cs):

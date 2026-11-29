@@ -113,7 +113,7 @@
       if (window.gtag) gtag("event", "open_reviews", {});
       var body = new URLSearchParams(); body.set("kind", "reviews"); body.set("partner_id", id);
       fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
-        if (box.dataset.rg && j && j.ok && !(j.guard === "rojin-place-v1" && j.verified === id)) throw "unk"; // 老犬ホーム（data-rg）：場所IDと住所・電話の照合を済ませた返事（guard・verified）だけ出す。古い返事・名前だけの返事は何も出さない
+        if (box.dataset.rg && j && j.ok && !(j.guard === "rojin-place-v1" && j.verified === id)) throw "unk"; if (j && j.ok && j.guard === "place-addr-v1" && j.verified !== id) throw "unk"; // 施設カード（名前と住所の照合）：ちがう施設への返事は出さない // 老犬ホーム（data-rg）：場所IDと住所・電話の照合を済ませた返事（guard・verified）だけ出す。古い返事・名前だけの返事は何も出さない
         if (j && j.ok && (!(j.rating > 0) || !(j.count > 0))) throw "none"; // Googleマップに口コミがまだない（上限や不具合とは別）
         if (!j || !j.ok) throw 0;
         memo[id] = {rating: j.rating, count: j.count}; paint(box, memo[id]); if (window.__ratingSort) window.__ratingSort(box);
@@ -153,6 +153,14 @@
   }
   // 後から並べたカード（/hosp.js の病院さがし）にも「口コミ」を付ける
   window.petReviews = function(root){ root.querySelectorAll(".emg-score[data-id]").forEach(function(b){ if (!b.firstChild) lazy(b); }); };
+  // data-fid のある施設カードは、ページを軽くするため枠をここで作る（tools/gmap_reviews.py の slim。照合データのないカードは data-norv）
+  function mkBoxes(){ document.querySelectorAll(".emg-item.fc[data-fid]:not([data-norv])").forEach(function(c){
+    if (c.querySelector(".emg-score") || c.querySelector(".rv-unk")) return;
+    var b = el("div", "emg-score"); b.dataset.id = c.dataset.fid;
+    var acts = c.querySelector(".fc-acts"), pa = c.querySelector(".pc-a"), car = acts && acts.querySelector(".fc-a-car");
+    if (car) car.after(b); else if (acts) acts.prepend(b); else if (pa) pa.after(b); else (c.querySelector(".fc-body") || c).appendChild(b);
+  }); }
+  mkBoxes();
   // 口コミの並べ替え（2026-11-28 Nori 11/26「口コミが高い順・低い順」「初期は口コミが高い順」）。
   // 並べるのは、いま読み込み済みの星だけ。星を取り寄せていないところは「未取得」として最後に、元の順のまま並べる（0点とは扱わない）。新しい取り寄せはしない。
   (function(){
@@ -200,6 +208,8 @@
     // find.js が「もっと見る」で後から足したカードや、しぼりこみで並べ直したあとにも口コミ順を保つ（動かすものが無ければ何もしない）
     if (window.MutationObserver) { var tm = 0; new MutationObserver(function(){ if (busy) return; clearTimeout(tm); tm = setTimeout(function(){ apply(null); }, 60); }).observe(document.body, {childList: true, subtree: true}); }
   })();
+  // あとから並んだカード（県を選んだ・もっと見る）にも「口コミ」を付ける（取り寄せは押したときだけ）
+  if (true && window.MutationObserver) { var mt = 0; new MutationObserver(function(){ clearTimeout(mt); mt = setTimeout(function(){ mkBoxes(); document.querySelectorAll(".emg-score[data-id]").forEach(function(b){ if (!b.firstChild && !b.dataset.lz) { b.dataset.lz = "1"; lazy(b); } }); }, 80); }).observe(document.body, {childList: true, subtree: true}); }
   var boxes = document.querySelectorAll(".emg-score[data-id]");
   if (!boxes.length) return;
   boxes.forEach(photos);
