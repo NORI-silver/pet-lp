@@ -36,6 +36,7 @@ def shard(i):
 def _street(a, pref, city):
     """住所を「都道府県＋市区町村＋番地」までにする（建物・階・説明は外す）。番地の数字がなければ空。"""
     a = unicodedata.normalize("NFKC", str(a or "")).strip()
+    a = re.sub(r"(?<=[^\d\s])\s+(?=\D)", "", a)  # 「福岡市東区 名子3丁目7-20」のように市区町村と町名の間の空白はつなぐ（番地のあとの空白＝建物は残して下で切る）
     a = re.split(r"[（(。、,\s]", a, maxsplit=1)[0]
     a = re.sub(r"^〒?\d{3}-?\d{4}", "", a)
     if not a: return ""
@@ -58,6 +59,8 @@ def _rows(f, key):
 
 
 _CACHE = None
+_PF = os.path.join(T, "gmap_places.json")
+PLACES = json.load(open(_PF, encoding="utf-8")) if os.path.exists(_PF) else {}  # {施設のID: 場所のID}（保存してよいのは場所のIDだけ）
 
 
 def records():
@@ -84,6 +87,7 @@ def records():
                     if a: break
             if a: r["a"] = a
             if h.get("review_name") and h["review_name"] != name: r["rn"] = h["review_name"]
+            if PLACES.get(i): r["g"] = PLACES[i]  # 全件の照合で決まった場所のID（Code.gs の facAuditTick → tools/gmap_places_import.py）
             out[i] = r
     _CACHE = out
     return out
