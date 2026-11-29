@@ -146,8 +146,9 @@ def ff_card(e, d, full=False):
     q = " ".join(x for x in (d["name"], d.get("city", ""), d.get("addr", ""), d.get("access", "")) if x)
     pf = d["pref"]
     lines = ""
-    for ic, f in (("🕒", "hours"), ("¥", "fee"), ("🐕", "size")):
-        if d.get(f): lines += f'<p class="ux-c-l"><i aria-hidden="true">{ic}</i><span>{e(_short(d[f]))}</span></p>'
+    # Nori 2026-11-30「最低限の項目をそろえて」：料金・時間・休み・大きさ分け・登録／必要なものの5行（同じ順。書いていない行は出さない）
+    for ic, f in (("¥", "fee"), ("🕒", "hours"), ("📅", "closed"), ("🐕", "size"), ("📝", "reg" if d.get("reg") else "need")):
+        if d.get(f): lines += f'<p class="ux-c-l"><i aria-hidden="true">{ic}</i><span>{e(_short(d[f], 34 if full else 15))}</span></p>'  # 全国の一覧は5行を短く（ページの重さ。全文は県のページ）
     # 2026-11-27 面に出す一行（過去の期間しか確認できない施設に、今年度は未確認と書く）。data の face だけ。
     if d.get("face"): lines += f'<p class="ux-c-l"><i aria-hidden="true">📅</i><span>{e(d["face"])}</span></p>'
     dest = (d.get("addr") or "") and _q(f'{d["name"]} {pf}{d["addr"]}')
@@ -157,7 +158,8 @@ def ff_card(e, d, full=False):
     _rl = _review(d)
     acts += _rl
     _to = d.get("addr") or (pf + d.get("city", "") + d["name"])
-    acts += f'<a class="ux-btn l" href="/?to={_q(_to[:80])}#form">ペットタクシーの<wbr>料金</a>' 
+    _tq = "".join(c if ord(c) > 127 or c.isalnum() else _q(c, safe="") for c in _to[:80])  # 日本語はそのまま（ページを重くしない。cardpolicy と同じ書き方）
+    acts += f'<a class="ux-btn l" href="/?to={_tq}#form">ペットタクシーの<wbr>料金</a>' 
     sub = "" if full else f'<a href="{href(pf)}#{d["id"]}">くわしく見る</a>'
     det = "" if (full or not route) else f'<details class="ux-c-d ux-c-dr"><summary>くわしく見る（経路）</summary>{route}</details>'  # 全国の一覧の札：県のページへの「くわしく見る」リンクはそのまま、経路だけ閉じた中に
     if full:
@@ -180,7 +182,7 @@ def ff_card(e, d, full=False):
     _geo = f' data-yen="{_yen}"' if _yen else ""
     if _ll: _geo += f' data-lat="{_ll[0]}" data-lng="{_ll[1]}" data-geo="{_prec}"' 
     return (f'<div class="ux-c dr-card"{idattr} data-ffi{_geo} data-k="{" ".join(k)}" data-no="{" ".join(no)}" data-q="{e(q)}">{hd}'
-            f'<p class="ux-c-m">{e(d.get("city", "") or pf)}</p>{tags_html(e, d)}{lines}<div class="ux-c-a">{acts}</div>'
+            f'<p class="ux-c-m">{e(d.get("city", "") or pf)}</p>{tags_html(e, d) if full else ""}{lines}<div class="ux-c-a">{acts}</div>'
             + (f'<p class="ux-c-s">{sub}</p>' if sub else "") + det + __import__("gmap_reviews").box(e, d.get("id")) + "</div>")  # 口コミ（tools/gmap_reviews.py）
 
 def ff_box(e, opts=None):

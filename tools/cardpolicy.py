@@ -19,6 +19,10 @@ ICONS = {  # 画面の絵はインラインSVG（文字の絵文字は使わな�
     "med": '<path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/>',
     "care": '<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/>',
     "pin": '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "cal": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    "car": '<path d="M3 16v-4l2-5h14l2 5v4z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>',
+    "cert": '<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>',
 }
 
 
@@ -227,12 +231,16 @@ def hotel_fields(h):
     acc = " ".join(x for x in (_txt(animal), _txt(cond), ("大型犬 " + str(h["max_kg"]) + "kgまで") if h.get("large") and h.get("max_kg") else "", "") if x)
     off = _fact(h, "定休日")
     hr = " ".join(x for x in (_txt(hours), ("定休日：" + _txt(off)) if off and "定休日" not in _txt(off) else _txt(off), _txt(stay), ("予約：" + _txt(resv)) if resv else "") if x)
+    # Nori 2026-11-30「最低限の項目をそろえて」：料金・受け入れ・受付時間・休み・送迎・駐車場の5行（設備・体制は写真の上の強みと「詳しく見る」へ）
+    park = _fact(h, "駐車場")
+    hv = " ".join(x for x in (_txt(hours), _txt(stay), ("予約：" + _txt(resv)) if resv else "") if x)
+    pk = " ".join(x for x in (_txt(pick), ("駐車場：" + _txt(park)) if park and "駐車" not in _txt(park) else _txt(park)) if x)
     return [
         ("yen", "料金", pr, price),
         ("paw", "受け入れ", acc, cond or animal),
-        ("eye", "受付・預かり", hr, hours),
-        ("pin", "送迎", _txt(pick), pick),
-        ("med", "設備・体制", "／".join(eq), None),
+        ("clock", "受付時間", hv, hours),
+        ("cal", "休み", _txt(off), off),
+        ("car", "送迎・駐車場", pk, pick or park),
     ]
 
 
@@ -241,6 +249,12 @@ def hotel_overlay(h):
     # 大型犬の「〜kgまで」は料金表の体重の区分だけでは強みにしない（受け入れの文があるときだけ別に判断する）
     pf = _pickup_free(h)
     if pf: out.append(pf)
+    tv = (h.get("trust") or {}).get("vet", {}) if isinstance(h.get("trust"), dict) else {}
+    if tv.get("v") and re.search(r"獣医|動物病院", tv["v"]): out.append("動物病院が併設")
+    if h.get("night_staff"): out.append("夜もスタッフ")
+    if h.get("private_room"): out.append("個室")
+    if h.get("camera"): out.append("見守りカメラ")
+    if h.get("run"): out.append("ドッグラン")
     return out[:2]
 
 
@@ -274,12 +288,13 @@ def sitter_fields(h):
     an = _txt(animal) or h.get("animals", "")
     sv = " ".join(x for x in (("保険：" + _txt(ins)) if ins else "", ("動物取扱業：" + _txt(reg)) if reg else "") if x)
     rv = " ".join(x for x in (("初回・契約：" + _txt(first)) if first else "", ("キャンセル料：" + _txt(canc)) if canc else "", ("鍵：" + _txt(key)) if key else "") if x)
+    # Nori 2026-11-30：料金・来てくれる地域・受付時間・受け入れ・保険・登録の5行（契約・キャンセル・鍵・お支払いは「詳しく見る」）
     return [
         ("yen", "料金", pv, price),
-        ("pin", "対応エリア", av, area),
-        ("paw", "対応する動物", an, animal),
+        ("pin", "来てくれる地域", av, area),
+        ("clock", "受付時間", _txt(hrs), hrs),
+        ("paw", "受け入れ", an, animal),
         ("med", "保険・登録", sv, ins or reg),
-        ("eye", "契約・キャンセル", rv, first or canc) if (rv or not (hrs or pay)) else ("eye", "お支払い" if (pay and not hrs) else ("受付時間" if (hrs and not pay) else "受付・お支払い"), " ".join(x for x in (_txt(hrs), ("お支払い：" + _txt(pay)) if pay else "") if x), hrs or pay),
     ]
 
 
@@ -298,8 +313,76 @@ def sitter_detail(h):
     return [(f["k"], f["v"], f.get("src"), f.get("checked")) for f in h.get("facts", [])]
 
 
-SPEC = {"rojin": (rojin_fields, rojin_overlay, rojin_detail), "hotel": (hotel_fields, hotel_overlay, hotel_detail), "sitter": (sitter_fields, sitter_overlay, sitter_detail)}
-DATA = {"rojin": ("rojin.json", "homes"), "hotel": ("hotels.json", "hotels"), "sitter": ("sitters.json", "sitters")}
+_LESSON = (("教室", r"教室|グループ|スクール"), ("出張", r"出張|訪問"), ("預かり訓練", r"預かり訓練|預かりトレーニング|寄宿"), ("個別レッスン", r"個別|マンツーマン|プライベート"), ("オンライン", r"オンライン"), ("問題行動の相談", r"問題行動|かむ|吠え|ほえ"), ("パピー", r"パピー|子犬|仔犬"), ("犬の保育園", r"保育園|幼稚園"), ("アジリティ", r"アジリティ"), ("預かり", r"(?<!訓練)お?預かり(?!訓練)"))
+
+
+def trainer_fields(h):
+    """しつけ・トレーナーの5行（Nori 2026-11-30）：料金・教え方・場所／来てくれる地域・受付時間・資格・団体。"""
+    price = _fact(h, "料金")
+    hrs = _fact(h, "営業・受付時間")
+    area = _fact(h, "対応エリア")
+    trip = _fact(h, "出張費", "交通費・出張費")
+    sv = h.get("services", "") + " " + " ".join(_txt(f) for f in h.get("facts", []) if f.get("k") in ("しつけの方法", "初回・体験", "預かり", "方法"))
+    how = "・".join(n for n, rx in _LESSON if re.search(rx, sv)) or ("しつけ" if "しつけ" in sv else "")
+    place = " ".join(x for x in ((("教室：" + h["addr"]) if h.get("addr") and (h.get("area") or area) else h.get("addr", "")), ("出張：" + (h.get("area") or _txt(area))) if (h.get("area") or area) else "") if x)
+    cred = " ".join(x for x in (h.get("cert") or "", h.get("assoc") or "") if x)
+    pv = " ".join(x for x in (_guard(_txt(price)) if price else "", ("出張費：" + _txt(trip)) if trip and price else "") if x)
+    return [
+        ("yen", "料金", pv, price),
+        ("paw", "教え方", how, None),
+        ("pin", "場所・来てくれる地域", place, area),
+        ("clock", "受付時間", _txt(hrs), hrs),
+        ("cert", "資格・団体", cred, None),
+    ]
+
+
+def trainer_overlay(h):
+    out = []
+    t = " ".join(_txt(f) for f in h.get("facts", []) if f.get("k") in ("料金", "初回・体験"))
+    if re.search(r"(体験|お試し|初回)[^。]{0,10}(無料|0円)|無料(体験|カウンセリング|相談)", t): out.append("初回無料あり")
+    elif _fact(h, "初回・体験"): out.append("初回体験あり")
+    if re.search(r"オンライン", h.get("services", "")): out.append("オンラインも")
+    if h.get("assoc_listed") or h.get("assoc"): out.append("団体の名簿に掲載")
+    return out[:2]
+
+
+def trim_fields(h):
+    """トリミングの5行（Nori 2026-11-30）：料金・受付時間・休み・お店／出張・駐車場・送迎。"""
+    price = _fact(h, "料金")
+    hrs = _fact(h, "営業・受付時間")
+    off = _fact(h, "定休日")
+    park = _fact(h, "駐車場")
+    pick = _fact(h, "送迎")
+    area = _fact(h, "対応エリア")
+    sv = h.get("services", "")
+    out_ = bool(re.search(r"出張|訪問|トリミングカー|シャンプーカー|ワゴン", sv)) or bool(h.get("car") or h.get("in_home"))
+    kind = "・".join(x for x in (("お店（サロン）" if h.get("shop") or not out_ else ""), (("出張：" + (h.get("area") or _txt(area))) if (h.get("area") or area) else ("出張（来てくれる）" if out_ else ""))) if x)
+    pk = " ".join(x for x in (_txt(park), ("送迎：" + _txt(pick)) if pick and "送迎" not in _txt(pick) else _txt(pick)) if x)
+    return [
+        ("yen", "料金", _guard(_txt(price)), price),
+        ("clock", "受付時間", _txt(hrs), hrs),
+        ("cal", "休み", _txt(off), off),
+        ("pin", "お店・出張", kind, area),
+        ("car", "駐車場・送迎", pk, park or pick),
+    ]
+
+
+def trim_overlay(h):
+    out = []
+    if h.get("cat_only"): out.append("猫専門")
+    elif h.get("cat"): out.append("猫もOK")
+    if h.get("large"): out.append("大型犬もOK")
+    if h.get("senior"): out.append("シニアも")
+    if h.get("pickup"): out.append("送迎あり")
+    return out[:2]
+
+
+def plain_detail(h):
+    return [(f["k"], f["v"], f.get("src"), f.get("checked")) for f in h.get("facts", [])]
+
+
+SPEC = {"rojin": (rojin_fields, rojin_overlay, rojin_detail), "hotel": (hotel_fields, hotel_overlay, hotel_detail), "sitter": (sitter_fields, sitter_overlay, sitter_detail), "trainer": (trainer_fields, trainer_overlay, plain_detail), "trim": (trim_fields, trim_overlay, plain_detail)}
+DATA = {"rojin": ("rojin.json", "homes"), "hotel": ("hotels.json", "hotels"), "sitter": ("sitters.json", "sitters"), "trainer": ("trainers.json", "trainers"), "trim": ("grooming.json", "groomers")}
 
 
 def _load(cat):
@@ -342,7 +425,10 @@ def card(blk, h, cat, more=None, compact=False):
     ot = re.match(r"<div[^>]*>", blk).group(0)
     ot = re.sub(r'class="([^"]*)"', lambda m: f'class="{m.group(1)} pc"', ot, count=1)
     _fid = re.search(r' data-fid="([^"]+)"', ot)
-    if _fid and not re.search(r" id=\"", ot): ot = ot[:-1] + f' id="c-{_fid.group(1)}">'  # 県・市のページへのリンクが、カードの位置まで開くための目印
+    if _fid and cat not in ("trainer", "trim") and not re.search(r" id=\"", ot): ot = ot[:-1] + f' id="c-{_fid.group(1)}">'  # 県・市のページへのリンクが、カードの位置まで開くための目印
+    if cat in ("trainer", "trim"):  # 来てくれる地域（もとのカードの 🚗 の行）。find.js が data-ar で読み、市区町村でしぼる
+        _ar = [m_.group(2) for m_ in re.finditer(r'<p class="ux-c-l[^"]*"><i[^>]*>([^<]*)</i><span[^>]*>(.*?)</span></p>', blk) if "🚗" in m_.group(1)]
+        if _ar: ot = ot[:-1] + f' data-ar="{re.sub(r"<[^>]+>", "", _ar[-1]).strip()}">'
     ph = re.search(r'<div class="cs-ph.*?(?=<div class="fc-body">)', blk, re.S)
     ph = ph.group(0) if ph else ""
     ov = overlay(h)
@@ -363,7 +449,7 @@ def card(blk, h, cat, more=None, compact=False):
             val = f["sum"]
         _fl2.append((icn, lab, val, f))
     fl = _fl2
-    loc = "" if any(v == locv for _, _, v, _ in fl) else f'<p class="pc-loc pin"><span>{E(locv)}</span></p>'  # 同じ文を2回出さない
+    loc = "" if any(v == locv or (cat in ("trainer", "trim") and v and locv in v) for _, _, v, _ in fl) else f'<p class="pc-loc pin"><span>{E(locv)}</span></p>'  # 同じ文を2回出さない
     cl = h.get("closed")  # いま受け入れを休止（公式サイトの表示）。JSなしでも見える札と、さがす箱(find.js)が読む目印
     if cl: ot = ot[:-1] + ' data-closed="1">'
     top = f'<div class="pc-top"><a class="pc-n" href="{E(url)}" target="_blank" rel="noopener"><b>{E(name)}</b></a>' + (f'<span class="pc-cl">{E(cl)}中</span>' if cl else "") + f'{loc}</div>'
@@ -391,8 +477,8 @@ def card(blk, h, cat, more=None, compact=False):
         for lab_ in _FLAG_SENT: _r = _r.replace(lab_, "")
         if not _r.replace("・", "").strip(): continue  # 「その言葉が書いてある」だけで作った旧チップの文（gen_hotels.CONDS の言葉だけをつないだ1行）は、事実として残さない。本物の文の中の言葉は消さない
         if len(x) < 6: continue
-        body = x.split("：", 1)[1] if "：" in x[:12] else x
-        if "：" not in x[:12]:  # 項目名のない一文：すでに出ている文と半分以上が同じなら、くり返さない
+        body = x.split("：", 1)[1] if "：" in x[:20] else x
+        if "：" not in x[:20]:  # 項目名のない一文：すでに出ている文と半分以上が同じなら、くり返さない
             from difflib import SequenceMatcher
             nb_ = _n(x)
             mm_ = SequenceMatcher(None, have, nb_, autojunk=False).find_longest_match(0, len(have), 0, len(nb_)) if nb_ and have else None
@@ -428,6 +514,9 @@ def card(blk, h, cat, more=None, compact=False):
             lab = f'<a href="{E(s)}" target="_blank" rel="noopener">公式サイト{"" if i == 0 else i + 1}</a>' if not same else f'公式サイト{"" if i == 0 else i + 1}'
             return lab + (f"（確認日 {E(c)}）" if c else "")
         dl += "<small>出典：" + "／".join(one(i, s_, c) for i, (s_, c) in enumerate(srcs[:4])) + "</small>"
+    if cat in ("trainer", "trim") and dl and ' data-to="' in ot:  # 通う場所のある施設の経路は「くわしく見る」の中（tests/route-in-details。もとのカードのリンク）
+        rt = re.search(r'<a href="([^"]+)"[^>]*data-route>([^<]+)</a>', blk)
+        if rt: dl += f'<p><a href="{rt.group(1)}" target="_blank" rel="noopener" data-route>{rt.group(2)}</a></p>'
     if more:  # 全国のページが重いときは、くわしい中身を県のページのカードに置き、ここからリンクする（カードは減らさない）
         det = f'<p class="pc-m"><a href="{E(more)}">県のページで詳しく見る（料金・条件の全文と出典）→</a></p>'
     else:
@@ -439,15 +528,19 @@ def card(blk, h, cat, more=None, compact=False):
     # 住所があればその住所、ホテルで市区町村まで分かれば「施設名（市区町村）」を行き先に入れる（フォームの例と同じ書き方）。
     # シッターは家に来てくれるので出さない。所在地を個別に案内する施設も出さない
     dest = ""
-    if cat != "sitter" and _taxi_ok(h): dest = h["addr"]
+    if cat in ("trainer", "trim"):  # 行き先はもとのカードの data-to だけ（支店が複数・出張だけ・住所が決まらない施設は data-to がない。tests/trainer-no-dest）
+        _to = re.search(r' data-to="([^"]*)"', ot)
+        if _to and re.search(r"[都道府県市区町村郡]", html.unescape(_to.group(1))): dest = html.unescape(_to.group(1))
+    elif cat != "sitter" and _taxi_ok(h): dest = h["addr"]
     elif cat == "hotel" and h.get("city") and not re.search(r"個別|非公開|お問い合わせ", h.get("visit") or ""):
         _pf = (h.get("prefs") or [""])[0] if len(h.get("prefs") or []) == 1 else ""
         dest = f"{name}（{'' if h['city'].startswith(_pf) else _pf}{h['city']}）"
     if dest:
         to = "/?to=" + "".join(c if ord(c) > 127 or c.isalnum() else quote(c, safe="") for c in dest[:80]) + "#form"  # 日本語はそのまま（ページを重くしない。葬儀のカードと同じ書き方）
-        btn.append(f'<a class="l" href="{to}"' + ("" if compact else f' aria-label="{E(name)}までのペットタクシー料金"') + '>タクシー料金</a>')  # 大きいページ（compact）では、ボタンの文字だけにして容量を節約
+        btn.append(f'<a class="l{" fac-taxi" if cat in ("trainer", "trim") else ""}" href="{to}"' + ("" if compact else f' aria-label="{E(name)}までのペットタクシー料金"') + '>タクシー料金</a>')  # 大きいページ（compact）では、ボタンの文字だけにして容量を節約
     score = re.search(r'<div class="emg-score" data-id="[^"]*"></div>', blk)  # サイトの中の口コミ（外へ飛ばさない）
     body = top + f'<ul class="pc-f">{"".join(li)}</ul>' + "" + det + f'<div class="pc-a">{"".join(btn)}</div>'
+
     if cat != "rojin" and score: body += score.group(0)  # 口コミの枠（tools/gmap_reviews.py。名前と住所で照らし合わせ、押したときだけ取り寄せる）
     if cat == "rojin":  # 口コミ：確かめ済みの場所IDがある施設だけ枠を付ける（押したときだけ取り寄せ・取り寄せた地図の住所が合わなければ何も出ない）。ほかは「未確認」。外へは飛ばさない・点数を作らない
         import rojin_review
@@ -551,10 +644,10 @@ def page(h, cat, D):
     return _fin(h2)
 
 
-def build(root, cats=("rojin", "hotel", "sitter")):
+def build(root, cats=("rojin", "hotel", "sitter", "trainer", "trim")):
     n = 0
     open(os.path.join(root, "pc.css"), "w", encoding="utf-8").write(CSS + "\n")
-    top = {"rojin": "rojin-home", "hotel": "pet-hotel", "sitter": "pet-sitter"}
+    top = {"rojin": "rojin-home", "hotel": "pet-hotel", "sitter": "pet-sitter", "trainer": "dog-trainer", "trim": "trimming"}
     for cat in cats:
         D = _load(cat)
         for dp, dn, fn in os.walk(os.path.join(root, top[cat])):

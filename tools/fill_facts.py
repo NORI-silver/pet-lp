@@ -11,7 +11,7 @@ site_snap.py の結果（crawl-out-<ブランチ>/snap_*.json、`all: true` で�
 import json, os, re, sys, unicodedata, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FILES = {"pet-hotel": ("hotels.json", "hotels"), "pet-sitter": ("sitters.json", "sitters"), "rojin-home": ("rojin.json", "homes")}
+FILES = {"pet-hotel": ("hotels.json", "hotels"), "pet-sitter": ("sitters.json", "sitters"), "rojin-home": ("rojin.json", "homes"), "dog-trainer": ("trainers.json", "trainers"), "trimming": ("grooming.json", "groomers")}
 TODAY = __import__("datetime").date.today().isoformat()
 
 YEN = re.compile(r"[¥￥]\s*(\d{1,3}(?:[,，]\d{3})+|\d{3,6})|(\d{1,3}(?:[,，]\d{3})+|\d{3,6})\s*円")
@@ -30,11 +30,16 @@ CTX = {
     "pet-hotel": re.compile(r"泊|宿泊|ホテル|お預かり|一時預かり|日帰り|デイケア|1日|一日|24時間"),
     "pet-sitter": re.compile(r"訪問|お世話|シッター|1回|１回|分|散歩|出張"),
     "rojin-home": re.compile(r"月額|1か月|1ヶ月|1ヵ月|ひと月|入所|終生|生涯|老犬|老猫|1日|一日|年"),
+    # 2026-11-30 しつけ・トリミングのカードの5行（Nori「最低限の項目をそろえて」）
+    "dog-trainer": re.compile(r"しつけ|トレーニング|レッスン|訓練|教室|カウンセリング|出張|1回|１回|回|コース|パピー"),
+    "trimming": re.compile(r"シャンプー|カット|トリミング|コース|小型犬|中型犬|大型犬|超小型|プードル|チワワ|ダックス|ポメラニアン|シーズー|柴|猫"),
 }
 NOT_PRICE = {
     "pet-hotel": re.compile(r"カット|シャンプー|トリミング|爪切|パック|フード|食\b|/食|入会|ワクチン|診察|しつけ|トレーニング|レッスン|送迎|タクシー|駐車|交通費|手数料"),
     "pet-sitter": re.compile(r"トリミング|カット|シャンプー|ホテル|宿泊|入会金なし|打合せ|打ち合わせ|登録料|ストレージ|カルテ|入会|年会費|キャンセル|×|合計"),
     "rojin-home": re.compile(r"トリミング|カット|シャンプー|しつけ|パンツ|オムツ|おむつ|シーツ|ヘア|お伺い|シッター|マナー"),
+    "dog-trainer": re.compile(r"ホテル|宿泊|トリミング|カット|シャンプー|フード|おやつ|グッズ|送迎|駐車|入会金なし|年会費|キャンセル"),
+    "trimming": re.compile(r"ホテル|宿泊|しつけ|トレーニング|送迎|駐車|入会|年会費|キャンセル|オプション|パック|歯みがき|歯磨き|爪切りのみ|爪切り単品|延長"),
 }
 
 RULES = [
@@ -56,11 +61,15 @@ EXTRA = {
         ("対応する動物", re.compile(ANIMAL + r"[^。]{0,25}(?:お世話(?:でき|可能|も承|をお受け|に対応)|対応(?:可|でき|して|いた)|お伺いでき|シッティング(?:可|でき))"), re.compile(r"^(?!.*(?:ワクチン|狂犬病|病気|トリミング|ホテル|宿泊|しつけ|募集|上記|記載のない|代行|郵便|新聞|植木|ご飯|散歩\(|受診|送迎))"), 1, 70),
         ("交通費・出張費", re.compile(r"交通費|出張費|出張料|出張費用"), re.compile(r"無料|\d+\s*円|[¥￥]\s*\d|km|ｋｍ|キロ|実費|込み"), 1, 70),
     ],
+    "dog-trainer": [
+        ("対応エリア", re.compile(r"対応エリア|出張エリア|訪問エリア|対応地域|出張範囲|お伺いできる"), re.compile(r"[市区町村郡]|都内|県内|km|ｋｍ|キロ|全域"), 1, 80),
+        ("出張費", re.compile(r"出張費|出張料|交通費"), re.compile(r"無料|\d+\s*円|[¥￥]\s*\d|km|ｋｍ|キロ|実費|込み"), 1, 70),
+    ],
     "rojin-home": [
         ("見学・面会", re.compile(r"^(?!.*(?:フォーム|返金|引き取り|引取|停止|中止|休止|行っておりません|できません|お断り|不可)).*(?:見学|面会)"), re.compile(r"可能|できます|受付|予約|随時|曜|\d+\s*[:：時]|自由|いつでも"), 1, 70),
     ],
 }
-SKIP = {"pet-sitter": {"送迎", "対象の動物", "駐車場"}, "rojin-home": {"対象の動物"}}
+SKIP = {"pet-sitter": {"送迎", "対象の動物", "駐車場"}, "rojin-home": {"対象の動物"}, "dog-trainer": {"対象の動物"}, "trimming": {"対象の動物"}}
 LABEL = re.compile(r"^(?:営業時間|受付時間|営業|定休日|休業日|店休日|駐車場|送迎|お支払い|お支払方法|支払方法|決済方法|チェックイン|チェックアウト)[\s:：]*$")
 MAXLEN = 120
 
@@ -83,6 +92,7 @@ def clip(s, n=MAXLEN):
 
 SEO = re.compile(r"[|｜]|導入準備|カルテ|Google|google|グーグル|Gmail|Instagram|インスタ|LINE|Twitter|Facebook|SNS|お探しなら|おすすめ|オススメ|口コミ|ランキング|診療|獣医師による|全国\d")
 JUNK = re.compile(r"[0-9１-９一]\s*[かヶヵケ]?月|支給|限度額|募集|時給|給与|求人|\d+\s*g\b|\d+g |頂戴|行っておりません|しておりません|できません|お断り|[+＋]\s*[¥￥]?\s*\d|[?？]|オプション|カメラ|シャンプー|ドライ|フード")
+JUNK_TRIM = re.compile(JUNK.pattern.replace("|シャンプー|ドライ", ""))
 ODD = re.compile(r"加算|レンタル|会員|更新|OFF|ＯＦＦ|オフ|地区|合計|→|プラス|貸し|以降|日目|目から|継続|特典|時間外|アーリー|レイト|延長|追加|割増|増し|割引|キャンセル")
 
 
@@ -125,11 +135,12 @@ def prices(cat, lines, page_ok=False):
                 continue
         if not (ctx.search(txt) or i - heading <= (14 if page_ok else 5)):
             continue
-        if not any((2000 if cat == "pet-hotel" else 1000) <= v <= 200000 for v in yens(txt)):
+        if not any((2000 if cat in ("pet-hotel", "trimming") else 1000) <= v <= 200000 for v in yens(txt)):
             continue
-        if JUNK.search(txt) or (head_txt and JUNK.search(head_txt)):
+        _j = JUNK_TRIM if cat == "trimming" else JUNK
+        if _j.search(txt) or (head_txt and _j.search(head_txt)):
             continue
-        if not (SIZE.search(txt) or re.search(r"泊|宿泊|1日|一日|日帰り|24時間|時間", txt) or (not out and head_txt)):
+        if not (SIZE.search(txt) or re.search(r"泊|宿泊|1日|一日|日帰り|24時間|時間" + (r"|回|レッスン|コース|カウンセリング" if cat == "dog-trainer" else r"|シャンプー|カット|コース" if cat == "trimming" else ""), txt) or (not out and head_txt)):
             continue
         if head_txt and not ctx.search(txt) and not out:
             txt = head_txt + "：" + txt

@@ -1,5 +1,5 @@
 """Standalone comparison for verified detective listings; no provider action."""
-import json
+import json, re
 from pathlib import Path
 from urllib.parse import urlsplit
 import gen_maigo as M
@@ -70,10 +70,20 @@ def page(ctx):
         if comp.get("src") and comp.get("checked") and exists_uri(comp["src"]):
             details.append(f'<p><a href="{e(comp["src"])}">現地入りの出典</a>（{e(comp["checked"])}時点）</p>')
         more = f'<details><summary>詳しく見る</summary>{"".join(details)}</details>' if details else ""
+        # Nori 2026-11-30「最低限の項目をそろえて」：料金・来てくれる地域・追加の費用・さがし方・キャンセル料の5行（同じ順。書いていない行は出さない）。対象・現地入りは「詳しく見る」へ
+        _ok = lambda v: v if v and not re.search(r"記載なし|未確認", v) else ""
+        _cx = raw.get("cancel")
+        cancel = "／".join(f'{c["when"]} {c["yen"]:,}円' if c.get("yen") is not None else c.get("when", "") for c in _cx if isinstance(c, dict)) if isinstance(_cx, list) else _ok(_cx or "")
+        _ex1 = next((x for x in extra if _ok(x)), "")
+        if d["animals"] and not re.search(r"明記なし", d["animals"]): details.insert(0, '<p><b>対象：</b>' + e(d["animals"]) + '</p>')
+        if comp.get("arrival"): details.insert(1, '<p><b>現地入り：</b>' + e(comp["arrival"]) + '</p>')
+        more = f'<details><summary>詳しく見る</summary>{"".join(details)}</details>' if details else ""
         rows.append(f'<article class="pd-card" {attrs}><h2>{e(d["name"])}</h2><dl>'
-                    +line("対応地域",raw.get("area") if raw.get("area") not in (None, "", "記載なし") else "出張範囲は依頼前に相談","pin")
-                    +line("対象",d["animals"],"paw")+line("料金の例",main_price,"yen")
-                    +line("現地入り",comp.get("arrival"),"clock")
+                    +line("料金の例",main_price,"yen")
+                    +line("来てくれる地域",raw.get("area") if raw.get("area") not in (None, "", "記載なし") else "出張範囲は依頼前に相談","pin")
+                    +line("追加の費用",_ex1[:60],"bag")
+                    +line("さがし方",d["methods"],"cam")
+                    +line("キャンセル料",cancel[:70],"repeat")
                     + '</dl>'+more+f'<a class="pd-official" href="{e(raw["url"])}" rel="noopener">公式サイトを開く</a></article>')
         n_ops += 1
         if "z" in d["flags"].split(): n_nat += 1
