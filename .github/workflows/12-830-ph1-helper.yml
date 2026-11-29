@@ -1,0 +1,108 @@
+# 一時の補助。目で確かめた老犬ホーム18施設の公式サイトの外観・内観の写真だけを入れる。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-ph1']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/*ph1cand.zip /tmp/ph1cand.zip
+          git fetch origin main
+          git reset -q --hard origin/main
+          git status --short
+          git log -1 --format='base %H'
+          mkdir /tmp/cand; (cd /tmp/cand && python3 -m zipfile -e /tmp/ph1cand.zip . ); ls /tmp/cand/img/rojin | wc -l
+          for f in tools/faccard.py tools/ownerfit.py tools/hotels.json tools/kinki_add.json; do echo "baseblob $f $(git rev-parse HEAD:$f)"; done
+          rc=0; node tests/pconf.test.cjs > /tmp/pconf_base.log 2>&1 || rc=$?; echo "BASE pconf exit=$rc"; grep -E 'AssertionError|assert\.ok|assert\.' /tmp/pconf_base.log | head -4 > /tmp/pconf_base.key
+          python3 - <<'PY'
+          import json,subprocess,sys
+          rows=json.load(open('/tmp/cand/index.json',encoding='utf8'))
+          DROP=['rojin:R032_5']
+          ids={}
+          for r in rows: ids[(r['cat'],r['id'])]=1
+          f='tools/photo_permits.json'; d=json.load(open(f,encoding='utf8'))
+          have={(x['cat'],x['id']) for x in d['permits']}
+          off={(x['cat'],x['id']) for k in ('declined','waiting') for x in d.get(k,[])}
+          names={(r['cat'],r['id']):r['name'] for r in rows}
+          n=0
+          for (c,i) in ids:
+              assert (c,i) not in off,(c,i)
+              if (c,i) in have: continue
+              nm=names[(c,i)]
+              d['permits'].append({"cat":c,"id":i,"name":nm,"scope":"公式サイトの写真（ユーザー指示）","by":"ユーザー（塩田）の指示","date":"2026-11-24","ref":"2026-11-24 ユーザー（塩田）が「許可は全部出てる」と伝達（WhatsApp 1:22）。事業者ごとの許可書ではない","credit":"写真："+nm}); n+=1
+          json.dump(d,open(f,'w',encoding='utf8'),indent=1,ensure_ascii=False); open(f,'a').write('\n')
+          print('permit rows added',n,'for',len(ids),'records')
+          drop=DROP;keep=[]
+          only=[f"{c}:{i}" for c,i in ids]
+          cmd=['python3','tools/photo_import.py','/tmp/cand','--only']+only+['--drop']+drop+['--keep']+keep
+          print(' '.join(cmd)[:400])
+          r=subprocess.run(cmd,capture_output=True,text=True); print(r.stdout[-1500:], r.stderr[-800:])
+          sys.exit(r.returncode)
+          PY
+          echo "PIL importable: $(python3 -c 'import PIL;print(1)' 2>/dev/null || echo no)"; node tests/photo-ratio.test.cjs; git status --short | head -20; git status --short | wc -l
+          git diff origin/main --stat | tail -4
+      - name: 作り直し3回
+        run: |
+          for i in 1 2; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git status --porcelain | awk '{print $2}' | sort > /tmp/ch$i.txt; git diff HEAD | md5sum > /tmp/dm$i.txt; echo "pass $i changed: $(wc -l < /tmp/ch$i.txt) diffmd5 $(cat /tmp/dm$i.txt)"; done; echo "changed-set 2v1: $(diff /tmp/ch1.txt /tmp/ch2.txt | wc -l)  diff-md5 same: $(cmp -s /tmp/dm1.txt /tmp/dm2.txt && echo yes || echo no)"
+          node -e "const z=require('zlib'),fs=require('fs'),p=require('path');const mx={};function w(d,t){for(const f of fs.readdirSync(d,{withFileTypes:true})){const q=p.join(d,f.name);if(f.isDirectory())w(q,t);else if(f.name==='index.html'){const g=z.gzipSync(fs.readFileSync(q,'utf8'),{level:9}).length;if(!mx[t]||g>mx[t][0])mx[t]=[g,q]}}}['hospital','rojin-home','sougi','trimming','pet-hotel','pet-sitter','dog-trainer'].forEach(t=>{if(fs.existsSync(t))w(t,t)});console.log('NODEGZ '+JSON.stringify(mx))"
+          echo "facility.js bytes $(wc -c < facility.js) find.js $(wc -c < find.js) hosp.js $(wc -c < hosp.js)"
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0; gatefail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; gatefail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          grep "^NG" /tmp/gate_rules.log | head -8 | cut -c1-300 | sed "s/^/RULESNG /" || true
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0; : > /tmp/failed.txt
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "$f" >> /tmp/failed.txt; echo "TEST FAIL exit=$rc $f :: $(grep -E 'bytes gzipped|Error|FAIL' /tmp/one.log | head -3 | tr '\n' ' ')"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          if [ $fail -eq 1 ] && [ $gatefail -eq 0 ] && ! grep -v -E '^tests/(pconf|info-light)\.test\.cjs$' /tmp/failed.txt | grep -q . && { ! grep -q info-light /tmp/failed.txt || [ "$(git show origin/main:dog-trainer/first-lesson-data.js | wc -c)" = "$(wc -c < dog-trainer/first-lesson-data.js)" ]; } && grep -q pconf /tmp/failed.txt; then
+            echo "INFOLIGHT_MAIN_BYTES $(git show origin/main:dog-trainer/first-lesson-data.js | wc -c) HEAD_BYTES $(wc -c < dog-trainer/first-lesson-data.js) (info-light fails on main too; this change does not touch that file)"
+            rc=0; node tests/pconf.test.cjs > /tmp/pconf_head.log 2>&1 || rc=$?
+            grep -v '^PASS' /tmp/pconf_head.log | head -12 | sed 's/^/HEADPCONF /'
+            grep -E 'AssertionError|assert\.ok|assert\.' /tmp/pconf_head.log | head -4 > /tmp/pconf_head.key
+            if [ $rc -ne 0 ] && cmp -s /tmp/pconf_base.key /tmp/pconf_head.key && [ -s /tmp/pconf_base.key ]; then echo "PCONF_BASELINE_IDENTICAL=yes (base and head fail the same pconf assertion; info-light fails identically on main; not all green)"; echo "PUSH_OK=1" >> $GITHUB_ENV; fi
+          fi
+          if [ $fail -eq 0 ]; then echo "PUSH_OK=1" >> $GITHUB_ENV; fi
+          exit $fail
+      - name: コミット
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --porcelain | awk '{print $2}' | grep -v -E '^(.github/)' > /tmp/commitset.txt; echo COMMITSET; cat /tmp/commitset.txt; xargs git add < /tmp/commitset.txt
+          git rm -q --cached -f .github/workflows/*seo-helper.yml 2>/dev/null || true
+          git commit -qm "[E] 老犬ホームの公式写真：18施設・22枚（公式サイトの写真・内容を目で確認したものだけ）"
+          git push -f origin HEAD:refs/heads/NORI-silver-ph1-out
+          git log -1 --format='HEAD %H'
+      - name: 全国ページの実測
+        if: always()
+        run: |
+          git show origin/main:rojin-home/index.html | grep -o 'data-fid="[^"]*"' | sort -u > /tmp/fb.txt; grep -o 'data-fid="[^"]*"' rojin-home/index.html | sort -u > /tmp/fa.txt; echo "FIDS before $(wc -l < /tmp/fb.txt) after $(wc -l < /tmp/fa.txt) lost $(comm -23 /tmp/fb.txt /tmp/fa.txt | wc -l) gained $(comm -13 /tmp/fb.txt /tmp/fa.txt | tr '\n' ' ')"; echo "rojin fid unique $(grep -o 'data-fid="[^"]*"' rojin-home/index.html | sort -u | wc -l) total $(grep -c -o 'data-fid=' rojin-home/index.html)"
+          grep -o 'data-fid="[^"]*"' rojin-home/index.html | sort | md5sum | sed 's/^/FIDMD5 /'
+          git show origin/main:rojin-home/index.html > /tmp/m.html; node -e "const z=require('zlib'),fs=require('fs');for(const f of ['/tmp/m.html','rojin-home/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
+          git diff HEAD --stat -- rojin-home tools | tail -3
+          python3 - <<'PY'
+          import re,subprocess,collections
+          def pg(r): return subprocess.run(['git','show',r+':rojin-home/index.html'],capture_output=True,text=True).stdout
+          def parse(h): return {m.group(1):re.findall(r'data-fid="([A-Za-z0-9]+)"',m.group(2)) for m in re.finditer(r'<section class="emg-pref" data-pref="([^"]+)"(.*?)</section>',h,re.S)}
+          a=parse(pg('origin/main')); b=parse(open('rojin-home/index.html',encoding='utf8').read())
+          print('NATIONAL sections',len(a),len(b),'same pref set',set(a)==set(b),'per-section SET equal',all(set(a[k])==set(b.get(k,[])) for k in a),'per-section MULTISET equal',all(collections.Counter(a[k])==collections.Counter(b.get(k,[])) for k in a),'order-only diffs',[k for k in a if a[k]!=b.get(k) and collections.Counter(a[k])==collections.Counter(b.get(k,[]))],'set diffs',[(k,set(a[k])^set(b.get(k,[]))) for k in a if set(a[k])!=set(b.get(k,[]))])
+          PY
