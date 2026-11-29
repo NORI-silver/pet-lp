@@ -148,7 +148,7 @@ def ff_card(e, d, full=False):
     lines = ""
     # Nori 2026-11-30「最低限の項目をそろえて」：料金・時間・休み・大きさ分け・登録／必要なものの5行（同じ順。書いていない行は出さない）
     for ic, f in (("¥", "fee"), ("🕒", "hours"), ("📅", "closed"), ("🐕", "size"), ("📝", "reg" if d.get("reg") else "need")):
-        if d.get(f): lines += f'<p class="ux-c-l"><i aria-hidden="true">{ic}</i><span>{e(_short(d[f], 34 if full else 15))}</span></p>'  # 全国の一覧は5行を短く（ページの重さ。全文は県のページ）
+        if d.get(f) and not re.search(r"書かれていない|書いていない|不明|未確認", d[f]): lines += f'<p class="ux-c-l"><i aria-hidden="true">{ic}</i><span>{e(_short(d[f], 34 if full else 15))}</span></p>'  # 全国の一覧は5行を短く（ページの重さ。全文は県のページ）
     # 2026-11-27 面に出す一行（過去の期間しか確認できない施設に、今年度は未確認と書く）。data の face だけ。
     if d.get("face"): lines += f'<p class="ux-c-l"><i aria-hidden="true">📅</i><span>{e(d["face"])}</span></p>'
     dest = (d.get("addr") or "") and _q(f'{d["name"]} {pf}{d["addr"]}')
