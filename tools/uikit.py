@@ -141,6 +141,9 @@ def box(cat, *, q_ph, opts=None, animals=None, who=None, when=None, need=None, m
 
 PLACE_JS = '<script src="/place.js" defer></script>'
 FIND_JS = PLACE_JS + '<script src="/find.js" defer></script>'
+# 申込みに要る条件（うちの子・日程）を足す分野（tools/apply.js の CONF と同じ。ペット探偵は /pet-detective/ の自前の箱）
+APPLY_CATS = ["sougi", "pet-sitter", "dog-trainer", "rojin-home", "trimming", "pet-hotel"]
+APPLY_JS = '<script src="/apply.js" defer></script>'
 
 def write_place(ROOT):
     """/place.js（どこでの入力）と /place-data.json（市区町村の名前・読み・県の番号。tools/municipalities.json から）。"""
@@ -163,6 +166,9 @@ def write_js(ROOT):
     out = "// 生成：tools/uikit.py（元は tools/find.js と tools/prefkeep.py）\n"
     out += "\n".join(line.strip() for line in src.split("\n") if line.strip() and not line.strip().startswith("//")) + "\n"
     open(os.path.join(ROOT, "find.js"), "w", encoding="utf-8").write(out)
+    # 申込みに要る条件（うちの子・日程）をさがす箱に足す /apply.js（元は tools/apply.js。Nori 2026-11-29）
+    ap = open(os.path.join(HERE, "apply.js"), encoding="utf-8").read()
+    open(os.path.join(ROOT, "apply.js"), "w", encoding="utf-8").write("// 生成：tools/uikit.py（元は tools/apply.js）\n" + "\n".join(l.strip() for l in ap.split("\n") if l.strip() and not l.strip().startswith("//")) + "\n")
     return len(out.encode())
 
 def head(h):
@@ -624,6 +630,8 @@ def build(ROOT):
             if d == "inu-cafe" and len(parts) == 1: h = cafe_hub(h)
             if d == "jichitai" and len(parts) == 1: h = jichitai_hub(h)
             if 'data-ff="' in h and FIND_JS not in h: h = h.replace("</body>", FIND_JS + "\n</body>", 1)
+            h = h.replace(APPLY_JS + "\n", "").replace(APPLY_JS, "")
+            if re.search(r'data-ff="(?:%s)"' % "|".join(map(re.escape, APPLY_CATS)), h): h = h.replace("</body>", APPLY_JS + "\n</body>", 1)
             h = pref_nav(h, d, parts, slugs)
             h = stock(h, ROOT, cat)
             h = head(h)
