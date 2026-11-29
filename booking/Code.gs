@@ -61,6 +61,7 @@ var CONFIG = {
   DISPLAY_FAR_KM: 250,
   // 道のりを聞く道路データの入口（OSRM と同じ形）。ページの ROAD_API と同じにする。いまの公開デモは非営利だけが条件なので、手数料を始める前に商用で使える入口へ替える
   ROAD_API: 'https://router.project-osrm.org',
+  GMAP_DAILY: 800, // 受付中の会社のお迎え・回送の距離を Google の経路で測る1日の回数（Apps Script の地図の上限より少なく）。0 で止める
 
   // 決まらないときの待ち時間（分）。会社が動いている時間（OPEN_HOURS）だけ数える。夜の依頼は朝から数え始める
   OPEN_HOURS: '8-20',
@@ -3787,7 +3788,10 @@ function selectionPrice_(pt, p) {
   var od = openDisplay_(pt.id);
   if (od) { // 受け付けを始めた会社は、表示だけの会社と同じ公式サイトの料金表で計算する（お店からの道のりも同じく調べる）
     var rd = {}; try { rd = JSON.parse(p.route_details || '{}') || {}; } catch (e) {}
-    if (od.shop && od.fare) loadRoadKm_([{lat:od.shop[0], lng:od.shop[1]}], [rd.from, rd.to, rd.backFrom, rd.backTo]);
+    if (od.shop && od.fare) {
+      loadRoadKm_([{lat:od.shop[0], lng:od.shop[1]}], [rd.from, rd.to, rd.backFrom, rd.backTo]);
+      loadGmapKm_({lat:od.shop[0], lng:od.shop[1]}, [rd.from, rd.to, rd.backFrom, rd.backTo]);
+    }
     return displayPrice_(od, p) || {amount:null,text:'料金はお見積もり',night:''};
   }
   var key = Object.keys(SELECTION_FARES).filter(function(k) { return SELECTION_FARES[k].partner_id === pt.id; })[0];
@@ -4179,8 +4183,40 @@ function kmBetween_(a, b) {
 var ROAD_KM = null;
 function roadKey_(a, b) { return [a.lat, a.lng, b.lat, b.lng].map(function(v) { return Number(v).toFixed(4); }).join(','); }
 function roadKm_(shop, at, back) {
-  var v = ROAD_KM && ROAD_KM[back ? roadKey_(at, shop) : roadKey_(shop, at)];
+  var k = back ? roadKey_(at, shop) : roadKey_(shop, at), g = GMAP_KM && GMAP_KM[k];
+  if (typeof g === 'number' && isFinite(g)) return g; // 受付中の会社は、会社と同じ地図の道のり（下の loadGmapKm_）を先に使う
+  var v = ROAD_KM && ROAD_KM[k];
   return typeof v === 'number' && isFinite(v) ? v : null;
+}
+// 受付中の会社のお迎え・回送の距離は、会社が見積もりに使う地図（Apps Script に入っている Google の経路。キー・料金なし）で
+// 「高速道路・有料道路を使わない」道のりを測る。OSRM の速い道は、会社の数え方とずれる
+// （おさんぽ 受付1123-7845：南橋本→登戸は OSRM 31.9km、Google の高速を使わない最速 28.0km＝会社の返事 28km。Nori 2026-11-29「ずれる要因を特定して今後の試算でずれないようにしておいて」）。
+// 1日に使う回数は CONFIG.GMAP_DAILY まで。取れないときは今までどおり OSRM。結果は6時間覚えておく
+var GMAP_KM = null;
+function loadGmapKm_(shop, pts) {
+  GMAP_KM = GMAP_KM || {};
+  if (typeof Maps === 'undefined' || !shop) return;
+  var cache = null, day = '', used = 0;
+  try { cache = CacheService.getScriptCache(); day = 'gkm-n-' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyyMMdd'); used = Number(cache.get(day) || 0); } catch (e) { cache = null; }
+  var one = function(a, b) {
+    if (!a || !b || !isFinite(a.lat) || !isFinite(a.lng) || !isFinite(b.lat) || !isFinite(b.lng)) return;
+    var k = roadKey_(a, b);
+    if (GMAP_KM[k] != null) return;
+    try { var hit = cache && cache.get('gkm:' + k); if (hit) { GMAP_KM[k] = Number(hit); return; } } catch (e) {}
+    if (used >= (CONFIG.GMAP_DAILY || 0)) return;
+    try {
+      used++;
+      var r = Maps.newDirectionFinder().setOrigin(a.lat, a.lng).setDestination(b.lat, b.lng)
+        .setMode(Maps.DirectionFinder.Mode.DRIVING).setAvoid('tolls|highways').setLanguage('ja').getDirections();
+      var leg = r && r.status === 'OK' && r.routes && r.routes[0] && r.routes[0].legs && r.routes[0].legs[0];
+      if (leg && leg.distance && isFinite(leg.distance.value)) {
+        GMAP_KM[k] = leg.distance.value / 1000;
+        try { if (cache) cache.put('gkm:' + k, String(GMAP_KM[k]), 21600); } catch (e) {}
+      }
+    } catch (e) { try { log_('地図の道のり：取れない ' + e); } catch (e2) {} }
+  };
+  pts.forEach(function(pt) { one(shop, pt); one(pt, shop); });
+  try { if (cache) cache.put(day, String(used), 90000); } catch (e) {}
 }
 function legKm_(shop, at, back) { var r = roadKm_(shop, at, back); return r != null ? r : kmBetween_(shop, at) * 1.3; }
 // お店たち×場所たちの車の道のりを1回でまとめて聞く（お店→場所と場所→お店の両方）。場所は約10mに丸める。結果は6時間覚えておく
