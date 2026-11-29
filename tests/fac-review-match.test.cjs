@@ -44,6 +44,19 @@ assert.strictEqual(facNameOk_({ n: "わん" }, "わんわん"), false);
 assert.strictEqual(facNameOk_({ n: "SUNSHINE", rn: "SUNSHINE" }, "SUNSHINE"), true);
 // tools/gmap_reviews.py の shard と同じ計算
 assert.strictEqual(facShard_("G13101"), [..."G13101"].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 32);
+// 2026-11-29 の照合で名前が合わなかった葬儀の例（地図の名前は Mac の照合のログから）
+const sg = (n, c, a) => Object.assign({ n, p: "x県", c, k: "sougi" }, a ? { a } : {});
+assert.strictEqual(facPick_(sg("ペット火葬ピースフルページ神奈川", "横須賀市"), [P("k1", "訪問ペット葬儀・火葬 ピースフルページ神奈川", "日本、x県横須賀市")]), "k1", "よくある言葉のちがい");
+assert.strictEqual(facPick_(sg("ペットのお葬式やさん。", "高知市"), [P("k2", "ペットのお葬式やさん 高知のペット葬儀", "日本、x県高知市")]), "k2", "句点");
+assert.strictEqual(facPick_(sg("訪問ペット葬儀 あきのそら", "玉村町"), [P("k3", "ペット火葬 あきのそら 玉村", "日本、x県玉村町")]), "k3");
+assert.strictEqual(facPick_(sg("北陸ペット葬儀社 魚津営業所", "魚津市"), [P("k4", "ペット火葬 魚津営業所【北陸ペット葬儀社】", "日本、x県魚津市")]), "k4", "言葉の組");
+assert.strictEqual(facPick_(sg("日本動物霊園 天理霊園", "天理市"), [P("k5", "日本動物天理霊園", "日本、x県天理市")]), "k5");
+assert.strictEqual(facPick_(sg("ペットセレモニーねむの木", "見沼区", "x県見沼区大谷973-2"), [P("k6", "ペット花葬ねむの木", "日本、x県見沼区大谷９７３−２")]), "k6");
+assert.strictEqual(facPick_(sg("訪問ペット火葬 ペットメモリアル山形", "米沢市"), [P("k7", "動物の園グループ 米沢", "日本、x県米沢市")]), null, "名前がまったくちがう");
+assert.strictEqual(facPick_(sg("さくらペット霊園", "八千代市"), [P("k8", "ひまわりペット霊園", "日本、x県八千代市")]), null, "よくある言葉だけが同じ");
+// 同じ住所に2つ（地図の重なり）：名前が近い方
+assert.strictEqual(facPick_(sg("八千代ペット霊園", "八千代市"), [P("m1", "八千代ペット霊園 受付", "日本、x県八千代市島田台1"), P("m2", "八千代ペット霊園 八千代ペット霊園", "日本、x県八千代市島田台1")]) !== null, true);
+assert.strictEqual(facPick_(sg("エスケイペット葬儀社", "亀岡市"), [P("m3", "エスケイペット葬儀社", "日本、x県亀岡市篠町"), P("m4", "エスケイペット葬儀社", "日本、x県亀岡市畑野町")]), null, "同じ名前が別の町に2つ");
 // 合わなかった理由（全件の照合で数える）
 const R = (r, ps) => facReason_(r, ps).code;
 assert.strictEqual(R(c, []), "none");
