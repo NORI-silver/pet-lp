@@ -7,10 +7,38 @@
 - 一覧（sheet_*.jpg）を見て、施設と関係ない写真（ロゴ・文字だけ・別の場所）は --drop で外す。
 - 同じ事業者の前の写真（by が permit / license のもの）は置きかえる。owner（事業者が登録した写真）には触らない。
 """
-import json, os, shutil, sys, time
+import json, os, shutil, struct, sys, time
+
+
+def webp_ratio(path):
+    """webp の幅÷高さ（小数3桁）。Pillow が無い環境でも同じ値になるよう、ファイルの頭だけを読む。"""
+    b = open(path, "rb").read(64)
+    t = b[12:16]
+    if t == b"VP8 ":
+        w, h = struct.unpack("<HH", b[26:30]); w &= 0x3FFF; h &= 0x3FFF
+    elif t == b"VP8L":
+        v = struct.unpack("<I", b[21:25])[0]; w = (v & 0x3FFF) + 1; h = ((v >> 14) & 0x3FFF) + 1
+    elif t == b"VP8X":
+        w = int.from_bytes(b[24:27], "little") + 1; h = int.from_bytes(b[27:30], "little") + 1
+    else:
+        raise ValueError("webp ではない: " + path)
+    return round(w / h, 3)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+
+
+def merge_in_place(orig_items, old):
+    """今の並びと値を変えない。置きかえる事業者は元の場所のまま、新しい事業者は最後に足す（owner の項目は触らない）。"""
+    out, done = [], set()
+    for x in orig_items:
+        k = (x["cat"], x["id"])
+        if x.get("by") != "owner" and k in old:
+            out.append(old[k]); done.add(k)
+        else:
+            out.append(x)
+    out.extend(v for k, v in old.items() if k not in done)
+    return out
 
 
 def main():
@@ -30,6 +58,7 @@ def main():
     P = json.load(open(pj, encoding="utf-8"))
     keep = [x for x in P["items"] if x.get("by") == "owner"]
     old = {(x["cat"], x["id"]): x for x in P["items"] if x.get("by") != "owner"}
+    orig_items = list(P["items"])  # 今の並びをそのまま残すために控える（名前が同じ施設の写真の選び方が並びで変わるため）
     n = 0
     for r in rows:
         if r["status"] not in ("permit", "ok") or not r.get("photos"): continue
@@ -53,12 +82,14 @@ def main():
         it = {"cat": r["cat"], "id": r["id"], "name": r["name"], "url": r["url"], "by": "permit" if r["status"] == "permit" else "license",
               "src": r.get("policy", ""), "checked": time.strftime("%Y-%m-%d"), "photos": fs}
         if sources: it["source_photos"] = sources
+        it["ratio"] = [webp_ratio(os.path.join(ROOT, x.lstrip("/"))) for x in fs]  # 縦横比を必ず入れる（無いと作り直しの環境で値が変わる）
         if pm.get("credit"): it["credit"] = pm["credit"]  # 許可の条件で出どころを書く
         if it["by"] == "license":
             it.update(credit="出典：" + (r.get("owner") or r["name"])[:30], license=r.get("note", "")[:30], lic_url=r.get("policy", ""))
         old[(r["cat"], r["id"])] = it; n += 1
-    P["items"] = keep + sorted(old.values(), key=lambda x: (x["cat"], x["id"]))
-    json.dump(P, open(pj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    P["items"] = merge_in_place(orig_items, old)
+    with open(pj, "w", encoding="utf-8") as f:
+        json.dump(P, f, ensure_ascii=False, indent=1); f.write("\n")  # 末尾の改行は今のファイルのまま
     print("photo_import", n, "事業者")
 
 
