@@ -4453,20 +4453,25 @@ function loadGmapKm_(shop, pts) {
     if (!a || !b || !isFinite(a.lat) || !isFinite(a.lng) || !isFinite(b.lat) || !isFinite(b.lng)) return;
     var k = roadKey_(a, b);
     if (GMAP_KM[k] !== undefined) return; // null＝前に取れなかった（同じ道を何度も聞かない）
-    try { var hit = cache && cache.get('gkm:' + k); if (hit) { GMAP_KM[k] = hit === 'x' ? null : Number(hit); return; } } catch (e) {}
+    try { var hit = cache && cache.get('gkm2:' + k); if (hit) { GMAP_KM[k] = hit === 'x' ? null : Number(hit); return; } } catch (e) {}
     if (used >= (CONFIG.GMAP_DAILY || 0)) return;
     var km = null, err = '';
     try {
       // setAvoid は1つだけ受け付ける（'tolls|highways' は「無効な引数: avoid」になる。2026-11-29 @162 のログ）。高速道路を使わない道
+      // 候補の道を全部もらい、いちばん時間の短い道を使う（1本目が最速とはかぎらない。おさんぽ：1本目は約26km、Google マップの最速は28.0km。2026-11-29 @163）
       var r = Maps.newDirectionFinder().setOrigin(a.lat, a.lng).setDestination(b.lat, b.lng)
-        .setMode(Maps.DirectionFinder.Mode.DRIVING).setAvoid(Maps.DirectionFinder.Avoid.HIGHWAYS).setLanguage('ja').getDirections();
-      var leg = r && r.status === 'OK' && r.routes && r.routes[0] && r.routes[0].legs && r.routes[0].legs[0];
-      if (leg && leg.distance && isFinite(leg.distance.value)) km = leg.distance.value / 1000;
+        .setMode(Maps.DirectionFinder.Mode.DRIVING).setAvoid(Maps.DirectionFinder.Avoid.HIGHWAYS).setAlternatives(true).setLanguage('ja').getDirections();
+      var best = null;
+      (r && r.status === 'OK' && r.routes || []).forEach(function(rt) {
+        var lg = rt && rt.legs && rt.legs[0];
+        if (lg && lg.distance && isFinite(lg.distance.value) && lg.duration && isFinite(lg.duration.value) && (!best || lg.duration.value < best.duration.value)) best = lg;
+      });
+      if (best) km = best.distance.value / 1000;
       else err = 'status ' + (r && r.status);
     } catch (e) { err = String(e); }
     GMAP_KM[k] = km;
     if (km != null) used++; // 1日の回数は取れた分だけ数える
-    try { if (cache) cache.put('gkm:' + k, km != null ? String(km) : 'x', 21600); } catch (e) {} // 取れなかった道も6時間覚える
+    try { if (cache) cache.put('gkm2:' + k, km != null ? String(km) : 'x', 21600); } catch (e) {} // 取れなかった道も6時間覚える
     if (err) failed = err;
   };
   pts.forEach(function(pt) { one(shop, pt); one(pt, shop); });
@@ -4780,7 +4785,9 @@ function displayPriceCalc_(c, p) {
   if (F.advanceRate) notes.push('高速料金など立て替えた分には、立替手数料（' + Math.round(F.advanceRate * 100) + '%）がかかります。');
   (F.notes || []).forEach(function(t) { notes.push(t); }); // 会社の返事で分かった、計算に入れない決まり（高速代は別など）
   var nt = local.nightExtra > 0;
-  return {amount:local.amount, text:yen_(local.amount) + (local.pickupUnknown || local.returnUnknown || nightUnknown ? '〜' : ''), local:local, highway:highway,
+  // カードの「お店からお迎えの場所まで 車で◯km」を、計算に使った距離と同じにする（Google の道のりが取れた会社はその数字）
+  var gk = function(at) { var k = shop && at && GMAP_KM ? GMAP_KM[roadKey_(shop, at)] : null; return typeof k === 'number' && isFinite(k) ? Math.round(k * 10) / 10 : null; };
+  return {pickKm:gk(d.from), backPickKm:round ? gk(d.backFrom) : null, amount:local.amount, text:yen_(local.amount) + (local.pickupUnknown || local.returnUnknown || nightUnknown ? '〜' : ''), local:local, highway:highway,
     incompleteFees:local.pickupUnknown || local.returnUnknown || nightUnknown, taxUnknown:!F.tax,
     night:nt ? '夜間・早朝の割増 ' + yen_(local.nightExtra) + 'を含みます' : F.night ? '指定時刻は夜間・早朝の割増対象外です' : '料金表に夜間・早朝の割増の記載はありません',
     pickupNote:F.pick && F.pick.per != null ? (!shop ? 'お店の場所が分からないため、迎車の距離の分は含めていません。' : legGuess ? '迎車・回送の距離は、道路データが取れなかったため、お店のある市区町村からの直線距離をもとにした概算です。' : '迎車・回送の距離は、お店のある市区町村から車の道のりで計算しています。') : '',
