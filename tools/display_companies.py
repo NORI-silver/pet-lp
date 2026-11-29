@@ -511,7 +511,20 @@ PROVIDER = {
                  'fare_add': {'tax': '税込（消費税なし）', 'pick': {'km': 8, 'yen': 0, 'per': 100, 'whole': True}, 'pickOnce': True, 'back': {}, 'night': {'from': 22, 'to': 8, 'rate': 0.3, 'by': 'start', 'maxKm': 100},
                               'prefAdd': [[['北海道'], 10000, '北海道特別料金']], 'ferry': True, 'advanceRate': 0.04, 'quotePickKm': 100,
                               'notes': ['高速料金は実費で、お迎えに向かう分・戻る分にもかかります。']}},
+    # アニタク アニマルタクシー広島（提携先 P068）：提携の申し込み（a=pconf）2026-11-29 16:55（予約シート「提携の確認」）。マスターにない新しい会社なので MANUAL に1行。
+    # 起点は広島市西区横川町。お迎えの範囲は上限なし・行き先は全国。乗る距離がお迎えに向かう距離より短い依頼は受けない。毎日24時間・当日も空いていれば受ける。
+    # 料金は公式サイトの料金表：基本3,000円＋1kmごとに200円、お迎えは広島市内無料・市外は1kmごとに100円、待機10分ごとに250円、22時〜8時は走った分だけ2割増し、高速は乗せている区間だけ実費。
+    # 細かい数え方（基本料金に含む距離・端数・市外のお迎えの距離）は 11/29 の1通で確かめ中。答えが来たら REPLY_FIX へ（Nori 2026-11-29「まずは掲載と受付を開始して」）。
+    'D26c69f3': {'anywhere': True, 'ng_prefs': ['沖縄'],  # 沖縄は車で行けない（ほかの上限なしの会社と同じ）
+                 'ride_ge_pick': True, 'hours': '0-24', 'pay': '現金・カード・QRコード決済・電子マネー・振込',
+                 'car_type': '軽バン', 'limits_set': ['同乗は2人まで', '大型犬2頭まで'],
+                 'fare_add': {'notes': ['高速料金は乗せている区間だけ実費です。']}},
 }
+
+# マスター（事業者マスター master.json）にまだない会社で、提携の申し込みから受付を始めた会社。作り直しでも消えないように、ここから足す。
+MANUAL = [
+    {"id": "D26c69f3", "name": "アニタク アニマルタクシー広島", "pref": "広島県", "areas": ["広島"], "area_text": "広島市西区横川町から全国へ", "shop": [34.41, 132.45], "fare": {"base": [3000, 0], "tiers": [[1, None, 200]], "tax": "税込", "src": "https://s26n3.crayonsite.net/p/2/", "pick": {"places": [["広島市", 0]], "per": 100}, "back": {}, "wait": {"free": 0, "unit": 10, "yen": 250}, "night": {"from": 22, "to": 8, "rate": 0.2, "by": "driven"}}, "pay": "現金・カード・QRコード決済・電子マネー・振込", "url": "https://s26n3.crayonsite.net/", "long": True, "hours": "0-24", "flex": False, "closed": [], "lead_days": 0, "cut": None, "animals": {"all": True, "only": False, "ok": [], "no": []}, "car_type": "軽バン", "limits": ["同乗は2人まで", "大型犬2頭まで"], "points": ["当日予約可", "24時間受付", "カード払い可"]},  # アニタク（P068）2026-11-29 申し込み
+]
 
 def apply_provider(row):
     """申し込み・返事で会社本人が答えたこと（PROVIDER）を、候補カードの1社分に重ねる。何度かけても同じ結果になる。"""
@@ -567,6 +580,8 @@ def main(master, comp, tariffs=None, facts_path=None):
         apply_provider(row)
         assert not re.search(r'\d{2,4}-\d{2,4}-\d{3,4}|@', json.dumps(row, ensure_ascii=False)), row  # 電話番号・メールは入れない
         out.append(row)
+    for row in MANUAL:
+        if all(r['id'] != row['id'] for r in out): out.append(apply_provider(json.loads(json.dumps(row))))
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'display_companies.json')
     json.dump({'_説明': '予約の候補カードに表示だけする会社（依頼は送れない）。tools/display_companies.py で作る。出すかどうかは booking/Code.gs の CONFIG.SHOW_ALL_CANDIDATES', 'companies': out,
                'partner_points': {pid: points(facts.get(did, {})) for pid, did in PARTNER_SAME.items() if points(facts.get(did, {}))},
