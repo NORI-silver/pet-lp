@@ -39,8 +39,8 @@ console.log('sougi-visit ok', nPub, nOther, nHold);
 {
   const audited = D.filter((f) => f.visit).length, legacy = D.filter((f) => !f.visit).length;
   assert.equal(legacy, 0, '来館先の状態が未設定の施設はない（未確認は visit=unconfirmed で経路を出さない）');
-  assert.equal(D.length + H.length, 374, '374 = 一覧 + 確認中（375件から、種類の違う1件を外した。来館先は未確認のまま。田川の1件は公式サイトで同じ店の名前と URL を直した）');
-  assert.equal(D.length, 374); assert.equal(audited, 374);
+  assert.equal(D.length + H.length, 982, '982 = 一覧 + 確認中（2026-11-28 全国の網羅で608件を足した。足した施設は来館先を確認していないので visit=unconfirmed。前は374＝375件から、種類の違う1件を外した。来館先は未確認のまま。田川の1件は公式サイトで同じ店の名前と URL を直した）');
+  assert.equal(D.length, 982); assert.equal(audited, 982);
   assert.ok(!D.some((x) => x.id === 'Sf41910') && !H.some((x) => x.id === 'Sf41910'), 'Sf41910: 遺骨アクセサリーの通販サイトで種類が違うので外した');
   { const t = D.find((x) => x.id === 'S0d4f89'); assert.ok(t, 'S0d4f89: 田川の1件は一覧に残す（名前と公式サイトを直した）'); assert.equal(t.name, 'ペット葬儀 永遠（とわ）'); assert.equal(t.u, 'https://pet-sougi-towa.com/'); assert.equal(t.visit, 'unconfirmed', 'S0d4f89: 来館先は未確認のまま'); }
   assert.equal(D.find((x) => x.id === 'Sf45ce2').u, 'https://onedrip.jp/', 'Sf45ce2: 公式サイトはペット霊園長久手のページ');
@@ -101,7 +101,7 @@ console.log('sougi-visit ok', nPub, nOther, nHold);
     const b = card(all, f.id); n++;
     assert.ok(b.includes('お迎えまたは訪問火葬'), f.name + ': サービスのタグが残る');
   }
-  assert.equal(listed, 374, '374件すべてが一覧に出ている');
+  assert.equal(listed, 982, '982件すべてが一覧に出ている（2026-11-28 全国の網羅で608件を足した）');
   assert.ok(n > 100, 'お迎え/訪問の施設が多数ある: ' + n);
 }
 {
