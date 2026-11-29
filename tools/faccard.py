@@ -170,24 +170,10 @@ def _uq_compact(s):
     from urllib.parse import quote
     return "".join(c if (ord(c) > 127 or c.isalnum() or c in "-_.~") else quote(c) for c in s)
 
-def _yen_of(r):
-    facts = [f for f in (r.get("facts") or []) if isinstance(f, dict)]
-    base = [f["yen"] for f in facts if f.get("k") == "料金" and isinstance(f.get("yen"), int) and 300 <= f["yen"] <= 1000000]
-    if base: return min(base)
-    vals = []
-    def walk(v):
-        if isinstance(v, str): vals.extend(int(x.replace(",", "")) for x in re.findall(r"(\d[\d,]*)\s*円", v))
-        elif isinstance(v, list):
-            for x in v: walk(x)
-        elif isinstance(v, dict):
-            for x in v.values(): walk(x)
-    for f in (r.get("facts") or []):
-        if isinstance(f, dict): walk(f.get("v", ""))
-    if not vals:
-        for k in ("fee", "services", "more"):
-            if r.get(k): walk(r[k])
-    vals = [v for v in vals if 300 <= v <= 1000000]
-    return min(vals) if vals else None
+def _yen_of(r, category=None):
+    from price_sort import base_yen
+    return base_yen(r, category)
+
 
 # 葬儀・火葬：visit = 来館して使える場所が公式サイトで確認できているか（public＝確認済み。ほかは経路・タクシーを出さずに、理由をカードに書く）
 _VISIT_TXT = {
@@ -205,7 +191,7 @@ def _meta_put(key, fname, r):
     except Exception:
         pass
     _META.setdefault(key, {})[r["name"]] = dict(
-        yen=_yen_of(r), ll=ll, prec=prec, addr=r.get("addr") or "",
+        yen=_yen_of(r, key), ll=ll, prec=prec, addr=r.get("addr") or "",
         city=r.get("city") or "", pref=r.get("pref") or (r.get("prefs") or [""])[0],
         cremation_summary=r.get("cremation_summary"), visit=r.get("visit"), notice=r.get("notice"))
 
@@ -535,7 +521,7 @@ def build_card(card, conf, fit_by_name):
     if dp: ot = ot[:-1] + f' data-dp="{html.escape("|".join(dp))}">'
     meta = _META.get(conf["key"], {}).get(name)
     if meta:
-        if meta.get("yen"): ot = ot[:-1] + f' data-yen="{meta["yen"]}">'
+        if meta.get("yen") is not None: ot = ot[:-1] + f' data-yen="{meta["yen"]}">'
         if meta.get("ll"): ot = ot[:-1] + f' data-lat="{meta["ll"][0]}" data-lng="{meta["ll"][1]}" data-geo="{meta["prec"]}">' 
     # 見出しの「◯◯市の動物病院」は地域の見出しと重なるので出さない（Nori 2026-11-15「柏市の下に柏市の動物病院って全てのカードに入れてるけど不要」）
     body = [f'<div class="fc-name">{head}</div>']
