@@ -26,7 +26,7 @@ WHEN = [("open", "いま受付中"), ("night", "夜間・救急"), ("h24", "24�
         ("sat", "土曜も"), ("sun", "日曜も"), ("hol", "祝日も"), ("nohol", "年中無休"), ("nolunch", "昼休みなし")]
 # 病院の種類・こんなとき
 KIND = [("visit", "家に来てくれる（往診）"), ("catspec", "猫専門"), ("exospec", "うさぎ・鳥などの専門"),
-        ("large", "大型犬の設備"), ("catroom", "猫用の待合室"), ("noresv", "予約なしでも"), ("resv", "予約できる")]
+        ("catroom", "猫用の待合室"), ("noresv", "予約なしでも"), ("resv", "予約できる")]
 # 設備・サービス
 SVC = [("park", "駐車場"), ("card", "カード払い"), ("ins", "ペット保険が使える"), ("hotel", "ペットホテル"), ("trim", "トリミング"),
        ("school", "しつけ教室・パピークラス"), ("ct", "CT・MRI")]
@@ -35,7 +35,11 @@ SYMPTOMS = [("吐く・下痢", ["消化器科"]), ("皮膚のかゆみ", ["皮�
             ("歩き方がおかしい", ["整形外科", "神経科"]), ("目・耳の異常", ["眼科", "耳鼻科"]),
             # データに「内科」という科目は無い（2026-11-24 実測）。元気・食欲の相談先として実在する科目だけを当てる
             ("元気・食欲がない", ["消化器科", "内分泌科", "腎臓・泌尿器"])]
-LABEL = dict(ANIMALS + WHEN + KIND + SVC)
+# 大型犬の体重（Nori 2026-11-30「動物病院のフィルターに大型犬可をいれたい。25kg-35kg. 35-45kg, 45以上とか」）。
+# 公式サイト・獣医師会の一覧の文だけで決める。書いていない病院は合わない（不明とは出さない）。全国で3院より少ない帯はボタンを出さない
+BIG = [("l25", "25〜35kg"), ("l35", "35〜45kg"), ("l45", "45kg以上")]
+BIG_MIN = 3
+LABEL = dict(ANIMALS + WHEN + KIND + SVC + [(k, "大型犬" + v) for k, v in BIG])
 LABEL.update({"y:" + n: n for n, _ in SYMPTOMS})
 
 
@@ -87,11 +91,71 @@ def more_rows(h):
     if other: rows.append(["ほかにしていること", other])
     if isinstance(h.get("pay"), str) and h["pay"]: rows.append(["お支払い", h["pay"]])
     if isinstance(h.get("note"), str) and h["note"]: rows.append(["予約", h["note"]])
+    bq = _bigq(h.get("url")).get("q")  # 大型犬の受け入れ（公式サイトの文。体重でしぼったときの根拠）
+    if bq: rows.append(["大型犬", bq[0][:120]])
     have = " ".join(v for _, v in rows)
     for f in h.get("facts") or []:
         if f.get("k") in _MORE_FACTS and f.get("v") and f["v"] not in have:
             rows.append([f["k"], f["v"][:160]]); have += " " + f["v"]
     return rows
+
+
+# 大型犬の受け入れの書き方（行ごとに見る。料金・病気・ホテル・トリミングの行は根拠にしない）
+_BIG_NOISE = re.compile(r"円|料金|シャンプー|トリミング|ホテル|病気|なりやすい|かかりやすい|発症|胃捻転|胃拡張|形成不全|フィラリア|予防薬")
+_BIG_NO45 = re.compile(r"超大型犬[^。、]{0,8}(不可|受け入れ(が)?できません|受け入れていません|お断り|対応していません|対応しておりません)")
+_BIG_OK45 = re.compile(r"超大型犬(も|用|専用|対応|向け|・大型|の(入院|受診|診察)|でも|にも|まで|が(入れ|乗れ|\d))|から超大型犬|～超大型犬まで|〜超大型犬まで")
+_BIG_OK = re.compile(r"(?<![肥超])大型犬(用|専用|対応|向け)|(?<![肥超])大型犬(でも|まで|も|にも)[^。]{0,20}(入院|対応|診|乗|利用|広|可能|OK|大丈夫|入れ|使え|撮影|楽|安心)"
+                     r"|から大型犬まで|(?<![肥超])大型犬の(診察|入院|ための|手術)|大型のわんちゃんの診療|(?<![肥超])大型犬(や|の方|の飼い主)[^。]{0,25}(連れ|通院|往診|ご自宅)"
+                     r"|大型犬(OK|ＯＫ|可|歓迎)|大型犬が(入れ|乗れ|乗りやすい|来やすい)")
+_BIG_SMALL = re.compile(r"小型犬(のみ|だけ|専門)|(?<![肥超])大型犬[^。、]{0,6}(不可|お断り|できません|対応していません)")
+_BIG_LIM = re.compile(r"(\d{2})\s*(?:kg|ｋｇ|キロ)\s*(?:以上|を超える|超|より大きい)[^。]{0,16}(?:不可|お断り|できません|受け入れていません)")
+
+
+def big_lines(t):
+    """大型犬の受け入れを書いている行だけ（料金などの行は外す）。"""
+    out = []
+    for l in re.split(r"[。\n]", t or ""):
+        if _BIG_NOISE.search(l): continue
+        if _BIG_NO45.search(l) or _BIG_OK45.search(l) or _BIG_OK.search(l) or _BIG_SMALL.search(l) or _BIG_LIM.search(l): out.append(l.strip())
+    return out
+
+
+_BIGQ = None
+
+
+def _bigq(url):
+    """公式サイトから読んだ、大型犬の受け入れの文（tools/hosp_big.json。tools/hosp_big.py が作る）。"""
+    global _BIGQ
+    if _BIGQ is None:
+        try: _BIGQ = json.load(open(os.path.join(HERE, "hosp_big.json"), encoding="utf-8"))["items"]
+        except Exception: _BIGQ = {}
+    return _BIGQ.get(url or "") or {}
+
+
+def big_text(h):
+    """大型犬の受け入れ・設備を書いている文（料金の文は入れない）。"""
+    return "。".join(big_lines(_t(h.get("spec"), h.get("animals"), h.get("services"),
+              _facts(h, "大型犬", "対象の動物", "診る動物", "設備", "入院", "診察", "受け入れ", "体重")) + "。" + "。".join(_bigq(h.get("url")).get("q", []))))
+
+
+def big_of(h, large_tag=False):
+    """大型犬の体重の帯（y＝合う・n＝はっきり合わない）。公式の文に書いてあることだけ。
+    25〜35kg＝大型犬OK・大型犬の設備あり／35〜45kg＝同じで「超大型犬は不可」「40kg以上は不可」がない／45kg以上＝超大型犬もOK。
+    「事前に相談」は受けるという書き方なので外さない。"""
+    t = big_text(h)
+    y, n = set(), set()
+    if _BIG_SMALL.search(t) and not _BIG_OK.search(t): return y, {"l25", "l35", "l45"}
+    ok45, no45 = bool(_BIG_OK45.search(t)), bool(_BIG_NO45.search(t))
+    big = large_tag or ok45 or no45 or bool(_BIG_OK.search(t))  # 「超大型犬は不可」は、大型犬までは受けるという書き方
+    lim = [int(m.group(1)) for m in _BIG_LIM.finditer(t)]
+    lim = min(lim) if lim else None
+    if not big: return y, n
+    if lim is not None and lim < 35: return y, {"l25", "l35", "l45"}
+    y.add("l25")
+    if no45 or (lim is not None and lim < 45): n.update(("l35", "l45"))
+    else: y.add("l35")
+    if ok45 and not no45 and lim is None: y.add("l45")
+    return y, n - y
 
 
 def record(h, pref, tags, depts_of):
@@ -185,6 +249,8 @@ def record(h, pref, tags, depts_of):
     st = _facts(h, "最寄り駅", "アクセス", "行き方")
     if st: r["st"] = st[:120]
     if dps: r["d"] = dps
+    by, bn = big_of(h, "large" in tags)
+    y |= by; n |= bn
     r["y"] = sorted(y); r["no"] = sorted(n - y)
     if __import__("gmap_reviews").has(h.get("id")): r["rv"] = h["id"]  # 口コミ（名前と住所で照らし合わせる。tools/gmap_reviews.py）
     # 電話番号は、公式サイトか獣医師会の一覧にある番号だけ（tel_src つき）。Nori 2026-11-15 判断のカード「出す」
@@ -336,6 +402,7 @@ def html(e, emg_opts, depts, preset="", pref="", city="", night_href="/hospital/
     """さがす欄の箱。最初に見えるのは 地域・動物・診療ニーズ の3つだけ。ほかは「詳しい条件」の中。
     preset＝最初から選んでおく条件（例 night）、pref・city＝最初に選んでおく場所。"""
     d_items = [("d:" + n, n) for n in depts]
+    big = [(k, lab) for k, lab in BIG if big_nat().get(k, 0) >= BIG_MIN]
     need = "".join(f'<button type="button" data-need="{k}" aria-pressed="{"true" if (k == preset or (not k and not preset)) else "false"}">{lab}</button>' for k, lab in NEED)
     return (CSS + f'<div class="hf" id="hf" data-hf data-preset="{e(preset)}" data-pref="{e(pref)}" data-city="{e(city)}">'
             # 上の赤い「いま具合が悪いとき」の箱は出さない（Nori 2026-11-16「いらんって言ったよね」。夜間・救急は「どんな病院」のボタンで選ぶ）
@@ -345,6 +412,7 @@ def html(e, emg_opts, depts, preset="", pref="", city="", night_href="/hospital/
             f'<div class="hf-r"><span class="hf-l">どの動物ですか？</span><div class="hf-c hf-w">{_btns("a", ANIMALS[:3] + [ANIMALS[5]], None)}<button type="button" class="hf-mo">その他</button>{_btns("a", ANIMALS[3:5] + ANIMALS[6:], None, True)}</div></div>'
             f'<div class="hf-r"><span class="hf-l">どんな病院をお探しですか？</span><div class="hf-need">{need}</div></div>'
             '<details class="hf-det" id="hfDet"><summary>詳しい条件で絞り込む<span id="hfDetN"></span></summary>'
+            + (f'<div class="hf-r"><span class="hf-l">大型犬の体重</span><div class="hf-c">{_btns("b", big)}</div></div>' if big else '') +
             f'<div class="hf-r"><span class="hf-l">症状・お悩みから探す</span><div class="hf-c">{_btns("y", [("y:" + n, n) for n, _ in SYMPTOMS])}</div></div>'
             f'<div class="hf-r"><span class="hf-l">診療科目</span><div class="hf-c">{_btns("d", d_items)}</div></div>'
             f'<div class="hf-r"><span class="hf-l">病院の種類</span><div class="hf-c">{_btns("k", KIND)}</div></div>'
@@ -354,6 +422,33 @@ def html(e, emg_opts, depts, preset="", pref="", city="", night_href="/hospital/
             '<button type="button" class="hf-go" id="hfGo">この条件で病院を探す</button>'
             f'<div class="hf-foot"><p class="hf-sum" id="hfSum" aria-live="polite">都道府県を選ぶと、合う病院が下に並びます</p><button type="button" class="hf-clear" id="hfClear">条件をクリア</button></div>'
             f'</div><div class="hf-list" id="hfList"></div>')
+
+
+_BIG_NAT = None
+
+
+def big_nat():
+    """全国で、体重の帯ごとに合う病院の数（3院より少ない帯はボタンを出さない）。データの元のファイルを同じ big_of で数える。"""
+    global _BIG_NAT
+    if _BIG_NAT is not None: return _BIG_NAT
+    hs = []
+    try:
+        d = json.load(open(os.path.join(HERE, "hospitals.json"), encoding="utf-8"))
+        hs += [(x, k == "large") for k in ("visit", "cat", "exotic", "large") for x in d.get(k, [])]
+    except Exception: pass
+    for fn in ("night_hospital_facts.json", "vet_clinics.json"):
+        try:
+            d = json.load(open(os.path.join(HERE, fn), encoding="utf-8"))
+            hs += [(x, False) for x in (d.get("items") or d.get("clinics") or [] if isinstance(d, dict) else d) if isinstance(x, dict)]
+        except Exception: pass
+    c, seen = {}, {}
+    for x, lg in hs:
+        y, _ = big_of(x, lg)
+        seen.setdefault(x.get("name"), set()).update(y)
+    for ks in seen.values():
+        for k in ks: c[k] = c.get(k, 0) + 1
+    _BIG_NAT = c
+    return c
 
 
 def near_prefs():

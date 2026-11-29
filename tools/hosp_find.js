@@ -13,15 +13,15 @@
   var NEED = {night:["night"],sunhol:["sun","hol"],h24:["h24"],visit:["visit"],spec:["spec"]}
   var NEEDL = {night:"夜間・救急",sunhol:"日曜・祝日",h24:"24時間",visit:"往診",spec:"専門診療"}
   // 病院の種類は「そういう病院か」なので、書いていなければ合わない（要確認には入れない）
-  var STRICT = {night:1,visit:1,catspec:1,exospec:1,large:1,h24:1,catroom:1,ct:1,spec:1}
+  var STRICT = {l25:1,l35:1,l45:1,night:1,visit:1,catspec:1,exospec:1,h24:1,catroom:1,ct:1,spec:1}
   var FEAT = [["night","夜間・救急"],["h24","24時間"],["visit","往診"],["catspec","猫専門"],["exospec","うさぎ・鳥などの専門"],["large","大型犬の設備"],["sun","日曜診療"],["hol","祝日診療"],["late","19時以降も"],["park","駐車場あり"],["card","カード可"]]
   var on = {}, need = NEED[box.dataset.preset] ? box.dataset.preset : "", data = null, near = {}, shown = 30, places = [], cache = {}, pick = null, spots = [];
   if (box.dataset.preset && !NEED[box.dataset.preset]) on[box.dataset.preset] = 1;
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function night(){ var h = new Date().getHours(); return h >= 19 || h < 8; }
   function keys(){ var k = Object.keys(on); (NEED[need] || []).forEach(function(x){ if (k.indexOf(x) < 0) k.push(x); }); return k; }
   function has(r, k){
-    if (k === "spec") return ["catspec", "exospec", "large"].some(function(x){ return r.y.indexOf(x) >= 0; }) || !!(r.d && r.d.length);
+    if (k === "spec") return ["catspec","exospec","large"].some(function(x){ return r.y.indexOf(x) >= 0; }) || !!(r.d && r.d.length);
     if (k.slice(0, 2) === "d:") return !!(r.d && r.d.indexOf(k.slice(2)) >= 0);
     if (k.slice(0, 2) === "y:") return (r.d || []).some(function(d){ return (SYM[k] || []).indexOf(d) >= 0; });
     return r.y.indexOf(k) >= 0;
