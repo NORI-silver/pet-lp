@@ -3,7 +3,7 @@ const fs = require("fs"), vm = require("vm"), assert = require("assert"), path =
 const src = fs.readFileSync(path.join(__dirname, "../booking/Code.gs"), "utf8");
 const ctx = { Utilities: {}, PropertiesService: {}, CacheService: {}, UrlFetchApp: {}, Logger: { log() {} }, console };
 vm.createContext(ctx); vm.runInContext(src, ctx);
-const { facPick_, facNameOk_, facAddrOk_, facShard_ } = ctx;
+const { facPick_, facNameOk_, facAddrOk_, facShard_, facReason_ } = ctx;
 const P = (id, name, addr) => ({ id, displayName: { text: name }, formattedAddress: addr });
 // 番地まで分かる施設
 const a = { n: "伊奈獣医科", p: "東京都", c: "あきる野市", a: "東京都あきる野市伊奈487-10" };
@@ -35,4 +35,13 @@ assert.strictEqual(facNameOk_({ n: "わん" }, "わんわん"), false);
 assert.strictEqual(facNameOk_({ n: "SUNSHINE", rn: "SUNSHINE" }, "SUNSHINE"), true);
 // tools/gmap_reviews.py の shard と同じ計算
 assert.strictEqual(facShard_("G13101"), [..."G13101"].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 32);
+// 合わなかった理由（全件の照合で数える）
+const R = (r, ps) => facReason_(r, ps).code;
+assert.strictEqual(R(c, []), "none");
+assert.strictEqual(R(c, [P("q1", "ほかの霊園", "東京都江戸川区春江町４丁目２３")]), "name");
+assert.strictEqual(R(c, [P("q2", "城東動物霊園", "東京都江戸川区春江町５丁目１")]), "addr");
+assert.strictEqual(R(d, [P("q3", "ペットシッターるる", "日本、埼玉県深谷市上柴町"), P("q4", "ペットシッターるる", "日本、埼玉県深谷市西島町")]), "multi");
+assert.strictEqual(R(d, [P("q5", "ペットシッターるる", "日本、埼玉県深谷市")]), "ok_city");
+assert.strictEqual(R(c, [P("q6", "城東動物霊園", "日本、東京都江戸川区春江町４丁目")]), "ok_chome");
+assert.strictEqual(R(c, [P("q7", "城東動物霊園", "日本、東京都江戸川区春江町４丁目２３−１")]), "ok");
 console.log("fac-review-match ok");
