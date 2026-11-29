@@ -28,7 +28,7 @@ const page=ctx.pconfPage_({a:'pconf',t:tok}).html;
 assert.ok(page.includes('テスト駅') && page.includes('入力してください') && page.includes('1,234円'));
 assert.ok(/name="f_ng_area_0" value="1" checked/.test(page));                              // サイトの内容は先に選んである
 assert.ok(ctx.pconfPage_({a:'pconf',t:id+'.xxxxxxxxxxxxxxxx'}).html.includes('リンクが正しくありません'));
-assert.ok(send({a:'pconf',t:tok}).includes('お名前を入れてください'));   // 名前がなければ送らない
+assert.ok(send({a:'pconf',t:tok}).includes('ご担当のお名前</a>：入れてください'));   // 名前がなければ送らない
 assert.equal(rows.length,0);
 const done=send({a:'pconf',t:tok,go:'1',name:'テスト',intake_email:'booking+pet@Example.test',f_origin:'テスト駅',f_ng_area_0:'1',f_back:'別途確認',f_back_more:'確認用',ex0:'ちがう',ex0_fix:'4,600円'});
 assert.match(page, /<form method="post" action="https:\/\/script\.google\.com[^"]+"/);
@@ -103,7 +103,7 @@ delete ctx.PCONF[id];
     f_toll_4:'1',f_long:'同じ料金表で計算',f_plate:'黒ナンバー（貨物軽自動車の届出）',f_car:'1台'};
   for (const changed of [{f_animals:''},{f_radius:'架空'},{f_maxkg:'0kg'},{f_pick:'〇km以上なら、距離のぜんぶ×単価'},{f_toll_0:'1'},{f_night:'22時から割増'},{f_plate:'白ナンバー'},{f_long:'〇kmを超えるとお見積もり（下に書いてください）',f_long_more:'0km'}]) {
     const rejected=send({a:'pconf','new':'1',step:'2',co:'新しい会社',email:'a@b.jp',site:'https://example.com/',name:'山田',...fields,...changed});
-    assert.match(rejected,/各項目に修正箇所/); assert.match(rejected,/佐倉市/); assert.equal(rows.length,n);
+    assert.match(rejected,/まだ送信できていません/); assert.match(rejected,/佐倉市/); assert.equal(rows.length,n);
   }
   assert.ok(send({a:'pconf','new':'1',step:'2',co:'新しい会社',email:'bad',name:'山田'}).includes('メールアドレス'));
   assert.match(send({a:'pconf','new':'1',step:'2',co:'新しい会社',email:'a@b.jp',site:'https://example.com/',name:'山田',...fields},{details_reviewed:undefined}),/事前に入っている項目も含め/);
@@ -174,9 +174,9 @@ console.log('PASS: every company with site data gets a prefilled confirm page; n
     f_night:'22時〜7時は100円',f_night_how:'乗る時刻がその時間帯のとき',
     f_toll_5:'1',f_long:'〇kmを超えるとお見積もり（下に書いてください）',f_long_more:'30km',
     f_plate:fields.plate.v,f_car:'テスト車両1台'};
-  assert.match(send({...q,f_night:''}),/各項目に修正箇所/);
+  assert.match(send({...q,f_night:''}),/まだ送信できていません/);
   assert.match(send({...q,f_radius_more:'要相談'}),/対象の地域名か/);
-  assert.match(send({...q,f_pick2:''}),/各項目に修正箇所/);
+  assert.match(send({...q,f_pick2:''}),/まだ送信できていません/);
   assert.match(send({...q,f_dest_more:''}),/対象の地域名か/);
   assert.match(send(q,{intake_email:undefined}),/有効なメールアドレスを1件/);
   assert.match(send(q,{terms_accept:undefined}),/チェックしてください/);
