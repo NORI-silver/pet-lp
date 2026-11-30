@@ -10,7 +10,7 @@ assert.ok(cut > 0, 'photo block not found in ga.js');
 const ga = gaFull.slice(0, cut) + '\n  all();\n})();';
 
 // ---- (1) HTML 側 ----
-const strips = [...html.matchAll(/<div class="cs-ph" data-gph="([^"]+)" data-n="(\d+)">(.*?)<\/div>(?:<small class="cs-ph-c">[^<]*<\/small>)?<\/div>/g)];
+const strips = [...html.matchAll(/<div class="cs-ph" data-gph="([^"]+)" data-n="(\d+)">(.*?)<\/div>(?:<div class="pc-ov">(?:<span>[^<]*<\/span>)*<\/div>)?(?:<small class="cs-ph-c">[^<]*<\/small>)?<\/div>/g)];
 assert.ok(strips.length > 0, 'no compact national strips');
 for (const [, id, n, inner] of strips) {
   assert.ok(+n >= 1 && +n <= 5, id);

@@ -39,6 +39,7 @@ it._cl = it.hasAttribute("data-closed");
     // 来てくれる地域（🚗 の行）。出張・訪問の施設は、所在地ではなくこの地域でしぼる（Nori 2026-11-16）
     it._area = "";
     each(it.querySelectorAll(".ux-c-l"), function(r){ var i = r.querySelector("i"); if (i && i.textContent.indexOf("🚗") >= 0) it._area = r.textContent.replace("🚗", "").trim(); });
+    if (!it._area && it.getAttribute("data-ar")) it._area = it.getAttribute("data-ar");  // 共通のカード（tools/cardpolicy.py）は来てくれる地域を data-ar に持つ
   }
   items.forEach(initItem);
   // 表示順（Nori 2026-11-25）：標準は生成時の並び（情報が多い順）。グループ（市区町村）の中だけで並べかえる
