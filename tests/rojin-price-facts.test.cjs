@@ -102,8 +102,9 @@ for (const fid of Object.keys(wantYen)) {
 //  絞り込みの目印（data-k・data-no）は取り込み前と同じ（料金の文が受け入れの絞り込みを変えない）。税の書き方はサイトのとおり（R036・R122 は税込、R142 は税抜、R027 は表示なし）。
 {
   const pref2 = { R027: "kyoto", R036: "yamaguchi", R142: "shizuoka", R122: "aichi" };
+  // 2026-11-30 見守りカメラ・様子の報告（camrep_import）を足したので watch_cam・photo_report が足される施設がある（料金の文ではない）
   // 2026-11-30 R027 は公式サイトの「獣医師往診による定期健診」（体制）を足したので medical が足される（料金の文ではない）
-  const keep = { R027: ["big sen bed night med long menkai pickup medical life_stay", "a:cat a:small a:bird a:exotic"], R036: ["sen big night long menkai pickup tempstay", "a:cat a:small a:bird a:exotic"], R142: ["a:cat sen big night med long pickup medical dogrun life_stay", "a:small a:bird a:exotic"], R122: ["a:cat sen bed med care menkai pickup trialstay nurse tempstay", "a:small a:bird a:exotic medical"] };   // 取り込み前に対して足された目印は、公式サイトが書いていることだけ：R027 long・pickup・life_stay（終生お預り・京都市内送迎）、R036 big（大型・超大型の料金。bed は付けない：全介助の加算の料金だけでは立てない犬の受け入れとは言えないため、rojin.json の fit_status で bed を「書いていない」に）、R142 night・life_stay（夜鳴き、終身お預かり）。R142 の返金の文は終身と否定を同じ文に置かない（life_stay が「合わない」側に入るため）
+  const keep = { R027: ["big sen bed night med long menkai pickup medical life_stay", "a:cat a:small a:bird a:exotic"], R036: ["sen big night long menkai pickup tempstay watch_cam", "a:cat a:small a:bird a:exotic"], R142: ["a:cat sen big night med long pickup medical dogrun life_stay", "a:small a:bird a:exotic"], R122: ["a:cat sen bed med care menkai pickup trialstay nurse tempstay", "a:small a:bird a:exotic medical"] };   // 取り込み前に対して足された目印は、公式サイトが書いていることだけ：R027 long・pickup・life_stay（終生お預り・京都市内送迎）、R036 big（大型・超大型の料金。bed は付けない：全介助の加算の料金だけでは立てない犬の受け入れとは言えないため、rojin.json の fit_status で bed を「書いていない」に）、R142 night・life_stay（夜鳴き、終身お預かり）。R142 の返金の文は終身と否定を同じ文に置かない（life_stay が「合わない」側に入るため）
   const tax = { R027: /^(?!.*税[込抜別])/, R036: /料金は全て税込み価格/, R142: /税抜/, R122: /料金表（税込）/ };
   for (const fid of Object.keys(pref2)) {
     const home = J.homes.find(h => h.id === fid), fact = home.facts.filter(f => f.k === "料金");
