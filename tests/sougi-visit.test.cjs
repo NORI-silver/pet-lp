@@ -9,6 +9,8 @@ const TXT = { none: '訪問火葬対応：ご自宅などへ火葬車が来て�
 const esc = (t) => t.replace(/&/g, '&amp;');
 const pages = {};
 for (const d of fs.readdirSync('sougi', { withFileTypes: true })) if (d.isDirectory() && fs.existsSync(`sougi/${d.name}/index.html`)) pages[d.name] = fs.readFileSync(`sougi/${d.name}/index.html`, 'utf8');
+// 市のページ（gen_prefpages.split_pref で県のページから分けた市）も一覧にふくめる
+for (const d of fs.readdirSync('sougi', { withFileTypes: true })) if (d.isDirectory()) for (const c of fs.readdirSync(`sougi/${d.name}`, { withFileTypes: true })) if (c.isDirectory() && fs.existsSync(`sougi/${d.name}/${c.name}/index.html`)) pages[`${d.name}/${c.name}`] = fs.readFileSync(`sougi/${d.name}/${c.name}/index.html`, 'utf8');
 const all = Object.values(pages).join('\n');
 function card(h, id) {
   const i = h.indexOf(`data-fid="${id}"`); assert.ok(i > 0, id + ': card exists');
