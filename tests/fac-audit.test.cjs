@@ -4,7 +4,8 @@ const fs = require("fs"), vm = require("vm"), assert = require("assert"), path =
 const ROOT = path.join(__dirname, "..");
 const ctx = vm.createContext({ console, Date, JSON, Math, Number, String, Object, Array, isFinite });
 vm.runInContext(fs.readFileSync(path.join(ROOT, "booking/Code.gs"), "utf8"), ctx);
-const shards = []; for (let n = 0; n < 32; n++) shards.push(fs.readFileSync(path.join(ROOT, "rv", n + ".json"), "utf8"));
+const noG = t => JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(t)).map(([k, v]) => { const { g, ...r } = v || {}; return [k, v && typeof v === "object" ? r : v]; }))); // 取りこんだ場所のID（g）は外して、検索の流れを試す
+const shards = []; for (let n = 0; n < 32; n++) shards.push(noG(fs.readFileSync(path.join(ROOT, "rv", n + ".json"), "utf8")));
 const recs = Object.assign({}, ...shards.map(s => JSON.parse(s)));
 let props, rows, searches, logs, triggers, cache;
 function setup() {
