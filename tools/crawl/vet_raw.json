@@ -1,90 +1,72 @@
 {
- "_note": "2026-11-30 動物病院の網羅 第3便（市の公式の協力病院・獣医師会会員の一覧PDF）",
+ "_note": "2026-11-30 動物病院の網羅 第4便（市の委託・協力動物病院の一覧）",
  "search": [],
  "fetch": [
   {
-   "pref": "埼玉県",
-   "url": "https://www.city.saitama.lg.jp/008/004/003/newsfromawmcenter/newstogeneralpublic/p113653_d/fil/ichiran.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "埼玉県",
-   "url": "https://www.city.saitama.lg.jp/008/004/003/newsfromawmcenter/newstogeneralpublic/p032821_d/fil/ichiran.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "東京都",
-   "url": "https://www.city.setagaya.lg.jp/documents/711/20261028juuishikai.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "東京都",
-   "url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/hpg000000916_1.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "東京都",
-   "url": "https://www.city.ota.tokyo.jp/seikatsu/hoken/pet_dog_cat/cat/kyosei-funin.files/R7.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "神奈川県",
-   "url": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/pet-dobutsu/aigo/hiyojosei/castration.files/0142_20261019.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "神奈川県",
-   "url": "https://th.city.yokohama.lg.jp/kurashi/sumai-kurashi/pet-dobutsu/aigo/hiyojosei/microchip.files/250401mcbyoin.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "神奈川県",
-   "url": "https://www.city.kawasaki.jp/350/cmsfiles/contents/0000187/187816/kyouryokudoubutubyouinn20260928.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "神奈川県",
-   "url": "https://www.city.kawasaki.jp/templates/faq/cmsfiles/contents/0000157/157890/0504zyuisikaiichiran.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "神奈川県",
-   "url": "https://www.city.kawasaki.jp/350/cmsfiles/contents/0000185/185368/ah_list0313.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "神奈川県",
-   "url": "https://www.pref.kanagawa.jp/documents/33750/r12vet.pdf",
+   "pref": "北海道",
+   "url": "https://www.city.sapporo.jp/inuneko/main/itaku_kaijou.html",
    "follow": "$^",
    "max": 1
   },
   {
    "pref": "大阪府",
-   "url": "https://www.city.osaka.lg.jp/koho/cmsfiles/0000017/17598/17598.pdf",
+   "url": "https://www.city.sakai.lg.jp/kurashi/dobutsu/dogcat/inutoroku/ichiran.html",
+   "follow": "$^",
+   "max": 1
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/027/995/00_s.pdf",
+   "follow": "$^",
+   "max": 1
+  },
+  {
+   "pref": "東京都",
+   "url": "https://www.city.machida.tokyo.jp/iryo/hokenjo/pet/touroku_cyuusya/touroku/aratani.files/241226itakuah.pdf",
+   "follow": "$^",
+   "max": 1
+  },
+  {
+   "pref": "広島県",
+   "url": "https://www.city.hiroshima.lg.jp/uploaded/attachment/215514.pdf",
+   "follow": "$^",
+   "max": 1
+  },
+  {
+   "pref": "広島県",
+   "url": "https://www.city.hiroshima.lg.jp/uploaded/attachment/215515.pdf",
+   "follow": "$^",
+   "max": 1
+  },
+  {
+   "pref": "福岡県",
+   "url": "https://www.wannyan.city.fukuoka.lg.jp/download/pdf/download_item44.pdf",
    "follow": "$^",
    "max": 1
   },
   {
    "pref": "千葉県",
-   "url": "https://www.city.ichikawa.lg.jp/common/env09/file/0000450912.pdf",
+   "url": "https://www.city.ichikawa.lg.jp/uploaded/attachment/47485.pdf",
    "follow": "$^",
    "max": 1
   },
   {
-   "pref": "岩手県",
-   "url": "https://www.city.morioka.iwate.jp/_res/projects/default_project/_page_/001/039/863/080703MCtirashi.pdf",
+   "pref": "三重県",
+   "url": "https://www.pref.mie.lg.jp/common/content/001080704.pdf",
    "follow": "$^",
    "max": 1
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://www.city.chiba.jp/hokenfukushi/iryoeisei/seikatsueisei/dobutsuhogo/maikurotippu.html",
+   "follow": "\\.pdf$",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/pet-dobutsu/aigo/hiyojosei/microchip.html",
+   "follow": "\\.pdf$",
+   "max": 8
   }
  ]
 }
