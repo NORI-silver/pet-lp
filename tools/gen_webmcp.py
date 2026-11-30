@@ -76,7 +76,8 @@ def build(root):
     sitters = _j(root, "sitters.json")["sitters"]
     data["pet_sitter"] = [r for x in sitters for r in _multi([x], ("animals",) if x.get("no_new_dog") else ())]
     data["dog_trainer"] = _multi(_j(root, "trainers.json")["trainers"], ("services",))
-    data["pet_hotel"] = _multi(_j(root, "hotels.json")["hotels"], ("services",))
+    # 終了したホテル（"ended": true）は一覧に入れない（記録とお知らせはページに残す）
+    data["pet_hotel"] = _multi([h for h in _j(root, "hotels.json")["hotels"] if not h.get("ended")], ("services",))
     data["mobile_grooming"] = _multi(_j(root, "grooming.json")["groomers"], ("services",))
     sf = _j(root, "sougi_facilities.json")["facilities"]
     data["pet_funeral"] = [_row(x["pref"], x, "・".join(x.get("kinds", [])) + (("／" + x["price"]) if x.get("price") else "")) for x in sf]
