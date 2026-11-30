@@ -309,7 +309,8 @@ def build(root):
         f = os.path.join(dp, "index.html")
         t = open(f, encoding="utf-8").read()
         if 'http-equiv="refresh"' in t: continue
-        u = page(t)
+        import cardtext
+        u = cardtext.page(page(t))  # 行の文：写したままの印・区切り・かっこを取る（Nori 2026-11-30）
         if u != t: open(f, "w", encoding="utf-8").write(u); n += 1
     return n
 

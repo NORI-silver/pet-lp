@@ -33,7 +33,7 @@ for (const top of ['rojin-home', 'pet-hotel', 'pet-sitter']) {
 {
   const fs = require("fs");
   const ak = fs.readFileSync("pet-sitter/akita/index.html", "utf8"), i = ak.indexOf('data-fid="S249"');
-  if (i >= 0) { const b = ak.slice(i, i + 6000); assert(!/<b>料金<\/b><span>延長(?!・追加料金など：)/.test(b) && !/未確認/.test(b.split('pc-d')[0]) && /出典：/.test(b), "S249: 延長料金だけを料金に出さない・出典を出す"); }
+  if (i >= 0) { const b = ak.slice(i, i + 6000); assert(!/<b>料金<\/b><span>延長(?!・追加料金など：)/.test(b) && !/未確認/.test(b.split('pc-d')[0]) && !/出典：/.test(b), "S249: 延長料金だけを料金に出さない・出典はカードに出さない（Nori 11/30）"); }
   const ai = fs.readFileSync("pet-hotel/aichi/index.html", "utf8");
   assert(!/（・）/.test(ai), "登録番号に空の（・）を出さない");
   if (/第031132号/.test(ai)) assert(/第031132号[^<]{0,12}有効期限：2027-02-23/.test(ai), "登録番号の有効期限を残す");
@@ -67,18 +67,18 @@ for (const top of ['rojin-home', 'pet-hotel', 'pet-sitter']) {
 assert(rojin > 100 && hotels > 1000 && sitters > 500, `変換されたカードが少ない rojin=${rojin} hotel=${hotels} sitter=${sitters}`);
 console.log(`card-policy OK cards=${cards} rojin=${rojin} hotel=${hotels} sitter=${sitters}`);
 
-// 「詳しく見る」を持つカードは、すべて出典（公式サイト）を見られる。出典のない詳細を出さない。
+// 出典と確認日はデータにだけ持ち、カードの「詳しく見る」には出さない（Nori 2026-11-30「出典公式サイトとかは裏側で持っておいて。表には出さないで」）
 {
   const fs2 = require("fs"), path2 = require("path");
   const bare = [];
   for (const d of ["pet-sitter", "pet-hotel", "rojin-home"]) {
     const walk = (p) => { for (const e of fs2.readdirSync(p, { withFileTypes: true })) { const q = path2.join(p, e.name); if (e.isDirectory()) walk(q); else if (e.name === "index.html") {
       const t = fs2.readFileSync(q, "utf8"); const re = /<details class="pc-d">(.*?)<\/details>/gs; let m;
-      while ((m = re.exec(t))) if (!/出典：/.test(m[1])) bare.push(q);
+      while ((m = re.exec(t))) if (/出典：|確認日 20/.test(m[1])) bare.push(q);
     } } };
     walk(path.join(__dirname, "..", d));
   }
-  assert.strictEqual(bare.length, 0, "出典のない「詳しく見る」: " + bare.slice(0, 3).join(","));
+  assert.strictEqual(bare.length, 0, "出典をカードに出している「詳しく見る」: " + bare.slice(0, 3).join(","));
 }
 
 // R-HT003 にゃーご花巻：公式サイトは猫だけ・老猫ホームは現在休止中。犬の対応にしない。
@@ -91,11 +91,13 @@ console.log(`card-policy OK cards=${cards} rojin=${rojin} hotel=${hotels} sitter
   assert(!blk.includes("老犬ホーム・老猫ホーム"), "R-HT003 の古い記載が残っている");
 }
 
-// R-HT003：「現在休止中」は公式サイトのトップで 2026-11-27 に確かめた記載。カードに出典URLと確認日つきで出す。
+// R-HT003：「現在休止中」は公式サイトのトップで 2026-11-27 に確かめた記載。カードには記載だけ出し、出典URLと確認日はデータに持つ（Nori 11/30）。
 {
   const f2 = require("fs"), p2 = require("path");
   const t3 = f2.readFileSync(p2.join(__dirname, "..", "rojin-home", "index.html"), "utf8");
   const i3 = t3.indexOf('data-fid="R-HT003"');
   const b3 = t3.slice(i3, t3.indexOf('data-fid="', i3 + 20));
-  assert(/現在休止中/.test(b3) && /出典：(<a[^>]*>)?公式サイト/.test(b3) && /確認日 2026-11-27/.test(b3), "R-HT003 の休止中の記載に出典と確認日がない");
+  assert(/現在休止中/.test(b3) && !/出典：/.test(b3), "R-HT003 の休止中の記載がない・出典をカードに出している");
+  const h3 = JSON.parse(f2.readFileSync(p2.join(__dirname, "..", "tools", "rojin.json"), "utf8")).homes.find(h => h.id === "R-HT003");
+  assert(h3 && JSON.stringify(h3).includes("2026-11-27"), "R-HT003 の確認日がデータにない");
 }

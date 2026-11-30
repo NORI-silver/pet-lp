@@ -459,6 +459,8 @@ def card(blk, h, cat, more=None, compact=False):
             val = f["sum"]
         _fl2.append((icn, lab, val, f))
     fl = _fl2
+    from cardtext import tidy as _tidy  # 写したままの印・区切り・かっこ・ほかの分野の文を取る（Nori 2026-11-30 のスクショ）
+    fl = [(i_, l_, _tidy(v_, l_, cat) if isinstance(v_, str) else v_, f_) for i_, l_, v_, f_ in fl]
     loc = "" if any(v == locv or (cat in ("trainer", "trim") and v and locv in v) for _, _, v, _ in fl) else f'<p class="pc-loc pin"><span>{E(locv)}</span></p>'  # 同じ文を2回出さない
     cl = h.get("closed")  # いま受け入れを休止（公式サイトの表示）。JSなしでも見える札と、さがす箱(find.js)が読む目印
     if cl: ot = ot[:-1] + ' data-closed="1">'
@@ -508,14 +510,18 @@ def card(blk, h, cat, more=None, compact=False):
     rows = rows + [(*_lab(x), None, None) for x in kept]
     # 「項目名：中身」を1つの文として出す（元のカードの書き方と同じ）。項目名を別のタグに分けると、検索に出すかどうかの字数（thin_gate）が、同じ事実でも減る
     _nolab = lambda k, v: re.sub(r"^" + re.escape(k) + r"\s*[:：]\s*", "", v)  # 「定休日：定休日：…」のように値が項目名で始まるときは、項目名を1回だけ
+    rows = [(k, _tidy(v, k, cat), s_, c) for k, v, s_, c in rows]
+    _shn = _n(" ".join(v_ for _, _, v_, _ in fl if isinstance(v_, str)))
+    rows = [r for r in rows if r[1] and not (len(_n(r[1])) >= 4 and _n(r[1]) in _shn)]  # そろえたあとにカードの項目と同じになった文は、くり返さない
     dl = "".join((f"<p>{E(k)}：{E(_nolab(k, v))}</p>" if k != "ほかの記載" else f"<p>{E(v)}</p>") for k, v, s, c in rows)
     _cf = [f_ for _, _, _, f_ in fl if isinstance(f_, dict)] + [f_ for f_ in h.get("facts", []) if f_.get("v") and f_["v"] in shown]  # 行の文に組み込んだ項目（出張費・保険・登録など）の出典も集める
     _tr = h.get("trust") if isinstance(h.get("trust"), dict) else {}
     _cf += [x for k_, x in _tr.items() if k_ != "reg" and isinstance(x, dict) and x.get("v") and (x["v"] in shown or x["v"] in dl)]  # 判断項目の引用ごとの出典と確認日（引用ごとに日付がちがうときは、そのまま見せる）
     srcs = list(dict.fromkeys([(f_.get("src"), f_.get("checked")) for f_ in _cf if f_.get("src")] + [(s, c) for k, v, s, c in rows if s]))  # 出典と確認日は同じものを1回だけ
-    if not srcs and rows and url and cat == "rojin" and (h.get("verified") or {}).get("checked"):  # ろうけんホームの紹介文：公式サイトで内容を確かめたものだけ、公式サイトを出典に（日付は記録の確認日があるときだけ）
+    if not SHOW_SRC: srcs = []  # Nori 2026-11-30「出典公式サイトとかは裏側で持っておいて。表には出さないで」：出典と確認日はデータ（facts の src・checked）にだけ持ち、カードには出さない
+    elif not srcs and rows and url and cat == "rojin" and (h.get("verified") or {}).get("checked"):  # ろうけんホームの紹介文：公式サイトで内容を確かめたものだけ、公式サイトを出典に（日付は記録の確認日があるときだけ）
         srcs = [(url, h["verified"]["checked"])]
-    elif not srcs and rows:  # ホテル・シッター：項目ごとの出典がない分類データ。公式サイトの出典だと見せない
+    elif not srcs and rows and SHOW_SRC:  # ホテル・シッター：項目ごとの出典がない分類データ。公式サイトの出典だと見せない
         dl += _UNV
     if srcs:
         from urllib.parse import urlparse
@@ -534,7 +540,7 @@ def card(blk, h, cat, more=None, compact=False):
         if rt: _rt = f'<p><a href="{rt.group(1)}" target="_blank" rel="noopener" data-route>{rt.group(2)}</a></p>'
         if dl and not compact: dl += _rt  # 重いページ（compact）では、タクシー料金のボタン（行き先つき）があるカードの経路は省く（地図はタクシーのフォームでも見られる）
     if more:  # 全国のページが重いときは、くわしい中身を県のページのカードに置き、ここからリンクする（カードは減らさない）
-        det = f'<p class="pc-m"><a href="{E(more)}">県のページで詳しく見る（料金・条件の全文と出典）→</a></p>' + (f'<details class="pc-d"><summary>経路</summary>{_rt}</details>' if _rt else "")
+        det = f'<p class="pc-m"><a href="{E(more)}">県のページで詳しく見る（料金・条件の全文）→</a></p>' + (f'<details class="pc-d"><summary>経路</summary>{_rt}</details>' if _rt else "")
     else:
         det = f'<details class="pc-d"><summary>詳しく見る</summary><div class="pc-dl">{dl}</div></details>' if dl else ""  # 追加の項目がなくても、出典と確認日（元のデータにあるものだけ）は必ず見られるようにする
     btn = [f'<a href="{E(url)}" target="_blank" rel="noopener">公式サイト ↗</a>']
@@ -620,11 +626,17 @@ def _fin(h2):
 
 
 _UNV = "<small>出典：登録時の分類</small>"
+SHOW_SRC = False  # カードに出典・確認日を出すか（Nori 2026-11-30「表には出さないで」）。出典はデータにだけ持つ
+_SRC_RX = re.compile(r'<small>出典：.*?</small>', re.S)
 
 
 def _fixbare(h, cat, D):
     """すでに変換したページで、出典のない「詳しく見る」に公式サイトを出典として足す（日付は記録の確認日があるときだけ）。"""
     if 'class="pc-d"' not in h: return h
+    if not SHOW_SRC:  # すでに作ったページに残っている出典の行も消す。中身が空になった「詳しく見る」は出さない
+        h = h.replace("（料金・条件の全文と出典）", "（料金・条件の全文）")
+        h = re.sub(r'<details class="pc-d">(?:(?!</details>).)*?</details>', lambda m: _SRC_RX.sub("", m.group(0)), h, flags=re.S)
+        return re.sub(r'<details class="pc-d"><summary>詳しく見る</summary><div class="pc-dl"></div></details>', "", h)
     parts = re.split(r'(?=<div class="emg-item)', h)
     for k, b in enumerate(parts):
         m = re.search(r'<details class="pc-d">(?:(?!</details>).)*?</div></details>', b, re.S)

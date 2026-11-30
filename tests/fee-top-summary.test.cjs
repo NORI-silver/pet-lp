@@ -28,7 +28,7 @@ if(h.id==='R022') assert.ok(!/いずれも税別/.test(f.v)&&/日帰り・宿泊
 }
 assert.ok(n>=12,'要約が12件未満');
 for(const [id,ws] of Object.entries(must)){ assert.ok(recs[id],id+' に sum がない'); for(const w of ws) assert.ok(recs[id].sum.includes(w),`${id}: 要約に「${w}」がない`); }
-// 実際のカード生成（cardpolicy.card）：全文が詳しく見るに一字も変わらず入り、出典と確認日が付く
+// 実際のカード生成（cardpolicy.card）：全文が詳しく見るに一字も変わらず入る。出典と確認日はデータにだけ持ち、カードには出さない（Nori 11/30）
 const py=`
 import json,sys,html
 sys.path.insert(0,'tools'); import cardpolicy as cp
@@ -39,7 +39,7 @@ for h in d['homes']:
     blk='<div class="emg-item emg-co fc cs" data-cat="rojin" data-fid="%s"><div class="fc-body"></div></div>'%h['id']
     t=html.unescape(cp.card(blk,h,'rojin'))
     top=t.split('<details')[0]; det=t.split('<details',1)[1]
-    out[h['id']]=[f['sum'] in top, f['v'] not in top, ('料金（全文）：'+f['v']) in det and html.unescape(det).count(f['v'])==1, f['src'] in html.unescape(det) and f['checked'] in det]
+    out[h['id']]=[f['sum'] in top, f['v'] not in top, ('料金（全文）：'+f['v']) in det and html.unescape(det).count(f['v'])==1, bool(f['src'] and f['checked']) and '出典：' not in det]
 print(json.dumps(out))`;
 const r=cp.spawnSync('python3',['-c',py],{encoding:'utf8'});
 if(r.status===0){ const o=JSON.parse(r.stdout); assert.equal(Object.keys(o).length,n,'生成したカードの数'); for(const [id,v] of Object.entries(o)) assert.deepEqual(v,[true,true,true,true],id+' のカード：上に要約・全文は詳しく見る・出典と日付'); }

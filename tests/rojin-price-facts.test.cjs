@@ -34,7 +34,7 @@ for (const fid of Object.keys(wantYen)) {
       assert.strictEqual(plain(y[1]), fact.sum, fid + " " + (name || "全国") + " 料金の行は条件つきの要約（sum）: " + plain(y[1]));
       if (ct.includes(fact.v) || name === prefPage[fid]) {   // 全文がカードにある（県のページでは必ず）：出典・確認日も同じカードにある
         assert(ct.includes(fact.v), fid + " " + (name || "全国") + " 料金の全文（v）が同じカードにない");
-        assert(/出典：/.test(ct) && /確認日 2026-/.test(ct), fid + " " + (name || "全国") + " 出典と確認日がない");
+        assert(!/出典：/.test(ct), fid + " " + (name || "全国") + " 出典はカードに出さない（データにだけ。Nori 11/30）");
       } else {      // 全国のページの軽い形のカード：要約（sum）だけ載せ、全文・出典は自分の施設の県のページへの「詳しく見る」リンクで開ける（リンク先に全文があることは県のページの検査で確かめる）
         const lk = c.body.match(/<a [^>]*href="(\/rojin-home\/[a-z0-9-]+\/)(#[^"]*)?"[^>]*>[^<]*詳しく見る[^<]*/);
         assert(lk, fid + " 全国 全文へのリンク（県のページで詳しく見る）がない");
@@ -104,7 +104,7 @@ for (const fid of Object.keys(wantYen)) {
   const pref2 = { R027: "kyoto", R036: "yamaguchi", R142: "shizuoka", R122: "aichi" };
   // 2026-11-30 R027 は公式サイトの「獣医師往診による定期健診」（体制）を足したので medical が足される（料金の文ではない）
   const keep = { R027: ["big sen bed night med long menkai pickup medical life_stay", "a:cat a:small a:bird a:exotic"], R036: ["sen big night long menkai pickup tempstay", "a:cat a:small a:bird a:exotic"], R142: ["a:cat sen big night med long pickup medical dogrun life_stay", "a:small a:bird a:exotic"], R122: ["a:cat sen bed med care menkai pickup trialstay nurse tempstay", "a:small a:bird a:exotic medical"] };   // 取り込み前に対して足された目印は、公式サイトが書いていることだけ：R027 long・pickup・life_stay（終生お預り・京都市内送迎）、R036 big（大型・超大型の料金。bed は付けない：全介助の加算の料金だけでは立てない犬の受け入れとは言えないため、rojin.json の fit_status で bed を「書いていない」に）、R142 night・life_stay（夜鳴き、終身お預かり）。R142 の返金の文は終身と否定を同じ文に置かない（life_stay が「合わない」側に入るため）
-  const tax = { R027: /税込・税別の表示はサイトに書かれていない/, R036: /料金は全て税込み価格/, R142: /上記すべての料金 税抜表示/, R122: /料金表（税込）/ };
+  const tax = { R027: /^(?!.*税[込抜別])/, R036: /料金は全て税込み価格/, R142: /税抜/, R122: /料金表（税込）/ };
   for (const fid of Object.keys(pref2)) {
     const home = J.homes.find(h => h.id === fid), fact = home.facts.filter(f => f.k === "料金");
     assert.strictEqual(fact.length, 1, fid + " 料金の事実が1つではない");
@@ -132,7 +132,7 @@ for (const fid of Object.keys(wantYen)) {
       const k = (c.tag.match(/ data-k="([^"]*)"/) || [0, ""])[1], no = (c.tag.match(/ data-no="([^"]*)"/) || [0, ""])[1];
       assert.strictEqual(k, keep[fid][0], fid + " " + (name || "全国") + " data-k が変わった: " + k);
       assert.strictEqual(no, keep[fid][1], fid + " " + (name || "全国") + " data-no が変わった: " + no);
-      if (name === pref2[fid]) { const ct = plain(c.body); assert(ct.includes(f.v) && /出典：/.test(ct) && /確認日 2026-/.test(ct), fid + " 県のページに料金の全文と出典・確認日"); }
+      if (name === pref2[fid]) { const ct = plain(c.body); assert(ct.includes(f.v) && !/出典：/.test(ct) && f.src && f.checked, fid + " 県のページに料金の全文（出典・確認日はデータにだけ）"); }
     }
     assert(inPref >= 1, fid + " 県のページにカードがない");
   }
