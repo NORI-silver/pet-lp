@@ -78,7 +78,7 @@
     var lv = data && data.filter(nfar);
     box.querySelectorAll("button[data-v],button[data-need]").forEach(function(b){
       var k = b.dataset.v, o = Object.assign({}, on), d = k ? need : b.dataset.need;
-      if (k) o[k] ? delete o[k] : o[k] = 1;
+      if (k && !o[k]) o[k] = 1;
       else b.setAttribute("aria-pressed", d === need ? "true" : "false");
       lv ? b.setAttribute("data-n", match(lv, Object.keys(o).concat((NEED[d] || []).filter(function(y){ return !o[y]; })), true)[0].length) : b.removeAttribute("data-n");
     });
