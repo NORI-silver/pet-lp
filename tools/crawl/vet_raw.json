@@ -1,72 +1,60 @@
 {
- "_note": "2026-11-30 動物病院の網羅 第5便（市の委託動物病院の一覧）",
+ "_note": "2026-11-30 動物病院の網羅 第6便",
  "search": [],
  "fetch": [
   {
-   "pref": "熊本県",
-   "url": "https://www.city.kumamoto.jp/doubutuaigo/kiji00353727/index.html",
+   "pref": "福岡県",
+   "url": "https://www.city.kitakyushu.lg.jp/contents/18500103.html",
    "follow": "\\.pdf$",
-   "max": 12
+   "max": 10
   },
   {
-   "pref": "鹿児島県",
-   "url": "https://www.city.kagoshima.lg.jp/kenkofukushi/hokenjo/seiei-jueki/kurashi/dobutsu/shiiku/yobo/inu-02.html",
-   "follow": "\\.pdf$",
-   "max": 12
-  },
-  {
-   "pref": "千葉県",
-   "url": "https://www.city.funabashi.lg.jp/kurashi/doubutsu/002/p124148.html",
-   "follow": "\\.pdf$",
-   "max": 12
-  },
-  {
-   "pref": "広島県",
-   "url": "https://www.city.hiroshima.lg.jp/living/pet-doubutsu/1021301/1023076.html",
-   "follow": "\\.pdf$",
-   "max": 12
-  },
-  {
-   "pref": "長崎県",
-   "url": "https://www.city.nagasaki.lg.jp/shimin/190002/191003/p001649.html",
-   "follow": "\\.pdf$",
-   "max": 12
-  },
-  {
-   "pref": "岡山県",
-   "url": "https://www.city.okayama.jp/shisei/cmsfiles/contents/0000057/57320/P12.pdf",
+   "pref": "福岡県",
+   "url": "https://www.city.kitakyushu.lg.jp/files/001024087.pdf",
    "follow": "$^",
    "max": 1
   },
   {
-   "pref": "富山県",
-   "url": "https://www.city.imizu.toyama.jp/appupload/EDIT/101/101659.pdf",
+   "pref": "静岡県",
+   "url": "https://www.city.shizuoka.lg.jp/s3276/s001877.html",
+   "follow": "\\.pdf$",
+   "max": 10
+  },
+  {
+   "pref": "静岡県",
+   "url": "https://www.city.shizuoka.lg.jp/s3276/s001878.html",
+   "follow": "\\.pdf$",
+   "max": 10
+  },
+  {
+   "pref": "静岡県",
+   "url": "https://www.city.hamamatsu.shizuoka.jp/kurashi-tetsuzuki/pet/pet/index.html",
+   "follow": "(kyoken|inu|byoin|chusha|yobo)",
+   "max": 10
+  },
+  {
+   "pref": "宮城県",
+   "url": "https://www.city.sendai.jp/dobutsu/kurashi/shizen/petto/hogodobutsu/oshirase/yobo/index.html",
+   "follow": "(\\.pdf$|byoin|itaku)",
+   "max": 10
+  },
+  {
+   "pref": "東京都",
+   "url": "https://www.city.itabashi.tokyo.jp/tetsuduki/pet/pet/1023002/1038445.html",
+   "follow": "\\.pdf$",
+   "max": 10
+  },
+  {
+   "pref": "東京都",
+   "url": "https://spec.api.metro.tokyo.lg.jp/spec/t132098d0000000113-5da454ef79609cc0e9a0c87853ad1d35-0?lang=en",
+   "follow": "(csv|json|download)",
+   "max": 10
+  },
+  {
+   "pref": "石川県",
+   "url": "https://www4.city.kanazawa.lg.jp/material/files/group/57/R4_3.pdf",
    "follow": "$^",
    "max": 1
-  },
-  {
-   "pref": "三重県",
-   "url": "https://www.tokyooffice.city.tsu.mie.jp/www/contents/1710981504857/simple/20240401P15.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "京都府",
-   "url": "https://www.pref.kyoto.jp/doubutsu/aigokanrihou_microchip.html",
-   "follow": "documents/.*\\.pdf$",
-   "max": 12
-  },
-  {
-   "pref": "京都府",
-   "url": "https://www.city.kyoto.lg.jp/hokenfukushi/cmsfiles/contents/0000348/348212/R8_leafA3.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "千葉県",
-   "url": "https://www.city.chiba.jp/hokenfukushi/iryoeisei/seikatsueisei/dobutsuhogo/index.html",
-   "follow": "dobutsuhogo/.*(byoin|inu|kyoken|touroku|chusha).*",
-   "max": 12
   }
  ]
 }
