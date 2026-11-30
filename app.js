@@ -2559,6 +2559,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
         $("thanks").style.display = "block";
         $("thanks").scrollIntoView({block:"start", behavior:"smooth"}); // 完了の知らせが画面の外にならないように
         track("generate_lead", sendInfo);
+        if (window.petAdLead) petAdLead(); // 広告のタグ（ga.js の ADS）に「問い合わせ」を知らせる。中身は送らない
         // どの会社に問い合わせたか（会社ごとに1件。会社名とIDだけで、お客さまの情報は送らない）
         (splitPick ? [chosenGo, chosenBack] : picks).forEach(function(c){ var ci = coInfo(c); ci.pref = sendInfo.pref; track("lead_company", ci); });
       })
