@@ -1,90 +1,162 @@
 {
- "search": [
+ "_note": "2026-11-30 動物病院の網羅 第2便（獣医師会の一覧のページ）",
+ "search": [],
+ "fetch": [
   {
    "pref": "愛知県",
-   "q": "愛知獣医師会 会員 動物病院 一覧"
+   "url": "https://aichi-vet.or.jp/clinic/municipai-search.html",
+   "follow": "aichi-vet\\.or\\.jp/clinic/",
+   "max": 120
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://nagoyavet.jp/",
+   "follow": "hospital|clinic|member|byouin|search",
+   "max": 60
   },
   {
    "pref": "埼玉県",
-   "q": "埼玉獣医師会 会員 動物病院 一覧"
+   "url": "https://www.saitama-vma.org/search/",
+   "follow": "/search/|hospital|clinic",
+   "max": 150
   },
   {
    "pref": "兵庫県",
-   "q": "兵庫獣医師会 会員 動物病院 一覧"
+   "url": "https://www.hyogo-vet-assoc.jp/branch/",
+   "follow": "\\.pdf$|branch/",
+   "max": 40
+  },
+  {
+   "pref": "兵庫県",
+   "url": "https://kobeshijuishikai.or.jp/hospital/",
+   "follow": "/hospital/",
+   "max": 80
   },
   {
    "pref": "福岡県",
-   "q": "福岡獣医師会 会員 動物病院 一覧"
+   "url": "https://e-fukujyu.com/animalhospitals/",
+   "follow": "animalhospitals",
+   "max": 150
+  },
+  {
+   "pref": "福岡県",
+   "url": "https://fukuoka-shiju.jp/memberslist/",
+   "follow": "memberslist|members",
+   "max": 60
   },
   {
    "pref": "千葉県",
-   "q": "千葉獣医師会 会員 動物病院 一覧"
+   "url": "https://www.cpvma.com/hospital.html",
+   "follow": "/hospital/",
+   "max": 80
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://t-vma.com/clinic-list/",
+   "follow": "clinic",
+   "max": 60
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://www.chibacityvet.com/memberhp",
+   "follow": "member",
+   "max": 30
   },
   {
    "pref": "岩手県",
-   "q": "岩手獣医師会 会員 動物病院 一覧"
+   "url": "https://www.ivma.jp/hospital/",
+   "follow": "hospital",
+   "max": 40
   },
   {
    "pref": "福島県",
-   "q": "福島獣医師会 会員 動物病院 一覧"
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/",
+   "follow": "登録病院検索",
+   "max": 30
   },
   {
    "pref": "長野県",
-   "q": "長野獣医師会 会員 動物病院 一覧"
+   "url": "https://www.nagano-juishikai.or.jp/hospital",
+   "follow": "hospital",
+   "max": 80
   },
   {
    "pref": "鹿児島県",
-   "q": "鹿児島獣医師会 会員 動物病院 一覧"
+   "url": "https://kagoshima-vet.com/",
+   "follow": "hospital|byouin|clinic|member|病院",
+   "max": 40
   },
   {
    "pref": "青森県",
-   "q": "青森獣医師会 会員 動物病院 一覧"
+   "url": "http://aomori-jyuishikai.jp/clinic/",
+   "follow": "clinic|district",
+   "max": 30
   },
   {
    "pref": "秋田県",
-   "q": "秋田獣医師会 会員 動物病院 一覧"
+   "url": "https://www.akitaken-juishikai.or.jp/hospital",
+   "follow": "hospital",
+   "max": 30
   },
   {
    "pref": "大分県",
-   "q": "大分獣医師会 会員 動物病院 一覧"
+   "url": "https://oita-vma.jp/hospital/",
+   "follow": "hospital",
+   "max": 40
   },
   {
    "pref": "宮崎県",
-   "q": "宮崎獣医師会 会員 動物病院 一覧"
+   "url": "https://miyazaki-vet.com/pages/51/",
+   "follow": "pages/",
+   "max": 30
   },
   {
    "pref": "鳥取県",
-   "q": "鳥取獣医師会 会員 動物病院 一覧"
+   "url": "https://www.tori-vet.jp/",
+   "follow": "hospital|byouin|病院|clinic",
+   "max": 30
   },
   {
    "pref": "香川県",
-   "q": "香川獣医師会 会員 動物病院 一覧"
+   "url": "https://www.kagawaken-vet.jp/hospital/member/",
+   "follow": "hospital",
+   "max": 30
   },
   {
    "pref": "栃木県",
-   "q": "栃木獣医師会 会員 動物病院 一覧"
+   "url": "https://www.tochigi-vet.or.jp/hospital/ichiran.html",
+   "follow": "hospital",
+   "max": 40
   },
   {
    "pref": "熊本県",
-   "q": "熊本獣医師会 会員 動物病院 一覧"
+   "url": "http://www.kumakenjyu.or.jp/list.php",
+   "follow": "list",
+   "max": 40
   },
   {
-   "pref": "島根県",
-   "q": "島根獣医師会 会員 動物病院 一覧"
+   "pref": "熊本県",
+   "url": "https://www.kumamoto-shijyu.jp/members",
+   "follow": "members",
+   "max": 30
   },
   {
    "pref": "富山県",
-   "q": "富山獣医師会 会員 動物病院 一覧"
+   "url": "https://www.toyamavet.or.jp/vet_10.html",
+   "follow": "vet_1",
+   "max": 20
   },
   {
    "pref": "佐賀県",
-   "q": "佐賀獣医師会 会員 動物病院 一覧"
+   "url": "https://www.sagajyu.com/link6.html",
+   "follow": "link6",
+   "max": 10
   },
   {
    "pref": "福井県",
-   "q": "福井獣医師会 会員 動物病院 一覧"
+   "url": "https://fukuijuu.com/hospital/",
+   "follow": "hospital",
+   "max": 40
   }
- ],
- "fetch": [],
- "_note": "2026-11-30 動物病院の網羅 第1便（検索だけ）"
+ ]
 }

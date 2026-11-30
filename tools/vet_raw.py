@@ -14,7 +14,9 @@ def raw(url):
     url = urllib.parse.urlunsplit((u.scheme, u.netloc.encode('idna').decode() if u.netloc else '', urllib.parse.quote(u.path, safe='/%:@!$&\'()*+,;=~-._'), urllib.parse.quote(u.query, safe='=&%+/:;,~-._'), ''))
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ja'})
     with urllib.request.urlopen(req, timeout=25) as r:
-        b = r.read(3_000_000); ct = r.headers.get('Content-Type', ''); fin = r.geturl()
+        b = r.read(8_000_000); ct = r.headers.get('Content-Type', ''); fin = r.geturl()
+    if 'pdf' in ct or b[:4] == b'%PDF':
+        return fin, b
     m = re.search(r'charset=([\w-]+)', ct) or re.search(rb'charset=["\']?([\w-]+)', b[:3000])
     enc = (m.group(1).decode() if isinstance(m.group(1), bytes) else m.group(1)) if m else 'utf-8'
     try: t = b.decode(enc, 'replace')
@@ -44,8 +46,11 @@ def main(out):
             except Exception as e:
                 idx['pages'].append({'pref': it['pref'], 'url': url, 'err': str(e)[:120]}); continue
             h = hashlib.sha1(url.encode()).hexdigest()[:12]
-            open(f'{out}/raw/{h}.html', 'w').write(t)
-            idx['pages'].append({'pref': it['pref'], 'url': url, 'final': fin, 'file': f'raw/{h}.html', 'len': len(t)})
+            if isinstance(t, bytes):
+                open(f'{out}/raw/{h}.pdf', 'wb').write(t); fn = f'raw/{h}.pdf'; t = ''
+            else:
+                open(f'{out}/raw/{h}.html', 'w').write(t); fn = f'raw/{h}.html'
+            idx['pages'].append({'pref': it['pref'], 'url': url, 'final': fin, 'file': fn, 'len': len(t)})
             n += 1
             if it.get('follow'):
                 host = urllib.parse.urlsplit(fin).netloc
