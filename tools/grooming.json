@@ -2715,6 +2715,122 @@
    "pickup": true
   },
   {
+   "id": "G-HT068",
+   "name": "SKY DOG SERVICE",
+   "prefs": [
+    "北海道"
+   ],
+   "city": "石狩市",
+   "url": "https://skydogservice.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "cat": true,
+   "large": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "お迎え時間：9:30〜10:30 お送りの時間はご相談下さい。",
+     "src": "https://skydogservice.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日：不定休",
+     "src": "https://skydogservice.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場：店舗前2台あり",
+     "src": "https://skydogservice.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "現金でのお支払いの他、下記の各種クレジットカード、電子マネーをお使いいただけます。",
+     "src": "https://skydogservice.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "②送迎時間・料金について",
+     "src": "https://skydogservice.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "小ケージ(小型犬1匹) 1泊2日・・・3,000円／大ケージ(中~大型犬1匹) 1泊2日・・・5,500円",
+     "src": "https://skydogservice.com/pethotel/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3000
+    }
+   ]
+  },
+  {
+   "id": "Gst15ff3d4",
+   "name": "Oakmont 初台店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "渋谷区",
+   "url": "https://oakmont.jp/",
+   "services": "トリミングサロン",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00～19:00",
+     "src": "https://oakmont.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "火曜定休 送迎車あります",
+     "src": "https://oakmont.jp/info/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "狂犬病ワクチン証明書",
+     "src": "https://oakmont.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "初回送迎無料",
+     "src": "https://oakmont.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "現金・クレジットカード",
+     "src": "https://oakmont.jp/info/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "チワワ(スムース)：3,410円／ハーブパック 4~8kg 2,200円",
+     "src": "https://oakmont.jp/price_list/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 2200
+    }
+   ],
+   "checked": "2026-11-23",
+   "shop": true,
+   "pickup": true
+  },
+  {
    "id": "G076",
    "name": "ドッグサロンあかり",
    "prefs": [
@@ -5410,6 +5526,55 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "GSc1066a1",
+   "name": "ペットショップポパイ",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "掛川市",
+   "url": "https://www.petshoppopai.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "[営業時間]8:00~15:00[定休日]不定休",
+     "src": "https://www.petshoppopai.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "[営業時間]8:00~15:00[定休日]不定休",
+     "src": "https://www.petshoppopai.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "当サロンをご利用される場合、狂犬病、混合ワクチンの一年以内の接種をお願いいたします。",
+     "src": "https://www.petshoppopai.com/guide",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "有り(5台)",
+     "src": "https://www.petshoppopai.com/shop",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "小型犬 ¥4,500~／中型犬 ¥6,000~",
+     "src": "https://www.petshoppopai.com/price",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 4500
+    }
+   ]
   },
   {
    "id": "Gstfb94202",
@@ -9444,6 +9609,50 @@
      "src": "https://www.bawbaw.jp/access/index.html",
      "by": "site",
      "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-23",
+   "shop": true,
+   "pickup": true
+  },
+  {
+   "id": "Gsta4c9172",
+   "name": "ペットサロン エムスタイル",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "世田谷区",
+   "url": "https://www.petsalon-m-style.com/",
+   "services": "トリミングサロン",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "＜受付時間＞ 10：00～18：30",
+     "src": "https://www.petsalon-m-style.com/shop/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "※当店は駐車場はございません。お近くのコインパーキングをご利用ください。",
+     "src": "https://www.petsalon-m-style.com/shop/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎代片道￥550！",
+     "src": "https://www.petsalon-m-style.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "シーズー：¥5,500/ ¥6,050",
+     "src": "https://www.petsalon-m-style.com/price/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 5500
     }
    ],
    "checked": "2026-11-23",
@@ -13524,64 +13733,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "G-HT068",
-   "name": "SKY DOG SERVICE",
-   "prefs": [
-    "北海道"
-   ],
-   "city": "石狩市",
-   "url": "https://skydogservice.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "cat": true,
-   "large": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "お迎え時間：9:30〜10:30 お送りの時間はご相談下さい。",
-     "src": "https://skydogservice.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "定休日：不定休",
-     "src": "https://skydogservice.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場：店舗前2台あり",
-     "src": "https://skydogservice.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "現金でのお支払いの他、下記の各種クレジットカード、電子マネーをお使いいただけます。",
-     "src": "https://skydogservice.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "②送迎時間・料金について",
-     "src": "https://skydogservice.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "小ケージ(小型犬1匹) 1泊2日・・・3,000円／大ケージ(中~大型犬1匹) 1泊2日・・・5,500円",
-     "src": "https://skydogservice.com/pethotel/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3000
-    }
-   ]
-  },
-  {
    "id": "Gt865ef46",
    "name": "トリミングサロン Crystal",
    "prefs": [
@@ -13629,6 +13780,148 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "GSc4206eb",
+   "name": "グルーミングハウス おおはし",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "新潟市",
+   "url": "https://groominghouseoohashi.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "毎週月曜日、定休日です。",
+     "src": "https://groominghouseoohashi.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場もあります❗️",
+     "src": "https://groominghouseoohashi.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎有り(予約制)",
+     "src": "https://groominghouseoohashi.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "クレジットカード",
+     "src": "https://groominghouseoohashi.com/info/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "小型犬 ¥3,000~／中型犬 ¥5,000~",
+     "src": "https://groominghouseoohashi.com/menu/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3000
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00~19:00",
+     "src": "https://groominghouseoohashi.com/info/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "large": true
+  },
+  {
+   "id": "Gtb2d0715",
+   "name": "FURE(フューレ)",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "横浜市神奈川区",
+   "url": "https://fure-pet.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "受付時間 10:00-19:00",
+     "src": "https://fure-pet.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "トリミング前後あわせて2時間まで無料でお預かり可能です。それ以降は1時間990円（税込）にて承っております。",
+     "src": "https://fure-pet.com/company/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "施設併設及び付近の有料駐車場(三井のリパークコットンハーバー駐車場、住協コットンハーバー第1、第2駐車場など)がございます。",
+     "src": "https://fure-pet.com/company/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "一年以内のワクチン接種、狂犬病予防接種の証明書をお持ちください。（動物病院発行の抗体証明書、猶予証明書でも代用可能です。）",
+     "src": "https://fure-pet.com/company/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "現金／各種クレジットカード／QRコード決済対応",
+     "src": "https://fure-pet.com/company/",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "Gst2229265",
+   "name": "THE DOG Salon & HOTEL 世田谷松陰神社",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "世田谷区",
+   "url": "https://salon.the-dog.jp/",
+   "services": "トリミングサロン",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "予約受付時間：10:00〜19:00",
+     "src": "https://salon.the-dog.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "■クレジットカード",
+     "src": "https://salon.the-dog.jp/price/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "チワワ(スムース)：¥4,000〜／トイプードル ~5kg ¥12,000〜",
+     "src": "https://salon.the-dog.jp/price/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 4000
+    }
+   ],
+   "checked": "2026-11-23",
+   "shop": true
   },
   {
    "id": "G016",
@@ -17325,6 +17618,56 @@
      "src": "https://petmedical.jp/about/",
      "by": "site",
      "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-23",
+   "shop": true
+  },
+  {
+   "id": "Gst2f615a7",
+   "name": "ペットカンパニー パイン",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "世田谷区",
+   "url": "https://pet-pine.com/",
+   "services": "トリミングサロン",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：9:00～18:00",
+     "src": "https://pet-pine.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "水曜定休日・元旦受付",
+     "src": "https://pet-pine.com/cats-hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "ワクチン証明書・飼い主様の身分証明書が必要です。",
+     "src": "https://pet-pine.com/cats-hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "銀行振込・PayPayリンク決済・事前のご来店のいずれかでお支払いください。 お支払い完了後、ご予約確定となります 。",
+     "src": "https://pet-pine.com/dog-hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "〜4.9kg 7,700円／5〜9.9kg 8,800円",
+     "src": "https://pet-pine.com/dog-hotel/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 7700
     }
    ],
    "checked": "2026-11-23",
@@ -21853,6 +22196,126 @@
    "shop": true
   },
   {
+   "id": "Gstac7e28e",
+   "name": "Dog Salon Aroma",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "江戸川区",
+   "url": "https://dogsalonaroma.com/",
+   "services": "トリミングサロン",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車場台数 1台",
+     "src": "https://dogsalonaroma.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "・狂犬病予防接種証明書(ワンちゃんのみ)",
+     "src": "https://dogsalonaroma.com/hotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "• 送迎希望の有無（エリア・時間帯）",
+     "src": "https://dogsalonaroma.com/trimming.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00~19:00",
+     "src": "https://dogsalonaroma.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "定休日",
+     "v": "なし",
+     "src": "https://dogsalonaroma.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "シャンプーコース：3,850円~／猫ちゃん 4,400円",
+     "src": "https://dogsalonaroma.com/appointment.html",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3850
+    },
+    {
+     "k": "お支払い",
+     "v": "現金・各種キャッシュレス決済に対応しています。",
+     "src": "https://dogsalonaroma.com/question.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-23",
+   "shop": true,
+   "pickup": true
+  },
+  {
+   "id": "G-HT039",
+   "name": "わんちゃんの床屋さんOhana",
+   "prefs": [
+    "北海道"
+   ],
+   "city": "札幌市",
+   "url": "https://ohanadawan.jp/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "シャンプーコース 6,050 円",
+     "src": "https://ohanadawan.jp/ebetsu-menu.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "カットコース 7,150 円",
+     "src": "https://ohanadawan.jp/ebetsu-menu.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "シャンプーコース 6,600 円",
+     "src": "https://ohanadawan.jp/ebetsu-menu.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：9:30〜18:00",
+     "src": "https://ohanadawan.jp/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "定休日",
+     "v": "月、火曜日",
+     "src": "https://ohanadawan.jp/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "駐車場",
+     "v": "有(2台)",
+     "src": "https://ohanadawan.jp/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ]
+  },
+  {
    "id": "G024",
    "name": "Trimming Charo 出張トリミングカー",
    "prefs": [
@@ -25857,112 +26320,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "GSc4206eb",
-   "name": "グルーミングハウス おおはし",
-   "prefs": [
-    "新潟県"
-   ],
-   "city": "新潟市",
-   "url": "https://groominghouseoohashi.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "定休日",
-     "v": "毎週月曜日、定休日です。",
-     "src": "https://groominghouseoohashi.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場もあります❗️",
-     "src": "https://groominghouseoohashi.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎有り(予約制)",
-     "src": "https://groominghouseoohashi.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "クレジットカード",
-     "src": "https://groominghouseoohashi.com/info/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "小型犬 ¥3,000~／中型犬 ¥5,000~",
-     "src": "https://groominghouseoohashi.com/menu/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3000
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00~19:00",
-     "src": "https://groominghouseoohashi.com/info/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "large": true
-  },
-  {
-   "id": "Gtb2d0715",
-   "name": "FURE(フューレ)",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "横浜市神奈川区",
-   "url": "https://fure-pet.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "受付時間 10:00-19:00",
-     "src": "https://fure-pet.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "トリミング前後あわせて2時間まで無料でお預かり可能です。それ以降は1時間990円（税込）にて承っております。",
-     "src": "https://fure-pet.com/company/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "施設併設及び付近の有料駐車場(三井のリパークコットンハーバー駐車場、住協コットンハーバー第1、第2駐車場など)がございます。",
-     "src": "https://fure-pet.com/company/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "一年以内のワクチン接種、狂犬病予防接種の証明書をお持ちください。（動物病院発行の抗体証明書、猶予証明書でも代用可能です。）",
-     "src": "https://fure-pet.com/company/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "現金／各種クレジットカード／QRコード決済対応",
-     "src": "https://fure-pet.com/company/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "Gstfbb2a15",
    "name": "inumo芝公園",
    "prefs": [
@@ -25993,42 +26350,6 @@
      "by": "site",
      "checked": "2026-11-29",
      "yen": 5000
-    }
-   ],
-   "checked": "2026-11-23",
-   "shop": true
-  },
-  {
-   "id": "Gst2229265",
-   "name": "THE DOG Salon & HOTEL 世田谷松陰神社",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "世田谷区",
-   "url": "https://salon.the-dog.jp/",
-   "services": "トリミングサロン",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "予約受付時間：10:00〜19:00",
-     "src": "https://salon.the-dog.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "■クレジットカード",
-     "src": "https://salon.the-dog.jp/price/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "チワワ(スムース)：¥4,000〜／トイプードル ~5kg ¥12,000〜",
-     "src": "https://salon.the-dog.jp/price/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 4000
     }
    ],
    "checked": "2026-11-23",
@@ -26088,6 +26409,82 @@
    ],
    "checked": "2026-11-23",
    "shop": true
+  },
+  {
+   "id": "G-HT191",
+   "name": "M-Heart",
+   "prefs": [
+    "山形県"
+   ],
+   "city": "上山市",
+   "url": "https://www.dogsalon-mheart.com/contact/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "受付時間：9:00～18:00 ／定休日：水曜、第 1・3 木曜",
+     "src": "https://www.dogsalon-mheart.com/contact/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "受付時間:9:00~18:00 /定休日:水曜、第 1・3 木曜",
+     "src": "https://www.dogsalon-mheart.com/contact/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "GSc5b01c0",
+   "name": "Pet Space MARUKO",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "熱海市",
+   "url": "http://www.petshop-maruko.jp/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "トリミング・ペットホテル(1泊3300円~)",
+     "src": "http://www.petshop-maruko.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間:10:00~17:00",
+     "src": "http://www.petshop-maruko.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日:水曜日・その他不定休",
+     "src": "http://www.petshop-maruko.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "・1年以内のワクチン接種証明書、狂犬病予防接種証明書(証明書を持っていない方は事前にご連絡ください)",
+     "src": "http://www.petshop-maruko.jp/15244682087932",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "お支払い方法は現金のみになります。",
+     "src": "http://www.petshop-maruko.jp/15244682087932",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ],
+   "large": true
   },
   {
    "id": "GSccfa76c",
@@ -30109,56 +30506,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "Gst2f615a7",
-   "name": "ペットカンパニー パイン",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "世田谷区",
-   "url": "https://pet-pine.com/",
-   "services": "トリミングサロン",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：9:00～18:00",
-     "src": "https://pet-pine.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "水曜定休日・元旦受付",
-     "src": "https://pet-pine.com/cats-hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "ワクチン証明書・飼い主様の身分証明書が必要です。",
-     "src": "https://pet-pine.com/cats-hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "銀行振込・PayPayリンク決済・事前のご来店のいずれかでお支払いください。 お支払い完了後、ご予約確定となります 。",
-     "src": "https://pet-pine.com/dog-hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "〜4.9kg 7,700円／5〜9.9kg 8,800円",
-     "src": "https://pet-pine.com/dog-hotel/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 7700
-    }
-   ],
-   "checked": "2026-11-23",
-   "shop": true
-  },
-  {
    "id": "Gt7f33e14",
    "name": "ペットクリエイターズ",
    "prefs": [
@@ -30207,55 +30554,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "GSc1066a1",
-   "name": "ペットショップポパイ",
-   "prefs": [
-    "静岡県"
-   ],
-   "city": "掛川市",
-   "url": "https://www.petshoppopai.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "[営業時間]8:00~15:00[定休日]不定休",
-     "src": "https://www.petshoppopai.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "[営業時間]8:00~15:00[定休日]不定休",
-     "src": "https://www.petshoppopai.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "当サロンをご利用される場合、狂犬病、混合ワクチンの一年以内の接種をお願いいたします。",
-     "src": "https://www.petshoppopai.com/guide",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "有り(5台)",
-     "src": "https://www.petshoppopai.com/shop",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "小型犬 ¥4,500~／中型犬 ¥6,000~",
-     "src": "https://www.petshoppopai.com/price",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 4500
-    }
-   ]
   },
   {
    "id": "Gt45095a0",
@@ -30428,6 +30726,157 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "Gste62fb93",
+   "name": "Love & Dog",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "足立区",
+   "url": "http://loveanddog.com/",
+   "services": "トリミングサロン",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：AM9:00〜PM7:00",
+     "src": "http://loveanddog.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日：年中無休",
+     "src": "http://loveanddog.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "お預けいただく際は「狂犬病予防接種証明書」「ワクチン接種証明書」をご提示いただくようお願いいたします。",
+     "src": "http://loveanddog.com/hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎無料サービス",
+     "src": "http://loveanddog.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "小型犬 ¥3,300(税込)／中型犬 ¥4,400(税込)",
+     "src": "http://loveanddog.com/all_menu/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3300
+    }
+   ],
+   "checked": "2026-11-23",
+   "shop": true,
+   "pickup": true
+  },
+  {
+   "id": "Gt71e1442",
+   "name": "トリミングサロン カニッシュ",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "鎌倉市",
+   "url": "https://www.ofuna-caniche.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間内 9時〜17時",
+     "src": "https://www.ofuna-caniche.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場はございません。",
+     "src": "https://www.ofuna-caniche.com/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "2. 混合ワクチン接種証明書",
+     "src": "https://www.ofuna-caniche.com/menu/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "¥6,500/泊+(¥500/時間×3時間)=¥8,000",
+     "src": "https://www.ofuna-caniche.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 6500
+    },
+    {
+     "k": "定休日",
+     "v": "不定休 ホームページの ブログ をご覧下さい",
+     "src": "https://www.ofuna-caniche.com/salon/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "Gt78175c2",
+   "name": "dog salon & hotel moco 藤沢店",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "藤沢市",
+   "url": "https://dog-salon-moco.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00 ～ 19:00",
+     "src": "https://dog-salon-moco.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "ダックス(ロング)：5,060円",
+     "src": "https://dog-salon-moco.com/menu/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 5060
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "Gst259b0c8",
+   "name": "BESTIE",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "港区",
+   "url": "https://dogsalonbestie.com/",
+   "services": "トリミングサロン",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間:10：00～18：00",
+     "src": "https://dogsalonbestie.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ],
+   "checked": "2026-11-23",
+   "shop": true
   },
   {
    "id": "Gtaecdc7d",
@@ -34597,71 +35046,6 @@
    ]
   },
   {
-   "id": "Gstac7e28e",
-   "name": "Dog Salon Aroma",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "江戸川区",
-   "url": "https://dogsalonaroma.com/",
-   "services": "トリミングサロン",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "駐車場台数 1台",
-     "src": "https://dogsalonaroma.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "・狂犬病予防接種証明書(ワンちゃんのみ)",
-     "src": "https://dogsalonaroma.com/hotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "• 送迎希望の有無（エリア・時間帯）",
-     "src": "https://dogsalonaroma.com/trimming.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00~19:00",
-     "src": "https://dogsalonaroma.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "定休日",
-     "v": "なし",
-     "src": "https://dogsalonaroma.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "シャンプーコース：3,850円~／猫ちゃん 4,400円",
-     "src": "https://dogsalonaroma.com/appointment.html",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3850
-    },
-    {
-     "k": "お支払い",
-     "v": "現金・各種キャッシュレス決済に対応しています。",
-     "src": "https://dogsalonaroma.com/question.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23",
-   "shop": true,
-   "pickup": true
-  },
-  {
    "id": "Gt9c8ec6a",
    "name": "シャンディガフ",
    "prefs": [
@@ -35728,50 +36112,6 @@
    "shop": true
   },
   {
-   "id": "Gsta4c9172",
-   "name": "ペットサロン エムスタイル",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "世田谷区",
-   "url": "https://www.petsalon-m-style.com/",
-   "services": "トリミングサロン",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "＜受付時間＞ 10：00～18：30",
-     "src": "https://www.petsalon-m-style.com/shop/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "※当店は駐車場はございません。お近くのコインパーキングをご利用ください。",
-     "src": "https://www.petsalon-m-style.com/shop/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎代片道￥550！",
-     "src": "https://www.petsalon-m-style.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "シーズー：¥5,500/ ¥6,050",
-     "src": "https://www.petsalon-m-style.com/price/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 5500
-    }
-   ],
-   "checked": "2026-11-23",
-   "shop": true,
-   "pickup": true
-  },
-  {
    "id": "Gt1c6c7fe",
    "name": "ドッグサロン ラクードール",
    "prefs": [
@@ -35848,6 +36188,128 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "Gst7be2d6c",
+   "name": "Dog Of Gravity 代官山店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "渋谷区",
+   "url": "https://dog-of-gravity.com/",
+   "services": "トリミングサロン",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "［営業時間］ 10：00～20：00（定休：不定休）",
+     "src": "https://dog-of-gravity.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "［営業時間］ 10：00～20：00（定休：不定休）",
+     "src": "https://dog-of-gravity.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "無料送迎 エリア",
+     "src": "https://dog-of-gravity.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "小型犬 ¥9,900／中型犬 ¥13,200",
+     "src": "https://dog-of-gravity.com/hotel",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 9900
+    }
+   ],
+   "checked": "2026-11-23",
+   "shop": true,
+   "pickup": true
+  },
+  {
+   "id": "Gtc898733",
+   "name": "dog salon なのはな 川口町店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "八王子市",
+   "url": "https://www.dogsalon-nanohana.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 : 10:00〜17:00",
+     "src": "https://www.dogsalon-nanohana.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場 : あり",
+     "src": "https://www.dogsalon-nanohana.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "スタンダードプードル：¥3,300〜／小型犬(8kg未満) ... ¥ 5,000",
+     "src": "https://www.dogsalon-nanohana.com/price",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3300
+    },
+    {
+     "k": "用意するもの",
+     "v": "混合ワクチン証明書／狂犬病ワクチン証明書",
+     "src": "https://www.dogsalon-nanohana.com/price",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-23",
+   "cat": true
+  },
+  {
+   "id": "GScd71612",
+   "name": "Dog style cooee",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "三条市",
+   "url": "http://dogstylecooee.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "・ダブルコート(下毛もこもこさん)の場合、 抜ける毛を除去してからシャンプー となります。(下毛取り料金がかかります。500円~)／・持ち込みシャンプーは有料となります。¥800〜 (ブローやすすぎに時間がかかったり、カットの際、仕上げに時間がかかる毛質になることがあるため)",
+     "src": "http://dogstylecooee.com/trimming.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間:10:00~18:30  定休日:不定休",
+     "src": "http://dogstylecooee.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "営業時間:10:00~18:30  定休日:不定休",
+     "src": "http://dogstylecooee.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ]
   },
   {
    "id": "Gte73a249",
@@ -38124,64 +38586,6 @@
    ],
    "checked": "2026-11-23",
    "shop": true
-  },
-  {
-   "id": "Gst15ff3d4",
-   "name": "Oakmont 初台店",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "渋谷区",
-   "url": "https://oakmont.jp/",
-   "services": "トリミングサロン",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00～19:00",
-     "src": "https://oakmont.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "火曜定休 送迎車あります",
-     "src": "https://oakmont.jp/info/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "狂犬病ワクチン証明書",
-     "src": "https://oakmont.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "初回送迎無料",
-     "src": "https://oakmont.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "現金・クレジットカード",
-     "src": "https://oakmont.jp/info/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "チワワ(スムース)：3,410円／ハーブパック 4~8kg 2,200円",
-     "src": "https://oakmont.jp/price_list/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 2200
-    }
-   ],
-   "checked": "2026-11-23",
-   "shop": true,
-   "pickup": true
   },
   {
    "id": "Gstf2cdfe0",
@@ -42442,33 +42846,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "G-HT191",
-   "name": "M-Heart",
-   "prefs": [
-    "山形県"
-   ],
-   "city": "上山市",
-   "url": "https://www.dogsalon-mheart.com/contact/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "受付時間：9:00～18:00 ／定休日：水曜、第 1・3 木曜",
-     "src": "https://www.dogsalon-mheart.com/contact/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "受付時間:9:00~18:00 /定休日:水曜、第 1・3 木曜",
-     "src": "https://www.dogsalon-mheart.com/contact/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
    "id": "GScdd4d35",
    "name": "Dog サロン zizai 白山店",
    "prefs": [
@@ -44486,57 +44863,6 @@
    ],
    "checked": "2026-11-23",
    "shop": true
-  },
-  {
-   "id": "Gste62fb93",
-   "name": "Love & Dog",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "足立区",
-   "url": "http://loveanddog.com/",
-   "services": "トリミングサロン",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：AM9:00〜PM7:00",
-     "src": "http://loveanddog.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "定休日：年中無休",
-     "src": "http://loveanddog.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "お預けいただく際は「狂犬病予防接種証明書」「ワクチン接種証明書」をご提示いただくようお願いいたします。",
-     "src": "http://loveanddog.com/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎無料サービス",
-     "src": "http://loveanddog.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "小型犬 ¥3,300(税込)／中型犬 ¥4,400(税込)",
-     "src": "http://loveanddog.com/all_menu/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3300
-    }
-   ],
-   "checked": "2026-11-23",
-   "shop": true,
-   "pickup": true
   },
   {
    "id": "Gst08efa27",
@@ -48168,56 +48494,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "Gt71e1442",
-   "name": "トリミングサロン カニッシュ",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "鎌倉市",
-   "url": "https://www.ofuna-caniche.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間内 9時〜17時",
-     "src": "https://www.ofuna-caniche.com/pet-hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場はございません。",
-     "src": "https://www.ofuna-caniche.com/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "2. 混合ワクチン接種証明書",
-     "src": "https://www.ofuna-caniche.com/menu/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "¥6,500/泊+(¥500/時間×3時間)=¥8,000",
-     "src": "https://www.ofuna-caniche.com/pet-hotel/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 6500
-    },
-    {
-     "k": "定休日",
-     "v": "不定休 ホームページの ブログ をご覧下さい",
-     "src": "https://www.ofuna-caniche.com/salon/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "GSc36b61e",
    "name": "マシェリ",
    "prefs": [
@@ -49840,35 +50116,6 @@
      "checked": "2026-11-23"
     }
    ]
-  },
-  {
-   "id": "Gt78175c2",
-   "name": "dog salon & hotel moco 藤沢店",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "藤沢市",
-   "url": "https://dog-salon-moco.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00 ～ 19:00",
-     "src": "https://dog-salon-moco.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "ダックス(ロング)：5,060円",
-     "src": "https://dog-salon-moco.com/menu/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 5060
-    }
-   ],
-   "checked": "2026-11-23"
   },
   {
    "id": "G-HT073",
@@ -53527,50 +53774,6 @@
    "pickup": true
   },
   {
-   "id": "Gst7be2d6c",
-   "name": "Dog Of Gravity 代官山店",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "渋谷区",
-   "url": "https://dog-of-gravity.com/",
-   "services": "トリミングサロン",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "［営業時間］ 10：00～20：00（定休：不定休）",
-     "src": "https://dog-of-gravity.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "［営業時間］ 10：00～20：00（定休：不定休）",
-     "src": "https://dog-of-gravity.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "無料送迎 エリア",
-     "src": "https://dog-of-gravity.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "小型犬 ¥9,900／中型犬 ¥13,200",
-     "src": "https://dog-of-gravity.com/hotel",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 9900
-    }
-   ],
-   "checked": "2026-11-23",
-   "shop": true,
-   "pickup": true
-  },
-  {
    "id": "Gst6a32ca0",
    "name": "ドッグサロン SIN",
    "prefs": [
@@ -55246,61 +55449,6 @@
      "by": "site",
      "checked": "2026-11-29",
      "yen": 2000
-    }
-   ]
-  },
-  {
-   "id": "G-HT039",
-   "name": "わんちゃんの床屋さんOhana",
-   "prefs": [
-    "北海道"
-   ],
-   "city": "札幌市",
-   "url": "https://ohanadawan.jp/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "シャンプーコース 6,050 円",
-     "src": "https://ohanadawan.jp/ebetsu-menu.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "カットコース 7,150 円",
-     "src": "https://ohanadawan.jp/ebetsu-menu.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "シャンプーコース 6,600 円",
-     "src": "https://ohanadawan.jp/ebetsu-menu.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：9:30〜18:00",
-     "src": "https://ohanadawan.jp/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "定休日",
-     "v": "月、火曜日",
-     "src": "https://ohanadawan.jp/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "駐車場",
-     "v": "有(2台)",
-     "src": "https://ohanadawan.jp/",
-     "by": "site",
-     "checked": "2026-11-29"
     }
    ]
   },
@@ -58283,50 +58431,6 @@
    ]
   },
   {
-   "id": "Gtc898733",
-   "name": "dog salon なのはな 川口町店",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "八王子市",
-   "url": "https://www.dogsalon-nanohana.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 : 10:00〜17:00",
-     "src": "https://www.dogsalon-nanohana.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場 : あり",
-     "src": "https://www.dogsalon-nanohana.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "スタンダードプードル：¥3,300〜／小型犬(8kg未満) ... ¥ 5,000",
-     "src": "https://www.dogsalon-nanohana.com/price",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3300
-    },
-    {
-     "k": "用意するもの",
-     "v": "混合ワクチン証明書／狂犬病ワクチン証明書",
-     "src": "https://www.dogsalon-nanohana.com/price",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23",
-   "cat": true
-  },
-  {
    "id": "Gt72fb4d0",
    "name": "犬床屋",
    "prefs": [
@@ -60597,55 +60701,6 @@
      "k": "送迎",
      "v": "シャンプー、トリミングをご利用のわんちゃんの送迎サービス",
      "src": "https://dogsalonmaru.com/menu/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "large": true
-  },
-  {
-   "id": "GSc5b01c0",
-   "name": "Pet Space MARUKO",
-   "prefs": [
-    "静岡県"
-   ],
-   "city": "熱海市",
-   "url": "http://www.petshop-maruko.jp/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "トリミング・ペットホテル(1泊3300円~)",
-     "src": "http://www.petshop-maruko.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間:10:00~17:00",
-     "src": "http://www.petshop-maruko.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "定休日:水曜日・その他不定休",
-     "src": "http://www.petshop-maruko.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "・1年以内のワクチン接種証明書、狂犬病予防接種証明書(証明書を持っていない方は事前にご連絡ください)",
-     "src": "http://www.petshop-maruko.jp/15244682087932",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "お支払い方法は現金のみになります。",
-     "src": "http://www.petshop-maruko.jp/15244682087932",
      "by": "site",
      "checked": "2026-11-23"
     }
@@ -77945,27 +78000,6 @@
    ]
   },
   {
-   "id": "Gst259b0c8",
-   "name": "BESTIE",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "港区",
-   "url": "https://dogsalonbestie.com/",
-   "services": "トリミングサロン",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間:10：00～18：00",
-     "src": "https://dogsalonbestie.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23",
-   "shop": true
-  },
-  {
    "id": "Gt057bd02",
    "name": "Dog トリミングスタジオ LITTLE SNOW",
    "prefs": [
@@ -78544,6 +78578,27 @@
    "senior": true
   },
   {
+   "id": "Gst613fa07",
+   "name": "トイプードルはうす。もも",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "世田谷区",
+   "url": "http://toypoodlehouse-momo.com/",
+   "services": "トリミングサロン",
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "定休日：月曜・火曜",
+     "src": "http://toypoodlehouse-momo.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ],
+   "checked": "2026-11-23",
+   "shop": true
+  },
+  {
    "id": "Gt6376f28",
    "name": "大島ペットクラブ株式会社",
    "prefs": [
@@ -79039,40 +79094,6 @@
     }
    ],
    "large": true
-  },
-  {
-   "id": "GScd71612",
-   "name": "Dog style cooee",
-   "prefs": [
-    "新潟県"
-   ],
-   "city": "三条市",
-   "url": "http://dogstylecooee.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "・ダブルコート(下毛もこもこさん)の場合、 抜ける毛を除去してからシャンプー となります。(下毛取り料金がかかります。500円~)／・持ち込みシャンプーは有料となります。¥800〜 (ブローやすすぎに時間がかかったり、カットの際、仕上げに時間がかかる毛質になることがあるため)",
-     "src": "http://dogstylecooee.com/trimming.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間:10:00~18:30  定休日:不定休",
-     "src": "http://dogstylecooee.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "営業時間:10:00~18:30  定休日:不定休",
-     "src": "http://dogstylecooee.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
   },
   {
    "id": "G-ST0150",
@@ -90835,27 +90856,6 @@
      "k": "お支払い",
      "v": "クレジットカード払い",
      "src": "https://www.rabbittail.com/category/259",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23",
-   "shop": true
-  },
-  {
-   "id": "Gst613fa07",
-   "name": "トイプードルはうす。もも",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "世田谷区",
-   "url": "http://toypoodlehouse-momo.com/",
-   "services": "トリミングサロン",
-   "facts": [
-    {
-     "k": "定休日",
-     "v": "定休日：月曜・火曜",
-     "src": "http://toypoodlehouse-momo.com/",
      "by": "site",
      "checked": "2026-11-23"
     }
