@@ -89,11 +89,11 @@ for (const fid of Object.keys(wantYen)) {
   }
   assert(seen >= 1 && seenPref === 1, "R020 カードの数: " + seen + "/" + seenPref);
 }
-// R038・R059：絞り込みの目印（data-k・data-no）。R038 は取り込み前と同じ。R059 は取り込み前に対し big（大型）だけが足される（公式サイトの料金表に大型・超大型の区分がある）。
+// R038・R059：絞り込みの目印（data-k・data-no。2026-11-30 から足した預け方の stay_* は別の項目なので比べない）。R038 は取り込み前と同じ。R059 は取り込み前に対し big（大型）だけが足される（公式サイトの料金表に大型・超大型の区分がある）。
 {
   const want = { R038: ["big sen night med long pickup medical", "a:cat a:small a:bird a:exotic"], R059: ["a:cat sen big bed med menkai pickup medical", ""] };
   for (const fid of Object.keys(want)) for (const [name, h] of pages) for (const c of instances(h, fid)) {
-    const k = (c.tag.match(/ data-k="([^"]*)"/) || [0, ""])[1], no = (c.tag.match(/ data-no="([^"]*)"/) || [0, ""])[1];
+    const k = (c.tag.match(/ data-k="([^"]*)"/) || [0, ""])[1].split(" ").filter(x => !x.startsWith("stay_")).join(" "), no = (c.tag.match(/ data-no="([^"]*)"/) || [0, ""])[1];
     assert.strictEqual(k, want[fid][0], fid + " " + (name || "全国") + " data-k が変わった: " + k);
     assert.strictEqual(no, want[fid][1], fid + " " + (name || "全国") + " data-no が変わった: " + no);
   }
@@ -129,7 +129,7 @@ for (const fid of Object.keys(wantYen)) {
       const y = c.body.match(/<li class="yen"><b>料金<\/b><span>(.*?)<\/span>/);
       assert(y && plain(y[1]) === f.sum, fid + " " + (name || "全国") + " 料金の行は要約（sum）");
       assert(!/data-yen=/.test(c.tag), fid + " " + (name || "全国") + " data-yen を付けない");
-      const k = (c.tag.match(/ data-k="([^"]*)"/) || [0, ""])[1], no = (c.tag.match(/ data-no="([^"]*)"/) || [0, ""])[1];
+      const k = (c.tag.match(/ data-k="([^"]*)"/) || [0, ""])[1].split(" ").filter(x => !x.startsWith("stay_")).join(" "), no = (c.tag.match(/ data-no="([^"]*)"/) || [0, ""])[1];
       assert.strictEqual(k, keep[fid][0], fid + " " + (name || "全国") + " data-k が変わった: " + k);
       assert.strictEqual(no, keep[fid][1], fid + " " + (name || "全国") + " data-no が変わった: " + no);
       if (name === pref2[fid]) { const ct = plain(c.body); assert(ct.includes(f.v) && /出典：/.test(ct) && /確認日 2026-/.test(ct), fid + " 県のページに料金の全文と出典・確認日"); }
