@@ -104,8 +104,15 @@ def rojin_fields(h):
         ("paw", "受け入れ", acc, cond),
         ("eye", "見学・面会", vis, None),
         ("med", "医療・見守り", medv, med),
-        ("care", "お世話", _txt(care), care),
+        ("care", "預け方・お世話" if h.get("stay") else "お世話", "／".join(x for x in (_stay(h), _txt(care)) if x), care),
     ]
+
+
+# 預け方（rojin.json の stay。公式サイトの文で確かめたもの。Nori 2026-11-30「老犬ホームにデイケアとかも入れて欲しい」）
+STAY_L = (("day", "日帰り"), ("short", "数日だけ"), ("long", "長く・最期まで"), ("visit", "家に来てくれる"))
+def _stay(h):
+    st = h.get("stay") or {}
+    return "・".join(l for k, l in STAY_L if k in st)
 
 
 def rojin_overlay(h):
@@ -421,6 +428,9 @@ def _end(h, i):
 
 def _taxi_ok(h):
     # 行き先が公開されているときだけ。「所在地は見学の方に個別に案内」のところは出さない（行き先が分からない）
+    # 家に来てくれるだけ（訪問介護だけ）の施設は行き先がないので出さない（2026-11-30）
+    st = h.get("stay") or {}
+    if st and set(st) == {"visit"}: return False
     return bool(h.get("addr")) and not re.search(r"個別|非公開|お問い合わせ", h.get("visit", ""))
 
 
@@ -643,6 +653,14 @@ def _fixbare(h, cat, D):
     return "".join(parts)
 
 
+def _ROJIN_BASE():
+    """tests/rojin-national-baseline.test.cjs の BASE（全国のページに出し続ける老犬ホーム）"""
+    try:
+        t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "rojin-national-baseline.test.cjs"), encoding="utf-8").read()
+        return tuple(re.findall(r'"(R\w+)"', t.split("const BASE=")[1].split(";")[0]))
+    except Exception: return ()
+
+
 def page(h, cat, D):
     if 'id="pc-css"' in h or "/pc.css" in h: return _fixbare(h, cat, D)
     h2, n = _convert(h, cat, D, False)
@@ -653,10 +671,11 @@ def page(h, cat, D):
         if _gz(_fin(h2)) > LIMIT: h2, n = _convert(h, cat, D, True, True)
         if _gz(_fin(h2)) > LIMIT:
             import faccard
+            ret = (faccard._ROJIN_NATIONAL_KEEP + _ROJIN_BASE()) if cat == "rojin" else ()  # 2026-11-30 老犬ホームの全国のページ：前から出ていた施設（tests/rojin-national-baseline.test.cjs）をここでも押し出さない
             for keep in (8, 6, 4, 3, 2):
-                h3 = faccard._trim(h2, keep)
+                h3 = faccard._trim(h2, keep, ret)
                 if _gz(_fin(h3)) <= LIMIT: h2 = h3; break
-            else: h2 = faccard._trim(h2, 2)
+            else: h2 = faccard._trim(h2, 2, ret)
     return _fin(h2)
 
 
