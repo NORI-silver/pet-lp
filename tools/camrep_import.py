@@ -16,15 +16,19 @@ FILES = {"pet-hotel": ("hotels.json", "hotels"), "pet-sitter": ("sitters.json", 
 TODAY = datetime.date.today().isoformat()
 
 CAM = re.compile(r"(見守り|ライブ|ネットワーク|ペット|Web|WEB|web|ウェブ)カメラ|カメラ[^。]{0,25}(様子|見られ|見れ|閲覧|ご覧|配信|スマホ|スマートフォン|いつでも)|ライブ(配信|映像)")
-CAM_NO = re.compile(r"(防犯|警備|ALSOK|セコム|監視)(?![^。]{0,20}(様子|スマホ|スマートフォン|ご覧|見られ))|カメラ(は|の)?(設置して(い)?ない|ありません|なし)|カメラマン|撮影会|カメラ目線|レンタル")
+CAM_NO = re.compile(r"(防犯|警備|ALSOK|セコム|監視)(?![^。]{0,20}(様子|スマホ|スマートフォン|ご覧|見られ))|カメラ(は|の)?(設置して(い)?ない|ありません|なし)|カメラマン|撮影会|カメラ目線|レンタル|カウンセリング|オンライン(レッスン|講座|会議|相談)|[Zz]oom|マイク|YouTube|動画視聴|デジタルカメラ|一眼|撮影して|受講|面会室|見た時|取り付け|ブラケット|インストール|貸し出しは|(スタッフが|確認させて)(?![^。]{0,30}(スマホ|スマートフォン|ご覧|飼い?主|お客))")
 REP = re.compile(r"(写真|画像|動画|ムービー)[^。]{0,20}(報告|お送り|送り|送信|お届け|配信|お知らせ|レポート|添え|付き|つき)|(LINE|ライン|メール)[^。]{0,15}(写真|画像|動画)|(日報|報告書|レポート)[^。]{0,15}(写真|画像|動画)")
-REP_NO = re.compile(r"ブログ|インスタ|Instagram|instagram|SNS|撮影会|ギャラリー|フォトコン|口コミ|レビュー|募集|写真を(お持ち|添付して|送って(ください|下さい))|(写真|画像)(は|の)(イメージ|一例)|ワクチン|証明書|お渡し|お迎え前|ご購入|販売|譲渡|里親")
+REP_NO = re.compile(r"ブログ|インスタ|Instagram|instagram|SNS|撮影会|ギャラリー|フォトコン|口コミ|レビュー|募集|写真を(お持ち|添付して|送って(ください|下さい))|(写真|画像)(は|の)(イメージ|一例)|ワクチン|証明書|お渡し|お迎え前|ご購入|販売|譲渡|里親|[Ff]acebook|YouTube|youtube|ユーチューブ|掲載|課題|教材|解説|講座|お送り(ください|下さい)|事前に[^。]{0,15}(お送り|送って|ご送付|送信)|見返し|仕上がり|(お送り|送信して|送って)(頂|いただ)|もらえ")
 REP_NEED = re.compile(r"様子|報告|レポート|お送り|送信|お知らせ|お届け|送らせ")
-NEG = re.compile(r"(いた)?しません|できません|行っておりません|行っていません|ありません|不可")
+NEG = re.compile(r"(いた)?しません|(し|て)(い|おり)ません|できません|行っておりません|行っていません|ありません|不可")
+
+
+REVIEW = re.compile(r"(できました|ました|でした|かったです)[。！!]?$|(して|て)(もらえ|もらい|いただけた|くださ[りっ])")  # お客さまの声（口コミ）の文は入れない
+REVIEW_OK = re.compile(r"(導入|設置|開始|始め|新設)(いた)?しました")
 
 
 def _ok(line, rx, no):
-    return len(line) <= 200 and rx.search(line) and not no.search(line) and not NEG.search(line) and not line.rstrip().endswith(("?", "？"))
+    return len(line) <= 200 and (not REVIEW.search(line.strip()) or REVIEW_OK.search(line)) and rx.search(line) and not no.search(line) and not NEG.search(line) and not line.rstrip().endswith(("?", "？"))
 
 
 def _clean(line, rx):

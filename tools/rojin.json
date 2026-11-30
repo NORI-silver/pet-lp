@@ -1529,13 +1529,6 @@
      "v": "通院・送迎は有料、介護度に応じて追加。長期は治療予備費5万円を預ける",
      "src": "https://www.rouken-mellow.jp/price",
      "checked": "2026-11-14"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "酸素カプセル、マイクロバブル、ネットワークカメラなど、最新設備でお迎えいたします。",
-     "src": "https://www.rouken-mellow.jp/",
-     "by": "site",
-     "checked": "2026-11-30"
     }
    ],
    "web": {
@@ -5199,7 +5192,7 @@
     },
     {
      "k": "見守りカメラ",
-     "v": "室内各所にカメラを設置して365日・24時間記録しています。",
+     "v": "24時間見守りカメラで安心",
      "src": "https://castle-pet.com/pet-hotel",
      "by": "site",
      "checked": "2026-11-30"
@@ -7265,57 +7258,6 @@
    "reg": "登録番号 動保第180118号（種別・登録年月日・有効期間は公式サイトに書かれていない）"
   },
   {
-   "name": "PAWS Senior Service",
-   "prefs": [
-    "兵庫県"
-   ],
-   "city": "西宮市",
-   "url": "https://paws-seniorservice.com/",
-   "addr": "兵庫県西宮市北山町1-93",
-   "animals": "犬・猫",
-   "spec": "ペットホテルに老犬・老猫ホームを併設。短期・長期のお預かり",
-   "visit": "利用前に飼い主とペットの面談・見学がある",
-   "facts": [
-    {
-     "k": "預かり",
-     "v": "短期・長期のお預かり。日帰り・1泊・1か月のプランがあり、食事介助・おむつ交換などのオプションもある",
-     "src": "https://paws-seniorservice.com/",
-     "by": "site",
-     "checked": "2026-11-28",
-     "show": true
-    },
-    {
-     "k": "見学",
-     "v": "利用前に飼い主さまとペットとの面談・見学を行う",
-     "src": "https://paws-seniorservice.com/",
-     "by": "site",
-     "checked": "2026-11-28",
-     "show": true
-    },
-    {
-     "k": "送迎",
-     "v": "移動が難しい場合は、専属のペットタクシー業者（Lucky Pet Service）を利用できる",
-     "src": "https://paws-seniorservice.com/",
-     "by": "site",
-     "checked": "2026-11-28",
-     "show": true
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "当施設では、 18:00から翌8:00までスタッフが不在 となります。この時間帯は見回り・健康確認・給餌等は行っておらず、ペットカメラなどの24時間見守り設備も設置しておりません。",
-     "src": "https://paws-seniorservice.com/guide/",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ],
-   "id": "Ra2da5e96",
-   "checked": "2026-11-28",
-   "verified": {
-    "checked": "2026-11-28",
-    "note": "公式サイトで 内容（spec）と受け入れる動物・所在地を確認"
-   }
-  },
-  {
    "id": "R112",
    "name": "犬猫プラネット",
    "prefs": [
@@ -7355,6 +7297,87 @@
     "src": "https://inunekoplanet.jimdofree.com/",
     "checked": "2026-11-25",
     "text": "ご事情で飼えなくなった猫・犬をお預かりし、飼い主様に代わり一生涯飼育をしている施設（猫ホーム）「犬猫プラネット」 - ご事情で飼えなくなった猫・犬をお預かりし、飼い主様に代わり一生涯飼育をしている施設（猫ホーム）「犬猫プラネット」 。犬猫プラネット 。犬猫プラネットが、。猫：80〜90万円。短期間でも安心。家族が猫アレルギーになった 。老犬・老猫で里親が見つからない 。📰 雑誌にも掲載されました（犬猫プラネット × 女優 杉田かおる） → 。犬猫プラネットから、里親に出すことはありません。お預かりした犬猫は、生涯私たちが。地域の信頼できる医療体制 。株式会社 犬猫プラネット 。犬猫プラネット−施設紹介− - ご事情で飼えなくなった猫・犬をお預かりし、飼い主様に代わり一生涯飼育をしている施設（猫ホーム）「犬猫プラネット」 。🐈 猫ハウス１ 。🐈 猫ハウス２ 。犬猫プラネット−お問い合わせ− - ご事情で飼えなくなった猫・犬をお預かりし、飼い主様に代わり一生涯飼育をしている施設（猫ホーム）「犬猫プラネット」 。犬・猫どちらですか。"
+   }
+  },
+  {
+   "id": "R5b65123a",
+   "name": "FUNFUN（猫専用・長期預かりホテル）",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "東大阪市",
+   "url": "https://cat-funfun.com/",
+   "addr": "大阪府東大阪市大蓮北3-3-22",
+   "animals": "猫だけ",
+   "visit": "",
+   "reg": "",
+   "spec": "猫専用の長期預かりホテル。老猫ホームステイ",
+   "review_query": "FUNFUN（猫専用・長期預かりホテル） 東大阪市",
+   "review_name": "FUNFUN（猫専用・長期預かりホテル）",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "月額一律66,000円（税込）",
+     "src": "https://cat-funfun.com/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 66000
+    },
+    {
+     "k": "様子の報告",
+     "v": "LINEで写真や動画を添えて、その日の様子を毎日お届けします。",
+     "src": "https://cat-funfun.com/flow/",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ],
+   "web": {
+    "src": "https://cat-funfun.com/",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "name": "PAWS Senior Service",
+   "prefs": [
+    "兵庫県"
+   ],
+   "city": "西宮市",
+   "url": "https://paws-seniorservice.com/",
+   "addr": "兵庫県西宮市北山町1-93",
+   "animals": "犬・猫",
+   "spec": "ペットホテルに老犬・老猫ホームを併設。短期・長期のお預かり",
+   "visit": "利用前に飼い主とペットの面談・見学がある",
+   "facts": [
+    {
+     "k": "預かり",
+     "v": "短期・長期のお預かり。日帰り・1泊・1か月のプランがあり、食事介助・おむつ交換などのオプションもある",
+     "src": "https://paws-seniorservice.com/",
+     "by": "site",
+     "checked": "2026-11-28",
+     "show": true
+    },
+    {
+     "k": "見学",
+     "v": "利用前に飼い主さまとペットとの面談・見学を行う",
+     "src": "https://paws-seniorservice.com/",
+     "by": "site",
+     "checked": "2026-11-28",
+     "show": true
+    },
+    {
+     "k": "送迎",
+     "v": "移動が難しい場合は、専属のペットタクシー業者（Lucky Pet Service）を利用できる",
+     "src": "https://paws-seniorservice.com/",
+     "by": "site",
+     "checked": "2026-11-28",
+     "show": true
+    }
+   ],
+   "id": "Ra2da5e96",
+   "checked": "2026-11-28",
+   "verified": {
+    "checked": "2026-11-28",
+    "note": "公式サイトで 内容（spec）と受け入れる動物・所在地を確認"
    }
   },
   {
@@ -7563,36 +7586,6 @@
    "verified": {
     "checked": "2026-11-28",
     "note": "公式サイトで 内容（spec）と受け入れる動物・所在地を確認"
-   }
-  },
-  {
-   "id": "R5b65123a",
-   "name": "FUNFUN（猫専用・長期預かりホテル）",
-   "prefs": [
-    "大阪府"
-   ],
-   "city": "東大阪市",
-   "url": "https://cat-funfun.com/",
-   "addr": "大阪府東大阪市大蓮北3-3-22",
-   "animals": "猫だけ",
-   "visit": "",
-   "reg": "",
-   "spec": "猫専用の長期預かりホテル。老猫ホームステイ",
-   "review_query": "FUNFUN（猫専用・長期預かりホテル） 東大阪市",
-   "review_name": "FUNFUN（猫専用・長期預かりホテル）",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "月額一律66,000円（税込）",
-     "src": "https://cat-funfun.com/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 66000
-    }
-   ],
-   "web": {
-    "src": "https://cat-funfun.com/",
-    "checked": "2026-11-29"
    }
   },
   {
@@ -8515,6 +8508,43 @@
    }
   },
   {
+   "id": "R04442747",
+   "name": "ゆたか動物病院 老犬・老猫ホーム",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "横浜市栄区",
+   "url": "https://www.tasucafe.com/senior/",
+   "addr": "神奈川県横浜市栄区上之町1-6",
+   "animals": "犬・猫",
+   "visit": "",
+   "reg": "",
+   "spec": "動物病院の老犬・老猫ホーム。短期と終身の入所、看取りまで",
+   "review_query": "ゆたか動物病院 老犬・老猫ホーム 横浜市栄区",
+   "review_name": "ゆたか動物病院 老犬・老猫ホーム",
+   "facts": [
+    {
+     "k": "お預かり",
+     "v": "終身入所を受け入れています。",
+     "src": "https://www.tasucafe.com/senior/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "show": true
+    },
+    {
+     "k": "様子の報告",
+     "v": "トリミング終了後リボンまたはバンダナをつけて記念撮影（お写真はLINEでお送りいたします）",
+     "src": "https://www.tasucafe.com/trimming/",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ],
+   "web": {
+    "src": "https://www.tasucafe.com/senior/",
+    "checked": "2026-11-29"
+   }
+  },
+  {
    "id": "R146",
    "name": "京丹波老犬ホーム（Nexus）",
    "prefs": [
@@ -8626,36 +8656,6 @@
    }
   },
   {
-   "id": "R04442747",
-   "name": "ゆたか動物病院 老犬・老猫ホーム",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "横浜市栄区",
-   "url": "https://www.tasucafe.com/senior/",
-   "addr": "神奈川県横浜市栄区上之町1-6",
-   "animals": "犬・猫",
-   "visit": "",
-   "reg": "",
-   "spec": "動物病院の老犬・老猫ホーム。短期と終身の入所、看取りまで",
-   "review_query": "ゆたか動物病院 老犬・老猫ホーム 横浜市栄区",
-   "review_name": "ゆたか動物病院 老犬・老猫ホーム",
-   "facts": [
-    {
-     "k": "お預かり",
-     "v": "終身入所を受け入れています。",
-     "src": "https://www.tasucafe.com/senior/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "show": true
-    }
-   ],
-   "web": {
-    "src": "https://www.tasucafe.com/senior/",
-    "checked": "2026-11-29"
-   }
-  },
-  {
    "id": "Rabf9159c",
    "name": "ani TERRACE（アニテラス）老犬ホーム",
    "prefs": [
@@ -8694,6 +8694,71 @@
    "facts": [],
    "web": {
     "src": "https://pet-ciel.jp/",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "R582f394f",
+   "name": "NPO法人ねこホーム",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "磐田市",
+   "url": "https://neko-home.com/",
+   "addr": "静岡県磐田市",
+   "animals": "猫だけ",
+   "visit": "",
+   "reg": "",
+   "spec": "猫の終生飼養のお預かり（多くは10歳以上の老猫）",
+   "review_query": "NPO法人ねこホーム 磐田市",
+   "review_name": "NPO法人ねこホーム",
+   "facts": [
+    {
+     "k": "様子の報告",
+     "v": "★インターネットが無い方はお手紙とお写真でお知らせします。",
+     "src": "https://neko-home.com/",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ],
+   "web": {
+    "src": "https://neko-home.com/",
+    "checked": "2026-11-29"
+   }
+  },
+  {
+   "id": "R3d4a09b7",
+   "name": "老猫ハウス横浜（猫のペットホテル横浜）",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "横浜市",
+   "url": "https://www.cathotel-yokohama.jp/cont12/main.html",
+   "addr": "",
+   "animals": "猫だけ",
+   "visit": "",
+   "reg": "",
+   "spec": "会いに行ける老猫ハウス。猫のペットホテル横浜が運営",
+   "review_query": "老猫ハウス横浜（猫のペットホテル横浜） 横浜市",
+   "review_name": "老猫ハウス横浜（猫のペットホテル横浜）",
+   "facts": [
+    {
+     "k": "様子の報告",
+     "v": "領収書・レシートがない場合は→処置中の動画を送信",
+     "src": "https://www.cathotel-yokohama.jp/cont1/main.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "自動給餌器、自動給水器、WEBカメラの持ち込みOKです",
+     "src": "https://www.cathotel-yokohama.jp/cont13/main.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ],
+   "web": {
+    "src": "https://www.cathotel-yokohama.jp/cont12/main.html",
     "checked": "2026-11-29"
    }
   },
@@ -8770,48 +8835,6 @@
    "facts": [],
    "web": {
     "src": "https://www.nyanwan.jp/care/dog_home.html",
-    "checked": "2026-11-29"
-   }
-  },
-  {
-   "id": "R582f394f",
-   "name": "NPO法人ねこホーム",
-   "prefs": [
-    "静岡県"
-   ],
-   "city": "磐田市",
-   "url": "https://neko-home.com/",
-   "addr": "静岡県磐田市",
-   "animals": "猫だけ",
-   "visit": "",
-   "reg": "",
-   "spec": "猫の終生飼養のお預かり（多くは10歳以上の老猫）",
-   "review_query": "NPO法人ねこホーム 磐田市",
-   "review_name": "NPO法人ねこホーム",
-   "facts": [],
-   "web": {
-    "src": "https://neko-home.com/",
-    "checked": "2026-11-29"
-   }
-  },
-  {
-   "id": "R3d4a09b7",
-   "name": "老猫ハウス横浜（猫のペットホテル横浜）",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "横浜市",
-   "url": "https://www.cathotel-yokohama.jp/cont12/main.html",
-   "addr": "",
-   "animals": "猫だけ",
-   "visit": "",
-   "reg": "",
-   "spec": "会いに行ける老猫ハウス。猫のペットホテル横浜が運営",
-   "review_query": "老猫ハウス横浜（猫のペットホテル横浜） 横浜市",
-   "review_name": "老猫ハウス横浜（猫のペットホテル横浜）",
-   "facts": [],
-   "web": {
-    "src": "https://www.cathotel-yokohama.jp/cont12/main.html",
     "checked": "2026-11-29"
    }
   }
