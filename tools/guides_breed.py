@@ -228,6 +228,7 @@ def airplane_block():
 # ---- ペットホテル：当サイトの一覧（hotels.json）を数えたこと ----
 import json as _json, os as _os
 _H = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "hotels.json"), encoding="utf-8"))["hotels"]
+_H = [_h for _h in _H if not _h.get("ended")]
 def hotel_block():
     n = len(_H)
     nL = sum(1 for h in _H if h.get("large"))

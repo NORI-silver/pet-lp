@@ -1,5 +1,5 @@
 """Standalone comparison for verified detective listings; no provider action."""
-import json
+import json, re
 from pathlib import Path
 from urllib.parse import urlsplit
 import gen_maigo as M
@@ -15,7 +15,7 @@ CSS = """<style>
 .pd-filter label{font-weight:700;font-size:.88rem;color:#392b22}.pd-selects select{display:block;width:100%;max-width:100%;margin:5px 0 8px;border:1px solid #b89680;border-radius:10px;padding:9px 5px;min-height:44px;background:white;color:#271e18;font:inherit}
 .pd-options{display:flex;flex-wrap:wrap;gap:0 15px}.pd-options label{display:flex;align-items:center;gap:5px;min-height:36px}.pd-options input{width:17px;height:17px;accent-color:#a43b0e}
 .pd-card{min-width:0;overflow-wrap:anywhere;background:white;border:1px solid #eddccc;border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:8px}.pd-card[hidden]{display:none!important}
-.pd-card h2{font-size:1.05rem;margin:0;line-height:1.35}.pd-card dl{margin:0}.pd-card dl div{display:grid;grid-template-columns:5.7em 1fr;gap:6px;padding:4px 0;font-size:.88rem}
+.pd-card h2{font-size:1.05rem;margin:0;line-height:1.35}.pd-card dl{margin:0}.pd-card dl div{display:grid;grid-template-columns:8.6em 1fr;gap:6px;padding:4px 0;font-size:.88rem}
 .pd-card dt{display:flex;align-items:start;gap:4px;font-weight:700;color:#503421}.pd-card dt svg{width:16px;height:16px;flex:none}.pd-card dd{margin:0;color:#312822}.pd-card details{font-size:.85rem}.pd-card details p,.pd-card details ul{margin:5px 0}.pd-card details summary{cursor:pointer;color:#8b3910;font-weight:700}
 .pd-official{margin-top:auto;padding:9px 12px;border-radius:10px;background:#2e231b;color:white!important;text-align:center;text-decoration:none;font-weight:700}
 .pd-result{font-size:.87rem;color:#503421;margin:0 0 8px}.pd-empty{padding:.6rem 0}.pd-nojs{font-size:.9rem}.pd-after{padding-top:1rem}
@@ -70,10 +70,20 @@ def page(ctx):
         if comp.get("src") and comp.get("checked") and exists_uri(comp["src"]):
             details.append(f'<p><a href="{e(comp["src"])}">現地入りの出典</a>（{e(comp["checked"])}時点）</p>')
         more = f'<details><summary>詳しく見る</summary>{"".join(details)}</details>' if details else ""
+        # Nori 2026-11-30「最低限の項目をそろえて」：料金・来てくれる地域・追加の費用・さがし方・キャンセル料の5行（同じ順。書いていない行は出さない）。対象・現地入りは「詳しく見る」へ
+        _ok = lambda v: v if v and not re.search(r"記載なし|未確認", v) else ""
+        _cx = raw.get("cancel")
+        cancel = "／".join(f'{c["when"]} {c["yen"]:,}円' if c.get("yen") is not None else c.get("when", "") for c in _cx if isinstance(c, dict)) if isinstance(_cx, list) else _ok(_cx or "")
+        _ex1 = next((x for x in extra if _ok(x)), "")
+        if d["animals"] and not re.search(r"明記なし", d["animals"]): details.insert(0, '<p><b>対象：</b>' + e(d["animals"]) + '</p>')
+        if comp.get("arrival"): details.insert(1, '<p><b>現地入り：</b>' + e(comp["arrival"]) + '</p>')
+        more = f'<details><summary>詳しく見る</summary>{"".join(details)}</details>' if details else ""
         rows.append(f'<article class="pd-card" {attrs}><h2>{e(d["name"])}</h2><dl>'
-                    +line("対応地域",raw.get("area") if raw.get("area") not in (None, "", "記載なし") else "出張範囲は依頼前に相談","pin")
-                    +line("対象",d["animals"],"paw")+line("料金の例",main_price,"yen")
-                    +line("現地入り",comp.get("arrival"),"clock")
+                    +line("料金の例",main_price,"yen")
+                    +line("来てくれる地域",raw.get("area") if raw.get("area") not in (None, "", "記載なし") else "出張範囲は依頼前に相談","pin")
+                    +line("追加の費用",_ex1[:60],"bag")
+                    +line("さがし方",d["methods"],"cam")
+                    +line("キャンセル料",cancel[:70],"repeat")
                     + '</dl>'+more+f'<a class="pd-official" href="{e(raw["url"])}" rel="noopener">公式サイトを開く</a></article>')
         n_ops += 1
         if "z" in d["flags"].split(): n_nat += 1

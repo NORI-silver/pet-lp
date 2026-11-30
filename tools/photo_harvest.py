@@ -22,6 +22,7 @@
   index.json の skipped に、使わなかった写真と理由（小さい・縦長・人の顔など）を残す。
 """
 import html, io, json, os, re, sys, time, urllib.parse, urllib.request
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,7 +48,7 @@ OK = re.compile(r'クリエイティブ・?コモンズ[^。]{0,60}(表示|BY|�
 NC = re.compile(r'by-nc|by-nd|非営利|改変禁止|NC[ \-]?ND|BY-NC|BY-ND', re.I)
 PHOTO_EXCL = re.compile(r'(写真|画像|イラスト|図版)[^。]{0,60}(除|対象外|含まれ(ません|ない)|適用され(ません|ない)|別途|第三者)')
 FREE = re.compile(r'転載(は|も)?(自由|可|OK|歓迎)|自由に(ご)?(利用|使用|転載)|ご自由にお使い|フリー素材')
-FORBID = re.compile(r'無断(で|の)?(転載|複製|使用|転用|利用)|(転載|複製|転用)(を|は)?(禁|お断り|ご遠慮)|All rights reserved', re.I)
+FORBID = re.compile(r'無断(で|の)?(転載|複製|使用|転用|利用)|(転載|複製|転用)(を|は)?(禁|お断り|ご遠慮)', re.I)  # 「All rights reserved」だけの著作権表示は禁止の明記ではないので入れない
 POLICY_LINK = re.compile(r'著作権|サイトポリシー|サイトのご利用|ご利用にあたって|このサイトについて|当サイトについて|ホームページについて|利用規約|リンク[・･]?著作権|免責|copyright|site ?policy|privacy|プライバシー', re.I)
 BAD_IMG = re.compile(r'logo|icon|bnr|banner|btn|button|arrow|map|title|header|footer|spacer|qr|sns|line|twitter|facebook|insta|youtube|ttl|nav|bg_|/bg|blank|loading|sprite|favicon|badge|stamp|tel|mail|pdf|ロゴ|バナー', re.I)
 
@@ -78,7 +79,13 @@ def permits():
 
 
 _FACE = None
+_CVL = threading.RLock()  # has_person から has_face を呼ぶので RLock（同じスレッドの入れ子を通す）
+
 def has_face(im):
+    with _CVL: return _has_face(im)
+
+
+def _has_face(im):
     """人の顔が写った写真は使わない（正面・横顔）。opencv がなければ調べられないので、使わない側に倒す。"""
     global _FACE
     try:
@@ -93,7 +100,12 @@ def has_face(im):
 
 
 _BODY = None
+
 def has_person(im):
+    with _CVL: return _has_person(im)
+
+
+def _has_person(im):
     """人が写っている写真（顔のほか、体・上半身）。「人の写る写真は使わない」という条件つきの許可のとき。"""
     global _BODY
     if has_face(im): return True
@@ -102,6 +114,21 @@ def has_person(im):
         _BODY = [cv2.CascadeClassifier(cv2.data.haarcascades + n) for n in ("haarcascade_fullbody.xml", "haarcascade_upperbody.xml")]
     g = cv2.cvtColor(np.array(im.convert("RGB")), cv2.COLOR_RGB2GRAY)
     return any(len(c.detectMultiScale(g, 1.05, 5, minSize=(max(40, im.width // 10),) * 2)) for c in _BODY)
+
+
+def photographed(cat):
+    """photos.json（{"_説明":…, "items":[…]} の形）で、すでに写真がある分野 cat の id。"""
+    d = json.load(open(os.path.join(HERE, "photos.json"), encoding="utf-8"))
+    d = d.get("items", []) if isinstance(d, dict) else d
+    return {x["id"] for x in d if isinstance(x, dict) and x.get("cat") == cat and x.get("photos")}
+
+
+def safe_one(it, out):
+    """one() が例外を出しても、失敗の行を残す（黙って抜けない）。"""
+    try:
+        return one(it, out)
+    except Exception as e:
+        return dict(it, status="fail", note=f"例外 {type(e).__name__}: {e}"[:120])
 
 
 def items(cats):
@@ -168,7 +195,10 @@ def imgs(t, base, deep=False):
         ss = a.get('data-srcset') or a.get('srcset') or ''
         if ss:  # いちばん大きいもの
             c = [x.strip().split() for x in ss.split(',') if x.strip()]
-            c = sorted(c, key=lambda x: float(re.sub(r'[^\d.]', '', x[1]) or 0) if len(x) > 1 else 0)
+            def _num(v):
+                try: return float(re.sub(r'[^\d.]', '', v) or 0)
+                except ValueError: return 0.0
+            c = sorted(c, key=lambda x: _num(x[1]) if len(x) > 1 else 0)
             if c: out.append(c[-1][0])
         s = a.get('data-src') or a.get('data-lazy-src') or a.get('data-original') or a.get('src') or ''
         if s and not s.startswith('data:'): out.append(s)
@@ -178,8 +208,11 @@ def imgs(t, base, deep=False):
         out += re.findall(r'https?:(?:\\?/){2}[^"\'\s<>()]+?\.(?:jpe?g|png|webp)', t, re.I)
     res = []
     for s in out:
-        u = urllib.parse.urljoin(base, html.unescape(s.replace('\\/', '/')))
-        if BAD_IMG.search(urllib.parse.urlsplit(u).path): continue
+        try:
+            u = urllib.parse.urljoin(base, html.unescape(s.replace('\\/', '/')))
+            if BAD_IMG.search(urllib.parse.urlsplit(u).path): continue
+        except ValueError:
+            continue  # [template_url] のような壊れたURLは飛ばす
         if re.search(r'\.(jpe?g|png|webp)(\?|$|/)', u, re.I) and u not in res: res.append(u)
     return res[:40 if deep else 8]
 
@@ -282,9 +315,12 @@ def main():
     os.makedirs(out, exist_ok=True)
     PERMITS.update(permits())
     its = [it for it in items(cats) if not only or f'{it["cat"]}:{it["id"]}' in only]
+    if os.environ.get("HARVEST_NEW_ONLY"):  # すでに写真のある施設は取り直さない
+        done = {c: photographed(c) for c in cats}
+        its = [it for it in its if it["id"] not in done.get(it["cat"], set())]
     t0 = time.time()
     with ThreadPoolExecutor(16) as ex:
-        rows = list(ex.map(lambda it: one(it, out), its))
+        rows = list(ex.map(lambda it: safe_one(it, out), its))
     json.dump(rows, open(os.path.join(out, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     sheets(out, rows)
     L = ["# 事業者カードの写真の候補（公式サイトの利用許諾）", "",

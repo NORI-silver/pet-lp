@@ -131,6 +131,17 @@ def _pinfo_known():
 booking_src = re.sub(r"/\*PINFO_KNOWN\*/.*?/\*/PINFO_KNOWN\*/", lambda m: "/*PINFO_KNOWN*/var PINFO_KNOWN = " + json.dumps(_pinfo_known(), ensure_ascii=False) + ";/*/PINFO_KNOWN*/", booking_src, count=1, flags=re.S)
 def _ncos(k): return len([x for x in _DISP if k in x.get("areas", [])])
 def _ccos(k, stem): return len([x for x in _DISP if k in x.get("areas", []) and stem in (x.get("area_text") or "")])
+# [B] SEO 11/28 Agent D：県のお迎えに対応する会社の料金表から、病院で待ってもらう料金の目安を毎回数える
+def _wait_pref(k, m):
+    import guides_counts as _gc
+    W = [x["fare"]["wait"] for x in _DISP if k in x.get("areas", []) and x.get("fare") and (x["fare"].get("wait") or {}).get("unit")]
+    if len(W) < 3: return None
+    v = sorted(_gc._wait(w, m) for w in W)
+    return len(W), _gc._r100(_gc._mid(v)), f"{_gc._r100(v[0])}〜{_gc._r100(v[-1])}"
+def _wait_text(pf, k):
+    a, b = _wait_pref(k, 30), _wait_pref(k, 60)
+    if not a: return ""
+    return f"{pf}のお迎えに対応している{_ncos(k)}社のうち、待ち時間の料金を料金表に書いている{a[0]}社で数えると、病院で待ってもらう料金は30分で{a[1]}（{a[2]}）、60分で{b[1]}（{b[2]}）が目安です（乗る料金とは別。各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません。当日の実際の待ち時間で変わります）。"
 def _n24(k): return len([x for x in _DISP if k in x.get("areas", []) and x.get("hours") == "0-24"])
 def _nbig(k): return len([x for x in _DISP if k in x.get("areas", []) and any("大型犬" in t for t in (x.get("points") or []) + (x.get("limits") or []))])
 # [B] SEO 11/13：タイトルの「車がなくても、大きな子も動物病院へ」（Nori 11/12）に答えるよくある質問。数は display_companies.json から毎回数える
@@ -708,7 +719,7 @@ AREAS = [
   desc=scene_desc("千葉県（千葉・船橋・松戸など）", "千葉県"),
   lede="船橋・松戸・柏の住宅街から、佐倉・四街道・成田まで。動物病院への通院や成田空港への送迎に。お迎えの場所を入れると、来てもらえる会社と料金の目安が出ます。",
   body=[
-   ("千葉で動物病院へ通院するとき：往復と待機時間", "片道だけか、診察後に家へ戻る往復かを先に決めます。帰りの時刻が読めない場合は、目安の時間と変わる可能性を伝え、病院で待ってもらう場合と帰りに迎え直してもらう場合を比べます。片道の目安に、帰りの運賃や待機料が含まれているとは限りません。"),
+   ("千葉で動物病院へ通院するとき：往復と待機時間", "片道だけか、診察後に家へ戻る往復かを先に決めます。帰りの時刻が読めない場合は、目安の時間と変わる可能性を伝え、病院で待ってもらう場合と帰りに迎え直してもらう場合を比べます。片道の目安に、帰りの運賃や待機料が含まれているとは限りません。" + _wait_text("千葉県", "千葉")),
    ("大型犬の通院でフォームに入れること", "お迎えの場所、病院の名前か住所、日時に加え、体重、ケージ、付き添う人数、介助の要否を入れます。例えば「佐倉市の自宅からかかりつけへ。40kg、1人同乗、自力で車の段差を上がれない。往復希望」のように、持ち上げずに乗れる方法が必要なら明記してください。車・スロープ・担架の有無と、乗り降りを手伝えるかは会社に確認します。"),
    ("千葉でペットタクシーを使う理由", "千葉県は車での移動が中心の地域が多く、車を持っていないご家庭や、運転できない日には通院の手段が限られます。佐倉・四街道・富里などでは、近くに夜間の動物病院が少なく、離れた病院まで移動することもあります。ペットタクシーなら、自宅から病院まで直接送ってもらえます。"),
    ("成田空港・都内への長距離移動にも", "成田空港からの帰省やお引っ越し、都内の専門病院への通院など、長い距離の移動も多い地域です。長い距離は、会社のお見積りになることがあります。"),

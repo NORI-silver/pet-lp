@@ -64,6 +64,7 @@ R_REG_JU = sum("譲受" in r for r in _REG)
 R_REG_HO_ONLY = sum("保管" in r and "譲受" not in r for r in _REG)
 R_REG_UNK = sum("保管" not in r and "譲受" not in r for r in _REG)
 R_NOREG = R_N - R_REG
+R_REG_PREF = sum(1 for h in _RH if not h.get("reg") and any(f.get("k") == "登録" and f.get("srclabel") for f in h.get("facts", [])))  # 公式サイトには書いていないが、県の公表名簿に番号がある施設（公式サイトの数には入れない）
 R_VISIT = sum(1 for h in _RH if h.get("visit"))
 R_VISIT_RES = sum(1 for h in _RH if h.get("visit") and _re.search("予約|事前|連絡|申し込み|問い合わせ|面談", h["visit"]))
 R_SHUSEI = _rn("終生|生涯|終身|永代|最期|旅立つ|看取り|亡くなる")
@@ -146,6 +147,7 @@ S_NCATGROUP = len(_CATCH)
 S_CATONLY = sum(1 for x in _SS if (x.get("animals") or "").startswith("猫"))
 
 _HT = _json.load(open(_os.path.join(_D, "hotels.json"), encoding="utf-8"))["hotels"]
+_HT = [_h for _h in _HT if not _h.get("ended")]
 H_N = len(_HT)
 def _hn(k): return sum(1 for h in _HT if h.get(k))
 H_CATSEP = sum(1 for h in _HT if h.get("cat_only") or h.get("separate"))
