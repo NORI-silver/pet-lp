@@ -9,6 +9,18 @@ import json, os
 import gen_grooming
 
 J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hotels.json"), encoding="utf-8"))
+# ペットホテルをやめたと公式サイトに書いてある事業者（"ended": true）。記録とお知らせは残すが、ホテルの件数・FAQの数・条件のしぼりこみには入れない。
+ENDED = [h for h in J["hotels"] if h.get("ended")]
+ACT = [h for h in J["hotels"] if not h.get("ended")]
+
+def _ended_html(e, pf):
+    out = ""
+    for h in ENDED:
+        if pf not in h.get("prefs", []): continue
+        note = next((f["v"] for f in h.get("facts", []) if isinstance(f, dict) and f.get("k") == "受け入れの注意"), "ペットホテルは終了しました（公式サイトに明記）。")
+        out += (f'<div class="emg-ended" style="margin:14px 0;padding:10px 14px;border:1px solid #f0d9c4;border-radius:12px;background:#fff8f2"><h4>ペットホテルを終了した事業者（上の件数には入れていません）</h4>'
+                f'<p><b>{e(h["name"])}</b>（{e(h.get("city", ""))}）：{e(note)}（確認日 {e(h.get("checked", ""))}）<a href="{e(h["url"])}" target="_blank" rel="noopener">公式サイト</a></p></div>')
+    return out
 
 SLUG = "pet-hotel"
 H1 = "全国のペットホテル"
@@ -131,11 +143,11 @@ def render(ctx):
     e, SITE = ctx["e"], ctx["SITE"]
     url = f"{SITE}/{SLUG}/"
     rows = {}
-    for h in J["hotels"]:
+    for h in ACT:
         for pf in h["prefs"]:
             rows.setdefault(pf, []).append(h)
-    total = len(J["hotels"])
-    nl = sum(bool(h.get("large")) for h in J["hotels"]); nc = sum(bool(h.get("cat_only") or h.get("separate")) for h in J["hotels"])
+    total = len(ACT)
+    nl = sum(bool(h.get("large")) for h in ACT); nc = sum(bool(h.get("cat_only") or h.get("separate")) for h in ACT)
     body = ""
     for lab, prefs in ctx["emg_regions"]:
         body += f'<h3 class="emg-region">{e(lab)}</h3>\n'
@@ -145,7 +157,7 @@ def render(ctx):
                 inner = "".join(_card(e, h) for h in hs) + '<p class="emg-none trim-none" hidden>えらんだ条件をすべて公式サイトに書いているホテルは、この県ではまだ載せていません。条件を減らすか、ホテルに直接おたずねください。</p>'
             else:
                 inner = f'<p class="emg-none">{e(pf)}のペットホテルは、まだ載せていません。見つけしだい足します。</p>'
-            body += f'<section class="emg-pref" data-pref="{e(pf)}"><h4>{e(pf)}</h4>{inner}</section>\n'
+            body += f'<section class="emg-pref" data-pref="{e(pf)}"><h4>{e(pf)}</h4>{inner}{_ended_html(e, pf)}</section>\n'
     conds = "".join(f'<label><input type="checkbox" value="{k}"> {e(lab)}</label>' for k, lab in CONDS)
     faq = [
       ("大型犬を泊められるペットホテルはどうさがせばいいですか？", f"この一覧では、大型犬を受けると公式サイトにはっきり書いているホテルを{nl}件載せています。「条件でしぼりこむ」で「大型犬を泊められる」をえらび、都道府県でしぼってください。体重の上限が書いてあるホテルは、カードに「◯kgまで」と出ます。"),
@@ -156,9 +168,9 @@ def render(ctx):
       ("ホテルまでの送り迎えはどうすれば？", "送迎をしているホテルもあります（「送迎がある」でしぼりこめます）。送迎の範囲や料金はホテルごとに違うので、公式サイトで確かめてください。"),
     ]
     faq_html = "".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in faq)
-    n_fee = sum(1 for h in J["hotels"] if any((f.get("k") or "") == "料金" for f in h.get("facts", []) if isinstance(f, dict)))
-    n_vet = sum(1 for h in J["hotels"] if h.get("vet")); n_pick = sum(1 for h in J["hotels"] if h.get("pickup"))
-    n_night = sum(1 for h in J["hotels"] if h.get("night_staff")); n_priv = sum(1 for h in J["hotels"] if h.get("private_room"))
+    n_fee = sum(1 for h in ACT if any((f.get("k") or "") == "料金" for f in h.get("facts", []) if isinstance(f, dict)))
+    n_vet = sum(1 for h in ACT if h.get("vet")); n_pick = sum(1 for h in ACT if h.get("pickup"))
+    n_night = sum(1 for h in ACT if h.get("night_staff")); n_priv = sum(1 for h in ACT if h.get("private_room"))
     stats_html = ('<div class="emg-tips"><h4>全国のペットホテルのデータ</h4><dl>'
       f'<dt>掲載数</dt><dd>全国{total}件。大型犬を泊められるホテルは{nl}件、猫専用・猫を別に預かるホテルは{nc}件です。</dd>'
       f'<dt>夜のお世話</dt><dd>夜もスタッフがいると公式サイトに書いているホテルは{n_night}件です。</dd>'
@@ -227,11 +239,11 @@ def _faq(pf, rs, n):
      ("料金はいくらですか？", "公式サイトに料金が書いてあるホテルは、カードに料金の目安を出しています。体の大きさ・日数・季節で変わります。"),
      ("ホテルまでの送り迎えは？", f"送迎があると書いているのは{c('pickup')}件です。送迎の範囲や料金はホテルごとに違うので、公式サイトで確かめてください。"),
     ]
-CAT = dict(slug=SLUG, name="ペットホテル", unit="件", h1=H1, items=J["hotels"], card=_card, checked=J["checked"], reviews=False,
+CAT = dict(slug=SLUG, name="ペットホテル", unit="件", h1=H1, items=ACT, card=_card, checked=J["checked"], reviews=False,
   title_word="ペットホテル", title_tail="大型犬OK・猫専用・送迎・動物病院併設",
   desc_tail="ペットホテルを、大型犬を泊められるか・猫専用か・動物病院の併設・送迎・シニアの子・夜のスタッフとあわせて載せています。料金は公開しているホテルだけ載せ、順位は付けていません。",
   lede=lambda pf, n: f"{pf}のペットホテルを{n}件まとめました。大型犬OK・猫専用でもしぼれます。公式サイトに書いてある受け入れの条件だけを載せています。",
-  facts=_facts, faq=_faq, before_title="ペットホテルに預ける前に確かめること", before=[], extra_after=lambda e, pf: checklist(e),
+  facts=_facts, faq=_faq, before_title="ペットホテルに預ける前に確かめること", before=[], extra_after=lambda e, pf: checklist(e) + _ended_html(e, pf),
   taxi_h="ホテルへの送り迎えは、ペットタクシーで", taxi_p="大型犬やキャリーの猫も、飼い主さまと一緒に家の前からホテルの前まで移動できます。",
   links=[("大型犬を預けられるペットホテルの探し方", "/guide/large-dog-hotel/"), ("猫をペットホテルに預けるとき", "/guide/cat-hotel/"), ("ペットシッターとペットホテル、どちらがいい？", "/guide/sitter-or-hotel/"), ("トリミング・ペットホテルへの送迎ガイド", "/guide/grooming-hotel/"), ("全国のペットシッター", "/pet-sitter/")])
 
