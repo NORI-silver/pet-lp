@@ -26,12 +26,14 @@ WHEN = [("open", "いま受付中"), ("night", "夜間・救急"), ("h24", "24�
         ("sat", "土曜も"), ("sun", "日曜も"), ("hol", "祝日も"), ("nohol", "年中無休"), ("nolunch", "昼休みなし")]
 # 病院の種類・こんなとき
 KIND = [("visit", "家に来てくれる（往診）"), ("catspec", "猫専門"), ("exospec", "うさぎ・鳥などの専門"),
-        ("catroom", "猫用の待合室"), ("noresv", "予約なしでも"), ("resv", "予約できる")]
+        ("catroom", "猫用の待合室"), ("noresv", "予約なしでも"), ("resv", "予約できる"),
+        ("refer", "二次診療（紹介で診る）"), ("second", "セカンドオピニオン")]
 # 設備・サービス
 SVC = [("park", "駐車場"), ("card", "カード払い"), ("ins", "ペット保険が使える"), ("hotel", "ペットホテル"), ("trim", "トリミング"),
        ("school", "しつけ教室・パピークラス"), ("ct", "CT・MRI")]
 # 症状・お悩みから探す（飼い主さんの言葉 → 診療科目。科目は公式サイトの文から depts_of が決めたものだけを見る）
-SYMPTOMS = [("吐く・下痢", ["消化器科"]), ("皮膚のかゆみ", ["皮膚科"]), ("咳", ["呼吸器科", "循環器科"]),
+# しこり・できもの（Nori 2026-11-30「8歳ラブの後頭部に親指大の固いしこり」）＝腫瘍科か、細胞診・生検を公式サイトに書いている病院（lump。tools/hosp_onc.json）
+SYMPTOMS = [("しこり・できもの", ["腫瘍科", "lump"]), ("吐く・下痢", ["消化器科"]), ("皮膚のかゆみ", ["皮膚科"]), ("咳", ["呼吸器科", "循環器科"]),
             ("歩き方がおかしい", ["整形外科", "神経科"]), ("目・耳の異常", ["眼科", "耳鼻科"]),
             # データに「内科」という科目は無い（2026-11-24 実測）。元気・食欲の相談先として実在する科目だけを当てる
             ("元気・食欲がない", ["消化器科", "内分泌科", "腎臓・泌尿器"])]
@@ -40,7 +42,7 @@ SYMPTOMS = [("吐く・下痢", ["消化器科"]), ("皮膚のかゆみ", ["皮�
 BIG = [("l25", "25〜35kg"), ("l35", "35〜45kg"), ("l45", "45kg以上")]
 BIG_MIN = 3
 LABEL = dict(ANIMALS + WHEN + KIND + SVC + [(k, "大型犬" + v) for k, v in BIG])
-LABEL.update({"y:" + n: n for n, _ in SYMPTOMS})
+LABEL.update({"y:" + n: n for n, _ in SYMPTOMS})  # /hosp.js には入れない（JS は k.slice(2) で同じ名前を出す。24KB の上限）
 
 
 def _t(*xs):
@@ -93,6 +95,8 @@ def more_rows(h):
     if isinstance(h.get("note"), str) and h["note"]: rows.append(["予約", h["note"]])
     bq = _bigq(h.get("url")).get("q")  # 大型犬の受け入れ（公式サイトの文。体重でしぼったときの根拠）
     if bq: rows.append(["大型犬", bq[0][:120]])
+    oq = oncq(h.get("url")).get("q")  # 腫瘍・検査・二次診療（公式サイトの文。しこり・CT・二次診療でしぼったときの根拠）
+    if oq: rows.append(["腫瘍・検査", "。".join(oq[:2])[:160]])
     have = " ".join(v for _, v in rows)
     for f in h.get("facts") or []:
         if f.get("k") in _MORE_FACTS and f.get("v") and f["v"] not in have:
@@ -136,6 +140,44 @@ def big_text(h):
     """大型犬の受け入れ・設備を書いている文（料金の文は入れない）。"""
     return "。".join(big_lines(_t(h.get("spec"), h.get("animals"), h.get("services"),
               _facts(h, "大型犬", "対象の動物", "診る動物", "設備", "入院", "診察", "受け入れ", "体重")) + "。" + "。".join(_bigq(h.get("url")).get("q", []))))
+
+
+# 腫瘍・検査・二次診療の書き方（公式サイトの文。tools/hosp_onc.json。tools/hosp_onc.py が site_snap の結果から作る。2026-11-30）
+_ONC = re.compile(r"腫瘍(科|外科|内科|認定医|学)|がん(の)?(診療|治療|専門|相談|外来)|癌(の)?(診療|治療)|抗がん剤|化学療法|放射線治療|腫瘍(の|を)?(診療|治療|摘出|切除)|がん認定医")
+_LUMP = re.compile(r"細胞診|針生検|生検|しこり[^。]{0,12}(検査|診察|ご相談|調べ)")
+_CT = re.compile(r"(?<![A-Za-z])(CT|ＣＴ|MRI|ＭＲＩ)(?![A-Za-z])[^。、]{0,8}(検査|装置|スキャン|撮影|完備|導入|を備|設備|室|料金)|マルチスライス|列CT|列ＣＴ")
+_CT_OUT = re.compile(r"紹介|提携|連携|外部|他院|大学|専門施設|二次診療施設|ご案内します|など")
+_REFER = re.compile(r"(当院|当センター|当病院|私たち)[^。]{0,40}(二次診療|2次診療|二次医療|紹介(制|診療|状))|二次診療(病院|センター)(です|として)|紹介制|紹介状(が必要|をお持ち|をご持参|が必須)|(かかりつけ|主治医)(の)?(獣医師|動物病院|先生|病院)?(から|より)の(ご)?紹介")
+_REFER_OUT = re.compile(r"(へ|に|を)(ご)?(紹介|搬送)|ご紹介(します|いたします)|紹介(します|いたします|させて)|連携|提携|協力|所属|実績|研修|必要なく|不要|おすすめ|施設(へ|に|を)|担当してきました|勤務")
+_SECOND = re.compile(r"セカンドオピニオン")
+_SECOND_NO = re.compile(r"セカンドオピニオン[^。]{0,12}(受け付けて(い|お)りません|行っていません|お断り|できません)")
+
+
+def onc_lines(t):
+    """腫瘍・細胞診・CT・二次診療・セカンドオピニオンを書いている行と、その印。"""
+    out = []
+    for l in re.split(r"[。\n]", t or ""):
+        l = l.strip(); tg = set()
+        if not l or len(l) > 200: continue
+        if _ONC.search(l): tg.add("onc")
+        if _LUMP.search(l): tg.add("lump")
+        if _CT.search(l) and not _CT_OUT.search(l): tg.add("ct")
+        if _REFER.search(l) and not _REFER_OUT.search(l): tg.add("refer")
+        if _SECOND.search(l) and not _SECOND_NO.search(l) and not re.search(r"他院", l): tg.add("second")
+        if tg: out.append((l, tg))
+    return out
+
+
+_ONCQ = None
+
+
+def oncq(url):
+    """公式サイトから読んだ腫瘍・検査・二次診療の文と印（tools/hosp_onc.json）。"""
+    global _ONCQ
+    if _ONCQ is None:
+        try: _ONCQ = json.load(open(os.path.join(HERE, "hosp_onc.json"), encoding="utf-8"))["items"]
+        except Exception: _ONCQ = {}
+    return _ONCQ.get(url or "") or {}
 
 
 def big_of(h, large_tag=False):
@@ -230,8 +272,12 @@ def record(h, pref, tags, depts_of):
     if re.search(r"ペットホテル|ホテル|預かり", h.get("services", "") + svc): y.add("hotel")
     if re.search(r"トリミング", h.get("services", "") + svc): y.add("trim")
     if re.search(r"しつけ|パピークラス|パピー教室", h.get("services", "") + svc): y.add("school")
+    oq = oncq(h.get("url"))
     dps = depts_of(_t(" ".join(h.get("depts") or []), spec, svc))
+    if "onc" in oq.get("tags", []) and "腫瘍科" not in dps: dps.append("腫瘍科")  # 公式サイトに腫瘍の診療を書いている
     if re.search(r"CT|MRI", every + " ".join(h.get("depts") or [])): y.add("ct")
+    # 分院は本院と同じ公式サイトのことが多いので、院内の設備（CT）と二次診療は本院の文として分院には付けない
+    y.update(t for t in oq.get("tags", []) if t in ("lump", "second") or (t in ("ct", "refer") and "分院" not in h.get("name", "")))
     r = {"n": h["name"], "c": h.get("city", ""), "u": h.get("url", "")}
     import cardphoto  # 使ってよいと確かめた写真（tools/photos.json）があれば、カードの上に出す（Nori 2026-11-16）
     _ph = cardphoto.hosp_photo(h)
@@ -411,9 +457,10 @@ def html(e, emg_opts, depts, preset="", pref="", city="", night_href="/hospital/
             '<div id="hfPlace" class="pp-root"></div></div></div>'
             f'<div class="hf-r"><span class="hf-l">どの動物ですか？</span><div class="hf-c hf-w">{_btns("a", ANIMALS[:3] + [ANIMALS[5]], None)}<button type="button" class="hf-mo">その他</button>{_btns("a", ANIMALS[3:5] + ANIMALS[6:], None, True)}</div></div>'
             f'<div class="hf-r"><span class="hf-l">どんな病院をお探しですか？</span><div class="hf-need">{need}</div></div>'
+            # 症状から探す（Nori 2026-11-30「症状から探せるようにして」）：詳しい条件の中ではなく、最初に見える欄に
+            f'<div class="hf-r"><span class="hf-l">気になる症状は？</span><div class="hf-c">{_btns("y", [("y:" + n, n) for n, _ in SYMPTOMS])}</div></div>'
             '<details class="hf-det" id="hfDet"><summary>詳しい条件で絞り込む<span id="hfDetN"></span></summary>'
             + (f'<div class="hf-r"><span class="hf-l">大型犬の体重</span><div class="hf-c">{_btns("b", big)}</div></div>' if big else '') +
-            f'<div class="hf-r"><span class="hf-l">症状・お悩みから探す</span><div class="hf-c">{_btns("y", [("y:" + n, n) for n, _ in SYMPTOMS])}</div></div>'
             f'<div class="hf-r"><span class="hf-l">診療科目</span><div class="hf-c">{_btns("d", d_items)}</div></div>'
             f'<div class="hf-r"><span class="hf-l">病院の種類</span><div class="hf-c">{_btns("k", KIND)}</div></div>'
             f'<div class="hf-r"><span class="hf-l">診療の日・時間</span><div class="hf-c">{_btns("w", WHEN)}</div></div>'
@@ -485,7 +532,7 @@ def write_js(ROOT, avail, pslug, counts=None):
     import prefkeep
     body = open(os.path.join(HERE, "hosp_find.js"), encoding="utf-8").read()
     body = (body.replace("__SLUG__", json.dumps(pslug, ensure_ascii=False, separators=(",", ":")))
-                .replace("__LABEL__", json.dumps(LABEL, ensure_ascii=False, separators=(",", ":")))
+                .replace("__LABEL__", json.dumps({k: v for k, v in LABEL.items() if not k.startswith("y:")}, ensure_ascii=False, separators=(",", ":")))
                 .replace("__SYM__", json.dumps({"y:" + n: ds for n, ds in SYMPTOMS}, ensure_ascii=False, separators=(",", ":")))
                 .replace("__NEAR__", json.dumps(near_prefs(), ensure_ascii=False, separators=(",", ":")))
                 .replace("__PICS__", json.dumps(_pics(ROOT), separators=(",", ":")))
