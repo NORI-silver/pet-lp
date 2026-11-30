@@ -219,7 +219,7 @@ def _large_answer(e, rows):
     return _spec_box(e, "大型犬にやさしい動物病院のポイント", kv, tiles, "大型犬のための設備・駐車場をくらべる",
                      [("大型犬のための設備", K), ("設備", "設備"), ("休診日", "休診日"), ("駐車場", "駐車場")], tx)
 
-_TAGK = {"night": "night", "visit": "visit", "cat": "catspec", "exotic": "exospec", "large": "large"}
+_TAGK = {"night": "night", "visit": "visit", "cat": "catspec", "exotic": "exospec", "large": "l25"}  # 大型犬の設備のページは「大型犬の体重 25〜35kg」を押した状態（2026-11-30）
 
 def finder(ctx, slug="", pref="", city=""):
     """動物病院を自分の条件でさがす欄（tools/hosp_find.py）。slug の条件を最初から押しておく。"""
