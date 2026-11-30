@@ -17,7 +17,14 @@ MIN = 2  # これより少ない県はページを作らない（1件だけの�
 # [B] 2026-11-23 網羅で県の件数が増え、県のページが重くなった（tests/info-light.test.cjs の60KB）・長すぎてさがしにくい：
 # 1つの県に SPLIT 件を超えて載せる分野は、CITY_MIN 件以上ある市区町村を市のページ /<分野>/<県>/<市>/ に分け、県のページには
 # 市のページへのリンクと、のこりの市区町村のカードを出す。政令市の区は市にまとめる。slug は tools/municipalities.json。
-SPLIT, CITY_MIN = 150, 12
+SPLIT, CITY_MIN = 40, 8  # [B] 2026-11-30 Nori「もっと増やして」：150・12 → 40・8（市のページを増やす。薄い市は prefpages_no_city.json で県のページに残す）
+_NOCITY = None
+def _nocity():
+    global _NOCITY
+    if _NOCITY is None:
+        try: _NOCITY = {tuple(x) for x in json.load(open(os.path.join(os.path.dirname(__file__), "prefpages_no_city.json"), encoding="utf-8"))}
+        except FileNotFoundError: _NOCITY = set()
+    return _NOCITY
 _MUNI = None
 def _muni():
     global _MUNI
@@ -37,7 +44,7 @@ def split_pref(cat, pf, rs):
     for it in rs:
         c = city_of(pf, it)
         if c: g.setdefault(c, []).append(it)
-    cities = {c: v for c, v in g.items() if len(v) >= cat.get("city_min", CITY_MIN) and (pf, c) not in cat.get("no_city", ())}  # no_city：中身が薄くなる市（新しい薄いページは作らない。県のページに載る）
+    cities = {c: v for c, v in g.items() if len(v) >= cat.get("city_min", CITY_MIN) and (pf, c) not in cat.get("no_city", ()) and (cat.get("slug", ""), pf, c) not in _nocity()}  # no_city：中身が薄くなる市（新しい薄いページは作らない。県のページに載る）
     ids = {id(x) for v in cities.values() for x in v}
     return dict(sorted(cities.items(), key=lambda kv: -len(kv[1]))), [it for it in rs if id(it) not in ids]
 def chref(cat, pf, c):

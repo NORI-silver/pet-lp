@@ -1,7 +1,7 @@
 const test=require('node:test'), assert=require('node:assert/strict');
 const fs=require('node:fs');
 test('sources stay in the data only: the card shows no 出典 line; a fact keeps its srclabel in the data',()=>{
-const nat=fs.readFileSync('rojin-home/index.html','utf8');
+const nat=fs.existsSync('rojin-home/yamanashi/index.html')&&fs.readFileSync('rojin-home/yamanashi/index.html','utf8').includes('data-fid="R045"')?fs.readFileSync('rojin-home/yamanashi/index.html','utf8'):fs.readFileSync('rojin-home/index.html','utf8');
 const i=nat.indexOf('data-fid="R045"');
 assert.ok(i>0);
 const card=nat.slice(i, nat.indexOf('</details>', i));
