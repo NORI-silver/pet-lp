@@ -283,6 +283,8 @@ def keys(cat, url):
     # Explicit evidence from the particular facility wins over a broad page or FAQ keyword.
     for k, v in fit_status.items(): put(k, v)
     if cat == "rojin-home":
+        # 預け方（日帰り・数日・長く・家に来てくれる）。公式サイトの文で確かめた分だけ rojin.json の stay に入れている（Nori 2026-11-30「老犬ホームにデイケアとかも入れて欲しい」）
+        for k in (r.get("stay") or {}): put("stay_" + k, 1)
         # 映像のライブ視聴は飼い主向けであることを、出典付きの専用項目で確認する。
         # 防犯カメラ、施設側の見守り、写真・動画の報告からは推定しない。
         live = r.get("care_evidence", {}).get("owner_live_camera", {})

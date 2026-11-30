@@ -350,7 +350,7 @@ SVC = {
                     [("出張・訪問", "家に来てくれる", ["出張トレーニング", "出張訓練", "出張しつけ"]), ("教室・グループ", "教室・グループ", ["しつけ教室", "グループレッスン", "パピー教室", "パピークラス"]),
                      ("幼稚園・保育園", "犬の幼稚園", ["犬の幼稚園", "幼稚園", "デイケア"]), ("預かり訓練", "預かり訓練", ["お預かり", "一時預かり"])],
                     [("オンライン", "オンライン", ["オンラインレッスン"]), ("cert", "資格・認定を持っている", [])]),
-    "rojin-home": ("どの子ですか？", "どんなホームをお探しですか？",
+    "rojin-home": ("どの子ですか？", "どう預けたいですか？",
                    [("long", "長期のお預かり", []), ("menkai", "面会できる", []), ("mitori", "看取りまで対応", []), ("pickup", "送迎あり", ["送迎"]), ("staff24", "24時間スタッフがいる", [])],[]),
     "sougi": (None, "どんな見送り方をお考えですか？",
               [("個別火葬", "個別に火葬", ["立ち会い火葬"]), ("合同火葬", "合同で火葬", []), ("お迎えまたは訪問火葬", "お迎えまたは訪問火葬", ["お迎え"]), ("立ち会い", "立ち会える", ["立ち会い火葬"]), ("霊園・納骨", "霊園・納骨堂", ["霊園", "納骨堂", "納骨"])],
@@ -359,6 +359,8 @@ SVC = {
                ("深夜・早朝も受付", "深夜・早朝も受け付け", []), ("粉骨", "粉骨してもらえる", []), ("樹木葬", "樹木葬", []), ("散骨", "散骨してもらえる", []), ("カード払い", "カードで払える", [])]),
     "joto": ("迎えたい子は？", "迎え方", [("event", "譲渡会がある", []), ("trial", "トライアル（お試し期間）がある", []), ("online", "オンラインで相談できる", []), ("visit", "見学ができる", [])], []),
 }
+# 老犬ホーム・デイケアの預け方（rojin.json の stay。cardpolicy の預け方の行と同じ言葉）
+STAY = [("stay_day", "日帰り（デイケア）"), ("stay_short", "数日だけ（ショートステイ）"), ("stay_long", "長く・最期まで"), ("stay_visit", "家に来てくれる（訪問介護）")]
 LCONF = {
     "pet-sitter": ("シッター", "この条件でシッターを探す"),
     "trimming": ("ところ", "この条件で探す"),
@@ -369,8 +371,8 @@ LCONF = {
 }
 # 詳しい条件の見出し（key は SVC・ownerfit の条件）。1つも出ない見出しは出さない
 GROUPS = {
-    "rojin-home": (["long", "mitori", "medical", "menkai", "pickup", "staff24"],
-                   [("預け方", ["trialstay", "tempstay"]), ("設備", ["nurse", "privroom", "dogrun"]), ("お金", ["fee"])]),
+    "rojin-home": (["stay_day", "stay_short", "stay_long", "stay_visit"],  # 預け方（Nori 2026-11-30「老犬ホームにデイケアとかも入れて欲しい」）
+                   [("お世話・体制", ["mitori", "medical", "staff24", "nurse"]), ("預け方", ["trialstay", "tempstay", "menkai", "pickup"]), ("設備", ["privroom", "dogrun"]), ("お金", ["fee"])]),
     "pet-sitter": (["散歩", "stay", "nightcare", "earlycare", "sameday", "pickup"],
                    [("頼み方", ["regular", "trial", "longstay"]), ("お金", ["discount", "fee"]), ("そのほか", ["cert"])]),
     "sougi": (["個別火葬", "合同火葬", "お迎えまたは訪問火葬", "立ち会い", "霊園・納骨"],
@@ -480,6 +482,9 @@ def generic_list(h, cat, hub):
                      ("disc", "ディスクドッグ"), ("competition", "競技会・大会対策"), ("seminar", "セミナー・講座がある")]:
             if use(k): need.append((k, l))
     if cat == "rojin-home":
+        # 預け方はほぼ全部に当てはまっても隠さない（ボタンの並びが県ごとに変わると迷うため）。ただし1つの預け方しかない一覧では出さない
+        st = [(k, l) for k, l in STAY if lo <= cnt.get(k, 0)]
+        if len(st) >= 2: need += st
         if use("medical"): need.append(("medical", "医療・投薬対応"))
         for k, l in [("trialstay", "お試し・短期入所ができる"), ("tempstay", "一時預かり・ショートステイ"), ("nurse", "看護師がいる"), ("privroom", "個室がある"), ("dogrun", "ドッグランがある")]:
             if use(k): need.append((k, l))
@@ -498,7 +503,7 @@ def generic_list(h, cat, hub):
     if cat in GROUPS:  # 動物病院と同じ形：見える2列ボタン（最大6）＋詳しい条件を小見出しでまとめる。見出しは分野に中立
         LAB = dict(need + more)
         gneed, gdet = GROUPS[cat]
-        need = [(k, LAB[k]) for k in gneed if k in LAB and use(k)]
+        need = [(k, LAB[k]) for k in gneed if k in LAB and (use(k) or k.startswith("stay_"))]
         mgroups = [(h, [(k, LAB[k]) for k in ks if k in LAB and use(k)]) for h, ks in gdet]
         if added: mgroups.append(("預け方・頼み方", added))
         mgroups = [g for g in mgroups if g[1]]
