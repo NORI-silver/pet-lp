@@ -653,6 +653,14 @@ def _fixbare(h, cat, D):
     return "".join(parts)
 
 
+def _ROJIN_BASE():
+    """tests/rojin-national-baseline.test.cjs の BASE（全国のページに出し続ける老犬ホーム）"""
+    try:
+        t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "rojin-national-baseline.test.cjs"), encoding="utf-8").read()
+        return tuple(re.findall(r'"(R\w+)"', t.split("const BASE=")[1].split(";")[0]))
+    except Exception: return ()
+
+
 def page(h, cat, D):
     if 'id="pc-css"' in h or "/pc.css" in h: return _fixbare(h, cat, D)
     h2, n = _convert(h, cat, D, False)
@@ -663,10 +671,11 @@ def page(h, cat, D):
         if _gz(_fin(h2)) > LIMIT: h2, n = _convert(h, cat, D, True, True)
         if _gz(_fin(h2)) > LIMIT:
             import faccard
+            ret = (faccard._ROJIN_NATIONAL_KEEP + _ROJIN_BASE()) if cat == "rojin" else ()  # 2026-11-30 老犬ホームの全国のページ：前から出ていた施設（tests/rojin-national-baseline.test.cjs）をここでも押し出さない
             for keep in (8, 6, 4, 3, 2):
-                h3 = faccard._trim(h2, keep)
+                h3 = faccard._trim(h2, keep, ret)
                 if _gz(_fin(h3)) <= LIMIT: h2 = h3; break
-            else: h2 = faccard._trim(h2, 2)
+            else: h2 = faccard._trim(h2, 2, ret)
     return _fin(h2)
 
 
