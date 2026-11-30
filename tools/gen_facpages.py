@@ -246,6 +246,18 @@ def render_hosp(ctx, x):
     if fee and len(fee) <= 22 and re.search(r"\d", fee):
         t2 = f"{nm}（{x.get('city', '')}）｜{fee if fee.startswith('夜間') else '夜間の' + fee}・{'・'.join(w for w in tparts if w != '料金')}｜ペットタクシー予約窓口"
         if len(t2) <= 68: title = t2
+    # [B] 11/30 Nori「CTRを倍にして」：題名の決まり文句（受付時間・休診日・行き方）より、答え（何時から何時まで）を前に。
+    # 名前の後ろの長い（…）は題名だけ外す（検索結果で名前だけで切れていた。h080 は表示140・2.8%）。
+    nm_t = re.sub(r"（[^）]*）$", "", nm) if len(nm) > 18 else nm
+    if "円" not in title.split("｜")[1]:
+        m = re.search(r"(\d{1,2}(?:時|:\d\d)(?:半|\d{1,2}分)?)\s*[〜～-]\s*((?:翌|翌日)?\d{1,2}(?:時|:\d\d)(?:半|\d{1,2}分)?)", hours or "")
+        if m:
+            rng = f"{m.group(1)}〜{m.group(2)}"
+            day = "24時間" if "24時間" in (hours or "") else ""
+            t3 = f"{nm_t}（{x.get('city', '')}）｜夜間{day or rng}受付・{'・'.join(w for w in tparts if w not in ('受付時間',))}｜ペットタクシー予約窓口"
+            if len(t3) <= 64: title = t3
+    elif nm_t != nm:
+        title = title.replace(nm, nm_t, 1)
     lead = f"{nm}は、{pf}{x.get('city', '')}の夜間・救急の動物病院です" + (f"。受付時間は「{hours.rstrip('。')}」です（{ck}時点の公式サイトの情報）。" if hours else f"（{ck}時点の公式サイトの情報）。")
     pts = [lead] + [_sent(nm, k, fact(x, k), ck) for k in ("休診日", "対象の動物", "来院前の連絡", "夜間の料金", "費用の目安") if fact(x, k)]
     pts = pts[:5]
