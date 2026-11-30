@@ -152,7 +152,7 @@ console.log('PASS: every company with site data gets a prefilled confirm page; n
 {
   const id='D01478c8', c=ctx.DISPLAY_COMPANIES.find(x=>x.id===id);
   const sameFields=ctx.pconfAuto_({name:c.name});
-  const before=[rows.length,mails.length], originalExamples=ctx.pconfExamples_;
+  const before=[rows.length,mails.length], originalExamples=ctx.pconfExamples_, openBefore=JSON.stringify(ctx.CONFIG.OPEN_PARTNERS);
   let calls=0;
   ctx.pconfExamples_=v=>{ if(v.shop||v.fare) calls++; return originalExamples(v); };
   const ir=ctx.pconfOf_(id);
@@ -199,7 +199,7 @@ console.log('PASS: every company with site data gets a prefilled confirm page; n
   rows.pop(); mails.pop();
 
   assert.deepEqual([rows.length,mails.length],before);
-  assert.ok(!Object.values(ctx.CONFIG.OPEN_PARTNERS).includes(id));
+  assert.equal(JSON.stringify(ctx.CONFIG.OPEN_PARTNERS),openBefore);   // 確認ページの送信では受付の状態は変わらない
   assert.ok(ctx.pconfOf_('De5faaf3').examples.length);
   ctx.pconfExamples_=originalExamples;
 }
