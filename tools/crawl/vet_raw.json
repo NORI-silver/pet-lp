@@ -1,60 +1,30 @@
 {
- "_note": "2026-11-30 動物病院の網羅 第6便",
+ "_note": "2026-11-30 動物病院の網羅 第7便（オープンデータ）",
  "search": [],
  "fetch": [
   {
-   "pref": "福岡県",
-   "url": "https://www.city.kitakyushu.lg.jp/contents/18500103.html",
-   "follow": "\\.pdf$",
-   "max": 10
-  },
-  {
-   "pref": "福岡県",
-   "url": "https://www.city.kitakyushu.lg.jp/files/001024087.pdf",
+   "pref": "東京都",
+   "url": "https://www.city.machida.tokyo.jp/shisei/opendata/shisetsu/doubutubyouin.files/inutourokubyouin.csv",
    "follow": "$^",
    "max": 1
   },
   {
-   "pref": "静岡県",
-   "url": "https://www.city.shizuoka.lg.jp/s3276/s001877.html",
-   "follow": "\\.pdf$",
-   "max": 10
-  },
-  {
-   "pref": "静岡県",
-   "url": "https://www.city.shizuoka.lg.jp/s3276/s001878.html",
-   "follow": "\\.pdf$",
-   "max": 10
-  },
-  {
-   "pref": "静岡県",
-   "url": "https://www.city.hamamatsu.shizuoka.jp/kurashi-tetsuzuki/pet/pet/index.html",
-   "follow": "(kyoken|inu|byoin|chusha|yobo)",
-   "max": 10
-  },
-  {
-   "pref": "宮城県",
-   "url": "https://www.city.sendai.jp/dobutsu/kurashi/shizen/petto/hogodobutsu/oshirase/yobo/index.html",
-   "follow": "(\\.pdf$|byoin|itaku)",
-   "max": 10
-  },
-  {
    "pref": "東京都",
-   "url": "https://www.city.itabashi.tokyo.jp/tetsuduki/pet/pet/1023002/1038445.html",
-   "follow": "\\.pdf$",
-   "max": 10
-  },
-  {
-   "pref": "東京都",
-   "url": "https://spec.api.metro.tokyo.lg.jp/spec/t132098d0000000113-5da454ef79609cc0e9a0c87853ad1d35-0?lang=en",
-   "follow": "(csv|json|download)",
-   "max": 10
+   "url": "https://opendata.city.machida.tokyo.jp/en_AU/dataset/groups/shisetsu_doubutubyouin",
+   "follow": "(\\.csv|resource/)",
+   "max": 8
   },
   {
    "pref": "石川県",
-   "url": "https://www4.city.kanazawa.lg.jp/material/files/group/57/R4_3.pdf",
-   "follow": "$^",
-   "max": 1
+   "url": "https://ckan.opendata.pref.ishikawa.lg.jp/en/dataset/170003_doubutsu_shinryoushisetsu/resource/7afdf9cd-3e25-4b48-97ec-9a236151f014",
+   "follow": "(\\.csv|\\.xlsx?|download)",
+   "max": 8
+  },
+  {
+   "pref": "静岡県",
+   "url": "https://www.city.shizuoka.lg.jp/s5436/s003926.html",
+   "follow": "(\\.csv|\\.xlsx?|\\.pdf)$",
+   "max": 8
   }
  ]
 }
