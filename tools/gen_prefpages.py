@@ -216,6 +216,23 @@ def render_pref(ctx, cat, pf, rows, city=None):
     stable_meta = search_meta.listing(cat["slug"], place)
     if stable_meta:
         title, desc = stable_meta
+        if city:
+            # 市区町村のページの説明文に、そこにある施設の名前を3つまで（2026-11-30 Nori「クリックが明らかに減ってる」：「ペットホテル」だけの検索で品川区・目黒区・千葉市のページが表示されてもクリック0。検索結果で中身が分かるように）
+            _nm = [re.sub(r"[（(].*$", "", (it.get("name") or "")).strip() for it in rs]
+            _nm = [x for i_, x in enumerate(_nm) if x and x not in _nm[:i_]]
+            _head, _sep, _rest = desc.partition("探す方へ。")
+            _parts = [x for x in _rest.split("。") if x]
+            for _k in (3, 2):
+                if len(_nm) < 2: break
+                _add = f"{'、'.join(_nm[:_k])}など。"
+                for _drop in (0, 1):
+                    _body = "。".join(_parts[:len(_parts) - _drop]) + ("。" if len(_parts) > _drop else "")
+                    _new = _head + _sep + _add + _body
+                    if _sep and len(_new) <= 160: break
+                else:
+                    continue
+                desc = _new
+                break
         if not city:
             # 県のページの説明文に、施設の多い市区町村を3つ（件数は出さない）。「◯◯市 ペット火葬」で来る人に、その町が入っているかが検索結果で分かる（2026-11-30 SEO 13時のまとめての直し）
             _cc = {}
