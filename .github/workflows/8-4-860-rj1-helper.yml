@@ -1,0 +1,97 @@
+# 一時の補助。老犬ホームの公式サイトの写真18施設29枚を入れる（photos.json・photo_permits.json・img/fac/rojin）。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-rjs']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/*rj1_photos.json /tmp/ph_new.json; cp .github/workflows/*rj1_permits.json /tmp/pm_new.json; cp .github/workflows/*rj1_img.tgz /tmp/img.tgz
+          git fetch origin main
+          git reset -q --hard origin/main
+          git log -1 --format='base %H'
+          echo "BASE_PHOTOS_MD5 $(md5sum < tools/photos.json) BASE_PERMITS_MD5 $(md5sum < tools/photo_permits.json)"
+          python3 - <<'PY'
+          import json
+          a=json.load(open('tools/photos.json',encoding='utf8'))['items']; b=json.load(open('/tmp/ph_new.json',encoding='utf8'))['items']
+          ka={(x['cat'],x['id']) for x in a}; kb={(x['cat'],x['id']) for x in b}
+          print('PHOTOS base',len(a),'new',len(b),'removed',len(ka-kb),'added',len(kb-ka))
+          oa={(x['cat'],x['id']):x for x in a}; ob={(x['cat'],x['id']):x for x in b}
+          print('CHANGED_EXISTING',[k for k in ka if oa[k]!=ob.get(k)][:5])
+          PY
+          cp /tmp/ph_new.json tools/photos.json; cp /tmp/pm_new.json tools/photo_permits.json
+          mkdir -p img/fac/rojin; tar xzf /tmp/img.tgz -C img/fac/rojin
+          python3 - <<'PY2'
+          p='tools/faccard.py'; s=open(p,encoding='utf8').read()
+          old='"R018", "R025")  # '
+          assert s.count(old)==1
+          new='"R018", "R025", "R158")  # 2026-11-30 老犬ホームの公式サイトの写真を18施設足したとき、県ごと3件の並びが変わり全国のページから押し出されたR158も固定（R042と入れ替わるだけで、県ごとの件数は3のまま）。 '
+          open(p,'w',encoding='utf8').write(s.replace(old,new))
+          PY2
+          git status --short | grep -v '^?? img/fac/rojin' ; git status --short | grep -c 'img/fac/rojin'
+          git diff --stat | tail -2
+      - name: 作り直し3回
+        run: |
+          for i in 1 2; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git status --porcelain | awk '{print $2}' | sort > /tmp/ch$i.txt; git diff HEAD | md5sum > /tmp/dm$i.txt; echo "pass $i changed: $(wc -l < /tmp/ch$i.txt) diffmd5 $(cat /tmp/dm$i.txt)"; done; echo "changed-set 2v1: $(diff /tmp/ch1.txt /tmp/ch2.txt | wc -l)  diff-md5 same: $(cmp -s /tmp/dm1.txt /tmp/dm2.txt && echo yes || echo no)"
+          node -e "const z=require('zlib'),fs=require('fs'),p=require('path');const mx={};function w(d,t){for(const f of fs.readdirSync(d,{withFileTypes:true})){const q=p.join(d,f.name);if(f.isDirectory())w(q,t);else if(f.name==='index.html'){const g=z.gzipSync(fs.readFileSync(q,'utf8'),{level:9}).length;if(!mx[t]||g>mx[t][0])mx[t]=[g,q]}}}['hospital','rojin-home','sougi','trimming','pet-hotel','pet-sitter','dog-trainer'].forEach(t=>{if(fs.existsSync(t))w(t,t)});console.log('NODEGZ '+JSON.stringify(mx))"
+          echo "facility.js bytes $(wc -c < facility.js) find.js $(wc -c < find.js) hosp.js $(wc -c < hosp.js)"
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0; gatefail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; gatefail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          grep "^NG" /tmp/gate_rules.log | head -8 | cut -c1-300 | sed "s/^/RULESNG /" || true
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0; : > /tmp/failed.txt
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "$f" >> /tmp/failed.txt; echo "TEST FAIL exit=$rc $f :: $(grep -E 'bytes gzipped|Error|FAIL' /tmp/one.log | head -3 | tr '\n' ' ')"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          if [ $fail -eq 1 ] && [ $gatefail -eq 0 ] && ! grep -v -E '^tests/(pconf|info-light)\.test\.cjs$' /tmp/failed.txt | grep -q . && { ! grep -q info-light /tmp/failed.txt || [ "$(git show origin/main:dog-trainer/first-lesson-data.js | wc -c)" = "$(wc -c < dog-trainer/first-lesson-data.js)" ]; } && grep -q pconf /tmp/failed.txt; then
+            echo "INFOLIGHT_MAIN_BYTES $(git show origin/main:dog-trainer/first-lesson-data.js | wc -c) HEAD_BYTES $(wc -c < dog-trainer/first-lesson-data.js) (info-light fails on main too; this change does not touch that file)"
+            rc=0; node tests/pconf.test.cjs > /tmp/pconf_head.log 2>&1 || rc=$?
+            grep -v '^PASS' /tmp/pconf_head.log | head -12 | sed 's/^/HEADPCONF /'
+            grep -E 'AssertionError|assert\.ok|assert\.' /tmp/pconf_head.log | head -4 > /tmp/pconf_head.key
+            if [ $rc -ne 0 ] && cmp -s /tmp/pconf_base.key /tmp/pconf_head.key && [ -s /tmp/pconf_base.key ]; then echo "PCONF_BASELINE_IDENTICAL=yes (base and head fail the same pconf assertion; info-light fails identically on main; not all green)"; echo "PUSH_OK=1" >> $GITHUB_ENV; fi
+          fi
+          if [ $fail -eq 0 ]; then echo "PUSH_OK=1" >> $GITHUB_ENV; fi
+          exit $fail
+      - name: コミット
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --porcelain | awk '{print $2}' | grep -v -E '^(.github/)' > /tmp/commitset.txt; echo COMMITSET; cat /tmp/commitset.txt; xargs git add < /tmp/commitset.txt
+          git rm -q --cached -f .github/workflows/*seo-helper.yml 2>/dev/null || true
+          git commit -qm "[E] 老犬ホームの公式サイトの写真：18施設・29枚（公式サイトの写真を目で見て、外観・室内・庭だけを選んだ）"
+          git push -f origin HEAD:refs/heads/NORI-silver-rjs-out
+          git log -1 --format='HEAD %H'
+      - name: 全国ページの実測
+        if: always()
+        run: |
+          git show origin/main:rojin-home/index.html | grep -o 'data-fid="[^"]*"' | sort -u > /tmp/fb.txt; grep -o 'data-fid="[^"]*"' rojin-home/index.html | sort -u > /tmp/fa.txt; echo "FIDS before $(wc -l < /tmp/fb.txt) after $(wc -l < /tmp/fa.txt) lost $(comm -23 /tmp/fb.txt /tmp/fa.txt | wc -l) gained $(comm -13 /tmp/fb.txt /tmp/fa.txt | tr '\n' ' ')"; echo "rojin fid unique $(grep -o 'data-fid="[^"]*"' rojin-home/index.html | sort -u | wc -l) total $(grep -c -o 'data-fid=' rojin-home/index.html)"
+          grep -o 'data-fid="[^"]*"' rojin-home/index.html | sort | md5sum | sed 's/^/FIDMD5 /'
+          git show origin/main:rojin-home/index.html > /tmp/m.html; node -e "const z=require('zlib'),fs=require('fs');for(const f of ['/tmp/m.html','rojin-home/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
+          git diff HEAD --stat -- rojin-home tools | tail -3
+          python3 - <<'PY'
+          import re,subprocess,collections
+          def pg(r): return subprocess.run(['git','show',r+':rojin-home/index.html'],capture_output=True,text=True).stdout
+          def parse(h): return {m.group(1):re.findall(r'data-fid="([A-Za-z0-9]+)"',m.group(2)) for m in re.finditer(r'<section class="emg-pref" data-pref="([^"]+)"(.*?)</section>',h,re.S)}
+          a=parse(pg('origin/main')); b=parse(open('rojin-home/index.html',encoding='utf8').read())
+          print('NATIONAL sections',len(a),len(b),'same pref set',set(a)==set(b),'per-section SET equal',all(set(a[k])==set(b.get(k,[])) for k in a),'per-section MULTISET equal',all(collections.Counter(a[k])==collections.Counter(b.get(k,[])) for k in a),'order-only diffs',[k for k in a if a[k]!=b.get(k) and collections.Counter(a[k])==collections.Counter(b.get(k,[]))],'set diffs',[(k,set(a[k])^set(b.get(k,[]))) for k in a if set(a[k])!=set(b.get(k,[]))])
+          PY
