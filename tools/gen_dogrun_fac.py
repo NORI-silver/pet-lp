@@ -98,6 +98,11 @@ def render(ctx, d):
     kname = {"公営": "公営のドッグラン", "民間": "お店・施設のドッグラン", "高速道路": "高速道路のSA・PAのドッグラン"}[k]
     tparts = [w for w, f in (("料金", "fee"), ("利用時間", "hours"), ("登録", "reg"), ("行き方", "access")) if d.get(f)]
     title = f"{nm}（{d.get('city', '')}）｜{'・'.join(tparts)}｜ペットタクシー予約窓口"
+    # [B] 11/30 Nori「CTRを倍にして」：料金が短く書けるときは「料金」の代わりに値を題名に（例：無料・登録・利用時間）
+    _fee = (d.get("fee") or "").split("。")[0]
+    if _fee and len(_fee) <= 10:
+        _t = f"{nm}（{d.get('city', '')}）｜{_fee}・{'・'.join(w for w in tparts if w != '料金')}｜ペットタクシー予約窓口"
+        if len(_t) <= 66: title = _t
     lead1 = f"{nm}は、{pf}{d.get('city', '')}にある{kname}です（{ck(d)}時点の公式ページの情報）。"
     pts = [lead1]
     if d.get("fee"): pts.append(f"{nm}の料金は「{d['fee']}」です。")
