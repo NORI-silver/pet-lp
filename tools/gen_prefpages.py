@@ -216,6 +216,21 @@ def render_pref(ctx, cat, pf, rows, city=None):
     stable_meta = search_meta.listing(cat["slug"], place)
     if stable_meta:
         title, desc = stable_meta
+        if not city:
+            # 県のページの説明文に、施設の多い市区町村を3つ（件数は出さない）。「◯◯市 ペット火葬」で来る人に、その町が入っているかが検索結果で分かる（2026-11-30 SEO 13時のまとめての直し）
+            _cc = {}
+            for it in rs:
+                c_ = city_of(pf, it)
+                if c_: _cc[c_] = _cc.get(c_, 0) + 1
+            _top = [c_ for c_, _ in sorted(_cc.items(), key=lambda kv: -kv[1])[:3]]
+            if len(_top) >= 2:
+                _head, _sep, _rest = desc.partition("探す方へ。")
+                _add = f"主な地域は{'・'.join(_top)}など。"
+                _new = _head + _sep + _add + _rest if _sep else desc + _add
+                if len(_new) > 160 and _sep:  # 長すぎるときは決まり文句の最後の1文を外す
+                    _parts = [x for x in _rest.split("。") if x]
+                    _new = _head + _sep + _add + "。".join(_parts[:-1]) + ("。" if len(_parts) > 1 else "")
+                if len(_new) <= 160: desc = _new
     if seo.get("title"): title = seo["title"]
     if seo.get("desc"): desc = seo["desc"]
     faq = cat["faq"](place, rs, n)
