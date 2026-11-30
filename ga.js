@@ -62,6 +62,41 @@
   var s = document.createElement("script"); s.async = true;
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + IDS[0];
   document.head.appendChild(s);
+  // リターゲティング広告のタグ（Nori 2026-11-30「リタゲできるタグ埋めておいて」「Metaとグーグル広告とヤフー広告」）。
+  // ID を入れた広告だけが動く（空なら何もしない）。運営者の端末・メールのリンクのページ（/go/）・URLに受付番号などが付いたページでは動かさない。
+  // お名前・連絡先・入力内容は送らない。ページの表示を遅くしないよう、読み込みが終わってから入れる。送り先は個人情報の取り扱いの「5.」に書いてある
+  var ADS = {
+    google: "",      // Google 広告のタグのID（AW-…）。GA4 と Google 広告をつなぐだけでもリタゲはできる
+    yahooSearch: "", // Yahoo!広告 検索広告のサイトリターゲティングのID（yahoo_sstag_id）
+    yahooDisplay: "",// Yahoo!広告 ディスプレイ広告のサイトリターゲティングのID（yahoo_retargeting_id）
+    meta: ""         // Meta のピクセルID（数字）
+  };
+  var adOk = !window.PET_STAFF && !/^\/go\//.test(location.pathname) && clean(location.href) === location.origin + location.pathname + location.search;
+  window.petAdLead = function(){}; // 問い合わせを送れたとき（index.html の generate_lead）に呼ぶ
+  if (adOk && (ADS.google || ADS.yahooSearch || ADS.yahooDisplay || ADS.meta)) {
+    var leads = [];
+    window.petAdLead = function(){ if (window.fbq) fbq("track", "Lead"); else leads.push(1); };
+    var loadAds = function(){
+      if (ADS.google) gtag("config", ADS.google, {page_location: opt.page_location});
+      if (ADS.yahooSearch || ADS.yahooDisplay) {
+        window.yjDataLayer = window.yjDataLayer || [];
+        window.ytag = function(){ yjDataLayer.push(arguments); };
+        ytag({type: "ycl_cookie"});
+        if (ADS.yahooSearch) ytag({type: "yss_retargeting", config: {yahoo_sstag_id: ADS.yahooSearch, yahoo_sstag_custom_params: {}}});
+        if (ADS.yahooDisplay) ytag({type: "yjad_retargeting", config: {yahoo_retargeting_id: ADS.yahooDisplay, yahoo_sstag_custom_params: {}}});
+        var y = document.createElement("script"); y.async = true; y.src = "https://s.yimg.jp/images/listing/tool/cv/ytag.js"; document.head.appendChild(y);
+      }
+      if (ADS.meta) {
+        var f = window.fbq = function(){ f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+        if (!window._fbq) window._fbq = f; f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
+        fbq("init", ADS.meta); fbq("track", "PageView");
+        while (leads.length) { leads.pop(); fbq("track", "Lead"); }
+        var m = document.createElement("script"); m.async = true; m.src = "https://connect.facebook.net/en_US/fbevents.js"; document.head.appendChild(m);
+      }
+    };
+    var later = function(){ (window.requestIdleCallback || function(fn){ setTimeout(fn, 1500); })(loadAds, {timeout: 4000}); };
+    if (document.readyState === "complete") later(); else addEventListener("load", later);
+  }
   // 情報ページ（病院・ドッグランなど）からペットタクシーのフォームへ進んだ回数（2026-11-08 Nori「1と2」）。
   // data-taxi-cta のボタン（tools/taxi_cta.py）と、フォームのないページにあるフォームへのリンクを数える。入力内容は送らない
   document.addEventListener("click", function(e){
