@@ -13,7 +13,7 @@
   var NEED = {night:["night"],sunhol:["sun","hol"],h24:["h24"],visit:["visit"],spec:["spec"]}
   var NEEDL = {night:"夜間・救急",sunhol:"日曜・祝日",h24:"24時間",visit:"往診",spec:"専門診療"}
   // 病院の種類は「そういう病院か」なので、書いていなければ合わない（要確認には入れない）
-  var STRICT = {l25:1,l35:1,l45:1,night:1,visit:1,catspec:1,exospec:1,h24:1,catroom:1,ct:1,spec:1}
+  var STRICT = {l25:1,l35:1,l45:1,night:1,visit:1,catspec:1,exospec:1,h24:1,catroom:1,ct:1,spec:1,refer:1,second:1}
   var FEAT = [["night","夜間・救急"],["h24","24時間"],["visit","往診"],["catspec","猫専門"],["exospec","うさぎ・鳥などの専門"],["large","大型犬の設備"],["sun","日曜診療"],["hol","祝日診療"],["late","19時以降も"],["park","駐車場あり"],["card","カード可"]]
   var on = {}, need = NEED[box.dataset.preset] ? box.dataset.preset : "", data = null, near = {}, shown = 30, places = [], cache = {}, pick = null, spots = [];
   if (box.dataset.preset && !NEED[box.dataset.preset]) on[box.dataset.preset] = 1;
@@ -23,7 +23,7 @@
   function has(r, k){
     if (k === "spec") return ["catspec","exospec","large"].some(function(x){ return r.y.indexOf(x) >= 0; }) || !!(r.d && r.d.length);
     if (k.slice(0, 2) === "d:") return !!(r.d && r.d.indexOf(k.slice(2)) >= 0);
-    if (k.slice(0, 2) === "y:") return (r.d || []).some(function(d){ return (SYM[k] || []).indexOf(d) >= 0; });
+    if (k.slice(0, 2) === "y:") return (r.d || []).concat(r.y).some(function(d){ return (SYM[k] || []).indexOf(d) >= 0; });
     return r.y.indexOf(k) >= 0;
   }
   // いま受付中か：受付時間（曜日で変わらない病院だけ t がある）と休診の文から。分からないときは null（要確認に回す）
