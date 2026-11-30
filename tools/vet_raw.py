@@ -15,7 +15,7 @@ def raw(url):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ja'})
     with urllib.request.urlopen(req, timeout=25) as r:
         b = r.read(8_000_000); ct = r.headers.get('Content-Type', ''); fin = r.geturl()
-    if 'pdf' in ct or b[:4] == b'%PDF':
+    if 'pdf' in ct or b[:4] == b'%PDF' or 'csv' in ct or fin.lower().endswith('.csv') or 'spreadsheet' in ct or 'excel' in ct or b[:2] == b'PK':
         return fin, b
     m = re.search(r'charset=([\w-]+)', ct) or re.search(rb'charset=["\']?([\w-]+)', b[:3000])
     enc = (m.group(1).decode() if isinstance(m.group(1), bytes) else m.group(1)) if m else 'utf-8'
@@ -47,7 +47,8 @@ def main(out):
                 idx['pages'].append({'pref': it['pref'], 'url': url, 'err': str(e)[:120]}); continue
             h = hashlib.sha1(url.encode()).hexdigest()[:12]
             if isinstance(t, bytes):
-                open(f'{out}/raw/{h}.pdf', 'wb').write(t); fn = f'raw/{h}.pdf'; t = ''
+                ext = 'pdf' if t[:4] == b'%PDF' else ('xlsx' if t[:2] == b'PK' else 'csv')
+                open(f'{out}/raw/{h}.{ext}', 'wb').write(t); fn = f'raw/{h}.{ext}'; t = ''
             else:
                 open(f'{out}/raw/{h}.html', 'w').write(t); fn = f'raw/{h}.html'
             idx['pages'].append({'pref': it['pref'], 'url': url, 'final': fin, 'file': fn, 'len': len(t)})

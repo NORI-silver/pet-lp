@@ -1,5 +1,5 @@
 {
- "_note": "2026-11-30 動物病院の網羅 第7便（オープンデータ）",
+ "_note": "2026-11-30 動物病院の網羅 第8便",
  "search": [],
  "fetch": [
   {
@@ -9,22 +9,118 @@
    "max": 1
   },
   {
-   "pref": "東京都",
-   "url": "https://opendata.city.machida.tokyo.jp/en_AU/dataset/groups/shisetsu_doubutubyouin",
-   "follow": "(\\.csv|resource/)",
-   "max": 8
-  },
-  {
-   "pref": "石川県",
-   "url": "https://ckan.opendata.pref.ishikawa.lg.jp/en/dataset/170003_doubutsu_shinryoushisetsu/resource/7afdf9cd-3e25-4b48-97ec-9a236151f014",
-   "follow": "(\\.csv|\\.xlsx?|download)",
-   "max": 8
-  },
-  {
    "pref": "静岡県",
-   "url": "https://www.city.shizuoka.lg.jp/s5436/s003926.html",
-   "follow": "(\\.csv|\\.xlsx?|\\.pdf)$",
-   "max": 8
+   "url": "https://odcs.bodik.jp/221007",
+   "follow": "(dataset|resource|\\.csv|\\.xlsx?)",
+   "max": 12
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://www.city.chiba.jp/hokenfukushi/iryoeisei/seikatsueisei/dobutsuhogo/touroku.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://www.city.chiba.jp/hokenfukushi/kenkou/seikatsueisei/dobutsuhogo/touroku.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://www.city.ichikawa.lg.jp/common/env03/file/0000422047.pdf",
+   "follow": "$^",
+   "max": 1
+  },
+  {
+   "pref": "東京都",
+   "url": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "大阪府",
+   "url": "https://www.city.minoh.lg.jp/animal/inu_folder/kyoukennbyou_r6.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "富山県",
+   "url": "https://www.city.imizu.toyama.jp/appupload/EDIT/101/101659.pdf",
+   "follow": "$^",
+   "max": 1
+  },
+  {
+   "pref": "新潟県",
+   "url": "https://www.city.sanjo.niigata.jp/material/files/group/14/06shiteijyuuishi.pdf",
+   "follow": "$^",
+   "max": 1
+  },
+  {
+   "pref": "新潟県",
+   "url": "https://www.pref.niigata.lg.jp/sec/seikatueisei/1192465866570.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "新潟県",
+   "url": "https://www.pref.niigata.lg.jp/sec/shibata_kenkou/1239134482716.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "岡山県",
+   "url": "https://www.city.okayama.jp/kurashi/0000016428.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "岡山県",
+   "url": "https://www.city.okayama.jp/kurashi/0000025371.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "岡山県",
+   "url": "https://www.city.okayama.jp/kurashi/0000016425.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://www.city.sagamihara.kanagawa.jp/kosodate/kenko/1026628/pet/1007490/index.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://www.city.sagamihara.kanagawa.jp/kosodate/kenko/1026628/pet/1007489.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://www.pref.kanagawa.jp/documents/22843/sagamihara03.pdf",
+   "follow": "$^",
+   "max": 1
+  },
+  {
+   "pref": "京都府",
+   "url": "https://www.city.kyoto.lg.jp/hokenfukushi/cmsfiles/contents/0000348/348212/R8_leafA3.pdf",
+   "follow": "$^",
+   "max": 1
+  },
+  {
+   "pref": "埼玉県",
+   "url": "https://www.city.saitama.lg.jp/008/004/003/006/001/p006125.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://www.city.yokohama.lg.jp/izumi/kurashi/sumai_kurashi/pet_dobutsu/dog.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
   }
  ]
 }
