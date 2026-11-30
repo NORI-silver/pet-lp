@@ -13,6 +13,6 @@ for (const t of lst) {
   }
 }
 const html = fs.readFileSync('dog-trainer/tokyo/index.html', 'utf8');
-assert.ok(/一覧に掲載（2026-11-27確認。一覧に載っているだけで、資格や認定の確認ではありません）/.test(html), '東京のページに日付つきの文がない');
+assert.ok(/一覧に掲載（2026-11-27確認。一覧に載っているだけで、資格や認定の確認では(ありません|ない)）/.test(html), '東京のページに日付つきの文がない');
 assert.ok(!/協会所属|認定済み|会員確認済み/.test(html), '会員・認定と読める言い方がある');
 console.log('trainer-assoc-listed ok', lst.length);

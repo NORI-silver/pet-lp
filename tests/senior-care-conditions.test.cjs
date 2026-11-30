@@ -38,7 +38,7 @@ for (const shard of [false,true]) {
   assert.match(kennels,/予約の条件：会員未登録の方は、見学カウンセリングと預かりサービスの予約に制限あり/);
   assert.notEqual(judge(item(kennels),['owner_live_dog'],[],''),0);
   const animal = card('saitama','R007',shard);
-  assert.match(animal,/施設スタッフの確認用で、飼い主向けの映像公開はありません/);
+  assert.match(animal,/施設スタッフの確認用で、飼い主向けの映像公開(はありません|なし)/);
   assert.equal(judge(item(animal),['owner_live_dog'],[],''),2);
   const lavie = card('ibaraki','R088',shard);
   assert.equal(judge(item(lavie),['owner_live_dog'],[],''),1,
