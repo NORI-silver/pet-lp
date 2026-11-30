@@ -1,0 +1,44 @@
+# 一時の補助。tools/photo_harvest.py の修正とテスト（サイトのデータは動かさない）。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-hvf']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/*hvf_code.tgz /tmp/code.tgz
+          git fetch origin main
+          git reset -q --hard origin/main
+          git log -1 --format='base %H'
+          tar xzf /tmp/code.tgz
+          git status --short
+          git diff --stat | tail -3
+      - name: テスト
+        run: |
+          node tests/photo-harvest.test.cjs
+          tf=0; tn=0; : > /tmp/failed.txt
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; timeout 120 node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "$f" >> /tmp/failed.txt; echo "TEST FAIL exit=$rc $f"; fi; done
+          echo "TESTS files=$tn failed=$tf"; cat /tmp/failed.txt
+          [ $tf -eq 0 ] && echo "PUSH_OK=1" >> $GITHUB_ENV || true
+          [ $tf -eq 0 ]
+      - name: コミット
+        if: env.PUSH_OK == '1'
+        run: |
+          git add tools/photo_harvest.py tests/photo-harvest.test.cjs
+          git commit -qm "[E] photo_harvest: RLock・壊れたURLの回避・All rights reservedだけは禁止としない・失敗の行・photos.jsonの形のテスト"
+          git push -f origin HEAD:refs/heads/NORI-silver-hvf-out
+          git log -1 --format='HEAD %H'; git diff HEAD~1 --stat | tail -3
