@@ -98,8 +98,12 @@ def _host(u):
 
 
 def clip(s, n=MAXLEN):
+    """長い文は文の切れ目（。／）までにする。途中で「…」にしない（Nori 2026-11-30「カードの中の文章途中で切れてますけど」）。切れ目がなければ ""（その行は使わない）。"""
     s = s.strip(" 　・●◆■□◎○※")
-    return s if len(s) <= n else s[: n - 1].rstrip("、。・ ") + "…"
+    if len(s) <= n:
+        return s
+    cut = max(s.rfind("。", 0, n), s.rfind("／", 0, n))
+    return s[: cut + 1].rstrip("／") if cut >= 8 else ""
 
 
 SEO = re.compile(r"[|｜]|導入準備|カルテ|Google|google|グーグル|Gmail|Instagram|インスタ|LINE|Twitter|Facebook|SNS|お探しなら|おすすめ|オススメ|口コミ|ランキング|診療|獣医師による|全国\d")
@@ -227,7 +231,11 @@ def facts_from(cat, pages):
                     if not hit:
                         continue
                 hit = [re.sub(r"^(?:お支払い方法|お支払方法|支払方法|お支払い|定休日|駐車場)\s*[:：]\s*", "", h) if k in ("お支払い", "定休日", "駐車場") else h for h in hit]
-                found[k] = ("／".join(clip(h) for h in hit), src, None)
+                hit = [clip(h) for h in hit]
+                hit = [h for h in hit if h]
+                if not hit:
+                    continue
+                found[k] = ("／".join(hit), src, None)
     return found
 
 

@@ -652,7 +652,7 @@ CSS = """<style id="fccss">
 .fc-name{margin:0}.fc-name>a{font-size:1.02rem;line-height:1.45;color:var(--ink,#2b2622);text-decoration:none;display:block}.fc-name>a b{font-weight:800}
 .fc-catch{display:inline-block;align-self:flex-start;font-size:.76rem;font-weight:700;color:#a8410b;background:#fff1e6;border-radius:999px;padding:2px 9px;margin:6px 0 0!important;line-height:1.5}
 .fc-line,.fc-price{display:flex;gap:6px;align-items:flex-start;font-size:.86rem;line-height:1.55;color:var(--ink-2,#5a524b);margin:4px 0 0!important}
-.fc-line>span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
+.fc-line>span{display:block;min-width:0;overflow-wrap:anywhere}
 .fc-price{font-weight:800;color:var(--ink,#2b2622);font-size:.92rem}
 .fc-i{flex:0 0 auto;width:16px;height:16px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--o,#e8590c)}
 .fc-k{font-size:.72rem;font-weight:700;color:var(--ink-3,#6b625b);background:#f4f1ee;border-radius:6px;padding:1px 6px;margin-right:6px}
@@ -832,7 +832,9 @@ def _one(h, conf, fbn):
     h2 = "".join(out)
     if "emg-item emg-co fc" not in h2: return h
     h2 = rows(h2)
-    if 'id="fccss"' not in h2:
+    if 'id="fccss"' in h2:  # 前に入れた古い CSS は今の CSS に置きかえる（2026-11-30 行の1行どめをやめた分が残らないように）
+        h2 = re.sub(r'<style id="fccss">.*?</style>', lambda m: CSS, h2, count=1, flags=re.S)
+    else:
         h2 = h2.replace("</head>", CSS + "\n</head>", 1)
         h2 = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + sprite_for(h2), h2, count=1)
     if "data-fp" not in h2 and "data-hf" not in h2:  # 動物病院は /hosp.js のさがす欄（tools/hosp_find.py）

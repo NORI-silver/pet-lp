@@ -81,9 +81,9 @@ def page(ctx):
         rows.append(f'<article class="pd-card" {attrs}><h2>{e(d["name"])}</h2><dl>'
                     +line("料金の例",main_price,"yen")
                     +line("来てくれる地域",raw.get("area") if raw.get("area") not in (None, "", "記載なし") else "出張範囲は依頼前に相談","pin")
-                    +line("追加の費用",_ex1[:60],"bag")
+                    +line("追加の費用",_ex1,"bag")
                     +line("さがし方",d["methods"],"cam")
-                    +line("キャンセル料",cancel[:70],"repeat")
+                    +line("キャンセル料",cancel,"repeat")
                     + '</dl>'+more+f'<a class="pd-official" href="{e(raw["url"])}" rel="noopener">公式サイトを開く</a></article>')
         n_ops += 1
         if "z" in d["flags"].split(): n_nat += 1

@@ -86,6 +86,7 @@ REASONS = {
     "contact": "公式サイトも問い合わせ先もない施設を載せている（Nori 11/22「サイト開けなくて問い合わせないところは掲載しない」。データから外すか、公式サイト・獣医師会の一覧の電話（tel・tel_src）を入れる）",
     "owner": "施設の一覧のさがす欄に「よく使用される項目」がない（Nori 11/17「自分の子にあてはまるものを探してる」→ 2026-11-26 本人の指示で「よく使用される項目」に改名。tools/ownerfit.py）",
     "card": "タクシー以外の施設のカードが共通のカード（tools/cardskin.py の形）になっていない", "wall": f"図・表・箇条書きのない文が{WALL_MAX}字を超えて続く",
+    "cardcut": "カードの行の文が途中で切れている（「…」で終わる・行数を決めて隠す。Nori 11/30「カードの中の文章途中で切れてますけど」「全部直して」。画面では node tools/cardcut_check.cjs）",
     "placebox": "「どこで」が県と市区町村の2ボックスになっていない（生成された /place.js に pp-pref / pp-city がない。tools/place.js）",
 }
 BLOCK_BREAK = {"h2", "h3", "h4", "ul", "ol", "table", "figure", "img", "svg", "picture", "details", "dl", "blockquote", "form", "select", "button"}
@@ -222,6 +223,11 @@ def check_page(root, path):
     # 分野の入口にはキービジュアル（tools/keyvisual.py、Nori 2026-11-16「各カテゴリでキービジュアルいれて」）
     if "</footer>" in raw and 'href="/about/"' not in raw: found.append(("trust", "ページの下に運営者と掲載の基準への表示がない（portal.py の TRUST）"))
     if len(parts) == 1 and parts[0] in FAC_CATS and "data-kv" not in raw: found.append(("kv", "キービジュアルがない（keyvisual.py の KV に分野を足す）"))
+    # カードの行は最後まで出す（Nori 2026-11-30）。文字で切った「…」と、カードの行の line-clamp を止める
+    if parts and parts[0] in FAC_CATS:
+        cut = re.findall(r'class="(?:ux-c-l[^"]*|fc-line[^"]*|pd-row[^"]*|pc-r[^"]*)"[^>]*>(?:(?!</p>|</div>).){0,400}?…</(?:span|dd|b|p)>', raw)
+        if cut: found.append(("cardcut", f"{len(cut)}行（「…」で終わる）"))
+        if re.search(r'(?:ux-c-l|fc-line|pc-r)[^{}]{0,40}\{[^}]*line-clamp:\s*[1-9]', raw): found.append(("cardcut", "カードの行に line-clamp"))
     if p.walls and "terms" not in parts: found.append(("wall", f"{max(p.walls)}字"))  # 規約は条文なので除く
     return found
 

@@ -52,7 +52,7 @@ CSS = ('<style id="cs-css">'
        '.cs .fc-catch{margin:4px 0 2px!important}'
        '.cs .cs-l.cs-p{font-weight:800;color:#2b2622}'
        '.cs .cs-l>span{min-width:0}'
-       '.fc.cs .ux-c-l>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
+       '.fc.cs .ux-c-l>span{display:block;overflow-wrap:anywhere}'  # 行は最後まで出す（Nori 2026-11-30「カードの中の文章途中で切れてますけど」。tools/cardcut_check.cjs が止める）
        '.fc.cs .dr-tags{margin:8px 0 0!important}'
        '.fc.cs .ux-c-a{margin-top:auto;padding-top:10px}'
        '.fc.cs .fc-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin:8px 0 0;padding:0}'
@@ -277,7 +277,8 @@ def cafe_hub(h):
 
 
 def page(h):
-    if 'id="cs-css"' in h: return h
+    if 'id="cs-css"' in h:  # 前に入れた古い CSS は今の CSS に置きかえる（2026-11-30 行の2行どめをやめた分が古いページに残らないように）
+        return re.sub(r'<style id="cs-css">.*?</style>', lambda m: CSS, h, count=1, flags=re.S)
     out, pos, n = [], 0, 0
     for m in re.finditer(r'<div class="(emg-item yd-card|emg-item emg-co|emg-item emg-co fc[^"]*)"( [^>]*)?>', h):
         if m.start() < pos: continue
