@@ -2,6 +2,7 @@
 // 照合データは本物の /rv/<n>.json、地図サービスは偽の返事（外には何も送らない）
 const fs = require("fs"), vm = require("vm"), assert = require("assert"), path = require("path");
 const ROOT = path.join(__dirname, "..");
+const noG = t => JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(t)).map(([k, v]) => { const { g, ...r } = v || {}; return [k, v && typeof v === "object" ? r : v]; }))); // 取りこんだ場所のID（g）は外して、検索の流れを試す
 const src = fs.readFileSync(path.join(ROOT, "booking/Code.gs"), "utf8");
 const ctx = vm.createContext({ console, Date, JSON, Math, Number, String, Object, Array, isFinite });
 vm.runInContext(src, ctx);
@@ -17,7 +18,7 @@ function reset(p) {
   ctx.UrlFetchApp = { fetch: (url) => {
     calls.push(url); let code = 200, body;
     const m = url.match(/\/rv\/(\d+)\.json$/);
-    if (m) body = fs.readFileSync(path.join(ROOT, "rv", m[1] + ".json"), "utf8");
+    if (m) body = noG(fs.readFileSync(path.join(ROOT, "rv", m[1] + ".json"), "utf8"));
     else if (url.includes("searchText")) body = JSON.stringify({ places: [place] });
     else if (url.includes("/places/")) body = JSON.stringify(Object.assign({ rating: 4.2, userRatingCount: 9, reviews: [{ rating: 4, text: { text: "合成データ" }, authorAttribution: {} }] }, place));
     else throw new Error("unexpected " + url);
