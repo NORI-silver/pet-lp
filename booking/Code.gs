@@ -4876,9 +4876,12 @@ var FAC_GENERIC = {
   sitter: /ペットシッター|シッター|ペット|出張|訪問/g,
   dogrun: /ドッグラン/g
 };
+// 書き方のゆれ（Mac のログ 2026-11-30：附／付、靈／霊、・と．の有無）
+var FAC_VARIANT = {'附':'付', '靈':'霊', '舘':'館', '﨑':'崎', '嶋':'島', '澤':'沢', '邊':'辺', '邉':'辺', '髙':'高', 'ヶ':'ケ', 'ヵ':'カ'};
+function facVar_(x) { return String(x).replace(/[附靈舘﨑嶋澤邊邉髙ヶヵ]/g, function(c) { return FAC_VARIANT[c]; }).replace(/[・･．.]/g, ''); }
 function facKata_(x) { return String(x).replace(/[ぁ-ゖ]/g, function(c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }); }
 function facNameKeys_(x, k) { // 名前の比べ方：そのまま／かっこの中・店や営業所の終わり・会社の種類・句読点を外し、ひらがなをカタカナにそろえたもの／分野のよくある言葉も外した芯
-  var a = facName_(x || '').replace(/[。、．，!！?？]/g, ''), b = String(x || '').normalize('NFKC').replace(/[（(【\[][^）)】\]]*[）)】\]]/g, '').replace(/[|｜/].*$/, '');
+  var a = facName_(x || '').replace(/[。、．，!！?？]/g, ''), b = facVar_(String(x || '').normalize('NFKC')).replace(/[（(【\[][^）)】\]]*[）)】\]]/g, '').replace(/[|｜/].*$/, '');
   b = facKata_(facName_(b).replace(/[。、．，!！?？]/g, '').replace(/(本店|支店|営業所|店)$/, ''));
   var out = [a, b];
   if (k && FAC_GENERIC[k]) { var c = b.replace(FAC_GENERIC[k], ''); if (c.length >= 3) out.push(c); }
@@ -4905,12 +4908,15 @@ function facNameOk_(r, disp, loose) {
 // 名前を空白・かっこ・「｜」で区切った言葉の組で比べる：こちらの言葉（分野のよくある言葉だけのものは除く）が2つ以上あり、全部が地図の名前にある
 // （「北陸ペット葬儀社 魚津営業所」と「ペット火葬 魚津営業所【北陸ペット葬儀社】」）
 function facToks_(x, k) {
-  return String(x || '').normalize('NFKC').split(/[\s　（）()【】\[\]「」『』|｜/・,、]+/).map(function(t) { return facKata_(facName_(t)); })
+  return facVar_(String(x || '').normalize('NFKC')).split(/[\s　（）()【】\[\]「」『』|｜/・,、]+/).map(function(t) { return facKata_(facName_(t)); })
     .filter(function(t) { return t.length >= 2 && (!k || !FAC_GENERIC[k] || t.replace(FAC_GENERIC[k], '').length >= 2); });
 }
 function facTokOk_(w, disp, k) {
   var a = facToks_(w, k), b = facToks_(disp, k);
-  return a.length >= 2 && a.every(function(t) { return b.indexOf(t) >= 0; });
+  if (a.length >= 2 && a.every(function(t) { return b.indexOf(t) >= 0; })) return true;
+  // 言葉の順がちがう・空白のある／ないがちがう（「やすらぎの森 ペット霊園むなかた」）：片方の言葉が2つ以上あり、全部がもう片方の名前の中にある
+  var join = function(l) { return l.join(''); }, ja = join(facToks_(w, '')), jb = join(facToks_(disp, ''));
+  return (a.length >= 2 && a.every(function(t) { return jb.indexOf(t) >= 0; })) || (b.length >= 2 && b.every(function(t) { return ja.indexOf(t) >= 0; }));
 }
 // 住所：番地まで分かるときは、地図の住所が番地までふくむこと（1327-2 に対する 1327-20・11327-2 は別の住所）。分からないときは都道府県と市区町村
 function facAddrOk_(r, addr) {
@@ -4924,6 +4930,10 @@ function facAddrOk_(r, addr) {
       if (!/\d/.test(before) && !/^\d/.test(after)) return true; // 地図の方が号まで細かい（4-23 に対する 4-23-1）のはよい。名前も合うときだけなので別の施設にはならない
       from = at + 1;
     }
+    // 空白のある／ないのちがい（「字」のあとの空白など）：数字と数字のあいだの区切りだけ残して、もう一度
+    var sq = function(v) { return v.replace(/\|(?!\d)|(?<!\d)\|/g, ''); };
+    if (sq(want) !== want || sq(got) !== got) { var g2 = sq(got), w2 = sq(want), i2 = g2.indexOf(w2);
+      while (i2 >= 0) { if (!/\d/.test(g2.charAt(i2 - 1)) && !/^\d/.test(g2.slice(i2 + w2.length))) return true; i2 = g2.indexOf(w2, i2 + 1); } }
     // 地図の住所が「◯丁目」で終わり番地がないとき（城東動物霊園：春江町４丁目、2026-11-29）は、都道府県・市区町村・丁目までが合えば 'chome'（弱い一致）。
     // facPick_ は名前も合う候補が1件だけのときだけ選ぶ
     if (/\d+丁目$/.test(String(addr).normalize('NFKC').trim())) {
@@ -4962,6 +4972,9 @@ function facReason_(r, places) {
       var me = facNameKeys_(r.n, r.k)[1] || facName_(r.n), sc = ok.map(function(x) { var d = facNameKeys_(nm(x), r.k)[1] || facName_(nm(x)); return facLcs_(me, d) / Math.max(me.length, d.length); });
       var top = Math.max.apply(null, sc), at = sc.indexOf(top);
       if (sc.filter(function(v) { return v === top; }).length === 1) return {pid:ok[at].id, code:r.a ? 'ok_chome' : 'ok_city'};
+      // 名前も住所も同じものが重なって登録されている（「VIP」と「ＶＩＰ」など）：同じ施設なので最初の1つ
+      var nk = function(x) { return facNameKeys_(nm(x), r.k)[1] || facName_(nm(x)); };
+      if (!/丁目$/.test(String(ok[0].formattedAddress || '').normalize('NFKC').trim()) && ok.every(function(x) { return nk(x) === nk(ok[0]); })) return {pid:ok[0].id, code:r.a ? 'ok_chome' : 'ok_city'};
     }
     return {pid:null, code:'multi'}; // 番地が分からない・地図が丁目まで：名前も合う候補が1件だけのときだけ
   }
@@ -4998,7 +5011,7 @@ function facPlaceId_(id, t, apiKey, props) { // 覚えている場所のID（デ
 // 上限に来たら止まり、次の月の1日から続きをする。全部終わったらトリガーを消す。
 // 始め方：Apps Script で facAuditStart を1回実行（10分ごとに facAuditTick が動く）。結果：/exec?kind=fac_audit（件数）、&rows=1&from=0（id・結果・場所ID）
 var FAC_AUDIT_SHEET = '口コミの照合';
-var FAC_RULE = 'r4'; // 照合のルールを変えたら上げる：合わなかった施設（ok 以外）だけ、もう一度さがす
+var FAC_RULE = 'r5'; // 照合のルールを変えたら上げる：合わなかった施設（ok 以外）だけ、もう一度さがす
 var FAC_AUDIT_ORDER = ['sougi', 'trainer', 'sitter', 'trim', 'hotel', 'hospital', 'dogrun']; // 力を入れる順（AGENTS.md：葬儀 → しつけ → 老犬ホーム → シッター → トリミング）
 function facAuditStart() {
   ensureSheet_(SpreadsheetApp.getActive(), FAC_AUDIT_SHEET, ['施設のID', '分野', '結果', '場所のID', '照合データの署名', '日時', 'ルール']);
