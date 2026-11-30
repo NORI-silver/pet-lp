@@ -14,7 +14,7 @@ insurance=h[h.index('id="pro-insurance"'):h.index('data-go-detective')]
 assert all(x in insurance for x in ('証券番号','先に依頼してからの適用はできません','2027年3月31日','4月1日以降','5日間','3日間の捜索・出張'))
 rows=M.detectives()
 assert len(rows)==31 and sum('eta' in d['flags'].split() for d in rows)==3
-assert 'id="pd-eta"' in ph and ph.count('現地入りの出典')==3
+assert 'id="pd-eta"' in ph and ph.count('現地入りの出典')==0 and sum(bool((d.get('comparison') or {}).get('src')) for d in rows)>=3
 assert '/jichitai/maigo/#pro-insurance' in ph
 assert ph.count('<option value=') >= 47
 assert 'データ送信' not in ph

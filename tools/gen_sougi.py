@@ -34,7 +34,7 @@ def _card(e, c):
         lines += f'<small><b class="sg-k">お骨</b>{e(c["bone"])}</small>'
     tag = f'<span class="sg-tag sg-{e(c.get("k", "unk"))}">{e(KIND.get(c.get("k"), ""))}</span>' if c.get("k") else ""
     return (f'<div class="emg-item emg-co"><a href="{e(c["u"])}" target="_blank" rel="noopener"><b>{e(c["city"])}：{e(c["t"])}</b></a>'
-            f'{tag}{lines}<small class="sg-src">{e(c["city"])}の公式ページ（{e(J["checked"])}に確認）</small></div>')
+            f'{tag}{lines}</div>')  # 出典・確認日はデータにだけ（Nori 2026-11-30「表には出さないで」）
 
 
 def _fcard(e, f):
@@ -50,6 +50,7 @@ def _fcard(e, f):
     rows, rest = "", []
     for x in f.get("more", []):
         k = x["k"]
+        if k.endswith("出典") or str(x.get("v", "")).startswith("http"): continue  # 出典はデータにだけ持ち、カードには出さない（Nori 2026-11-30）
         if re.search(r"来てくれる|対応エリア|訪問エリア|お迎えの地域|出張エリア", k): lab = "来てくれる地域"
         elif re.fullmatch(r"受付(時間)?|受付・(営業|休み)|営業(時間)?|いつ", k):
             if f.get("reception"): continue  # 受付時間（reception）があればそちらを出す
@@ -59,7 +60,7 @@ def _fcard(e, f):
         rows += f'<small><b class="sg-k">{lab}</b>{e(x["v"])}</small>'
     if rest and f["id"] not in gen_sougi_fac.IDS:
         more = ('<dl class="sg-more">' + "".join(f'<dt>{e(x["k"])}</dt><dd>{e(x["v"])}</dd>' for x in rest)
-                + f'</dl><small class="sg-src">{e(f.get("checked", ""))}時点の公式サイト</small>')
+                + '</dl>')
     review = RL.link("sougi", f)
     if not review:
         review = __import__("gmap_reviews").box(e, f.get("id"))  # 名前と住所で照らし合わせる（tools/gmap_reviews.py）

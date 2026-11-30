@@ -21,7 +21,7 @@ test('oppotoは公式サイトの記載だけを出し、送迎・しつけの�
   const card = page.slice(from, page.indexOf('タクシー料金', from));
   const txt = card.replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(txt, /10km|月曜|しつけ|無料送迎/);
-  assert.match(txt, /1泊¥5,500〜/);
+  assert.match(txt, /1泊5,500円〜/);  // ¥ は「円」にそろえる（書き方の決まり 2026-11-30）
   assert.doesNotMatch(txt, /送迎\s*未確認/); // 書いていない項目は行ごと出さない（Nori 2026-11-29）
 });
 test('青森のわんぷろは公式サイトの1件にだけ施設写真を掲載する', () => {
