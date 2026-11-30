@@ -1,12 +1,12 @@
 {
- "_note": "2026-12-01 動物病院の網羅 第13便（東京都獣医師会の動物病院検索）",
+ "_note": "2026-12-01 動物病院の網羅 第14便（東京都獣医師会・続き）",
  "search": [],
  "fetch": [
   {
    "pref": "東京都",
    "url": "https://tvma.or.jp/clinic/",
-   "follow": "tvma\\.or\\.jp/clinic/(page/\\d+/|(?!feed)[^/?#]+/)$",
-   "max": 760
+   "follow": "^https://tvma\\.or\\.jp/clinic/(page/\\d+/|(?!feed)[^/?#=]+/)$",
+   "max": 800
   }
  ]
 }
