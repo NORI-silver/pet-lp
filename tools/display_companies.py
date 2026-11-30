@@ -524,6 +524,7 @@ PROVIDER = {
 # マスター（事業者マスター master.json）にまだない会社で、提携の申し込みから受付を始めた会社。作り直しでも消えないように、ここから足す。
 MANUAL = [
     {"id": "D26c69f3", "name": "アニタク アニマルタクシー広島", "pref": "広島県", "areas": ["広島"], "area_text": "広島市西区横川町から全国へ", "shop": [34.41, 132.45], "fare": {"base": [3000, 0], "tiers": [[1, None, 200]], "tax": "税込", "src": "https://s26n3.crayonsite.net/p/2/", "pick": {"places": [["広島市", 0]], "per": 100}, "back": {}, "wait": {"free": 0, "unit": 10, "yen": 250}, "night": {"from": 22, "to": 8, "rate": 0.2, "by": "driven"}}, "pay": "現金・カード・QRコード決済・電子マネー・振込", "url": "https://s26n3.crayonsite.net/", "long": True, "hours": "0-24", "flex": False, "closed": [], "lead_days": 0, "cut": None, "animals": {"all": True, "only": False, "ok": [], "no": []}, "car_type": "軽バン", "limits": ["同乗は2人まで", "大型犬2頭まで"], "points": ["当日予約可", "24時間受付", "カード払い可"]},  # アニタク（P068）2026-11-29 申し込み
+    {"id": "Dd2aef92", "name": "ゆららペットタクシー", "pref": "千葉県", "areas": ["千葉"], "area_text": "千葉市を中心に", "shop": [35.61, 140.12], "fare": None, "pay": "", "url": "https://yurara-pet-taxi.com/", "hours": "", "flex": False, "closed": [], "lead_days": None, "cut": None, "animals": {"all": False, "only": False, "ok": [], "no": []}, "points": []},  # ゆらら（P070）2026-11-27「ぜひ登録」。申し込みの答えは待たずに受付（Nori 2026-11-29 の決まり）。料金は答えが来たら入れる
 ]
 
 def apply_provider(row):
