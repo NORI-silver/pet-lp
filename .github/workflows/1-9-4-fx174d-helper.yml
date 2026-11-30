@@ -1,0 +1,125 @@
+# 一時の補助。終了したホテル（PH-HT174）をペットホテルの件数などから外す。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-fx174d']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset -q --hard origin/main
+          git log -1 --format='base %H'
+          python3 - . <<'PY'
+          import json, re, sys
+          root = sys.argv[1] if len(sys.argv) > 1 else '.'
+          def rd(p): return open(f'{root}/{p}', encoding='utf8').read()
+          def wr(p, s): open(f'{root}/{p}', 'w', encoding='utf8').write(s)
+          # 1. data: mark the ended hotel (record stays)
+          p = 'tools/hotels.json'; d = json.load(open(f'{root}/{p}', encoding='utf8'))
+          h = [x for x in d['hotels'] if x['id'] == 'PH-HT174']; assert len(h) == 1; h = h[0]
+          assert h['url'] == 'https://wanwanfuku.crayonsite.com/' and '終了' in h['services'] and h['facts'] and h['facts'][0]['k'] == '受け入れの注意'
+          h['ended'] = True
+          wr(p, json.dumps(d, ensure_ascii=False, indent=1))
+          # 2. gen_hotels.py
+          s = rd('tools/gen_hotels.py')
+          assert s.count('J["hotels"]') >= 9
+          s = s.replace('J["hotels"]', 'ACT')
+          anchor = 'J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hotels.json"), encoding="utf-8"))\n'
+          assert anchor in s
+          s = s.replace(anchor, anchor + '''# ペットホテルをやめたと公式サイトに書いてある事業者（"ended": true）。記録とお知らせは残すが、ホテルの件数・FAQの数・条件のしぼりこみには入れない。
+          ENDED = [h for h in J["hotels"] if h.get("ended")]
+          ACT = [h for h in J["hotels"] if not h.get("ended")]
+
+          def _ended_html(e, pf):
+              out = ""
+              for h in ENDED:
+                  if pf not in h.get("prefs", []): continue
+                  note = next((f["v"] for f in h.get("facts", []) if isinstance(f, dict) and f.get("k") == "受け入れの注意"), "ペットホテルは終了しました（公式サイトに明記）。")
+                  out += (f'<div class="emg-ended" style="margin:14px 0;padding:10px 14px;border:1px solid #f0d9c4;border-radius:12px;background:#fff8f2"><h4>ペットホテルを終了した事業者（上の件数には入れていません）</h4>'
+                          f'<p><b>{e(h["name"])}</b>（{e(h.get("city", ""))}）：{e(note)}（確認日 {e(h.get("checked", ""))}）<a href="{e(h["url"])}" target="_blank" rel="noopener">公式サイト</a></p></div>')
+              return out
+          ''', 1)
+          a = '<h4>{e(pf)}</h4>{inner}</section>'
+          assert s.count(a) == 1
+          s = s.replace(a, '<h4>{e(pf)}</h4>{inner}{_ended_html(e, pf)}</section>')
+          a = 'extra_after=lambda e, pf: checklist(e)'
+          assert s.count(a) == 1
+          s = s.replace(a, 'extra_after=lambda e, pf: checklist(e) + _ended_html(e, pf)')
+          wr('tools/gen_hotels.py', s)
+          # 3. guides: do not count the ended hotel
+          for f, var in (('guides_breed', '_H'), ('guides_care', '_HT'), ('guides_hotel', 'H')):
+              p = f'tools/{f}.py'; s = rd(p)
+              m = re.search(rf'^{var} = .*\["hotels"\]\n', s, re.M); assert m, f
+              s = s[:m.end()] + f'{var} = [_h for _h in {var} if not _h.get("ended")]\n' + s[m.end():]
+              wr(p, s)
+          print('patched')
+          PY
+          git status --short
+          git diff --stat | tail -2
+      - name: 作り直し3回
+        run: |
+          for i in 1 2; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git status --porcelain | awk '{print $2}' | sort > /tmp/ch$i.txt; git diff HEAD | md5sum > /tmp/dm$i.txt; echo "pass $i changed: $(wc -l < /tmp/ch$i.txt) diffmd5 $(cat /tmp/dm$i.txt)"; done; echo "changed-set 2v1: $(diff /tmp/ch1.txt /tmp/ch2.txt | wc -l)  diff-md5 same: $(cmp -s /tmp/dm1.txt /tmp/dm2.txt && echo yes || echo no)"
+          node -e "const z=require('zlib'),fs=require('fs'),p=require('path');const mx={};function w(d,t){for(const f of fs.readdirSync(d,{withFileTypes:true})){const q=p.join(d,f.name);if(f.isDirectory())w(q,t);else if(f.name==='index.html'){const g=z.gzipSync(fs.readFileSync(q,'utf8'),{level:9}).length;if(!mx[t]||g>mx[t][0])mx[t]=[g,q]}}}['hospital','rojin-home','sougi','dogrun','trimming','pet-hotel','pet-sitter','dog-trainer'].forEach(t=>{if(fs.existsSync(t))w(t,t)});console.log('NODEGZ '+JSON.stringify(mx))"
+          echo "facility.js bytes $(wc -c < facility.js) find.js $(wc -c < find.js) hosp.js $(wc -c < hosp.js)"
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0; gatefail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; gatefail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          grep "^NG" /tmp/gate_rules.log | head -8 | cut -c1-300 | sed "s/^/RULESNG /" || true
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0; : > /tmp/failed.txt
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "$f" >> /tmp/failed.txt; echo "TEST FAIL exit=$rc $f :: $(grep -E 'bytes gzipped|Error|FAIL' /tmp/one.log | head -3 | tr '\n' ' ')"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          if [ $fail -eq 1 ] && [ $gatefail -eq 0 ] && ! grep -v -E '^tests/(pconf|info-light)\.test\.cjs$' /tmp/failed.txt | grep -q . && { ! grep -q info-light /tmp/failed.txt || [ "$(git show origin/main:dog-trainer/first-lesson-data.js | wc -c)" = "$(wc -c < dog-trainer/first-lesson-data.js)" ]; } && grep -q pconf /tmp/failed.txt; then
+            echo "INFOLIGHT_MAIN_BYTES $(git show origin/main:dog-trainer/first-lesson-data.js | wc -c) HEAD_BYTES $(wc -c < dog-trainer/first-lesson-data.js) (info-light fails on main too; this change does not touch that file)"
+            rc=0; node tests/pconf.test.cjs > /tmp/pconf_head.log 2>&1 || rc=$?
+            grep -v '^PASS' /tmp/pconf_head.log | head -12 | sed 's/^/HEADPCONF /'
+            grep -E 'AssertionError|assert\.ok|assert\.' /tmp/pconf_head.log | head -4 > /tmp/pconf_head.key
+            if [ $rc -ne 0 ] && cmp -s /tmp/pconf_base.key /tmp/pconf_head.key && [ -s /tmp/pconf_base.key ]; then echo "PCONF_BASELINE_IDENTICAL=yes (base and head fail the same pconf assertion; info-light fails identically on main; not all green)"; echo "PUSH_OK=1" >> $GITHUB_ENV; fi
+          fi
+          if [ $fail -eq 0 ]; then echo "PUSH_OK=1" >> $GITHUB_ENV; fi
+          exit $fail
+      - name: コミット
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --porcelain | awk '{print $2}' | grep -v -E '^(.github/)' > /tmp/commitset.txt; echo COMMITSET; cat /tmp/commitset.txt; xargs git add < /tmp/commitset.txt
+          git rm -q --cached -f .github/workflows/*seo-helper.yml 2>/dev/null || true
+          git commit -qm "[E] ホテル 終了した事業者（PH-HT174）をペットホテルの件数・FAQの数・条件のしぼりこみから外す（記録とお知らせは残す）"
+          git push -f origin HEAD:refs/heads/NORI-silver-fx174d-out
+          git log -1 --format='HEAD %H'
+      - name: 全国ページの実測
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import re,subprocess,collections
+          ch=subprocess.run(['git','diff','--name-only','origin/main','HEAD'],capture_output=True,text=True).stdout.split()
+          pages=[f for f in ch if f.endswith('.html')]
+          bad=0;lost=[]
+          for f in pages:
+              a=subprocess.run(['git','show','origin/main:'+f],capture_output=True,text=True).stdout
+              b=subprocess.run(['git','show','HEAD:'+f],capture_output=True,text=True).stdout
+              ma=collections.Counter(re.findall(r'data-fid="([^"]+)"',a)); mb=collections.Counter(re.findall(r'data-fid="([^"]+)"',b))
+              if ma!=mb: bad+=1; lost.append((f,sorted((ma-mb).elements())[:5],sorted((mb-ma).elements())[:5]))
+          print('AUDIT html changed',len(pages),'fid-multiset differs',bad); [print('FIDDIFF',x) for x in lost[:20]]
+          PY
+          git diff HEAD~1 --stat | tail -1
