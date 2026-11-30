@@ -71,6 +71,29 @@ def has_detail(h):
     return any(h.get(k) for k in ("hours", "closed", "animals", "spec", "services", "pay", "facts", "depts"))
 
 
+_MORE_FACTS = ("診療科目", "設備", "駐車場", "支払い方法", "動物保険", "予約のしかた", "最寄り駅", "アクセス")
+
+
+def more_rows(h):
+    """カードに出していない、この病院だけの項目（[ラベル, 値] の並び）。公式サイト・獣医師会の一覧に書いてあることだけ。"""
+    rows = []
+    dp = "・".join(h.get("depts") or [])
+    if dp: rows.append(["診療科目", dp])
+    sv = h.get("services") if isinstance(h.get("services"), str) else ""
+    pk = re.search(r"駐車場(\d+)台", sv)
+    pk = f"{pk.group(1)}台" if pk else next((x for x in sv.split("・") if "駐車場" in x or "パーキング" in x), "")
+    if pk: rows.append(["駐車場", pk])
+    other = "・".join(x for x in sv.split("・") if x and "駐車場" not in x and "パーキング" not in x)
+    if other: rows.append(["ほかにしていること", other])
+    if isinstance(h.get("pay"), str) and h["pay"]: rows.append(["お支払い", h["pay"]])
+    if isinstance(h.get("note"), str) and h["note"]: rows.append(["予約", h["note"]])
+    have = " ".join(v for _, v in rows)
+    for f in h.get("facts") or []:
+        if f.get("k") in _MORE_FACTS and f.get("v") and f["v"] not in have:
+            rows.append([f["k"], f["v"][:160]]); have += " " + f["v"]
+    return rows
+
+
 def record(h, pref, tags, depts_of):
     """1院を検索用の短い形にする。y＝書いてある（合う）、n＝はっきり合わない。どちらにもない項目は「書いていない」。"""
     y, n = set(tags), set()
@@ -163,7 +186,7 @@ def record(h, pref, tags, depts_of):
     if st: r["st"] = st[:120]
     if dps: r["d"] = dps
     r["y"] = sorted(y); r["no"] = sorted(n - y)
-    if h.get("review_query") and h.get("id"): r["rv"] = h["id"]
+    if __import__("gmap_reviews").has(h.get("id")): r["rv"] = h["id"]  # 口コミ（名前と住所で照らし合わせる。tools/gmap_reviews.py）
     # 電話番号は、公式サイトか獣医師会の一覧にある番号だけ（tel_src つき）。Nori 2026-11-15 判断のカード「出す」
     tl = h if h.get("tel") else _TEL.get(h.get("id"), {})
     if tl.get("tel") and tl.get("tel_src"): r["tel"] = re.sub(r"[^0-9\-]", "", tl["tel"])
@@ -197,11 +220,23 @@ def build(ROOT, ctx, CONDS, rows_of, hhref_of, vet_by_pref, vet_page_of, pslug, 
     out_dir = os.path.join(ROOT, "hospital", "data")
     os.makedirs(out_dir, exist_ok=True)
     avail, counts = {}, {}
+    src_n = {}
+    for m in per.values():
+        for x in m.values():
+            if x["h"].get("src"): src_n[x["h"]["src"]] = src_n.get(x["h"]["src"], 0) + 1
     for pf, m in per.items():
         recs = []
         for name, x in m.items():
             r = record(x["h"], pf, x["tags"], depts_of)
-            pg = hhref_of(x["h"]) or (vet_page_of(pf, x["h"]) if not (x["h"].get("blank") and not has_detail(x["h"])) else "")
+            # 「くわしく」はこの病院だけのページ（夜間・救急の病院のページ）があるときだけ。市区町村・県の一覧へは飛ばさない
+            # （Nori 2026-11-29「診療内容の詳細をおしたらただの一覧ページに遷移します。これ意味ないよね？」）。
+            # 一覧のカードにだけあった項目（診療科目の全文・駐車場・ほかにしていること・お支払い・予約）は、カードの中の「くわしく」に入れる
+            pg = hhref_of(x["h"])
+            if not pg:
+                m = more_rows(x["h"])
+                if m: r["m"] = m
+            # 公式サイトがない病院：獣医師会のその病院だけのページ（ほかの病院と同じURLでないもの）があればそこへ。一覧のページへはつなげない
+            if not r.get("u") and x["h"].get("src") and src_n.get(x["h"]["src"]) == 1: r["sr"] = x["h"]["src"]
             home = x["h"].get("pref") or (x["h"].get("prefs") or [pf])[0]
             if "visit" in x["tags"] and home != pf: r["c"] = ""; r["vz"] = 1  # ほかの県のお店から、この県へも来てくれる往診
             if pg: r["pg"] = pg
@@ -240,6 +275,8 @@ CSS = """<style id="hfcss">
 .hc-a2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .hc-a2 a{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:11px 6px;font-weight:800;font-size:.92rem;text-decoration:none;background:#2b2622;color:#fff}
 .hc-a2 a.l{background:#fff;color:#2b2622;border:1px solid #d9c9bb}
+.hc-a2.hc-a1{grid-template-columns:1fr}
+.hc-m{margin:8px 0 0;border-top:1px solid #efe6de;padding-top:6px}.hc-m summary{cursor:pointer;font-size:.84rem;font-weight:700;color:#a8410a;padding:4px 0}.hc-m p{margin:4px 0;font-size:.84rem;line-height:1.5;color:#3c3530}.hc-m b{display:inline-block;margin-right:6px;color:#6b5f56;font-weight:700}
 .hc-sub{display:block;text-align:center;margin-top:8px;font-size:.84rem;color:#6b5f56}
 .hf-c button.hf-mo{border-style:dashed;color:#7a6a5e}
 .hf-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid #f5ebe2}

@@ -182,7 +182,7 @@ def build(root):
         f = os.path.join(dp, "index.html")
         t = open(f, encoding="utf-8").read()
         if 'http-equiv="refresh"' in t: continue
-        u, k = page(t, by_id, by_url, top, rel == "dog-trainer")
+        u, k = page(t, by_id, by_url, top, rel in ("dog-trainer", "dog-trainer/tokyo"))  # 東京のしつけも重い（2026-11-30 カードの5行）
         if u != t: open(f, "w", encoding="utf-8").write(u); pages += 1; cards += k
     return pages, cards, sum(1 for _ in by_id)
 

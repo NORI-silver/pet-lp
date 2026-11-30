@@ -48,6 +48,9 @@ var box = $id("hf");
 if (!box) return;
 var sel = $id("hospPref"), det = $id("hfDet"), detN = $id("hfDetN"),
 list = $id("hfList"), sum = $id("hfSum");
+function gev(e, p){ try { window.gtag && gtag("event", e, p); } catch (x) {} }
+function nfar(r){ return !r.far; }
+function hd(p){ return fetch("/hospital/data/" + SLUG[p] + ".json").then(function(r){ return r.json(); }); }
 var SLUG = {"北海道":"hokkaido","青森県":"aomori","岩手県":"iwate","宮城県":"miyagi","秋田県":"akita","山形県":"yamagata","福島県":"fukushima","茨城県":"ibaraki","栃木県":"tochigi","群馬県":"gunma","新潟県":"niigata","富山県":"toyama","石川県":"ishikawa","福井県":"fukui","山梨県":"yamanashi","長野県":"nagano","岐阜県":"gifu","静岡県":"shizuoka","愛知県":"aichi","三重県":"mie","滋賀県":"shiga","京都府":"kyoto","大阪府":"osaka","兵庫県":"hyogo","奈良県":"nara","和歌山県":"wakayama","鳥取県":"tottori","島根県":"shimane","岡山県":"okayama","広島県":"hiroshima","山口県":"yamaguchi","徳島県":"tokushima","香川県":"kagawa","愛媛県":"ehime","高知県":"kochi","福岡県":"fukuoka","佐賀県":"saga","長崎県":"nagasaki","熊本県":"kumamoto","大分県":"oita","宮崎県":"miyazaki","鹿児島県":"kagoshima","沖縄県":"okinawa","東京都":"tokyo","神奈川県":"kanagawa","埼玉県":"saitama","千葉県":"chiba"}, LABEL = {"dog":"犬","cat":"猫","rabbit":"うさぎ","hamster":"ハムスター・モルモット","ferret":"フェレット","bird":"鳥","reptile":"爬虫類","fish":"魚","open":"いま受付中","night":"夜間・救急","h24":"24時間","late":"19時以降も","early":"朝9時前から","sat":"土曜も","sun":"日曜も","hol":"祝日も","nohol":"年中無休","nolunch":"昼休みなし","visit":"家に来てくれる（往診）","catspec":"猫専門","exospec":"うさぎ・鳥などの専門","large":"大型犬の設備","catroom":"猫用の待合室","noresv":"予約なしでも","resv":"予約できる","park":"駐車場","card":"カード払い","ins":"ペット保険が使える","hotel":"ペットホテル","trim":"トリミング","school":"しつけ教室・パピークラス","ct":"CT・MRI","y:吐く・下痢":"吐く・下痢","y:皮膚のかゆみ":"皮膚のかゆみ","y:咳":"咳","y:歩き方がおかしい":"歩き方がおかしい","y:目・耳の異常":"目・耳の異常","y:元気・食欲がない":"元気・食欲がない"}, REG = [["北海道・東北",[["北海道",391],["青森県",3],["宮城県",48],["秋田県",2],["山形県",41],["福島県",1]]],["関東",[["茨城県",158],["栃木県",38],["群馬県",112],["埼玉県",23],["千葉県",82],["東京都",394],["神奈川県",273]]],["中部",[["新潟県",122],["富山県",40],["石川県",70],["福井県",33],["山梨県",64],["長野県",5],["岐阜県",118],["静岡県",165],["愛知県",17]]],["近畿",[["三重県",70],["滋賀県",63],["京都府",165],["大阪府",284],["兵庫県",11],["奈良県",85],["和歌山県",56]]],["中国・四国",[["鳥取県",4],["島根県",18],["岡山県",111],["広島県",173],["山口県",88],["徳島県",45],["香川県",6],["愛媛県",64],["高知県",43]]],["九州・沖縄",[["福岡県",36],["佐賀県",33],["長崎県",56],["熊本県",42],["大分県",3],["宮崎県",9],["鹿児島県",2],["沖縄県",63]]]], SYM = {"y:吐く・下痢":["消化器科"],"y:皮膚のかゆみ":["皮膚科"],"y:咳":["呼吸器科","循環器科"],"y:歩き方がおかしい":["整形外科","神経科"],"y:目・耳の異常":["眼科","耳鼻科"],"y:元気・食欲がない":["消化器科","内分泌科","腎臓・泌尿器"]}, av = null;
 list.addEventListener("click", function(ev){ var b = ev.target.closest("button[data-pk]"); if (!b) return; pick.set([{p: b.getAttribute("data-pk")}]); box.scrollIntoView({behavior: "smooth", block: "start"}); });
 var NEED = {night:["night"],sunhol:["sun","hol"],h24:["h24"],visit:["visit"],spec:["spec"]}
@@ -109,7 +112,7 @@ var sos = box.querySelector(".hf-sos"); if (sos) sos.hidden = need === "night";
 box.querySelectorAll(".hf-det .hf-r").forEach(function(r){ r.hidden = ![].some.call(r.querySelectorAll("button[data-v]"), function(b){ return !b.hidden; }); });
 var n = Object.keys(on).filter(function(k){ return !box.querySelector('.hf-det button[data-v="' + k + '"]') ? false : true; }).length;
 detN.textContent = n ? n : "";
-var lv = data && data.filter(function(r){ return !r.far; });
+var lv = data && data.filter(nfar);
 box.querySelectorAll("button[data-v],button[data-need]").forEach(function(b){
 var k = b.dataset.v, o = Object.assign({}, on), d = k ? need : b.dataset.need;
 if (k) o[k] ? delete o[k] : o[k] = 1;
@@ -122,26 +125,28 @@ if (!r.ph) return '<div class="cs-ph cs-ph0"' + (r.rv ? ' data-gph="' + esc(r.rv
 var ps = r.ph[0], im = ps.map(function(p, i){ return '<img src="' + esc(p) + '" alt="' + esc(r.n) + 'の写真' + (i + 1) + '" width="520" height="347" loading="lazy" decoding="async">'; }).join("");
 return '<div class="cs-ph"><div class="cs-ph-s">' + im + '</div>' + (ps.length > 1 ? '<span class="cs-ph-n" aria-hidden="true">📷 ' + ps.length + '</span>' : '') + (r.ph[1] ? '<small class="cs-ph-c">' + esc(r.ph[1]) + '</small>' : '') + '</div>';
 }
-function card(r, unk){
+function card(r){
 var b = [];
 if (r.a) b.push('<span>' + esc(r.a.length > 22 ? r.a.slice(0, 22) + "…" : r.a) + '</span>');
 function badge(l){ var x = '<span>' + esc(l) + '</span>'; if (l && b.indexOf(x) < 0) b.push(x); }
 keys().forEach(function(k){ if (k === "open" ? openNow(r) : has(r, k)) badge(LABEL[k] || NEEDL[k] || k.slice(2)); });
 FEAT.forEach(function(f){ if (b.length < 6 && has(r, f[0])) badge(f[1]); });
-unk.forEach(function(k){ b.push('<span class="u">' + esc(LABEL[k] || NEEDL[k] || k.slice(2)) + 'は不明</span>'); });
-var top = r.tel ? '<a href="tel:' + esc(r.tel) + '" data-k="tel" data-ga>📞 電話する</a>' : '<a href="' + esc(r.u) + '"' + TB + ' data-k="site" data-ga>公式サイト ↗</a>';
+var site = r.u || r.sr || "", sa = '<a href="' + esc(site) + '"' + TB + ' data-k="site" data-ga>' + (r.u ? "公式サイト" : "獣医師会の掲載ページ");
+var top = r.tel ? '<a href="tel:' + esc(r.tel) + '" data-k="tel" data-ga>📞 電話する</a>' : (site ? sa + ' ↗</a>' : '');
 var route = r.ad ? '<a class="l" href="https://www.google.com/maps/dir/?api=1&destination=' + enc(r.ad) + '"' + TB + ' data-k="route">📍 経路を見る</a>' : '';
 var sub = [];
-if (r.tel) sub.push('<a href="' + esc(r.u) + '"' + TB + ' data-k="site" data-ga>公式サイト</a>');
-if (r.pg) sub.push('<a href="' + esc(r.pg) + '">診療内容の詳細</a>');
+if (r.tel && site) sub.push(sa + '</a>');
+if (r.pg) sub.push('<a href="' + esc(r.pg) + '" data-k="detail" data-ga>診療内容の詳細</a>');
 if (r.ad && r.y.indexOf("visit") < 0) sub.push('<a href="/?to=' + enc(r.ad) + '#form" data-k="taxi" data-ga>🚕 ペットタクシーの料金</a>');
-return '<div class="hc">' + picHtml(r) + '<a class="hc-n" href="' + esc(r.pg || r.u) + '"' + (r.pg ? '' : TB) + '>' + esc(r.n) + '</a>'
+var more = !r.pg && r.m ? '<details class="hc-m"><summary>診療内容の詳細</summary><p>' + r.m.map(function(x){ return '<b>' + esc(x[0]) + '</b>' + esc(x[1]); }).join("</p><p>") + '</p></details>' : '', nh = r.pg || site;
+return '<div class="hc">' + picHtml(r) + (nh ? '<a class="hc-n" href="' + esc(nh) + '"' + (r.pg ? '' : TB) + '>' + esc(r.n) + '</a>' : '<b class="hc-n">' + esc(r.n) + '</b>')
 + (b.length ? '<p class="hc-b">' + b.join("") + '</p>' : '')
 + ((r.ad || r.c) ? '<p class="hc-l"><i aria-hidden="true">📍</i><span>' + esc(r.ad || r.c) + '</span></p>' : '')
 + (r.h ? '<p class="hc-l"><i aria-hidden="true">🕘</i><span>診療時間：' + esc(r.h) + '</span></p>' : '')
 + (r.x ? '<p class="hc-l"><i aria-hidden="true">💤</i><span>休診：' + esc(r.x) + '</span></p>' : '')
 + (r.ar ? '<p class="hc-l"><i aria-hidden="true">🏠</i><span>来てくれる地域：' + esc(r.ar) + '</span></p>' : '')
-+ '<div class="hc-a2">' + top + route + '</div>'
++ more
++ ((top || route) ? '<div class="hc-a2' + (top && route ? '' : ' hc-a1') + '">' + top + route + '</div>' : '')
 + '<div class="hc-a fc-acts">' + (r.rv ? '<div class="emg-score" data-id="' + esc(r.rv) + '"></div>' : '') + sub.join("") + '</div></div>';
 }
 function match(arr, ks, usePlace){
@@ -165,7 +170,7 @@ return '<button type="button" data-pk="' + esc(x[0]) + '">' + esc(x[0]) + '<smal
 return;
 }
 if (!data) { sum.textContent = "読み込んでいます…"; return; }
-var ks = keys(), m = match(data.filter(function(r){ return !r.far; }), ks, true), ok = m[0], unk = m[1];
+var ks = keys(), m = match(data.filter(nfar), ks, true), ok = m[0], unk = m[1];
 var nightFirst = night() && need !== "night";
 ok.sort(function(a, b){ return (b[0].ph ? 1 : 0) - (a[0].ph ? 1 : 0); });
 if (nightFirst) ok.sort(function(a, b){ return (b[0].y.indexOf("night") >= 0) - (a[0].y.indexOf("night") >= 0); });
@@ -175,24 +180,24 @@ sum.innerHTML = esc(pl) + "で合う病院 " + ok.length + "院" + (unk.length ?
 var all = ok.concat(unk), html = ""; pic = 0;
 all.slice(0, shown).forEach(function(x, i){
 if (i === ok.length && unk.length) html += '<p class="hf-h">条件が公式の情報に書いていない病院（行く前に確かめてください）</p>';
-html += card(x[0], x[1]);
+html += card(x[0]);
 });
 if (all.length > shown) html += '<button type="button" class="hf-more">あと' + (all.length - shown) + '院を見る</button>';
 if (!ok.length) {
 var alt = [];
 ks.forEach(function(k){
-var rest = ks.filter(function(x){ return x !== k; }), n = match(data.filter(function(r){ return !r.far; }), rest, true)[0].length;
+var rest = ks.filter(function(x){ return x !== k; }), n = match(data.filter(nfar), rest, true)[0].length;
 if (n) alt.push('<button type="button" data-drop="' + esc(k) + '">「' + esc(LABEL[k] || NEEDL[k] || (NEEDL[need] && NEED[need].indexOf(k) >= 0 ? NEEDL[need] : k.slice(2))) + '」を外す（' + n + '院）</button>');
 });
-if (places.some(function(p){ return p.c || p.s; }) || t) { var n2 = match(data.filter(function(r){ return !r.far; }), ks, false)[0].length; if (n2) alt.push('<button type="button" data-drop="place">' + esc(prefsOf().join("・")) + 'の全体で見る（' + n2 + '院）</button>'); }
+if (places.some(function(p){ return p.c || p.s; }) || t) { var n2 = match(data.filter(nfar), ks, false)[0].length; if (n2) alt.push('<button type="button" data-drop="place">' + esc(prefsOf().join("・")) + 'の全体で見る（' + n2 + '院）</button>'); }
 alt.push('<a href="/emergency/#pref=' + enc(v) + '">緊急のときの連絡先</a>');
 html = '<div class="hf-none">' + esc(pl) + "で、この条件に合う病院はまだ見つかっていません。<div class=\"hf-alt\">" + alt.join("") + "</div></div>" + html;
 }
 if (ok.length < 3) {
 var nb = [];
-PlacePick.near(v).forEach(function(p){ if (near[p] && prefsOf().indexOf(p) < 0) match(near[p].filter(function(r){ return !r.far; }), ks, false)[0].forEach(function(x){ nb.push([x[0], p]); }); });
+PlacePick.near(v).forEach(function(p){ if (near[p] && prefsOf().indexOf(p) < 0) match(near[p].filter(nfar), ks, false)[0].forEach(function(x){ nb.push([x[0], p]); }); });
 data.filter(function(r){ return r.far; }).forEach(function(r){ if (!judge(r, ks)[0]) nb.push([r, ""]); });
-if (nb.length) html += '<p class="hf-h">近くの県の病院</p>' + nb.slice(0, 8).map(function(x){ return card(x[0], []); }).join("");
+if (nb.length) html += '<p class="hf-h">近くの県の病院</p>' + nb.slice(0, 8).map(function(x){ return card(x[0]); }).join("");
 else if (!Object.keys(near).length) loadNear(v);
 }
 list.innerHTML = html;
@@ -202,12 +207,12 @@ if (window.petReviews) window.petReviews(list);
 function prefsOf(){ var o = []; places.forEach(function(p){ if (o.indexOf(p.p) < 0) o.push(p.p); }); return o; }
 function loadNear(v){
 if (loadNear.v === v) return; loadNear.v = v;
-Promise.all(PlacePick.near(v).map(function(p){ return SLUG[p] ? fetch("/hospital/data/" + SLUG[p] + ".json").then(function(r){ return r.json(); }).then(function(j){ near[p] = j; }).catch(function(){}) : null; }))
+Promise.all(PlacePick.near(v).map(function(p){ return SLUG[p] ? hd(p).then(function(j){ near[p] = j; }).catch(function(){}) : null; }))
 .then(function(){ if (places.length && places[0].p === v) draw(); });
 }
 function get(pf){
 if (cache[pf]) return Promise.resolve(cache[pf]);
-return fetch("/hospital/data/" + SLUG[pf] + ".json").then(function(r){ return r.json(); }).catch(function(){ return []; })
+return hd(pf).catch(function(){ return []; })
 .then(function(j){ j.forEach(function(r){ r._p = pf; }); cache[pf] = j; spots = []; return j; });
 }
 function load(){
@@ -238,7 +243,7 @@ return spots.filter(function(x){ var nm = kn(x.c || x.s); return nm.indexOf(t) =
 }
 box.addEventListener("click", function(ev){
 var b = ev.target.closest("button, a[data-sos]"); if (!b || b.closest(".pp")) return;
-if (b.dataset.sos !== undefined) { ev.preventDefault(); need = "night"; draw(); list.scrollIntoView({behavior: "smooth"}); try { window.gtag && gtag("event", "hosp_sos", {pref: sel.value || "all"}); } catch (x) {} return; }
+if (b.dataset.sos !== undefined) { ev.preventDefault(); need = "night"; draw(); list.scrollIntoView({behavior: "smooth"}); gev("hosp_sos", {pref: sel.value || "all"}); return; }
 if (b.classList.contains("hf-mo")) { b.parentNode.classList.add("open"); return; }
 if (b.id === "hfGo") { list.scrollIntoView({behavior: "smooth"}); return; }
 if (b.id === "hfClear") { on = {}; need = ""; pick.clearText(); shown = 30; draw(); return; }
@@ -246,20 +251,20 @@ if (b.dataset.need !== undefined) {
 need = b.dataset.need;
 if (need === "spec") det.open = true;
 shown = 30; draw();
-try { window.gtag && gtag("event", "hosp_filter", {key: "need:" + (need || "none"), on: 1, pref: sel.value || "all"}); } catch (x) {}
+gev("hosp_filter", {key: "need:" + (need || "none"), on: 1, pref: sel.value || "all"});
 return;
 }
 var k = b.dataset.v; if (!k) return;
 if (on[k]) delete on[k]; else on[k] = 1;
 shown = 30; draw();
-try { window.gtag && gtag("event", "hosp_filter", {key: k, on: on[k] ? 1 : 0, pref: sel.value || "all"}); } catch (x) {}
+gev("hosp_filter", {key: k, on: on[k] ? 1 : 0, pref: sel.value || "all"});
 });
 list.addEventListener("click", function(ev){
 var m = ev.target.closest(".hf-more"); if (m) { shown += 30; draw(); return; }
 var d = ev.target.closest("button[data-drop]");
 if (d) { var k = d.dataset.drop; if (k === "place") { pick.clearText(); pick.set(prefsOf().map(function(p){ return {p: p}; })); return; } else if (on[k]) delete on[k]; else need = ""; draw(); return; }
 var a = ev.target.closest("a[data-k]"), c = a && a.closest(".hc"), nm = c && c.querySelector(".hc-n");
-if (a) try { window.gtag && gtag("event", {taxi: "facility_taxi", tel: "tel_click", route: "hosp_route"}[a.dataset.k] || "official_site", {cat: "hospital", from: "hosp_find", company_name: nm ? nm.textContent.trim().slice(0, 80) : "", host: a.dataset.k === "site" ? a.hostname : "", pref: sel.value || "", transport_type: "beacon"}); } catch (x) {}
+if (a) gev({taxi: "facility_taxi", tel: "tel_click", route: "hosp_route"}[a.dataset.k] || "official_site", {cat: "hospital", from: "hosp_find", company_name: nm ? nm.textContent.trim().slice(0, 80) : "", host: a.dataset.k === "site" ? a.hostname : "", pref: sel.value || "", transport_type: "beacon"});
 });
 var tm, cnt0 = {};
 REG.forEach(function(g){ g[1].forEach(function(x){ cnt0[x[0]] = x[1]; }); });
@@ -274,7 +279,7 @@ places = ps;
 var first = ps.length ? ps[0].p : "";
 sel.value = first; if (first) prefPut(first); prefLinks(first);
 if (!box.dataset.pref) try { history.replaceState(null, "", location.pathname + location.search + (first ? "#pref=" + enc(first) : "")); } catch (x) {}
-try { window.gtag && gtag("event", "hosp_filter", {key: "place", on: ps.length, pref: prefsOf().join(",") || "all"}); } catch (x) {}
+gev("hosp_filter", {key: "place", on: ps.length, pref: prefsOf().join(",") || "all"});
 if (prefsOf().join(",") !== load.k) load(); else { shown = 30; draw(); }
 }});
 function start(ps){ ps = ps.filter(function(p){ return SLUG[p.p]; }); pick.set(ps, true); places = pick.get(); if (places.length) { sel.value = places[0].p; prefLinks(sel.value); } load(); }

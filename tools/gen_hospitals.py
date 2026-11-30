@@ -79,7 +79,7 @@ def item_html(e, cond, h):
                   + f'</dl><small class="hosp-src">公式サイトより（{int(ck[5:7])}月{int(ck[8:10])}日に確認）</small>')
     return (f'<div class="emg-item emg-co"><a href="{e(h["url"])}" target="_blank" rel="noopener"><b>{e(h["name"])}</b></a>'
             f'<small>{e(h["city"])}・{e(h["hours"])}</small>{spec}{extra}'
-            + (f'<div class="emg-score" data-id="{e(h["id"])}"></div>' if h.get("review_query") else '')
+            + __import__("gmap_reviews").box(e, h.get("id"))
             + (_taxi(h) if cond["src"] != "visit" else '') + _fac(e, cond, h) + '</div>')
 
 def _fac(e, cond, h):

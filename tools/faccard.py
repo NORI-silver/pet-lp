@@ -183,7 +183,7 @@ def _yen_of(r):
         elif isinstance(v, dict):
             for x in v.values(): walk(x)
     for f in (r.get("facts") or []):
-        if isinstance(f, dict): walk(f.get("v", ""))
+        if isinstance(f, dict) and not f.get("extra") and not ("yen" in f and f["yen"] is None and f.get("k") != "料金"): walk(f.get("v", ""))  # extra: true または 料金以外の事実の yen: null＝基本の料金ではない追加分・加算の金額だけの事実。並べ替えの金額に使わない
     if not vals:
         for k in ("fee", "services", "more"):
             if r.get(k): walk(r[k])
@@ -192,9 +192,9 @@ def _yen_of(r):
 
 # 葬儀・火葬：visit = 来館して使える場所が公式サイトで確認できているか（public＝確認済み。ほかは経路・タクシーを出さずに、理由をカードに書く）
 _VISIT_TXT = {
-    "unconfirmed": "来館できる場所（火葬場・霊園）は、このカードでは確認できていません。行く前に公式サイトでご確認ください。",
-    "none": "訪問火葬対応：ご自宅などへ火葬車が来て火葬します。来館して使える施設は、このカードでは確認できていません。",
-    "office": "受付の事務所です。来館して使える施設は、このカードでは確認できていません。",
+    # unconfirmed（来館先をまだ確かめていない）は書かない：「確認できていません」を見せない（Nori の決まり：未確認・不明は出さない）。経路・タクシーを出さないことで扱う
+    "none": "訪問火葬対応：ご自宅などへ火葬車が来て火葬します。",
+    "office": "受付の事務所です。",
 }
 
 def _meta_put(key, fname, r):
@@ -205,10 +205,10 @@ def _meta_put(key, fname, r):
         ll, prec = geodata.facility_ll(fname, r)
     except Exception:
         pass
-    _META.setdefault(key, {})[r["name"]] = dict(
+    _META.setdefault(key, {}).setdefault(r["name"], []).append(dict(
         yen=_yen_of(r), ll=ll, prec=prec, addr=r.get("addr") or "",
         city=r.get("city") or "", pref=r.get("pref") or (r.get("prefs") or [""])[0],
-        cremation_summary=r.get("cremation_summary"), visit=r.get("visit"), notice=r.get("notice"))
+        cremation_summary=r.get("cremation_summary"), visit=r.get("visit"), notice=r.get("notice")))
 
 def _fit_table():
     """分野ごとに、名前 → data-fit の文字列。"""
@@ -534,7 +534,8 @@ def build_card(card, conf, fit_by_name):
     ft = list(dict.fromkeys(features(rows, rest, ch) + [c for c in ch if len(c) <= 10 and "|" not in c and c not in dp]))
     if ft: ot = ot[:-1] + f' data-ft="{html.escape("|".join(ft))}">'
     if dp: ot = ot[:-1] + f' data-dp="{html.escape("|".join(dp))}">'
-    meta = _META.get(conf["key"], {}).get(name)
+    _cands = _META.get(conf["key"], {}).get(name) or []  # 同じ名前の施設が別の町にあるときは、カードの市区町村で選ぶ
+    meta = next((m for m in _cands if m["city"] and m["city"] in card), _cands[0] if _cands else None)
     if meta:
         if meta.get("yen"): ot = ot[:-1] + f' data-yen="{meta["yen"]}">'
         if meta.get("ll"): ot = ot[:-1] + f' data-lat="{meta["ll"][0]}" data-lng="{meta["ll"][1]}" data-geo="{meta["prec"]}">' 
@@ -578,6 +579,7 @@ def build_card(card, conf, fit_by_name):
     body += keep
     # 下のボタンの列：写真（押したとき reviews.js が入れる）・口コミ・タクシーの料金・くわしいページ・そのほか（文は短く、アイコンつき）
     acts = []
+    info_a = None
     for x in tail:
         if 'class="emg-taxi"' in x:
             hm = re.search(r'href="([^"]*)"', x); hf = hm.group(1) if hm else ""
@@ -585,13 +587,17 @@ def build_card(card, conf, fit_by_name):
             if hf.startswith("/?") or "#form" in hf:
                 acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="{hf}" aria-label="{html.escape(full)}">ペットタクシーの料金</a>')
             else:
-                acts.append(f'<a class="emg-taxi fc-a fc-a-info" href="{hf}" aria-label="{html.escape(full)}">くわしく</a>')
+                info_a = (hf, full)  # 「くわしく」の案内リンク。そのほかの箱があるときは箱の中に入れる（Nori 2026-11-29「くわしくにまとめたら」）
         else: acts.append(x)
     if meta and conf["key"] in ("hotel", "rojin", "sougi", "hospital") and meta.get("visit", "public") == "public" and not any("emg-taxi" in x for x in tail):  # 行き先までのタクシー料金（Nori 2026-11-26）
         from urllib.parse import quote as _uq
         _to = meta.get("addr") or ((meta.get("pref") or "") + (meta.get("city") or "") + name)
         acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="/?to={_uq_compact(_to[:80])}#form" aria-label="{html.escape(name)}のタクシー料金">ペットタクシーの料金</a>')
-    if more: acts.append('<details class="fc-more"><summary class="fc-a fc-a-more">そのほか</summary><div class="fc-more-b">' + "".join(more) + "</div></details>")
+    if info_a and more:  # 箱があるときは、くわしいページへのリンクを箱の最後に入れて、ボタンを1つにする
+        more = more + [f'<a class="emg-taxi fc-a-info" href="{info_a[0]}" aria-label="{html.escape(info_a[1])}">専用ページを見る →</a>']
+    elif info_a:
+        acts.append(f'<a class="emg-taxi fc-a fc-a-info" href="{info_a[0]}" aria-label="{html.escape(info_a[1])}">くわしく</a>')
+    if more: acts.append('<details class="fc-more"><summary class="fc-a fc-a-more">くわしく</summary><div class="fc-more-b">' + "".join(more) + "</div></details>")
     if acts: body.append('<div class="fc-acts">' + "".join(acts) + "</div>")
     return ot + ph + '<div class="fc-body">' + "".join(body) + "</div></div>"
 
@@ -749,10 +755,10 @@ def _star_pad(h):
     return "".join(out)
 
 _EST_BASE = 52 * 1024
-_EST_ROJIN_NATIONAL = 54528  # 老犬ホームの全国のページだけ：県ごと3件の見積もりが料金の項目を足すと53,608になり、52*1024（53,248）を360バイト超えて2件に落ちるため。実際の上限（61,440・cardpolicy 60,800）は変えない。2026-11-28 さらに4施設（R027・R036・R142・R122）の料金の項目を足すと3件の見積もりが53,865になり、前の上限53,760を105バイト超えて2件に落ち20施設が消えるため、54,016（53,248+768）にした。出来上がりの全国のページは gzip 60,659（実際の上限60,800の内） 2026-11-28 #926 が全国のページに集計の箱（stats_html）を足し、見積もりが54,016を超えて県ごと2件に落ち20施設が消えるため、54,528（54,016+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。出来上がりの全国のページは gzip 60,233、data-fid 115のまま
+_EST_ROJIN_NATIONAL = 57344  # 2026-11-30 カードの「医療・見守り」「お世話」を公式サイトの文で埋めると見積もりがさらに上がり16施設が消えるため 57,344。出来上がりは info-light の上限の内か tests で見る。 2026-11-30 main の料金の追加（#992〜#997）とカードの5行で県ごと3件の見積もりが上がり2件に落ちて17施設が消えるため 55,808（55,040+768）。実際の上限（61,440・cardpolicy 60,800）は変えない。もとの説明： 老犬ホームの全国のページだけ：県ごと3件の見積もりが料金の項目を足すと53,608になり、52*1024（53,248）を360バイト超えて2件に落ちるため。実際の上限（61,440・cardpolicy 60,800）は変えない。2026-11-28 さらに4施設（R027・R036・R142・R122）の料金の項目を足すと3件の見積もりが53,865になり、前の上限53,760を105バイト超えて2件に落ち20施設が消えるため、54,016（53,248+768）にした。出来上がりの全国のページは gzip 60,659（実際の上限60,800の内） 2026-11-28 #926 が全国のページに集計の箱（stats_html）を足し、見積もりが54,016を超えて県ごと2件に落ち20施設が消えるため、54,528（54,016+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。出来上がりの全国のページは gzip 60,233、data-fid 115のまま 2026-11-29 老犬・老猫ホームを9施設足し、空き項目を公式サイトの文で埋めると県ごと3件の見積もりが54,872になり2件に落ち18施設が消えるため、55,040（54,528+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。
 _EST_LIMIT = _EST_BASE
-_ROJIN_NATIONAL_KEEP = ("R068", "R070", "R138", "R037")  # 2026-11-29 公式サイトで確かめた8施設を足したとき、県ごとの3件の枠から押し出された3件（R068・R070・R138。足す前に全国のページに出ていた）と、同じ福岡県の枠にいるR037。tests/rojin-national-baseline.test.cjs が全国のページから消えた施設を検出する
-_SOUGI_NATIONAL_KEEP = ("S70883b", "S11d757", "S117e63")  # 88件を足したとき、県ごとの2件の枠から押し出された3件（足す前に全国のページに出ていた）
+_ROJIN_NATIONAL_KEEP = ("R021", "R120", "R049", "R101", "R030", "R031", "R050", "R028", "R075", "R083", "R141", "R051", "R068", "R070", "R138", "R037", "R072", "R011", "R043", "R019", "R027", "R001", "R057", "R026", "R018", "R025", "R158")  # 2026-11-30 老犬ホームの公式サイトの写真を18施設足したとき、県ごと3件の並びが変わり全国のページから押し出されたR158も固定（R042と入れ替わるだけで、県ごとの件数は3のまま）。 2026-11-30 老犬ホームの写真を18施設足したとき全国のページから押し出された5件（R028・R051・R075・R083・R141）も固定。 2026-11-29 老犬ホームの写真を9施設足したとき押し出された10件（R072・R011・R043・R019・R027・R001・R057・R026・R018・R025）も固定。 2026-11-29 公式サイトで確かめた8施設を足したとき、県ごとの3件の枠から押し出された3件（R068・R070・R138。足す前に全国のページに出ていた）と、同じ福岡県の枠にいるR037。tests/rojin-national-baseline.test.cjs が全国のページから消えた施設を検出する
+_SOUGI_NATIONAL_KEEP = ("S0b9ae7", "S0d9e61", "S117e63", "S11d757", "S1b8c6d", "S1f8f5f", "S2a5368", "S2de21d", "S3f334a", "S41c14a", "S5222d0", "S546706", "S57a0db", "S611d1d", "S6940fc", "S6f6b42", "S70883b", "S7755d5", "S7c8f28", "S822672", "S8cafa0", "S932ef2", "S971a58", "Sa4611d", "Sb4f878", "Sbcaec6", "Scce51a", "Sd0edb1", "Sda5bf8", "Sf259f2", "Sf73179", "Sfb3759", "Sfff2f8")  # 2026-11-28 に全国のページに出ていた施設（tests/sougi-national-baseline.test.cjs）。取り込みで施設が増えても県ごとの枠から押し出さない
 
 def _too_big(h):
     """情報ページの重さの上限（tests/info-light.test.cjs の60KB）を超えるなら作りかえない（全部の施設を並べる全国のページ。県のページで見せる）"""
@@ -788,6 +794,28 @@ def _trim(h, keep, retained=()):
         out.append(h[i:sm.start()]); out.append(sec2); i = se
     out.append(h[i:])
     return "".join(out)
+
+_MORE = re.compile(r'<details class="fc-more"><summary class="fc-a fc-a-more">くわしく</summary><div class="fc-more-b">(.*?)</div></details>', re.S)
+
+def _lazy(h, url):
+    """施設の多い県のページ（東京など）で重さの上限を超えるときは、カードの「そのほか」の中身だけを同じフォルダの more.json に分け、
+    開いたときにページの中の小さなスクリプトが読む（中身は消さない。カード・さがす欄・行はそのまま）。返り値は (ページ, more.json の中身)"""
+    store, out, i = {}, [], 0
+    for m in _MORE.finditer(h):
+        k = h.rfind('data-fid="', 0, m.start())
+        if k < 0: continue
+        fid = h[k + 10:h.find('"', k + 10)]
+        if fid in store: continue
+        store[fid] = m.group(1)
+        out.append(h[i:m.start()])
+        out.append(f'<details class="fc-more" data-more="{url}more.json" data-mid="{html.escape(fid)}"><summary class="fc-a fc-a-more">くわしく</summary><div class="fc-more-b">読みこんでいます…</div></details>')
+        i = m.end()
+    out.append(h[i:])
+    if not store: return h, {}
+    js = ('<script>document.addEventListener("toggle",function(v){var d=v.target;if(!d.open||!d.getAttribute||!d.getAttribute("data-more")||d.getAttribute("data-done"))return;'
+          'd.setAttribute("data-done","1");var b=d.querySelector(".fc-more-b");fetch(d.getAttribute("data-more")).then(function(r){return r.json()})'
+          '.then(function(j){var k=d.getAttribute("data-mid");if(b&&j[k])b.innerHTML=j[k]}).catch(function(){d.removeAttribute("data-done")})},true);</script>')
+    return "".join(out).replace("</body>", js + "\n</body>", 1), store
 
 def _one(h, conf, fbn):
     """1ページを作りかえる。重すぎれば None"""
@@ -942,6 +970,17 @@ def build(ROOT):
                 if h2 is not None: break
                 h2 = _one(_trim(h, keep, retained), conf, fbn)
                 if h2 is not None: print(f"faccard: 重いので県ごとに{keep}件まで", os.path.relpath(p, ROOT))
+            mp = os.path.join(base, "more.json")
+            if h2 is None and base != os.path.join(ROOT, d):  # 県のページは全部の施設を残し、「そのほか」の中身だけ別のファイルに
+                _tb = globals()["_too_big"]
+                globals()["_too_big"] = lambda x: False
+                try: h3 = _one(h, conf, fbn)
+                finally: globals()["_too_big"] = _tb
+                h3, store = _lazy(h3, "/" + os.path.relpath(base, ROOT).replace(os.sep, "/") + "/")
+                if store and not _too_big(h3):
+                    json.dump(store, open(mp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+                    print(f"faccard: 重いので「そのほか」を more.json に（{len(store)}件）", os.path.relpath(p, ROOT)); h2 = h3
+            elif os.path.exists(mp): os.remove(mp)
             if h2 is None:
                 print("faccard: 重すぎるので作りかえない", os.path.relpath(p, ROOT)); continue
             if h2 != h:

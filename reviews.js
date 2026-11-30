@@ -113,12 +113,13 @@
       if (window.gtag) gtag("event", "open_reviews", {});
       var body = new URLSearchParams(); body.set("kind", "reviews"); body.set("partner_id", id);
       fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
+        if (box.dataset.rg && j && j.ok && !(j.guard === "rojin-place-v1" && j.verified === id)) throw "unk"; if (j && j.ok && j.guard === "place-addr-v1" && j.verified !== id) throw "unk"; // 施設カード（名前と住所の照合）：ちがう施設への返事は出さない // 老犬ホーム（data-rg）：場所IDと住所・電話の照合を済ませた返事（guard・verified）だけ出す。古い返事・名前だけの返事は何も出さない
         if (j && j.ok && (!(j.rating > 0) || !(j.count > 0))) throw "none"; // Googleマップに口コミがまだない（上限や不具合とは別）
         if (!j || !j.ok) throw 0;
         memo[id] = {rating: j.rating, count: j.count}; paint(box, memo[id]); if (window.__ratingSort) window.__ratingSort(box);
         var panel = box.querySelector(".review-panel"), open = box.querySelector(".partner-review-open");
         fill(panel, j); panel.hidden = false; open.setAttribute("aria-expanded", "true");
-      }).catch(function(e){ if (e === "none") { box.remove(); return; } b.disabled = false; b.textContent = "口コミをもう一度"; });
+      }).catch(function(e){ if (e === "none") { box.remove(); return; } if (e === "unk") { box.remove(); var cc = box.closest("[data-fid]"); if (cc) cc.querySelectorAll(".rs-unk").forEach(function(u){ u.remove(); }); return; } b.disabled = false; b.textContent = "口コミをもう一度"; });
     });
   }
   function paint(box, rv){
@@ -146,11 +147,20 @@
     });
   }
   function want(box){
+    if (box.dataset.rg) return; // 老犬ホーム（data-rg）は、まとめての点数取り寄せ（emg_scores）には出さない。押したときの口コミだけ（上の lazy）
     if (box.dataset.id in memo) { if (memo[box.dataset.id]) paint(box, memo[box.dataset.id]); return; }
     queue.push(box.dataset.id); if (!timer) timer = setTimeout(flush, 300);
   }
   // 後から並べたカード（/hosp.js の病院さがし）にも「口コミ」を付ける
   window.petReviews = function(root){ root.querySelectorAll(".emg-score[data-id]").forEach(function(b){ if (!b.firstChild) lazy(b); }); };
+  // data-fid のある施設カードは、ページを軽くするため枠をここで作る（tools/gmap_reviews.py の slim。照合データのないカードは data-norv）
+  function mkBoxes(){ document.querySelectorAll(".emg-item.fc[data-fid]:not([data-norv])").forEach(function(c){
+    if (c.querySelector(".emg-score") || c.querySelector(".rv-unk")) return;
+    var b = el("div", "emg-score"); b.dataset.id = c.dataset.fid;
+    var acts = c.querySelector(".fc-acts"), pa = c.querySelector(".pc-a"), car = acts && acts.querySelector(".fc-a-car");
+    if (car) car.after(b); else if (acts) acts.prepend(b); else if (pa) pa.after(b); else (c.querySelector(".fc-body") || c).appendChild(b);
+  }); }
+  mkBoxes();
   // 口コミの並べ替え（2026-11-28 Nori 11/26「口コミが高い順・低い順」「初期は口コミが高い順」）。
   // 並べるのは、いま読み込み済みの星だけ。星を取り寄せていないところは「未取得」として最後に、元の順のまま並べる（0点とは扱わない）。新しい取り寄せはしない。
   (function(){
@@ -184,7 +194,7 @@
         arr.sort(function(a, b){ if (!MODE[mode]) return a.i - b.i; if ((a.r > 0) !== (b.r > 0)) return a.r > 0 ? -1 : 1; if (a.r !== b.r) return mode === "ratingDesc" ? b.r - a.r : a.r - b.r; return a.i - b.i; });
         var same = arr.every(function(x, i){ return x.c === g[1][i]; });
         if (!same) arr.forEach(function(x){ g[0].insertBefore(x.c, g[2]); });
-        if (MODE[mode]) arr.forEach(function(x){ var u = x.c.querySelector(".rs-unk"); if (x.r > 0) { if (u) u.remove(); } else if (!u && cid(x.c)) { var s = el("span", "rs-unk", "口コミ未取得"); s.style.cssText = "display:inline-block;margin:2px 0;font-size:.75rem;color:#6b625b"; var a = x.c.querySelector(".fc-acts"); (a || x.c).appendChild(s); } });
+        if (MODE[mode]) arr.forEach(function(x){ var u = x.c.querySelector(".rs-unk"); if (x.r > 0) { if (u) u.remove(); } });  // 口コミが取れない施設に「口コミ未取得」とは出さない（Nori 2026-11-29）
       });
       if (act && act !== document.activeElement && document.contains(act) && act.focus) act.focus({preventScroll: true});
       if (anchor) { var d = anchor.getBoundingClientRect().top - top0; if (d) window.scrollBy(0, d); }
@@ -198,6 +208,8 @@
     // find.js が「もっと見る」で後から足したカードや、しぼりこみで並べ直したあとにも口コミ順を保つ（動かすものが無ければ何もしない）
     if (window.MutationObserver) { var tm = 0; new MutationObserver(function(){ if (busy) return; clearTimeout(tm); tm = setTimeout(function(){ apply(null); }, 60); }).observe(document.body, {childList: true, subtree: true}); }
   })();
+  // あとから並んだカード（県を選んだ・もっと見る）にも「口コミ」を付ける（取り寄せは押したときだけ）
+  if (true && window.MutationObserver) { var mt = 0; new MutationObserver(function(){ clearTimeout(mt); mt = setTimeout(function(){ mkBoxes(); document.querySelectorAll(".emg-score[data-id]").forEach(function(b){ if (!b.firstChild && !b.dataset.lz) { b.dataset.lz = "1"; lazy(b); } }); }, 80); }).observe(document.body, {childList: true, subtree: true}); }
   var boxes = document.querySelectorAll(".emg-score[data-id]");
   if (!boxes.length) return;
   boxes.forEach(photos);

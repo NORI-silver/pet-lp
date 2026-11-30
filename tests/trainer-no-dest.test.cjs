@@ -1,4 +1,4 @@
-// 行き先が1つに決まらないしつけ教室のカードには、行き先（data-to）を入れず、通常の料金ページへのリンクと理由を出す。
+// 行き先が1つに決まらないしつけ教室のカードには、行き先（data-to）を入れず、ペットタクシーの料金のリンクも出さない（行き先のない料金ページにはつながない。Nori 2026-11-29）。
 // 対象は ID で決める（「／」の入った文字を全部はずすのではない）。値は 2026-11-28 に find-data で確認。
 const fs = require("fs"), path = require("path"), assert = require("assert");
 const BRANCH = ["T050", "T004", "T005", "T023", "T185", "T184", "T015", "T118", "T037"];
@@ -8,7 +8,7 @@ const NOTE = { branch: "支店により行き先が異なります", area: "住�
 // 値は main（fe5a05b60）の find-data の同じ行（理由の行を足す前）。""は地域の行がない教室。
 const AREA_ROW = {"T060": "出張は大阪北部・京都南部・奈良北部が中心", "T189": "春日井市（出張）、名古屋市守山区（屋外教室）、三重県（四日市市から出張）", "T031": "", "T023": "", "T118": "練馬区・中野区・世田谷区・杉並区のあたり", "T029": "", "T034": "", "T145": "しつけ教室は東京都内と埼玉県南部。出張訓練はほかの地域も相談", "T037": "東京都・富士五湖・甲府・富士宮とその近隣", "T050": "豊橋市・豊川市", "T185": "", "T184": "守山区・名東区・東区・千種区・北区・西区・中区・春日井・尾張旭・北名古屋・長久手など", "T070": "福山市内・近郊、尾道・府中市エリア", "T004": "", "T005": "", "T015": "送迎は軽井沢・御代田・佐久市・安中市・高崎市", "T109": ""};
 function areaOf(h) { // find.js の initItem と同じ読み方
-  let a = "";
+  let a = (h.slice(0, h.indexOf(">") + 1).match(/ data-ar="([^"]*)"/) || [, ""])[1];  // 共通のカード（tools/cardpolicy.py）は data-ar
   for (const m of h.matchAll(/<p class="ux-c-l[^"]*"><i[^>]*>([^<]*)<\/i><span[^>]*>(.*?)<\/span><\/p>/g)) if (m[1].indexOf("🚗") >= 0) a = m[2].trim();
   return a;
 }
@@ -27,9 +27,8 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) {
       assert.ok(!to, fid + ": 行き先を入れない: " + to);
       assert.ok(ot.includes('data-to-note="' + kind + '"'), fid + ": 理由の印");
       assert.ok(!/data-to-label/.test(ot), fid + ": data-to-label もない");
-      assert.strictEqual(links.length, 1, fid + ": 料金リンクは1つ");
-      assert.ok(/href="\/#form"/.test(links[0]), fid + ": 通常の料金ページ（行き先なし）: " + links[0]);
-            assert.ok(h.includes("<span style=\"display:block;overflow:visible\">" + NOTE[kind] + "</span>"), fid + ": カードに理由が見える");
+      assert.strictEqual(links.length, 0, fid + ": 行き先のない料金リンクは出さない");
+      assert.ok(!h.includes(NOTE[kind]), fid + ": リンクがないので理由の行も出さない");
       assert.ok(!/data-route/.test(h), fid + ": 経路のリンクは出さない");
       assert.strictEqual(areaOf(h), AREA_ROW[fid], fid + ": 来てくれる地域が理由の行で上書きされない");
       assert.ok(!h.includes("<i aria-hidden=\"true\">🚗</i><span style=\"display:block"), fid + ": 理由の行に🚗は付けない");

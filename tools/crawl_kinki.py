@@ -6,9 +6,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_snap, reg_fetch
 
 _orig_links = site_snap.links_of
-def _safe_links(h, base):
+def _safe_links(h, base, *a, **k):
     try:
-        return _orig_links(h, base)
+        return _orig_links(h, base, *a, **k)
     except Exception:
         return []
 site_snap.links_of = _safe_links

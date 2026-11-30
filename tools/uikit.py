@@ -130,9 +130,7 @@ def box(cat, *, q_ph, opts=None, animals=None, who=None, when=None, need=None, m
     if det:
         rows.append(f'<details class="ux-det"><summary>詳しい条件で絞り込む<span></span></summary>{"".join(det)}</details>')
     rows.append('<div class="ux-r"><span class="ux-l">表示順</span><div class="ux-w"><select id="ffSort" aria-label="表示順"><option value="">標準の並び</option><option value="priceAsc">料金が安い順</option><option value="priceDesc">料金が高い順</option></select></div></div>')
-    if cat == "sougi":  # 施設の正確な場所は未確認（市区町村の中心で代用していた）ので、距離での絞り込みは出さない
-        rows.append('<div class="ux-r"><span class="ux-l">現在地から</span><div class="ux-w"><p style="margin:0;font-size:.8rem;color:#7a6a5e;line-height:1.6">施設の正確な場所は確認できていないため、近さでは絞れません。上の「どこで探しますか？」で都道府県・市区町村を選んでください。</p></div></div>')
-    else:
+    if cat != "sougi":  # 葬儀は施設の正確な場所がないので、距離での絞り込みの行は出さない（説明の文も出さない。Nori 2026-11-29「確認できていません」と出さない）
         rows.append('<div class="ux-r"><span class="ux-l">現在地から</span><div class="ux-w"><select id="ffNear" aria-label="現在地からの距離"><option value="">指定なし</option><option value="3">3km以内</option><option value="5">5km以内</option><option value="10">10km以内</option><option value="20">20km以内</option><option value="30">30km以内</option></select></div></div>')
     attrs = f' data-ff="{e(cat)}" data-unit="{e(unit)}" data-noun="{e(noun)}"' + (" data-guess" if guess else "") + (" data-needpref" if needpref else "")
     return (f'<div class="ux-find"{attrs}>' + "".join(rows) + f'<button type="button" class="ux-go" id="ffGo">{e(go)}</button>'
@@ -141,6 +139,9 @@ def box(cat, *, q_ph, opts=None, animals=None, who=None, when=None, need=None, m
 
 PLACE_JS = '<script src="/place.js" defer></script>'
 FIND_JS = PLACE_JS + '<script src="/find.js" defer></script>'
+# 申込みに要る条件（うちの子・日程）を足す分野（tools/apply.js の CONF と同じ。ペット探偵は /pet-detective/ の自前の箱）
+APPLY_CATS = ["sougi", "pet-sitter", "dog-trainer", "rojin-home", "trimming", "pet-hotel"]
+APPLY_JS = '<script src="/apply.js" defer></script>'
 
 def write_place(ROOT):
     """/place.js（どこでの入力）と /place-data.json（市区町村の名前・読み・県の番号。tools/municipalities.json から）。"""
@@ -163,6 +164,9 @@ def write_js(ROOT):
     out = "// 生成：tools/uikit.py（元は tools/find.js と tools/prefkeep.py）\n"
     out += "\n".join(line.strip() for line in src.split("\n") if line.strip() and not line.strip().startswith("//")) + "\n"
     open(os.path.join(ROOT, "find.js"), "w", encoding="utf-8").write(out)
+    # 申込みに要る条件（うちの子・日程）をさがす箱に足す /apply.js（元は tools/apply.js。Nori 2026-11-29）
+    ap = open(os.path.join(HERE, "apply.js"), encoding="utf-8").read()
+    open(os.path.join(ROOT, "apply.js"), "w", encoding="utf-8").write("// 生成：tools/uikit.py（元は tools/apply.js）\n" + "\n".join(l.strip() for l in ap.split("\n") if l.strip() and not l.strip().startswith("//")) + "\n")
     return len(out.encode())
 
 def head(h):
@@ -352,7 +356,7 @@ SVC = {
               [("個別火葬", "個別に火葬", ["立ち会い火葬"]), ("合同火葬", "合同で火葬", []), ("お迎えまたは訪問火葬", "お迎えまたは訪問火葬", ["お迎え"]), ("立ち会い", "立ち会える", ["立ち会い火葬"]), ("霊園・納骨", "霊園・納骨堂", ["霊園", "納骨堂", "納骨"])],
               [("お骨を返してもらえる", "お骨を返してもらえる", []), ("料金を公開", "料金が書いてある", []),
                ("p15", "〜15,000円ではじめられる", []), ("p25", "〜25,000円ではじめられる", []), ("p40", "〜40,000円ではじめられる", []),
-               ("深夜・早朝も受付", "深夜・早朝も受け付け", []), ("粉骨", "粉骨してもらえる", []), ("樹木葬", "樹木葬", []), ("散骨", "散骨してもらえる", [])]),
+               ("深夜・早朝も受付", "深夜・早朝も受け付け", []), ("粉骨", "粉骨してもらえる", []), ("樹木葬", "樹木葬", []), ("散骨", "散骨してもらえる", []), ("カード払い", "カードで払える", [])]),
     "joto": ("迎えたい子は？", "迎え方", [("event", "譲渡会がある", []), ("trial", "トライアル（お試し期間）がある", []), ("online", "オンラインで相談できる", []), ("visit", "見学ができる", [])], []),
 }
 LCONF = {
@@ -624,6 +628,8 @@ def build(ROOT):
             if d == "inu-cafe" and len(parts) == 1: h = cafe_hub(h)
             if d == "jichitai" and len(parts) == 1: h = jichitai_hub(h)
             if 'data-ff="' in h and FIND_JS not in h: h = h.replace("</body>", FIND_JS + "\n</body>", 1)
+            h = h.replace(APPLY_JS + "\n", "").replace(APPLY_JS, "")
+            if re.search(r'data-ff="(?:%s)"' % "|".join(map(re.escape, APPLY_CATS)), h): h = h.replace("</body>", APPLY_JS + "\n</body>", 1)
             h = pref_nav(h, d, parts, slugs)
             h = stock(h, ROOT, cat)
             h = head(h)

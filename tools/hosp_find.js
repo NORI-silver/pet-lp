@@ -5,6 +5,9 @@
   if (!box) return;
   var sel = $id("hospPref"), det = $id("hfDet"), detN = $id("hfDetN"),
       list = $id("hfList"), sum = $id("hfSum");
+  function gev(e, p){ try { window.gtag && gtag("event", e, p); } catch (x) {} }
+  function nfar(r){ return !r.far; }
+  function hd(p){ return fetch("/hospital/data/" + SLUG[p] + ".json").then(function(r){ return r.json(); }); }
   var SLUG = __SLUG__, LABEL = __LABEL__, REG = __REG__, SYM = __SYM__, av = null;
   list.addEventListener("click", function(ev){ var b = ev.target.closest("button[data-pk]"); if (!b) return; pick.set([{p: b.getAttribute("data-pk")}]); box.scrollIntoView({behavior: "smooth", block: "start"}); });
   var NEED = {night:["night"],sunhol:["sun","hol"],h24:["h24"],visit:["visit"],spec:["spec"]}
@@ -72,7 +75,7 @@
     var n = Object.keys(on).filter(function(k){ return !box.querySelector('.hf-det button[data-v="' + k + '"]') ? false : true; }).length;
     detN.textContent = n ? n : "";
     // どのボタンも「いま押したら出る院の数」を data-n に入れる（CSS が（N院）と見せる）。押したあとの「合う病院 N院」と同じ数（2026-11-29）
-    var lv = data && data.filter(function(r){ return !r.far; });
+    var lv = data && data.filter(nfar);
     box.querySelectorAll("button[data-v],button[data-need]").forEach(function(b){
       var k = b.dataset.v, o = Object.assign({}, on), d = k ? need : b.dataset.need;
       if (k) o[k] ? delete o[k] : o[k] = 1;
@@ -87,26 +90,30 @@
     var ps = r.ph[0], im = ps.map(function(p, i){ return '<img src="' + esc(p) + '" alt="' + esc(r.n) + 'の写真' + (i + 1) + '" width="520" height="347" loading="lazy" decoding="async">'; }).join("");
     return '<div class="cs-ph"><div class="cs-ph-s">' + im + '</div>' + (ps.length > 1 ? '<span class="cs-ph-n" aria-hidden="true">📷 ' + ps.length + '</span>' : '') + (r.ph[1] ? '<small class="cs-ph-c">' + esc(r.ph[1]) + '</small>' : '') + '</div>';
   }
-  function card(r, unk){
+  function card(r){
     var b = [];
     if (r.a) b.push('<span>' + esc(r.a.length > 22 ? r.a.slice(0, 22) + "…" : r.a) + '</span>');
     function badge(l){ var x = '<span>' + esc(l) + '</span>'; if (l && b.indexOf(x) < 0) b.push(x); }
     keys().forEach(function(k){ if (k === "open" ? openNow(r) : has(r, k)) badge(LABEL[k] || NEEDL[k] || k.slice(2)); });
     FEAT.forEach(function(f){ if (b.length < 6 && has(r, f[0])) badge(f[1]); });
-    unk.forEach(function(k){ b.push('<span class="u">' + esc(LABEL[k] || NEEDL[k] || k.slice(2)) + 'は不明</span>'); });
-    var top = r.tel ? '<a href="tel:' + esc(r.tel) + '" data-k="tel" data-ga>📞 電話する</a>' : '<a href="' + esc(r.u) + '"' + TB + ' data-k="site" data-ga>公式サイト ↗</a>';
+    // 「◯◯は不明」の札は出さない。サイトがなければ獣医師会のその病院のページ（r.sr）、どちらもなければリンクなし（Nori 2026-11-29）
+    var site = r.u || r.sr || "", sa = '<a href="' + esc(site) + '"' + TB + ' data-k="site" data-ga>' + (r.u ? "公式サイト" : "獣医師会の掲載ページ");
+    var top = r.tel ? '<a href="tel:' + esc(r.tel) + '" data-k="tel" data-ga>📞 電話する</a>' : (site ? sa + ' ↗</a>' : '');
     var route = r.ad ? '<a class="l" href="https://www.google.com/maps/dir/?api=1&destination=' + enc(r.ad) + '"' + TB + ' data-k="route">📍 経路を見る</a>' : '';
     var sub = [];
-    if (r.tel) sub.push('<a href="' + esc(r.u) + '"' + TB + ' data-k="site" data-ga>公式サイト</a>');
-    if (r.pg) sub.push('<a href="' + esc(r.pg) + '">診療内容の詳細</a>');
+    if (r.tel && site) sub.push(sa + '</a>');
+    // くわしくは、この病院だけのページか、カードの中の折りたたみ（一覧へ飛ばさない）
+    if (r.pg) sub.push('<a href="' + esc(r.pg) + '" data-k="detail" data-ga>診療内容の詳細</a>');
     if (r.ad && r.y.indexOf("visit") < 0) sub.push('<a href="/?to=' + enc(r.ad) + '#form" data-k="taxi" data-ga>🚕 ペットタクシーの料金</a>');
-    return '<div class="hc">' + picHtml(r) + '<a class="hc-n" href="' + esc(r.pg || r.u) + '"' + (r.pg ? '' : TB) + '>' + esc(r.n) + '</a>'
+    var more = !r.pg && r.m ? '<details class="hc-m"><summary>診療内容の詳細</summary><p>' + r.m.map(function(x){ return '<b>' + esc(x[0]) + '</b>' + esc(x[1]); }).join("</p><p>") + '</p></details>' : '', nh = r.pg || site;
+    return '<div class="hc">' + picHtml(r) + (nh ? '<a class="hc-n" href="' + esc(nh) + '"' + (r.pg ? '' : TB) + '>' + esc(r.n) + '</a>' : '<b class="hc-n">' + esc(r.n) + '</b>')
       + (b.length ? '<p class="hc-b">' + b.join("") + '</p>' : '')
       + ((r.ad || r.c) ? '<p class="hc-l"><i aria-hidden="true">📍</i><span>' + esc(r.ad || r.c) + '</span></p>' : '')
       + (r.h ? '<p class="hc-l"><i aria-hidden="true">🕘</i><span>診療時間：' + esc(r.h) + '</span></p>' : '')
       + (r.x ? '<p class="hc-l"><i aria-hidden="true">💤</i><span>休診：' + esc(r.x) + '</span></p>' : '')
       + (r.ar ? '<p class="hc-l"><i aria-hidden="true">🏠</i><span>来てくれる地域：' + esc(r.ar) + '</span></p>' : '')
-      + '<div class="hc-a2">' + top + route + '</div>'
+      + more
+      + ((top || route) ? '<div class="hc-a2' + (top && route ? '' : ' hc-a1') + '">' + top + route + '</div>' : '')
       + '<div class="hc-a fc-acts">' + (r.rv ? '<div class="emg-score" data-id="' + esc(r.rv) + '"></div>' : '') + sub.join("") + '</div></div>';
   }
   function match(arr, ks, usePlace){
@@ -131,7 +138,7 @@
       return;
     }
     if (!data) { sum.textContent = "読み込んでいます…"; return; }
-    var ks = keys(), m = match(data.filter(function(r){ return !r.far; }), ks, true), ok = m[0], unk = m[1];
+    var ks = keys(), m = match(data.filter(nfar), ks, true), ok = m[0], unk = m[1];
     // 夜の時間に開いたときは、夜間・救急の病院を先に（受付中とは言い切らない）
     var nightFirst = night() && need !== "night";
     // 写真のある病院を先に（Nori 2026-11-22）
@@ -143,26 +150,26 @@
     var all = ok.concat(unk), html = ""; pic = 0;
     all.slice(0, shown).forEach(function(x, i){
       if (i === ok.length && unk.length) html += '<p class="hf-h">条件が公式の情報に書いていない病院（行く前に確かめてください）</p>';
-      html += card(x[0], x[1]);
+      html += card(x[0]);
     });
     if (all.length > shown) html += '<button type="button" class="hf-more">あと' + (all.length - shown) + '院を見る</button>';
     if (!ok.length) {
       // 0件のとき：どの条件を外せば何院見つかるか
       var alt = [];
       ks.forEach(function(k){
-        var rest = ks.filter(function(x){ return x !== k; }), n = match(data.filter(function(r){ return !r.far; }), rest, true)[0].length;
+        var rest = ks.filter(function(x){ return x !== k; }), n = match(data.filter(nfar), rest, true)[0].length;
         if (n) alt.push('<button type="button" data-drop="' + esc(k) + '">「' + esc(LABEL[k] || NEEDL[k] || (NEEDL[need] && NEED[need].indexOf(k) >= 0 ? NEEDL[need] : k.slice(2))) + '」を外す（' + n + '院）</button>');
       });
-      if (places.some(function(p){ return p.c || p.s; }) || t) { var n2 = match(data.filter(function(r){ return !r.far; }), ks, false)[0].length; if (n2) alt.push('<button type="button" data-drop="place">' + esc(prefsOf().join("・")) + 'の全体で見る（' + n2 + '院）</button>'); }
+      if (places.some(function(p){ return p.c || p.s; }) || t) { var n2 = match(data.filter(nfar), ks, false)[0].length; if (n2) alt.push('<button type="button" data-drop="place">' + esc(prefsOf().join("・")) + 'の全体で見る（' + n2 + '院）</button>'); }
       alt.push('<a href="/emergency/#pref=' + enc(v) + '">緊急のときの連絡先</a>');
       html = '<div class="hf-none">' + esc(pl) + "で、この条件に合う病院はまだ見つかっていません。<div class=\"hf-alt\">" + alt.join("") + "</div></div>" + html;
     }
     // 少ないとき（3院まで）は、近くの県の病院も
     if (ok.length < 3) {
       var nb = [];
-      PlacePick.near(v).forEach(function(p){ if (near[p] && prefsOf().indexOf(p) < 0) match(near[p].filter(function(r){ return !r.far; }), ks, false)[0].forEach(function(x){ nb.push([x[0], p]); }); });
+      PlacePick.near(v).forEach(function(p){ if (near[p] && prefsOf().indexOf(p) < 0) match(near[p].filter(nfar), ks, false)[0].forEach(function(x){ nb.push([x[0], p]); }); });
       data.filter(function(r){ return r.far; }).forEach(function(r){ if (!judge(r, ks)[0]) nb.push([r, ""]); });
-      if (nb.length) html += '<p class="hf-h">近くの県の病院</p>' + nb.slice(0, 8).map(function(x){ return card(x[0], []); }).join("");
+      if (nb.length) html += '<p class="hf-h">近くの県の病院</p>' + nb.slice(0, 8).map(function(x){ return card(x[0]); }).join("");
       else if (!Object.keys(near).length) loadNear(v);
     }
     list.innerHTML = html;
@@ -172,12 +179,12 @@
   function prefsOf(){ var o = []; places.forEach(function(p){ if (o.indexOf(p.p) < 0) o.push(p.p); }); return o; }
   function loadNear(v){
     if (loadNear.v === v) return; loadNear.v = v;
-    Promise.all(PlacePick.near(v).map(function(p){ return SLUG[p] ? fetch("/hospital/data/" + SLUG[p] + ".json").then(function(r){ return r.json(); }).then(function(j){ near[p] = j; }).catch(function(){}) : null; }))
+    Promise.all(PlacePick.near(v).map(function(p){ return SLUG[p] ? hd(p).then(function(j){ near[p] = j; }).catch(function(){}) : null; }))
       .then(function(){ if (places.length && places[0].p === v) draw(); });
   }
   function get(pf){
     if (cache[pf]) return Promise.resolve(cache[pf]);
-    return fetch("/hospital/data/" + SLUG[pf] + ".json").then(function(r){ return r.json(); }).catch(function(){ return []; })
+    return hd(pf).catch(function(){ return []; })
       .then(function(j){ j.forEach(function(r){ r._p = pf; }); cache[pf] = j; spots = []; return j; });
   }
   function load(){
@@ -210,7 +217,7 @@
   }
   box.addEventListener("click", function(ev){
     var b = ev.target.closest("button, a[data-sos]"); if (!b || b.closest(".pp")) return;
-    if (b.dataset.sos !== undefined) { ev.preventDefault(); need = "night"; draw(); list.scrollIntoView({behavior: "smooth"}); try { window.gtag && gtag("event", "hosp_sos", {pref: sel.value || "all"}); } catch (x) {} return; }
+    if (b.dataset.sos !== undefined) { ev.preventDefault(); need = "night"; draw(); list.scrollIntoView({behavior: "smooth"}); gev("hosp_sos", {pref: sel.value || "all"}); return; }
     if (b.classList.contains("hf-mo")) { b.parentNode.classList.add("open"); return; }
     if (b.id === "hfGo") { list.scrollIntoView({behavior: "smooth"}); return; }
     if (b.id === "hfClear") { on = {}; need = ""; pick.clearText(); shown = 30; draw(); return; }
@@ -219,13 +226,13 @@
       // 専門診療は、診療科目などを選べるように開く
       if (need === "spec") det.open = true;
       shown = 30; draw();
-      try { window.gtag && gtag("event", "hosp_filter", {key: "need:" + (need || "none"), on: 1, pref: sel.value || "all"}); } catch (x) {}
+      gev("hosp_filter", {key: "need:" + (need || "none"), on: 1, pref: sel.value || "all"});
       return;
     }
     var k = b.dataset.v; if (!k) return;
     if (on[k]) delete on[k]; else on[k] = 1;
     shown = 30; draw();
-    try { window.gtag && gtag("event", "hosp_filter", {key: k, on: on[k] ? 1 : 0, pref: sel.value || "all"}); } catch (x) {}
+    gev("hosp_filter", {key: k, on: on[k] ? 1 : 0, pref: sel.value || "all"});
   });
   list.addEventListener("click", function(ev){
     var m = ev.target.closest(".hf-more"); if (m) { shown += 30; draw(); return; }
@@ -233,7 +240,7 @@
     if (d) { var k = d.dataset.drop; if (k === "place") { pick.clearText(); pick.set(prefsOf().map(function(p){ return {p: p}; })); return; } else if (on[k]) delete on[k]; else need = ""; draw(); return; }
     // 公式サイト・電話・タクシー・経路はここだけで数える（ga.js は data-ga のリンクを数えない）。会社ごとに集計できるよう病院名と行き先のホストも送る（2026-11-16）
     var a = ev.target.closest("a[data-k]"), c = a && a.closest(".hc"), nm = c && c.querySelector(".hc-n");
-    if (a) try { window.gtag && gtag("event", {taxi: "facility_taxi", tel: "tel_click", route: "hosp_route"}[a.dataset.k] || "official_site", {cat: "hospital", from: "hosp_find", company_name: nm ? nm.textContent.trim().slice(0, 80) : "", host: a.dataset.k === "site" ? a.hostname : "", pref: sel.value || "", transport_type: "beacon"}); } catch (x) {}
+    if (a) gev({taxi: "facility_taxi", tel: "tel_click", route: "hosp_route"}[a.dataset.k] || "official_site", {cat: "hospital", from: "hosp_find", company_name: nm ? nm.textContent.trim().slice(0, 80) : "", host: a.dataset.k === "site" ? a.hostname : "", pref: sel.value || "", transport_type: "beacon"});
   });
   // どこで：都道府県（いくつでも）・市区町村・駅の候補つきの入力（/place.js）
   var tm, cnt0 = {};
@@ -249,7 +256,7 @@
       var first = ps.length ? ps[0].p : "";
       sel.value = first; if (first) prefPut(first); prefLinks(first);
       if (!box.dataset.pref) try { history.replaceState(null, "", location.pathname + location.search + (first ? "#pref=" + enc(first) : "")); } catch (x) {}
-      try { window.gtag && gtag("event", "hosp_filter", {key: "place", on: ps.length, pref: prefsOf().join(",") || "all"}); } catch (x) {}
+      gev("hosp_filter", {key: "place", on: ps.length, pref: prefsOf().join(",") || "all"});
       if (prefsOf().join(",") !== load.k) load(); else { shown = 30; draw(); }
     }});
   function start(ps){ ps = ps.filter(function(p){ return SLUG[p.p]; }); pick.set(ps, true); places = pick.get(); if (places.length) { sel.value = places[0].p; prefLinks(sel.value); } load(); }

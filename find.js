@@ -77,6 +77,7 @@ it._yen = +(at(it,"data-yen") || 0) || null;
 it._ll = it.hasAttribute("data-lat") ? [+at(it,"data-lat"), +at(it,"data-lng")] : null;
 it._area = "";
 each(it.querySelectorAll(".ux-c-l"), function(r){ var i = r.querySelector("i"); if (i && i.textContent.indexOf("🚗") >= 0) it._area = r.textContent.replace("🚗", "").trim(); });
+if (!it._area && it.getAttribute("data-ar")) it._area = it.getAttribute("data-ar");  // 共通のカード（tools/cardpolicy.py）は来てくれる地域を data-ar に持つ
 }
 items.forEach(initItem);
 var sortSel = id("ffSort");

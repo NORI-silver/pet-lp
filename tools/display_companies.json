@@ -7751,8 +7751,27 @@
     "tax": "税込",
     "src": "https://pettaxi-osanpo.com/pettaxi",
     "pick": {
-     "yen": 1800,
-     "unknownOver": 20
+     "base": [
+      1800,
+      20
+     ],
+     "tiers": [
+      [
+       21,
+       25,
+       480
+      ],
+      [
+       26,
+       70,
+       330
+      ],
+      [
+       71,
+       null,
+       230
+      ]
+     ]
     },
     "back": {},
     "wait": {
@@ -7790,6 +7809,162 @@
     "24時間受付",
     "カード払い可"
    ]
+  },
+  {
+   "id": "D26c69f3",
+   "name": "アニタク アニマルタクシー広島",
+   "pref": "広島県",
+   "areas": [
+    "広島"
+   ],
+   "area_text": "広島市西区横川町から全国へ",
+   "shop": [
+    34.41,
+    132.45
+   ],
+   "fare": {
+    "base": [
+     3000,
+     0
+    ],
+    "tiers": [
+     [
+      1,
+      null,
+      200
+     ]
+    ],
+    "tax": "税込",
+    "src": "https://s26n3.crayonsite.net/p/2/",
+    "pick": {
+     "places": [
+      [
+       "広島市",
+       0
+      ]
+     ],
+     "per": 100
+    },
+    "back": {},
+    "wait": {
+     "free": 0,
+     "unit": 10,
+     "yen": 250
+    },
+    "night": {
+     "from": 22,
+     "to": 8,
+     "rate": 0.2,
+     "by": "driven"
+    },
+    "notes": [
+     "高速料金は乗せている区間だけ実費です。"
+    ]
+   },
+   "pay": "現金・カード・QRコード決済・電子マネー・振込",
+   "url": "https://s26n3.crayonsite.net/",
+   "long": true,
+   "hours": "0-24",
+   "flex": false,
+   "closed": [],
+   "lead_days": 0,
+   "cut": null,
+   "animals": {
+    "all": true,
+    "only": false,
+    "ok": [],
+    "no": []
+   },
+   "car_type": "軽バン",
+   "limits": [
+    "同乗は2人まで",
+    "大型犬2頭まで"
+   ],
+   "points": [
+    "当日予約可",
+    "24時間受付",
+    "カード払い可"
+   ],
+   "anywhere": true,
+   "ng_prefs": [
+    "沖縄"
+   ],
+   "ride_ge_pick": true,
+   "far": [
+    "北海道",
+    "青森",
+    "岩手",
+    "宮城",
+    "秋田",
+    "山形",
+    "福島",
+    "茨城",
+    "栃木",
+    "群馬",
+    "埼玉",
+    "千葉",
+    "東京",
+    "神奈川",
+    "新潟",
+    "富山",
+    "石川",
+    "福井",
+    "山梨",
+    "長野",
+    "岐阜",
+    "静岡",
+    "愛知",
+    "三重",
+    "滋賀",
+    "京都",
+    "大阪",
+    "兵庫",
+    "奈良",
+    "和歌山",
+    "鳥取",
+    "島根",
+    "岡山",
+    "山口",
+    "徳島",
+    "香川",
+    "愛媛",
+    "高知",
+    "福岡",
+    "佐賀",
+    "長崎",
+    "熊本",
+    "大分",
+    "宮崎",
+    "鹿児島"
+   ]
+  },
+  {
+   "id": "Dd2aef92",
+   "name": "ゆららペットタクシー",
+   "pref": "千葉県",
+   "areas": [
+    "千葉"
+   ],
+   "area_text": "千葉市を中心に",
+   "shop": [
+    35.61,
+    140.12
+   ],
+   "fare": null,
+   "pay": "",
+   "url": "https://yurara-pet-taxi.com/",
+   "hours": "",
+   "flex": false,
+   "closed": [],
+   "lead_days": null,
+   "cut": null,
+   "animals": {
+    "all": false,
+    "only": false,
+    "ok": [],
+    "no": []
+   },
+   "points": []
   }
  ],
  "partner_points": {

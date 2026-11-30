@@ -6,6 +6,8 @@
 import json, os, re
 import prefkeep
 import facility_review_links as RL
+import rojin_review
+_RV_OK = rojin_review.verified_ids()
 
 J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rojin.json"), encoding="utf-8"))
 
@@ -56,13 +58,15 @@ def _card(e, h):
     # [B] 2026-11-22 Nori「他のサイトにいって追加で調べることがないように」：公式サイトに書いてある料金・条件・時間などもカードに
     for f in h.get("facts", []):
         if (f["k"] in ("料金", "ふくまれるお世話", "別料金", "受け入れ条件", "見学・面会", "病院", "用意するもの", "営業・受付時間", "お支払い", "部屋", "お世話", "1泊・日帰り", "定休日", "駐車場") and not (f["k"] == "見学・面会" and h.get("visit"))) or (f.get("show") and not (f["k"] in ("見学", "面会") and h.get("visit"))):
-            extra += f'<small>{e(f["k"])}：{e(f["sum"] if f["k"] == "料金" and f.get("cardsum") and f.get("sum") else f["v"])}</small>'  # 長い条件つきの料金（cardsum: true の施設）：一覧のもとのカードには要約。全文（出典つき）は tools/cardpolicy.py が rojin.json から県のページのカードの「料金（全文）」に置く
+            extra += f'<small>{e("追加でかかるお金" if f.get("extra") else f["k"])}：{e(f["sum"] if f["k"] == "料金" and f.get("cardsum") and f.get("sum") else f["v"])}</small>'  # 長い条件つきの料金（cardsum: true の施設）：一覧のもとのカードには要約。全文（出典つき）は tools/cardpolicy.py が rojin.json から県のページのカードの「料金（全文）」に置く
     for label, value in decisionfit.rows("rojin-home", h):
         extra += f'<small>{e(label)}：{e(value)}</small>'
     fa = f' data-cat="rojin" data-fid="{e(h["id"])}" data-name="{e(h["name"])}"' + (' data-partner="1"' if h.get("partner") else '')  # facility.js（問い合わせ文・提携先へは当サイトから送る）
     review = RL.link("rojin", h, scope="facility")
-    if not review and h.get("review_query"):
-        review = f'<div class="emg-score" data-id="{e(h["id"])}"></div>'
+    if not review and h["id"] in _RV_OK:
+        review = f'<div class="emg-score" data-id="{e(h["id"])}" data-rg="1"></div>'
+    elif not review:
+        review = '<small class="rv-unk" hidden></small>'  # 「未確認」の文字は出さない（Nori 2026-11-29）  # 確かめ済みの場所IDがない施設。カードの形（faccard の「そのほか」）を保つ役目もある
     return (f'<div class="emg-item emg-co"{decisionfit.attrs("rojin-home", h)}{fa}><a href="{e(h["url"])}" target="_blank" rel="noopener"><b>{e(h["name"])}</b></a>'
             f'<small>{e(h["city"])}</small>{extra}'
             + review + "</div>")
@@ -114,7 +118,7 @@ def render(ctx):
         {"@type": "ListItem", "position": 1, "name": "ペットのくらし窓口", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": H1, "item": url}]},
       {"@context": "https://schema.org", "@type": "ItemList", "name": H1, "numberOfItems": len(shown),
-       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": h["name"], "url": h["url"]} for i, h in enumerate(shown[:80])]},  # 80件まで（全国ページを gzip 60800 バイト未満に保つ。numberOfItems は全件数のまま。ページ本体のカードは全件）
+       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": h["name"], "url": h["url"]} for i, h in enumerate(shown[:40])]},  # 40件まで（全国ページを gzip 60800 バイト未満に保つ。numberOfItems は全件数のまま。ページ本体のカードは県ごと3件＋固定）。80件から40件にして、施設を足しても全国の県ごとの3件が2件に落ちないようにした
       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}],
       ensure_ascii=False, separators=(",", ":")) + "\n</script>"
@@ -180,7 +184,7 @@ def apply_public_snippets(root):
 
 def review_rows():
     """口コミの場所を探すことば（booking/Code.gs の EMG_REVIEWS に足す）。"""
-    return [h for h in J["homes"] if h.get("review_query")]
+    return []  # 名前だけの検索では口コミを出さない。確かめ済みの場所IDがある施設は tools/rojin_review_places.json（booking/Code.gs の ROJIN_REVIEW_PLACES）
 
 def urls(SITE):
     return [f"{SITE}/{SLUG}/"]
