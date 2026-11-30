@@ -97,7 +97,7 @@
     cards.forEach(function(c){ c._vis = any ? !!(c.offsetParent || c.classList.contains("fc-hid")) : !c.closest(".emg-pref[hidden]"); });
     fo.forEach(function(c){ c.classList.add("fc-off"); });
     box.querySelectorAll(".fp-btns[data-g=f] button").forEach(function(b){
-      var v = b.getAttribute("data-v"), t = ftOn.indexOf(v) >= 0 ? ftOn.filter(function(x){ return x !== v; }) : ftOn.concat(v);
+      var v = b.getAttribute("data-v"), t = ftOn.indexOf(v) >= 0 ? ftOn : ftOn.concat(v); // 押してあるボタンは、いまの結果の数（Nori 2026-11-30）
       b.setAttribute("data-n", cards.filter(function(c){
         return c._vis && t.every(function(x){ return c._ft.indexOf("|" + x + "|") >= 0; }) && (!any || c._s === "ok");
       }).length);

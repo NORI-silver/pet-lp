@@ -266,7 +266,7 @@ mb.textContent = "のこり" + (vis.length - N) + unit + "を見る"; mb.hidden 
 var all0 = count([], pf, qs)[0];
 btns.forEach(function(b){
 var k = at(b,"data-k"), n = count([k], pf, qs)[0], an = at(b,"data-g") === "a";
-var on1 = ks.indexOf(k) >= 0, t = ks.filter(function(x){ return on1 ? x !== k : !(an && x.indexOf("a:") === 0); }); if (!on1) t.push(k);
+var on1 = ks.indexOf(k) >= 0, t = on1 ? ks.slice() : ks.filter(function(x){ return !(an && x.indexOf("a:") === 0); }); if (!on1) t.push(k);
 b.textContent = idle ? LBL[k] : LBL[k] + "（" + count(t, pf, qs)[0] + unit + "）";
 b.hidden = at(b,"aria-pressed") !== "true" && !idle && (an ? !n : (!n || (n >= all0 && all0 > 3)));
 });
