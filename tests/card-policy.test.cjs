@@ -86,7 +86,8 @@ console.log(`card-policy OK cards=${cards} rojin=${rojin} hotel=${hotels} sitter
   const t2 = require("fs").readFileSync(require("path").join(__dirname, "..", "rojin-home", "index.html"), "utf8");
   const i2 = t2.indexOf('data-fid="R-HT003"');
   assert(i2 > 0, "R-HT003 のカードがない");
-  const blk = t2.slice(i2, i2 + 4000).split('data-fid="')[1 + 0] !== undefined ? t2.slice(i2, i2 + 3000) : "";
+  const nx = t2.indexOf('data-fid="', i2 + 20);  // このカードの中だけを見る（後ろに次の県の見出しやカードが来ても数えない。2026-11-30 岩手のページができた）
+  const blk = t2.slice(i2, nx > 0 ? Math.min(nx, i2 + 3000) : i2 + 3000);
   assert(!/"a":\["dog"/.test(blk.slice(0, 400)), "R-HT003 が犬の対応になっている");
   assert(!blk.includes("老犬ホーム・老猫ホーム"), "R-HT003 の古い記載が残っている");
 }
@@ -94,7 +95,7 @@ console.log(`card-policy OK cards=${cards} rojin=${rojin} hotel=${hotels} sitter
 // R-HT003：「現在休止中」は公式サイトのトップで 2026-11-27 に確かめた記載。カードに出典URLと確認日つきで出す。
 {
   const f2 = require("fs"), p2 = require("path");
-  const t3 = f2.readFileSync(p2.join(__dirname, "..", "rojin-home", "index.html"), "utf8");
+  const t3 = f2.readFileSync(p2.join(__dirname, "..", "rojin-home", "iwate", "index.html"), "utf8");  // 2026-11-30 岩手のページができ、くわしい中身は県のページのカードにある
   const i3 = t3.indexOf('data-fid="R-HT003"');
   const b3 = t3.slice(i3, t3.indexOf('data-fid="', i3 + 20));
   assert(/現在休止中/.test(b3) && /出典：(<a[^>]*>)?公式サイト/.test(b3) && /確認日 2026-11-27/.test(b3), "R-HT003 の休止中の記載に出典と確認日がない");
