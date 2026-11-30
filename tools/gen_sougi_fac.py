@@ -4,7 +4,7 @@
 # 書くのは tools/sougi_facilities.json の値（公式サイトに書いてある名前・市区町村・できること・料金の例）と、そこから数えたことだけ。
 # 電話番号・番地・順位・おすすめは書かない。書いていないこと＝「しない」ではなく「公式サイトに書いていない」。言い方はやさしく。
 # 各ページに「ここまでのペットタクシー」（facility.js の facility_taxi）・問い合わせ文（copy_inquiry）・口コミの星（reviews.js）。
-import json, os
+import json, os, re
 import gen_dogrun, gen_sougi
 import facility_cards as FC
 import faccard as _FCARD
@@ -119,6 +119,11 @@ def render(ctx, f):
     can = [lab for k, lab, _ in SVC if _has(f, k)]
     tparts = [w for w, ok in (("料金", f.get("price")), ("立ち会い", _has(f, "立ち会い火葬")), ("お迎え", _has(f, "お迎え") or _has(f, "訪問火葬")), ("納骨", _has(f, "納骨") or _has(f, "納骨堂"))) if ok]
     title = f"{nm}（{f['city']}）｜{'・'.join(tparts)}｜ペットタクシー予約窓口"
+    # [B] 11/30 Nori「CTRを倍にして」：決まり文句の「料金」より、公式サイトの火葬料金の例（最初の金額）を題名に（葬儀の施設ページは CTR 0.8%）。
+    _m = re.match(r"([^。、]*?火葬[^。、]*?)(\d[\d,]*円)", f.get("price") or "")
+    if _m:
+        _t = f"{nm}（{f['city']}）｜火葬料金の例{_m.group(2)}・{'・'.join(w for w in tparts if w != '料金') or '返骨'}｜ペットタクシー予約窓口"
+        if len(_t) <= 66: title = _t
     lead1 = f"{nm}は、{pf}{f['city']}の{kind}で、公式サイトに{'・'.join(can)}を書いています（{ck}に確認）。"
     desc = lead1
     # 指名検索の表示があり、火葬と納骨の両方を明記する施設。料金は本文と同じ掲載例を使う。
