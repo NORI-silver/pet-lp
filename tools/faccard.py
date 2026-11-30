@@ -652,7 +652,7 @@ CSS = """<style id="fccss">
 .fc-name{margin:0}.fc-name>a{font-size:1.02rem;line-height:1.45;color:var(--ink,#2b2622);text-decoration:none;display:block}.fc-name>a b{font-weight:800}
 .fc-catch{display:inline-block;align-self:flex-start;font-size:.76rem;font-weight:700;color:#a8410b;background:#fff1e6;border-radius:999px;padding:2px 9px;margin:6px 0 0!important;line-height:1.5}
 .fc-line,.fc-price{display:flex;gap:6px;align-items:flex-start;font-size:.86rem;line-height:1.55;color:var(--ink-2,#5a524b);margin:4px 0 0!important}
-.fc-line>span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
+.fc-line>span{display:block;min-width:0;overflow-wrap:anywhere}
 .fc-price{font-weight:800;color:var(--ink,#2b2622);font-size:.92rem}
 .fc-i{flex:0 0 auto;width:16px;height:16px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--o,#e8590c)}
 .fc-k{font-size:.72rem;font-weight:700;color:var(--ink-3,#6b625b);background:#f4f1ee;border-radius:6px;padding:1px 6px;margin-right:6px}
@@ -755,7 +755,7 @@ def _star_pad(h):
     return "".join(out)
 
 _EST_BASE = 52 * 1024
-_EST_ROJIN_NATIONAL = 59904  # 2026-11-30 デイケア・訪問介護を足すとカードの「預け方」の分だけ県ごと3件の見積もりが上がり2件に落ちるため 59,904（足した施設は県の枠の後ろに回す）。実際の上限は変えない。 2026-11-30 カードの「医療・見守り」「お世話」を公式サイトの文で埋めると見積もりがさらに上がり16施設が消えるため 57,344。出来上がりは info-light の上限の内か tests で見る。 2026-11-30 main の料金の追加（#992〜#997）とカードの5行で県ごと3件の見積もりが上がり2件に落ちて17施設が消えるため 55,808（55,040+768）。実際の上限（61,440・cardpolicy 60,800）は変えない。もとの説明： 老犬ホームの全国のページだけ：県ごと3件の見積もりが料金の項目を足すと53,608になり、52*1024（53,248）を360バイト超えて2件に落ちるため。実際の上限（61,440・cardpolicy 60,800）は変えない。2026-11-28 さらに4施設（R027・R036・R142・R122）の料金の項目を足すと3件の見積もりが53,865になり、前の上限53,760を105バイト超えて2件に落ち20施設が消えるため、54,016（53,248+768）にした。出来上がりの全国のページは gzip 60,659（実際の上限60,800の内） 2026-11-28 #926 が全国のページに集計の箱（stats_html）を足し、見積もりが54,016を超えて県ごと2件に落ち20施設が消えるため、54,528（54,016+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。出来上がりの全国のページは gzip 60,233、data-fid 115のまま 2026-11-29 老犬・老猫ホームを9施設足し、空き項目を公式サイトの文で埋めると県ごと3件の見積もりが54,872になり2件に落ち18施設が消えるため、55,040（54,528+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。
+_EST_ROJIN_NATIONAL = 60928  # 2026-11-30 カードの行を短い形にそろえた分と main の山梨のページの分で、県ごと3件の見積もりが上がり16施設が消えるため 60,928。実際の上限は変えない。 2026-11-30 デイケア・訪問介護を足すとカードの「預け方」の分だけ県ごと3件の見積もりが上がり2件に落ちるため 59,904（足した施設は県の枠の後ろに回す）。 2026-11-30 見守りカメラ・様子の報告の項目（camrep_import）を足すと県ごと3件の見積もりが上がり15施設が消えるため 58,368（57,344+1024）。実際の上限は変えない。 2026-11-30 カードの「医療・見守り」「お世話」を公式サイトの文で埋めると見積もりがさらに上がり16施設が消えるため 57,344。出来上がりは info-light の上限の内か tests で見る。 2026-11-30 main の料金の追加（#992〜#997）とカードの5行で県ごと3件の見積もりが上がり2件に落ちて17施設が消えるため 55,808（55,040+768）。実際の上限（61,440・cardpolicy 60,800）は変えない。もとの説明： 老犬ホームの全国のページだけ：県ごと3件の見積もりが料金の項目を足すと53,608になり、52*1024（53,248）を360バイト超えて2件に落ちるため。実際の上限（61,440・cardpolicy 60,800）は変えない。2026-11-28 さらに4施設（R027・R036・R142・R122）の料金の項目を足すと3件の見積もりが53,865になり、前の上限53,760を105バイト超えて2件に落ち20施設が消えるため、54,016（53,248+768）にした。出来上がりの全国のページは gzip 60,659（実際の上限60,800の内） 2026-11-28 #926 が全国のページに集計の箱（stats_html）を足し、見積もりが54,016を超えて県ごと2件に落ち20施設が消えるため、54,528（54,016+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。出来上がりの全国のページは gzip 60,233、data-fid 115のまま 2026-11-29 老犬・老猫ホームを9施設足し、空き項目を公式サイトの文で埋めると県ごと3件の見積もりが54,872になり2件に落ち18施設が消えるため、55,040（54,528+512）にした。実際の上限（61,440・cardpolicy 60,800）は変えない。
 _EST_LIMIT = _EST_BASE
 _ROJIN_NATIONAL_KEEP = ("R021", "R120", "R049", "R101", "R030", "R031", "R050", "R028", "R075", "R083", "R141", "R051", "R068", "R070", "R138", "R037", "R072", "R011", "R043", "R019", "R027", "R001", "R057", "R026", "R018", "R025", "R158", "R165")  # 2026-11-30 老犬ホームの公式サイトの写真を18施設足したとき、県ごと3件の並びが変わり全国のページから押し出されたR158も固定（R042と入れ替わるだけで、県ごとの件数は3のまま）。 2026-11-30 老犬ホームの写真を18施設足したとき全国のページから押し出された5件（R028・R051・R075・R083・R141）も固定。 2026-11-29 老犬ホームの写真を9施設足したとき押し出された10件（R072・R011・R043・R019・R027・R001・R057・R026・R018・R025）も固定。 2026-11-29 公式サイトで確かめた8施設を足したとき、県ごとの3件の枠から押し出された3件（R068・R070・R138。足す前に全国のページに出ていた）と、同じ福岡県の枠にいるR037。tests/rojin-national-baseline.test.cjs が全国のページから消えた施設を検出する  2026-11-30 岡山に施設が増え、前から全国のページに出ていた R165 が県の3件の枠から押し出されるので足す
 _SOUGI_NATIONAL_KEEP = ("S0b9ae7", "S0d9e61", "S117e63", "S11d757", "S1b8c6d", "S1f8f5f", "S2a5368", "S2de21d", "S3f334a", "S41c14a", "S5222d0", "S546706", "S57a0db", "S611d1d", "S6940fc", "S6f6b42", "S70883b", "S7755d5", "S7c8f28", "S822672", "S8cafa0", "S932ef2", "S971a58", "Sa4611d", "Sb4f878", "Sbcaec6", "Scce51a", "Sd0edb1", "Sda5bf8", "Sf259f2", "Sf73179", "Sfb3759", "Sfff2f8")  # 2026-11-28 に全国のページに出ていた施設（tests/sougi-national-baseline.test.cjs）。取り込みで施設が増えても県ごとの枠から押し出さない
@@ -834,7 +834,9 @@ def _one(h, conf, fbn):
     h2 = "".join(out)
     if "emg-item emg-co fc" not in h2: return h
     h2 = rows(h2)
-    if 'id="fccss"' not in h2:
+    if 'id="fccss"' in h2:  # 前に入れた古い CSS は今の CSS に置きかえる（2026-11-30 行の1行どめをやめた分が残らないように）
+        h2 = re.sub(r'<style id="fccss">.*?</style>', lambda m: CSS, h2, count=1, flags=re.S)
+    else:
         h2 = h2.replace("</head>", CSS + "\n</head>", 1)
         h2 = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + sprite_for(h2), h2, count=1)
     if "data-fp" not in h2 and "data-hf" not in h2:  # 動物病院は /hosp.js のさがす欄（tools/hosp_find.py）

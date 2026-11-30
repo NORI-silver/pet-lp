@@ -19,7 +19,7 @@
 前からある違反は tools/rules_baseline.json に入っていて、新しく増えたものだけで止める（直ったものは --prune で消える。
 足して逃げない）。新しい決まりを足したら、ここと AGENTS.md の「品質の決まり」の両方に書く。
 """
-import json, os, re, sys
+import html, json, os, re, sys
 from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -86,6 +86,9 @@ REASONS = {
     "contact": "公式サイトも問い合わせ先もない施設を載せている（Nori 11/22「サイト開けなくて問い合わせないところは掲載しない」。データから外すか、公式サイト・獣医師会の一覧の電話（tel・tel_src）を入れる）",
     "owner": "施設の一覧のさがす欄に「よく使用される項目」がない（Nori 11/17「自分の子にあてはまるものを探してる」→ 2026-11-26 本人の指示で「よく使用される項目」に改名。tools/ownerfit.py）",
     "card": "タクシー以外の施設のカードが共通のカード（tools/cardskin.py の形）になっていない", "wall": f"図・表・箇条書きのない文が{WALL_MAX}字を超えて続く",
+    "cardsrc": "カードに出典・確認日を出している（データにだけ持つ。Nori 11/30「出典公式サイトとかは裏側で持っておいて。表には出さないで」。cardpolicy.SHOW_SRC）",
+    "cardtext": "カードの行が公式サイトから写したままの形（※・区切りで終わる・かっこで囲んだだけ・項目名のくり返し・-->・¥・全角の数字・【】・箇条書きの印・~・「です」で終わる。Nori 11/30 のスクショと書き方の決まりの図。tools/cardtext.py の tidy で直す）",
+    "cardcut": "カードの行の文が途中で切れている（「…」で終わる・行数を決めて隠す。Nori 11/30「カードの中の文章途中で切れてますけど」「全部直して」。画面では node tools/cardcut_check.cjs）",
     "placebox": "「どこで」が県と市区町村の2ボックスになっていない（生成された /place.js に pp-pref / pp-city がない。tools/place.js）",
 }
 BLOCK_BREAK = {"h2", "h3", "h4", "ul", "ol", "table", "figure", "img", "svg", "picture", "details", "dl", "blockquote", "form", "select", "button"}
@@ -222,6 +225,22 @@ def check_page(root, path):
     # 分野の入口にはキービジュアル（tools/keyvisual.py、Nori 2026-11-16「各カテゴリでキービジュアルいれて」）
     if "</footer>" in raw and 'href="/about/"' not in raw: found.append(("trust", "ページの下に運営者と掲載の基準への表示がない（portal.py の TRUST）"))
     if len(parts) == 1 and parts[0] in FAC_CATS and "data-kv" not in raw: found.append(("kv", "キービジュアルがない（keyvisual.py の KV に分野を足す）"))
+    # カードの行は最後まで出す（Nori 2026-11-30）。文字で切った「…」と、カードの行の line-clamp を止める
+    if parts and parts[0] in FAC_CATS:
+        cut = re.findall(r'class="(?:ux-c-l[^"]*|fc-line[^"]*|pd-row[^"]*|pc-r[^"]*)"[^>]*>(?:(?!</p>|</div>).){0,400}?…</(?:span|dd|b|p)>', raw)
+        if cut: found.append(("cardcut", f"{len(cut)}行（「…」で終わる）"))
+        if re.search(r'(?:ux-c-l|fc-line|pc-r)[^{}]{0,40}\{[^}]*line-clamp:\s*[1-9]', raw): found.append(("cardcut", "カードの行に line-clamp"))
+        # 出典・確認日はデータにだけ持ち、カードには出さない（Nori 2026-11-30「出典公式サイトとかは裏側で持っておいて。表には出さないで」）
+        nsrc = len(re.findall(r'<div class="pc-dl">(?:(?!</details>).)*?<small>出典：', raw, re.S)) + len(re.findall(r'class="[^"]*\bsg-src\b', raw)) + raw.count('現地入りの出典')
+        if nsrc: found.append(("cardsrc", f"{nsrc}枚"))
+        # 公式サイトから写したままの形（※・-->・区切りで終わる・かっこで囲んだだけ・項目名のくり返し）を止める（tools/cardtext.py）
+        import cardtext
+        vals = re.findall(r'<li class="[^"]*"><b>[^<]*</b><span>(.*?)</span></li>', raw)
+        for dl_ in re.findall(r'<div class="pc-dl">(.*?)</div></details>', raw, re.S): vals += re.findall(r'<p>(.*?)</p>', dl_, re.S)
+        vals += re.findall(r'<p class="fc-line"[^>]*><span[^>]*>(.*?)</span></p>', raw, re.S)
+        vals += re.findall(r'<p class="ux-c-l[^"]*">(?:<i[^>]*>[^<]*</i>)?<span>(.*?)</span></p>', raw, re.S)
+        badt = [(t, b) for t in (html.unescape(re.sub(r"<[^>]+>", "", v)).strip() for v in vals) if t for b in cardtext.bad(t)]
+        if badt: found.append(("cardtext", f"{len(badt)}行（{badt[0][1]}：{badt[0][0][:40]}）"))
     if p.walls and "terms" not in parts: found.append(("wall", f"{max(p.walls)}字"))  # 規約は条文なので除く
     return found
 

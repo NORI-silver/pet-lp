@@ -99,7 +99,7 @@ def card(e, c):
             + icon_rows(e, c["conds"])
             + (f'<p class="jt-h">あわせて見る</p><ul class="jt-l">{links}</ul>' if links else "")
             + (f'<p class="jt-more"><a href="{city_href(c)}">{e(c["city"])}で迎えるときの条件をくわしく見る →</a></p>' if city_href(c) and not c.get("_nolink") else "")
-            + f'<small class="sg-src">{e(J["checked"])}時点の情報</small></div>')
+            + '</div>')  # 確認日はデータにだけ（Nori 2026-11-30）
 
 CSS = """<style>
 .jt-card .jt-h{font-size:.76rem;font-weight:700;color:var(--ink-2);margin:10px 0 2px}
@@ -274,7 +274,7 @@ def groups_html(e, pf):
         f'<small>民間の保護団体・{e(g["animals"])}{("・" + e(g["area"])) if g["area"] else ""}</small>'
         + icon_rows(e, g["conds"], g["fees"]) +
         f'<p class="jt-more"><a href="{e(g["cond_url"])}" target="_blank" rel="noopener">条件・費用のページ（団体の公式サイト） ↗</a></p>'
-        f'<small class="sg-src">{e(G["checked"])}時点の情報</small></div>'
+        '</div>'
         for g in gs)
     regs = G["registries"].get(pf, [])
     src = "・".join(f'<a href="{e(r["u"])}" target="_blank" rel="noopener">{e(r["t"])} ↗</a>' for r in regs) or "自治体の登録団体の一覧"
