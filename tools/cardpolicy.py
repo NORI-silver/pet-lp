@@ -325,14 +325,15 @@ def trainer_fields(h):
     sv = h.get("services", "") + " " + " ".join(_txt(f) for f in h.get("facts", []) if f.get("k") in ("しつけの方法", "初回・体験", "預かり", "方法"))
     how = "・".join(n for n, rx in _LESSON if re.search(rx, sv)) or ("しつけ" if "しつけ" in sv else "")
     place = " ".join(x for x in ((("教室：" + h["addr"]) if h.get("addr") and (h.get("area") or area) else h.get("addr", "")), ("出張：" + (h.get("area") or _txt(area))) if (h.get("area") or area) else "") if x)
-    cred = " ".join(x for x in (h.get("cert") or "", h.get("assoc") or "") if x)
+    cf = None if h.get("cert") else _fact(h, "資格")  # 公式サイトの文に書いてある資格（2026-11-30、データの cert がないときだけ）
+    cred = " ".join(x for x in (h.get("cert") or _txt(cf), h.get("assoc") or "") if x)
     pv = " ".join(x for x in (_guard(_txt(price)) if price else "", ("出張費：" + _txt(trip)) if trip and price else "") if x)
     return [
         ("yen", "料金", pv, price),
         ("paw", "教え方", how, None),
         ("pin", "場所・来てくれる地域", place, area),
         ("clock", "受付時間", _txt(hrs), hrs),
-        ("cert", "資格・団体", cred, None),
+        ("cert", "資格・団体", cred, cf),
     ]
 
 
