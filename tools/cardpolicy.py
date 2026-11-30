@@ -104,8 +104,15 @@ def rojin_fields(h):
         ("paw", "受け入れ", acc, cond),
         ("eye", "見学・面会", vis, None),
         ("med", "医療・見守り", medv, med),
-        ("care", "お世話", _txt(care), care),
+        ("care", "預け方・お世話" if h.get("stay") else "お世話", "／".join(x for x in (_stay(h), _txt(care)) if x), care),
     ]
+
+
+# 預け方（rojin.json の stay。公式サイトの文で確かめたもの。Nori 2026-11-30「老犬ホームにデイケアとかも入れて欲しい」）
+STAY_L = (("day", "日帰り"), ("short", "数日だけ"), ("long", "長く・最期まで"), ("visit", "家に来てくれる"))
+def _stay(h):
+    st = h.get("stay") or {}
+    return "・".join(l for k, l in STAY_L if k in st)
 
 
 def rojin_overlay(h):
@@ -421,6 +428,9 @@ def _end(h, i):
 
 def _taxi_ok(h):
     # 行き先が公開されているときだけ。「所在地は見学の方に個別に案内」のところは出さない（行き先が分からない）
+    # 家に来てくれるだけ（訪問介護だけ）の施設は行き先がないので出さない（2026-11-30）
+    st = h.get("stay") or {}
+    if st and set(st) == {"visit"}: return False
     return bool(h.get("addr")) and not re.search(r"個別|非公開|お問い合わせ", h.get("visit", ""))
 
 
