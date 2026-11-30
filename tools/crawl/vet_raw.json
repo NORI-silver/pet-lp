@@ -1,114 +1,113 @@
 {
- "_note": "2026-11-30 動物病院の網羅 第10便",
- "search": [],
- "fetch": [
+ "_note": "2026-12-01 動物病院の網羅 第11便",
+ "search": [
   {
-   "pref": "静岡県",
-   "url": "https://opendata.pref.shizuoka.jp/dataset/12263.html",
-   "follow": "(resource/\\d+|\\.csv|\\.xlsx?)",
-   "max": 8
+   "pref": "東京都",
+   "q": "江東区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "品川区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "板橋区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "葛飾区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "北区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "大田区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "杉並区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "中野区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "豊島区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "目黒区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "墨田区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "荒川区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "新宿区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "文京区 注射済票 交付 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "台東区 注射済票 交付 動物病院 一覧"
   },
   {
    "pref": "静岡県",
-   "url": "https://data.bodik.jp/dataset/221007_1522308749",
-   "follow": "(resource/|\\.csv|\\.xlsx?)",
-   "max": 8
-  },
-  {
-   "pref": "大阪府",
-   "url": "https://www.city.osaka.lg.jp/kenko/page/0000007402.html",
-   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
-   "max": 6
-  },
-  {
-   "pref": "大阪府",
-   "url": "https://osakasiju.jp/rp/rp3/",
-   "follow": "(rp3|\\.pdf)",
-   "max": 10
+   "q": "浜松市 狂犬病予防注射 動物病院 一覧"
   },
   {
    "pref": "福岡県",
-   "url": "https://www.city.fukuoka.lg.jp/hofuku/dobutsukanri/life/documents/hospitallist.pdf",
+   "q": "北九州市 狂犬病予防注射 動物病院 一覧"
+  },
+  {
+   "pref": "新潟県",
+   "q": "新潟市 犬の登録 動物病院 一覧"
+  },
+  {
+   "pref": "千葉県",
+   "q": "千葉市獣医師会 会員病院"
+  },
+  {
+   "pref": "埼玉県",
+   "q": "川口市 犬の登録 動物病院"
+  },
+  {
+   "pref": "東京都",
+   "q": "府中市 狂犬病予防注射 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "調布市 狂犬病予防注射 動物病院 一覧"
+  }
+ ],
+ "fetch": [
+  {
+   "pref": "愛知県",
+   "url": "https://nagoyavet.jp/js/settingPoint_noload.js",
    "follow": "$^",
    "max": 1
   },
   {
-   "pref": "宮城県",
-   "url": "https://www.svma.or.jp/clinic/",
-   "follow": "(clinic/|\\.pdf)",
+   "pref": "愛知県",
+   "url": "https://nagoyavet.jp/js/settingMaps_noload04.js",
+   "follow": "$^",
+   "max": 1
+  },
+  {
+   "pref": "大阪府",
+   "url": "https://www.city.osaka.lg.jp/kenko/page/0000007402.html",
+   "follow": "(7402/.*\\.pdf)$",
    "max": 30
-  },
-  {
-   "pref": "宮城県",
-   "url": "https://miyaju.jp/search/",
-   "follow": "(search|hospital|\\.pdf)",
-   "max": 30
-  },
-  {
-   "pref": "愛知県",
-   "url": "https://nagoyavet.jp/rabies.html",
-   "follow": "(\\.pdf|hospital|member|list)",
-   "max": 10
-  },
-  {
-   "pref": "愛知県",
-   "url": "https://www.nvcs1122.com/nvcsvet",
-   "follow": "(nvcsvet|\\.pdf)",
-   "max": 20
-  },
-  {
-   "pref": "兵庫県",
-   "url": "https://kobeshijuishikai.or.jp/vaccination/",
-   "follow": "(\\.pdf|hospital|member|list|search)",
-   "max": 15
-  },
-  {
-   "pref": "東京都",
-   "url": "https://adachi-vets.com/rabies.html",
-   "follow": "(\\.pdf|hospital|member|list)",
-   "max": 10
-  },
-  {
-   "pref": "千葉県",
-   "url": "https://www.city.kashiwa.lg.jp/dobutsuaigo/shiseijoho/shisei/health_hospital/mainmenu/dobutsu/inuneko/toroku.html",
-   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
-   "max": 6
-  },
-  {
-   "pref": "東京都",
-   "url": "https://www.city.hachioji.tokyo.jp/kurashi/hoken/007/001/002/p002908.html",
-   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
-   "max": 6
-  },
-  {
-   "pref": "埼玉県",
-   "url": "https://www.city.kawagoe.saitama.jp/kurashi/s-kankyo/1002982/1002983/1002988.html",
-   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
-   "max": 6
-  },
-  {
-   "pref": "兵庫県",
-   "url": "https://www.city.himeji.lg.jp/kurashi/0000001406.html",
-   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
-   "max": 6
-  },
-  {
-   "pref": "東京都",
-   "url": "https://www.city.edogawa.tokyo.jp/e055/kurashi/animal/inu/kyoukenbyou.html",
-   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
-   "max": 6
-  },
-  {
-   "pref": "愛知県",
-   "url": "https://www.city.nagoya.jp/kurashi/pet/1015199/1034043/1015210.html",
-   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
-   "max": 6
-  },
-  {
-   "pref": "兵庫県",
-   "url": "https://www.city.kobe.lg.jp/a84140/kenko/health/hygiene/animal/yoboucyusya/index.html",
-   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
-   "max": 6
   }
  ]
 }

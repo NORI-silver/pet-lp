@@ -54,6 +54,8 @@ def main(out):
             idx['pages'].append({'pref': it['pref'], 'url': url, 'final': fin, 'file': fn, 'len': len(t)})
             n += 1
             if it.get('follow'):
+                bm = re.search(r'<base\s+href=["\']([^"\']+)', t)
+                if bm: fin = urllib.parse.urljoin(fin, bm.group(1))
                 host = urllib.parse.urlsplit(fin).netloc
                 for href in re.findall(r'href=["\']([^"\'#]+)', t):
                     a = urllib.parse.urljoin(fin, href)
