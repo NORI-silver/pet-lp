@@ -33,6 +33,10 @@ def _clean(line, rx):
     if len(s) > 120:  # 長い行は、言葉のある文（。で区切る）だけ
         parts = [p for p in re.split(r"(?<=。)", s) if rx.search(p)]
         s = "".join(parts[:1]).strip() or s[:0]
+    if s.endswith(("…", "...")):  # 途中で切れた文は、前の文の切れ目まで（なければ使わない）
+        t = s.rstrip("….")
+        c = max(t.rfind("。"), t.rfind("！"), t.rfind("!"))
+        s = t[:c + 1] if c >= 10 else ""
     return s
 
 
