@@ -30,7 +30,7 @@ if (r.status !== 0) { console.error(r.stderr); process.exit(1); }
 const o = JSON.parse(r.stdout);
 let fail = 0; const ok = (c, m) => { if (!c) { console.error('FAIL ' + m); fail++; } };
 ok(o.n === 31, '31社');
-ok(o.cx.length === 8, 'キャンセル条件が書いてある会社は8社（実際は ' + o.cx.length + '）');
+ok(o.cx.length === 13, 'キャンセル条件が書いてある会社は13社（2026-11-30 公式サイトの文から5社を足した）（実際は ' + o.cx.length + '）');
 for (const n of ['PET RESCUE', 'ネコちゃん探偵のプロ', '猫探偵センター', '名探偵キャッツ', 'ペット探偵オリネコ', '滋賀プロテクト', 'ペット探偵イブ', '迷いペット捜索隊'])
   ok(o.cx.some(x => x.includes(n)), 'cx に ' + n);
 for (const n of ['ジャパンロストペットレスキュ', 'キャットプロ', '猫専門探偵社ファインドキャッ', 'アニマルブレイン', '総合調査 紫苑'])
