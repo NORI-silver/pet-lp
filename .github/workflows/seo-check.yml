@@ -36,3 +36,8 @@ jobs:
           node-version: '20'
       - name: 予約のしくみと料金計算のテスト（何も送らない）
         run: for f in tests/*.test.cjs; do echo "== $f"; node "$f" || exit 1; done
+      - name: 押した条件の件数＝出ている結果の数（全部の分野。Nori 2026-11-30「選択すると件数がかわるのはなぜ？」「他のカテゴリも全部確認して」）
+        run: |
+          npm install --no-save --no-package-lock playwright@1.48.2
+          npx playwright install --with-deps chromium
+          node tests/chip-count.browser.cjs

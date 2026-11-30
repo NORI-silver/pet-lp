@@ -1,0 +1,65 @@
+// 押した条件のボタンの（N件）＝そのとき出ている結果の数、を全部の分野のページで実際にブラウザで押して確かめる。
+// Nori 2026-11-30「選択すると件数がかわるのはなぜ？」「他のカテゴリも全部確認して」。前は押したボタンだけ「外したときの数」を出していた。
+// 使い方：node tests/chip-count.browser.cjs（playwright と chromium が要る。CI では seo-check.yml が入れて動かす）
+const http = require('http'), fs = require('fs'), path = require('path');
+let chromium; try { ({chromium} = require('playwright')); } catch (e) { console.log('skip: playwright がない'); process.exit(0); }
+const ROOT = path.resolve(__dirname, '..');
+const PAGES = ['/dogrun/chiba/', '/dogrun/tokyo/', '/pet-hotel/tokyo/', '/dog-trainer/tokyo/', '/pet-sitter/tokyo/', '/rojin-home/tokyo/',
+  '/sougi/tokyo/', '/trimming/tokyo/', '/hospital/tokyo/', '/hospital/chiba/', '/hospital/night/chiba/'];
+const MAX = +process.env.CHIP_MAX || 8;
+const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png'};
+const srv = http.createServer((q, r) => {
+  let p = decodeURIComponent(q.url.split(/[?#]/)[0]); if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(ROOT, p); if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, {'content-type': TYPES[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(r);
+});
+// ページの中で：ボタンを集める・結果の数を読む
+const SCAN = () => {
+  const box = document.querySelector('.ux-box, [data-ffbox], #hfBox, .hf, [data-fp]') || document;
+  const num = b => { const d = b.getAttribute('data-n'); if (d != null && d !== '') return +d; const m = (b.textContent || '').match(/（(\d+)[^）]*）\s*$/); return m ? +m[1] : null; };
+  const vis = e => !!(e.offsetParent || e.getClientRects().length);
+  const bs = [...document.querySelectorAll('button[aria-pressed]')].filter(b => vis(b) && num(b) != null);
+  return bs.map((b, i) => { b.setAttribute('data-cc', i); return {i, t: (b.textContent || '').trim().slice(0, 40)}; });
+};
+const STATE = i => {
+  const b = document.querySelector('[data-cc="' + i + '"]'); if (!b) return null;
+  const d = b.getAttribute('data-n'), m = (b.textContent || '').match(/（(\d+)[^）]*）\s*$/);
+  const n = d != null && d !== '' ? +d : (m ? +m[1] : null);
+  let res = null, how = '';
+  const hs = document.querySelector('#hfSum'), fn = document.querySelector('.fp-now');
+  if (hs && /院/.test(hs.textContent)) { const x = hs.textContent.match(/合う病院\s*(\d+)院/); res = x ? +x[1] : null; how = 'hfSum'; }
+  else if (fn && fn.textContent.trim()) { const x = fn.textContent.match(/合う\s*(\d+)件/) || fn.textContent.match(/(\d+)件/); res = x ? +x[1] : null; how = 'fp-now'; }
+  else { res = [...document.querySelectorAll('[data-ffi]')].filter(e => !e.hidden && !e.closest('[hidden]') && !e.classList.contains('ux-unk')).length; how = 'data-ffi'; }
+  return {pressed: b.getAttribute('aria-pressed'), n, res, how};
+};
+(async () => {
+  await new Promise(ok => srv.listen(0, ok));
+  const base = 'http://127.0.0.1:' + srv.address().port, b = await chromium.launch(), bad = [];
+  let checked = 0;
+  for (const pg of PAGES) {
+    if (!fs.existsSync(path.join(ROOT, pg, 'index.html'))) { console.log('なし', pg); continue; }
+    const ctx = await b.newContext({viewport: {width: 390, height: 844}}), p = await ctx.newPage();
+    await p.route(u => !u.href.startsWith(base), r => r.abort());
+    await p.goto(base + pg); await p.waitForTimeout(800);
+    const list = (await p.evaluate(SCAN)).slice(0, MAX);
+    for (const c of list) {
+      await p.goto(base + pg); await p.waitForTimeout(600); await p.evaluate(SCAN);
+      const btn = p.locator('[data-cc="' + c.i + '"]');
+      if (!(await btn.count())) continue;
+      const was = await btn.getAttribute('aria-pressed');
+      if (was === 'true') continue; // はじめから押してあるもの（「指定なし」など）は見ない
+      await p.evaluate(i => document.querySelector('[data-cc="' + i + '"]').click(), c.i); await p.waitForTimeout(400);
+      const s = await p.evaluate(STATE, c.i);
+      if (!s || s.pressed !== 'true' || s.n == null) continue;
+      checked++;
+      if (s.n !== s.res) bad.push(`${pg} 「${c.t}」：ボタン ${s.n} ／ 結果 ${s.res}（${s.how}）`);
+    }
+    console.log(pg, '見たボタン', list.length);
+    await ctx.close();
+  }
+  await b.close(); srv.close();
+  console.log('押して確かめたボタン', checked, '件・食い違い', bad.length, '件');
+  bad.forEach(x => console.log('NG', x));
+  if (!checked) { console.log('NG ひとつも確かめられなかった'); process.exit(1); }
+  process.exit(bad.length ? 1 : 0);
+})();

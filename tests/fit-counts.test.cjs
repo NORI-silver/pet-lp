@@ -5,7 +5,8 @@ const js=fs.readFileSync('fit.js','utf8');
 test('fit.js labels every しぼる button with the count after its click', ()=>{
   assert.ok(js.includes('.fp-btns[data-g=f] button'),'f-group buttons are not labelled');
   assert.ok(js.includes('setAttribute("data-n"'),'data-n is not set');
-  assert.ok(js.includes('ftOn.indexOf(v) >= 0 ? ftOn.filter(function(x){ return x !== v; }) : ftOn.concat(v)'),'label must use the filter set AFTER toggling (pressed button shows the count after un-pressing)');
+  // Nori 2026-11-30「選択すると件数がかわるのはなぜ？」：押してあるボタンは、いまの結果の数（外したときの数を出さない）
+  assert.ok(js.includes('ftOn.indexOf(v) >= 0 ? ftOn : ftOn.concat(v)'),'a pressed button must show the current result count, not the count after un-pressing');
   assert.ok(js.includes('(!any || c._s === "ok")'),'with an animal/size pick the label must count only 合う（ok） cards, like 合う N件');
   assert.ok(js.includes('（" attr(data-n) "件）'),'the （N件） display rule is missing');
 });
