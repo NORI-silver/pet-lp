@@ -147,6 +147,7 @@ S_NCATGROUP = len(_CATCH)
 S_CATONLY = sum(1 for x in _SS if (x.get("animals") or "").startswith("猫"))
 
 _HT = _json.load(open(_os.path.join(_D, "hotels.json"), encoding="utf-8"))["hotels"]
+_HT = [_h for _h in _HT if not _h.get("ended")]
 H_N = len(_HT)
 def _hn(k): return sum(1 for h in _HT if h.get(k))
 H_CATSEP = sum(1 for h in _HT if h.get("cat_only") or h.get("separate"))
