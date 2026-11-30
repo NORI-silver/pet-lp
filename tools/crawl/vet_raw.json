@@ -1,101 +1,112 @@
 {
- "_note": "2026-11-30 動物病院の網羅 第9便",
- "search": [
-  {
-   "pref": "静岡県",
-   "q": "静岡市 飼育動物診療施設 一覧 オープンデータ csv"
-  },
-  {
-   "pref": "愛知県",
-   "q": "名古屋市 狂犬病予防注射 済票 交付 動物病院 一覧"
-  },
-  {
-   "pref": "宮城県",
-   "q": "仙台市 狂犬病予防注射 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "神戸市 狂犬病予防注射 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "大阪市 狂犬病予防注射 済票 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "福岡市 狂犬病予防注射 動物病院 一覧"
-  },
-  {
-   "pref": "千葉県",
-   "q": "柏市 狂犬病予防注射 動物病院 一覧"
-  },
-  {
-   "pref": "東京都",
-   "q": "八王子市 犬の登録 動物病院 一覧"
-  },
-  {
-   "pref": "埼玉県",
-   "q": "川越市 狂犬病予防注射 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "姫路市 狂犬病予防注射 動物病院 一覧"
-  },
-  {
-   "pref": "東京都",
-   "q": "足立区 注射済票 交付 動物病院 一覧"
-  },
-  {
-   "pref": "東京都",
-   "q": "江戸川区 注射済票 交付 動物病院 一覧"
-  }
- ],
+ "_note": "2026-11-30 動物病院の網羅 第10便",
+ "search": [],
  "fetch": [
   {
    "pref": "静岡県",
-   "url": "https://data.bodik.jp/dataset?q=%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2",
-   "follow": "(dataset/221007|resource|\\.csv|\\.xlsx?)",
-   "max": 10
+   "url": "https://opendata.pref.shizuoka.jp/dataset/12263.html",
+   "follow": "(resource/\\d+|\\.csv|\\.xlsx?)",
+   "max": 8
   },
   {
    "pref": "静岡県",
-   "url": "https://data.bodik.jp/dataset?q=%E9%A3%BC%E8%82%B2%E5%8B%95%E7%89%A9%E8%A8%BA%E7%99%82%E6%96%BD%E8%A8%AD",
-   "follow": "(dataset/|resource|\\.csv|\\.xlsx?)",
-   "max": 10
-  },
-  {
-   "pref": "東京都",
-   "url": "https://www.city.ota.tokyo.jp/seikatsu/hoken/pet_dog_cat/oshirase/itakujyouhou.html",
-   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
-   "max": 6
-  },
-  {
-   "pref": "東京都",
-   "url": "https://www.city.ota.tokyo.jp/seikatsu/hoken/pet_dog_cat/dog/index.html",
-   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
-   "max": 6
-  },
-  {
-   "pref": "東京都",
-   "url": "https://www.city.itabashi.tokyo.jp/tetsuduki/pet/pet/1023002/1038445.html",
-   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
-   "max": 6
-  },
-  {
-   "pref": "東京都",
-   "url": "https://www.city.suginami.tokyo.jp/documents/863/r4doubututuusin_1.pdf",
-   "follow": "$^",
-   "max": 1
-  },
-  {
-   "pref": "兵庫県",
-   "url": "https://www.city.miki.lg.jp/uploaded/attachment/2496.pdf",
-   "follow": "$^",
-   "max": 1
+   "url": "https://data.bodik.jp/dataset/221007_1522308749",
+   "follow": "(resource/|\\.csv|\\.xlsx?)",
+   "max": 8
   },
   {
    "pref": "大阪府",
-   "url": "https://www.city.sakai.lg.jp/kurashi/dobutsu/dogcat/inutoroku/ichiran.html",
+   "url": "https://www.city.osaka.lg.jp/kenko/page/0000007402.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "大阪府",
+   "url": "https://osakasiju.jp/rp/rp3/",
+   "follow": "(rp3|\\.pdf)",
+   "max": 10
+  },
+  {
+   "pref": "福岡県",
+   "url": "https://www.city.fukuoka.lg.jp/hofuku/dobutsukanri/life/documents/hospitallist.pdf",
+   "follow": "$^",
+   "max": 1
+  },
+  {
+   "pref": "宮城県",
+   "url": "https://www.svma.or.jp/clinic/",
+   "follow": "(clinic/|\\.pdf)",
+   "max": 30
+  },
+  {
+   "pref": "宮城県",
+   "url": "https://miyaju.jp/search/",
+   "follow": "(search|hospital|\\.pdf)",
+   "max": 30
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://nagoyavet.jp/rabies.html",
+   "follow": "(\\.pdf|hospital|member|list)",
+   "max": 10
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://www.nvcs1122.com/nvcsvet",
+   "follow": "(nvcsvet|\\.pdf)",
+   "max": 20
+  },
+  {
+   "pref": "兵庫県",
+   "url": "https://kobeshijuishikai.or.jp/vaccination/",
+   "follow": "(\\.pdf|hospital|member|list|search)",
+   "max": 15
+  },
+  {
+   "pref": "東京都",
+   "url": "https://adachi-vets.com/rabies.html",
+   "follow": "(\\.pdf|hospital|member|list)",
+   "max": 10
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://www.city.kashiwa.lg.jp/dobutsuaigo/shiseijoho/shisei/health_hospital/mainmenu/dobutsu/inuneko/toroku.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "東京都",
+   "url": "https://www.city.hachioji.tokyo.jp/kurashi/hoken/007/001/002/p002908.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "埼玉県",
+   "url": "https://www.city.kawagoe.saitama.jp/kurashi/s-kankyo/1002982/1002983/1002988.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "兵庫県",
+   "url": "https://www.city.himeji.lg.jp/kurashi/0000001406.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "東京都",
+   "url": "https://www.city.edogawa.tokyo.jp/e055/kurashi/animal/inu/kyoukenbyou.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://www.city.nagoya.jp/kurashi/pet/1015199/1034043/1015210.html",
+   "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
+   "max": 6
+  },
+  {
+   "pref": "兵庫県",
+   "url": "https://www.city.kobe.lg.jp/a84140/kenko/health/hygiene/animal/yoboucyusya/index.html",
    "follow": "(\\.pdf|\\.csv|\\.xlsx?)$",
    "max": 6
   }
