@@ -1,12 +1,768 @@
 {
- "_note": "2026-12-01 動物病院の網羅 第14便（東京都獣医師会・続き）",
+ "_note": "2026-12-01 ペットホテルの市のページ5つ（品川区・千葉市・さいたま市・相模原市・鎌倉市）の料金・時間を公式サイトから",
  "search": [],
  "fetch": [
   {
-   "pref": "東京都",
-   "url": "https://tvma.or.jp/clinic/",
-   "follow": "^https://tvma\\.or\\.jp/clinic/(page/\\d+/|(?!feed)[^/?#=]+/)$",
-   "max": 800
+   "pref": "PHt17d27a2",
+   "url": "https://www.loveheart1551.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC069",
+   "url": "https://anihabgym.animalhands.co.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1407",
+   "url": "https://dogsalonfamille.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH047",
+   "url": "https://kinoshita-animal-hospital.jp/pethotel/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHtbccb6c6",
+   "url": "https://www.appunhouse.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1270",
+   "url": "https://www.t-dogschool.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt6dae65f",
+   "url": "https://pawtokyo.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH020",
+   "url": "https://nekobeya.pechika.jp/houses/omiya.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt1ee6c68",
+   "url": "https://doggyberry.com/menu/daycare/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1504",
+   "url": "https://petfelice-shelter.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt0878168",
+   "url": "https://bebegim-dogsalon.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1311",
+   "url": "https://www.machi-dogschool.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1358",
+   "url": "https://waffle-iwatsuki.vercel.app/access",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH026",
+   "url": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt4d355bd",
+   "url": "https://sagamihara-neko.jp/pethotel/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC141",
+   "url": "https://www.angel-dogs.jp/shop",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHtf2b4010",
+   "url": "https://www.ahb.jpn.com/shops/01331",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt396897f",
+   "url": "https://www.ahb.jpn.com/shops/01324",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt1e3956c",
+   "url": "https://oneluke.net/oohunaeki/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt017f432",
+   "url": "https://iicodog.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1431",
+   "url": "https://11house.org/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC019",
+   "url": "https://wancarat.jp/chibachuo/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt2263df3",
+   "url": "https://alodog.com/hotel.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH123",
+   "url": "https://www.nonby-house.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt71e1442",
+   "url": "https://www.ofuna-caniche.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt61383a4",
+   "url": "https://matsumoto-animalhospital.com/hotel/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC172",
+   "url": "https://mahalo-dog.net/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC156",
+   "url": "https://suiteroom.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt493e557",
+   "url": "https://gurunpa-ah.jp/trimming/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH016",
+   "url": "https://www.nanasato-ah.jp/treatment/hotel/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt7d1ba6c",
+   "url": "https://www.dogstyle2.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC261",
+   "url": "https://astei-dog.com/trimming/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC011",
+   "url": "https://www.akari-pet.com/hotel.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHta97f3c8",
+   "url": "https://petforest.co.jp/102073/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1466",
+   "url": "https://petfelice.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1512",
+   "url": "http://cuddly-dog-tanaka.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt822a665",
+   "url": "https://planetskip.co.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1483",
+   "url": "https://happybell.co.jp/shop/shop_yono/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC227",
+   "url": "http://kijimagic.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt842cd38",
+   "url": "https://minnadeohirune.com/%E3%81%8A%E5%BA%97%E6%A1%88%E5%86%85/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC065",
+   "url": "https://www.onesdearone.com/shop",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC184",
+   "url": "https://www.cuddlydogpark2025.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1430",
+   "url": "https://necolove.com/care/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1484",
+   "url": "https://happylesson.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC010",
+   "url": "https://petcircle.stars.ne.jp/about.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1387",
+   "url": "https://www.aeonpet.com/shop/yono/index.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC025",
+   "url": "https://happybell.co.jp/shop/shop_oyumino/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC171",
+   "url": "https://happybell.co.jp/shop/shop_chiba/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1292",
+   "url": "https://curea-dog.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC020",
+   "url": "https://happybell.co.jp/shop/shop_asumigaoka/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1485",
+   "url": "http://lovelydog-an.co.jp/access.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC054",
+   "url": "https://www.olympic-corp.co.jp/petia/shop/p50",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC246",
+   "url": "http://toyhouse.main.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1435",
+   "url": "https://www.dans-house.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1457",
+   "url": "http://kus-kus.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC211",
+   "url": "https://www.ferret-world.jp/fw-shop/shop-makuhari/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC290",
+   "url": "https://juyell.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH018",
+   "url": "https://yokoyama-pc.com/hotel/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1326",
+   "url": "https://www.aeonpet.com/shop/urawamisono/index.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC053",
+   "url": "https://pet-it-maison.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC067",
+   "url": "https://www.small-animal.net/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1316",
+   "url": "https://www.aeonpet.com/shop/omiyakita/index.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt1f17c49",
+   "url": "http://flora-vet.com/pet-hotel.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC109",
+   "url": "https://r.goope.jp/nankuru-naisa/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC202",
+   "url": "http://www.animaryu.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC249",
+   "url": "https://dogsalon-wan-peace.net/trimming/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHtdfb769e",
+   "url": "http://www.benji-japan.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt1595088",
+   "url": "https://www.ts-alamode.com/salon-list/shinagawa/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC026",
+   "url": "https://oneluke.net/chibaeki/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC192",
+   "url": "https://www.olympic-corp.co.jp/petia/shop/P38",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH017",
+   "url": "http://www.with-dogscats.com/hotel",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1289",
+   "url": "https://www.ever-pet.com/hisdetail/index.php?id=191202201011&start=145",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC037",
+   "url": "https://www.petsalon-nono.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC068",
+   "url": "https://news-dog.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC123",
+   "url": "https://www.wish-dog.com/menu",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC235",
+   "url": "https://www.kentakuya.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC262",
+   "url": "https://pet-bonbon.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH019",
+   "url": "https://ekimaedori.com/hotel/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHtfe9a991",
+   "url": "https://dog-cat-yours.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC228",
+   "url": "http://kevinsgarden.net/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC108",
+   "url": "https://www.aeonpet.com/shop/oyumino/index.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC146",
+   "url": "https://www.aeonpet.com/shop/pia-city-inagekaigan/index.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHtf10e464",
+   "url": "https://thistle-kamakura.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH040",
+   "url": "https://nekohotel-manekineko.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH046",
+   "url": "https://www.kayama-ah.jp/14892399984009",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt98756bf",
+   "url": "https://anlee.la.coocan.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt8a60c5b",
+   "url": "https://dog-friendly.jp/spot/dogsalon-stable/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1353",
+   "url": "http://www.dog-life.co.jp/shoplist/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHtb08de14",
+   "url": "https://www.bowcappuccino.com/?page_id=9",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC229",
+   "url": "http://www.c-ashiato.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC238",
+   "url": "https://www.taildog.com/index.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC255",
+   "url": "https://www.wink-dog.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC274",
+   "url": "https://ww.joker.co.jp/mio/index.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC289",
+   "url": "http://chibamint.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt3442985",
+   "url": "https://www.pet-ss.com/okaeri/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1519",
+   "url": "https://petplus-trimming.com/shop/newiwatsuki/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC046",
+   "url": "https://www.aeonpet.com/shop/petemo_miyakocho/index.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC066",
+   "url": "https://www.aeonpet.com/shop/p_makuhari/index.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC203",
+   "url": "https://www.aeonpet.com/shop/makuhari/index.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH124",
+   "url": "https://cat-oasis.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHtbaec1b2",
+   "url": "https://www.shibuya-ah.com/trimming/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1277",
+   "url": "https://pepica.shop-pro.jp/?mode=cate&cbid=2152724&csid=3&sort=n",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHtf08cc64",
+   "url": "https://puppybeans.tokyo/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC055",
+   "url": "https://roukenhome.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC079",
+   "url": "https://www.vessel-hotel.jp/inn/chiba/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC132",
+   "url": "https://www.kittybox.co.jp/dog/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC133",
+   "url": "https://www.aeonpet.com/service/training/p_makuhari/index.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC183",
+   "url": "https://precious829.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC243",
+   "url": "https://honey-milk.info/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC121",
+   "url": "https://www.aeonpet.com/shop/inage/index.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt8ae2b58",
+   "url": "https://care-pets-kamakura.jp/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH015",
+   "url": "http://www.pch-ocean.com/hotel.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHte9ecf89",
+   "url": "https://www.catresortkamakura.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt05a79b8",
+   "url": "https://www.pet-ss.com/unitake/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHtb1c6cfb",
+   "url": "https://www.hosaka-ah.co.jp/hotel.html",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt682be63",
+   "url": "https://chienchat.jp/kamakura/kamakura-shop/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt7eea0f1",
+   "url": "https://necoist.tokyo/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC245",
+   "url": "https://cafe-ikouyo.com/about/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHt92812e3",
+   "url": "https://www.yabeah.jp/pet-hotel",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PH-ST1502",
+   "url": "https://ahirunoyado.com/access/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHtc64e8fc",
+   "url": "http://pana-zoo.net/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHtf945af0",
+   "url": "https://catfriendshotel.com/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC045",
+   "url": "https://place.cheriee.jp/01KVWAZ67TKABKEJZSRKJPM5DC",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC096",
+   "url": "https://pet.ks-product.com/jigyosho/32526764/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC105",
+   "url": "https://pet.ks-product.com/jigyosho/e190c9c6/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC122",
+   "url": "https://pet.ks-product.com/jigyosho/d9d58e8f/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
+  },
+  {
+   "pref": "PHC280",
+   "url": "https://pet.ks-product.com/jigyosho/972c0a0f/",
+   "follow": "(?i)(price|ryoukin|ryokin|fee|charge|hotel|menu|system|guide|riyou|service|faq|access|料金|ホテル|ご利用|サービス)",
+   "max": 4
   }
  ]
 }
