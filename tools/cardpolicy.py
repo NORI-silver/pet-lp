@@ -763,6 +763,11 @@ def _relink(root, top):
         if not m: continue  # data-fid のないカード（ホテルなど）は、県の箱の見出しのリンクのまま（_convert の more が同じ県のページ）
         fid = m.group(1)
         c = sorted(set(where.get(fid, [])), key=lambda r: (r.count("/"), r))
+        if not c and ' data-near="1"' in blk[:blk.find(">") + 1] and any(f'data-fid="{fid}"' in p and ' data-near="1"' not in p[:p.find(">") + 1] for p in parts):
+            # 2026-12-01 県のページがない県（施設が1か所）の施設の「近くの施設」の写し：リンク先は全国のページの本物のカード。写しの id は重ならないよう変える
+            blk = blk.replace(f' id="c-{fid}"', f' id="c-{fid}-n"', 1)
+            parts[k] = re.sub(r'(<p class="pc-m"><a href=")[^"]*"', lambda q: q.group(1) + "/" + top + "/#c-" + fid + '"', blk, count=1)
+            continue
         if not c: raise SystemExit(f"relink: {top} {fid} 宛先のページがない")
         parts[k] = re.sub(r'(<p class="pc-m"><a href=")[^"]*"', lambda q: q.group(1) + c[0] + "#c-" + fid + '"', blk, count=1)
     t2 = "".join(parts)
