@@ -90,9 +90,10 @@ var CONFIG = {
   // 提携先シートの車の情報が空欄のときは、いちばん小さい車（軽バン）とみなす
   DEFAULT_CAR: { riders: 2, pets: 2, big: true, luggage: false }, // 使っていない（空欄は外さず、引き受けるときに会社が確かめる。2026-10-31）
 
-  // LINE公式アカウント（作ったら入れる。空ならメールだけで動きます）
+  // LINE公式アカウント（2026-12-01 Nori「申し込みがあったら自動で事業者のLINEに通知・返事も自動で」）
+  // トークンはリポジトリが公開なのでここには書かない。スクリプトのプロパティ LINE_TOKEN に入れる（lineToken_）。空ならメールだけで動きます
   LINE_CHANNEL_ACCESS_TOKEN: '',
-  LINE_ADD_URL: '', // 友だち追加URL（https://lin.ee/〇〇）
+  LINE_ADD_URL: '', // 友だち追加URL（https://lin.ee/〇〇）。プロパティ LINE_ADD_URL でもよい
 
   // 会社カードの口コミの点数（地図サービスから正式に取り寄せる。規約で書き写し・保存はできない）
   // キーはここに書かず、スクリプトのプロパティ PLACES_API_KEY に入れる。空なら点数は出さず「口コミを見る」リンクだけ
@@ -793,7 +794,7 @@ function sendWave_(id, stage) {
       if (!mailbox || !kasukabeIntakeFits_(pt, r) || String(pt.email || '').trim().toLowerCase() !== mailbox) return false;
       target = Object.assign({}, pt, {email:mailbox, lineId:'', oaId:'', lineUrl:''});
     }
-    var how = deliver_(target, (isAsk_(r) ? '【空き状況と料金のお問い合わせ】' : isQuoteReq_(r) ? '【お見積もりのご依頼】' : '【新しいご依頼】') + r['都府県'] + '・' + whenText_(r), requestText_(r, pt), r, requestHtml_(r, pt));
+    var how = deliver_(target, (isAsk_(r) ? '【空き状況と料金のお問い合わせ】' : isQuoteReq_(r) ? '【お見積もりのご依頼】' : '【新しいご依頼】') + r['都府県'] + '・' + whenText_(r), requestText_(r, pt), r, requestHtml_(r, pt), lineAsk_(r, pt));
     if (how === 'manual') manual.push(pt.name);
     return !!how;
   });
@@ -1026,7 +1027,7 @@ function prefIn_(t) {
 
 // 届けられる窓口があるか（電話だけの会社は対象外）
 function reachable_(pt) {
-  return !!(pt.email || (pt.lineId && CONFIG.LINE_CHANNEL_ACCESS_TOKEN) || pt.oaId || pt.lineUrl);
+  return !!(pt.email || (pt.lineId && lineOn_()) || pt.oaId || pt.lineUrl);
 }
 
 // 依頼の中身（人数・ペット数・大型犬・荷物）
@@ -1663,7 +1664,7 @@ function adminPage_(q) {
   var st = r['状態'];
   var asked = String(r['通知した提携先'] || '').split(',').filter(String).map(partnerById_).filter(Boolean);
   var winner = st === ST.DONE || (st === ST.CANCEL && r['決定した提携先ID']) ? partnerById_(r['決定した提携先ID']) : null;
-  var auto = function (pt) { return pt.email || (pt.lineId && CONFIG.LINE_CHANNEL_ACCESS_TOKEN); };
+  var auto = function (pt) { return pt.email || (pt.lineId && lineOn_()); };
   var html = notice + '<p>状態：<b>' + esc_(st) + '</b>' + (winner ? '（' + esc_(winner.name) + '）' : '') + '</p>' +
     '<div class="box">' + nl2br_(esc_('受付番号：' + r['受付番号'] + '\n' + rideText_(r) + '\n\nお名前：' + r['お名前'] + '\n電話：' + String(r['電話番号']).replace(/^'/, '') + '\nメール：' + r['メール'])) + '</div>';
 
@@ -2164,8 +2165,8 @@ function updateSummary() { updateSummary_(true); }
 
 function sendReceipt_(r) {
   var lineNote = '';
-  if (CONFIG.LINE_CHANNEL_ACCESS_TOKEN && CONFIG.LINE_ADD_URL) {
-    lineNote = '\n\n▼ LINEでもお知らせを受け取れます\n友だち追加して、受付番号「' + r['受付番号'] + '」を送ってください。\n' + CONFIG.LINE_ADD_URL;
+  if (lineOn_() && lineAddUrl_()) {
+    lineNote = '\n\n▼ LINEでもお知らせを受け取れます\n友だち追加して、受付番号「' + r['受付番号'] + '」を送ってください。\n' + lineAddUrl_();
   }
   toCustomer_(r, '【' + CONFIG.SERVICE_NAME + '】' + (isAsk_(r) ? 'お問い合わせを受け付けました' : '受け付けました') + '（受付番号 ' + r['受付番号'] + '）' + legTag_(r),
     r['お名前'] + ' 様\n\nお問い合わせありがとうございます。受け付けました。\n' + (isAsk_(r) ? '※まだ予約は確定していません。\n\n選んだ会社「' + r['指定した提携先'] + '」に、この日時の空き状況と料金を問い合わせています。ほかの会社には問い合わせません。\n会社から空き状況と確定料金のお返事が届いたら、メールでお送りします' + (pickedIds_(r).length > 1 ? '（届くたびにお送りします）' : '') + '。内容に納得できたら、メールの「この内容で予約する」を押してください。押した時点で予約が確定します' + (pickedIds_(r).length > 1 ? '（ほかの会社へのお問い合わせは締め切ります）' : '') + '。\n\n'
@@ -2183,71 +2184,189 @@ function toCustomer_(r, subject, text, html) {
   if (r['お客さまLINE']) linePush_(r['お客さまLINE'], text);
 }
 
-/* ───────── LINE（公式アカウントを作ったら使えます） ───────── */
+/* ───────── LINE（公式アカウントを作ったら使えます） ─────────
+   2026-12-01 Nori「申し込みがあった場合に自動で事業者のLINEに通知とか、連絡来た時に返答とかも自動でできるの？」
+   ・会社が当サイトのLINE公式アカウントを友だち追加し、登録コードを1回送る → 提携先シートの「LINE userId」に入る
+   ・そのあとのお知らせ（問い合わせ・決定・取り消し・締め切り）は、メールと同じ文面をLINEで自動で送る（deliver_）
+   ・問い合わせには「空き状況と料金を返事する」（メールと同じ引き受け画面）と「今回は難しい」のボタンをつける
+   ・会社がLINEに文を書いてきたら、受け取ったと自動で返し（応答は無料）、運営者にメールで知らせる
+   ・LINEの受け口は署名を確かめられない（Apps Script はヘッダーを読めない）ため、登録は長い登録コード、
+     ボタンは受付番号ごとの署名と userId の一致で確かめ、どちらも合わないものは何もしない */
 
-// 提携先：LINEで「登録コード」を送ると、その提携先へのお知らせがLINEになります
-// お客さま：LINEで「受付番号」を送ると、決まったときのお知らせがLINEにも届きます
+function lineToken_() {
+  if (CONFIG.LINE_CHANNEL_ACCESS_TOKEN) return CONFIG.LINE_CHANNEL_ACCESS_TOKEN;
+  try { return PropertiesService.getScriptProperties().getProperty('LINE_TOKEN') || ''; } catch (e) { return ''; }
+}
+function lineOn_() { return !!lineToken_(); }
+function lineAddUrl_() {
+  if (CONFIG.LINE_ADD_URL) return CONFIG.LINE_ADD_URL;
+  try { return PropertiesService.getScriptProperties().getProperty('LINE_ADD_URL') || ''; } catch (e) { return ''; }
+}
+function lineCodeKey_(v) { return toHalf_(v).replace(/[\s\-‐ー−]/g, '').toUpperCase(); }
+function partnerByLine_(uid) { return partners_().filter(function (x) { return x.lineId && x.lineId === uid; })[0] || null; }
+
+// 問い合わせをLINEで送るときの形：本文（メールの「ご返信でお答えいただく場合」の段はボタンに置きかえる）＋ボタン
+function lineAsk_(r, pt) {
+  var id = r['受付番号'];
+  var text = requestText_(r, pt).replace(/\n\nご返信でお答えいただく場合は[\s\S]*?・難しい\n/, '\n');
+  return {
+    text: text,
+    accept: acceptUrl_(id, pt.id),
+    no: 'no|' + id + '|' + pt.id + '|' + sign_(id + ':' + pt.id + ':lineno')
+  };
+}
+
+function lineButtons_(opt) {
+  var actions = [{ type: 'uri', label: '空き状況と料金を返事する', uri: opt.accept }];
+  if (opt.no) actions.push({ type: 'postback', label: '今回は難しい', data: opt.no, displayText: '今回は難しいです' });
+  return {
+    type: 'template', altText: 'お受けいただける場合は、お迎え時刻と料金を入れてください',
+    template: { type: 'buttons', text: 'お受けいただける場合は、お迎え時刻と料金（税込）を入れてください。数字を入れるだけです。', actions: actions }
+  };
+}
+
 function handleLine_(body) {
   (body.events || []).forEach(function (ev) {
     var uid = ev.source && ev.source.userId;
-    if (!uid || !ev.replyToken) return;
-    if (ev.type === 'follow') {
-      return lineReply_(ev.replyToken, '友だち追加ありがとうございます！\nご依頼のお知らせを受け取るには、メールに書いてある「受付番号」（例：1026-4821）を送ってください。');
+    if (!uid) return;
+    var me = partnerByLine_(uid);
+    if (ev.type === 'unfollow') {
+      if (!me) return;
+      // ブロックされたらLINEは届かないので、登録を外してメール（なければ運営者の手配ページ）に戻す
+      sheet_(SHEET_PARTNER).getRange(me.row, partnerCol_('LINE userId')).setValue('');
+      log_('提携先LINE解除（ブロック）: ' + me.id);
+      return notifyAdmin_('【LINEの登録が外れました】' + me.name, me.name + 'が当サイトのLINEをブロックしました。これからのお知らせは' + (me.email ? 'メール（' + me.email + '）' : '手配ページ（運営者が手で伝える）') + 'になります。');
     }
-    if (ev.type !== 'message' || !ev.message || ev.message.type !== 'text') return;
-    var t = toHalf_(ev.message.text).replace(/\s/g, '').toUpperCase();
+    if (!ev.replyToken) return;
+    if (ev.type === 'follow') {
+      return lineReply_(ev.replyToken, '友だち追加ありがとうございます！\nペットタクシーの会社の方は、ご案内した「登録コード」（例：PT-1A2B-3C4D）を送ってください。ご依頼のお知らせがこのLINEに届くようになります。\n飼い主さまは、メールに書いてある「受付番号」（例：1026-4821）を送ってください。');
+    }
+    if (ev.type === 'postback') return linePostback_(ev, uid, me);
+    if (ev.type !== 'message' || !ev.message) return;
+    var raw = ev.message.type === 'text' ? String(ev.message.text || '') : '';
+    var t = toHalf_(raw).replace(/\s/g, '').toUpperCase();
 
-    var pt = partners_().filter(function (x) { return x.lineCode && x.lineCode.toUpperCase() === t; })[0];
+    // 登録コード
+    var key = lineCodeKey_(raw);
+    var pt = key.length >= 7 && partners_().filter(function (x) { return x.lineCode && lineCodeKey_(x.lineCode) === key; })[0];
     if (pt) {
+      if (pt.lineId && pt.lineId !== uid) {
+        // すでにほかのLINEで登録済み。勝手に付けかえない（運営者がシートの「LINE userId」を消せば登録し直せる）
+        log_('提携先LINE登録：別のLINEから同じコード ' + pt.id);
+        notifyAdmin_('【LINE登録の確認】' + pt.name, pt.name + 'の登録コードが、すでに登録したのとは別のLINEから送られました。担当の方が替わった場合は、提携先シートの「LINE userId」を消してから、もう一度コードを送ってもらってください。');
+        return lineReply_(ev.replyToken, 'この登録コードは、すでにほかのLINEで登録されています。運営者からご連絡します。');
+      }
       sheet_(SHEET_PARTNER).getRange(pt.row, partnerCol_('LINE userId')).setValue(uid);
       log_('提携先LINE登録: ' + pt.id);
-      return lineReply_(ev.replyToken, pt.name + ' 様\n登録できました。これからご依頼のお知らせをLINEでお送りします。');
+      notifyAdmin_('LINE登録ができました：' + pt.name, pt.name + 'のLINEが登録されました。これからのお知らせはLINEで自動で届きます。');
+      return lineReply_(ev.replyToken, pt.name + ' 様\n登録できました。これからご依頼のお知らせをこのLINEでお送りします。\nお返事は、お知らせの「空き状況と料金を返事する」ボタンから、数字を入れるだけです。');
     }
+
+    // 登録済みの会社からのメッセージ：受け取ったと返し（応答は無料）、運営者へメールで知らせる
+    if (me) {
+      log_('提携先LINEのメッセージ: ' + me.id);
+      notifyAdmin_('【LINEでメッセージ】' + me.name, me.name + 'からLINEでメッセージが届きました。\n\n' + (raw || '（文字以外：' + ev.message.type + '）') +
+        '\n\n返事が要るときは、LINE公式アカウントの管理画面（チャット）から返してください。');
+      return lineReply_(ev.replyToken, 'メッセージを受け取りました。担当者が確認して、このLINEでお返事します。\n空き状況と料金のお返事は、お知らせの「空き状況と料金を返事する」ボタンからお願いします（数字を入れるだけです）。');
+    }
+
+    // 飼い主さま：受付番号
     var m = t.match(/(\d{4})-?(\d{4})/);
     var row = m && findReq_(m[1] + '-' + m[2]);
     if (row) {
       setReq_(row.rowIndex, { 'お客さまLINE': uid });
       var s = row.data['状態'];
       var msg = s === ST.DONE ? 'ペットタクシー「' + row.data['決定した提携先'] + '」に決まっています。\nお迎え予定：' + fmt_(row.data['お迎え予定']) + '\n料金（確定・税込）：' + fareText_(row.data['料金の目安'], row.data['高速利用時の料金'])
-        : s === ST.OPEN ? 'いま、空いているペットタクシーを探しています。決まったらLINEでもお知らせしますね。'
+        : s === ST.OPEN ? 'いま、ペットタクシーの会社からのお返事を待っています。お返事が届いたらLINEでもお知らせしますね。'
         : 'このご依頼の受付は終わっています（' + s + '）。';
       return lineReply_(ev.replyToken, '受付番号 ' + row.data['受付番号'] + ' を確認しました。\n' + msg);
     }
-    lineReply_(ev.replyToken, 'メッセージありがとうございます。\nご依頼のお知らせを受け取るには「受付番号」（例：1026-4821）を送ってください。\nご依頼はこちらから：' + CONFIG.SITE_URL);
+    lineReply_(ev.replyToken, 'メッセージありがとうございます。\nご依頼のお知らせを受け取るには「受付番号」（例：1026-4821）を送ってください。\nペットタクシーのさがし方はこちら：' + CONFIG.SITE_URL);
   });
+}
+
+// 「今回は難しい」のボタン。署名とLINEの一致を確かめてから記録する
+function linePostback_(ev, uid, me) {
+  var d = String((ev.postback && ev.postback.data) || '').split('|');
+  if (d[0] !== 'no' || d.length !== 4 || d[3] !== sign_(d[1] + ':' + d[2] + ':lineno') || !me || me.id !== d[2]) return;
+  var row = findReq_(d[1]);
+  if (!row) return;
+  log_(d[1] + ' LINEで「今回は難しい」: ' + me.id);
+  lineReply_(ev.replyToken, '承知しました。受付番号 ' + d[1] + ' は「今回は難しい」として受け取りました。ご確認ありがとうございました。');
 }
 
 function lineReply_(token, text) {
-  lineApi_('reply', { replyToken: token, messages: [{ type: 'text', text: text.slice(0, 4900) }] });
+  return lineApi_('reply', { replyToken: token, messages: [{ type: 'text', text: String(text).slice(0, 4900) }] });
 }
 
-function linePush_(to, text) {
-  return lineApi_('push', { to: to, messages: [{ type: 'text', text: text.slice(0, 4900) }] });
+// 1回の送信に吹き出しを2つ（本文とボタン）まで入れる。LINEは1回の送信を1通と数える
+function linePush_(to, text, opt) {
+  var messages = [{ type: 'text', text: String(text).slice(0, 4900) }];
+  if (opt && opt.accept) messages.push(lineButtons_(opt));
+  return lineApi_('push', { to: to, messages: messages });
 }
 
 function lineApi_(kind, payload) {
-  if (!CONFIG.LINE_CHANNEL_ACCESS_TOKEN) return false;
+  var token = lineToken_();
+  if (!token) return false;
   var res = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/' + kind, {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-    headers: { Authorization: 'Bearer ' + CONFIG.LINE_CHANNEL_ACCESS_TOKEN },
+    headers: { Authorization: 'Bearer ' + token },
     payload: JSON.stringify(payload)
   });
   if (res.getResponseCode() === 200) return true;
-  log_('LINE送信エラー ' + res.getResponseCode() + ': ' + res.getContentText());
+  log_('LINE送信エラー ' + res.getResponseCode() + ': ' + String(res.getContentText()).slice(0, 300));
   return false;
+}
+
+/* 運営者がエディタで1回動かすもの（何も送りません） */
+
+// 提携先シートの「LINE登録コード」が空の会社にコードを入れる。会社に伝えるのは、友だち追加のURLとこのコードだけ
+function makeLineCodes() {
+  var sh = sheet_(SHEET_PARTNER), c = partnerCol_('LINE登録コード'), out = [];
+  partners_().forEach(function (pt) {
+    if (pt.lineCode) return;
+    var code = makeCode_();
+    sh.getRange(pt.row, c).setValue(code);
+    out.push(pt.id + ' ' + pt.name + '：' + code);
+  });
+  log_('LINE登録コードを作成: ' + out.length + '件');
+  Logger.log(out.join('\n') || '新しく作るコードはありません');
+}
+
+// LINEの準備ができているかと、今月の送信数を見る
+function lineCheck() {
+  var token = lineToken_();
+  if (!token) { Logger.log('まだLINEのトークンが入っていません（スクリプトのプロパティ LINE_TOKEN）'); return; }
+  var get = function (path) {
+    var res = UrlFetchApp.fetch('https://api.line.me/v2/bot/' + path, { muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + token } });
+    return res.getResponseCode() === 200 ? JSON.parse(res.getContentText()) : { error: res.getResponseCode() };
+  };
+  var q = get('message/quota'), used = get('message/quota/consumption'), info = get('info');
+  var msg = 'アカウント：' + (info.displayName || '取得できません') + '\n今月の送信：' + (used.totalUsage != null ? used.totalUsage : '?') + ' 通 ／ 上限 ' + (q.type === 'limited' ? q.value + ' 通' : q.type || '?') +
+    '\n登録済みの会社：' + partners_().filter(function (pt) { return pt.lineId; }).map(function (pt) { return pt.name; }).join('、');
+  Logger.log(msg);
+  return msg;
 }
 
 /* ───────── 送信まわり ───────── */
 
 // 提携先へ：こちらのLINEに登録済みならLINE → メール → 先方LINE公式（運営者がボタンで送信）
 // 戻り値：'auto'（自動で送った）/ 'manual'（手配ページから運営者が送る）/ false（届けられない）
-function deliver_(pt, subject, text, r, html) {
+function deliver_(pt, subject, text, r, html, lineOpt) {
   if (r && isTest_(r)) {
     if (!pt.email && !pt.lineId && !pt.oaId && !pt.lineUrl) return false;
     var to = pt.email || (pt.lineId ? 'こちらのLINE' : 'LINE公式 ' + (pt.oaId || pt.lineUrl));
     return mail_(adminEmail_(), '【テスト｜本来は ' + pt.name + '（' + to + '）へ】' + subject, text + footer_(), html || '') ? 'auto' : false;
   }
-  if (pt.lineId && CONFIG.LINE_CHANNEL_ACCESS_TOKEN && linePush_(pt.lineId, text)) return 'auto';
+  if (pt.lineId && lineOn_()) {
+    if (linePush_(pt.lineId, (lineOpt && lineOpt.text) || text, lineOpt)) return 'auto';
+    // LINEで届かなかった（月の上限・ブロックなど）。メールがあればメールで、なければ運営者に文面を送って手で伝えてもらう
+    if (!pt.email) {
+      notifyAdmin_('【LINEで届きませんでした】' + pt.name + '：' + subject, pt.name + 'へのLINEのお知らせが届きませんでした（月の送信数の上限・ブロックなど）。\nお手数ですが、下の文面をLINEで伝えてください。\n\n' + text);
+      return 'manual';
+    }
+  }
   if (pt.email && mail_(pt.email, '【' + CONFIG.SERVICE_NAME + '】' + subject, text + footer_(), html || '')) return 'auto';
   if (pt.oaId || pt.lineUrl) return 'manual';
   log_('届けられませんでした: ' + pt.id + ' ' + subject);
@@ -2259,7 +2378,7 @@ function closeOthers_(r, winnerId) {
   String(r['通知した提携先'] || '').split(',').filter(String).forEach(function (pid) {
     if (pid === winnerId) return;
     var pt = partnerById_(pid);
-    if (pt && (pt.email || (pt.lineId && CONFIG.LINE_CHANNEL_ACCESS_TOKEN))) deliver_(pt, '【締め切り】' + r['受付番号'] + ' のご依頼', closedText_(r, pt), r);
+    if (pt && (pt.email || (pt.lineId && lineOn_()))) deliver_(pt, '【締め切り】' + r['受付番号'] + ' のご依頼', closedText_(r, pt), r);
   });
 }
 
@@ -2638,7 +2757,8 @@ function sign_(s) {
   return Utilities.base64EncodeWebSafe(sig).replace(/=+$/, '').slice(0, 22);
 }
 
-function makeCode_() { return 'PT' + ('0000' + Math.floor(Math.random() * 100000)).slice(-5); }
+// LINEの登録コード。LINEの受け口は署名を確かめられない（Apps Script はヘッダーを読めない）ので、当てられない長さにする
+function makeCode_() { var u = Utilities.getUuid().replace(/-/g, '').toUpperCase(); return 'PT-' + u.slice(0, 4) + '-' + u.slice(4, 8); }
 
 // "2026-10-28T14:00" / "2026-10-28 14:00" → 日本時間の Date
 function parseJst_(s) {
