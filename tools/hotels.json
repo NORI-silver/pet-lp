@@ -3,6 +3,277 @@
  "checked": "2026-11-02",
  "hotels": [
   {
+   "id": "PH026",
+   "name": "ねこべや千葉中央店",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "千葉市中央区",
+   "url": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+   "cat_only": true,
+   "services": "窓付きの個室。獣医師在籍。持病・高齢の猫も可、投薬・注射・点滴に対応。提携ペットタクシーで自宅送迎。スマホで24時間様子を見られる",
+   "pickup": true,
+   "senior": true,
+   "camera": true,
+   "private_room": true,
+   "cat": true,
+   "trust": {
+    "vet": {
+     "v": "獣医師が診る体制",
+     "quote": "何かおかしいと感じたら獣医師が診察・治療を行い適切に対応します",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "report": {
+     "v": "様子を写真で報告",
+     "quote": "愛猫ちゃんのかわいいお写真お届けします",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "camera": {
+     "v": "カメラで様子を見られる",
+     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "visit": {
+     "v": "見学できる",
+     "quote": "見学いただけます。見学は事前予約制",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "混合ワクチンの証明書を確認させていただいております",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "第20541号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "千葉市",
+     "until": "2030-07-17",
+     "by": "site",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "quote": "登録番号： 第20541号",
+     "registry": {
+      "name": "千葉市",
+      "asof": "2026-10-23",
+      "page": "https://www.city.chiba.jp/hokenfukushi/kenkou/seikatsueisei/dobutsuhogo/toriatukaigyou.html"
+     }
+    }
+   },
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車場完備",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "クレジットカード（ネット決済）",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
+     "src": "https://nekobeya.pechika.jp/terms.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "持病・高齢の猫ちゃんもお預かり可能",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "羽田空港店は、羽田空港への送迎が無料です。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "1日ごとの料金（3泊4日は4日分）：猫1頭・プライベートルームで1日5,500円から（税込）",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 5500,
+     "tax": "込"
+    }
+   ]
+  },
+  {
+   "id": "PH037",
+   "name": "ねこべや東京 港区本店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "港区",
+   "url": "https://nekobeya.pechika.jp/houses/minato.html",
+   "cat_only": true,
+   "services": "窓付き個室の猫専門ホテル。獣医師在籍（休みの日あり）。投薬・注射・点滴に対応。自宅送迎（有料）。全室Webカメラ・夜勤スタッフあり",
+   "pickup": true,
+   "senior": true,
+   "camera": true,
+   "night_staff": true,
+   "private_room": true,
+   "cat": true,
+   "trust": {
+    "vet": {
+     "v": "獣医師が診る体制",
+     "quote": "何かおかしいと感じたら獣医師が診察",
+     "src": "https://nekobeya.pechika.jp/houses/minato.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "report": {
+     "v": "預かり中の様子を報告",
+     "quote": "夜の様子も翌朝のご報告でお伝えします",
+     "src": "https://nekobeya.pechika.jp/houses/minato.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "camera": {
+     "v": "カメラで様子を見られる",
+     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
+     "src": "https://nekobeya.pechika.jp/houses/minato.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "visit": {
+     "v": "見学できる",
+     "quote": "見学いただけます。見学は事前予約制",
+     "src": "https://nekobeya.pechika.jp/houses/minato.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "混合ワクチンの証明書を確認させていただいております",
+     "src": "https://nekobeya.pechika.jp/houses/minato.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "25東京都保第008887号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "東京都",
+     "until": "2030-11-30",
+     "by": "site",
+     "src": "https://nekobeya.pechika.jp/houses/minato.html",
+     "quote": "25東京都保第008887号",
+     "registry": {
+      "name": "東京都",
+      "asof": "2026-10-01",
+      "page": "https://www.hokeniryo.metro.tokyo.lg.jp/douso/dt_gyou/dt_gyou.html"
+     }
+    }
+   },
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車場完備",
+     "src": "https://nekobeya.pechika.jp/houses/minato.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "クレジットカード（ネット決済）",
+     "src": "https://nekobeya.pechika.jp/houses/minato.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
+     "src": "https://nekobeya.pechika.jp/terms.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "羽田空港店は、羽田空港への送迎が無料です。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "また、生後6か月未満の子猫ちゃんは、去勢・避妊手術をしていなくてもお預かりできます。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
+     "src": "https://nekobeya.pechika.jp/houses/minato.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
+     "src": "https://nekobeya.pechika.jp/houses/minato.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "1日ごとの料金（3泊4日は4日分）：猫1頭・プライベートルームで1日7,700円から（税込）",
+     "src": "https://nekobeya.pechika.jp/houses/minato.html",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 7700,
+     "tax": "込"
+    }
+   ]
+  },
+  {
    "id": "PHt475672a",
    "name": "PET-SPA 調布仙川店",
    "prefs": [
@@ -168,6 +439,135 @@
      "src": "https://skydogservice.com/",
      "by": "site",
      "checked": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "id": "PH020",
+   "name": "ねこべや大宮店",
+   "prefs": [
+    "埼玉県"
+   ],
+   "city": "さいたま市大宮区",
+   "url": "https://nekobeya.pechika.jp/houses/omiya.html",
+   "cat_only": true,
+   "services": "家族ごとの個室。獣医師在籍。投薬・注射・点滴に対応。自宅送迎（有料）。スマホで24時間様子を見られる",
+   "pickup": true,
+   "senior": true,
+   "camera": true,
+   "private_room": true,
+   "cat": true,
+   "trust": {
+    "vet": {
+     "v": "獣医師が診る体制",
+     "quote": "何かおかしいと感じたら獣医師が診察・治療を行い適切に対応します",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "report": {
+     "v": "様子をLINEで報告",
+     "quote": "LINEでの様子のご報告も行っております",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "camera": {
+     "v": "カメラで様子を見られる",
+     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "visit": {
+     "v": "見学できる",
+     "quote": "見学いただけます。見学は事前予約制",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "混合ワクチンの証明書を確認させていただいております",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "第1124号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "until": "2030-10-07",
+     "by": "site",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "quote": "登録番号： 第1124号"
+    }
+   },
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車場完備",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "クレジットカード（ネット決済）",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
+     "src": "https://nekobeya.pechika.jp/terms.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "持病や高齢の猫ちゃんもお預かり可能",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "羽田空港店は、羽田空港への送迎が無料です。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "1日ごとの料金（3泊4日は4日分）：猫1頭・プライベートルームで1日5,500円から（税込）",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 5500,
+     "tax": "込"
     }
    ]
   },
@@ -1988,135 +2388,6 @@
    "pickup": true
   },
   {
-   "id": "PH020",
-   "name": "ねこべや大宮店",
-   "prefs": [
-    "埼玉県"
-   ],
-   "city": "さいたま市大宮区",
-   "url": "https://nekobeya.pechika.jp/houses/omiya.html",
-   "cat_only": true,
-   "services": "家族ごとの個室。獣医師在籍。投薬・注射・点滴に対応。自宅送迎（有料）。スマホで24時間様子を見られる",
-   "pickup": true,
-   "senior": true,
-   "camera": true,
-   "private_room": true,
-   "cat": true,
-   "trust": {
-    "vet": {
-     "v": "獣医師が診る体制",
-     "quote": "何かおかしいと感じたら獣医師が診察・治療を行い適切に対応します",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "report": {
-     "v": "様子をLINEで報告",
-     "quote": "LINEでの様子のご報告も行っております",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "camera": {
-     "v": "カメラで様子を見られる",
-     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "visit": {
-     "v": "見学できる",
-     "quote": "見学いただけます。見学は事前予約制",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "混合ワクチンの証明書を確認させていただいております",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "第1124号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "until": "2030-10-07",
-     "by": "site",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "quote": "登録番号： 第1124号"
-    }
-   },
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "駐車場完備",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "クレジットカード（ネット決済）",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
-     "src": "https://nekobeya.pechika.jp/terms.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "対象の動物",
-     "v": "持病や高齢の猫ちゃんもお預かり可能",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "送迎",
-     "v": "羽田空港店は、羽田空港への送迎が無料です。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "料金",
-     "v": "1日ごとの料金（3泊4日は4日分）：猫1頭・プライベートルームで1日5,500円から（税込）",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-12-01",
-     "yen": 5500,
-     "tax": "込"
-    }
-   ]
-  },
-  {
    "id": "PH-ST1039",
    "name": "trimming salon woo",
    "prefs": [
@@ -2420,6 +2691,266 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PH038",
+   "name": "ねこべや羽田空港店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "大田区",
+   "url": "https://nekobeya.pechika.jp/houses/haneda.html",
+   "cat_only": true,
+   "services": "窓付き個室の猫専門ホテル。羽田空港まで送迎無料。シニア・投薬・注射・点滴に対応。全室Webカメラ・夜勤スタッフあり",
+   "pickup": true,
+   "senior": true,
+   "camera": true,
+   "night_staff": true,
+   "private_room": true,
+   "cat": true,
+   "trust": {
+    "vet": {
+     "v": "獣医師が診る体制",
+     "quote": "11月1日より獣医師が在籍しております",
+     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "report": {
+     "v": "様子を写真で報告",
+     "quote": "スタッフが写真や動画をLINE",
+     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "camera": {
+     "v": "カメラで様子を見られる",
+     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
+     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "visit": {
+     "v": "見学できる",
+     "quote": "見学いただけます。見学は事前予約制",
+     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "trial": {
+     "v": "お試しの預かり",
+     "quote": "はじめてで不安な場合は、日帰りや1泊のお試し利用もご相",
+     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "混合ワクチンの証明書を確認させていただいております",
+     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "23東京都保第007945号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "東京都",
+     "until": "2028-11-01",
+     "by": "site",
+     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
+     "quote": "23東京都保第007945号",
+     "registry": {
+      "name": "東京都",
+      "asof": "2026-10-01",
+      "page": "https://www.hokeniryo.metro.tokyo.lg.jp/douso/dt_gyou/dt_gyou.html"
+     }
+    }
+   },
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車場完備",
+     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "クレジットカード（ネット決済）",
+     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
+     "src": "https://nekobeya.pechika.jp/terms.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "また、羽田空港から車で10分の場所にあり、空港送迎も無料で対応しています。",
+     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "また、生後6か月未満の子猫ちゃんは、去勢・避妊手術をしていなくてもお預かりできます。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
+     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
+     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "PH039",
+   "name": "ねこべや杉並店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "杉並区",
+   "url": "https://nekobeya.pechika.jp/houses/suginami.html",
+   "cat_only": true,
+   "services": "家族ごとの個室。獣医師在籍。投薬・注射・点滴に対応（要相談）。自宅送迎（有料）。全室Webカメラ",
+   "pickup": true,
+   "senior": true,
+   "camera": true,
+   "private_room": true,
+   "cat": true,
+   "trust": {
+    "vet": {
+     "v": "獣医師が診る体制",
+     "quote": "何かおかしいと感じたら獣医師が診察・治療",
+     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "report": {
+     "v": "様子をLINEで報告",
+     "quote": "LINEでの様子の",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "camera": {
+     "v": "カメラで様子を見られる",
+     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
+     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "visit": {
+     "v": "見学できる",
+     "quote": "見学いただけます。見学は事前予約制",
+     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "混合ワクチンの証明書を確認させていただいております",
+     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "25東京都保第008723号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "東京都",
+     "until": "2030-08-03",
+     "by": "site",
+     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
+     "quote": "25東京都保第008723号",
+     "registry": {
+      "name": "東京都",
+      "asof": "2026-10-01",
+      "page": "https://www.hokeniryo.metro.tokyo.lg.jp/douso/dt_gyou/dt_gyou.html"
+     }
+    }
+   },
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車場完備",
+     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "クレジットカード（ネット決済）",
+     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
+     "src": "https://nekobeya.pechika.jp/terms.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "持病や高齢の猫ちゃんもお預かり可能",
+     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "羽田空港店は、羽田空港への送迎が無料です。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "様子の報告",
+     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
+     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
+     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ]
   },
   {
    "id": "PHt04f3ecb",
@@ -4772,6 +5303,351 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PH049",
+   "name": "ねこべや横浜関内店",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "横浜市中区",
+   "url": "https://nekobeya.pechika.jp/houses/kannai.html",
+   "cat_only": true,
+   "services": "1部屋1家族の個室。提携ペットタクシーで自宅送迎。スマホのアプリで24時間様子を見られる",
+   "pickup": true,
+   "camera": true,
+   "private_room": true,
+   "cat": true,
+   "trust": {
+    "report": {
+     "v": "様子を写真で報告",
+     "quote": "お泊まり中は毎日猫ちゃんの様子をお写真・動画を添",
+     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "camera": {
+     "v": "カメラで様子を見られる",
+     "quote": "ウェブカメラ完備でお泊まり中は24時間いつでもチェック",
+     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "visit": {
+     "v": "見学できる",
+     "quote": "全店舗で見学いただけます",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "trial": {
+     "v": "お試しの預かり",
+     "quote": "はじめてで不安な場合は、日帰りや1泊のお試し利用もご相",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "混合ワクチンの証明書を確認させていただいております",
+     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "30-0434",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "横浜市",
+     "until": "2029-07-04",
+     "by": "site",
+     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
+     "quote": "登録番号： 30-0434"
+    }
+   },
+   "facts": [
+    {
+     "k": "お支払い",
+     "v": "クレジットカード（ネット決済）",
+     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "A. 生後3ヶ月以降の猫ちゃん(ワクチン接種済み)から、利用できます。子猫の場合、未去勢・未避妊でもお預かり可能です。",
+     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "対象の動物",
+     "v": "A. 初めての猫ちゃんもたくさんお預かりしておりますのでご安心してご利用ください",
+     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "羽田空港店は、羽田空港への送迎が無料です。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "ウェブカメラ完備でお泊まり中は24時間いつでもチェック可能です。",
+     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "お泊まり中は毎日猫ちゃんの様子をお写真・動画を添えてLINEまたはメールにてご報告いたします。",
+     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "PH104",
+   "name": "ねこべや福岡城南店",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "福岡市城南区",
+   "url": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
+   "cat_only": true,
+   "services": "1部屋1家族の個室。福岡空港まで送迎可。食事に混ぜて食べる薬に対応。スマホで24時間様子を見られる",
+   "pickup": true,
+   "senior": true,
+   "camera": true,
+   "private_room": true,
+   "cat": true,
+   "trust": {
+    "vet": {
+     "v": "提携の動物病院あり",
+     "quote": "近隣には提携の",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "report": {
+     "v": "様子を写真で報告",
+     "quote": "私達もお写真",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "camera": {
+     "v": "カメラで様子を見られる",
+     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "visit": {
+     "v": "見学できる",
+     "quote": "全店舗で見学いただけます",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "trial": {
+     "v": "お試しの預かり",
+     "quote": "はじめてで不安な場合は、日帰りや1泊のお試し利用もご相",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "混合ワクチンの証明書を確認させていただいております",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "E0601046号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "福岡市",
+     "until": "2029-09-08",
+     "by": "site",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
+     "quote": "登録番号： E0601046号"
+    }
+   },
+   "facts": [
+    {
+     "k": "お支払い",
+     "v": "クレジットカード（ネット決済）",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "A. 生後3ヶ月以降の猫ちゃん(ワクチン接種済み)から、利用できます。子猫の場合、未去勢・未避妊でもお預かり可能です。",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "対象の動物",
+     "v": "老猫もお預かり可能",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "羽田空港店は、羽田空港への送迎が無料です。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "全室キャットタワー、爪研ぎ、トイレ付きで、WEBカメラも対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "私達もお写真・動画を添えてLINEまたはメールにてご報告させていただきますので、ご安心してお任せ下さいませ！",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "PH105",
+   "name": "ねこべや福岡南店",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "福岡市南区",
+   "url": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
+   "cat_only": true,
+   "services": "1部屋1家族の個室。老猫も可。福岡空港・博多駅などへ送迎。スマホで24時間様子を見られる",
+   "pickup": true,
+   "senior": true,
+   "camera": true,
+   "private_room": true,
+   "cat": true,
+   "trust": {
+    "vet": {
+     "v": "提携の動物病院あり",
+     "quote": "近隣には提携の",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "report": {
+     "v": "様子を写真で報告",
+     "quote": "私達もお写真",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "camera": {
+     "v": "カメラで様子を見られる",
+     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "visit": {
+     "v": "見学できる",
+     "quote": "全店舗で見学いただけます",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "trial": {
+     "v": "お試しの預かり",
+     "quote": "はじめてで不安な場合は、日帰りや1泊のお試し利用もご相",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "混合ワクチンの証明書を確認させていただいております",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    }
+   },
+   "facts": [
+    {
+     "k": "お支払い",
+     "v": "クレジットカード（ネット決済）",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "A. 生後3ヶ月以降の猫ちゃん(ワクチン接種済み)から、利用できます。子猫の場合、未去勢・未避妊でもお預かり可能です。",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "対象の動物",
+     "v": "老猫もお預かり可能",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "羽田空港店は、羽田空港への送迎が無料です。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "全室キャットタワー、爪研ぎ、トイレ付きで、WEBカメラも対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "私達もお写真・動画を添えてLINEまたはメールにてご報告させていただきますので、ご安心してお任せ下さいませ！",
+     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ]
   },
   {
    "id": "PH-HT182",
@@ -7497,141 +8373,6 @@
    ],
    "checked": "2026-11-23",
    "pickup": true
-  },
-  {
-   "id": "PH026",
-   "name": "ねこべや千葉中央店",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "千葉市中央区",
-   "url": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-   "cat_only": true,
-   "services": "窓付きの個室。獣医師在籍。持病・高齢の猫も可、投薬・注射・点滴に対応。提携ペットタクシーで自宅送迎。スマホで24時間様子を見られる",
-   "pickup": true,
-   "senior": true,
-   "camera": true,
-   "private_room": true,
-   "cat": true,
-   "trust": {
-    "vet": {
-     "v": "獣医師が診る体制",
-     "quote": "何かおかしいと感じたら獣医師が診察・治療を行い適切に対応します",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "report": {
-     "v": "様子を写真で報告",
-     "quote": "愛猫ちゃんのかわいいお写真お届けします",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "camera": {
-     "v": "カメラで様子を見られる",
-     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "visit": {
-     "v": "見学できる",
-     "quote": "見学いただけます。見学は事前予約制",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "混合ワクチンの証明書を確認させていただいております",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "第20541号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "千葉市",
-     "until": "2030-07-17",
-     "by": "site",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "quote": "登録番号： 第20541号",
-     "registry": {
-      "name": "千葉市",
-      "asof": "2026-10-23",
-      "page": "https://www.city.chiba.jp/hokenfukushi/kenkou/seikatsueisei/dobutsuhogo/toriatukaigyou.html"
-     }
-    }
-   },
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "駐車場完備",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "クレジットカード（ネット決済）",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
-     "src": "https://nekobeya.pechika.jp/terms.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "対象の動物",
-     "v": "持病・高齢の猫ちゃんもお預かり可能",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "送迎",
-     "v": "羽田空港店は、羽田空港への送迎が無料です。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "料金",
-     "v": "1日ごとの料金（3泊4日は4日分）：猫1頭・プライベートルームで1日5,500円から（税込）",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-12-01",
-     "yen": 5500,
-     "tax": "込"
-    }
-   ]
   },
   {
    "id": "PH-ST1078",
@@ -15070,119 +15811,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PH049",
-   "name": "ねこべや横浜関内店",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "横浜市中区",
-   "url": "https://nekobeya.pechika.jp/houses/kannai.html",
-   "cat_only": true,
-   "services": "1部屋1家族の個室。提携ペットタクシーで自宅送迎。スマホのアプリで24時間様子を見られる",
-   "pickup": true,
-   "camera": true,
-   "private_room": true,
-   "cat": true,
-   "trust": {
-    "report": {
-     "v": "様子を写真で報告",
-     "quote": "お泊まり中は毎日猫ちゃんの様子をお写真・動画を添",
-     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "camera": {
-     "v": "カメラで様子を見られる",
-     "quote": "ウェブカメラ完備でお泊まり中は24時間いつでもチェック",
-     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "visit": {
-     "v": "見学できる",
-     "quote": "全店舗で見学いただけます",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "trial": {
-     "v": "お試しの預かり",
-     "quote": "はじめてで不安な場合は、日帰りや1泊のお試し利用もご相",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "混合ワクチンの証明書を確認させていただいております",
-     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "30-0434",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "横浜市",
-     "until": "2029-07-04",
-     "by": "site",
-     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
-     "quote": "登録番号： 30-0434"
-    }
-   },
-   "facts": [
-    {
-     "k": "お支払い",
-     "v": "クレジットカード（ネット決済）",
-     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "A. 生後3ヶ月以降の猫ちゃん(ワクチン接種済み)から、利用できます。子猫の場合、未去勢・未避妊でもお預かり可能です。",
-     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "対象の動物",
-     "v": "A. 初めての猫ちゃんもたくさんお預かりしておりますのでご安心してご利用ください",
-     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "送迎",
-     "v": "羽田空港店は、羽田空港への送迎が無料です。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "ウェブカメラ完備でお泊まり中は24時間いつでもチェック可能です。",
-     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "お泊まり中は毎日猫ちゃんの様子をお写真・動画を添えてLINEまたはメールにてご報告いたします。",
-     "src": "https://nekobeya.pechika.jp/houses/kannai.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
    "id": "PHtc88725f",
    "name": "ネコリラ.",
    "prefs": [
@@ -22145,142 +22773,6 @@
    "pickup": true
   },
   {
-   "id": "PH037",
-   "name": "ねこべや東京 港区本店",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "港区",
-   "url": "https://nekobeya.pechika.jp/houses/minato.html",
-   "cat_only": true,
-   "services": "窓付き個室の猫専門ホテル。獣医師在籍（休みの日あり）。投薬・注射・点滴に対応。自宅送迎（有料）。全室Webカメラ・夜勤スタッフあり",
-   "pickup": true,
-   "senior": true,
-   "camera": true,
-   "night_staff": true,
-   "private_room": true,
-   "cat": true,
-   "trust": {
-    "vet": {
-     "v": "獣医師が診る体制",
-     "quote": "何かおかしいと感じたら獣医師が診察",
-     "src": "https://nekobeya.pechika.jp/houses/minato.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "report": {
-     "v": "預かり中の様子を報告",
-     "quote": "夜の様子も翌朝のご報告でお伝えします",
-     "src": "https://nekobeya.pechika.jp/houses/minato.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "camera": {
-     "v": "カメラで様子を見られる",
-     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
-     "src": "https://nekobeya.pechika.jp/houses/minato.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "visit": {
-     "v": "見学できる",
-     "quote": "見学いただけます。見学は事前予約制",
-     "src": "https://nekobeya.pechika.jp/houses/minato.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "混合ワクチンの証明書を確認させていただいております",
-     "src": "https://nekobeya.pechika.jp/houses/minato.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "25東京都保第008887号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "東京都",
-     "until": "2030-11-30",
-     "by": "site",
-     "src": "https://nekobeya.pechika.jp/houses/minato.html",
-     "quote": "25東京都保第008887号",
-     "registry": {
-      "name": "東京都",
-      "asof": "2026-10-01",
-      "page": "https://www.hokeniryo.metro.tokyo.lg.jp/douso/dt_gyou/dt_gyou.html"
-     }
-    }
-   },
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "駐車場完備",
-     "src": "https://nekobeya.pechika.jp/houses/minato.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "クレジットカード（ネット決済）",
-     "src": "https://nekobeya.pechika.jp/houses/minato.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
-     "src": "https://nekobeya.pechika.jp/terms.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "送迎",
-     "v": "羽田空港店は、羽田空港への送迎が無料です。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "対象の動物",
-     "v": "また、生後6か月未満の子猫ちゃんは、去勢・避妊手術をしていなくてもお預かりできます。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
-     "src": "https://nekobeya.pechika.jp/houses/minato.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
-     "src": "https://nekobeya.pechika.jp/houses/minato.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "料金",
-     "v": "1日ごとの料金（3泊4日は4日分）：猫1頭・プライベートルームで1日7,700円から（税込）",
-     "src": "https://nekobeya.pechika.jp/houses/minato.html",
-     "by": "site",
-     "checked": "2026-12-01",
-     "yen": 7700,
-     "tax": "込"
-    }
-   ]
-  },
-  {
    "id": "PH-HT252",
    "name": "ソルト動物病院",
    "prefs": [
@@ -25791,266 +26283,6 @@
      "k": "見守りカメラ",
      "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
      "src": "https://nekobeya.pechika.jp/houses/matsudo.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
-   "id": "PH038",
-   "name": "ねこべや羽田空港店",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "大田区",
-   "url": "https://nekobeya.pechika.jp/houses/haneda.html",
-   "cat_only": true,
-   "services": "窓付き個室の猫専門ホテル。羽田空港まで送迎無料。シニア・投薬・注射・点滴に対応。全室Webカメラ・夜勤スタッフあり",
-   "pickup": true,
-   "senior": true,
-   "camera": true,
-   "night_staff": true,
-   "private_room": true,
-   "cat": true,
-   "trust": {
-    "vet": {
-     "v": "獣医師が診る体制",
-     "quote": "11月1日より獣医師が在籍しております",
-     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "report": {
-     "v": "様子を写真で報告",
-     "quote": "スタッフが写真や動画をLINE",
-     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "camera": {
-     "v": "カメラで様子を見られる",
-     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
-     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "visit": {
-     "v": "見学できる",
-     "quote": "見学いただけます。見学は事前予約制",
-     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "trial": {
-     "v": "お試しの預かり",
-     "quote": "はじめてで不安な場合は、日帰りや1泊のお試し利用もご相",
-     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "混合ワクチンの証明書を確認させていただいております",
-     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "23東京都保第007945号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "東京都",
-     "until": "2028-11-01",
-     "by": "site",
-     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
-     "quote": "23東京都保第007945号",
-     "registry": {
-      "name": "東京都",
-      "asof": "2026-10-01",
-      "page": "https://www.hokeniryo.metro.tokyo.lg.jp/douso/dt_gyou/dt_gyou.html"
-     }
-    }
-   },
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "駐車場完備",
-     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "クレジットカード（ネット決済）",
-     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
-     "src": "https://nekobeya.pechika.jp/terms.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "送迎",
-     "v": "また、羽田空港から車で10分の場所にあり、空港送迎も無料で対応しています。",
-     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "対象の動物",
-     "v": "また、生後6か月未満の子猫ちゃんは、去勢・避妊手術をしていなくてもお預かりできます。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
-     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
-     "src": "https://nekobeya.pechika.jp/houses/haneda.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
-   "id": "PH039",
-   "name": "ねこべや杉並店",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "杉並区",
-   "url": "https://nekobeya.pechika.jp/houses/suginami.html",
-   "cat_only": true,
-   "services": "家族ごとの個室。獣医師在籍。投薬・注射・点滴に対応（要相談）。自宅送迎（有料）。全室Webカメラ",
-   "pickup": true,
-   "senior": true,
-   "camera": true,
-   "private_room": true,
-   "cat": true,
-   "trust": {
-    "vet": {
-     "v": "獣医師が診る体制",
-     "quote": "何かおかしいと感じたら獣医師が診察・治療",
-     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "report": {
-     "v": "様子をLINEで報告",
-     "quote": "LINEでの様子の",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "camera": {
-     "v": "カメラで様子を見られる",
-     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
-     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "visit": {
-     "v": "見学できる",
-     "quote": "見学いただけます。見学は事前予約制",
-     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "混合ワクチンの証明書を確認させていただいております",
-     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "25東京都保第008723号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "東京都",
-     "until": "2030-08-03",
-     "by": "site",
-     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
-     "quote": "25東京都保第008723号",
-     "registry": {
-      "name": "東京都",
-      "asof": "2026-10-01",
-      "page": "https://www.hokeniryo.metro.tokyo.lg.jp/douso/dt_gyou/dt_gyou.html"
-     }
-    }
-   },
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "駐車場完備",
-     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "クレジットカード（ネット決済）",
-     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
-     "src": "https://nekobeya.pechika.jp/terms.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "対象の動物",
-     "v": "持病や高齢の猫ちゃんもお預かり可能",
-     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "送迎",
-     "v": "羽田空港店は、羽田空港への送迎が無料です。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "様子の報告",
-     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
-     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
-     "src": "https://nekobeya.pechika.jp/houses/suginami.html",
      "by": "site",
      "checked": "2026-11-30"
     }
@@ -31320,127 +31552,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PH104",
-   "name": "ねこべや福岡城南店",
-   "prefs": [
-    "福岡県"
-   ],
-   "city": "福岡市城南区",
-   "url": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
-   "cat_only": true,
-   "services": "1部屋1家族の個室。福岡空港まで送迎可。食事に混ぜて食べる薬に対応。スマホで24時間様子を見られる",
-   "pickup": true,
-   "senior": true,
-   "camera": true,
-   "private_room": true,
-   "cat": true,
-   "trust": {
-    "vet": {
-     "v": "提携の動物病院あり",
-     "quote": "近隣には提携の",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "report": {
-     "v": "様子を写真で報告",
-     "quote": "私達もお写真",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "camera": {
-     "v": "カメラで様子を見られる",
-     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "visit": {
-     "v": "見学できる",
-     "quote": "全店舗で見学いただけます",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "trial": {
-     "v": "お試しの預かり",
-     "quote": "はじめてで不安な場合は、日帰りや1泊のお試し利用もご相",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "混合ワクチンの証明書を確認させていただいております",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "E0601046号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "福岡市",
-     "until": "2029-09-08",
-     "by": "site",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
-     "quote": "登録番号： E0601046号"
-    }
-   },
-   "facts": [
-    {
-     "k": "お支払い",
-     "v": "クレジットカード（ネット決済）",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "A. 生後3ヶ月以降の猫ちゃん(ワクチン接種済み)から、利用できます。子猫の場合、未去勢・未避妊でもお預かり可能です。",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "対象の動物",
-     "v": "老猫もお預かり可能",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "送迎",
-     "v": "羽田空港店は、羽田空港への送迎が無料です。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "全室キャットタワー、爪研ぎ、トイレ付きで、WEBカメラも対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "私達もお写真・動画を添えてLINEまたはメールにてご報告させていただきますので、ご安心してお任せ下さいませ！",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_jyonan.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
    "id": "PHt95533b1",
    "name": "わんことわ",
    "prefs": [
@@ -31638,117 +31749,6 @@
      "k": "様子の報告",
      "v": "食事・トイレ掃除・お部屋の換気など飼い主様へ写真付きで様子をご報告させていただきます。",
      "src": "https://arupoka.com/service/petsitter.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
-   "id": "PH105",
-   "name": "ねこべや福岡南店",
-   "prefs": [
-    "福岡県"
-   ],
-   "city": "福岡市南区",
-   "url": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
-   "cat_only": true,
-   "services": "1部屋1家族の個室。老猫も可。福岡空港・博多駅などへ送迎。スマホで24時間様子を見られる",
-   "pickup": true,
-   "senior": true,
-   "camera": true,
-   "private_room": true,
-   "cat": true,
-   "trust": {
-    "vet": {
-     "v": "提携の動物病院あり",
-     "quote": "近隣には提携の",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "report": {
-     "v": "様子を写真で報告",
-     "quote": "私達もお写真",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "camera": {
-     "v": "カメラで様子を見られる",
-     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "visit": {
-     "v": "見学できる",
-     "quote": "全店舗で見学いただけます",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "trial": {
-     "v": "お試しの預かり",
-     "quote": "はじめてで不安な場合は、日帰りや1泊のお試し利用もご相",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "混合ワクチンの証明書を確認させていただいております",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    }
-   },
-   "facts": [
-    {
-     "k": "お支払い",
-     "v": "クレジットカード（ネット決済）",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "A. 生後3ヶ月以降の猫ちゃん(ワクチン接種済み)から、利用できます。子猫の場合、未去勢・未避妊でもお預かり可能です。",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "対象の動物",
-     "v": "老猫もお預かり可能",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "送迎",
-     "v": "羽田空港店は、羽田空港への送迎が無料です。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "全室キャットタワー、爪研ぎ、トイレ付きで、WEBカメラも対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "私達もお写真・動画を添えてLINEまたはメールにてご報告させていただきますので、ご安心してお任せ下さいませ！",
-     "src": "https://nekobeya.pechika.jp/houses/fukuoka_minami.html",
      "by": "site",
      "checked": "2026-11-30"
     }
