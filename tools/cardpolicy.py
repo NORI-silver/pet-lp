@@ -53,7 +53,7 @@ CSS = ('/* 事業者カードの共通の形（tools/cardpolicy.py が /pc.css �
        '.pc .pc-a{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}'
        '.pc .pc-a a{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;padding:10px 6px;font-weight:800;font-size:.86rem;text-decoration:none;background:#2b2622;color:#fff!important;border:1px solid #2b2622;min-width:0}'
        '.pc .pc-a .pc-ask{grid-column:1/-1;background:#fff;color:#7a5a3a;border:1px dashed #d9c9bb;border-radius:12px;padding:8px;font-weight:700;font-size:.82rem;cursor:pointer}'
-       '.pc .pc-a a.l{background:#fff;color:#2b2622!important;border-color:#d9c9bb}.pc .pc-a a:only-child{grid-column:1/-1}'
+       '.pc .pc-a a.l{background:#fff;color:#2b2622!important;border-color:#d9c9bb}.pc .pc-a a:only-child{grid-column:1/-1}.pc .pc-go{margin:10px 0 0;font-size:.85rem;line-height:1.5}.pc .pc-go a{display:inline;color:#a8410a;font-weight:700;text-decoration:none}.pc .pc-go a::before{content:"";display:inline-block;vertical-align:-4px;margin-right:6px;width:18px;height:18px;background:#a8410a;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;--i:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23000\' stroke-width=\'1.9\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M3 16v-4l2-5h14l2 5v4z\'/%3E%3Ccircle cx=\'7.5\' cy=\'16.5\' r=\'1.8\'/%3E%3Ccircle cx=\'16.5\' cy=\'16.5\' r=\'1.8\'/%3E%3C/svg%3E")}.pc .pc-go small{display:inline;font-weight:400;color:#7a6a5e;font-size:.78rem}'
        '.pc .cs-ph{position:relative}.pc .pc-ov{position:absolute;left:8px;bottom:26px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 16px);pointer-events:none}'
        '.pc .pc-st{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}.pc .pc-st span{background:#fbf3ea;color:#7a3d12;border:1px solid #ecd5bd;font-size:.76rem;font-weight:800;border-radius:999px;padding:2px 10px;line-height:1.4}'
        '.pc .pc-ov span{background:rgba(43,38,34,.82);color:#fff;font-size:.74rem;font-weight:800;border-radius:999px;padding:3px 10px;line-height:1.3}'
@@ -559,7 +559,7 @@ def card(blk, h, cat, more=None, compact=False):
     # Nori 2026-11-29「意味ないよね？」：行き先の入っていない料金ページへのリンクは出さない。
     # 住所があればその住所、ホテルで市区町村まで分かれば「施設名（市区町村）」を行き先に入れる（フォームの例と同じ書き方）。
     # シッターは家に来てくれるので出さない。所在地を個別に案内する施設も出さない
-    dest = ""
+    dest, go = "", ""
     if cat in ("trainer", "trim"):  # 行き先はもとのカードの data-to だけ（支店が複数・出張だけ・住所が決まらない施設は data-to がない。tests/trainer-no-dest）
         _to = re.search(r' data-to="([^"]*)"', ot)
         if _to and re.search(r"[都道府県市区町村郡]", html.unescape(_to.group(1))): dest = html.unescape(_to.group(1))
@@ -569,9 +569,11 @@ def card(blk, h, cat, more=None, compact=False):
         dest = f"{name}（{'' if h['city'].startswith(_pf) else _pf}{h['city']}）"
     if dest:
         to = "/?to=" + "".join(c if ord(c) > 127 or c.isalnum() else quote(c, safe="") for c in dest[:80]) + "#form"  # 日本語はそのまま（ページを重くしない。葬儀のカードと同じ書き方）
-        btn.append(f'<a class="l{" fac-taxi" if cat in ("trainer", "trim") else ""}" href="{to}"' + ("" if compact else f' aria-label="{E(name)}までのペットタクシー料金"') + '>タクシー料金</a>')  # 大きいページ（compact）では、ボタンの文字だけにして容量を節約
+        # Nori 2026-12-02「カードについてるタクシー料金って唐突すぎて、uxがわるい」：公式サイトと並ぶ大きいボタンにしない。
+        # ボタンの上に「行き方」の1行として、何のためのリンクかが分かる言葉で小さく置く（pc-go）
+        go = f'<p class=pc-go><a{" class=fac-taxi" if cat in ("trainer", "trim") else ""} href="{to}">ここまでペットタクシーで行く' + ("" if compact else "<small>（料金の目安）</small>") + '</a></p>'  # 大きいページ（compact）では「（料金の目安）」を省いて容量を節約
     score = re.search(r'<div class="emg-score" data-id="[^"]*"></div>', blk)  # サイトの中の口コミ（外へ飛ばさない）
-    body = top + f'<ul class="pc-f">{"".join(li)}</ul>' + "" + det + f'<div class="pc-a">{"".join(btn)}</div>'
+    body = top + f'<ul class="pc-f">{"".join(li)}</ul>' + "" + det + go + f'<div class="pc-a">{"".join(btn)}</div>'
 
     if cat != "rojin" and score: body += score.group(0)  # 口コミの枠（tools/gmap_reviews.py。名前と住所で照らし合わせ、押したときだけ取り寄せる）
     if cat == "rojin":  # 口コミ：確かめ済みの場所IDがある施設だけ枠を付ける（押したときだけ取り寄せ・取り寄せた地図の住所が合わなければ何も出ない）。ほかは「未確認」。外へは飛ばさない・点数を作らない

@@ -189,7 +189,7 @@
   }
   var acts = card.querySelector(".fc-acts"), row = el("div", "fac-act"), pca = card.querySelector(".pc-a");
   if (pca) {
-   var pb = pca.querySelector("a[href^='http']"), pt = pca.querySelector("a.l"), nm = (card.getAttribute("data-name") || "").slice(0, 80);
+   var pb = pca.querySelector("a[href^='http']"), pt = card.querySelector(".pc-go a"), nm = (card.getAttribute("data-name") || "").slice(0, 80);
    if (pb && href) { pb.setAttribute("data-ga", ""); pb.href = siteUrl(href, cat); pb.addEventListener("click", function(){ track("official_site", {company_name: nm, host: hostOf(href), cat: cat, id: fid, pref: prefOf(card), from: "button"}); }); }
    if (pt) { pt.setAttribute("data-ga", ""); pt.addEventListener("click", function(){ track("facility_taxi", {cat: cat, id: fid, pref: prefOf(card)}); }); }
    if (CONF[cat] && !NOSITE[cat]) { var pq = el("button", "pc-ask", "問い合わせ文"); pq.setAttribute("aria-label", "問い合わせ文をつくる"); pq.type = "button"; pq.addEventListener("click", function(){ openAsk(card); }); pca.appendChild(pq); }
@@ -200,7 +200,7 @@
   var to = card.getAttribute("data-to");
   if (to && !card.querySelector(".emg-taxi:not(.fc-a-info)")) {  // 生成ずみのカードに料金のリンクがあるときは、もう1つ足さない（「くわしく」の案内リンクは数えない）
    var tl = (card.getAttribute("data-to-label") || "ここ") + "までのペットタクシーの料金をくらべる";
-   var t = el("a", acts ? "fac-taxi fc-a fc-a-car" : "fac-taxi", acts ? "タクシー料金" : tl + " →"); if (acts) t.setAttribute("aria-label", tl);
+   var t = el("a", acts ? "fac-taxi fc-a fc-a-car" : "fac-taxi", acts ? "ここまでペットタクシーで行く（料金の目安）" : tl + " →"); if (acts) t.setAttribute("aria-label", tl);
    var pf = prefOf(card);
    t.href = "/?" + (pf ? "pref=" + encodeURIComponent(pf) + "&" : "") + "to=" + encodeURIComponent(to) + "#form";
    t.setAttribute("data-ga", "");

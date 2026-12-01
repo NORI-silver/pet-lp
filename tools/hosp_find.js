@@ -104,7 +104,7 @@
     if (r.tel && site) sub.push(sa + '</a>');
     // くわしくは、この病院だけのページか、カードの中の折りたたみ（一覧へ飛ばさない）
     if (r.pg) sub.push('<a href="' + esc(r.pg) + '" data-k="detail" data-ga>診療内容の詳細</a>');
-    if (r.ad && r.y.indexOf("visit") < 0) sub.push('<a href="/?to=' + enc(r.ad) + '#form" data-k="taxi" data-ga>🚕 ペットタクシーの料金</a>');
+    if (r.ad && r.y.indexOf("visit") < 0) sub.push('<a href="/?to=' + enc(r.ad) + '#form" data-k="taxi" data-ga>ここまでペットタクシーで行く（料金の目安）</a>');
     var more = !r.pg && r.m ? '<details class="hc-m"><summary>診療内容の詳細</summary><p>' + r.m.map(function(x){ return '<b>' + esc(x[0]) + '</b>' + esc(x[1]); }).join("</p><p>") + '</p></details>' : '', nh = r.pg || site;
     return '<div class="hc">' + picHtml(r) + (nh ? '<a class="hc-n" href="' + esc(nh) + '"' + (r.pg ? '' : TB) + '>' + esc(r.n) + '</a>' : '<b class="hc-n">' + esc(r.n) + '</b>')
       + (b.length ? '<p class="hc-b">' + b.join("") + '</p>' : '')
