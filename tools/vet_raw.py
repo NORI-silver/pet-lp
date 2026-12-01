@@ -50,6 +50,8 @@ def main(out):
                 ext = 'pdf' if t[:4] == b'%PDF' else ('xlsx' if t[:2] == b'PK' else 'csv')
                 open(f'{out}/raw/{h}.{ext}', 'wb').write(t); fn = f'raw/{h}.{ext}'; t = ''
             else:
+                if it.get('noscript'): t = re.sub(r'(?is)<script[^>]*>.*?</script>', '', t)  # 施設のサイトの埋めこみの鍵を持ちこまない（push の秘密の検査で止まる）
+                t = re.sub(r'\b(EAA[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|xox[abp]-[A-Za-z0-9-]{10,})', '[鍵]', t)
                 open(f'{out}/raw/{h}.html', 'w').write(t); fn = f'raw/{h}.html'
             idx['pages'].append({'pref': it['pref'], 'url': url, 'final': fin, 'file': fn, 'len': len(t)})
             n += 1
