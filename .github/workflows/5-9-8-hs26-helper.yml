@@ -25,8 +25,8 @@ jobs:
           git reset -q --hard origin/main
           git log -1 --format='base %H'
           echo "BASE_PHOTOS_MD5 $(md5sum < tools/photos.json) BASE_PERMITS_MD5 $(md5sum < tools/photo_permits.json)"
-          [ "$(md5sum < tools/photos.json | cut -d" " -f1)" = "100956ac2ad0c72a7c9fc2e87d49b0cb" ] || { echo "BASE_PHOTOS_MOVED (main changed since build inputs were made; aborting to avoid clobbering)"; exit 1; }
-          [ "$(md5sum < tools/photo_permits.json | cut -d" " -f1)" = "e3fcfd92f1d2e06e7a79a5c3b499b987" ] || { echo "BASE_PERMITS_MOVED (main changed since build inputs were made; aborting to avoid clobbering)"; exit 1; }
+          [ "$(md5sum < tools/photos.json | cut -d" " -f1)" = "530b81408c7edc54a540b550e4a72c95" ] || { echo "BASE_PHOTOS_MOVED (main changed since build inputs were made; aborting to avoid clobbering)"; exit 1; }
+          [ "$(md5sum < tools/photo_permits.json | cut -d" " -f1)" = "b2213d380512f960c677063122ea4fe5" ] || { echo "BASE_PERMITS_MOVED (main changed since build inputs were made; aborting to avoid clobbering)"; exit 1; }
           [ "$(md5sum < tools/faccard.py | cut -d" " -f1)" = "a55a23dc0a65d576bd702ec8e5ba7cf6" ] || { echo "BASE_FACCARD_MOVED (aborting to avoid clobbering)"; exit 1; }
           python3 - <<'PY'
           import json
