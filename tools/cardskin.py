@@ -8,6 +8,7 @@
 #  3. 横に流れる施設カード .fc は形はそのまま、枠・角・影だけそろえる（CSS）
 # 中身は消さない（表の4行目からは「くわしく」にたたむ）。何度動かしても同じ（cs の印で2回目はしない）。
 import os, re
+from siteconf import HOST as _HOST, SITE as _SITE
 from urllib.parse import unquote
 
 
@@ -255,7 +256,7 @@ def cafe_card(tr, C):
     if tags: out.append('<ul class="dr-tags">' + "".join(tags) + "</ul>")
     for k in ("犬と入れる席", "犬の大きさ", "営業時間", "定休日"):
         if f.get(k): out.append(_line(CAFE_IC[k], f[k], k))
-    url = c["url"] + ("&" if "?" in c["url"] else "?") + "utm_source=pet.shiokonbu.com&amp;utm_medium=referral&amp;utm_campaign=cafe_cards"
+    url = c["url"] + ("&" if "?" in c["url"] else "?") + "utm_source=" + _HOST + "&amp;utm_medium=referral&amp;utm_campaign=cafe_cards"
     btn = [f'<a href="{url}" target="_blank" rel="noopener">公式サイト ↗</a>']
     out.append('<div class="ux-c-a">' + "".join(btn) + "</div>")
     if f.get("所在地"): out.append(_route_more(_route(re.sub(r"<[^>]+>", "", name), f["所在地"])))

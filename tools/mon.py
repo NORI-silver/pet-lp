@@ -22,6 +22,8 @@ Nori「追って送るなよ、ややこしい」「メールのラリーが少�
 連絡しない相手: 台帳と同じ所の data/mon/do_not_contact.json（Bande など）。読めなければ止める。
 """
 import datetime as dt, json, os, re, secrets, subprocess, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from siteconf import HOST as _HOST, OLD_HOSTS as _OLD
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -174,7 +176,7 @@ def request_text(t):
 def short_thanks(t):
     body = request_text(t)
     # 署名の行のサイトのURL（https://pet.shiokonbu.com/ だけの行）はお願いではないので数えない（2026-12-01 青葉区・さいたま市のお礼で門が止めた）
-    body = re.sub(r"(?m)^\s*https?://pet\.shiokonbu\.com/?\s*$", "", body)
+    body = re.sub(r"(?m)^\s*https?://(?:" + "|".join(re.escape(h) for h in [_HOST] + _OLD) + r")/?\s*$", "", body)
     return (len(t) <= 350 and bool(re.search(r"ありがとうござい(?:ます|ました)", body))
             and not re.search(_ASK + r"|https?://", body))
 

@@ -5,6 +5,7 @@
 # 分け方の決まり：年齢（55歳以上の数字）か「高齢」と書いた条件を「年齢の条件」とし、代わりに飼う人・後見人・同意書などの道を書いていれば「代わりの人で申し込める」。
 # 文の言い回しで読み違えるところだけ _FIX で直す（理由つき）。自治体を責める書き方にしない（「条件が厳しい」ではなく「何を書いているか」）。
 import json, os, re
+from siteconf import HOST as _HOST, SITE as _SITE
 
 _J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "joto.json"), encoding="utf-8"))
 _C = [c for c in _J["centers"] if c.get("scope") != "保健所"]
@@ -69,7 +70,7 @@ N_SPAY = _cnt(r"不妊|去勢")
 def _pct(a, b): return f"{round(a * 100 / b)}%" if b else "—"
 def _agetxt(a): return f"{a}歳から" if a else "年齢は書いていない（「高齢」）"
 
-CITE = "ペットのくらし窓口「保護犬・保護猫は何歳まで迎えられる？ 譲渡の年齢条件しらべ（2026年11月）」https://pet.shiokonbu.com/guide/adopt-senior-survey/"
+CITE = "ペットのくらし窓口「保護犬・保護猫は何歳まで迎えられる？ 譲渡の年齢条件しらべ（2026年11月）」" + _SITE + "/guide/adopt-senior-survey/"
 NOTE = (f"数は、{N_PREF}都道府県・{N_CITY}政令指定都市・{N_CORE}中核市の動物愛護センターなどの公式の譲渡の案内に書いてあることを数えたものです。"
         "書いていない自治体は「書いていない」として数えていて、「年齢の条件がない」という意味ではありません。民間の保護団体の条件は入っていません。")
 

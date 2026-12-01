@@ -4,6 +4,7 @@
 # 提携した事業者はデータに "partner": true を入れる → カードにオレンジの丸にチェックのアイコンだけが付く（文字なし。ペットタクシーと同じ）。
 # 提携した事業者（partner: true）には、飼い主さまが同意したときだけ当サイトから問い合わせを送る（facility.js・booking/Code.gs の facAsk_、「施設の提携先」タブで受付中○）。許可のない事業者には送らない。
 import re
+from siteconf import HOST as _HOST, SITE as _SITE
 
 SCRIPT = '<script src="/facility.js" defer></script>'
 
@@ -110,5 +111,5 @@ def chips(e, labels, pf=""):
 
 def biz(e, word):
     return ('<div class="emg-tips"><h4>' + e(word) + 'の事業者のみなさまへ</h4><p style="font-size:.88rem;margin:4px 0">'
-            'この一覧への掲載は無料で、順位や掲載を売ることはしません。公式サイトへのリンクには当サイトから来たことが分かる印（utm_source=pet.shiokonbu.com）を付けています。'
+            'この一覧への掲載は無料で、順位や掲載を売ることはしません。公式サイトへのリンクには当サイトから来たことが分かる印（utm_source=' + _HOST + '）を付けています。'
             '掲載の内容の直しや、飼い主さまからのお問い合わせを当サイトから直接お届けする形（飼い主さまの同意があるときだけ）にご関心がありましたら、<a href="/contact/">お問い合わせ</a>からお知らせください。</p></div>')
