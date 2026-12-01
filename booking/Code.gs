@@ -589,13 +589,14 @@ function facPartnerByName_(fid) {
    ④ 返事の期限（EXT_WAIT_H）までに返事がない・お受けできないときは、ほかの会社（ページで一緒に出ていた候補）を「この会社にも聞く」の1タップで案内する（勝手には送らない）
    ⑤ 送った・受けた・断った・返事なし・申込みを会社ごとに数える（「送客の数」タブ。extTally）。あとで会社に実績を見せる（Nori の「先に送客、あとから業者に来てもらう」の1歩目）
    送り先のメールは非公開のDB（pet-db の tools/ext_sendlist.py）から「送り先（提携していない会社）」タブに入れる。リポジトリ（公開）には書かない。
-   門（もん）の決まりと同じ：送るのは日本時間 9:00〜18:00（外の時間は次の9時に送る）・1日 EXT_DAILY 通まで・連絡しない相手（EXT_NEVER）には送らない・
+   送るのは飼い主さまが申し込んだときだけ・その会社に1通（一斉の案内はしない）。時間帯と1日の上限はなし（Nori 2026-12-02「時間や上限はなくていい」）。
+   メールの送信枠（MailApp の1日の残り）が尽きたときだけ待たせ、翌日に送る。連絡しない相手（EXT_NEVER）には送らない・
    返事のない会社には EXT_NOREPLY_MAX 回まで（それより多くは送らない）。
    EXT_LIVE が false のあいだは、会社あてのメールは全部運営者に届く（本物の会社には送らない。Nori さんが全文を見て「送って」と言ったら true にする）。 */
 var EXT_LIVE = false;
-var EXT_DAILY = 40;          // 1日に会社へ送る数の上限（Gmail の1日80通の内側。ほかの連絡の分をあける）
+var EXT_DAILY = 0;           // 1日に会社へ送る数の上限（0＝上限なし。Nori 2026-12-02「時間や上限はなくていい」）
 var EXT_NOREPLY_MAX = 2;     // 一度も返事のない会社に、続けて送るのはここまで（「今後も受け取る」を押した会社は除く）
-var EXT_HOURS = [9, 18];     // 送る時間（日本時間 9:00〜18:00）
+var EXT_HOURS = null;        // 送る時間（null＝いつでもすぐ送る。前は [9, 18]）
 var EXT_NEVER = ['T138', 'Bande', 'バンデ']; // 連絡しない相手（pet-db の data/contacts/do_not_contact.json と同じ。Nori 2026-11-22）
 var EXT_CATS = { taxi: 'ペットタクシー', sougi: '火葬・霊園', trainer: 'しつけ・トレーニング', sitter: 'ペットシッター', trim: 'トリミング', detective: 'ペット探偵', rojin: '老犬ホーム', hotel: 'ペットホテル' };
 var EXT_WAIT_H = { taxi: 2, sougi: 3, detective: 3, sitter: 24, trainer: 24, trim: 24, rojin: 48, hotel: 24 }; // 返事を待つ時間（送ってから）
@@ -645,7 +646,7 @@ function extIsPartner_(cat, fid) {
 function xUrl_(a, id, extra) { return linkBase_() + '?a=' + a + '&id=' + encodeURIComponent(id) + (extra || '') + '&k=' + sign_(id + ':' + a + (extra || '')); }
 function xOptUrl_(cat, fid, v) { var s = cat + ':' + fid; return linkBase_() + '?a=xopt&c=' + encodeURIComponent(cat) + '&f=' + encodeURIComponent(fid) + '&v=' + v + '&k=' + sign_(s + ':xopt:' + v); }
 function jstNow_() { return new Date(Date.now() + 9 * 3600e3); } // 日本時間の時・日付を見るため（getUTC* で読む）
-function extInHours_(d) { var h = new Date(d.getTime() + 9 * 3600e3).getUTCHours(); return h >= EXT_HOURS[0] && h < EXT_HOURS[1]; }
+function extInHours_(d) { if (!EXT_HOURS) return true; var h = new Date(d.getTime() + 9 * 3600e3).getUTCHours(); return h >= EXT_HOURS[0] && h < EXT_HOURS[1]; }
 // 次に送れる時刻（いまが送る時間なら、いま）
 function extNextSend_(d) {
   if (extInHours_(d)) return d;
@@ -653,6 +654,8 @@ function extNextSend_(d) {
   var day = Date.UTC(j.getUTCFullYear(), j.getUTCMonth(), j.getUTCDate()) + (h >= EXT_HOURS[1] ? 864e5 : 0);
   return new Date(day + EXT_HOURS[0] * 3600e3 - 9 * 3600e3);
 }
+// メールの送信枠が残っているか（運営者への連絡の分 CONFIG.MAIL_RESERVE はあけておく）
+function extQuotaOk_() { try { return MailApp.getRemainingDailyQuota() > (CONFIG.MAIL_RESERVE || 5) + 2; } catch (e) { return true; } }
 function extFmt_(d) { return Utilities.formatDate(d, 'Asia/Tokyo', 'M月d日 H:mm'); }
 // 住所を町名までにする（番地・建物・郵便番号を外す）。最初のメールで会社に伝えるのはここまで
 function townOf_(a) {
@@ -726,14 +729,14 @@ function extCreate_(cat, fid, t, o) {
   }
   var sentToday = x.rows.filter(function (r) { return r['送信日時'] && Utilities.formatDate(new Date(r['送信日時']), 'Asia/Tokyo', 'yyyyMMdd') === today && r['テスト'] !== '○'; }).length;
   var id = 'X' + Utilities.formatDate(now, 'Asia/Tokyo', 'MMddHHmmss') + Math.floor(Math.random() * 10);
-  var queue = !extInHours_(now) || (!test && sentToday >= EXT_DAILY);
+  var queue = !extInHours_(now) || (!test && EXT_DAILY && sentToday >= EXT_DAILY) || !extQuotaOk_();
   xreqSheet_().appendRow([now, id, cat, fid, t.name, o.name, o.email, o.tel, o.text, JSON.stringify(o.fv), o.page, test ? '○' : '', queue ? XREQ_ST.QUEUE : XREQ_ST.WAIT,
     queue ? '' : now, due, '', o.alts.join(','), '', o.from || '']);
   if (!queue) extSendCompany_(cat, t, id, o.fv, due, test);
   var b = extBrand_(cat);
   MailApp.sendEmail({ to: test ? adminEmail_() : o.email, name: b,
     subject: (test ? '[テスト] ' : '') + '【' + b + '】' + t.name + ' に空き状況をお問い合わせしました（' + id + '）',
-    body: o.name + ' 様\n\n' + b + 'をご利用いただき、ありがとうございます。\n' + t.name + ' に、次の内容でお問い合わせを' + (queue ? extFmt_(sendAt) + 'にお送りします' : 'お送りしました') + '（お名前・ご連絡先は、まだお伝えしていません）。\n\n' +
+    body: o.name + ' 様\n\n' + b + 'をご利用いただき、ありがとうございます。\n' + t.name + ' に、次の内容でお問い合わせを' + (queue ? (sendAt > now ? extFmt_(sendAt) + 'に' : 'このあと') + 'お送りします' : 'お送りしました') + '（お名前・ご連絡先は、まだお伝えしていません）。\n\n' +
       extRows_(cat, o.fv, false).map(function (x) { return '■ ' + x[1] + '：' + x[2]; }).join('\n') + '\n\n' +
       '■ このあと\n・' + t.name + ' は当サイトと提携していない' + (cat === 'taxi' ? '会社' : '施設') + 'のため、お返事が届かないことがあります。\n' +
       '・' + extFmt_(due) + 'ごろまでにお返事がないときは、ほかの' + (cat === 'taxi' ? '会社' : '施設') + 'をご案内します。\n' +
@@ -879,7 +882,7 @@ function extTick() {
   var sent = x.rows.filter(function (r) { return r['送信日時'] && Utilities.formatDate(new Date(r['送信日時']), 'Asia/Tokyo', 'yyyyMMdd') === today && r['テスト'] !== '○'; }).length;
   x.rows.forEach(function (r) {
     var cat = r['分野'];
-    if (r['結果'] === XREQ_ST.QUEUE && extInHours_(now) && (sent < EXT_DAILY || r['テスト'] === '○')) {
+    if (r['結果'] === XREQ_ST.QUEUE && extInHours_(now) && (!EXT_DAILY || sent < EXT_DAILY || r['テスト'] === '○') && extQuotaOk_()) {
       var t = extTarget_(cat, String(r['会社ID']));
       if (!t) { xset_(sh, x.head, r._row, '結果', XREQ_ST.SKIP); return; }
       t.fid = String(r['会社ID']);
