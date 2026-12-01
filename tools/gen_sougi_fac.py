@@ -14,7 +14,7 @@ PSLUG = gen_dogrun.PSLUG
 F = gen_sougi.F["facilities"]
 CHECKED = gen_sougi.F["checked"]
 
-MAX = 30  # 試しの数（4週後の登録率を見てから広げる）
+MAX = 30  # 試しの数（4週後の登録率を見てから広げる）。12/1 に170施設を足した（下の FIXED）
 SVC = [("合同火葬", "合同火葬", "ほかの子と一緒に火葬。お骨は返らないことが多い"),
        ("個別火葬", "個別火葬", "1体ずつ火葬して、お骨を返してもらえる"),
        ("立ち会い火葬", "立ち会い火葬", "家族が火葬に立ち会い、お骨を拾える"),
@@ -66,6 +66,9 @@ def pick():
 
 # 11/14 時点の30施設を固定（項目を足しても入れかわらないように）。広げるときはここに足す。
 FIXED = ['Scd0216', 'S1a0483', 'S220475', 'Sfd6400', 'S606eea', 'S48f666', 'S5299d7', 'Se1d99a', 'Se1bf8d', 'S523e5a', 'Sdcb9a8', 'S33db8a', 'S50a5de', 'S136c61', 'S57a0db', 'S0b9ae7', 'S7edcb4', 'S56057f', 'Sdbddec', 'S78a99f', 'Sa4611d', 'Sd0edb1', 'S70883b', 'See9362', 'Sf408b4', 'S495b9e', 'Saf555c', 'S11b65d', 'Sc158a2', 'S61877c']
+# [B] 12/1 Nori「SEOの強化をがんばって」：試しの30施設は2週で22施設が検索に出た（1施設あたり週27回の表示、施設名で検索されている）。
+# 確かめた項目12以上・料金の例のある施設を、県が偏らないように足す（週200ページまで）。900字に足りないページは作らない（thin_gate）。
+FIXED += ['S34fdcf', 'S89f28b', 'Se69d5f', 'S1be423', 'S5d4383', 'Sa2fae7', 'Sd7f2f3', 'S117853', 'S995aaf', 'S3f4b87', 'S5996ec', 'S44855a', 'S23af41', 'Sfc97b7', 'S9b3e03', 'S6f81f1', 'S2d16e6', 'S4d5fdf', 'Sa2a9dd', 'S4dcc23', 'S0393e3', 'S5222d0', 'S31424d', 'S25c721', 'S80f803', 'S1942f6', 'S247ce1', 'S41c14a', 'Sa0476d', 'S5175e2', 'S1a4699', 'S53b034', 'S2358f8', 'Sf8a5f2', 'S78992c', 'S91417c', 'S137aa1', 'S971a58', 'Sfff2f8', 'S090c53', 'S1fe8eb', 'S299355', 'S9f2ab8', 'S385e19', 'Sf208a6', 'Sb7908a', 'Sb22bec', 'S2f12b6', 'S942ea0', 'S62d2dd', 'Se470c1', 'Sebe6ac', 'S58fbfc', 'S075055', 'Se8926c', 'Sf9fc1e', 'S6b801c', 'S31388f', 'S864ca0', 'S183a39', 'S26fbb0', 'S50afb3', 'S89cb0a', 'S919b1f', 'S5a689d', 'S156773', 'Sd7890a', 'Se533e2', 'Sef3e12', 'S870697', 'S3f334a', 'Sf79f9f', 'S6ebae2', 'S42be43', 'S6f727b', 'S5efb8e', 'S4508d6', 'S084b60', 'S12ff30', 'S0780b0', 'S06fda3', 'Sbd2aea', 'S3e759e', 'S9388b0', 'S234769', 'S8a84cf', 'S660df2', 'S1ec0ba', 'Sfcb931', 'S72f557', 'S005cd8', 'S6658ce', 'Sa0c6c7', 'S19beac', 'Sd1994a', 'Scf063f', 'S82ace8', 'Sfb3759', 'S31d2f0', 'S7d5cd7', 'Se2b0db', 'Se879c7', 'Sb80b66', 'Sa1ae09', 'S19e890', 'Sd4841b', 'S0413e5', 'S4307f6', 'Sa7146b', 'S700006', 'S100226', 'S62bd74', 'S331e2b', 'S1ba768', 'S2102e1', 'S6a140b', 'S959b61', 'S086402', 'S857664', 'Sc7467a', 'S5db1e2', 'S8343f7', 'S66259b', 'Sf7c705', 'Se085b1', 'Sda6a91', 'Sd4d4ab', 'S371e0a', 'Sfb31d7', 'S588777', 'Sddb66f', 'S727b48', 'S14aff8', 'S6b092a', 'Sbdecef', 'S501778', 'S618ebc', 'Sfae8b9', 'S9998b0', 'Sc288e2']
 _BYID = {f["id"]: f for f in F}
 PAGES = [_BYID[i] for i in FIXED if i in _BYID]
 IDS = {f["id"] for f in PAGES}
