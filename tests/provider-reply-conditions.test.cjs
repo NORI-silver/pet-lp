@@ -29,7 +29,7 @@ test('青森のわんぷろは公式サイトの1件にだけ施設写真を掲�
   assert.equal(result.length, 1);
   assert.match(result[0], /data-fid="T006"/);
   assert.match(result[0], /\/img\/fac\/trainer\/T006_1\.webp/);
-  assert.match(result[0], /https:\/\/wanpro-dog\.jp\//);
+  assert.doesNotMatch(result[0], /href="https:\/\/wanpro-dog\.jp\//); // 公式サイトへのリンクは出さない（Nori 2026-12-02）
 });
 test('ひまわりはカメラ設置なしを表示し、ライブ視聴には含めない', () => {
   const card = cards('find-data/rojin-home/ibaraki.json').find(x => x.includes('data-fid="R004"'));

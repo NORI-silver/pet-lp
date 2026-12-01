@@ -17,7 +17,9 @@ function block(page,id){
 }
 test('千葉：静的本文で同じ体重の一任料金を比べ、出典と追加費用が読める',()=>{
   const s=block('sougi/chiba/index.html','chiba-cremation-cost');
-  for (const x of ['21,500円','23,650円','25,000円','31,350円','骨つぼの大きさにより追加費用','https://ichikawa-pet.co.jp/price','https://www.pet594.com/plan/pet-kobetsuso/']) assert.ok(s.includes(x),x);
+  for (const x of ['21,500円','23,650円','25,000円','31,350円','骨つぼの大きさにより追加費用']) assert.ok(s.includes(x),x);
+  // 2026-12-02 Nori「公式サイトへの動線はなくして、裏側では持っておいて」：火葬・霊園の事業者のURLはデータにだけ持ち、本文にリンクを出さない（tools/nosite.py）
+  for (const x of ['https://ichikawa-pet.co.jp/price','https://www.pet594.com/plan/pet-kobetsuso/']) assert.ok(!s.includes('href="'+x),x);
 });
 test('大阪：夜間の人・施設カメラ、税込と税抜、上限と料金区分を混同しない',()=>{
   const s=block('pet-hotel/osaka/index.html','osaka-large-stay');

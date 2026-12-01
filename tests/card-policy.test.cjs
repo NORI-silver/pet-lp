@@ -13,7 +13,8 @@ for (const top of ['rojin-home', 'pet-hotel', 'pet-sitter']) {
       const id = f + ' ' + (b.match(/<b>(.*?)<\/b>/) || [])[1];
       assert(!/<details class="pc-d" open/.test(b), id + ': 「詳しく見る」は閉じたまま');
       assert(!/fc-a-star|google\.com\/maps|emg-score/.test(b), id + ': 外部の口コミリンク・押して読み込む口コミは置かない');
-      assert(/class="pc-n" href="https?:[^"]+"/.test(b) && />公式サイト ↗</.test(b), id + ': 公式サイトのボタン');
+      if (top === 'pet-sitter') assert(!/class="pc-n" href="https?:/.test(b) && !/>公式サイト ↗</.test(b), id + ': シッターは公式サイトへのリンクを出さない（Nori 2026-12-02）');
+      else assert(/class="pc-n" href="https?:[^"]+"/.test(b) && />公式サイト ↗</.test(b), id + ': 公式サイトのボタン');
       // ペットタクシーの料金のリンクは行き先があるときだけ。行き先のない料金ページにはつながない（Nori 2026-11-29）
       assert(!/class="l" href="\/#form"/.test(b), id + ': 行き先のないタクシー料金リンクは出さない');
       if (top === 'pet-sitter') assert(!/href="\/\?to=/.test(b), id + ': 出張型シッターにはタクシー料金リンクを出さない');

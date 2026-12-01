@@ -1,11 +1,16 @@
 """Standalone comparison for verified detective listings; no provider action."""
-import json, re
+import json, re, hashlib
 from pathlib import Path
 from urllib.parse import urlsplit
 import gen_maigo as M
 import faccard as F
 
 PATH = "/pet-detective/"
+
+
+def detective_id(url):
+    h = (urlsplit(url).hostname or "").lower()
+    return "PD" + hashlib.sha1((h[4:] if h.startswith("www.") else h).encode()).hexdigest()[:6]
 GUIDE = "/jichitai/maigo/"
 CSS = """<style>
 .pd-hero{padding-bottom:.25rem}.pd-layout{padding-top:0}.pd-layout .wrap{max-width:1040px}
@@ -53,7 +58,9 @@ def page(ctx):
         def line(label, val, ic):
             return f'<div><dt>{F.icon(ic)}{e(label)}</dt><dd>{e(val)}</dd></div>' if val else ""
         flags = [k for k in d["flags"].split() if (k != "p" or plan)]
-        attrs = f'data-pd data-area="{e("|".join(_covered(raw)))}" data-pd-flags="{e(" ".join(flags))}"'
+        # 送り先の見分け（公式サイトのホスト名から。公式サイトへのリンクは出さず、facility.js が「このサイトから問い合わせる」を出す。Nori 2026-12-02）
+        pid = detective_id(raw["url"])
+        attrs = f'data-cat="detective" data-fid="{pid}" data-name="{e(d["name"])}" data-pd data-area="{e("|".join(_covered(raw)))}" data-pd-flags="{e(" ".join(flags))}"'
         main_price = f'{plan["name"]} {M._yen(plan)}' if plan else ""
         extra = [x.get("text") for x in raw.get("extra_fees", []) if isinstance(x,dict) and x.get("text") and x["text"] != "記載なし"]
         extras_from_plans = [f'{p["name"]} {M._yen(p)}' for p in billed if p not in plans]
@@ -122,6 +129,7 @@ def page(ctx):
 </dl>
 </div></section></main>
 <script src="/pet-detective/filter.js" defer></script>
+<script src="/facility.js" defer></script>
 """
     faq_ld = [("ペット探偵の料金はいくらですか？", "捜索の料金は会社ごとに決まっています。" + price_txt + "見つかったときだけ払う成功報酬を設ける会社もあります。交通費・チラシ代・延長料金が別になることがあるので、総額で比べます。"),
       ("猫だけを探してくれる探偵はいますか？", "猫専門をうたう会社や、猫の捜索に対応する会社があります。猫は家のすぐ近くに隠れていることが多いので、まず近所の捜索と届け出を済ませてから相談すると、捜索の範囲を絞りやすくなります。"),

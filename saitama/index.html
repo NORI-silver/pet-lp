@@ -1893,6 +1893,52 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
   function siteUrl(u){
     try { var x = new URL(u); x.searchParams.set("utm_source", "pet.shiokonbu.com"); x.searchParams.set("utm_medium", "referral"); x.searchParams.set("utm_campaign", "pet_taxi_cards"); return x.toString(); } catch (e) { return u; }
   }
+  // ── 提携していない会社への問い合わせ（/ext-ids.json に、送り先のメールがある会社のIDだけ。メールは公開しない） ──
+  var EXT = {on: false, ids: {}};
+  try { fetch("/ext-ids.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ids) EXT = j; }).catch(function(){}); } catch (e) {}
+  function extOk(cat, id){ var staff = false; try { staff = localStorage.getItem("petStaff") === "1"; } catch (e) {} return (EXT.on || staff) && (EXT.ids[cat] || []).indexOf(id) >= 0; }
+  function extTown(a){ return String(a || "").replace(/〒?\s*\d{3}[-‐ー−]?\d{4}\s*/, "").replace(/[0-9０-９].*$/, "").replace(/[一二三四五六七八九十〇]+(丁目|番地?|号).*$/, "").trim(); }
+  function extFields(){
+    var fd = new FormData(form), v = function(n){ return String(fd.get(n) || "").trim(); };
+    var at = v("date") && v("hour") ? v("date").replace(/^\d{4}-0?(\d+)-0?(\d+)$/, "$1月$2日") + " " + v("hour") + ":" + (v("minute") || "00").padStart(2, "0") : "";
+    var pets = Array.prototype.map.call(petsBox.querySelectorAll(".pet"), function(p){
+      var sp = p.querySelector("input[name$=_species]:checked"), k = p.querySelector("select[name$=_kind]"), w = p.querySelector("input[name$=_weight]");
+      if (!sp) return ""; return (sp.value === "その他" && k && k.value ? k.value : sp.value) + (w && w.value ? "（" + w.value + "kg）" : "");
+    }).filter(Boolean);
+    var cage = Array.prototype.map.call(form.querySelectorAll("input[name$=_cage]:checked"), function(x){ return x.value; }).filter(function(x){ return x !== "どれでも"; });
+    var trip = v("trip") === "往復" ? "往復" + (v("ret_date") && v("ret_hour") ? "（帰り " + v("ret_date").replace(/^\d{4}-0?(\d+)-0?(\d+)$/, "$1月$2日") + " " + v("ret_hour") + ":" + (v("ret_minute") || "00").padStart(2, "0") + "）" : "") : "片道";
+    var f = [["when", at], ["from", v("pickup")], ["to", v("dropoff")], ["trip", trip], ["pets", pets.join("・")], ["riders", v("riders")], ["cage", [cage.length ? "ケージ：" + cage.join("・") : "", v("luggage") ? "荷物：" + v("luggage") : ""].filter(Boolean).join("／")], ["memo", v("notes").slice(0, 200)]];
+    var ts = 0; if (v("date") && v("hour")) { var d = new Date(v("date") + "T" + String(v("hour")).padStart(2, "0") + ":" + (v("minute") || "00").padStart(2, "0") + ":00+09:00"); ts = d.getTime() || 0; }
+    return {f: f, ts: ts};
+  }
+  function extTaxiBox(article, card){
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "この会社に問い合わせる（無料）";
+    var box = document.createElement("div"); box.className = "ext-box"; box.hidden = true;
+    var note = document.createElement("p"); note.className = "partner-later-note"; note.textContent = "当サイトと提携していない会社のため、お返事が来ないことがあります。2時間ほどでお返事がないときは、ほかの会社をメールでご案内します。会社には条件だけ（場所は町名まで）を送り、お名前と連絡先は、あなたがこの会社に申し込むときだけお伝えします。";
+    var nm = document.createElement("input"), em = document.createElement("input"), ag = document.createElement("input"), al = document.createElement("label"), sd = document.createElement("button"), ms = document.createElement("p");
+    nm.placeholder = "お名前（必須）"; nm.maxLength = 60; nm.autocomplete = "name"; em.type = "email"; em.placeholder = "メールアドレス（必須・お返事をお知らせします）"; em.maxLength = 120; em.autocomplete = "email";
+    try { nm.value = form.elements.name.value || ""; em.value = form.elements.email.value || ""; } catch (e) {}
+    ag.type = "checkbox"; ag.id = "extAg_" + card.id; al.htmlFor = ag.id; al.append(ag, document.createTextNode(" 入れた条件（お名前・連絡先はのぞく）を" + (card.label || "この会社") + "に送ることに同意します"));
+    sd.type = "button"; sd.className = "btn"; sd.textContent = "空き状況を問い合わせる"; ms.className = "partner-later-note";
+    [nm, em].forEach(function(x){ x.style.cssText = "display:block;width:100%;box-sizing:border-box;font-size:16px;padding:10px;margin:6px 0;border:1.5px solid #e6ded6;border-radius:10px"; });
+    al.style.cssText = "display:block;font-size:.85rem;margin:6px 0";
+    box.append(note, nm, em, al, sd, ms);
+    b.addEventListener("click", function(){ box.hidden = !box.hidden; if (!box.hidden) track("open_inquiry", {cat: "taxi", id: card.id, from: "ext"}); });
+    sd.addEventListener("click", function(){
+      if (!nm.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { ms.textContent = "お名前とメールアドレスを入れてください。"; return; }
+      if (!ag.checked) { ms.textContent = "送ってよいかの印を付けてください。"; return; }
+      var x = extFields(); if (!x.f[0][1] || !x.f[1][1]) { ms.textContent = "お迎えの場所と日時を入れてください。"; return; }
+      var alts = Array.prototype.map.call(document.querySelectorAll("[data-ext-id]"), function(a){ return a.getAttribute("data-ext-id"); }).filter(function(id){ return id !== card.id; }).filter(function(id, i, a){ return a.indexOf(id) === i; }).slice(0, 6);
+      sd.disabled = true; ms.textContent = "送っています…";
+      var body = new URLSearchParams({kind: "ext_ask", cat: "taxi", fid: card.id, name: nm.value.trim(), email: em.value.trim(), page: location.pathname, fields: JSON.stringify(x.f), pickup_at: String(x.ts), alts: alts.join(","),
+        text: x.f.filter(function(r){ return r[1]; }).map(function(r){ return r[0] + "：" + r[1]; }).join("\n")});
+      fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
+        if (j && j.ok) { ms.textContent = (j.queued ? j.send_at + "にお送りします。" : "お送りしました。") + j.due + "ごろまでにお返事がなければ、ほかの会社をメールでご案内します。"; track("generate_lead", {cat: "taxi", id: card.id, from: "ext"}); }
+        else { sd.disabled = false; ms.textContent = j && j.error === "too_late" ? "お迎えの時刻までにお返事が間に合わないため、この会社には送れません（会社に送るのは9時〜18時です）。" : "送れませんでした。時間をおいて、もう一度お試しください。"; }
+      }).catch(function(){ sd.disabled = false; ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
+    });
+    article.append(b, box);
+  }
   function letterAnon(lists){
     var tags = {}, n = 0; // 同じ会社は、往復の行き・帰りの一覧でも同じ目印
     lists.forEach(function(list){ (list || []).forEach(function(c){
@@ -2260,13 +2306,10 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
           cb.addEventListener("click", function(){ goIntakeFields(card); });
           article.appendChild(cb); return article;
         }
-        if (card.site) { // 公式サイトへ（別のタブ）。空き状況と料金は会社に直接おたずねいただく
-          var sp = document.createElement("p"); sp.className = "partner-site";
-          var sa = document.createElement("a"); sa.href = siteUrl(card.site); sa.target = "_blank"; sa.rel = "noopener"; sa.textContent = "公式サイトで問い合わせ ↗";
-          sa.addEventListener("click", function(){ var o = coInfo(card); o.cat = "taxi"; o.from = "card"; try { o.host = new URL(sa.href).hostname; } catch (e) {} track("official_site", o); }); // 会社ごとの遷移数（Nori 2026-11-10）
-          sp.appendChild(sa); article.appendChild(sp);
-        }
-        if (!card.site) text("p", "このサイトからは、まだ問い合わせできません", "partner-later-note"); // 大きな灰色のボタンはやめて1行に（2026-11-08 レビュー #2）
+        // 提携していない会社も、このサイトから当サイトのメールで問い合わせる（Nori 2026-12-02「そうしよう！」「公式サイトへの動線はなくして、裏側では持っておいて」）。
+        // 公式サイトへのリンクは出さない。会社への最初のメールは条件だけ（町名まで）、お名前と連絡先は会社を選んだときだけ伝える（booking/Code.gs の extAsk_）
+        if (extOk("taxi", card.id)) { article.setAttribute("data-ext-id", card.id); extTaxiBox(article, card); }
+        else text("p", "このサイトからは、まだ問い合わせできません", "partner-later-note"); // 大きな灰色のボタンはやめて1行に（2026-11-08 レビュー #2）
         return article;
       }
       var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn";
