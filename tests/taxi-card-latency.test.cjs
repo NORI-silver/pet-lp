@@ -89,8 +89,9 @@ test('同じ住所の検索が進行中なら、時刻が変わっても取り�
   assert.equal(asked,1);
 });
 
-test('問い合わせ文のコピーはなく、公式サイトへ進むリンクは残る', () => {
+test('問い合わせ文のコピーも公式サイトへのリンクもなく、このサイトから問い合わせる（Nori 2026-12-02）', () => {
   assert.doesNotMatch(script, /copyAsk|copy-ask|問い合わせ文をコピー/);
-  assert.match(script, /公式サイトで問い合わせ ↗/);
-  assert.match(script, /track\("official_site", o\)/);
+  assert.doesNotMatch(script, /公式サイトで問い合わせ ↗/);
+  assert.match(script, /function extTaxiBox\(article, card\)/);
+  assert.match(script, /kind: "ext_ask", cat: "taxi"/);
 });

@@ -18,7 +18,7 @@ test('提携店の参考カードだけをサイト内の条件確認にする',
 });
 test('参考カードのボタンは送信ではなく、フォーム上の入力欄に移動する',()=>{
  const panel=script.slice(script.indexOf('article.classList.add("partner-later")'));
- assert.match(panel,/if \(pendingPartner\(card\)\)[\s\S]{0,1100}goIntakeFields\(card\)[\s\S]{0,200}return article;[\s\S]{0,100}if \(card.site\)/);
+ assert.match(panel,/if \(pendingPartner\(card\)\)[\s\S]{0,1100}goIntakeFields\(card\)[\s\S]{0,200}return article;[\s\S]{0,400}if \(extOk\(\"taxi\", card.id\)\)/);
  assert.match(script,/cb\.type = "button";/);
  assert.match(script,/function goIntakeFields\(card\)[\s\S]{0,390}jumpTo\(target\);/);
  assert.match(script,/この会社に問い合わせる/);

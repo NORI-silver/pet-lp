@@ -86,6 +86,7 @@ REASONS = {
     "contact": "公式サイトも問い合わせ先もない施設を載せている（Nori 11/22「サイト開けなくて問い合わせないところは掲載しない」。データから外すか、公式サイト・獣医師会の一覧の電話（tel・tel_src）を入れる）",
     "owner": "施設の一覧のさがす欄に「よく使用される項目」がない（Nori 11/17「自分の子にあてはまるものを探してる」→ 2026-11-26 本人の指示で「よく使用される項目」に改名。tools/ownerfit.py）",
     "card": "タクシー以外の施設のカードが共通のカード（tools/cardskin.py の形）になっていない", "wall": f"図・表・箇条書きのない文が{WALL_MAX}字を超えて続く",
+    "nosite": "しつけ・シッター・火葬／霊園・探偵・トリミングの事業者の公式サイトへのリンクがある（URL はデータにだけ持つ。Nori 12/2「公式サイトへの動線はなくして、裏側では持っておいて」。tools/nosite.py）",
     "cardsrc": "カードに出典・確認日を出している（データにだけ持つ。Nori 11/30「出典公式サイトとかは裏側で持っておいて。表には出さないで」。cardpolicy.SHOW_SRC）",
     "cardtext": "カードの行が公式サイトから写したままの形（※・区切りで終わる・かっこで囲んだだけ・項目名のくり返し・-->・¥・全角の数字・【】・箇条書きの印・~・「です」で終わる。Nori 11/30 のスクショと書き方の決まりの図。tools/cardtext.py の tidy で直す）",
     "cardcut": "カードの行の文が途中で切れている（「…」で終わる・行数を決めて隠す。Nori 11/30「カードの中の文章途中で切れてますけど」「全部直して」。画面では node tools/cardcut_check.cjs）",
@@ -233,6 +234,9 @@ def check_page(root, path):
         # 出典・確認日はデータにだけ持ち、カードには出さない（Nori 2026-11-30「出典公式サイトとかは裏側で持っておいて。表には出さないで」）
         nsrc = len(re.findall(r'<div class="pc-dl">(?:(?!</details>).)*?<small>出典：', raw, re.S)) + len(re.findall(r'class="[^"]*\bsg-src\b', raw)) + raw.count('現地入りの出典')
         if nsrc: found.append(("cardsrc", f"{nsrc}枚"))
+        # 公式サイトへの動線をなくした分野の事業者へのリンク（Nori 2026-12-02。tools/nosite.py が外す）
+        import nosite
+        if parts[0] not in nosite.OTHER and nosite.strip(raw, nosite.hosts_cached()) != raw: found.append(("nosite", "事業者の公式サイトへのリンク"))
         # 公式サイトから写したままの形（※・-->・区切りで終わる・かっこで囲んだだけ・項目名のくり返し）を止める（tools/cardtext.py）
         import cardtext
         vals = re.findall(r'<li class="[^"]*"><b>[^<]*</b><span>(.*?)</span></li>', raw)

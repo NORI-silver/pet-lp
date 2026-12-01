@@ -34,7 +34,7 @@ for (const f of D) {
     assert.ok(!/class="emg-taxi[^"]*"[^>]*href="\/\?to=/.test(b), f.name + ': タクシーの行き先を入れない');
     if (f.notice || TXT[f.visit]) assert.ok(b.includes(esc(f.notice || TXT[f.visit])), f.name + ': 理由をカードに書く');
     if (f.visit === 'unconfirmed' && !f.notice) assert.ok(!b.includes('来館できる場所（火葬場・霊園）は、' + NG), f.name + ': 未確認の文を出さない');
-    assert.ok(b.includes('href="' + f.u.replace(/&/g, '&amp;') + '"') || b.includes('公式サイト'), f.name + ': 公式サイトのリンクは残す');
+    assert.ok(!b.includes('href="' + f.u.replace(/&/g, '&amp;') + '"'), f.name + ': 公式サイトへのリンクは出さない（Nori 2026-12-02「公式サイトへの動線はなくして、裏側では持っておいて」）');
   }
 }
 for (const f of H) { nHold++; assert.ok(!all.includes(`data-fid="${f.id}"`), f.name + ': 確認中の施設は一覧に出さない'); }
@@ -84,7 +84,7 @@ console.log('sougi-visit ok', nPub, nOther, nHold);
   const filtered = cityCards.find((html) => html.includes(`data-fid="${id}"`));
   assert.ok(filtered, '木更津市の絞り込みでも出る');
   for (const html of [card(pages.chiba, id), filtered]) {
-    assert.ok(html.includes(official));
+    assert.ok(!html.includes('href="' + official), '公式サイトへのリンクは出さない（Nori 2026-12-02）');
     assert.ok(html.includes(`data-to="${location}"`));
     assert.ok(html.includes('霊園駐車場'));
     assert.ok(html.includes('17,100円'));
@@ -132,7 +132,7 @@ console.log('sougi-visit ok', nPub, nOther, nHold);
         assert.ok(!html.includes('火葬場や霊園への移動に、ペットタクシーを探す'), f.name + ': 施設への移動を前提にしたボタン文を出さない');
         assert.ok(!html.includes('火葬場や霊園への移動は、ペットタクシーで'), f.name + ': 移動の見出し（施設への移動を前提にした文）を出さない');
         assert.ok(html.includes('来館先が分かったら、ペットタクシーで'), f.name + ': 来館先未確認の見出しを出す');
-        assert.ok(html.includes('href="' + f.u.replace(/&/g, '&amp;') + '"'), f.name + ': 公式サイトのリンクは残す');
+        assert.ok(!html.includes('href="' + f.u.replace(/&/g, '&amp;') + '"'), f.name + ': 公式サイトへのリンクは出さない（Nori 2026-12-02）');
       } else {
         assert.ok(/ data-to="/.test(m[0]), f.name + ': 確認済みなら行き先を入れる');
       }
