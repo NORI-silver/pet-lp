@@ -177,6 +177,17 @@ def prices(cat, lines, page_ok=False):
     return clip(v, 160), yen
 
 
+# [B] 2026-12-01：ホテルの料金の棒・数字のタイルには、宿泊（1泊・1日）の料金だけを使う。
+# 一時預かり・歯磨き・繁忙期の加算・割引・シッターの訪問などの金額は文としては残すが、yen は付けない。
+_STAY_BAD = re.compile(r"追加|割引|歯磨|一時預かり|時間預かり|[0-9０-９]+分|1時間|１時間|投薬|散歩|加算|鍵|暖房|冷暖房|繁忙|オプション|延長|お試し|シャンプー|トリミング|カット|送迎|交通費|キャンセル|爪切|初診|カルテ|診察|フード|おやつ|保育|幼稚園|デイケア|ポイント|入会|年会費|登録料")
+_STAY_GOOD = re.compile(r"泊|宿泊|ホテル|1日|１日|一日|24時間|２４時間|お預かり|預かり料")
+def stay_yen_ok(v, yen):
+    if not yen or yen < 1500 or yen > 30000 or not _STAY_GOOD.search(v):
+        return False
+    m = re.search(r"[\d,，０-９]{3,}\s*円|[¥￥]\s*[\d,]{3,}", v)
+    return not _STAY_BAD.search(v[:m.start()] if m else v)
+
+
 def joined(lines):
     """「営業時間」「10:00〜19:00」のように見出しと値が別の行のときは1行にする。"""
     out = []
@@ -273,7 +284,7 @@ def main():
                     if k in have or (ONLY and k not in ONLY):
                         continue
                     f = {"k": k, "v": v, "src": src, "by": "site", "checked": TODAY}
-                    if yen:
+                    if yen and (cat != "pet-hotel" or k != "料金" or stay_yen_ok(v, yen)):
                         f["yen"] = yen
                     r.setdefault("facts", []).append(f)
                     added[k] = added.get(k, 0) + 1
