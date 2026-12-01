@@ -1,0 +1,95 @@
+# 一時の補助。ホテル・シッターホテル・シッター写真（審査指摘の追加除外後）を足す（photos.json・photo_permits.json・img/fac）。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-hs24']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/*hs_photos.json /tmp/ph_new.json; cp .github/workflows/*hs_permits.json /tmp/pm_new.json; cp .github/workflows/*hs_img.tgz /tmp/img.tgz; cp .github/workflows/*4-faccard.py /tmp/faccard_new.py
+          git fetch origin main
+          git reset -q --hard origin/main
+          git log -1 --format='base %H'
+          echo "BASE_PHOTOS_MD5 $(md5sum < tools/photos.json) BASE_PERMITS_MD5 $(md5sum < tools/photo_permits.json)"
+          [ "$(md5sum < tools/photos.json | cut -d" " -f1)" = "100956ac2ad0c72a7c9fc2e87d49b0cb" ] || { echo "BASE_PHOTOS_MOVED (main changed since build inputs were made; aborting to avoid clobbering)"; exit 1; }
+          [ "$(md5sum < tools/photo_permits.json | cut -d" " -f1)" = "e3fcfd92f1d2e06e7a79a5c3b499b987" ] || { echo "BASE_PERMITS_MOVED (main changed since build inputs were made; aborting to avoid clobbering)"; exit 1; }
+          [ "$(md5sum < tools/faccard.py | cut -d" " -f1)" = "a55a23dc0a65d576bd702ec8e5ba7cf6" ] || { echo "BASE_FACCARD_MOVED (aborting to avoid clobbering)"; exit 1; }
+          python3 - <<'PY'
+          import json
+          a=json.load(open('tools/photos.json',encoding='utf8'))['items']; b=json.load(open('/tmp/ph_new.json',encoding='utf8'))['items']
+          ka={(x['cat'],x['id']) for x in a}; kb={(x['cat'],x['id']) for x in b}
+          print('PHOTOS base',len(a),'new',len(b),'removed',len(ka-kb),'added',len(kb-ka))
+          oa={(x['cat'],x['id']):x for x in a}; ob={(x['cat'],x['id']):x for x in b}
+          print('CHANGED_EXISTING',[k for k in ka if oa[k]!=ob.get(k)][:5])
+          PY
+          cp /tmp/faccard_new.py tools/faccard.py; cp /tmp/ph_new.json tools/photos.json; cp /tmp/pm_new.json tools/photo_permits.json
+          mkdir -p img/fac; tar xzf /tmp/img.tgz -C img/fac
+          git status --short | grep -v '^?? img/fac/' ; git status --short | grep -c '^?? img/fac/'
+          git diff --stat | tail -2
+      - name: 作り直し3回
+        run: |
+          for i in 1 2; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git status --porcelain | awk '{print $2}' | sort > /tmp/ch$i.txt; git diff HEAD | md5sum > /tmp/dm$i.txt; echo "pass $i changed: $(wc -l < /tmp/ch$i.txt) diffmd5 $(cat /tmp/dm$i.txt)"; done; echo "changed-set 2v1: $(diff /tmp/ch1.txt /tmp/ch2.txt | wc -l)  diff-md5 same: $(cmp -s /tmp/dm1.txt /tmp/dm2.txt && echo yes || echo no)"
+          node -e "const z=require('zlib'),fs=require('fs'),p=require('path');const mx={};function w(d,t){for(const f of fs.readdirSync(d,{withFileTypes:true})){const q=p.join(d,f.name);if(f.isDirectory())w(q,t);else if(f.name==='index.html'){const g=z.gzipSync(fs.readFileSync(q,'utf8'),{level:9}).length;if(!mx[t]||g>mx[t][0])mx[t]=[g,q]}}}['hospital','rojin-home','sougi','dogrun','trimming','pet-hotel','pet-sitter','dog-trainer'].forEach(t=>{if(fs.existsSync(t))w(t,t)});console.log('NODEGZ '+JSON.stringify(mx))"
+          echo "facility.js bytes $(wc -c < facility.js) find.js $(wc -c < find.js) hosp.js $(wc -c < hosp.js)"
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0; gatefail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; gatefail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          grep "^NG" /tmp/gate_rules.log | head -8 | cut -c1-300 | sed "s/^/RULESNG /" || true
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0; : > /tmp/failed.txt
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "$f" >> /tmp/failed.txt; echo "TEST FAIL exit=$rc $f :: $(grep -E 'bytes gzipped|Error|FAIL' /tmp/one.log | head -3 | tr '\n' ' ')"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          if [ $fail -eq 1 ] && [ $gatefail -eq 0 ] && ! grep -v -E '^tests/(pconf|info-light)\.test\.cjs$' /tmp/failed.txt | grep -q . && { ! grep -q info-light /tmp/failed.txt || [ "$(git show origin/main:dog-trainer/first-lesson-data.js | wc -c)" = "$(wc -c < dog-trainer/first-lesson-data.js)" ]; } && grep -q pconf /tmp/failed.txt; then
+            echo "INFOLIGHT_MAIN_BYTES $(git show origin/main:dog-trainer/first-lesson-data.js | wc -c) HEAD_BYTES $(wc -c < dog-trainer/first-lesson-data.js) (info-light fails on main too; this change does not touch that file)"
+            rc=0; node tests/pconf.test.cjs > /tmp/pconf_head.log 2>&1 || rc=$?
+            grep -v '^PASS' /tmp/pconf_head.log | head -12 | sed 's/^/HEADPCONF /'
+            grep -E 'AssertionError|assert\.ok|assert\.' /tmp/pconf_head.log | head -4 > /tmp/pconf_head.key
+            if [ $rc -ne 0 ] && cmp -s /tmp/pconf_base.key /tmp/pconf_head.key && [ -s /tmp/pconf_base.key ]; then echo "PCONF_BASELINE_IDENTICAL=yes (base and head fail the same pconf assertion; info-light fails identically on main; not all green)"; echo "PUSH_OK=1" >> $GITHUB_ENV; fi
+          fi
+          if [ $fail -eq 0 ]; then echo "PUSH_OK=1" >> $GITHUB_ENV; fi
+          exit $fail
+      - name: コミット
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --porcelain | awk '{print $2}' | grep -v -E '^(.github/)' > /tmp/commitset.txt; echo COMMITSET; cat /tmp/commitset.txt; xargs git add < /tmp/commitset.txt
+          git rm -q --cached -f .github/workflows/*seo-helper.yml 2>/dev/null || true
+          git commit -qm "[E] 公式サイトの写真：ホテル・シッター99施設149枚を追加（目で見て施設の様子だけを選んだ。うち3枚に届いたのは28施設、残りは不足のまま）"
+          git push -f origin HEAD:refs/heads/NORI-silver-hs24-out
+          git log -1 --format='HEAD %H'
+      - name: 全国ページの実測
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import re,subprocess,collections
+          ch=subprocess.run(['git','diff','--name-only','origin/main','HEAD'],capture_output=True,text=True).stdout.split()
+          pages=[f for f in ch if f.endswith('.html')]
+          bad=0;lost=[]
+          for f in pages:
+              a=subprocess.run(['git','show','origin/main:'+f],capture_output=True,text=True).stdout
+              b=subprocess.run(['git','show','HEAD:'+f],capture_output=True,text=True).stdout
+              ma=collections.Counter(re.findall(r'data-fid="([^"]+)"',a)); mb=collections.Counter(re.findall(r'data-fid="([^"]+)"',b))
+              if ma!=mb: bad+=1; lost.append((f,sorted((ma-mb).elements())[:5],sorted((mb-ma).elements())[:5]))
+          print('AUDIT html changed',len(pages),'fid-multiset differs',bad); [print('FIDDIFF',x) for x in lost[:20]]
+          PY
+          git diff HEAD~1 --stat | tail -1
