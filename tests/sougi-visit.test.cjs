@@ -138,6 +138,6 @@ console.log('sougi-visit ok', nPub, nOther, nHold);
       }
     }
   }
-  assert.equal(n, 30, '詳しいページは30件');
+  assert.equal(n, 170, '詳しいページは170件（2026-12-01 に30件から広げた。tools/gen_sougi_fac.py の FIXED）');
   console.log('sougi-visit detail pages ok', n, nNon);
 }
