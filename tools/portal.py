@@ -9,6 +9,7 @@ gen_areas.py の最後（brand.py・gen_webmcp.py のあと）に、公開する
 - トップ（/index.html）だけ、フォームの後ろに「ペットとのくらしの窓口」（全分野の入口）を入れる。トップを写した地域ページからは外す。
 何度動かしても同じ結果になる（印のコメントで入れかえる）。"""
 import json, os, re
+from siteconf import HOST as _HOST, SITE as _SITE
 
 INFO = "ペットのくらし窓口"
 TAXI = "ペットタクシー予約窓口"
@@ -153,7 +154,7 @@ TRUST = ('<!--TRUST--><p class="foot-trust" style="font-size:.78rem;line-height:
 _LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 _LD_NAME = re.compile(r'("@type":\s*"(?:Organization|WebSite|ListItem)"[^{}]*?"name":\s*)"' + TAXI + '"')
 # サブドメイン全体の名前と、タクシーサービスの名称を混ぜない。
-_LD_ALT = re.compile(r'("@id"\s*:\s*"https://pet\.shiokonbu\.com/#(?:website|org)"\s*,\s*"name"\s*:\s*"' + INFO + r'")\s*,\s*"alternateName"\s*:\s*(?:\[[^\]]*\]|"[^"]*")')
+_LD_ALT = re.compile(r'("@id"\s*:\s*"' + re.escape(_SITE) + r'/#(?:website|org)"\s*,\s*"name"\s*:\s*"' + INFO + r'")\s*,\s*"alternateName"\s*:\s*(?:\[[^\]]*\]|"[^"]*")')
 _OLD_TITLE_SUFFIX = re.compile(r'(?:\s*[｜|–—-]\s*(?:ペットタクシー(?:の?予約窓口)?|SHIOKONBU)\s*)+$', re.I)
 _HEAD_TITLES = re.compile(r'(<title>)([^<]*)(</title>)|(<meta (?:name|property)="(?:og:title|twitter:title)" content=")([^"]*)(")', re.I)
 

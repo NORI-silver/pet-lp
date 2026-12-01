@@ -4,10 +4,12 @@
 エリア担当のSEO Agent（docs/seo-agents.md）は、PRを出す前にこれを通す。
 """
 import os, re, sys, collections
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from siteconf import HOST as _HOST, SITE as _SITE
 from html.parser import HTMLParser
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
-SITE = "https://pet.shiokonbu.com"
+SITE = _SITE  # tools/siteconf.py
 # 画面に出してはいけない言葉（AGENTS.md）。「Google Maps」は口コミ・候補の出どころ表示として例外。
 # 「公式サイトで確かめた」のような、当サイトが確かめたと言う書き方はしない（Nori 2026-11-15「公式サイトで確かめたっていう文言もなし。これはサイトの中もそう」）。
 # お客さまへの「公式サイトでご確認ください」「確かめてください」はよい。日付は「◯年◯月◯日時点」と書く。
