@@ -1922,6 +1922,135 @@
    "pickup": true
   },
   {
+   "id": "PH020",
+   "name": "ねこべや大宮店",
+   "prefs": [
+    "埼玉県"
+   ],
+   "city": "さいたま市大宮区",
+   "url": "https://nekobeya.pechika.jp/houses/omiya.html",
+   "cat_only": true,
+   "services": "家族ごとの個室。獣医師在籍。投薬・注射・点滴に対応。自宅送迎（有料）。スマホで24時間様子を見られる",
+   "pickup": true,
+   "senior": true,
+   "camera": true,
+   "private_room": true,
+   "cat": true,
+   "trust": {
+    "vet": {
+     "v": "獣医師が診る体制",
+     "quote": "何かおかしいと感じたら獣医師が診察・治療を行い適切に対応します",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "report": {
+     "v": "様子をLINEで報告",
+     "quote": "LINEでの様子のご報告も行っております",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "camera": {
+     "v": "カメラで様子を見られる",
+     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "visit": {
+     "v": "見学できる",
+     "quote": "見学いただけます。見学は事前予約制",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "混合ワクチンの証明書を確認させていただいております",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "第1124号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "until": "2030-10-07",
+     "by": "site",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "quote": "登録番号： 第1124号"
+    }
+   },
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車場完備",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "クレジットカード（ネット決済）",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
+     "src": "https://nekobeya.pechika.jp/terms.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "持病や高齢の猫ちゃんもお預かり可能",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "羽田空港店は、羽田空港への送迎が無料です。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "1日ごとの料金（3泊4日は4日分）：猫1頭・プライベートルームで1日5,500円から（税込）",
+     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 5500,
+     "tax": "込"
+    }
+   ]
+  },
+  {
    "id": "PH-ST0903",
    "name": "COCO COULEUR",
    "prefs": [
@@ -7498,6 +7627,141 @@
    "pickup": true
   },
   {
+   "id": "PH026",
+   "name": "ねこべや千葉中央店",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "千葉市中央区",
+   "url": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+   "cat_only": true,
+   "services": "窓付きの個室。獣医師在籍。持病・高齢の猫も可、投薬・注射・点滴に対応。提携ペットタクシーで自宅送迎。スマホで24時間様子を見られる",
+   "pickup": true,
+   "senior": true,
+   "camera": true,
+   "private_room": true,
+   "cat": true,
+   "trust": {
+    "vet": {
+     "v": "獣医師が診る体制",
+     "quote": "何かおかしいと感じたら獣医師が診察・治療を行い適切に対応します",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "report": {
+     "v": "様子を写真で報告",
+     "quote": "愛猫ちゃんのかわいいお写真お届けします",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "camera": {
+     "v": "カメラで様子を見られる",
+     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "visit": {
+     "v": "見学できる",
+     "quote": "見学いただけます。見学は事前予約制",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "混合ワクチンの証明書を確認させていただいております",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "第20541号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "千葉市",
+     "until": "2030-07-17",
+     "by": "site",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "quote": "登録番号： 第20541号",
+     "registry": {
+      "name": "千葉市",
+      "asof": "2026-10-23",
+      "page": "https://www.city.chiba.jp/hokenfukushi/kenkou/seikatsueisei/dobutsuhogo/toriatukaigyou.html"
+     }
+    }
+   },
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車場完備",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "クレジットカード（ネット決済）",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
+     "src": "https://nekobeya.pechika.jp/terms.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "持病・高齢の猫ちゃんもお預かり可能",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "羽田空港店は、羽田空港への送迎が無料です。",
+     "src": "https://nekobeya.pechika.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "1日ごとの料金（3泊4日は4日分）：猫1頭・プライベートルームで1日5,500円から（税込）",
+     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 5500,
+     "tax": "込"
+    }
+   ]
+  },
+  {
    "id": "PHt6695ca9",
    "name": "Petit Petit",
    "prefs": [
@@ -9936,126 +10200,6 @@
    "pickup": true
   },
   {
-   "id": "PH020",
-   "name": "ねこべや大宮店",
-   "prefs": [
-    "埼玉県"
-   ],
-   "city": "さいたま市大宮区",
-   "url": "https://nekobeya.pechika.jp/houses/omiya.html",
-   "cat_only": true,
-   "services": "家族ごとの個室。獣医師在籍。投薬・注射・点滴に対応。自宅送迎（有料）。スマホで24時間様子を見られる",
-   "pickup": true,
-   "senior": true,
-   "camera": true,
-   "private_room": true,
-   "cat": true,
-   "trust": {
-    "vet": {
-     "v": "獣医師が診る体制",
-     "quote": "何かおかしいと感じたら獣医師が診察・治療を行い適切に対応します",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "report": {
-     "v": "様子をLINEで報告",
-     "quote": "LINEでの様子のご報告も行っております",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "camera": {
-     "v": "カメラで様子を見られる",
-     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "visit": {
-     "v": "見学できる",
-     "quote": "見学いただけます。見学は事前予約制",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "混合ワクチンの証明書を確認させていただいております",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "第1124号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "until": "2030-10-07",
-     "by": "site",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "quote": "登録番号： 第1124号"
-    }
-   },
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "駐車場完備",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "クレジットカード（ネット決済）",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
-     "src": "https://nekobeya.pechika.jp/terms.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "対象の動物",
-     "v": "持病や高齢の猫ちゃんもお預かり可能",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "送迎",
-     "v": "羽田空港店は、羽田空港への送迎が無料です。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
-     "src": "https://nekobeya.pechika.jp/houses/omiya.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
    "id": "PHtcf70e47",
    "name": "ミリオンペット",
    "prefs": [
@@ -11350,6 +11494,42 @@
      "by": "site",
      "checked": "2026-11-29",
      "yen": 6800
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "PHt4d355bd",
+   "name": "さがみはらねこの病院",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "相模原市",
+   "url": "https://sagamihara-neko.jp/pethotel/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "なお、コインパーキングご利用の際は来院時、受付にお申し付けください。",
+     "src": "https://sagamihara-neko.jp/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "３．伝染病予防のため、1年以内に3種以上のワクチンを接種してあることが原則です。",
+     "src": "https://sagamihara-neko.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "ノーマルルーム 3,000円・VIPルーム 4,500円（1日・税別）。年末年始・GW・お盆は1日500円の加算",
+     "src": "https://sagamihara-neko.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 3000,
+     "tax": "抜"
     }
    ],
    "checked": "2026-11-23"
@@ -16028,6 +16208,35 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHt61383a4",
+   "name": "まつもと動物病院",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "相模原市",
+   "url": "https://matsumoto-animalhospital.com/hotel/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "病院前にテナント共同駐車場有り （8台分有ります）",
+     "src": "https://matsumoto-animalhospital.com/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "小型犬・猫 3,850円・中型犬（10kg以上）4,400円・大型犬（20kg以上）5,500円（1泊＝預けてから24時間・税込）",
+     "src": "https://matsumoto-animalhospital.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 3850,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PH-ST1060",
    "name": "アイズドッグ所沢",
    "prefs": [
@@ -19091,132 +19300,6 @@
    ]
   },
   {
-   "id": "PH026",
-   "name": "ねこべや千葉中央店",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "千葉市中央区",
-   "url": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-   "cat_only": true,
-   "services": "窓付きの個室。獣医師在籍。持病・高齢の猫も可、投薬・注射・点滴に対応。提携ペットタクシーで自宅送迎。スマホで24時間様子を見られる",
-   "pickup": true,
-   "senior": true,
-   "camera": true,
-   "private_room": true,
-   "cat": true,
-   "trust": {
-    "vet": {
-     "v": "獣医師が診る体制",
-     "quote": "何かおかしいと感じたら獣医師が診察・治療を行い適切に対応します",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "report": {
-     "v": "様子を写真で報告",
-     "quote": "愛猫ちゃんのかわいいお写真お届けします",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "camera": {
-     "v": "カメラで様子を見られる",
-     "quote": "24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "visit": {
-     "v": "見学できる",
-     "quote": "見学いただけます。見学は事前予約制",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "混合ワクチンの証明書を確認させていただいております",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "第20541号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "千葉市",
-     "until": "2030-07-17",
-     "by": "site",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "quote": "登録番号： 第20541号",
-     "registry": {
-      "name": "千葉市",
-      "asof": "2026-10-23",
-      "page": "https://www.city.chiba.jp/hokenfukushi/kenkou/seikatsueisei/dobutsuhogo/toriatukaigyou.html"
-     }
-    }
-   },
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "駐車場完備",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "クレジットカード（ネット決済）",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "お預け・お迎えの受付時間は 9:00〜19:00 です（羽田空港店・羽田空港2号店は 9:00〜20:00）。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "(5) ワクチン未接種、ワクチン接種証明書を紛失してしまった場合、お預かり中にワクチン接種",
-     "src": "https://nekobeya.pechika.jp/terms.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "対象の動物",
-     "v": "持病・高齢の猫ちゃんもお預かり可能",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "送迎",
-     "v": "羽田空港店は、羽田空港への送迎が無料です。",
-     "src": "https://nekobeya.pechika.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "全室、キャットタワー付きで、WEBカメラ対応。24時間いつでも外出先からスマートフォンのアプリで愛猫の様子が確認できます。",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "定期的に記念撮影を行っております。愛猫ちゃんのかわいいお写真お届けします。",
-     "src": "https://nekobeya.pechika.jp/houses/chiba_chuo.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
    "id": "PHtb0c1f7a",
    "name": "うさぎ専門店ラビットインパクト",
    "prefs": [
@@ -21182,33 +21265,6 @@
      "k": "お支払い",
      "v": "クレジットカードは、JCB・Diners Club・Discover Card・VISA・MasterCard・American Express に対応しております。",
      "src": "https://dogsalonlittlesnow.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHt4d355bd",
-   "name": "さがみはらねこの病院",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "相模原市",
-   "url": "https://sagamihara-neko.jp/pethotel/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "なお、コインパーキングご利用の際は来院時、受付にお申し付けください。",
-     "src": "https://sagamihara-neko.jp/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "３．伝染病予防のため、1年以内に3種以上のワクチンを接種してあることが原則です。",
-     "src": "https://sagamihara-neko.jp/pethotel/",
      "by": "site",
      "checked": "2026-11-23"
     }
@@ -31615,26 +31671,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PHt61383a4",
-   "name": "まつもと動物病院",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "相模原市",
-   "url": "https://matsumoto-animalhospital.com/hotel/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "病院前にテナント共同駐車場有り （8台分有ります）",
-     "src": "https://matsumoto-animalhospital.com/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PH-HT042",
    "name": "わんちゃんの床屋さんOhana",
    "prefs": [
@@ -31685,6 +31721,55 @@
      "src": "https://dogsalonbestie.com/",
      "by": "site",
      "checked": "2026-11-23"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "PHt822a665",
+   "name": "プラネットスキップ",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "鎌倉市",
+   "url": "https://planetskip.co.jp/",
+   "services": "ペットホテル、ペットシッター、しつけ",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：9:00～18:00（火曜定休）",
+     "src": "https://planetskip.co.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "営業時間：9:00～18:00（火曜定休）",
+     "src": "https://planetskip.co.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "各種クレジットカード",
+     "src": "https://planetskip.co.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "お近くのコインパーキングをご利用ください",
+     "src": "https://planetskip.co.jp/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "S room 7,150円（会員 6,050円）・M room 9,680円（会員 8,250円）・L room 13,200円（会員 10,450円）",
+     "src": "https://planetskip.co.jp/menu/",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 7150
     }
    ],
    "checked": "2026-11-23"
@@ -36890,6 +36975,48 @@
    ],
    "checked": "2026-11-23",
    "cat": true
+  },
+  {
+   "id": "PHC010",
+   "name": "ペットサロン サークル",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "千葉市花見川区",
+   "url": "https://petcircle.stars.ne.jp/about.html",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間: 10:00~18:00",
+     "src": "https://petcircle.stars.ne.jp/about.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "支払い方法 : 現金またはクレジットカードまたはローン",
+     "src": "https://petcircle.stars.ne.jp/info.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎料金片道3km無料。それ以上の場合550円~。但し往復の場合も550円~。",
+     "src": "https://petcircle.stars.ne.jp/hotel.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1泊 小型犬 4,400円・中型犬 5,500円・大型犬 6,600円・猫 3,630円。2泊目からは1日ごとに少し下がる。年末年始・GW・お盆は1,100円の加算",
+     "src": "https://petcircle.stars.ne.jp/hotel.html",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 4400
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PH-ST0833",
@@ -44482,6 +44609,46 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH018",
+   "name": "よこやまペットクリニック",
+   "prefs": [
+    "埼玉県"
+   ],
+   "city": "さいたま市浦和区",
+   "url": "https://yokoyama-pc.com/hotel/",
+   "large": true,
+   "services": "動物病院のペットホテル（犬・猫）",
+   "cat": true,
+   "vet": true,
+   "max_kg": 35,
+   "large_basis": "料金表",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "狂犬病ワクチンの注射は、毎年1回接種することが国で定められており、必ず接種が必要となります。",
+     "src": "https://yokoyama-pc.com/service/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場3台分あり 〒330-0062",
+     "src": "https://yokoyama-pc.com/hotel/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1泊2日 小型犬（5kgまで）3,300円・中型犬（15kgまで）3,850円・大型犬（25kgまで）5,500円・超大型犬（35kgまで）6,050円・猫 3,300円・うさぎ・フェレット・ハムスター 2,750円（1泊追加は同じ額・税込）",
+     "src": "https://yokoyama-pc.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 2750,
+     "tax": "込"
+    }
+   ]
+  },
+  {
    "id": "PHt47ad379",
    "name": "ドッグサロン ぽん",
    "prefs": [
@@ -46301,47 +46468,6 @@
      "k": "駐車場",
      "v": "駐車場有り",
      "src": "https://dogschoolyamagata.net/training/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHt822a665",
-   "name": "プラネットスキップ",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "鎌倉市",
-   "url": "https://planetskip.co.jp/",
-   "services": "ペットホテル、ペットシッター、しつけ",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：9:00～18:00（火曜定休）",
-     "src": "https://planetskip.co.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "営業時間：9:00～18:00（火曜定休）",
-     "src": "https://planetskip.co.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "各種クレジットカード",
-     "src": "https://planetskip.co.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "お近くのコインパーキングをご利用ください",
-     "src": "https://planetskip.co.jp/",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -53696,6 +53822,60 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH019",
+   "name": "駅前通り動物病院",
+   "prefs": [
+    "埼玉県"
+   ],
+   "city": "さいたま市見沼区",
+   "url": "https://ekimaedori.com/hotel/",
+   "large": true,
+   "services": "動物病院のペットホテル（犬・猫）",
+   "cat": true,
+   "vet": true,
+   "large_basis": "料金表",
+   "large_from_kg": 20.1,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "土日の診療時間は8:30〜12:30、16:00〜19:00です。",
+     "src": "https://ekimaedori.com/hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "提携駐車場あり",
+     "src": "https://ekimaedori.com/guide/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "お支払い方法：現金、各種クレジットカード、PayPay ほか",
+     "src": "https://ekimaedori.com/guide/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "対象の動物",
+     "v": "わんちゃんねこちゃんの体調によってはお預かりできないことがございます。",
+     "src": "https://ekimaedori.com/hotel/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1泊 小型犬 4,950円・中型犬（7〜20kg未満）6,050円・大型犬（20.1kg以上）7,150円（税込）",
+     "src": "https://ekimaedori.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 4950,
+     "tax": "込"
+    }
+   ]
+  },
+  {
    "id": "PHt3207e87",
    "name": "Worldwide Pet Spa & Hotel",
    "prefs": [
@@ -55445,40 +55625,6 @@
      "k": "営業・受付時間",
      "v": "営業時間：10:00〜19:00",
      "src": "https://www.rinpet-by-coopetplus.com/hotel-%E3%83%9B%E3%83%86%E3%83%AB/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHC010",
-   "name": "ペットサロン サークル",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "千葉市花見川区",
-   "url": "https://petcircle.stars.ne.jp/about.html",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間: 10:00~18:00",
-     "src": "https://petcircle.stars.ne.jp/about.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "支払い方法 : 現金またはクレジットカードまたはローン",
-     "src": "https://petcircle.stars.ne.jp/info.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎料金片道3km無料。それ以上の場合550円~。但し往復の場合も550円~。",
-     "src": "https://petcircle.stars.ne.jp/hotel.html",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -63409,6 +63555,115 @@
    "pickup": true
   },
   {
+   "id": "PH046",
+   "name": "かやま動物病院",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "相模原市中央区",
+   "url": "https://www.kayama-ah.jp/14892399984009",
+   "large": true,
+   "services": "動物病院のペットホテル（犬・猫）",
+   "cat": true,
+   "vet": true,
+   "large_basis": "料金表",
+   "large_from_kg": 20,
+   "trust": {
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "１年以内のワクチン接種と１ヶ月以内のノミ・ダニ駆除剤(動物医薬品)の投与を確認させていただきます",
+     "src": "https://www.kayama-ah.jp/14892399984009",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "相模原市指令(生衛)第201-00220号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "相模原市",
+     "until": "2027-04-09",
+     "by": "site",
+     "src": "https://www.kayama-ah.jp/14892399984009",
+     "quote": "相模原市指令(生衛)第201-00220号"
+    }
+   },
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "診療時間：9：00～12：30 16：00～19：30",
+     "src": "https://www.kayama-ah.jp/14892399984009",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "病院前駐車場（3台）有り",
+     "src": "https://www.kayama-ah.jp/14892399984009",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "当院にてワクチン接種をされていない場合は、ワクチン証明書をお持ちください。",
+     "src": "https://www.kayama-ah.jp/14892399984009",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "猫 3,300円から・超小型犬（5kgまで）3,850円から・小型犬（5〜10kg）4,400円から・中型犬（10〜20kg）4,950円から・大型犬（20〜30kg）5,500円から・超大型犬（30kg〜）6,600円から（税込）",
+     "src": "https://www.kayama-ah.jp/14892399984009",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 3300,
+     "tax": "込"
+    }
+   ]
+  },
+  {
+   "id": "PHt98756bf",
+   "name": "ドッグサロン アンリー",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "鎌倉市",
+   "url": "https://anlee.la.coocan.jp/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "・安全のため、一年以内のワクチン接種と狂犬病注射を済ませている子に限ります。",
+     "src": "https://anlee.la.coocan.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "🐾定期的なご利用のお客様には無料で送迎サービスを行っております。ご自宅まで車でお迎え・お届けいたします。お気軽にご相談ください！",
+     "src": "https://anlee.la.coocan.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "なお、カード決済は店頭でのお支払いのみのご対応となります。",
+     "src": "https://anlee.la.coocan.jp/menu.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊（24時間）小型犬 4,400円から・大型犬 5,000円から",
+     "src": "https://anlee.la.coocan.jp/menu.html",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 4400
+    }
+   ],
+   "checked": "2026-11-23",
+   "pickup": true
+  },
+  {
    "id": "PH-HT172",
    "name": "丘の上動物病院",
    "prefs": [
@@ -66531,37 +66786,6 @@
      "src": "https://www.kaoru-vet.com/access",
      "by": "site",
      "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "PH018",
-   "name": "よこやまペットクリニック",
-   "prefs": [
-    "埼玉県"
-   ],
-   "city": "さいたま市浦和区",
-   "url": "https://yokoyama-pc.com/hotel/",
-   "large": true,
-   "services": "動物病院のペットホテル（犬・猫）",
-   "cat": true,
-   "vet": true,
-   "max_kg": 35,
-   "large_basis": "料金表",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "狂犬病ワクチンの注射は、毎年1回接種することが国で定められており、必ず接種が必要となります。",
-     "src": "https://yokoyama-pc.com/service/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場3台分あり 〒330-0062",
-     "src": "https://yokoyama-pc.com/hotel/",
-     "by": "site",
-     "checked": "2026-11-29"
     }
    ]
   },
@@ -73811,6 +74035,42 @@
    "cat": true
   },
   {
+   "id": "PHC132",
+   "name": "Dog Grooming MAPAMO",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "千葉市若葉区",
+   "url": "https://www.kittybox.co.jp/dog/",
+   "services": "ペットホテル",
+   "cat": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 10:00〜18:30",
+     "src": "https://www.kittybox.co.jp/dog/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日 毎週火曜日",
+     "src": "https://www.kittybox.co.jp/dog/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "小型犬 3,500円から（お散歩あり 4,000円から）・中型犬 4,500円から・大型犬 5,500円から・猫 3,500円から（VIPルーム 4,500円から）。年末年始・GW・お盆は1泊1,000円の加算",
+     "src": "https://www.kittybox.co.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 3500
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHt8ec1c3b",
    "name": "DogRelaxing高島平教室",
    "prefs": [
@@ -77924,51 +78184,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PH019",
-   "name": "駅前通り動物病院",
-   "prefs": [
-    "埼玉県"
-   ],
-   "city": "さいたま市見沼区",
-   "url": "https://ekimaedori.com/hotel/",
-   "large": true,
-   "services": "動物病院のペットホテル（犬・猫）",
-   "cat": true,
-   "vet": true,
-   "large_basis": "料金表",
-   "large_from_kg": 20.1,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "土日の診療時間は8:30〜12:30、16:00〜19:00です。",
-     "src": "https://ekimaedori.com/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "提携駐車場あり",
-     "src": "https://ekimaedori.com/guide/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "お支払い方法：現金、各種クレジットカード、PayPay ほか",
-     "src": "https://ekimaedori.com/guide/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "対象の動物",
-     "v": "わんちゃんねこちゃんの体調によってはお預かりできないことがございます。",
-     "src": "https://ekimaedori.com/hotel/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
   },
   {
    "id": "PHt78f0983",
@@ -82797,81 +83012,6 @@
    ]
   },
   {
-   "id": "PH040",
-   "name": "ねこ専用ホテル まねきねこ",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "品川区",
-   "url": "https://nekohotel-manekineko.com/",
-   "cat_only": true,
-   "services": "大崎の猫専用ホテル",
-   "cat": true,
-   "trust": {
-    "report": {
-     "v": "様子を写真で報告",
-     "quote": "その日の様子とお写真 をお送りします",
-     "src": "https://nekohotel-manekineko.com/menu",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "visit": {
-     "v": "見学できる",
-     "quote": "見学も随時受け付けております",
-     "src": "https://nekohotel-manekineko.com/info",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "1年以内のワクチン接種証明書",
-     "src": "https://nekohotel-manekineko.com/free/belongings",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "23東京都保第007774号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "東京都",
-     "until": "2028-06-06",
-     "by": "site",
-     "src": "https://nekohotel-manekineko.com/about",
-     "quote": "23東京都保第007774号"
-    }
-   },
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間外料金 1時間あたり",
-     "src": "https://nekohotel-manekineko.com/menu",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "お持ちいただいたフードが足りなくなった場合や、お忘れになった場合は300円（1日あたり）でご用意させていただくことも可能です。",
-     "src": "https://nekohotel-manekineko.com/free/notes",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "ホテル内での病気感染を防ぐため、 1年以内に混合ワクチン接種 をお済ませいただいた猫ちゃんに限ります。",
-     "src": "https://nekohotel-manekineko.com/free/notes",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "様子の報告",
-     "v": "お預かり期間中、 その日の様子とお写真 をお送りします。",
-     "src": "https://nekohotel-manekineko.com/menu",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
    "id": "PH055",
    "name": "いちごみるく 瀬名中央店",
    "prefs": [
@@ -83501,6 +83641,34 @@
    "cat": true
   },
   {
+   "id": "PHtb1c6cfb",
+   "name": "ほさか動物病院",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "相模原市",
+   "url": "https://www.hosaka-ah.co.jp/hotel.html",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "わんちゃんの場合は、法律で定められた期間内に接種された狂犬病予防ワクチンの証明書に加え、1年以内に接種された3種以上の混合ワクチンの証明書を、ねこちゃんの場合は1年以内に接種された3種以上の混合ワクチンの証明書をご用意ください。",
+     "src": "https://www.hosaka-ah.co.jp/hotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1日ごとの料金（1泊2日は2日分）：猫 3,300円・犬 5kgまで 3,575円・15kgまで 4,290円・25kgまで 5,005円（ノーマルルーム）",
+     "src": "https://www.hosaka-ah.co.jp/hotel.html",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 3300
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PH043",
    "name": "ねこままホテル",
    "prefs": [
@@ -83562,63 +83730,6 @@
      "k": "料金",
      "v": "写メール（110円 / 1日1回）。動画メール（550円 / 1日1回）",
      "src": "https://www.necomama.com/price/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "PH046",
-   "name": "かやま動物病院",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "相模原市中央区",
-   "url": "https://www.kayama-ah.jp/14892399984009",
-   "large": true,
-   "services": "動物病院のペットホテル（犬・猫）",
-   "cat": true,
-   "vet": true,
-   "large_basis": "料金表",
-   "large_from_kg": 20,
-   "trust": {
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "１年以内のワクチン接種と１ヶ月以内のノミ・ダニ駆除剤(動物医薬品)の投与を確認させていただきます",
-     "src": "https://www.kayama-ah.jp/14892399984009",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "相模原市指令(生衛)第201-00220号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "相模原市",
-     "until": "2027-04-09",
-     "by": "site",
-     "src": "https://www.kayama-ah.jp/14892399984009",
-     "quote": "相模原市指令(生衛)第201-00220号"
-    }
-   },
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "診療時間：9：00～12：30 16：00～19：30",
-     "src": "https://www.kayama-ah.jp/14892399984009",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "病院前駐車場（3台）有り",
-     "src": "https://www.kayama-ah.jp/14892399984009",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "当院にてワクチン接種をされていない場合は、ワクチン証明書をお持ちください。",
-     "src": "https://www.kayama-ah.jp/14892399984009",
      "by": "site",
      "checked": "2026-11-23"
     }
@@ -84277,41 +84388,6 @@
    ],
    "checked": "2026-11-23",
    "cat": true
-  },
-  {
-   "id": "PHt98756bf",
-   "name": "ドッグサロン アンリー",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "鎌倉市",
-   "url": "https://anlee.la.coocan.jp/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "・安全のため、一年以内のワクチン接種と狂犬病注射を済ませている子に限ります。",
-     "src": "https://anlee.la.coocan.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "🐾定期的なご利用のお客様には無料で送迎サービスを行っております。ご自宅まで車でお迎え・お届けいたします。お気軽にご相談ください！",
-     "src": "https://anlee.la.coocan.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "なお、カード決済は店頭でのお支払いのみのご対応となります。",
-     "src": "https://anlee.la.coocan.jp/menu.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23",
-   "pickup": true
   },
   {
    "id": "PHt02598df",
@@ -94673,6 +94749,89 @@
    "checked": "2026-11-29"
   },
   {
+   "id": "PHt92812e3",
+   "name": "矢部どうぶつ病院",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "相模原市",
+   "url": "https://www.yabeah.jp/pet-hotel",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "猫 2,750円・犬（6.9kgまで）3,300円・犬（7〜14.9kg）3,850円・犬（15kg〜）4,950円（税込）",
+     "src": "https://www.yabeah.jp/pet-hotel",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 2750,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "PH040",
+   "name": "ねこ専用ホテル まねきねこ",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "品川区",
+   "url": "https://nekohotel-manekineko.com/",
+   "cat_only": true,
+   "services": "大崎の猫専用ホテル",
+   "cat": true,
+   "trust": {
+    "report": {
+     "v": "様子を写真で報告",
+     "quote": "その日の様子とお写真 をお送りします",
+     "src": "https://nekohotel-manekineko.com/menu",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "visit": {
+     "v": "見学できる",
+     "quote": "見学も随時受け付けております",
+     "src": "https://nekohotel-manekineko.com/info",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "1年以内のワクチン接種証明書",
+     "src": "https://nekohotel-manekineko.com/free/belongings",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "23東京都保第007774号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "東京都",
+     "until": "2028-06-06",
+     "by": "site",
+     "src": "https://nekohotel-manekineko.com/about",
+     "quote": "23東京都保第007774号"
+    }
+   },
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "ホテル内での病気感染を防ぐため、 1年以内に混合ワクチン接種 をお済ませいただいた猫ちゃんに限ります。",
+     "src": "https://nekohotel-manekineko.com/free/notes",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "様子の報告",
+     "v": "お預かり期間中、 その日の様子とお写真 をお送りします。",
+     "src": "https://nekohotel-manekineko.com/menu",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
    "id": "PHtd7531ac",
    "name": "Rire",
    "prefs": [
@@ -96646,34 +96805,6 @@
      "k": "定休日",
      "v": "定休日:不定休",
      "src": "https://dogsalon-milky.com/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHC132",
-   "name": "Dog Grooming MAPAMO",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "千葉市若葉区",
-   "url": "https://www.kittybox.co.jp/dog/",
-   "services": "ペットホテル",
-   "cat": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 10:00〜18:30",
-     "src": "https://www.kittybox.co.jp/dog/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "定休日 毎週火曜日",
-     "src": "https://www.kittybox.co.jp/dog/",
      "by": "site",
      "checked": "2026-11-23"
     }
@@ -102193,26 +102324,6 @@
    "pickup": true
   },
   {
-   "id": "PHtb1c6cfb",
-   "name": "ほさか動物病院",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "相模原市",
-   "url": "https://www.hosaka-ah.co.jp/hotel.html",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "わんちゃんの場合は、法律で定められた期間内に接種された狂犬病予防ワクチンの証明書に加え、1年以内に接種された3種以上の混合ワクチンの証明書を、ねこちゃんの場合は1年以内に接種された3種以上の混合ワクチンの証明書をご用意ください。",
-     "src": "https://www.hosaka-ah.co.jp/hotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PHt579390e",
    "name": "アイビー動物病院",
    "prefs": [
@@ -105369,18 +105480,6 @@
    ],
    "city": "小平市",
    "url": "http://www.p-paruco.com/",
-   "services": "ペットホテル",
-   "facts": [],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHt92812e3",
-   "name": "矢部どうぶつ病院",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "相模原市",
-   "url": "https://www.yabeah.jp/pet-hotel",
    "services": "ペットホテル",
    "facts": [],
    "checked": "2026-11-23"
