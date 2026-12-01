@@ -173,6 +173,8 @@ def request_text(t):
 
 def short_thanks(t):
     body = request_text(t)
+    # 署名の行のサイトのURL（https://pet.shiokonbu.com/ だけの行）はお願いではないので数えない（2026-12-01 青葉区・さいたま市のお礼で門が止めた）
+    body = re.sub(r"(?m)^\s*https?://pet\.shiokonbu\.com/?\s*$", "", body)
     return (len(t) <= 350 and bool(re.search(r"ありがとうござい(?:ます|ました)", body))
             and not re.search(_ASK + r"|https?://", body))
 
