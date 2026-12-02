@@ -696,7 +696,6 @@ function extMailText_(cat, t, id, fv, due) {
     '開いたページの「送る」でお返事が届きます。\n\n' +
     '■ このあとの流れ\n飼い主さまが貴社を選んだときだけ、お名前' + (cat === 'taxi' ? '・くわしい住所' : '') + '・ご連絡先（メールなど）をお知らせします。そのあとのご案内とお支払いは、飼い主さまと貴社のあいだでお願いいたします。\n\n' +
     '■ このメールについて\n' + extAbout_(cat).map(function (x) { return '・' + x[1]; }).join('\n') + '\n\n' +
-    '■ 今後のお問い合わせ\n▼ 今後も受け取る\n' + xOptUrl_(cat, t.fid, 'keep') + '\n▼ 今後は受け取らない（以後お送りしません）\n' + xOptUrl_(cat, t.fid, 'stop') + '\n\n' +
     '――――――――――\n' + b + '\nhttps://pet.shiokonbu.com/\n' + CONFIG.FROM_EMAIL;
 }
 function extMailHtml_(cat, t, id, fv, due) {
@@ -709,8 +708,7 @@ function extMailHtml_(cat, t, id, fv, due) {
     mailButtons2_([['今回はお受けできない', xUrl_('xans', id, '&v=no')]]) +
     mailSteps_(['貴社が\n「お受けできる」', '飼い主さまが\n貴社を選ぶ', 'お名前と\nご連絡先をお届け']) +
     mailNotes_(extAbout_(cat)) +
-    mailButtons2_([['今後も受け取る', xOptUrl_(cat, t.fid, 'keep')], ['今後は受け取らない', xOptUrl_(cat, t.fid, 'stop')]]) +
-    mailFine_(['受付番号：' + id, '飼い主さまが貴社を選んだときだけ、お名前' + (cat === 'taxi' ? '・くわしい住所（いまは町名まで）' : '') + '・ご連絡先（メールなど）をお知らせします。そのあとのご案内とお支払いは、飼い主さまと貴社のあいだでお願いいたします。', '「今後は受け取らない」を押すと、このあと当サイトからはお送りしません。']));
+    mailFine_(['受付番号：' + id, '飼い主さまが貴社を選んだときだけ、お名前' + (cat === 'taxi' ? '・くわしい住所（いまは町名まで）' : '') + '・ご連絡先（メールなど）をお知らせします。そのあとのご案内とお支払いは、飼い主さまと貴社のあいだでお願いいたします。']));
 }
 
 // kind=ext_ask：飼い主さまからの問い合わせを受ける
@@ -782,8 +780,7 @@ function extAnsPage_(q) {
     xset_(sh, x.head, r._row, '返事JSON', JSON.stringify(rep)); xset_(sh, x.head, r._row, '結果', rep.ok ? XREQ_ST.YES : XREQ_ST.NO);
     extTellOwner_(r, rep);
     try { notifyAdmin_('[提携していない会社の返事] ' + r['会社'], r['受付番号'] + ' ' + (rep.ok ? 'お受けできる' : 'お受けできない') + (fee ? ' ' + fee : '') + (when ? ' ' + when : '') + (msg ? '\n' + msg : '')); } catch (err) {}
-    return page_('お返事をお送りしました', '<p>' + (rep.ok ? '飼い主さまにお知らせしました。飼い主さまが貴社を選ぶと、お名前とご連絡先をメールでお送りします。' : 'ご確認ありがとうございました。飼い主さまにお知らせしました。') + '</p>' + box +
-      '<p class="note">今後のお問い合わせを受け取るかどうかは、届いたメールのいちばん下のボタンで選べます。</p>');
+    return page_('お返事をお送りしました', '<p>' + (rep.ok ? '飼い主さまにお知らせしました。飼い主さまが貴社を選ぶと、お名前とご連絡先をメールでお送りします。' : 'ご確認ありがとうございました。飼い主さまにお知らせしました。') + '</p>' + box);
   }
   var lead = '<p class="note">' + esc_(extBrand_(cat)) + '（pet.shiokonbu.com）のお返事のページです。下の「送る」を押すまで、お返事は届きません。ここでパスワードやお支払いをお願いすることはありません。</p>';
   return page_(v === 'yes' ? 'お受けできるとお返事します' : '今回はお受けできないとお返事します', lead + box +
