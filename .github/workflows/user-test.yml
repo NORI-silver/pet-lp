@@ -1,0 +1,23 @@
+# 飼い主として申し込んでみる（テスト名なので会社には届かない）。2026-12-03
+name: user-test
+on:
+  push:
+    branches: ['claude/user-test']
+    paths: ['tools/usertest/**', '.github/workflows/user-test.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
+      - run: node tools/usertest/run.cjs
+      - if: always()
+        run: |
+          mkdir -p /tmp/pub && cp /tmp/out/* /tmp/pub/ && cd /tmp/pub && git init -q -b user-test-out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "申し込みの試し"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" user-test-out
