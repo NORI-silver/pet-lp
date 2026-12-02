@@ -13356,6 +13356,42 @@
    ]
   },
   {
+   "id": "PHt70425d3",
+   "name": "WAPPLE",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "八王子市",
+   "url": "https://wapple.jp/info/%E6%96%B0%E5%BA%97%E8%88%97%E3%81%AB%E3%81%A6%E5%86%8D%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：9:00～18:00（ご予約等受付時間）",
+     "src": "https://wapple.jp/company/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "犬鑑札、狂犬病予防接種証明書および狂犬病予防注射済票、混合ワクチン予防接種証明書",
+     "src": "https://wapple.jp/first/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：犬（5kg未満）4,400円・犬（5〜15kg未満）4,950円から（税込。体重で変わる）",
+     "src": "https://wapple.jp/pricelist/",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 4400,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHt3f1795d",
    "name": "BUDDYS",
    "prefs": [
@@ -23321,33 +23357,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PHt70425d3",
-   "name": "WAPPLE",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "八王子市",
-   "url": "https://wapple.jp/info/%E6%96%B0%E5%BA%97%E8%88%97%E3%81%AB%E3%81%A6%E5%86%8D%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：9:00～18:00（ご予約等受付時間）",
-     "src": "https://wapple.jp/company/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "犬鑑札、狂犬病予防接種証明書および狂犬病予防注射済票、混合ワクチン予防接種証明書",
-     "src": "https://wapple.jp/first/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PHt115b794",
    "name": "マルワン 白楽店",
    "prefs": [
@@ -28239,6 +28248,42 @@
      "tax": "込"
     }
    ]
+  },
+  {
+   "id": "PHt081e4df",
+   "name": "久保木ドッグスクール",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "八王子市",
+   "url": "https://www.kuboki-ds.com/",
+   "services": "ペットホテル、しつけ",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "受付時間 10:00〜20:00 / 定休日:年中無休",
+     "src": "https://www.kuboki-ds.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "受付時間 10:00〜20:00 / 定休日:年中無休",
+     "src": "https://www.kuboki-ds.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1日：小型犬3,850円から・中型犬4,400円から・大型犬5,500円から（税込）。長期の割引あり",
+     "src": "https://www.kuboki-ds.com/pet_hotel/",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3850,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PHtf8d607d",
@@ -34096,40 +34141,6 @@
    "url": "https://wanlove.com/",
    "services": "ペットホテル、しつけ",
    "facts": [],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHt081e4df",
-   "name": "久保木ドッグスクール",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "八王子市",
-   "url": "https://www.kuboki-ds.com/",
-   "services": "ペットホテル、しつけ",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "受付時間 10:00〜20:00 / 定休日:年中無休",
-     "src": "https://www.kuboki-ds.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "受付時間 10:00〜20:00 / 定休日:年中無休",
-     "src": "https://www.kuboki-ds.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "5,500円（税込）～ / 1日",
-     "src": "https://www.kuboki-ds.com/pet_hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
    "checked": "2026-11-23"
   },
   {
@@ -46190,6 +46201,62 @@
    ]
   },
   {
+   "id": "PHnk126",
+   "name": "ペットサロン&ホテル モック",
+   "prefs": [
+    "栃木県"
+   ],
+   "city": "宇都宮市",
+   "url": "http://sosmok.com/",
+   "services": "ペットサロン・ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "サロン 平日10:00〜18:00、土日祝9:00〜18:00",
+     "src": "http://sosmok.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "あり",
+     "src": "http://sosmok.com/access.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "1年以内の5種以上の混合ワクチンの証明書と、その年の狂犬病予防接種済票（または獣医師の猶予証明書）。ノミ・ダニの薬",
+     "src": "http://sosmok.com/hotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "闘犬・超大型犬は預からない",
+     "src": "http://sosmok.com/hotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "対象の動物",
+     "v": "闘犬、超大型犬はお預かりできません。",
+     "src": "http://sosmok.com/hotel.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1泊2日：超小型犬（5kg未満。チワワ・トイプードルなど）3,800円から（税込）",
+     "src": "http://sosmok.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3800,
+     "tax": "込"
+    }
+   ]
+  },
+  {
    "id": "PHt4796e8f",
    "name": "トリミングサロン とっぷどっぐ",
    "prefs": [
@@ -54673,6 +54740,103 @@
      "tax": "抜"
     }
    ]
+  },
+  {
+   "id": "PHnk085",
+   "name": "Dog House 陽だまり",
+   "prefs": [
+    "栃木県"
+   ],
+   "city": "宇都宮市",
+   "url": "https://www.hidamari.email/",
+   "services": "ドッグホテル・犬の保育園・一時預かり",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "9:00〜18:00",
+     "src": "https://www.hidamari.email/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "毎週木曜日",
+     "src": "https://www.hidamari.email/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "1年以内の狂犬病・混合ワクチンの証明書、ノミ・ダニ駆除薬の証明書（領収書）",
+     "src": "https://www.hidamari.email/about",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "小型犬のみ、12歳まで",
+     "src": "https://www.hidamari.email/about",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊2日：犬（5.9kgまで）5,000円・犬（6.0〜8.9kg）5,500円・犬（9.0〜15.0kg）6,000円。繁忙期は1,000円の追加",
+     "src": "https://www.hidamari.email/%E6%96%99%E9%87%91%E8%A1%A8",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 5000
+    }
+   ]
+  },
+  {
+   "id": "PHt3ca6ade",
+   "name": "トリミングサロン Saloa",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "八王子市",
+   "url": "https://saloa.jp/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：9:00〜19:00（最終受付18:40）",
+     "src": "https://saloa.jp/about",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "第2駐車場：10台分（病院から徒歩1分）",
+     "src": "https://saloa.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "3. 1年以内に混合ワクチンを接種している方",
+     "src": "https://saloa.jp/hotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "年中無休(正月三ヶ日を除く)",
+     "src": "https://saloa.jp/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：10kg未満（犬・猫）6,050円・10kgから7,150円・20kgから7,700円・25kgから8,250円。年末年始・GW・お盆は550円の追加",
+     "src": "https://saloa.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 6050
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PHtc770b11",
@@ -64752,53 +64916,6 @@
    ]
   },
   {
-   "id": "PHnk085",
-   "name": "Dog House 陽だまり",
-   "prefs": [
-    "栃木県"
-   ],
-   "city": "宇都宮市",
-   "url": "https://www.hidamari.email/",
-   "services": "ドッグホテル・犬の保育園・一時預かり",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "9:00〜18:00",
-     "src": "https://www.hidamari.email/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "毎週木曜日",
-     "src": "https://www.hidamari.email/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "1年以内の狂犬病・混合ワクチンの証明書、ノミ・ダニ駆除薬の証明書（領収書）",
-     "src": "https://www.hidamari.email/about",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "受け入れ条件",
-     "v": "小型犬のみ、12歳まで",
-     "src": "https://www.hidamari.email/about",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "​〇 保育園(1日)：( ~8.9kg) 4,500円 (9.0kg~15.0kg) 5,",
-     "src": "https://www.hidamari.email/%E6%96%99%E9%87%91%E8%A1%A8",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
    "id": "PHk616874",
    "name": "Wan Wan Wan",
    "prefs": [
@@ -68666,53 +68783,6 @@
    "checked": "2026-11-23",
    "cat": true,
    "pickup": true
-  },
-  {
-   "id": "PHnk126",
-   "name": "ペットサロン&ホテル モック",
-   "prefs": [
-    "栃木県"
-   ],
-   "city": "宇都宮市",
-   "url": "http://sosmok.com/",
-   "services": "ペットサロン・ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "サロン 平日10:00〜18:00、土日祝9:00〜18:00",
-     "src": "http://sosmok.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "あり",
-     "src": "http://sosmok.com/access.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "1年以内の5種以上の混合ワクチンの証明書と、その年の狂犬病予防接種済票（または獣医師の猶予証明書）。ノミ・ダニの薬",
-     "src": "http://sosmok.com/hotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "受け入れ条件",
-     "v": "闘犬・超大型犬は預からない",
-     "src": "http://sosmok.com/hotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "対象の動物",
-     "v": "闘犬、超大型犬はお預かりできません。",
-     "src": "http://sosmok.com/hotel.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
   },
   {
    "id": "PH-HT062",
@@ -75051,6 +75121,149 @@
    ]
   },
   {
+   "id": "PH121",
+   "name": "宇都宮白沢動物病院 ペットホテル",
+   "prefs": [
+    "栃木県"
+   ],
+   "city": "宇都宮市",
+   "url": "https://utsunomiya-ah.com/pet_hotel/",
+   "services": "動物病院のペットホテル。大型犬は体重別の追加料金",
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "5台",
+     "src": "https://utsunomiya-ah.com/pet_hotel/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "予約のしかた",
+     "v": "電話",
+     "src": "https://utsunomiya-ah.com/pet_hotel/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "料金",
+     "v": "1泊（1日）：3,500円（診察料は別）。20kgから1,000円・30kgから2,000円・40kgから3,000円の追加",
+     "src": "https://utsunomiya-ah.com/pet_hotel/",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3500
+    }
+   ],
+   "checked": "2026-11-22"
+  },
+  {
+   "id": "PHnk081",
+   "name": "GEN's DOG",
+   "prefs": [
+    "栃木県"
+   ],
+   "city": "宇都宮市",
+   "url": "https://gensdog.com/",
+   "services": "犬の美容院・ペットホテル（一時預かりも）",
+   "large": true,
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "毎週木曜日",
+     "src": "https://gensdog.com/index.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "毎年の混合ワクチンの接種（していないと断ることがある）",
+     "src": "https://gensdog.com/hotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：小型犬2,500円・中型犬3,500円・大型犬5,500円・特大型犬6,000円",
+     "src": "https://gensdog.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 2500
+    }
+   ]
+  },
+  {
+   "id": "PHnk118",
+   "name": "わんこの美容室 T-wan",
+   "prefs": [
+    "栃木県"
+   ],
+   "city": "宇都宮市",
+   "url": "https://t-wan.jp/",
+   "services": "犬のトリミング・ペットホテル・一時預かり",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "10:00〜18:00",
+     "src": "https://t-wan.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休",
+     "src": "https://t-wan.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊（24時間）：小型犬（6kgまで）3,000円・中型犬（6〜15kg）4,000円（税別）",
+     "src": "https://t-wan.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3000,
+     "tax": "抜"
+    }
+   ]
+  },
+  {
+   "id": "PHnk139",
+   "name": "小動物のペットホテル・ぐーすかzzz",
+   "prefs": [
+    "栃木県"
+   ],
+   "city": "宇都宮市",
+   "url": "https://www.pethotel-gooskazzz.com/",
+   "services": "小動物専門のペットホテル（ハムスター・うさぎ・小鳥など）",
+   "small": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "9:00〜17:00",
+     "src": "https://www.pethotel-gooskazzz.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休",
+     "src": "https://www.pethotel-gooskazzz.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：小動物3,300円から（動物の種類で変わる。はじめてはカルテ登録料1,000円）",
+     "src": "https://www.pethotel-gooskazzz.com/blank-1",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3300
+    }
+   ]
+  },
+  {
    "id": "PHk3d4225",
    "name": "ペッパーハウス",
    "prefs": [
@@ -79477,47 +79690,6 @@
      "k": "対象の動物",
      "v": "ネコちゃんはお預かりしておりません",
      "src": "https://fufu.pet/pets-hotel/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHt3ca6ade",
-   "name": "トリミングサロン Saloa",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "八王子市",
-   "url": "https://saloa.jp/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：9:00〜19:00（最終受付18:40）",
-     "src": "https://saloa.jp/about",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "第2駐車場：10台分（病院から徒歩1分）",
-     "src": "https://saloa.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "3. 1年以内に混合ワクチンを接種している方",
-     "src": "https://saloa.jp/hotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "年中無休(正月三ヶ日を除く)",
-     "src": "https://saloa.jp/",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -84829,6 +85001,64 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHnk114",
+   "name": "ペットシッター ノリカネ",
+   "prefs": [
+    "栃木県"
+   ],
+   "city": "宇都宮市",
+   "url": "https://www.noripet.net/",
+   "services": "ペットシッターの家でのお預かり（夜も人がいる）",
+   "cat": true,
+   "senior": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "6:00〜20:00",
+     "src": "https://www.noripet.net/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：犬3,500円・猫2,500円。2匹目からは1匹1,000円引き（繁忙期は除く）",
+     "src": "https://www.noripet.net/%E6%96%99%E9%87%91/",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3500
+    }
+   ]
+  },
+  {
+   "id": "PHnk119",
+   "name": "うさぎ専門店 ラブリーラビット",
+   "prefs": [
+    "栃木県"
+   ],
+   "city": "宇都宮市",
+   "url": "https://loverabi.com/",
+   "services": "うさぎ専門店のラビットホテル",
+   "small": true,
+   "facts": [
+    {
+     "k": "受け入れ条件",
+     "v": "このお店でフードなどを定期的に買っている子だけ。10歳以上のうさぎは相談",
+     "src": "https://loverabi.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：うさぎ3,000円（税込）。お薬が要る子は1泊500円の追加",
+     "src": "https://loverabi.com/",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3000,
+     "tax": "込"
+    }
+   ]
+  },
+  {
    "id": "PH-HT120",
    "name": "旭川犬の学校",
    "prefs": [
@@ -85269,43 +85499,6 @@
      "checked": "2026-11-23"
     }
    ]
-  },
-  {
-   "id": "PH121",
-   "name": "宇都宮白沢動物病院 ペットホテル",
-   "prefs": [
-    "栃木県"
-   ],
-   "city": "宇都宮市",
-   "url": "https://utsunomiya-ah.com/pet_hotel/",
-   "services": "動物病院のペットホテル。大型犬は体重別の追加料金",
-   "large": true,
-   "large_basis": "料金表",
-   "vet": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1日3,500円（診察料別）。20kg〜+1,000円、30kg〜+2,000円、40kg〜+3,000円",
-     "src": "https://utsunomiya-ah.com/pet_hotel/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "駐車場",
-     "v": "5台",
-     "src": "https://utsunomiya-ah.com/pet_hotel/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "予約のしかた",
-     "v": "電話",
-     "src": "https://utsunomiya-ah.com/pet_hotel/",
-     "by": "site",
-     "checked": "2026-11-22"
-    }
-   ],
-   "checked": "2026-11-22"
   },
   {
    "id": "PH148",
@@ -88939,40 +89132,6 @@
    ]
   },
   {
-   "id": "PHnk081",
-   "name": "GEN's DOG",
-   "prefs": [
-    "栃木県"
-   ],
-   "city": "宇都宮市",
-   "url": "https://gensdog.com/",
-   "services": "犬の美容院・ペットホテル（一時預かりも）",
-   "large": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1泊 小型犬2,500円・中型犬3,500円・大型犬5,500円・特大型犬6,000円。一時預かり1時間 小型犬300円・中型犬400円から",
-     "src": "https://gensdog.com/hotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "毎週木曜日",
-     "src": "https://gensdog.com/index.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "毎年の混合ワクチンの接種（していないと断ることがある）",
-     "src": "https://gensdog.com/hotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
    "id": "PHnk083",
    "name": "Villa du Wan by 山楽",
    "prefs": [
@@ -89207,73 +89366,6 @@
      "k": "用意するもの",
      "v": "1年以内の狂犬病ワクチンの証明書（または鑑札）と5種以上の混合ワクチンの証明書",
      "src": "https://wanwanshop-oozeki.jp/first",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "PHnk118",
-   "name": "わんこの美容室 T-wan",
-   "prefs": [
-    "栃木県"
-   ],
-   "city": "宇都宮市",
-   "url": "https://t-wan.jp/",
-   "services": "犬のトリミング・ペットホテル・一時預かり",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "一時預かり 1時間440円",
-     "src": "https://t-wan.jp/price",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "10:00〜18:00",
-     "src": "https://t-wan.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "不定休",
-     "src": "https://t-wan.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "PHnk139",
-   "name": "小動物のペットホテル・ぐーすかzzz",
-   "prefs": [
-    "栃木県"
-   ],
-   "city": "宇都宮市",
-   "url": "https://www.pethotel-gooskazzz.com/",
-   "services": "小動物専門のペットホテル（ハムスター・うさぎ・小鳥など）",
-   "small": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1泊3,300円から。繁忙期は1泊1,000円増し",
-     "src": "https://www.pethotel-gooskazzz.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "9:00〜17:00",
-     "src": "https://www.pethotel-gooskazzz.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "不定休",
-     "src": "https://www.pethotel-gooskazzz.com/",
      "by": "site",
      "checked": "2026-11-23"
     }
@@ -99067,61 +99159,6 @@
      "k": "定休日",
      "v": "日曜日",
      "src": "https://www.linkm0403.com/post/%E3%80%90pet-honoka%E3%80%91%E6%97%85%E8%A1%8C%E3%82%92%E6%A5%BD%E3%81%97%E3%81%BF%E3%81%9F%E3%81%84%E3%80%81%E4%BB%95%E4%BA%8B%E3%81%AB%E9%9B%86%E4%B8%AD%E3%81%97%E3%81%9F%E3%81%84%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AB",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "PHnk114",
-   "name": "ペットシッター ノリカネ",
-   "prefs": [
-    "栃木県"
-   ],
-   "city": "宇都宮市",
-   "url": "https://www.noripet.net/",
-   "services": "ペットシッターの家でのお預かり（夜も人がいる）",
-   "cat": true,
-   "senior": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1泊 犬3,500円・猫2,500円（2匹目から1匹1,000円引き。繁忙期は割引なし）。朝に預けて次の日の夜のお迎えでも1泊",
-     "src": "https://www.noripet.net/%E6%96%99%E9%87%91/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "6:00〜20:00",
-     "src": "https://www.noripet.net/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "PHnk119",
-   "name": "うさぎ専門店 ラブリーラビット",
-   "prefs": [
-    "栃木県"
-   ],
-   "city": "宇都宮市",
-   "url": "https://loverabi.com/",
-   "services": "うさぎ専門店のラビットホテル",
-   "small": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1泊3,000円（税込）。薬を飲ませるときは1泊500円",
-     "src": "https://loverabi.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "受け入れ条件",
-     "v": "このお店でフードなどを定期的に買っている子だけ。10歳以上のうさぎは相談",
-     "src": "https://loverabi.com/",
      "by": "site",
      "checked": "2026-11-23"
     }
