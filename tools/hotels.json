@@ -38634,6 +38634,49 @@
    ]
   },
   {
+   "id": "PHk216264",
+   "name": "丸エスペット 枚岡店",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "東大阪市",
+   "url": "https://www.petmaruesu.com/shop/57/",
+   "services": "ペットホテル、トリミング、しつけ、送迎",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "4. ワクチン未接種のワンちゃん・ネコちゃんはお断りすることがあります。",
+     "src": "https://www.petmaruesu.com/trimming/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎可能エリア",
+     "src": "https://www.petmaruesu.com/shop/57/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00~19:00",
+     "src": "https://www.petmaruesu.com/shop/57/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1泊2日：Sサイズ（7kgくらいまで。猫・チワワ・トイプードルなど）3,850円、繁忙期は4,950円",
+     "src": "https://www.petmaruesu.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3850
+    }
+   ],
+   "checked": "2026-11-23",
+   "pickup": true
+  },
+  {
    "id": "PH-HT299",
    "name": "株式会社 すずらん動物病院",
    "prefs": [
@@ -54587,6 +54630,51 @@
    "pickup": true
   },
   {
+   "id": "PH-HT027",
+   "name": "tierheim noah",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://tierheim-noah.life/",
+   "city": "札幌市",
+   "services": "ペットホテル",
+   "addr": "北海道札幌市東区北22条東8丁目2-3",
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車スペース3台有",
+     "src": "https://tierheim-noah.life/about",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "◎お支払いは現金、クレジットカード、電子マネーの使用が可能です。",
+     "src": "https://tierheim-noah.life/menu",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "・送迎はペットタクシーをご利用ください。2割引きでご利用できます",
+     "src": "https://tierheim-noah.life/menu",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊（24時間）：小型犬（6kgまで・介護なし）5,000円から（税別。介護の度合いで変わる）",
+     "src": "https://tierheim-noah.life/menu",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 5000,
+     "tax": "抜"
+    }
+   ]
+  },
+  {
    "id": "PHtc770b11",
    "name": "ワールド ワン",
    "prefs": [
@@ -56783,41 +56871,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PHk216264",
-   "name": "丸エスペット 枚岡店",
-   "prefs": [
-    "大阪府"
-   ],
-   "city": "東大阪市",
-   "url": "https://www.petmaruesu.com/shop/57/",
-   "services": "ペットホテル、トリミング、しつけ、送迎",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "4. ワクチン未接種のワンちゃん・ネコちゃんはお断りすることがあります。",
-     "src": "https://www.petmaruesu.com/trimming/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎可能エリア",
-     "src": "https://www.petmaruesu.com/shop/57/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00~19:00",
-     "src": "https://www.petmaruesu.com/shop/57/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23",
-   "pickup": true
   },
   {
    "id": "PHk960c32",
@@ -64334,45 +64387,39 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PH-HT027",
-   "name": "tierheim noah",
+   "id": "PH-HT021",
+   "name": "はる日和",
    "prefs": [
     "北海道"
    ],
-   "url": "https://tierheim-noah.life/",
+   "url": "https://www.harubiyori-dog.com/",
    "city": "札幌市",
    "services": "ペットホテル",
-   "addr": "北海道札幌市東区北22条東8丁目2-3",
+   "addr": "北海道札幌市南区簾舞3条5丁目9-2",
    "pickup": true,
    "checked": "2026-11-23",
    "facts": [
     {
-     "k": "料金",
-     "v": "・1泊 1,000円(税別)",
-     "src": "https://tierheim-noah.life/menu",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車スペース3台有",
-     "src": "https://tierheim-noah.life/about",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "◎お支払いは現金、クレジットカード、電子マネーの使用が可能です。",
-     "src": "https://tierheim-noah.life/menu",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
      "k": "送迎",
-     "v": "・送迎はペットタクシーをご利用ください。2割引きでご利用できます",
-     "src": "https://tierheim-noah.life/menu",
+     "v": "送迎の受付時間 を新設いたしました。",
+     "src": "https://www.harubiyori-dog.com/",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "受付時間 8:00~21:00 (送迎の場合 9:00~20:00)",
+     "src": "https://www.harubiyori-dog.com/%E3%83%89%E3%83%83%E3%82%B0%E3%83%9B%E3%83%86%E3%83%AB-1/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：小型犬（18kg未満）3,500円・中型犬（18〜36kg）4,000円・大型犬（36kg以上）4,500円。8泊以上は割引",
+     "src": "https://www.harubiyori-dog.com/%E3%83%89%E3%83%83%E3%82%B0%E3%83%9B%E3%83%86%E3%83%AB-1/",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3500
     }
    ]
   },
@@ -74956,25 +75003,50 @@
    "checked": "2026-11-23",
    "facts": [
     {
-     "k": "料金",
-     "v": "お散歩料金(1泊につき)/300円～",
-     "src": "http://www.wonder-dog.com/contents/hotel/index.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "一時預かり(1時間)/300円～",
-     "src": "http://www.wonder-dog.com/contents/hotel/index.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
      "k": "用意するもの",
      "v": "ワンちゃんは混合5種以上の予防接種、ネコちゃんは混合3種以上の1年以内の予防接種が必要です。証明書を忘れずにお持ちください。",
      "src": "http://www.wonder-dog.com/contents/hotel/index.html",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：小型犬3,300円・中型犬4,400円・大型犬5,500円・超大型犬6,600円・猫3,850円",
+     "src": "http://www.wonder-dog.com/contents/hotel/index.html",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3300
+    }
+   ]
+  },
+  {
+   "id": "PH-HT008",
+   "name": "ペットショップ アリス",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://petshop-alice.com/",
+   "city": "札幌市",
+   "services": "ペットホテル、トリミング",
+   "addr": "北海道札幌市豊平区西岡1条8丁目8-1DCMホーマック西岡店内",
+   "cat": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00～19:00",
+     "src": "https://petshop-alice.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：犬（小ケージ・5kg以下）2,750円・犬（中ケージ・10kg以下）3,850円・犬（サークル・20kg以下）4,950円・猫3,850円（税込）",
+     "src": "https://petshop-alice.com/price/",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 2750,
+     "tax": "込"
     }
    ]
   },
@@ -92121,35 +92193,6 @@
    ]
   },
   {
-   "id": "PH-HT021",
-   "name": "はる日和",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://www.harubiyori-dog.com/",
-   "city": "札幌市",
-   "services": "ペットホテル",
-   "addr": "北海道札幌市南区簾舞3条5丁目9-2",
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "送迎",
-     "v": "送迎の受付時間 を新設いたしました。",
-     "src": "https://www.harubiyori-dog.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "受付時間 8:00~21:00 (送迎の場合 9:00~20:00)",
-     "src": "https://www.harubiyori-dog.com/%E3%83%89%E3%83%83%E3%82%B0%E3%83%9B%E3%83%86%E3%83%AB-1/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
    "id": "PH-HT023",
    "name": "プール&スパ POCO PERRO",
    "prefs": [
@@ -99190,28 +99233,6 @@
      "k": "用意するもの",
      "v": "混合ワクチン・狂犬病ワクチンの証明書",
      "src": "https://koishippo0613.jimdofree.com/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/%E3%83%9B%E3%83%86%E3%83%AB/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "PH-HT008",
-   "name": "ペットショップ アリス",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://petshop-alice.com/",
-   "city": "札幌市",
-   "services": "ペットホテル、トリミング",
-   "addr": "北海道札幌市豊平区西岡1条8丁目8-1DCMホーマック西岡店内",
-   "cat": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00～19:00",
-     "src": "https://petshop-alice.com/",
      "by": "site",
      "checked": "2026-11-23"
     }
