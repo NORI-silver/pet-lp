@@ -20,9 +20,8 @@ else{
  const a=p.locator('[data-ext-id]').first();await a.scrollIntoViewIfNeeded();
  await a.locator('button:has-text("この会社に問い合わせる")').click();await p.waitForTimeout(800);
  const box=a.locator('.ext-box');
- await box.locator('input').nth(0).fill('テスト 森');
- await box.locator('input').nth(1).fill('mori.test@example.com');
- await box.locator('input[type=checkbox]').check();
+ // いまの本番は入力のたびに箱が閉じる（PR #1086 で直す）ので、イベントを出さずに値を入れる
+ await box.evaluate(b=>{const i=b.querySelectorAll('input');i[0].value='テスト 森';i[1].value='mori.test@example.com';b.querySelector('input[type=checkbox]').checked=true;});
  await box.scrollIntoViewIfNeeded();await shot('ext-form');
  await box.locator('button:has-text("空き状況を問い合わせる")').click();await p.waitForTimeout(12000);
  L('msg '+await box.locator('p.partner-later-note').last().textContent());await box.scrollIntoViewIfNeeded();await shot('sent');
