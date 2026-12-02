@@ -585,14 +585,14 @@ def build_card(card, conf, fit_by_name):
             hm = re.search(r'href="([^"]*)"', x); hf = hm.group(1) if hm else ""
             full = _txt(x).rstrip(" →")
             if hf.startswith("/?") or "#form" in hf:
-                acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="{hf}" aria-label="{html.escape(full)}">ペットタクシーの料金</a>')
+                acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="{hf}" aria-label="{html.escape(full)}">ここまでペットタクシーで行く（料金の目安）</a>')
             else:
                 info_a = (hf, full)  # 「くわしく」の案内リンク。そのほかの箱があるときは箱の中に入れる（Nori 2026-11-29「くわしくにまとめたら」）
         else: acts.append(x)
     if meta and conf["key"] in ("hotel", "rojin", "sougi", "hospital") and meta.get("visit", "public") == "public" and not any("emg-taxi" in x for x in tail):  # 行き先までのタクシー料金（Nori 2026-11-26）
         from urllib.parse import quote as _uq
         _to = meta.get("addr") or ((meta.get("pref") or "") + (meta.get("city") or "") + name)
-        acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="/?to={_uq_compact(_to[:80])}#form" aria-label="{html.escape(name)}のタクシー料金">ペットタクシーの料金</a>')
+        acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="/?to={_uq_compact(_to[:80])}#form" aria-label="{html.escape(name)}のタクシー料金">ここまでペットタクシーで行く（料金の目安）</a>')
     if info_a and more:  # 箱があるときは、くわしいページへのリンクを箱の最後に入れて、ボタンを1つにする
         more = more + [f'<a class="emg-taxi fc-a-info" href="{info_a[0]}" aria-label="{html.escape(info_a[1])}">専用ページを見る →</a>']
     elif info_a:
@@ -665,6 +665,7 @@ CSS = """<style id="fccss">
 .emg-item.fc.fc-ng{opacity:.62}
 .emg-item.fc.fc-hid{display:none}
 .fc-acts{display:flex;flex-wrap:wrap;gap:5px;margin:auto 0 0;padding-top:10px}
+.fc-acts .fc-a-car{order:9;flex-basis:100%}
 .fc-a,.fc-acts .partner-review-open,.fc-acts .fc-phbtn,.fc-acts .fac-act a,.fc-acts .fac-act button{display:inline-flex;align-items:center;gap:3px;font-size:.74rem!important;font-weight:700;line-height:1.2;padding:6px 9px!important;margin:0!important;border:1.5px solid var(--line,#ece6e0)!important;border-radius:999px!important;background:#fff!important;color:var(--ink,#2b2622)!important;text-decoration:none!important;cursor:pointer;list-style:none;min-height:32px;box-sizing:border-box;white-space:nowrap}
 .fc-a::before,.fc-acts .partner-review-open::before,.fc-acts .fc-phbtn::before{content:"";width:15px;height:15px;flex:0 0 15px;background:center/contain no-repeat}
 .fc-acts .fc-phbtn::before{background-image:var(--fc-cam)}.fc-acts .partner-review-open::before{background-image:var(--fc-star)}

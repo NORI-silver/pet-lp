@@ -46,7 +46,7 @@ def _static_taxi(card):
         return card
     q = re.sub(r'[%&#"<>?+\s]', lambda m: "%%%02X" % ord(m.group()), to)
     name = _html.escape(_html.unescape(_ATTR(ot, "data-name")))
-    return card.replace('<div class="fc-acts">', '<div class="fc-acts"><a class="emg-taxi fc-a fc-a-car" href="/?to=' + q + '#form" aria-label="' + name + 'のタクシー料金">ペットタクシーの料金</a>', 1)
+    return card.replace('<div class="fc-acts">', '<div class="fc-acts"><a class="emg-taxi fc-a fc-a-car" href="/?to=' + q + '#form" aria-label="' + name + 'のタクシー料金">ここまでペットタクシーで行く（料金の目安）</a>', 1)
 
 
 def _cards(h):

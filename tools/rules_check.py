@@ -297,7 +297,7 @@ def check_place_js(root):
 
 
 # カードのリンクは、その施設だけの先へ（Nori 2026-11-29「診療内容の詳細をおしたらただの一覧ページに遷移します。これ意味ないよね？」）
-CARD_GENERIC_TAXI = re.compile(r'<a [^>]*href="/#form"[^>]*>(?:🚕 ?)?(?:タクシー料金|ペットタクシーの料金)</a>')
+CARD_GENERIC_TAXI = re.compile(r'<a [^>]*href="/#form"[^>]*>(?:🚕 ?)?(?:タクシー料金|ペットタクシーの料金|ここまでペットタクシーで行く(?:(?:<small>)?（料金の目安）(?:</small>)?)?)</a>')
 
 
 def check_cardlink(root):
