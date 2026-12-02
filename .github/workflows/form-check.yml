@@ -1,0 +1,21 @@
+# 提携していない会社の問い合わせフォームを開いて、画像の確認（CAPTCHA）と必須の欄だけを調べる（送信はしない。2026-12-03 Nori「検証してよ」）
+name: form-check
+on:
+  push:
+    branches: ['claude/form-check']
+    paths: ['tools/formcheck/**', '.github/workflows/form-check.yml']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
+      - run: mkdir -p /tmp/out && node tools/formcheck/check.cjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan form-check-out && git rm -rq --cached . && git clean -fdq
+          cp /tmp/out/res.json . && git add res.json && git commit -qm "フォームの点検" && git push -q -f origin form-check-out
