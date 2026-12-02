@@ -1451,6 +1451,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
   }
   function conditionsChanged(event){
     if (["name","tel","email","notes","agree","website","partnerSort","partnerDist"].indexOf(event.target.id || event.target.name) >= 0) return; // 並び順を変えても、候補は取り直さない
+    if (event.target.closest && event.target.closest(".ext-box")) return; // 提携していない会社への問い合わせの箱に入力しても、候補は取り直さない（箱が閉じてしまう）
     var keep = event.target.closest && event.target.closest("#refine") ? chosenPicks.slice() : null; // くわしい条件を入れても、選んだ会社はそのまま（調べ直したあとも残っていれば選んだまま）
     clearPartners(); if (keep && keep.length) chosenPicks = keep; queuePartners();
     if (!$("partnerNeed").hidden) showNeed(); // 出ている一覧は、入れたらすぐ減らす
