@@ -681,7 +681,7 @@ var EXT_FEE_LINE = 'いまは費用はかかりません。今後費用をいた
 function extAbout_(cat) {
   return [
     ['🔎', '当サイトは、各社が公開している情報をもとに事業者をご紹介しており、このメールも貴社が公開しているご連絡先にお送りしています。'],
-    ['🙆', 'お返事は任意です。お受けできないときやお返事がないときも、貴社にご負担はありません。会員登録やご契約も不要です。'],
+    ['🙆', '掲載もお問い合わせの受け取りも無料です。お返事は任意で、会員登録やご契約も不要です。'],
     ['🔒', '当サイトから、パスワード・口座番号・お支払いをお願いすることはありません。ボタンの先は当サイトのページです。'],
     ['ℹ️', '運営者と掲載の基準\nhttps://pet.shiokonbu.com/about/'],
     ['✉️', 'ご不明な点、掲載の訂正・取り下げのご希望は、このメールにご返信ください。']
@@ -690,14 +690,13 @@ function extAbout_(cat) {
 function extMailText_(cat, t, id, fv, due) {
   var b = extBrand_(cat), m = EXT_ASK[cat], rows = extRows_(cat, fv, false), more = [m.when, m.fee].filter(Boolean).map(function (x) { return x.replace(/（.*?）/g, ''); }).join('と');
   return t.name + ' ご担当者さま\n\n' +
-    '突然のご連絡、失礼いたします。\n「' + b + '」というサイトを運営している者です。当サイトは、飼い主さまがお近くの' + m.word + 'をさがして、無料で問い合わせられるサイトです。\n' +
+    '突然のご連絡、失礼いたします。\n「' + b + '」というサイトを運営している者です。当サイトは、全国の' + m.word + 'の事業者をまとめてご紹介するサイトで、飼い主さまはここからお近くの事業者をさがし、無料で問い合わせができます。\n' +
     '当サイトで貴社を見つけた飼い主さまから、次のお問い合わせがありました。お受けいただけるかを、下のボタンでお知らせいただけますと幸いです。\n\n' +
     '■ お問い合わせの内容（受付番号 ' + id + '）\n' + rows.map(function (x) { return '・' + x[1] + '：' + x[2]; }).join('\n') + '\n\n' +
     '■ お返事（ボタンを押すだけです。目安：' + extFmt_(due) + 'ごろまで）\n▼ お受けできる' + (more ? '（わかれば' + more + 'も入れられます）' : '') + '\n' + xUrl_('xans', id, '&v=yes') + '\n▼ 今回はお受けできない\n' + xUrl_('xans', id, '&v=no') + '\n' +
     '開いたページの「送る」でお返事が届きます。\n\n' +
     '■ このあとの流れ\n飼い主さまが貴社を選んだときだけ、お名前' + (cat === 'taxi' ? '・くわしい住所' : '') + '・ご連絡先（メールなど）をお知らせします。そのあとのご案内とお支払いは、飼い主さまと貴社のあいだでお願いいたします。\n\n' +
     '■ このメールについて\n' + extAbout_(cat).map(function (x) { return '・' + x[1]; }).join('\n') + '\n\n' +
-    '■ 費用\n' + EXT_FEE_LINE + '\n\n' +
     '■ 今後のお問い合わせ\n▼ 今後も受け取る\n' + xOptUrl_(cat, t.fid, 'keep') + '\n▼ 今後は受け取らない（以後お送りしません）\n' + xOptUrl_(cat, t.fid, 'stop') + '\n\n' +
     '――――――――――\n' + b + '\nhttps://pet.shiokonbu.com/\n' + CONFIG.FROM_EMAIL;
 }
@@ -705,12 +704,12 @@ function extMailHtml_(cat, t, id, fv, due) {
   var b = extBrand_(cat), m = EXT_ASK[cat], rows = extRows_(cat, fv, false);
   return mailPage_(
     mailHead_('飼い主さまからのお問い合わせです', esc_(t.name) + ' さまに<br>' + esc_(m.word) + 'のお問い合わせです', MAIL_C.blue) +
-    mailNotes_([['👋', '突然のご連絡、失礼いたします。「' + b + '」（pet.shiokonbu.com）を運営している者です。当サイトは、飼い主さまがお近くの' + m.word + 'をさがして、無料で問い合わせられるサイトです。当サイトで貴社を見つけた飼い主さまから、次のお問い合わせがありました。']]) +
+    mailNotes_([['👋', '突然のご連絡、失礼いたします。「' + b + '」（pet.shiokonbu.com）を運営している者です。当サイトは、全国の' + m.word + 'の事業者をまとめてご紹介するサイトで、飼い主さまはここからお近くの事業者をさがし、無料で問い合わせができます。当サイトで貴社を見つけた飼い主さまから、次のお問い合わせがありました。']]) +
     mailCard_(rows) +
     mailButton_('お受けできる', xUrl_('xans', id, '&v=yes'), 'お返事の目安：' + extFmt_(due) + 'ごろまで（開いたページで「送る」を押すと届きます）') +
     mailButtons2_([['今回はお受けできない', xUrl_('xans', id, '&v=no')]]) +
     mailSteps_(['貴社が\n「お受けできる」', '飼い主さまが\n貴社を選ぶ', 'お名前と\nご連絡先をお届け']) +
-    mailNotes_(extAbout_(cat).concat([['💴', EXT_FEE_LINE]])) +
+    mailNotes_(extAbout_(cat)) +
     mailButtons2_([['今後も受け取る', xOptUrl_(cat, t.fid, 'keep')], ['今後は受け取らない', xOptUrl_(cat, t.fid, 'stop')]]) +
     mailFine_(['受付番号：' + id, '飼い主さまが貴社を選んだときだけ、お名前' + (cat === 'taxi' ? '・くわしい住所（いまは町名まで）' : '') + '・ご連絡先（メールなど）をお知らせします。そのあとのご案内とお支払いは、飼い主さまと貴社のあいだでお願いいたします。', '「今後は受け取らない」を押すと、このあと当サイトからはお送りしません。']));
 }
