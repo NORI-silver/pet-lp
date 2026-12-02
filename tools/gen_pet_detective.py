@@ -42,6 +42,7 @@ def exists_uri(url):
 def page(ctx):
     e, site = ctx["e"], ctx["SITE"]
     rows = []
+    items = []
     n_ops = n_nat = n_cat = n_price = 0
     _day = [pl["yen"] for raw in M.PRIV.get("detectives", []) for pl in raw.get("plans", []) if pl.get("yen") and "1日" in (pl.get("name") or "") and "3日" not in (pl.get("name") or "")]
     _three = [pl["yen"] for raw in M.PRIV.get("detectives", []) for pl in raw.get("plans", []) if pl.get("yen") and "3日" in (pl.get("name") or "")]
@@ -90,6 +91,7 @@ def page(ctx):
                     +line("さがし方",d["methods"],"cam")
                     +line("キャンセル料",cancel,"repeat")
                     + '</dl>'+more+f'<a class="pd-official" href="{e(raw["url"])}" rel="noopener">公式サイトを開く</a></article>')
+        items.append((d["name"], raw["url"]))
         n_ops += 1
         if "z" in d["flags"].split(): n_nat += 1
         if "ct" in d["flags"].split(): n_cat += 1
@@ -139,7 +141,9 @@ def page(ctx):
         {"@type": "ListItem", "position": 1, "name": "ペットのくらし窓口", "item": site + "/"},
         {"@type": "ListItem", "position": 2, "name": "ペット探偵を探す", "item": url}]},
       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_ld]}],
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_ld]},
+      {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "item": {"@type": "Organization", "name": nm, "url": u}} for i, (nm, u) in enumerate(items)]}],
       ensure_ascii=False, indent=1) + "\n</script>"
     return ctx["head"](title,desc,url,ld).replace("</head>",CSS+"</head>",1)+F.sprite_for(s)+s+ctx["foot_noband"]()
 
