@@ -9332,6 +9332,45 @@
    ]
   },
   {
+   "id": "PH-HT165",
+   "name": "向山動物病院",
+   "prefs": [
+    "宮城県"
+   ],
+   "url": "https://mukaiyama-ah.com/",
+   "city": "仙台市",
+   "services": "ペットホテル、動物病院",
+   "addr": "宮城県仙台市太白区八木山香澄町3-21",
+   "cat": true,
+   "vet": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "院内感染を防止するために、1年以内の混合ワクチン接種証明書が必要です。",
+     "src": "https://mukaiyama-ah.com/hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "定休:水曜日。",
+     "src": "https://mukaiyama-ah.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1泊（翌日の午前中まで）：犬・猫3,300円から（税込。犬は体重で変わる。繁忙期は550円の加算）",
+     "src": "https://mukaiyama-ah.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3300,
+     "tax": "込"
+    }
+   ]
+  },
+  {
    "id": "PHc607846",
    "name": "ペットシッター リトル・サマー",
    "prefs": [
@@ -21982,36 +22021,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PH-HT165",
-   "name": "向山動物病院",
-   "prefs": [
-    "宮城県"
-   ],
-   "url": "https://mukaiyama-ah.com/",
-   "city": "仙台市",
-   "services": "ペットホテル、動物病院",
-   "addr": "宮城県仙台市太白区八木山香澄町3-21",
-   "cat": true,
-   "vet": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "院内感染を防止するために、1年以内の混合ワクチン接種証明書が必要です。",
-     "src": "https://mukaiyama-ah.com/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "定休:水曜日。",
-     "src": "https://mukaiyama-ah.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
    "id": "PHk27c333",
    "name": "ペットファミリーダイナ鈴鹿店",
    "prefs": [
@@ -28200,6 +28209,38 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH-HT192",
+   "name": "仙台ライフ動物病院",
+   "prefs": [
+    "宮城県"
+   ],
+   "url": "https://sendai-life-ah.com/",
+   "city": "仙台市",
+   "services": "ペットホテル、動物病院",
+   "addr": "宮城県仙台市宮城野区宮千代二丁目2‐19",
+   "cat": true,
+   "vet": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "※病院専用駐車場 5 台以上完備",
+     "src": "https://sendai-life-ah.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊2日：猫・犬（5〜10kg）5,500円・犬（10〜20kg）6,600円・犬（20kg以上）7,700円（税込）。繁忙期は1泊2,200円の追加",
+     "src": "https://sendai-life-ah.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 5500,
+     "tax": "込"
+    }
+   ]
+  },
+  {
    "id": "PHtf8d607d",
    "name": "Little Sky",
    "prefs": [
@@ -33825,36 +33866,6 @@
    ]
   },
   {
-   "id": "PH-HT192",
-   "name": "仙台ライフ動物病院",
-   "prefs": [
-    "宮城県"
-   ],
-   "url": "https://sendai-life-ah.com/",
-   "city": "仙台市",
-   "services": "ペットホテル、動物病院",
-   "addr": "宮城県仙台市宮城野区宮千代二丁目2‐19",
-   "cat": true,
-   "vet": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "※繁忙期（ゴールデンウィーク、お盆、年末年始など）は1泊2,200円の追加料金がかかります。",
-     "src": "https://sendai-life-ah.com/pet-hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "※病院専用駐車場 5 台以上完備",
-     "src": "https://sendai-life-ah.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
    "id": "PHcf630b4",
    "name": "羽島警察犬愛犬大野訓練所",
    "prefs": [
@@ -38563,6 +38574,64 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PH-HT171",
+   "name": "Good Dog",
+   "prefs": [
+    "宮城県"
+   ],
+   "url": "https://www.gooddoghoikuensalon.com/",
+   "city": "仙台市",
+   "services": "ペットホテル、トリミング、一時預かり",
+   "addr": "宮城県仙台市青葉区春日町8-7プルミエールハイツ102",
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "送迎",
+     "v": "また、お忙しい飼い主様でもプロのケアをより身近にご利用いただけるよう便利な送迎サービスを行っております。",
+     "src": "https://www.gooddoghoikuensalon.com/dog-trimming",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：平日 7:30〜19:00 / 土日祝日 9:00〜19:00",
+     "src": "https://www.gooddoghoikuensalon.com/%E5%BA%97%E8%88%97%E6%83%85%E5%A0%B1",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "定休日",
+     "v": "年中無休",
+     "src": "https://www.gooddoghoikuensalon.com/%E5%BA%97%E8%88%97%E6%83%85%E5%A0%B1",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "駐車場",
+     "v": "あり(店舗前に2台分ございます)",
+     "src": "https://www.gooddoghoikuensalon.com/%E5%BA%97%E8%88%97%E6%83%85%E5%A0%B1",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "様子の報告",
+     "v": "【大好評】LINEで動画報告",
+     "src": "https://www.gooddoghoikuensalon.com/hotel-shortstay-dog",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：小型犬3,300円・中型犬3,850円・大型犬4,400円（ケージ・お部屋代こみ）",
+     "src": "https://www.gooddoghoikuensalon.com/hotel-shortstay-dog",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3300
+    }
+   ]
   },
   {
    "id": "PH-HT299",
@@ -46022,6 +46091,60 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PH-HT303",
+   "name": "ワンダーランド",
+   "prefs": [
+    "宮城県"
+   ],
+   "url": "https://www.wanderland-sendai.com/",
+   "city": "仙台市",
+   "services": "ペットホテル、トリミング、一時預かり、動物病院",
+   "addr": "宮城県仙台市若林区南材木町85",
+   "large": true,
+   "large_basis": "文",
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間は７時～１９時までとなっております。その時間帯でお預入れ＆お迎えをお願い致します。",
+     "src": "https://www.wanderland-sendai.com/new_customer/index.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車スペースが無い場合等には、停車場所までお連れ頂く場合もございますので予めご了承下さい。",
+     "src": "https://www.wanderland-sendai.com/new_customer/index.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎サービス",
+     "src": "https://www.wanderland-sendai.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "早朝7時から年中無休営業。24時間オーナー家族常駐 の安心なペットホテルです。（ごく稀に事情により夜間に不在になる場合があります。その際は見守りカメラで対応いたします。）",
+     "src": "https://www.wanderland-sendai.com/hotel/index.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：小型犬1頭4,000円・中型犬4,800円・大型犬7,200円（税別。大きさは犬種で分ける）",
+     "src": "https://www.wanderland-sendai.com/hotel/index.html",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 4000,
+     "tax": "抜"
+    }
+   ]
   },
   {
    "id": "PHt4796e8f",
@@ -54805,58 +54928,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PH-HT303",
-   "name": "ワンダーランド",
-   "prefs": [
-    "宮城県"
-   ],
-   "url": "https://www.wanderland-sendai.com/",
-   "city": "仙台市",
-   "services": "ペットホテル、トリミング、一時預かり、動物病院",
-   "addr": "宮城県仙台市若林区南材木町85",
-   "large": true,
-   "large_basis": "文",
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "＊日中お預かりのみの場合、お散歩代行は1回550円別途頂戴致しております。",
-     "src": "https://www.wanderland-sendai.com/hotel/index.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間は７時～１９時までとなっております。その時間帯でお預入れ＆お迎えをお願い致します。",
-     "src": "https://www.wanderland-sendai.com/new_customer/index.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車スペースが無い場合等には、停車場所までお連れ頂く場合もございますので予めご了承下さい。",
-     "src": "https://www.wanderland-sendai.com/new_customer/index.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎サービス",
-     "src": "https://www.wanderland-sendai.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "早朝7時から年中無休営業。24時間オーナー家族常駐 の安心なペットホテルです。（ごく稀に事情により夜間に不在になる場合があります。その際は見守りカメラで対応いたします。）",
-     "src": "https://www.wanderland-sendai.com/hotel/index.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
    "id": "PH-ST0875",
    "name": "ドック・サロン・イース",
    "prefs": [
@@ -62621,56 +62692,6 @@
      "k": "様子の報告",
      "v": "室内ドッグランが使用できます。更にLINE でお写真をお送り致します。",
      "src": "http://kinmokusei.info/pethotel.php",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
-   "id": "PH-HT171",
-   "name": "Good Dog",
-   "prefs": [
-    "宮城県"
-   ],
-   "url": "https://www.gooddoghoikuensalon.com/",
-   "city": "仙台市",
-   "services": "ペットホテル、トリミング、一時預かり",
-   "addr": "宮城県仙台市青葉区春日町8-7プルミエールハイツ102",
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "送迎",
-     "v": "また、お忙しい飼い主様でもプロのケアをより身近にご利用いただけるよう便利な送迎サービスを行っております。",
-     "src": "https://www.gooddoghoikuensalon.com/dog-trimming",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：平日 7:30〜19:00 / 土日祝日 9:00〜19:00",
-     "src": "https://www.gooddoghoikuensalon.com/%E5%BA%97%E8%88%97%E6%83%85%E5%A0%B1",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "定休日",
-     "v": "年中無休",
-     "src": "https://www.gooddoghoikuensalon.com/%E5%BA%97%E8%88%97%E6%83%85%E5%A0%B1",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "駐車場",
-     "v": "あり(店舗前に2台分ございます)",
-     "src": "https://www.gooddoghoikuensalon.com/%E5%BA%97%E8%88%97%E6%83%85%E5%A0%B1",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "様子の報告",
-     "v": "【大好評】LINEで動画報告",
-     "src": "https://www.gooddoghoikuensalon.com/hotel-shortstay-dog",
      "by": "site",
      "checked": "2026-11-30"
     }
@@ -74891,6 +74912,37 @@
    ]
   },
   {
+   "id": "PH-HT178",
+   "name": "たろう動物病院",
+   "prefs": [
+    "宮城県"
+   ],
+   "url": "https://www.tarou-animal.com/",
+   "city": "仙台市",
+   "services": "ペットホテル、トリミング、動物病院",
+   "addr": "宮城県仙台市宮城野区高砂一丁目19-11",
+   "cat": true,
+   "vet": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車場完備、電車でお越しの場合： 仙石線「陸前高砂駅」下車徒歩5分",
+     "src": "https://www.tarou-animal.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊2日：犬（4.9kgまで）2,860円・犬（5〜14.9kg）3,300円から（体重で変わる）",
+     "src": "https://www.tarou-animal.com/pethotel.html",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 2860
+    }
+   ]
+  },
+  {
    "id": "PH-HT005",
    "name": "ペットショップワンダードック",
    "prefs": [
@@ -84784,36 +84836,6 @@
      "k": "営業・受付時間",
      "v": "営業時間（9:00～18:00）外のチェックイン・チェックアウトは30分ごとに＋1,100円かかります。",
      "src": "https://littlepaws.maroharu.com/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "PH-HT178",
-   "name": "たろう動物病院",
-   "prefs": [
-    "宮城県"
-   ],
-   "url": "https://www.tarou-animal.com/",
-   "city": "仙台市",
-   "services": "ペットホテル、トリミング、動物病院",
-   "addr": "宮城県仙台市宮城野区高砂一丁目19-11",
-   "cat": true,
-   "vet": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ペットホテル同時利用で500円割引！ お誕生日の月は500円割引！",
-     "src": "https://www.tarou-animal.com/trimming.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場完備、電車でお越しの場合： 仙石線「陸前高砂駅」下車徒歩5分",
-     "src": "https://www.tarou-animal.com/",
      "by": "site",
      "checked": "2026-11-23"
     }
