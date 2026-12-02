@@ -1,6 +1,6 @@
 {
  "_説明": "このサイトから問い合わせを届けられる、提携していない会社・施設のID（メールは入れない。pet-db の tools/ext_sendlist.py が作る）。on が false のあいだ、ボタンは運営者の端末（?staff=1）にだけ出る。Nori さんが会社あてのメールの全文を見て「送って」と言ったら true にする",
- "on": false,
+ "on": true,
  "ids": {
   "detective": [
    "PD104094",
