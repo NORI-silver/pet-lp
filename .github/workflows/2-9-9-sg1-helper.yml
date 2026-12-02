@@ -1,0 +1,81 @@
+# 一時の補助。火葬場・霊園（検索に出していない薄いページ）に、公式サイトで確かめた事実を足す。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-sg1']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/*1-sougi_facilities.json /tmp/sg_new.json
+          git fetch origin main
+          git reset -q --hard origin/main
+          git log -1 --format='base %H'
+          cp tools/thin_auto.json /tmp/thin_before.json
+          [ "$(md5sum < tools/sougi_facilities.json | cut -d" " -f1)" = "143c1702432947a6d3782639ca6b3e54" ] || { echo "BASE_SOUGI_MOVED (aborting)"; exit 1; }
+          python3 - <<'PY'
+          import json
+          a=json.load(open('tools/sougi_facilities.json',encoding='utf8'))['facilities']; b=json.load(open('/tmp/sg_new.json',encoding='utf8'))['facilities']
+          print('FAC base',len(a),'new',len(b))
+          oa={x['id']:x for x in a}; ob={x['id']:x for x in b}
+          print('IDS_EQUAL',set(oa)==set(ob))
+          ch=[i for i in oa if oa[i]!=ob[i]]
+          print('CHANGED_FAC',len(ch))
+          bad=[i for i in ch if i!='S5222d0' and any(k!='more' and oa[i].get(k)!=ob[i].get(k) for k in set(oa[i])|set(ob[i])) or ob[i]['more'][:len(oa[i].get('more',[]))]!=oa[i].get('more',[])]
+          print('NON_APPEND_CHANGES',bad)
+          print('S5222d0_ROW',[m for m in ob['S5222d0']['more'] if m['k']=='受付'])
+          print('ADDED_ROWS',sum(len(ob[i]['more'])-len(oa[i].get('more',[])) for i in ch))
+          PY
+          cp /tmp/sg_new.json tools/sougi_facilities.json
+          git diff --stat | tail -2
+      - name: 作り直し2回
+        run: |
+          for i in 1 2; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git status --porcelain | awk '{print $2}' | sort > /tmp/ch$i.txt; git diff HEAD | md5sum > /tmp/dm$i.txt; echo "pass $i changed: $(wc -l < /tmp/ch$i.txt) diffmd5 $(cat /tmp/dm$i.txt)"; done; echo "changed-set 2v1: $(diff /tmp/ch1.txt /tmp/ch2.txt | wc -l)  diff-md5 same: $(cmp -s /tmp/dm1.txt /tmp/dm2.txt && echo yes || echo no)"
+          python3 - <<'PY'
+          import json
+          b=json.load(open('/tmp/thin_before.json',encoding='utf8'))['pages']; a=json.load(open('tools/thin_auto.json',encoding='utf8'))['pages']
+          print('THIN before',len(b),'after',len(a))
+          print('NOW_INDEXABLE',sorted(k for k in b if k not in a))
+          print('NEWLY_THIN',sorted(k for k in a if k not in b))
+          print('STILL_THIN_CHANGED',[(k,b[k],a[k]) for k in a if k in b and a[k]!=b[k]])
+          PY
+          git status --porcelain | awk '{print $2}' | head -40
+          git diff --stat | tail -1
+          node -e "const z=require('zlib'),fs=require('fs'),p=require('path');const mx={};function w(d,t){for(const f of fs.readdirSync(d,{withFileTypes:true})){const q=p.join(d,f.name);if(f.isDirectory())w(q,t);else if(f.name==='index.html'){const g=z.gzipSync(fs.readFileSync(q,'utf8'),{level:9}).length;if(!mx[t]||g>mx[t][0])mx[t]=[g,q]}}}['hospital','rojin-home','sougi','dogrun','trimming','pet-hotel','pet-sitter','dog-trainer'].forEach(t=>{if(fs.existsSync(t))w(t,t)});console.log('NODEGZ '+JSON.stringify(mx))"
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          grep "^NG" /tmp/gate_rules.log | head -8 | cut -c1-300 | sed "s/^/RULESNG /" || true
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0; : > /tmp/failed.txt
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "$f" >> /tmp/failed.txt; echo "TEST FAIL exit=$rc $f :: $(grep -E 'bytes gzipped|Error|FAIL' /tmp/one.log | head -3 | tr '\n' ' ')"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          echo "PUSH_OK=1" >> $GITHUB_ENV
+      - name: コミット
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --porcelain | awk '{print $2}' | grep -v -E '^(.github/)' > /tmp/commitset.txt; echo COMMITSET; wc -l < /tmp/commitset.txt
+          xargs git add < /tmp/commitset.txt
+          git rm -q --cached -f .github/workflows/*seo-helper.yml 2>/dev/null || true
+          git commit -qm "[B] SEO：火葬場・霊園16施設に、公式サイトで確かめた事実を足す"
+          git push -f origin HEAD:refs/heads/NORI-silver-sg1-out
