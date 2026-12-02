@@ -593,7 +593,7 @@ function facPartnerByName_(fid) {
    メールの送信枠（MailApp の1日の残り）が尽きたときだけ待たせ、翌日に送る。連絡しない相手（EXT_NEVER）には送らない・
    返事のない会社には EXT_NOREPLY_MAX 回まで（それより多くは送らない）。
    EXT_LIVE が false のあいだは、会社あてのメールは全部運営者に届く（本物の会社には送らない。Nori さんが全文を見て「送って」と言ったら true にする）。 */
-var EXT_LIVE = false;
+var EXT_LIVE = true;  // Nori 2026-12-02 決定カード「送って（申し込み時）」
 var EXT_DAILY = 0;           // 1日に会社へ送る数の上限（0＝上限なし。Nori 2026-12-02「時間や上限はなくていい」）
 var EXT_NOREPLY_MAX = 2;     // 一度も返事のない会社に、続けて送るのはここまで（「今後も受け取る」を押した会社は除く）
 var EXT_HOURS = null;        // 送る時間（null＝いつでもすぐ送る。前は [9, 18]）
