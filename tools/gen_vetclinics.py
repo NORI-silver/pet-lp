@@ -46,9 +46,21 @@ def animals_txt(s):
     return "・".join(ANIMAL_WORD.get(a, a) for a in s.split("・") if a) if s else ""
 
 
+_TM = re.compile(r"(午前|午後)?\s*(\d{1,2}):(\d{2})\s*[〜～~]\s*(翌|午前|午後)?\s*(\d{1,2}):(\d{2})")
+
+
 def end_min(h):
-    """診療時間の文字から、いちばん遅い終わりの時刻（分）。"""
-    ts = [int(a) * 60 + int(b) for a, b in re.findall(r"〜(\d{1,2}):(\d{2})", h.split("（")[0])]
+    """診療時間の文字から、いちばん遅い終わりの時刻（分）。「午後4:00〜7:00」「【午後】4:00～7:00」の 7:00 は 19:00 と読む（2026-12-02 直し：前は 7:00 と読み、19時以降の病院を0院としていた）。"""
+    h = (h or "").split("（")[0].split("(")[0]
+    ts = []
+    for m in _TM.finditer(h):
+        a, b = int(m.group(2)), int(m.group(5))
+        pm = m.group(1) == "午後" or "午後" in h[max(0, m.start() - 4):m.start()]
+        if m.group(4) == "翌":
+            b += 24
+        elif b < 12 and (m.group(4) == "午後" or (m.group(4) is None and (pm or b < a or a < 8))):
+            b += 12
+        ts.append(b * 60 + int(m.group(6)))
     return max(ts) if ts else None
 
 
@@ -88,26 +100,37 @@ def card(e, c, srcname):
             f'<a class="emg-taxi" href="/?to={quote(c["addr"])}#form">この病院までのペットタクシーの料金をくらべる →</a>' + _GR.box(e, c.get("id")) + '</div>')  # 口コミ（tools/gmap_reviews.py）
 
 
-def _facts(cs):
-    n = len(cs)
-    late = [c for c in cs if (end_min(c["hours"]) or 0) >= 19 * 60]
-    latest = max((end_min(c["hours"]) or 0) for c in cs)
-    small = [c for c in cs if any(a in c["animals"] for a in SMALL) or "小動物" in c["animals"]]
-    bird = [c for c in cs if "トリ" in c["animals"] or "鳥" in c["animals"]]
-    visit = [c for c in cs if "往診あり" in c["services"]]
-    night = [c for c in cs if "夜間対応あり" in c["services"]]
-    park = [c for c in cs if re.search(r"駐車場\d+台", c["services"])]
-    hotel = [c for c in cs if "ホテル" in c["services"]]
-    trim = [c for c in cs if "トリミング" in c["services"]]
-    sun = [c for c in cs if _closed_on(c, "日")]
-    return dict(n=n, late=late, latest=latest, small=small, bird=bird, park=park, hotel=hotel, trim=trim, sun=sun, visit=visit, night=night)
-
-
 def _closed_on(c, d):
     if d == "祝":
         return "祝" in c["closed"]
     w = d + "曜"
-    return w in c["closed"] or bool(re.search(rf"(^|[・、]){d}($|[・、])", c["closed"]))
+    cl = re.sub(rf"{w}(日)?(の)?午後", "", c["closed"])  # 「日曜午後」だけの休みは数えない
+    return w in cl or bool(re.search(rf"(^|[・、]){d}($|[・、])", cl))
+
+
+def _sun_open(c):
+    """日曜も診療している（診療時間に日曜の時間が書いてある、または休診日を書いていて日曜が入っていない）。"""
+    if re.search(r"(日曜|日祝|[（(、・]日)[^休）)]{0,8}\d{1,2}:\d{2}", c["hours"]):
+        return True
+    return bool(c["closed"]) and bool(c["hours"]) and not _closed_on(c, "日")
+
+
+def _small(c):
+    return any(a in c["animals"] for a in SMALL) or "小動物" in c["animals"]
+
+
+def _facts(cs):
+    late = sorted([c for c in cs if (end_min(c["hours"]) or 0) >= 19 * 60], key=lambda c: -end_min(c["hours"]))
+    return dict(
+        n=len(cs), late=late,
+        small=[c for c in cs if _small(c)],
+        bird=[c for c in cs if "トリ" in c["animals"] or "鳥" in c["animals"]],
+        park=[c for c in cs if re.search(r"駐車場\d+台", c["services"])],
+        hotel=[c for c in cs if "ホテル" in c["services"]],
+        trim=[c for c in cs if "トリミング" in c["services"]],
+        sun=[c for c in cs if _sun_open(c)],
+        visit=[c for c in cs if "往診あり" in c["services"]],
+        night=[c for c in cs if "夜間対応あり" in c["services"]])
 
 
 def _week_bars(cs):
@@ -115,30 +138,65 @@ def _week_bars(cs):
     days = ["月", "火", "水", "木", "金", "土", "日", "祝"]
     cnt = [(d + ("日" if d == "祝" else "曜日"), sum(1 for c in cs if _closed_on(c, d))) for d in days]
     rows = [(lab, k, f"{k}院") for lab, k in cnt]
-    if sum(k for _, k, _ in rows) == 0: return ""
+    if sum(k for _, k, _ in rows) < 3: return ""
     return _V.bars(dict(title="休診日の曜日ごとの病院の数", rows=rows, max=len(cs),
                         note="休診日を書いている病院の数です。午後だけ休みの日は数えていません。休みの日は変わることがあるので、行く前に公式サイトで確かめてください。"))
 
 
-def _answer(e, place, cs, srcname):
-    import visual as _V
+def _names(lst, many, extra=None, k=5):
+    """病院の名前を最大 k 院。県のページでは市区町村をそえる。"""
+    out = []
+    for c in lst[:k]:
+        tail = [x for x in ((c["city"] if many else ""), (extra(c) if extra else "")) if x]
+        out.append(c["name"] + (f"（{'・'.join(tail)}）" if tail else ""))
+    return "・".join(out) + ("など" if len(lst) > k else "")
+
+
+def _hm(m):
+    return f"{m // 60}:{m % 60:02d}" if m < 1440 else f"翌{(m - 1440) // 60}:{m % 60:02d}"
+
+
+def _qa(place, cs, srcname, many, pf=None):
+    """よくある質問（見えている答えと構造化データの両方に使う）。名前で答え、当てはまる病院がない問いは出さない（2026-12-02）。"""
     f = _facts(cs)
-    hh, mm = divmod(f["latest"], 60)
-    kv = [(f"{place}の動物病院は？", (f"{srcname}で診療時間などが分かる{f['n']}院を載せています。" if _site(srcname) else f"{srcname}に載っていて、診療時間などが分かる{f['n']}院を載せています。") + "順番は町の名前の順で、おすすめ順ではありません。"),
-          ("夕方は何時まで？", f"{f['n']}院のうち{len(f['late'])}院が19時かそれより遅くまで診ています（いちばん遅いのは{hh}時{mm:02d}分まで）。夜中は<a href=\"/hospital/night/\">夜間・救急の動物病院</a>へ。"),
-          ("うさぎ・小鳥も診てもらえる？", f"うさぎ・ハムスター・モルモット・フェレットなどの小動物を診ると書いているのは{len(f['small'])}院、鳥は{len(f['bird'])}院です。")]
-    if f["park"]:
-        kv.append(("車で行ける？", f"駐車場の台数を書いている病院は{len(f['park'])}院です。台数は病院ごとのカードに書いています。"))
+    kv = [(f"{place}の動物病院の一覧は？", f"{srcname}{'に書いてある' if _site(srcname) else 'に載っている'}病院を、診療時間・休診日・診てもらえる動物と一緒に、町の名前の順に並べています（おすすめ順ではありません）。")]
+    if f["late"]:
+        kv.append((f"{place}で夜7時以降も診てもらえる動物病院は？", _names(f["late"], many, lambda c: _hm(end_min(c["hours"])) + "まで") + "が、19時かそれより遅くまで診ると書いています。"))
+    ng = _EMG.get(pf or place) or []
+    if ng:
+        lst = "・".join(f'{h["name"]}（{"・".join(x for x in (h.get("city"), h.get("hours")) if x)}）' for h in ng[:5])
+        kv.append((f"{place}で夜中に具合が悪くなったら？", f"{pf or place}の夜間・救急の動物病院は、{lst}{'など' if len(ng) > 5 else ''}です。行く前に電話で、いま受け入れられるかを確かめてください。"))
+    if f["sun"]:
+        kv.append((f"{place}で日曜日も診てもらえる動物病院は？", _names(f["sun"], many) + "が、日曜日も診療していると書いています（午前だけの病院もあります）。"))
+    if f["small"]:
+        kv.append((f"{place}でうさぎ・ハムスターなどを診てもらえる動物病院は？", _names(f["small"], many) + "が、うさぎ・ハムスター・モルモット・フェレットなどの小動物も診ると書いています。"))
+    if f["bird"]:
+        kv.append((f"{place}で小鳥を診てもらえる動物病院は？", _names(f["bird"], many) + "が、鳥も診ると書いています。"))
     if f["visit"]:
-        kv.append(("家に来てもらえる（往診）？", f"往診ありと書いている病院は{len(f['visit'])}院です。条件（予約・当院の患者だけなど）は病院ごとのカードに書いています。"))
+        kv.append((f"{place}で家に来てくれる（往診の）動物病院は？", _names(f["visit"], many) + "が、往診ありと書いています。予約が要る・通っている患者だけなどの条件は、病院ごとのカードで確かめてください。"))
     if f["night"]:
-        kv.append(("診療時間のあとも診てもらえる？", f"夜間の対応ありと書いている病院は{len(f['night'])}院です。「再診の方のみ」「当院の患者のみ」などの条件がある病院もあるので、カードで確かめてください。"))
-    li = "".join(f'<li><b class="k">{e(q)}</b>{a if "<a " in a else e(a)}</li>' for q, a in kv)
-    tiles = [(f"{f['n']}院", "載せている動物病院"), (f"{len(f['late'])}院", "19時以降も診ている"),
-             (f"{len(f['small'])}院", "うさぎなど小動物も診る"),
-             ((f"{len(f['park'])}院", "駐車場の台数を書いている") if f["park"] else (f"{len(f['visit'])}院", "往診ありと書いている"))]
-    return (f'<div class="art pp-ans"><div class="answer"><h2 id="answer">{e(place)}の動物病院のポイント</h2><ul class="kv">{li}</ul></div>{_V.stats(tiles)}{_week_bars(cs)}'
-            + (f'<p>ペットホテルをしている病院は{len(f["hotel"])}院、トリミングは{len(f["trim"])}院、日曜日がお休みの病院は{len(f["sun"])}院です。</p></div>' if f["hotel"] or f["trim"] else f'<p>日曜日がお休みの病院は{len(f["sun"])}院です。</p></div>'))
+        kv.append(("診療時間のあとも診てもらえる？", _names(f["night"], many) + "が、夜間の対応ありと書いています。「再診の方のみ」などの条件がある病院もあります。"))
+    if f["park"]:
+        kv.append(("車で行ける病院は？", _names(f["park"], many, parking) + "が、駐車場の台数を書いています。"))
+    if f["hotel"] or f["trim"]:
+        both = [c for c in cs if c in f["hotel"] or c in f["trim"]]
+        kv.append(("ペットホテルやトリミングもしている病院は？", _names(both, many, lambda c: "・".join(x for x, ok in (("ホテル", c in f["hotel"]), ("トリミング", c in f["trim"])) if ok)) + "です。"))
+    return kv
+
+
+_EMG = json.load(open(os.path.join(_D, "emergency.json"), encoding="utf-8"))["hospitals"]
+
+
+def _faq_ld(kv):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in kv]}
+
+
+def _answer(e, place, cs, srcname, many=False, pf=None, ps=None):
+    kv = _qa(place, cs, srcname, many, pf)
+    nl = f'/hospital/night/{ps}/' if ps else '/hospital/night/'
+    li = "".join(f'<li><b class="k">{e(q)}</b>{e(a)}' + (f' <a href="{nl}">夜間・救急の動物病院の一覧</a>' if "夜中に具合" in q else "") + '</li>' for q, a in kv)
+    return (f'<div class="art pp-ans"><div class="answer"><h2 id="answer">{e(place)}の動物病院のよくある質問</h2><ul class="kv">{li}</ul></div>{_week_bars(cs)}</div>')
 
 
 def _taxi_box(e, pf, pslug):
@@ -152,13 +210,14 @@ def _sort(cs):
     return sorted(cs, key=lambda c: (re.sub(r"^.*?[区市町村]", "", c["addr"]), c["name"]))
 
 
-def _ld(SITE, crumbs, url, cs, name):
+def _ld(SITE, crumbs, url, cs, name, kv=None):
     items = [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]
     cs = cs[:LD_MAX]  # 構造化データは先頭の LD_MAX 院まで（ページのスクリプトを 24KB 以内に。tests/info-light.test.cjs）
     lst = {"@context": "https://schema.org", "@type": "ItemList", "name": name, "numberOfItems": len(cs),
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "VeterinaryCare", "name": c["name"], "address": c["addr"], **({"url": c["url"]} if c["url"] else {})}} for i, c in enumerate(cs)]}
     return ('<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}, ensure_ascii=False, indent=1)
-            + '\n</script>\n<script type="application/ld+json">\n' + json.dumps(lst, ensure_ascii=False, separators=(",", ":")) + '\n</script>')
+            + '\n</script>\n<script type="application/ld+json">\n' + json.dumps(lst, ensure_ascii=False, separators=(",", ":")) + '\n</script>'
+            + ('\n<script type="application/ld+json">\n' + json.dumps(_faq_ld(kv), ensure_ascii=False, separators=(",", ":")) + '\n</script>' if kv else ''))
 
 
 LD_MAX = 120
@@ -218,12 +277,12 @@ def pages(ctx):
             inner = (gen_hospitals.finder(ctx, "", pf, ct)
                      + f'<div class="emg hf-static"><h2 class="emg-region">{e(ct)}の動物病院 {len(v)}院（町の名前の順）</h2>'
                      + "".join(card(e, c, srcname) for c in v) + '</div>'
-                     + f'<p class="lede" style="margin-top:22px">{lede_c(ct)}</p>' + _answer(e, ct, v, csrc) + _taxi_box(e, pf, ps) + NOTE.format(src=e(csrc), how=_how(csrc))
+                     + f'<p class="lede" style="margin-top:22px">{lede_c(ct)}</p>' + _answer(e, ct, v, csrc, False, pf, ps) + _taxi_box(e, pf, ps) + NOTE.format(src=e(csrc), how=_how(csrc))
                      + f'<p class="emg-note"><a href="/hospital/{ps}/">{e(pf)}のほかの市区町村の動物病院</a>・<a href="/hospital/night/{ps}/">{e(pf)}の夜間・救急の動物病院</a></p>')
             out.append((f"hospital/{ps}/{cslug(pf, ct)}/index.html", _page(ctx,
                 f"{ct}の動物病院 {len(v)}院｜診療時間・休診日・うさぎや鳥を診るか・駐車場",
                 f"{pf}{ct}の動物病院{len(v)}院を、診療時間・休診日・診てもらえる動物（犬・猫・うさぎ・鳥など）・駐車場と公式サイトへのリンクで一覧にしました。19時以降も診る病院や、日曜日に開いている病院もわかります。",
-                url, _ld(SITE, crumbs, url, v, f"{ct}の動物病院"), crumb, f"{e(pf)}・{len(v)}院・無料の一覧", f"{e(ct)}の動物病院",
+                url, _ld(SITE, crumbs, url, v, f"{ct}の動物病院", _qa(ct, v, csrc, False, pf)), crumb, f"{e(pf)}・{len(v)}院・無料の一覧", f"{e(ct)}の動物病院",
                 f"かかりつけの病院さがし、引っ越してきたばかりのとき、いつもの病院がお休みの日に。{e(ct)}の動物病院を、診療時間・休診日・診てもらえる動物と一緒にまとめました。", inner)))
             urls.append(url)
         # 県のページ
@@ -250,7 +309,7 @@ def pages(ctx):
         inner = (gen_hospitals.finder(ctx, "", pf)
                  + (f'<div class="emg hf-static">{small_secs}</div>' if small_secs else '')
                  + f'<p class="lede" style="margin-top:22px">近くのかかりつけの病院をさがすときに。{e(pf)}の動物病院を、市区町村ごとに診療時間・休診日・診てもらえる動物と一緒にまとめました。</p>'
-                 + _answer(e, pf, cs, srcname) + _taxi_box(e, pf, ps)
+                 + _answer(e, pf, cs, srcname, True, pf, ps) + _taxi_box(e, pf, ps)
                  + (f'<div class="sh"><h2>市区町村でえらぶ</h2></div><ul class="other" style="justify-content:flex-start">{links}</ul>' if links else '')
                  + f'<div class="emg-tips"><h4>市区町村ごとの病院の数</h4><table><thead><tr><th>市区町村</th><th>病院</th><th>19時以降も</th><th>小動物も</th></tr></thead><tbody>{rows_t}</tbody></table>'
                  + '<p>まだ全部の市区町村を載せられていません。しらべたところから順に足しています。</p></div>'
@@ -260,7 +319,7 @@ def pages(ctx):
         out.append((f"hospital/{ps}/index.html", _page(ctx,
             f"{pf}の動物病院 {len(cs)}院｜市区町村ごとに診療時間・休診日・診る動物を一覧で",
             f"{pf}の動物病院{len(cs)}院を市区町村ごとにまとめた無料の一覧です。診療時間・休診日・診てもらえる動物（犬・猫・うさぎ・鳥など）・駐車場と公式サイトへのリンクがわかります。",
-            url, _ld(SITE, crumbs, url, [c for c in cs if c["city"] not in big], f"{pf}の動物病院"), crumb, f"{len(cs)}院・市区町村ごと・無料の一覧", f"{e(pf)}の動物病院",
+            url, _ld(SITE, crumbs, url, [c for c in cs if c["city"] not in big], f"{pf}の動物病院", _qa(pf, cs, srcname, True)), crumb, f"{len(cs)}院・市区町村ごと・無料の一覧", f"{e(pf)}の動物病院",
             f"近くのかかりつけの病院をさがすときに。{e(pf)}の動物病院を、市区町村ごとに診療時間・休診日・診てもらえる動物と一緒にまとめました。", inner)))
         urls.append(url)
     return out, urls
