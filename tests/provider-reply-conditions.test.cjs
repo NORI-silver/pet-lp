@@ -18,7 +18,7 @@ test('oppotoは公式サイトの記載だけを出し、送迎・しつけの�
   assert.ok(!/chatgpt\.site/.test(page) && !/chatgpt\.site/.test(read('find-data/pet-hotel/shiga.json')) && !/chatgpt\.site/.test(read('webmcp/data.json')));
   const from = page.indexOf('dogsalon oppoto</b></a><p class="pc-loc pin">');
   assert.ok(from > 0, 'oppotoのカードが見つかる');
-  const card = page.slice(from, page.indexOf('タクシー料金', from));
+  const card = page.slice(from, page.indexOf('ここまでペットタクシーで行く', from));
   const txt = card.replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(txt, /10km|月曜|しつけ|無料送迎/);
   assert.match(txt, /1泊5,500円〜/);  // ¥ は「円」にそろえる（書き方の決まり 2026-11-30）
