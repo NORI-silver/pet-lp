@@ -326,6 +326,10 @@ def render_hub(ctx):
             d["s"] = gen_dogrun.PSLUG[pf]
             data[pf] = d
     nvet = sum(len(v) for pf, v in VB.items() if gen_vetclinics._page_ok(v, gen_vetclinics.PREF_MIN))
+    # [B] 2026-12-03 内部リンク：県のページ（いつもの病院）へ、このページから普通のリンクでも行けるようにする（これまで県の選択だけ）
+    vlinks = ('<div class="sh"><h2>県から動物病院をさがす</h2><p>県ごとのページで、近くの動物病院の診療時間と場所を見られます。</p></div><ul class="other">'
+              + ''.join(f'<li><a href="/hospital/{data[pf]["s"]}/">{e(pf)}の動物病院</a></li>' for _, prefs in ctx["emg_regions"] for pf in prefs if data[pf]["vet"][0])
+              + '</ul>')
     TILES = [("vet", "🏥", "いつもの病院", "近くの動物病院・診療時間"),
              ("night", "🌙", "夜間・救急", "夜中・休日に診てほしい"),
              ("visit", "🏠", "往診", "家に来てほしい"),
@@ -402,6 +406,7 @@ details.hnum{margin-top:24px;border-top:1px solid #f0e2d6;padding-top:10px}detai
   <div class="wrap">
     <div class="sh"><h2>病院への移動は、ペットタクシーで</h2><p>家の前から病院の前まで、飼い主さまと一緒に。お迎えの場所と行き先を入れると、条件に合う会社と料金の目安が出ます。</p></div>
     <ul class="other"><li><a href="/guide/hospital/">動物病院への通院の送迎ガイド</a></li><li><a href="/guide/senior/">シニア犬・シニア猫、介護中の子の移動</a></li><li><a href="/guide/cat/">猫の移動のガイド</a></li><li><a href="/emergency/">緊急のときの連絡先</a></li></ul>
+    {vlinks}
     {ctx["area_links"]()}
     <details class="hnum"><summary>都道府県ごと・条件ごとの病院の数</summary>{matrix}</details>
   </div>
