@@ -1,8 +1,9 @@
 // フォームだけの会社に、AIが手なしで入力できるかを試す（入力まで。送信ボタンは押さない）。2026-12-03 Nori「フォームは僕が介在しなくても送れるのなら追加して。検証してね」
 const {chromium}=require('playwright');const fs=require('fs');
-const list=JSON.parse(fs.readFileSync('tools/formfill/forms.json'));
+const SH=+(process.env.SHARD||0),NS=+(process.env.NSHARD||1);const list=JSON.parse(fs.readFileSync('tools/formfill/forms.json')).filter((x,i)=>i%NS===SH);
 const V={name:'ペットのくらし窓口',kana:'ペットノクラシマドグチ',mail:'test@example.com',tel:'0300000000',zip:'1040061',addr:'東京都中央区銀座1丁目',msg:'お問い合わせのテストです（送信はしません）'};
 (async()=>{const b=await chromium.launch();const out=[];
+const save=()=>fs.writeFileSync('/tmp/out/res'+SH+'.json',JSON.stringify(out,null,1));
 async function one(x){const ctx=await b.newContext({locale:'ja-JP'});const p=await ctx.newPage();const r={cat:x.cat,id:x.id,form:x.form};
  try{await p.goto(x.form,{timeout:25000,waitUntil:'domcontentloaded'});await p.waitForTimeout(3000);
   let best=null;
@@ -37,7 +38,8 @@ async function one(x){const ctx=await b.newContext({locale:'ja-JP'});const p=awa
   r.ok=!!(res.got.msg&&(res.got.mail||res.got.name)&&res.sub&&!res.cap&&res.empty===0&&res.skip.length===0);
   if(!r.ok)r.why=[!res.got.msg&&'本文の欄がない',!(res.got.mail||res.got.name)&&'名前・メールの欄が分からない',!res.sub&&'送信ボタンがない',res.cap&&'画像の確認',res.empty&&('空の必須'+res.empty),res.skip.length&&('分からない必須:'+res.skip.join('／'))].filter(Boolean).join('・');
  }catch(e){if(e!==0){r.ok=false;r.why='開けない:'+String(e).slice(0,60)}}
- await ctx.close();out.push(r);}
-const q=[...list];await Promise.all(Array.from({length:8},async()=>{while(q.length){await one(q.shift())}}));
-fs.writeFileSync('/tmp/out/res.json',JSON.stringify(out,null,1));
-console.log('ok',out.filter(x=>x.ok).length,'/',out.length);await b.close()})();
+ await ctx.close().catch(()=>{});out.push(r);save();}
+async function guard(x){await Promise.race([one(x),new Promise(res=>setTimeout(()=>{out.push({cat:x.cat,id:x.id,form:x.form,ok:false,why:'時間切れ'});save();res()},70000))])}
+const q=[...list];await Promise.all(Array.from({length:8},async()=>{while(q.length){await guard(q.shift())}}));
+save();
+console.log('ok',out.filter(x=>x.ok).length,'/',out.length);await b.close().catch(()=>{});process.exit(0)})();

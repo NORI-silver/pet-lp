@@ -9,14 +9,18 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5]
     steps:
       - uses: actions/checkout@v4
       - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
-      - run: mkdir -p /tmp/out && node tools/formfill/fill.cjs
+      - run: mkdir -p /tmp/out && SHARD=${{ matrix.shard }} NSHARD=6 timeout 1500 node tools/formfill/fill.cjs || true
       - if: always()
         run: |
-          mkdir -p /tmp/pub && cp /tmp/out/* /tmp/pub/ && cd /tmp/pub && git init -q -b form-fill-out
+          mkdir -p /tmp/pub && cp /tmp/out/* /tmp/pub/ && cd /tmp/pub && git init -q -b form-fill-out-${{ matrix.shard }}
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "フォームの入力の試し"
