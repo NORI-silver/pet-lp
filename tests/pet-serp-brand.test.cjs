@@ -25,6 +25,7 @@ test('ホームは総合の窓口、ペットタクシーは分野のひとつ�
       .find(x=>x['@type']===name);
     assert.ok(meta, name);
     assert.equal(meta.name, brand);
-    assert.equal(meta.alternateName, undefined);
+    // 別名はタクシー・SHIOKONBU を名乗らない（2026-12-04 WebSite に「くらし窓口」を足した。tests/sitename.test.cjs）
+    assert.ok(meta.alternateName===undefined || !/タクシー|SHIOKONBU/i.test(JSON.stringify(meta.alternateName)), name);
   }
 });
