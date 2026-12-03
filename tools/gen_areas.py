@@ -26,6 +26,12 @@ def _apply_provider():
     _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "display_companies.json")
     _j = json.load(open(_p, encoding="utf-8")); _before = json.dumps(_j, ensure_ascii=False)
     _j["companies"] = [r for r in _j["companies"] if r["id"] not in _dc.PUBLIC_PAUSES.values()]
+    # このサイトから申し込めない会社（LINE・電話だけなど）は候補に出さない（Nori 2026-12-03「一旦、LINEとかでしか申し込みできないやつは掲載落としていいよ」「全部出るようにして」）。
+    # 出すのは、受付中の提携先（Code.gs の OPEN_PARTNERS）と、送り先のある会社（tools/ext_ids.json の taxi）だけ。外した会社は pet-db に残り、送り先に入れば display_companies.py で戻る
+    _ok = set(json.load(open(os.path.join(os.path.dirname(_p), "ext_ids.json"), encoding="utf-8")).get("ids", {}).get("taxi", []))
+    _gs = open(os.path.join(os.path.dirname(os.path.dirname(_p)), "booking", "Code.gs"), encoding="utf-8").read()
+    _om = re.search(r"OPEN_PARTNERS:\s*(\{[^}]*\})", _gs); _ok |= set(re.findall(r"'(D[0-9a-f]+)'", _om.group(1))) if _om else set()
+    if _ok: _j["companies"] = [r for r in _j["companies"] if r["id"] in _ok]
     for _r in _j["companies"]: _dc.apply_provider(_r)
     if json.dumps(_j, ensure_ascii=False) != _before: json.dump(_j, open(_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 _apply_provider()
