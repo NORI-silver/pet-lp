@@ -206,7 +206,7 @@ window.PlacePick = function(opts){
     open: function(){ return [fPref, fCity].some(function(f){ return !f.ul.hidden && f.cur.length > 0; }); },
     clearText: function(){ [fPref.inp, fCity.inp].forEach(function(i){ if (i) i.value = ""; }); },
     set: function(ps, quiet){ places = (ps || []).filter(function(p){ return p && p.p && (!opts.fixed || p.p === opts.fixed); }); paint(); if (!quiet) { save(); opts.onChange(places.slice()); } },
-    saved: function(){ try { return JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (x) { return []; } },
+    saved: function(){ try { var h = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(h) ? h.filter(function(p){ return p && typeof p === "object" && p.p; }) : []; } catch (x) { return []; } },
     input: fPref.inp || fCity.inp
   };
 };

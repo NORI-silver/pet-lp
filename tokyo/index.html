@@ -3651,8 +3651,19 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
   try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
 
   // 場所の候補：送ったことのある場所を、この端末のブラウザの中だけに覚えて、入力欄の候補に出す（自動では入れない）
-  var HIST_KEY = "petPlaces", HIST_MAX = 10;
-  function readHist(){ try { var h = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); return Array.isArray(h) ? h : []; } catch (e) { return []; } }
+  // petPlaces はほかの分野のさがす欄（/place.js）が {p, c} の形で使うので、ここは別の名前で文字だけを覚える（2026-12-03「[object Object]」の直し）
+  var HIST_KEY = "petTrips", HIST_MAX = 10;
+  function strs(h){ return Array.isArray(h) ? h.filter(function(v){ return typeof v === "string" && v.trim(); }) : []; }
+  (function(){ // 前に petPlaces に入れた文字の場所を移し、petPlaces には /place.js の形だけを残す
+    try {
+      var old = JSON.parse(localStorage.getItem("petPlaces") || "null");
+      if (!Array.isArray(old) || !old.some(function(v){ return typeof v === "string"; })) return;
+      if (localStorage.getItem(HIST_KEY) === null) localStorage.setItem(HIST_KEY, JSON.stringify(strs(old).slice(0, HIST_MAX)));
+      var keep = old.filter(function(v){ return v && typeof v === "object" && v.p; });
+      if (keep.length) localStorage.setItem("petPlaces", JSON.stringify(keep)); else localStorage.removeItem("petPlaces");
+    } catch (e) {}
+  })();
+  function readHist(){ try { return strs(JSON.parse(localStorage.getItem(HIST_KEY) || "[]")); } catch (e) { return []; } }
   function showHist(){ $("histClear").hidden = !readHist().length; }
   function addHist(list){
     var h = readHist();
