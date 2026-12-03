@@ -26,12 +26,6 @@ def _apply_provider():
     _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "display_companies.json")
     _j = json.load(open(_p, encoding="utf-8")); _before = json.dumps(_j, ensure_ascii=False)
     _j["companies"] = [r for r in _j["companies"] if r["id"] not in _dc.PUBLIC_PAUSES.values()]
-    # このサイトから申し込めない会社（LINE・電話だけなど）は候補に出さない（Nori 2026-12-03「一旦、LINEとかでしか申し込みできないやつは掲載落としていいよ」「全部出るようにして」）。
-    # 出すのは、受付中の提携先（Code.gs の OPEN_PARTNERS）と、送り先のある会社（tools/ext_ids.json の taxi）だけ。外した会社は pet-db に残り、送り先に入れば display_companies.py で戻る
-    _ok = set(json.load(open(os.path.join(os.path.dirname(_p), "ext_ids.json"), encoding="utf-8")).get("ids", {}).get("taxi", []))
-    _gs = open(os.path.join(os.path.dirname(os.path.dirname(_p)), "booking", "Code.gs"), encoding="utf-8").read()
-    _om = re.search(r"OPEN_PARTNERS:\s*(\{[^}]*\})", _gs); _ok |= set(re.findall(r"'(D[0-9a-f]+)'", _om.group(1))) if _om else set()
-    if _ok: _j["companies"] = [r for r in _j["companies"] if r["id"] in _ok]
     for _r in _j["companies"]: _dc.apply_provider(_r)
     if json.dumps(_j, ensure_ascii=False) != _before: json.dump(_j, open(_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 _apply_provider()
@@ -108,6 +102,14 @@ booking_src = re.sub(r"/\*ROJIN_REVIEWS\*/.*?/\*/ROJIN_REVIEWS\*/", lambda m: "/
 # 候補カードに表示だけする会社（依頼は送れない）。tools/display_companies.py で作る
 _DISP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "display_companies.json"), encoding="utf-8"))["companies"]
 booking_src = re.sub(r"/\*PUBLIC_PAUSE\*/.*?/\*/PUBLIC_PAUSE\*/", lambda m: "/*PUBLIC_PAUSE*/var PUBLIC_PAUSE = " + json.dumps(_HIDDEN_PUBLIC_IDS) + ";/*/PUBLIC_PAUSE*/", booking_src, count=1, flags=re.S)
+# このサイトから申し込めない会社（LINE・電話だけなど）は、タクシーの候補カードに出さない（Nori 2026-12-03「一旦、LINEとかでしか申し込みできないやつは掲載落としていいよ」「全部出るようにして」）。
+# 出すのは受付中の提携先（OPEN_PARTNERS）と送り先のある会社（tools/ext_ids.json の taxi）だけ。料金のデータは残す（料金表・点検に使う）。送り先に入れば次の生成で戻る
+_ASK = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ext_ids.json"), encoding="utf-8")).get("ids", {}).get("taxi", []))
+_om = re.search(r"OPEN_PARTNERS:\s*(\{[^}]*\})", booking_src); _ASK |= set(re.findall(r"'(D[0-9a-f]+)'", _om.group(1))) if _om else set()
+NO_ASK = sorted(c["id"] for c in _DISP if c["id"] not in _ASK) if _ASK else []
+if "/*NO_ASK*/" not in booking_src:
+    booking_src = booking_src.replace("function publicPaused_(id) {", "/*NO_ASK*/var NO_ASK = [];/*/NO_ASK*/\nfunction publicPaused_(id) {", 1)
+booking_src = re.sub(r"/\*NO_ASK\*/.*?/\*/NO_ASK\*/", lambda m: "/*NO_ASK*/var NO_ASK = " + json.dumps(NO_ASK) + ";/*/NO_ASK*/", booking_src, count=1, flags=re.S)
 booking_src = re.sub(r"/\*DISPLAY_COMPANIES\*/.*?/\*/DISPLAY_COMPANIES\*/", lambda m: "/*DISPLAY_COMPANIES*/var DISPLAY_COMPANIES = " + json.dumps(_DISP, ensure_ascii=False) + ";/*/DISPLAY_COMPANIES*/", booking_src, count=1, flags=re.S)
 # 掲載情報のページで、はじめから入れておく内容（受付中の会社だけ。公式サイト・提携の申し込みでうかがったこと。Nori 2026-11-15「すでに回答もらってるものは入力済みになってるんだよね？」）
 def _pinfo_known():

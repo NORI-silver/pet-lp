@@ -1312,6 +1312,7 @@ function cancelAfterText_(pt) {
 
 /*ROJIN_REVIEWS*/var ROJIN_REVIEW_PLACES = {"R105": {"place": "ChIJ81wI9zmHImARhtAOqSSG7xo", "name": "ペットケアサロンえがお", "addr": "千葉県佐倉市井野1327-2", "tel": "080-1351-9457"}, "R048": {"place": "ChIJHXNDl1lhGGAROzTX8FtPFKk", "name": "まるねこ", "addr": "東京都大田区羽田3-16-10", "tel": ""}};/*/ROJIN_REVIEWS*/
 /*PUBLIC_PAUSE*/var PUBLIC_PAUSE = ["D5598693", "P066"];/*/PUBLIC_PAUSE*/
+/*NO_ASK*/var NO_ASK = ["D0437ae3", "D06b72ea", "D1132ff9", "D18363bd", "D1e44e13", "D1f53c72", "D2a4caa6", "D3413153", "D3f74ac5", "D40a4aa0", "D436a86d", "D45d6d56", "D4adf70b", "D5f32b1e", "D6125f28", "D678e01f", "D68f9d95", "D6c3b09b", "D713b363", "D72024d3", "D72ab934", "D7847612", "D7d26cb4", "D83f23cc", "D853ae97", "D8da1ced", "D91cc62f", "D9895b9b", "D98b1024", "Da9518d0", "Daed391e", "Db28bc5b", "Db405639", "Db9067d3", "Dbf4a40c", "Dc2d8672", "Dd6859ef", "Ddc3e31e", "De65cb2d", "Dedcfcd2", "Df31960d", "Df997a81", "Dfad4b87", "Dfcb8480"];/*/NO_ASK*/
 function publicPaused_(id) { return PUBLIC_PAUSE.indexOf(id) >= 0; }
 
 function pickPartners_(r, stage) {
@@ -4800,7 +4801,7 @@ function displayCards_(r, p, kasukabePreview) {
   var opened = openDisplayIds_();
   var list = DISPLAY_COMPANIES.filter(function(c) {
     var preview = kasukabePreview && c.id === KASUKABE_DISPLAY_ID;
-    return !publicPaused_(c.id) && (preview || opened.indexOf(c.id) < 0) &&
+    return !publicPaused_(c.id) && (preview || NO_ASK.indexOf(c.id) < 0) && (preview || opened.indexOf(c.id) < 0) && // 申し込めない会社は出さない（Nori 2026-12-03）
       displayServes_(c, r['都府県'], from, r) && displayInTime_(c, r['希望日時'], now) &&
       (!preview || !r['帰りの日時'] || displayInTime_(c, r['帰りの日時'], now)) && animalOk(c).indexOf(false) < 0;
   });
