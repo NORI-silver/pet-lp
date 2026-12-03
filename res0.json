@@ -1,0 +1,899 @@
+[
+ {
+  "cat": "sitter",
+  "id": "S178",
+  "form": "https://ws.formzu.net/fgen/S7851869/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 13,
+  "ok": true
+ },
+ {
+  "cat": "detective",
+  "id": "PDddb595",
+  "form": "https://shion-sp.jp/contact/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 20,
+  "ok": true
+ },
+ {
+  "cat": "detective",
+  "id": "PD290e73",
+  "form": "https://pet-chousa-eve.com/2026/02/21/cat_escape-osakafu_kaizukashi_yotuba/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [
+   "日時など:lost-date    逃走日時 *\n",
+   "不明:lost-place 逃走場所 * ",
+   "不明:your-signature 例：山田 太郎 署",
+   "日時など:contract-date    契約日"
+  ],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 15,
+  "ok": false,
+  "why": "分からない必須:日時など:lost-date    逃走日時 *\n／不明:lost-place 逃走場所 * ／不明:your-signature 例：山田 太郎 署／日時など:contract-date    契約日"
+ },
+ {
+  "cat": "sitter",
+  "id": "S184",
+  "form": "https://ws.formzu.net/dist/S68917611/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 32,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S196",
+  "form": "https://ws.formzu.net/fgen/S27875462/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 29,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S028",
+  "form": "https://www.petsitter.co.jp/reserve/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 12,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S090",
+  "form": "https://www.petsitter.co.jp/contact-franchise/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 8,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S043",
+  "form": "https://www.petsitter.co.jp/reserve/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 12,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S073",
+  "form": "https://www.petsitter.co.jp/contact/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 8,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S203",
+  "form": "https://ws.formzu.net/dist/S55806564/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 29,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S015",
+  "form": "http://www.petsitter.co.jp/contact/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 8,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S214",
+  "form": "https://ws.formzu.net/dist/S23712880/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 39,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S223",
+  "form": "https://ws.formzu.net/dist/S26565601/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 29,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S231",
+  "form": "https://ws.formzu.net/dist/S44407148/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 29,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S242",
+  "form": "https://ws.formzu.net/dist/S86142817/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 13,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S254",
+  "form": "https://ws.formzu.net/dist/S7575775/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 13,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S260",
+  "form": "https://ws.formzu.net/dist/S3087387/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 13,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S269",
+  "form": "https://ws.formzu.net/dist/S56240484/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 32,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S275",
+  "form": "https://ws.formzu.net/dist/S28150725/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 29,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S283",
+  "form": "http://ws.formzu.net/fgen/S39570871/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 18,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S296",
+  "form": "https://penguinsitter.com/お問い合わせ",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 6,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S290",
+  "form": "https://penguinsitter.com/お問い合わせ",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 6,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S330",
+  "form": "http://www.milky-pets.com/contact.html",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 20,
+  "ok": true
+ },
+ {
+  "cat": "sougi",
+  "id": "S075055",
+  "form": "https://www.mitopet.com/contact/index.html",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 16,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S302",
+  "form": "https://penguinsitter.com/お問い合わせ",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 6,
+  "ok": true
+ },
+ {
+  "cat": "sitter",
+  "id": "S308",
+  "form": "https://penguinsitter.com/お問い合わせ",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 6,
+  "ok": true
+ },
+ {
+  "cat": "sougi",
+  "id": "S1b64ff",
+  "form": "https://petkaso-chiba-tougane.com/contact/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 8,
+  "ok": true
+ },
+ {
+  "cat": "sougi",
+  "id": "S2a5368",
+  "form": "https://sakuramemoria.jp/pages/5/",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 7,
+  "ok": true
+ },
+ {
+  "cat": "sougi",
+  "id": "S735745",
+  "form": "https://www.stella-mira.com/contact/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 29,
+  "ok": true
+ },
+ {
+  "cat": "sougi",
+  "id": "S932ef2",
+  "form": "https://youtakuji.net/reserveform/index.html",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": false,
+  "cap": false,
+  "n": 23,
+  "ok": false,
+  "why": "送信ボタンがない"
+ },
+ {
+  "cat": "sougi",
+  "id": "S48f666",
+  "form": "https://xn--pet-kk1et46u.com/contact/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 5,
+  "ok": true
+ },
+ {
+  "cat": "sougi",
+  "id": "S5f86bc",
+  "form": "https://pet-angel-ceremony.com/?page_id=28",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 5,
+  "ok": true
+ },
+ {
+  "cat": "sougi",
+  "id": "Sa3a602",
+  "form": "https://www.pochitama-reien.com/soudan/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 14,
+  "ok": true
+ },
+ {
+  "cat": "sougi",
+  "id": "Scce51a",
+  "form": "https://www.hisatomi.biz/contact/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 15,
+  "ok": true
+ },
+ {
+  "cat": "sougi",
+  "id": "Sddda98",
+  "form": "https://www.pet-heaven.jp/email/mail/form.cgi",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 12,
+  "ok": true
+ },
+ {
+  "cat": "taxi",
+  "id": "D1c2a5e3",
+  "form": "https://www.vet-system.jp/inquiry",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 4,
+  "ok": true
+ },
+ {
+  "cat": "sougi",
+  "id": "Sfb3759",
+  "form": "https://jpc-yamanashi.jp/contact/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 5,
+  "ok": true
+ },
+ {
+  "cat": "trainer",
+  "id": "T005",
+  "form": "https://www.dogbond.jp/contact/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": false,
+  "cap": false,
+  "n": 14,
+  "ok": false,
+  "why": "送信ボタンがない"
+ },
+ {
+  "cat": "sougi",
+  "id": "Se8235c",
+  "form": "https://relief-pet.com/contact",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 7,
+  "ok": true
+ },
+ {
+  "cat": "trainer",
+  "id": "T053",
+  "form": "https://www.dogschool-ku.com/contact",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 10,
+  "ok": true
+ },
+ {
+  "cat": "trainer",
+  "id": "T074",
+  "form": "https://www.positivewind.jp/contact",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 6,
+  "ok": true
+ },
+ {
+  "cat": "trainer",
+  "id": "T145",
+  "form": "https://www.nishihara-dog.com/contact",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [
+   "不明:名 input_comp-kk7yjxyb 名 ",
+   "不明:姓 input_comp-kk7yjxyf1 姓"
+  ],
+  "empty": 2,
+  "sub": true,
+  "cap": false,
+  "n": 5,
+  "ok": false,
+  "why": "空の必須2・分からない必須:不明:名 input_comp-kk7yjxyb 名 ／不明:姓 input_comp-kk7yjxyf1 姓"
+ },
+ {
+  "cat": "trainer",
+  "id": "T095",
+  "form": "https://www.neuman.jp/contact",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 5,
+  "ok": true
+ },
+ {
+  "cat": "trainer",
+  "id": "T163",
+  "form": "https://kyorak.com/php/contact/mail/input.php",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 8,
+  "ok": true
+ },
+ {
+  "cat": "trainer",
+  "id": "T189",
+  "form": "https://tida-kankan.jp/contact/index.html",
+  "got": {
+   "name": 0,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 42,
+  "ok": true
+ },
+ {
+  "cat": "taxi",
+  "id": "Daf1e25b",
+  "form": "https://www.shonan-dog-college.jp/contact",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 5,
+  "ok": true
+ },
+ {
+  "cat": "trainer",
+  "id": "T262",
+  "form": "https://joiedelavie.org/form",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [
+   "不明:furigana furigana イヌヤマ ネ",
+   "不明:adress adress 東京都新宿区西新宿1",
+   "不明:aboutpet aboutpet ジョワ、オス"
+  ],
+  "empty": 3,
+  "sub": true,
+  "cap": false,
+  "n": 7,
+  "ok": false,
+  "why": "空の必須3・分からない必須:不明:furigana furigana イヌヤマ ネ／不明:adress adress 東京都新宿区西新宿1／不明:aboutpet aboutpet ジョワ、オス"
+ },
+ {
+  "cat": "trainer",
+  "id": "T214",
+  "form": "https://dt-kouyama.com/contact/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 5,
+  "ok": true
+ },
+ {
+  "cat": "trainer",
+  "id": "T285",
+  "form": "https://www.dog-training-fugue.com/contact",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 5,
+  "ok": true
+ },
+ {
+  "cat": "trainer",
+  "id": "T301",
+  "form": "https://www.itoukeisatsuken.com/contact",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 6,
+  "ok": true
+ },
+ {
+  "cat": "trainer",
+  "id": "T239",
+  "form": "https://ehime-ds.jimdofree.com/お問い合わせ/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 3,
+  "ok": true
+ },
+ {
+  "cat": "trim",
+  "id": "G042",
+  "form": "https://www.husbandry.blog/contact/",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 20,
+  "ok": true
+ },
+ {
+  "cat": "trim",
+  "id": "G122",
+  "form": "https://www.wan1ness.com/contact",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 13,
+  "ok": true
+ },
+ {
+  "cat": "trim",
+  "id": "G103",
+  "form": "https://rush.dog/form.html",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 3,
+  "ok": true
+ },
+ {
+  "cat": "sougi",
+  "id": "S80f803",
+  "form": "https://www.sanukidoubutsu.com/contact",
+  "got": {
+   "name": 1,
+   "mail": 1,
+   "msg": 1
+  },
+  "skip": [],
+  "empty": 0,
+  "sub": true,
+  "cap": false,
+  "n": 8,
+  "ok": true
+ }
+]
