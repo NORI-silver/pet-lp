@@ -732,6 +732,9 @@ from guides_care import CARE_GUIDES
 GUIDES.extend(CARE_GUIDES)
 from guides_hotel import HOTEL_GUIDES
 GUIDES.extend(HOTEL_GUIDES)
+# 分野ごとの料金の相場の記事（tools/guides_cost.py、各施設のデータから毎回数える。2026-12-04）
+from guides_cost import COST_GUIDES
+GUIDES.extend(COST_GUIDES)
 # ペット保険は必要か（tools/guides_insurance.py、2026-11-14）。
 from guides_insurance import INS_GUIDES
 GUIDES.extend(INS_GUIDES)
