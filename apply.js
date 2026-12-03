@@ -76,7 +76,7 @@ else { box.insertBefore(r1, box.firstChild); if (r2) box.insertBefore(r2, r1.nex
 setTimeout(function(){ if (st.pet) syncPet(); syncKg(); syncN(); syncDay(); }, 400);
 function md(v){ var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || ""); return m ? (+m[2]) + "月" + (+m[3]) + "日" : ""; }
 function on(k){ var b = btn(k); return !!(b && b.getAttribute("aria-pressed") === "true"); }
-function city(){ try { var ps = JSON.parse(localStorage.getItem("petPlaces") || "[]") || []; var p = ps.find(function(x){ return x.c; }); return p ? p.p + p.c : ""; } catch (x) { return ""; } }
+function city(){ try { var ps = JSON.parse(localStorage.getItem("petPlaces") || "[]") || []; var p = Array.isArray(ps) && ps.find(function(x){ return x && x.c; }); return p ? p.p + p.c : ""; } catch (x) { return ""; } }
 function kgT(){ return st.kg ? st.kg + "kg" : ""; }
 function join(a, s){ return a.filter(Boolean).join(s || "・"); }
 function pre(fc){
