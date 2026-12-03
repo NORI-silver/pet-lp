@@ -30,7 +30,9 @@ const shown=cards.filter(c=>c.id!=='P002');
 // お迎えの都道府県に対応している会社だけ（Nori 2026-10-31「大阪の住所で全国の会社が出た」）。お店が遠すぎる会社も外す
 const inT=c=>{const d=disp.find(d=>d.id===c.id); return d.areas.includes('東京')||(d.far||[]).includes('東京');};  // お迎えの範囲に上限のない会社（anywhere）は far に入る（tools/display_companies.py の apply_provider）
 assert.ok(shown.length>0 && shown.every(inT));
-assert.equal(shown.length, disp.filter(c=>!ctx.openDisplayIds_().includes(c.id)&&ctx.displayServes_(c,'東京',point)&&ctx.displayInTime_(c,ctx.selectionRide_(p)['希望日時'],new Date())).length);
+// 申し込めない会社（NO_ASK）は出さない（Nori 2026-12-03）
+assert.ok(shown.every(c=>!ctx.NO_ASK.includes(c.id)));
+assert.equal(shown.length, disp.filter(c=>!ctx.NO_ASK.includes(c.id)&&!ctx.openDisplayIds_().includes(c.id)&&ctx.displayServes_(c,'東京',point)&&ctx.displayInTime_(c,ctx.selectionRide_(p)['希望日時'],new Date())).length);
 shown.forEach(c=>{ assert.equal(c.token,undefined); assert.equal(c.review,null); });
 // 料金表がある会社は料金の目安を出す（安い順、お見積もりの会社はあと）
 const priced=shown.filter(c=>c.price.amount!=null);
