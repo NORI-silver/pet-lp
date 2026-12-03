@@ -480,7 +480,18 @@ def render_hotel(ctx, x):
         faq.append((f"{nm}に預けられない子はいますか？", f"{nm}の公式サイトには{a}と書いてあります（{ck}に確認）。"))
     if fact(x, "送迎"): faq.append((f"{nm}に送迎はありますか？", f"{nm}の公式サイトには「{fact(x, '送迎').rstrip('。')}」と書いてあります（{ck}に確認）。"))
     if fact(x, "お支払い"): faq.append((f"{nm}の支払い方法は？", f"{nm}の公式サイトには「{fact(x, 'お支払い').rstrip('。')}」と書いてあります。"))
-    faq = faq[:6]
+    # [B] 12/3 まとめての直し：公式サイトの印（大型犬・猫・送迎・シニア・夜のスタッフ・カメラ）も「◯◯は△△できますか？」の形で答える
+    # （「◯◯ ペットホテル 猫」のような検索に答え、FAQPage にも入る）。印があるものだけ。ないことは書かない。
+    _fl = []
+    if x.get("large"): _fl.append((f"{nm}は大型犬も預けられますか？", f"{nm}の公式サイトの情報では、大型犬も泊められます" + (f"（{x['max_kg']}kgまで）。" if x.get("max_kg") else "。") + "体重や犬種で条件があることがあるので、予約のときに伝えてください。"))
+    if x.get("cat_only"): _fl.append((f"{nm}は猫を預けられますか？", f"{nm}は猫専用のペットホテルです（{ck}時点の公式サイトの情報）。"))
+    elif x.get("separate"): _fl.append((f"{nm}は猫も預けられますか？", f"{nm}の公式サイトの情報では、猫は犬とは別の場所で預かります。"))
+    elif x.get("cat"): _fl.append((f"{nm}は猫も預けられますか？", f"{nm}の公式サイトの情報では、猫も泊められます。"))
+    if x.get("pickup") and not fact(x, "送迎"): _fl.append((f"{nm}に送迎はありますか？", f"{nm}の公式サイトの情報では、送迎があります。地域と料金は予約のときに確かめてください。"))
+    if x.get("senior"): _fl.append((f"{nm}はシニア犬や薬が必要な子も預けられますか？", f"{nm}の公式サイトの情報では、シニア・介護・投薬の子も受けます。持病や薬は予約のときに伝えてください。"))
+    if x.get("night_staff"): _fl.append((f"{nm}は夜もスタッフがいますか？", f"{nm}の公式サイトの情報では、夜もスタッフがいます。"))
+    if x.get("camera"): _fl.append((f"{nm}は預けている間の様子を見られますか？", f"{nm}の公式サイトの情報では、カメラで様子を見られます。"))
+    faq = faq[:6] + _fl[:max(0, 8 - len(faq[:6]))]
     ld_main = {"@type": "LocalBusiness", "additionalType": "ペットホテル", "name": nm, "url": x["url"],
                "address": dict({"@type": "PostalAddress", "addressRegion": pf, "addressCountry": "JP"},
                                **({"addressLocality": x["city"]} if x.get("city") else {}), **({"streetAddress": fact(x, "所在地")} if fact(x, "所在地") else {}))}
