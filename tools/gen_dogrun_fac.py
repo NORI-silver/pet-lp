@@ -192,7 +192,10 @@ def render(ctx, d):
       {"@context": "https://schema.org", "@type": pt, "additionalType": "ドッグラン", "name": nm, "url": d["url"],
        "address": {"@type": "PostalAddress", "addressRegion": pf, "streetAddress": d.get("addr", ""), "addressCountry": "JP"},
        **({"geo": _geo} if _geo else {})},
-      {"@context": "https://schema.org", "@type": "WebPage", "name": nm, "url": url, "dateModified": _iso(ck(d)), "isBasedOn": d["url"]}],
+      {"@context": "https://schema.org", "@type": "WebPage", "name": nm, "url": url, "dateModified": _iso(ck(d)), "isBasedOn": d["url"]}]
+      # [B] 12/3：表示している「よくある質問」を FAQPage にも（火葬・ホテルの施設ページと同じ）
+      + ([{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+          {"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in _faq(d)]}] if _faq(d) else []),
       ensure_ascii=False, indent=1) + "\n</script>"
     taxi = ""
     if k != "高速道路":
