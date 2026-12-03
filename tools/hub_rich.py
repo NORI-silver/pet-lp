@@ -44,9 +44,9 @@ def apply(ROOT):
         t0 = t = open(f, encoding="utf-8").read()
         sec, ans = price_html(slug)
         if not sec: continue
-        t = re.sub(r'<!--hub-price-->.*?<!--/hub-price-->', "", t, flags=re.S)  # 前の回の分
+        t, k = re.subn(r'<!--hub-price-->.*?<!--/hub-price-->', lambda m: sec, t, count=1, flags=re.S)  # 前の回の分はその場で置きかえる
         # 1) 集計の箱 → 料金の目安
-        t, k = re.subn(r'<div class="emg-tips"><h4>全国の[^<]*のデータ</h4><dl>.*?</dl>(?:<p class="emg-tips-note">.*?</p>)?</div>', lambda m: sec, t, count=1, flags=re.S)
+        if not k: t, k = re.subn(r'<div class="emg-tips"><h4>全国の[^<]*のデータ</h4><dl>.*?</dl>(?:<p class="emg-tips-note">.*?</p>)?</div>', lambda m: sec, t, count=1, flags=re.S)
         if not k:
             t = re.sub(r'(<div class="emg-tips"[^>]*><h[24]>よくある質問</h[24]>)', lambda m: sec + m.group(1), t, count=1)
         # 2) 見出し
