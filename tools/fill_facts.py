@@ -44,7 +44,7 @@ NOT_PRICE = {
 
 RULES = [
     # (項目, 行に要る語, あわせて要る語, いくつまで, 行の長さの上限)
-    ("営業・受付時間", re.compile(r"営業時間|受付時間|お預かり時間|お迎え時間|お預け|お引き?取り|チェックイン|チェックアウト|営業"), TIME, 2, 80),
+    ("営業・受付時間", re.compile(r"営業時間|受付時間|お預かり時間|お迎え時間|お預け|お引き?取り|チェックイン|チェックアウト|営業|^受付\s*(?:[／/:：(（]|\d|[０-９])|^OPEN\b"), TIME, 2, 80),
     ("定休日", re.compile(r"定休日|休業日|店休日|休館日|定休"), re.compile(r"曜|なし|無休|不定休|祝"), 1, 60),
     ("送迎", re.compile(r"^(?!.*(?:代行|出張料金|徒歩|全国|検索)).*(?:送迎|送り迎え|ピックアップ)"), re.compile(r"無料|\d+\s*円|[¥￥]\s*\d|km|ｋｍ|キロ|エリア|市内|区内|町内|行っておりません|しておりません|行っていません|していません|不可|対応しておりません"), 2, 70),
     ("用意するもの", re.compile(r"^(?!.*(?:全国|検索|口コミ|QRコード)).*(?:ワクチン|狂犬病)"), re.compile(r"証明|接種済|済票|抗体"), 2, 90),
@@ -117,7 +117,7 @@ try:  # seo_check.py の BAN（読みこむと点検が動くので、行だけ�
     _BAN = ast.literal_eval(re.search(r"^BAN = (\[.*?\])$", open(os.path.join(HERE, "seo_check.py"), encoding="utf-8").read(), re.M).group(1))
 except Exception:
     _BAN = []
-BANRX = re.compile("|".join(re.escape(w) for w in _BAN + ["完全予約制", "代理", "手配"]))
+BANRX = re.compile("|".join(re.escape(w) for w in _BAN + ["完全予約制", "代理", "手配"]) + r"|\d\s*円まで")
 
 
 def ok_line(l, n=200):
@@ -172,7 +172,7 @@ def prices(cat, lines, page_ok=False):
         out = [t for t in out if re.search(r"泊|宿泊|1日|一日|24時間", t) or (SIZE.search(t) and re.search(r"泊|宿泊|1日|一日|24時間", head_txt))]
         if not out:
             return None
-    v = "／".join(clip(t, 60) for t in out)
+    v = "／".join(x for x in (clip(t, 60) for t in out) if x)
     yen = min((x for t in out for x in yens(t) if 1000 <= x <= 200000), default=None)
     return clip(v, 160), yen
 
@@ -188,6 +188,10 @@ def stay_yen_ok(v, yen):
     return not _STAY_BAD.search(v[:m.start()] if m else v)
 
 
+BARE_TIME = re.compile(r"^[\s(（]*(?:(?:平日|土日祝?|日祝|月[〜～~-]金)\s*)?\d{1,2}\s*[:：時]\s*\d{0,2}\s*[〜～~\-－ー―]\s*\d{1,2}\s*[:：時]\s*\d{0,2}[^。]{0,24}$")
+HOURS_HEAD = re.compile(r"営業時間|受付時間|営業|OPEN|Open|open|HOURS|Hours|受付|サロン時間")
+
+
 def joined(lines):
     """「営業時間」「10:00〜19:00」のように見出しと値が別の行のときは1行にする。"""
     out = []
@@ -198,6 +202,14 @@ def joined(lines):
             if nx and len(nx) <= 60 and not LABEL.match(nx):
                 out.append(l.rstrip(":： ") + "：" + nx)
                 continue
+        # 2026-12-04 「営業時間（OPEN／BUSINESS HOURS）」の短い見出しの1〜2行あとに時間だけの行があるときもつなぐ
+        if BARE_TIME.match(l) and not LABEL.match(l):
+            for j in (i - 1, i - 2):
+                if j >= 0:
+                    pv = norm(lines[j])
+                    if len(pv) <= 24 and HOURS_HEAD.search(pv) and not TIME.search(pv) and not PHONE.search(pv):
+                        l = ("受付時間" if "受付" in pv else "営業時間") + "：" + l
+                        break
         out.append(l)
     return out
 
@@ -209,6 +221,38 @@ def _reg_line(l):
         return m.group(0).strip(" ：:、")
     m = re.search(r"(?:東京都|北海道|大阪府|京都府|[^\s、。]{2,3}県)にて第一種動物取扱業登録済み", l)
     return m.group(0) if m else ""
+
+
+# 2026-12-04 営業時間・定休日の行に電話番号がならんでいるとき（「TEL 03-… 受付 9:00〜18:00」）は、番号の部分だけ取って時間を使う（番号は出さない）
+DEPHONE = {"営業・受付時間"}
+_PH_PART = re.compile(r"(?:お気軽に)?(?:お問い?合わ?せ(?:は|ください)?[。、]?)|(?:お?電話(?:番号)?|TEL|Tel|tel|FAX|Fax|fax)\s*[:：.]?\s*(?:\d{2,4}\s*[-－ー‐]\s*\d{2,4}\s*[-－ー‐]\s*\d{3,4})?|\d{2,4}\s*[-－ー‐]\s*\d{2,4}\s*[-－ー‐]\s*\d{3,4}|0120[\d\s-]*|フリーダイヤル")
+def dephone(l):
+    if not PHONE.search(l):
+        return l
+    if re.search(r"休止|停止|中止", l):
+        return l
+    t = re.sub(r"[(（]0\d{1,4}[)）]\s*\d{2,4}\s*[-－ー‐]\s*\d{3,4}", " ", l)
+    t = _PH_PART.sub(" ", t)
+    m = re.search(r"営業時間|受付時間|受付|OPEN", t)
+    if not m:
+        return l
+    t = t[m.start():]
+    t = re.split(r"[】※]|[)）](?=\s*(?:$|まで|[。、]))", t)[0]
+    t = re.sub(r"\s{2,}", " ", t).strip(" 　。、/／[【(（")
+    if t.count("）") + t.count(")") > t.count("（") + t.count("("):
+        t = re.sub(r"[)）]\s*$", "", t)
+    return l if PHONE.search(t) or not TIME.search(t) else t
+
+
+# 2026-12-04 カードに出すと誤解される文（料金の行に出る相談料・遊び場の料金、送迎の「お問い合わせください」だけの文、シッターの駐車料金など）
+REJECT = {
+    "料金": re.compile(r"鍵の|交通費|綴り|回数券|初回のみ|頭目|⇒|プレイルーム|△|ミーティング|カウンセリング料|事前訪問|事前カウンセリング|\.\.\.|・・・|^\s*\||^\s*[-－]\s|※|初診|再診|健康診断|別途料金|セミナー|お知らせ|^／"),
+    "送迎": re.compile(r"お問い?合わ?せください|受診手数料|ご相談ください$"),
+    "駐車場": re.compile(r"駐車料金を?(追加|頂戴|いただ)|別途駐車料金|コインパーキング使用|駐車スペースが無い"),
+}
+
+
+SIMPLE_PRICE = re.compile(r"(?:^|[\s(（])(?:[1１一]\s*)?(?:時間|回|レッスン)\s*[:：／/]?\s*(?:[¥￥]\s*)?[\d,]{3,}\s*円?|[\d,]{3,}\s*円\s*[/／]\s*(?:[1１]\s*)?(?:時間|回)")
 
 
 def facts_from(cat, pages):
@@ -223,14 +267,28 @@ def facts_from(cat, pages):
             continue
         if "料金" not in found:
             p = prices(cat, lines, page_ok=score(pg) == 0)
-            if p:
+            if p and p[0] and not REJECT["料金"].search(p[0]):
                 found["料金"] = (p[0], src, p[1])
+            elif cat in ("dog-trainer", "pet-sitter"):  # 2026-12-04「1時間6,000円」「6,500円/1時間」「1回／5,000円」の1行だけの料金（見出しがない形）
+                for raw in lines:
+                    l = norm(raw)
+                    if SIMPLE_PRICE.search(l) and ok_line(l, 70) and not NOT_PRICE[cat].search(l) and not JUNK.search(l) and not ODD.search(l) and not REJECT["料金"].search(l) and not re.search(r"交通費|出張|送迎|検査|バザー|合計|ホテル|宿泊|チェック", l):
+                        ys = [y for y in yens(l) if 1000 <= y <= 200000]
+                        if ys:
+                            found["料金"] = (clip(l, 70), src, min(ys))
+                            break
         L = joined(lines)
         for k, need, also, n, mx in [r for r in RULES if r[0] not in SKIP.get(cat, ())] + EXTRA.get(cat, []):
             if k in found:
                 continue
             hit = []
-            for l in L:
+            for l in (L if k not in DEPHONE else [dephone(x) for x in L]):
+                if re.search(r"[?？]|^[QＱ]\s?\d|について$|[+＋]$|代行|タクシー|してしまい|眠れない|お悩み|困って", l):  # 問い・見出し・悩みの例・ほかのサービスの文は使わない（2026-12-04）
+                    continue
+                if k in REJECT and REJECT[k].search(l):
+                    continue
+                if k == "体制" and (len(l) < 8 or not re.search(r"常駐|提携|往診|連携|獣医師|動物病院|住み込み|24時間", l)):
+                    continue
                 if ok_line(l, mx) and need.search(l) and also.search(l) and l not in hit:
                     hit.append(l)
                     if len(hit) >= n:
@@ -243,6 +301,13 @@ def facts_from(cat, pages):
                         continue
                 hit = [re.sub(r"^(?:お支払い方法|お支払方法|支払方法|お支払い|定休日|駐車場)\s*[:：]\s*", "", h) if k in ("お支払い", "定休日", "駐車場") else h for h in hit]
                 hit = [clip(h) for h in hit]
+                if k == "営業・受付時間":  # 時間外・延長の料金の文は営業時間にしない。同じ時間の書き方ちがいは1つに（2026-12-04）
+                    hit = [re.sub(r"^(?:OPEN(?:\s*TIME)?|【?(?:営業時間|受付時間|営業|受付)】?)\s*[/:：／]?\s*(?=[\d０-９月火水木金土日平午毎])", "", h) for h in hit if not re.search(r"円|料金|時間外の|時間外に", h)]  # カードの見出し「受付時間」と重ねない
+                    _seen, _u = set(), []
+                    for h in hit:
+                        _key = re.sub(r"[^\d]", "", h)
+                        if _key not in _seen: _seen.add(_key); _u.append(h)
+                    hit = _u
                 hit = [h for h in hit if h]
                 if not hit:
                     continue
@@ -283,6 +348,8 @@ def main():
                 for k, (v, src, yen) in found.items():
                     if k in have or (ONLY and k not in ONLY):
                         continue
+                    if cat == "rojin-home" and k == "料金" and any(f.get("extra") for f in r.get("facts", [])):
+                        continue  # 別料金だけと確かめた施設（月額が書いていない）に、ほかのメニューの料金を「料金」として足さない
                     f = {"k": k, "v": v, "src": src, "by": "site", "checked": TODAY}
                     if yen and (cat != "pet-hotel" or k != "料金" or stay_yen_ok(v, yen)):
                         f["yen"] = yen
