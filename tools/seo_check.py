@@ -11,6 +11,9 @@ SITE = "https://pet.shiokonbu.com"
 # 画面に出してはいけない言葉（AGENTS.md）。「Google Maps」は口コミ・候補の出どころ表示として例外。
 # 「公式サイトで確かめた」のような、当サイトが確かめたと言う書き方はしない（Nori 2026-11-15「公式サイトで確かめたっていう文言もなし。これはサイトの中もそう」）。
 # お客さまへの「公式サイトでご確認ください」「確かめてください」はよい。日付は「◯年◯月◯日時点」と書く。
+# サイト名（Nori 2026-12-04「ペットシッターで検索してるのにタイトルにペットタクシーってなんで記載するの？」）：
+# タクシー以外のページは「ペットタクシー（予約窓口）」「SHIOKONBU」を名乗らない（tools/portal.py・tests/sitename.test.cjs）
+SITENAME = re.compile(r'<meta property="og:(?:site_name|title)" content="[^"]*(?:タクシー|SHIOKONBU)[^"]*"|<p>ペットのくらし窓口（ペットタクシー[^<]*</p>|"name":\s*"(?:ペットタクシー予約窓口|SHIOKONBU)"', re.I)
 VERIFY_CLAIM = re.compile(r"公式(?:サイト|ページ)[^。]{0,8}(?:で|を)(?:確かめ|たしかめ)(?:た|まし|られ)|公式(?:サイト|ページ)(?:など)?で確認(?:した|しまし|）)|に(?:各)?公式(?:サイト|ページ)で確認|公式情報の確認|ひとつずつ確かめ|確かめた公式サイト")
 # 「公式サイトに書いてある」「公式ページによると」も出さない（Nori 2026-11-16。tools/nosrc.py が取る。/joto/ は担当のスレッドが直す）
 SRC_PHRASE = re.compile(r"公式(?:サイト|ページ)(?:に書いてある|によると)")
@@ -57,6 +60,10 @@ def main():
         t = p.title.strip(); titles[t].append(u)
         if not t: ng.append(f"{u}: title がない")
         elif len(t) > 70: warn.append(f"{u}: title が長い（{len(t)}字）")
+        if "SHIOKONBU" in t.upper(): ng.append(f"{u}: title に SHIOKONBU（サイト名は「ペットのくらし窓口」）")
+        if "タクシー" not in t:
+            _sn = SITENAME.search(raw)
+            if _sn: ng.append(f"{u}: タクシー以外のページがタクシー・SHIOKONBU を名乗っている「{_sn.group()[:60]}」（SITENAME）")
         if not p.desc: ng.append(f"{u}: description がない")
         elif not 50 <= len(p.desc) <= 160: warn.append(f"{u}: description の長さ {len(p.desc)}字（50〜160字が目安）")
         if p.canon != u: ng.append(f"{u}: canonical が {p.canon}")
