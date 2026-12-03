@@ -13625,6 +13625,43 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHtf58d6a8",
+   "name": "Tokyo Cat Specialists",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "港区",
+   "url": "https://tokyocatspecialists.jp/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "当院専用駐車場が満車の場合、または全長4mを超える車両は周辺のコインパーキングをご利用下さい。",
+     "src": "https://tokyocatspecialists.jp/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "往診とオンライン診療の支払いは、クレジットカード（VISA、MasterCard、JCB、アメリカン・エキスプレス・ダイナーズクラブ、ディスカバー）のみとさせて頂きます。予めご了承ください。",
+     "src": "https://tokyocatspecialists.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "猫のホテル1泊：5,390円〜（税込・1匹）",
+     "src": "https://tokyocatspecialists.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 5390,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-23",
+   "cat": true
+  },
+  {
    "id": "PHt3f1795d",
    "name": "BUDDYS",
    "prefs": [
@@ -18557,6 +18594,38 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH025",
+   "name": "桑原動物病院",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "柏市",
+   "url": "https://www.k-ah.com/pethotel/",
+   "large": true,
+   "services": "動物病院のペットホテル（犬・猫）",
+   "cat": true,
+   "vet": true,
+   "large_basis": "料金表",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車場：病院敷地内に12台の駐車スペースあり",
+     "src": "https://www.k-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル1日ごとの基本料金（税込）：猫3,850円〜・小型犬3,850円〜・中型犬5,500円〜・大型犬11,000円〜（小型犬の1泊2日は7,700円）",
+     "src": "https://www.k-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 3850,
+     "tax": "込"
+    }
+   ]
+  },
+  {
    "id": "PH-HT088",
    "name": "トリミングサロンWagTail",
    "prefs": [
@@ -23270,6 +23339,48 @@
    "checked": "2026-11-22"
   },
   {
+   "id": "PHC155",
+   "name": "Pet salon FuFu",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "柏市",
+   "url": "https://petsalon-fufu.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間:9時~17時",
+     "src": "https://petsalon-fufu.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日:不定休",
+     "src": "https://petsalon-fufu.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "様子の報告",
+     "v": "トリミング後のお写真をLINEでお送りします！",
+     "src": "https://petsalon-fufu.com/service",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル1泊2日：4,400円（9時〜18時のあいだに預けて受け取る）",
+     "src": "https://petsalon-fufu.com/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 4400
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PH-HT252",
    "name": "ソルト動物病院",
    "prefs": [
@@ -24143,34 +24254,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PHtf58d6a8",
-   "name": "Tokyo Cat Specialists",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "港区",
-   "url": "https://tokyocatspecialists.jp/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "当院専用駐車場が満車の場合、または全長4mを超える車両は周辺のコインパーキングをご利用下さい。",
-     "src": "https://tokyocatspecialists.jp/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "往診とオンライン診療の支払いは、クレジットカード（VISA、MasterCard、JCB、アメリカン・エキスプレス・ダイナーズクラブ、ディスカバー）のみとさせて頂きます。予めご了承ください。",
-     "src": "https://tokyocatspecialists.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23",
-   "cat": true
   },
   {
    "id": "PHtdf5583b",
@@ -28034,36 +28117,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PH025",
-   "name": "桑原動物病院",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "柏市",
-   "url": "https://www.k-ah.com/pethotel/",
-   "large": true,
-   "services": "動物病院のペットホテル（犬・猫）",
-   "cat": true,
-   "vet": true,
-   "large_basis": "料金表",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "価格は一日ごとの基本料金です 。（例：小型犬1泊２日なら7,700円）",
-     "src": "https://www.k-ah.com/pethotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場：病院敷地内に12台の駐車スペースあり",
-     "src": "https://www.k-ah.com/pethotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
   },
   {
    "id": "PH138",
@@ -33498,47 +33551,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PHC155",
-   "name": "Pet salon FuFu",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "柏市",
-   "url": "https://petsalon-fufu.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1泊2日:4400円",
-     "src": "https://petsalon-fufu.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間:9時~17時",
-     "src": "https://petsalon-fufu.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "定休日:不定休",
-     "src": "https://petsalon-fufu.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "様子の報告",
-     "v": "トリミング後のお写真をLINEでお送りします！",
-     "src": "https://petsalon-fufu.com/service",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PH-HT184",
    "name": "菅原動物病院",
    "prefs": [
@@ -38862,6 +38874,70 @@
    ],
    "checked": "2026-11-23",
    "pickup": true
+  },
+  {
+   "id": "PH024",
+   "name": "とわ動物病院",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "柏市",
+   "url": "https://twvc.jp/hotel/",
+   "large": true,
+   "services": "動物病院のペットホテル（犬・猫）",
+   "cat": true,
+   "vet": true,
+   "large_basis": "料金表",
+   "trust": {
+    "report": {
+     "v": "預かり中の様子を報告",
+     "quote": "ご希望の方にはホテル中のご様子をInstagramにてお伝えいたします",
+     "src": "https://twvc.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "22-2-3",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "until": "2027-07-03",
+     "by": "site",
+     "src": "https://twvc.jp/hotel/",
+     "quote": "登録番号 / 22-2-3"
+    }
+   },
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "＜夜間救急外来受付時間 19:30~深夜0:00 ＞",
+     "src": "https://twvc.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "尚、 済票代の550円 は必ず 現金のみ のお支払いとなりますので、ご持参下さいますようお願いいたします。",
+     "src": "https://twvc.jp/menu/%e4%ba%88%e9%98%b2%e5%8c%bb%e7%99%82/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "幼少期の混合ワクチン接種は、短期間に複数回受ける必要があります。",
+     "src": "https://twvc.jp/menu/%e4%ba%88%e9%98%b2%e5%8c%bb%e7%99%82/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル1泊（税抜）：猫4,000円・犬5kgまで4,500円・15kgまで5,500円",
+     "src": "https://twvc.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 4000,
+     "tax": "抜"
+    }
+   ]
   },
   {
    "id": "PH-HT299",
@@ -46871,68 +46947,6 @@
    "large": true,
    "large_basis": "文",
    "pickup": true
-  },
-  {
-   "id": "PH024",
-   "name": "とわ動物病院",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "柏市",
-   "url": "https://twvc.jp/hotel/",
-   "large": true,
-   "services": "動物病院のペットホテル（犬・猫）",
-   "cat": true,
-   "vet": true,
-   "large_basis": "料金表",
-   "trust": {
-    "report": {
-     "v": "預かり中の様子を報告",
-     "quote": "ご希望の方にはホテル中のご様子をInstagramにてお伝えいたします",
-     "src": "https://twvc.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "22-2-3",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "until": "2027-07-03",
-     "by": "site",
-     "src": "https://twvc.jp/hotel/",
-     "quote": "登録番号 / 22-2-3"
-    }
-   },
-   "facts": [
-    {
-     "k": "料金",
-     "v": "770円/泊。12/31～1/3は、更に別途 4,200円/泊 頂戴します。",
-     "src": "https://twvc.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "＜夜間救急外来受付時間 19:30~深夜0:00 ＞",
-     "src": "https://twvc.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "尚、 済票代の550円 は必ず 現金のみ のお支払いとなりますので、ご持参下さいますようお願いいたします。",
-     "src": "https://twvc.jp/menu/%e4%ba%88%e9%98%b2%e5%8c%bb%e7%99%82/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "幼少期の混合ワクチン接種は、短期間に複数回受ける必要があります。",
-     "src": "https://twvc.jp/menu/%e4%ba%88%e9%98%b2%e5%8c%bb%e7%99%82/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
   },
   {
    "id": "PH032",
@@ -64813,6 +64827,49 @@
      "by": "site",
      "checked": "2026-12-03",
      "yen": 4950,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "PHC210",
+   "name": "ペテモ柏店",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "柏市",
+   "url": "https://www.aeonpet.com/shop/kashiwa/index.html",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間:9:00~13:00(最終受付 12:30)/16:00~18:00(最終受付 17:30)",
+     "src": "https://www.aeonpet.com/shop/kashiwa/index.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "毎週水曜日・日曜日",
+     "src": "https://www.aeonpet.com/shop/kashiwa/index.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "ペテモのペットホテルでは、お客さまの大切なわんちゃん、ねこちゃんを心を込めてお預かりします",
+     "src": "https://www.aeonpet.com/service/index.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル1頭1泊：7,480円（税込）",
+     "src": "https://www.aeonpet.com/shop/kashiwa/price/index.html",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 7480,
      "tax": "込"
     }
    ],
@@ -93482,40 +93539,6 @@
      "k": "定休日",
      "v": "なし",
      "src": "https://happybell.co.jp/chiba/?hotel=true",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHC210",
-   "name": "ペテモ柏店",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "柏市",
-   "url": "https://www.aeonpet.com/shop/kashiwa/index.html",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間:9:00~13:00(最終受付 12:30)/16:00~18:00(最終受付 17:30)",
-     "src": "https://www.aeonpet.com/shop/kashiwa/index.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "毎週水曜日・日曜日",
-     "src": "https://www.aeonpet.com/shop/kashiwa/index.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "対象の動物",
-     "v": "ペテモのペットホテルでは、お客さまの大切なわんちゃん、ねこちゃんを心を込めてお預かりします",
-     "src": "https://www.aeonpet.com/service/index.html",
      "by": "site",
      "checked": "2026-11-29"
     }
