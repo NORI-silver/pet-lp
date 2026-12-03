@@ -2928,6 +2928,9 @@ print("gmap_reviews", gmap_reviews.write(ROOT), "records,", gmap_reviews.ensure_
 import find_data
 print("find_data", find_data.build(ROOT))
 gen_rojin.apply_public_snippets(ROOT)
+# [B] 分野の入口に料金の目安・h2の見出し・よくある質問の料金の答え（tools/hub_rich.py、Nori 2026-12-04）
+import hub_rich
+print("hub_rich", hub_rich.apply(ROOT), "pages")
 print("ok", len(AREAS), "areas,", len(PREFS), "prefs")
 # [B] 後処理（カードの形・tidy など）で本文が短くなり、薄くなったページも検索に出さない（上で数えたのは後処理の前。
 # 2026-11-23 近畿：三重のシッターのページが後処理のあと 796 字になり、seo_check で止まった）。サイトマップからも外す。
