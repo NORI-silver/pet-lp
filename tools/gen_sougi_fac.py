@@ -77,6 +77,44 @@ IDS = {f["id"] for f in PAGES}
 def href(f): return f"/sougi/{PSLUG[f['pref']]}/{f['id'].lower()}/"
 
 
+# [B] 2026-12-03 内部リンク：上の比較表は県の先頭10施設だけ。表に入らない施設のページは県のページからしかリンクされていなかったので、
+# 同じ県のほかのページ（表に出ていないもの）へ最大4つリンクする。順位ではなく、リンクの少ないページから順に機械的に選ぶ（実行のたびに同じ結果）。
+# 薄くて検索に出していないページ（tools/thin_auto.json）は選ばない。
+# 899字の境界ページ /sougi/shizuoka/s857664/ は選ばない。MOREのリンクで施設名が5ページ以上の共有文扱いになり、
+# 薄い判定と往復して生成が実行ごとに揺れる（sg3/sg4の実行で確かめた）。リンクを足さない現状のままにする。
+MORE_SKIP = {"/sougi/shizuoka/s857664/"}
+def _more_links():
+    try:
+        thin = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "thin_auto.json"), encoding="utf-8")).get("pages", {}))
+    except Exception:
+        thin = set()
+    thin |= MORE_SKIP
+    out, by = {}, {}
+    for f in PAGES:
+        if href(f) not in thin: by.setdefault(f["pref"], []).append(f)
+    for pf, grp in by.items():
+        grp = sorted(grp, key=lambda x: x["id"])
+        top = {x["id"] for x in [y for y in F if y["pref"] == pf][:10]}
+        cands = [x for x in grp if x["id"] not in top]
+        if not cands: continue
+        load = {x["id"]: 0 for x in cands}
+        for f in grp:
+            mine = [x for x in cands if x["id"] != f["id"]]
+            mine.sort(key=lambda x: (load[x["id"]], x["id"]))
+            pick = mine[:4]
+            for x in pick: load[x["id"]] += 1
+            if pick: out[f["id"]] = sorted(pick, key=lambda x: x["id"])
+    return out
+MORE = _more_links()
+
+
+def _more(e, f):
+    L = MORE.get(f["id"])
+    if not L: return ""
+    return (f'<div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">{e(f["pref"])}のほかの掲載ページ</h2><ul class="other">'
+            + "".join(f'<li><a href="{href(x)}">{e(x["name"])}</a></li>' for x in L) + '</ul></div>')
+
+
 def _faq(f):
     nm, ck = f["name"], checked(f)
     q = [(f"{nm}では立ち会いの火葬ができますか？",
@@ -214,6 +252,7 @@ def render(ctx, f):
       {choice + chr(10) + "      " if choice else ""}{card}
       {vis_html}
       {_cmp(e, f)}
+      {_more(e, f)}
       <div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">よくある質問</h2><dl>{faq_html}</dl></div>
       <div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">関連するページ</h2><ul class="other"><li><a href="/sougi/{slug}/">{e(pf)}のペット火葬・霊園と市区の受け付け</a></li><li><a href="/guide/pet-cremation-types/">ペットの火葬の種類と料金</a></li><li><a href="/guide/pet-died-first/">ペットが亡くなったら、すぐにすること</a></li><li><a href="/guide/pet-memorial/">お骨の供養と、ペット霊園・納骨堂の選び方</a></li><li><a href="/guide/farewell/">お別れの日の移動</a></li></ul></div>
       <p class="emg-free">当サイトは{e(nm)}とは別の運営で、施設からお金をもらっていません。おすすめや順位ではありません。内容は変わることがあるので、頼む前に必ず公式サイトでご確認ください。</p>

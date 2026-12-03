@@ -1485,6 +1485,71 @@
    "pickup": true
   },
   {
+   "id": "PHt15ff3d4",
+   "name": "Oakmont 初台店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "渋谷区",
+   "url": "https://oakmont.jp/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00～19:00",
+     "src": "https://oakmont.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "火曜定休 送迎車あります",
+     "src": "https://oakmont.jp/info/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "狂犬病ワクチン証明書",
+     "src": "https://oakmont.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "現金・クレジットカード",
+     "src": "https://oakmont.jp/info/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "店舗から片道約3km圏内のお客様を対象に送迎サービスを承ります。",
+     "src": "https://oakmont.jp/info/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "様子の報告",
+     "v": "LINEへ一日の様子を写真にてご報告します。",
+     "src": "https://oakmont.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：Mルーム5,500円（税込。小型犬専門）",
+     "src": "https://oakmont.jp/price_list/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 5500,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-23",
+   "pickup": true
+  },
+  {
    "id": "PHt168843c",
    "name": "ペッツドアー",
    "prefs": [
@@ -8565,62 +8630,6 @@
    ]
   },
   {
-   "id": "PHt15ff3d4",
-   "name": "Oakmont 初台店",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "渋谷区",
-   "url": "https://oakmont.jp/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00～19:00",
-     "src": "https://oakmont.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "火曜定休 送迎車あります",
-     "src": "https://oakmont.jp/info/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "狂犬病ワクチン証明書",
-     "src": "https://oakmont.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "現金・クレジットカード",
-     "src": "https://oakmont.jp/info/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "店舗から片道約3km圏内のお客様を対象に送迎サービスを承ります。",
-     "src": "https://oakmont.jp/info/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "様子の報告",
-     "v": "LINEへ一日の様子を写真にてご報告します。",
-     "src": "https://oakmont.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ],
-   "checked": "2026-11-23",
-   "pickup": true
-  },
-  {
    "id": "PH-ST1078",
    "name": "ぷーずハウス",
    "prefs": [
@@ -9369,6 +9378,49 @@
      "tax": "込"
     }
    ]
+  },
+  {
+   "id": "PHt90b0770",
+   "name": "TURN-A 代官山店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "渋谷区",
+   "url": "https://www.turn-a.jp/daikanyama/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 8:00-20:00",
+     "src": "https://www.turn-a.jp/price/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "年に一度の「狂犬病ワクチン」「混合ワクチン」を接種していない愛犬はご利用出来兼ねますのでご了承下さい。",
+     "src": "https://www.turn-a.jp/reservation/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "全部屋完全個室・24時間見守りカメラを設置し、愛犬一頭一頭の性格や普段の生活リズムに寄り添いながら、丁寧にお預かりいたします。",
+     "src": "https://www.turn-a.jp/daikanyama/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：14,300円（税込。小型犬・中型犬。繁忙期は1泊3,300円の追加）",
+     "src": "https://www.turn-a.jp/daikanyama/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 14300,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PHc607846",
@@ -17290,47 +17342,6 @@
    "cat": true
   },
   {
-   "id": "PHt90b0770",
-   "name": "TURN-A 代官山店",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "渋谷区",
-   "url": "https://www.turn-a.jp/daikanyama/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 8:00-20:00",
-     "src": "https://www.turn-a.jp/price/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "1泊 14,300円",
-     "src": "https://www.turn-a.jp/daikanyama/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "年に一度の「狂犬病ワクチン」「混合ワクチン」を接種していない愛犬はご利用出来兼ねますのでご了承下さい。",
-     "src": "https://www.turn-a.jp/reservation/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "全部屋完全個室・24時間見守りカメラを設置し、愛犬一頭一頭の性格や普段の生活リズムに寄り添いながら、丁寧にお預かりいたします。",
-     "src": "https://www.turn-a.jp/daikanyama/",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PHkeeec04",
    "name": "ちびちびハウス",
    "prefs": [
@@ -23121,6 +23132,27 @@
    ],
    "checked": "2026-11-23",
    "pickup": true
+  },
+  {
+   "id": "PHtd380e4b",
+   "name": "DOG CROSSING",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "渋谷区",
+   "url": "https://www.dog-crossing.com/",
+   "services": "ペットホテル、しつけ",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊（24時間のお預かり）：小型犬13,200円・中型犬以上13,750円",
+     "src": "https://www.dog-crossing.com/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 13200
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PH-HT252",
@@ -33635,6 +33667,35 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHt12e5d46",
+   "name": "grooming tail",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "渋谷区",
+   "url": "https://grooming-tail.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10：00〜19：00",
+     "src": "https://grooming-tail.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：小型犬7,000円（税込。平日・休日とも）",
+     "src": "https://grooming-tail.com/hotel-2/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 7000,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHC149",
    "name": "ドッグコミュニティベース キャリーヌ",
    "prefs": [
@@ -34551,18 +34612,6 @@
    "city": "目黒区",
    "url": "https://poochiestokyo.com/",
    "services": "ペットホテル",
-   "facts": [],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHtd380e4b",
-   "name": "DOG CROSSING",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "渋谷区",
-   "url": "https://www.dog-crossing.com/",
-   "services": "ペットホテル、しつけ",
    "facts": [],
    "checked": "2026-11-23"
   },
@@ -47215,26 +47264,6 @@
      "k": "お支払い",
      "v": "● クレジットカード決済",
      "src": "https://www.cheriwange.com/guide/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHt12e5d46",
-   "name": "grooming tail",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "渋谷区",
-   "url": "https://grooming-tail.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10：00〜19：00",
-     "src": "https://grooming-tail.com/",
      "by": "site",
      "checked": "2026-11-23"
     }
@@ -64586,6 +64615,49 @@
      "yen": 3500
     }
    ]
+  },
+  {
+   "id": "PHt6409183",
+   "name": "NICO&PEACE",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "大田区",
+   "url": "https://nicoandpeace.tokyo/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "定休日 月曜日",
+     "src": "https://nicoandpeace.tokyo/price/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "お支払い",
+     "v": "各種カード、QR決済がお使いいただけます。",
+     "src": "https://nicoandpeace.tokyo/trimming/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "様子の報告",
+     "v": "⭐️お写真とその日の状態をご報告⭐️",
+     "src": "https://nicoandpeace.tokyo/trimming/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：6,000円（税抜）。年末年始は10%増し",
+     "src": "https://nicoandpeace.tokyo/feed/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 6000,
+     "tax": "抜"
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PH-HT041",
@@ -85059,6 +85131,54 @@
    ]
   },
   {
+   "id": "PH030",
+   "name": "セレブル動物病院",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "渋谷区",
+   "url": "https://www.celebre.co.jp/hotel",
+   "large": true,
+   "services": "動物病院のペットホテル（犬・猫）",
+   "cat": true,
+   "vet": true,
+   "large_basis": "料金表",
+   "trust": {
+    "reg": {
+     "no": "24東京都保第004669号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "東京都",
+     "until": "2030-04-06",
+     "by": "registry",
+     "src": "https://www.hokeniryo.metro.tokyo.lg.jp/douso/dt_gyou/dt_gyou.html",
+     "registry": {
+      "name": "東京都",
+      "asof": "2026-10-01",
+      "page": "https://www.hokeniryo.metro.tokyo.lg.jp/douso/dt_gyou/dt_gyou.html"
+     }
+    }
+   },
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "(新規の患者様はワクチンの証明書をご持参のうえ、事前に診察を行っていただいてからのご予約と",
+     "src": "https://www.celebre.co.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1泊2日（9:00〜翌日19:00）：犬（5kg以下）6,500円・犬（5〜10kg）7,110円・犬（10〜15kg）7,620円（税込）。大きい犬・猫は別の料金",
+     "src": "https://www.celebre.co.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 6500,
+     "tax": "込"
+    }
+   ]
+  },
+  {
    "id": "PH-HT120",
    "name": "旭川犬の学校",
    "prefs": [
@@ -95578,40 +95698,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PHt6409183",
-   "name": "NICO&PEACE",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "大田区",
-   "url": "https://nicoandpeace.tokyo/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "定休日",
-     "v": "定休日 月曜日",
-     "src": "https://nicoandpeace.tokyo/price/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "お支払い",
-     "v": "各種カード、QR決済がお使いいただけます。",
-     "src": "https://nicoandpeace.tokyo/trimming/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "様子の報告",
-     "v": "⭐️お写真とその日の状態をご報告⭐️",
-     "src": "https://nicoandpeace.tokyo/trimming/",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PHkb8c968",
    "name": "アドベンチャーワールド",
    "prefs": [
@@ -104499,45 +104585,6 @@
    ],
    "checked": "2026-11-29",
    "cat": true
-  },
-  {
-   "id": "PH030",
-   "name": "セレブル動物病院",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "渋谷区",
-   "url": "https://www.celebre.co.jp/hotel",
-   "large": true,
-   "services": "動物病院のペットホテル（犬・猫）",
-   "cat": true,
-   "vet": true,
-   "large_basis": "料金表",
-   "trust": {
-    "reg": {
-     "no": "24東京都保第004669号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "東京都",
-     "until": "2030-04-06",
-     "by": "registry",
-     "src": "https://www.hokeniryo.metro.tokyo.lg.jp/douso/dt_gyou/dt_gyou.html",
-     "registry": {
-      "name": "東京都",
-      "asof": "2026-10-01",
-      "page": "https://www.hokeniryo.metro.tokyo.lg.jp/douso/dt_gyou/dt_gyou.html"
-     }
-    }
-   },
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "(新規の患者様はワクチンの証明書をご持参のうえ、事前に診察を行っていただいてからのご予約と",
-     "src": "https://www.celebre.co.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
   },
   {
    "id": "PH151",

@@ -80,6 +80,73 @@ def _cmp(e, d):
             f'<tbody>{body}</tbody></table></div><p class="emg-tips-note">公式ページの情報をもとに作った表です。空欄は「ない」ではなく、書いていない・分からないという意味です。並びは順位ではありません。</p></div>')
 
 
+
+
+# [B] 2026-12-03 内部リンク：施設ページへのリンクが県のページ発だけの施設が多かったので、
+# 施設ページどうしで最大4つリンクする。同じ地方にほかの施設ページが2つ以上あれば同じ地方から、
+# 2つ未満なら近い地方に合流する（今のデータでは四国と九州が近畿に合流）。順位ではなく、
+# リンクの少ないページから順に機械的に選ぶ（実行のたびに同じ結果）。薄いページ（tools/thin_auto.json）は選ばない・載せない。
+REGION = {"北海道":"北海道","青森県":"東北","岩手県":"東北","宮城県":"東北","秋田県":"東北","山形県":"東北","福島県":"東北",
+          "茨城県":"関東","栃木県":"関東","群馬県":"関東","埼玉県":"関東","千葉県":"関東","東京都":"関東","神奈川県":"関東",
+          "新潟県":"中部","富山県":"中部","石川県":"中部","福井県":"中部","山梨県":"中部","長野県":"中部","岐阜県":"中部","静岡県":"中部","愛知県":"中部",
+          "三重県":"近畿","滋賀県":"近畿","京都府":"近畿","大阪府":"近畿","兵庫県":"近畿","奈良県":"近畿","和歌山県":"近畿",
+          "鳥取県":"中国","島根県":"中国","岡山県":"中国","広島県":"中国","山口県":"中国",
+          "徳島県":"四国","香川県":"四国","愛媛県":"四国","高知県":"四国",
+          "福岡県":"九州","佐賀県":"九州","長崎県":"九州","熊本県":"九州","大分県":"九州","宮崎県":"九州","鹿児島県":"九州","沖縄県":"九州"}
+RADJ = {"北海道":["東北"],"東北":["関東","中部","北海道"],"関東":["中部","東北","近畿"],"中部":["近畿","関東","中国","東北"],
+        "近畿":["中国","四国","中部","関東"],"中国":["近畿","九州","四国","中部"],"四国":["近畿","中国","九州"],"九州":["中国","四国","近畿"]}
+
+
+# 薄さの境目にあるページはリンク文言の追加で薄い判定と往復するので、固定で外す（s857664 と同じ手）
+MORE_SKIP = {"/dogrun/chiba/d178/"}
+
+
+def _more_links():
+    try:
+        thin = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "thin_auto.json"), encoding="utf-8")).get("pages", {}))
+    except Exception:
+        thin = set()
+    thin |= MORE_SKIP
+    live = [d for d in PAGES if href(d) not in thin]
+    byreg = {}
+    for d in live:
+        byreg.setdefault(REGION.get(d["pref"], ""), []).append(d)
+    # 同じ地方のほかのページが2つ未満（その地方のページが3つ未満）なら、3つ以上ある近い地方に合流する
+    moved = True
+    while moved:
+        moved = False
+        for r in sorted(byreg):
+            if len(byreg[r]) < 3:
+                tgt = next((a for a in RADJ.get(r, []) if a in byreg and len(byreg[a]) >= 3), None)
+                if tgt:
+                    byreg[tgt] = sorted(byreg[tgt] + byreg.pop(r), key=lambda x: x["id"])
+                    moved = True
+    pool = {}
+    for grp in byreg.values():
+        for d in grp:
+            pool[d["id"]] = [x for x in grp if x["id"] != d["id"]]
+    load = {d["id"]: 0 for d in live}
+    out = {}
+    for d in sorted(live, key=lambda x: x["id"]):
+        mine = sorted(pool[d["id"]], key=lambda x: (load[x["id"]], x["id"]))
+        pick = mine[:4]
+        for x in pick:
+            load[x["id"]] += 1
+        if pick:
+            out[d["id"]] = sorted(pick, key=lambda x: x["id"])
+    return out
+
+
+M_LINKS = _more_links()
+
+
+def _more(e, d):
+    L = M_LINKS.get(d["id"])
+    if not L: return ""
+    return (f'<div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">ほかのドッグランの掲載ページ</h2><ul class="other">'
+            + "".join(f'<li><a href="{href(x)}">{e(x["name"])}</a></li>' for x in L) + '</ul></div>')
+
+
 def _faq(d):
     nm, q = d["name"], []
     if d.get("fee"): q.append((f"{nm}の料金はいくらですか？", f"{nm}の料金は、公式ページによると「{d['fee']}」です（{ck(d)}に確認）。"))
@@ -158,6 +225,7 @@ def render(ctx, d):
       <p class="emg-tips-note">出どころ：{src_html}。書いていない項目は載せていません。変わることがあるので、出かける前に必ず公式ページでご確認ください。</p></div>
       {taxi}
       {_cmp(e, d)}
+      {_more(e, d)}
       {f'<div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">よくある質問</h2><dl>{faq_html}</dl></div>' if faq_html else ''}
       <div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">関連するページ</h2><ul class="other"><li><a href="/{G.SLUG}/{slug}/">{e(pf)}のドッグラン</a></li><li><a href="/{G.SLUG}/">全国のドッグラン</a></li><li><a href="/guide/large-dog/">大型犬の移動ガイド</a></li><li><a href="/hospital/night/{slug}/">{e(pf)}の夜間・救急の動物病院</a></li>{area_li}</ul></div>
       <p class="emg-free">当サイトは{e(nm)}とは別の運営で、お金をもらっていません。おすすめや順位ではありません。</p>
