@@ -415,6 +415,8 @@ footer a{color:var(--ink-2)}
 
 .pick-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 24px rgba(28,26,24,.14);font-size:.86rem;font-weight:700;color:var(--ink)}
 .pick-bar[hidden]{display:none}
+.results-peek{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:59;border:0;border-radius:999px;padding:11px 20px;background:var(--o-d);color:#fff;font-size:.9rem;font-weight:700;box-shadow:0 6px 20px rgba(28,26,24,.25);white-space:nowrap;cursor:pointer}
+.results-peek[hidden]{display:none}
 .pick-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pick-bar span::before{content:"✓ ";color:var(--o)}
 .pick-bar .btn{width:auto;flex:none;padding:12px 18px;font-size:.92rem;box-shadow:none}

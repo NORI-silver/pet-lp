@@ -150,6 +150,7 @@ TRUST = ('<!--TRUST--><p class="foot-trust" style="font-size:.78rem;line-height:
          '公式サイトや自治体などの公開情報をもとに、各ページに時点を書いて載せています。掲載は無料で、お金で並び順は変わりません。'
          '<a href="/about/">運営者と掲載の基準</a>・<a href="/contact/">まちがいを知らせる</a></p><!--/TRUST-->')
 
+ALT = "くらし窓口"  # WebSite の別名（tests/sitename.test.cjs）
 _LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 _LD_NAME = re.compile(r'("@type":\s*"(?:Organization|WebSite|ListItem)"[^{}]*?"name":\s*)"' + TAXI + '"')
 # サブドメイン全体の名前と、タクシーサービスの名称を混ぜない。
@@ -160,7 +161,10 @@ _HEAD_TITLES = re.compile(r'(<title>)([^<]*)(</title>)|(<meta (?:name|property)=
 
 def _ld(m):
     t = _LD_NAME.sub(lambda x: x.group(1) + '"' + INFO + '"', m.group(2))
-    return m.group(1) + _LD_ALT.sub(r'\1', t) + m.group(3)
+    t = _LD_ALT.sub(r'\1', t)
+    # [B] 2026-12-04：検索エンジンにサイト名を正しく伝える（WebSite の name と alternateName。タクシー・SHIOKONBU は名乗らない）
+    t = re.sub(r'("@id"\s*:\s*"https://pet\.shiokonbu\.com/#website"\s*,\s*"name"\s*:\s*"' + INFO + r'")', r'\1,"alternateName":"' + ALT + '"', t)
+    return m.group(1) + t + m.group(3)
 
 
 def _title(m):
@@ -179,9 +183,18 @@ def apply(s, path, hub=None):
     # 下の名前
     s = s.replace(f'<p>{TAXI}</p>\n    <p>&copy; 2026 {TAXI}</p>',
                   f'<p>{INFO}（ペットタクシーは「{TAXI}」）</p>\n    <p>&copy; 2026 {INFO}</p>')
-    if path != "/":  # トップは総合の入口：名前はそのまま（タクシーだけ別名を添えない）
-        s = s.replace(f'<p>{INFO}</p>\n    <p>&copy; 2026 {INFO}</p>',
-                      f'<p>{INFO}（ペットタクシーは「{TAXI}」）</p>\n    <p>&copy; 2026 {INFO}</p>')
+    # [B] 2026-12-04 Nori「ペットシッターで検索してるのにタイトルにペットタクシーってなんで記載するの？」（2回目）：
+    # タクシーの別名を下に添えるのは、題名がタクシーのページだけ。シッター・病院などのページは「ペットのくらし窓口」だけにする
+    # （検索エンジンがサイト名を「ペットタクシー」と読んで、ほかの分野の題名の後ろに付けないように）。tests/sitename.test.cjs
+    _tt = re.search(r"<title>([^<]*)</title>", s)
+    _is_taxi = bool(_tt and "タクシー" in _tt.group(1))
+    _alias = f'<p>{INFO}（ペットタクシーは「{TAXI}」）</p>\n    <p>&copy; 2026 {INFO}</p>'
+    _plain = f'<p>{INFO}</p>\n    <p>&copy; 2026 {INFO}</p>'
+    if path != "/" and _is_taxi:  # トップは総合の入口：名前はそのまま（タクシーだけ別名を添えない）
+        s = s.replace(_plain, _alias)
+    elif not _is_taxi:
+        s = s.replace(_alias, _plain)
+        s = re.sub(r'<p>' + INFO + r'（ペットタクシー(?:のサービス名)?は「[^」<]*」）</p>(\s*(?:<!--TRUST-->|<p class="foot-trust"|<p>&copy;))', r'<p>' + INFO + r'</p>\1', s)
     # 分野のメニュー（上）
     s = re.sub(r'<!--CATBAR-->.*?<!--/CATBAR-->\n?', '', s, flags=re.S)
     if '<header class="top">' in s:
