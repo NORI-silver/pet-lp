@@ -1079,10 +1079,14 @@ def guide_hub(slug):
         return "/sougi/", "ペットが亡くなったら", "近くのペット火葬・霊園と、自治体の受付をさがす"
     if slug in ("rojin-home-cost", "rojin-home-prepare", "roneko-home"):
         return "/rojin-home/", "老犬ホーム・老猫ホーム", "都道府県ごとの老犬ホーム・老猫ホームを見る"
-    if slug in ("choose-dog-trainer", "puppy-class", "dog-behavior-help"):
+    if slug in ("choose-dog-trainer", "puppy-class", "dog-behavior-help", "dog-training-cost"):
         return "/dog-trainer/", "ドッグトレーナー・しつけ教室", "都道府県ごとのドッグトレーナー・しつけ教室を見る"
-    if slug in ("how-to-use-pet-sitter", "sitter-or-hotel", "cat-sitter"):
+    if slug in ("how-to-use-pet-sitter", "sitter-or-hotel", "cat-sitter", "pet-sitter-cost"):
         return "/pet-sitter/", "ペットシッター", "都道府県ごとのペットシッターを見る"
+    if slug == "trimming-cost":
+        return "/trimming/", "トリミングサロン・出張トリミング", "都道府県ごとのトリミングサロン・出張トリミングを見る"
+    if slug == "pet-detective-cost":
+        return "/pet-detective/", "ペット探偵", "対応地域と料金でペット探偵をくらべる"
     if slug in ("large-dog-hotel", "cat-hotel"):
         return "/pet-hotel/", "ペットホテル", "ペットホテル（大型犬OK・猫専用もしぼれる）を見る"
     if slug in ("pet-evacuation", "pet-disaster-prep", "pet-evacuation-survey"):
@@ -2936,6 +2940,9 @@ print("gmap_reviews", gmap_reviews.write(ROOT), "records,", gmap_reviews.ensure_
 import find_data
 print("find_data", find_data.build(ROOT))
 gen_rojin.apply_public_snippets(ROOT)
+# [B] 分野の入口に料金の目安・h2の見出し・よくある質問の料金の答え（tools/hub_rich.py、Nori 2026-12-04）
+import hub_rich
+print("hub_rich", hub_rich.apply(ROOT), "pages")
 print("ok", len(AREAS), "areas,", len(PREFS), "prefs")
 # [B] 後処理（カードの形・tidy など）で本文が短くなり、薄くなったページも検索に出さない（上で数えたのは後処理の前。
 # 2026-11-23 近畿：三重のシッターのページが後処理のあと 796 字になり、seo_check で止まった）。サイトマップからも外す。
