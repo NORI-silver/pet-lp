@@ -19,6 +19,7 @@ HUBS = {
    note="ハムスター・小鳥などの小さな子の区分のいちばん安い料金です。体重が重いほど高くなります。自宅に来る訪問火葬や、骨壺・納骨は別の料金のことがあります。"),
 }
 WHEN = "2026年11月時点"
+GUIDE = {'pet-sitter': ('ペットシッターの料金の相場', '/guide/pet-sitter-cost/'), 'dog-trainer': ('しつけ教室・ドッグトレーナーの料金の相場', '/guide/dog-training-cost/'), 'rojin-home': ('老犬ホームの費用（月額・入所金・医療費）', '/guide/rojin-home-cost/'), 'trimming': ('トリミングの料金の相場（犬種ごと）', '/guide/trimming-cost/'), 'sougi': ('ペットの火葬の種類と料金', '/guide/pet-cremation-types/')}
 
 def _yen(v): return f"{v:,}円"
 
@@ -30,7 +31,7 @@ def price_html(slug):
     sec = (f'<!--hub-price--><div class="emg-tips hub-price" id="soba"><h2>{h["name"]}の料金の目安</h2>'
            f'<p>{WHEN}に各事業者が公表している料金から、それぞれのいちばん安い基本の料金を並べ、多い幅（安いほうから4分の1〜4分の3）とまん中の金額を出しました。</p>'
            f'<div class="tbl"><table class="pp-tbl"><thead><tr><th>頼むこと</th><th>多い幅</th><th>まん中</th></tr></thead><tbody>{trs}</tbody></table></div>'
-           f'<p>{h["note"]}</p><p class="emg-tips-note">確定の料金は、問い合わせのときに事業者からの答えでご確認ください。</p></div><!--/hub-price-->')
+           f'<p>{h["note"]}</p><p>くわしくは記事「<a href="{GUIDE[slug][1]}">{GUIDE[slug][0]}</a>」へ。</p><p class="emg-tips-note">確定の料金は、問い合わせのときに事業者からの答えでご確認ください。</p></div><!--/hub-price-->')
     ans = "各事業者が公表している料金では、" + "、".join(f"{lab}は{_yen(s['lo'])}〜{_yen(s['hi'])}が多く、まん中は{_yen(s['mid'])}" for lab, s in rs) + "です。" + h["note"]
     return sec, ans
 
@@ -62,6 +63,8 @@ def apply(ROOT):
             before = json.dumps(d, ensure_ascii=False)
             arr = d if isinstance(d, list) else [d]
             for o in arr:
+                if isinstance(o, dict) and o.get("@type") == "ItemList":  # 公式サイトへのURLはデータにだけ持つ（2026-12-02 の決まり）。ページも軽くなる
+                    for li in o.get("itemListElement", []): li.pop("url", None)
                 if isinstance(o, dict) and o.get("@type") == "FAQPage":
                     me = o.setdefault("mainEntity", [])
                     hit = [x for x in me if x.get("name") == q]
@@ -72,7 +75,25 @@ def apply(ROOT):
         t = re.sub(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', _ld, t, flags=re.S)
         if t != t0:
             open(f, "w", encoding="utf-8").write(t); n += 1
-    return n
+    return n + detective(ROOT)
+
+def detective(ROOT):
+    """/pet-detective/ に料金の相場の節（tools/guides_cost.py と同じ数字）と記事へのリンクを足す"""
+    import guides_cost as GC
+    f = os.path.join(ROOT, "pet-detective", "index.html")
+    md, m3 = GC._mm(GC.DET["day"]), GC._mm(GC.DET["three"])
+    if not (os.path.exists(f) and md and m3): return 0
+    t0 = t = open(f, encoding="utf-8").read()
+    sec = (f'<!--hub-price--><section style="padding-top:0"><div class="wrap"><div class="emg-tips hub-price" id="soba"><h2>ペット探偵の料金の目安</h2>'
+           f'<div class="tbl"><table class="pp-tbl"><thead><tr><th>プランの形</th><th>いちばん安い〜高い</th><th>まん中</th></tr></thead><tbody>'
+           f'<tr><td>1日（6〜8時間）</td><td>{md[0]:,}円〜{md[2]:,}円</td><td>{md[1]:,}円</td></tr>'
+           f'<tr><td>3日間</td><td>{m3[0]:,}円〜{m3[2]:,}円</td><td>{m3[1]:,}円</td></tr></tbody></table></div>'
+           f'<p>{WHEN}に各社が公表しているプランのいちばん安い金額です。交通費・チラシ代・成功報酬が別にかかる会社があります。'
+           f'くわしくは記事「<a href="/guide/pet-detective-cost/">ペット探偵の料金の相場</a>」へ。</p></div></div></section><!--/hub-price-->')
+    t, k = re.subn(r'<!--hub-price-->.*?<!--/hub-price-->', lambda m: sec, t, count=1, flags=re.S)
+    if not k: t = t.replace("</main>", sec + "\n</main>", 1)
+    if t != t0: open(f, "w", encoding="utf-8").write(t); return 1
+    return 0
 
 if __name__ == "__main__":
     import sys; print(apply(sys.argv[1] if len(sys.argv) > 1 else "."))
