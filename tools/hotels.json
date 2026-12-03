@@ -3082,6 +3082,63 @@
    ]
   },
   {
+   "id": "PHt5a848ac",
+   "name": "チワワとプードル",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "杉並区",
+   "url": "https://chiwapoo.jp/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "受付時間 10:00–19:00",
+     "src": "https://chiwapoo.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "専用駐車場なし（近隣にコインパーキングあり）",
+     "src": "https://chiwapoo.jp/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "混合ワクチン接種証明書",
+     "src": "https://chiwapoo.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "料金は初回のみ前払いです。各種クレジットカード、キャッシュレス決済、口座振替をご利用いただけます。",
+     "src": "https://chiwapoo.jp/trimming/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "10:00〜19:00(不定休)",
+     "src": "https://chiwapoo.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル1泊（税込）：小型犬（チワワなど）4,950円・中型犬（コーギー・ビーグル・フレンチブルドッグなど）6,050円",
+     "src": "https://chiwapoo.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 4950,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHt04f3ecb",
    "name": "Tiara Dogs",
    "prefs": [
@@ -9516,6 +9573,49 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHt78d01c6",
+   "name": "PET HOUSE BARON",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "江戸川区",
+   "url": "https://pethouse-baron.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "●受付時間／チェックイン10:00、チェックアウトは原則18:00（18時以降はご相談ください）",
+     "src": "https://pethouse-baron.com/price.html",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "駐車場",
+     "v": "※駐車場はありません。最寄りの有料パーキングをご利用ください。",
+     "src": "https://pethouse-baron.com/access.html",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "対象の動物",
+     "v": "現在、大型犬以上のワンちゃんはお預かりできません。 ご了承ください。",
+     "src": "https://pethouse-baron.com/price.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "宿泊プラン1泊2日（1頭・税抜）：猫はスタンダード・タイプ7,500円・ファーストクラス・タイプ9,000円",
+     "src": "https://pethouse-baron.com/price.html",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 7500,
+     "tax": "抜"
+    }
+   ],
+   "checked": "2026-11-22"
+  },
+  {
    "id": "PHc607846",
    "name": "ペットシッター リトル・サマー",
    "prefs": [
@@ -10472,54 +10572,6 @@
    ],
    "checked": "2026-11-23",
    "pickup": true
-  },
-  {
-   "id": "PHt5a848ac",
-   "name": "チワワとプードル",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "杉並区",
-   "url": "https://chiwapoo.jp/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "受付時間 10:00–19:00",
-     "src": "https://chiwapoo.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "専用駐車場なし（近隣にコインパーキングあり）",
-     "src": "https://chiwapoo.jp/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "混合ワクチン接種証明書",
-     "src": "https://chiwapoo.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "料金は初回のみ前払いです。各種クレジットカード、キャッシュレス決済、口座振替をご利用いただけます。",
-     "src": "https://chiwapoo.jp/trimming/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "10:00〜19:00(不定休)",
-     "src": "https://chiwapoo.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
   },
   {
    "id": "PHkfa698e",
@@ -22039,40 +22091,6 @@
    ]
   },
   {
-   "id": "PHt78d01c6",
-   "name": "PET HOUSE BARON",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "江戸川区",
-   "url": "https://pethouse-baron.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "●受付時間／チェックイン10:00、チェックアウトは原則18:00（18時以降はご相談ください）",
-     "src": "https://pethouse-baron.com/price.html",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "駐車場",
-     "v": "※駐車場はありません。最寄りの有料パーキングをご利用ください。",
-     "src": "https://pethouse-baron.com/access.html",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "対象の動物",
-     "v": "現在、大型犬以上のワンちゃんはお預かりできません。 ご了承ください。",
-     "src": "https://pethouse-baron.com/price.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-22"
-  },
-  {
    "id": "PHt7723491",
    "name": "BAWBAW+",
    "prefs": [
@@ -23228,6 +23246,28 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PHtfe90771",
+   "name": "トリミングサロン クオーレ",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "江戸川区",
+   "url": "https://cuore-trimming.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ホテル1泊（税込）：5kgまで4,950円・10kgまで5,500円",
+     "src": "https://cuore-trimming.com/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 4950,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-22"
   },
   {
    "id": "PH-HT252",
@@ -33717,6 +33757,84 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHtaaf7c61",
+   "name": "小岩どうぶつ診療センター",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "江戸川区",
+   "url": "https://www.koiwaacc.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "原則、過去1年以内に混合ワクチン接種、狂犬病予防注射、１か月以内にノミ、マダニ予防がお済の方とさせて頂いております。",
+     "src": "https://www.koiwaacc.com/hotel/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル1泊（税込）：10kg未満4,400円・20kg未満6,600円・20kg以上8,800円・猫4,400円（はじめての方は預ける前に一度診察が必要）",
+     "src": "https://www.koiwaacc.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 4400,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-22"
+  },
+  {
+   "id": "PHt2569357",
+   "name": "andWAN",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "杉並区",
+   "url": "https://andwan.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "・わんちゃんの受け渡しは、サロンの営業時間内（10:00～19:00）となっております。強いご希望がありましたら営業時間の前後1時間までは時間外での受け渡しも対応可能です。その場合30分ににつき￥1,100の時間外料金が発生致しますので予めご了承ください。",
+     "src": "https://andwan.com/menu.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "初回ご利用時には、1 年以内に接種した混合ワクチン・狂犬病予防接種の証明書を確認させていただきます。",
+     "src": "https://andwan.com/menu.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "休業日：不定休",
+     "src": "https://andwan.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "駐車場",
+     "v": "近隣にコインパーキングあり",
+     "src": "https://andwan.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル1泊2日（スタンダードコース）：7,150円（シャンプーかトリミングを3回以上使った子だけ）",
+     "src": "https://andwan.com/menu.html",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 7150
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHC149",
    "name": "ドッグコミュニティベース キャリーヌ",
    "prefs": [
@@ -34528,18 +34646,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PHtfe90771",
-   "name": "トリミングサロン クオーレ",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "江戸川区",
-   "url": "https://cuore-trimming.com/",
-   "services": "ペットホテル",
-   "facts": [],
-   "checked": "2026-11-22"
   },
   {
    "id": "PHt2623cce",
@@ -47231,26 +47337,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PHtaaf7c61",
-   "name": "小岩どうぶつ診療センター",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "江戸川区",
-   "url": "https://www.koiwaacc.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "原則、過去1年以内に混合ワクチン接種、狂犬病予防注射、１か月以内にノミ、マダニ予防がお済の方とさせて頂いております。",
-     "src": "https://www.koiwaacc.com/hotel/",
-     "by": "site",
-     "checked": "2026-11-22"
-    }
-   ],
-   "checked": "2026-11-22"
-  },
-  {
    "id": "PHt0f4f482",
    "name": "CHERIWANGE 池袋店",
    "prefs": [
@@ -53666,47 +53752,6 @@
      "checked": "2026-11-29"
     }
    ]
-  },
-  {
-   "id": "PHt2569357",
-   "name": "andWAN",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "杉並区",
-   "url": "https://andwan.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "・わんちゃんの受け渡しは、サロンの営業時間内（10:00～19:00）となっております。強いご希望がありましたら営業時間の前後1時間までは時間外での受け渡しも対応可能です。その場合30分ににつき￥1,100の時間外料金が発生致しますので予めご了承ください。",
-     "src": "https://andwan.com/menu.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "初回ご利用時には、1 年以内に接種した混合ワクチン・狂犬病予防接種の証明書を確認させていただきます。",
-     "src": "https://andwan.com/menu.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "休業日：不定休",
-     "src": "https://andwan.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "駐車場",
-     "v": "近隣にコインパーキングあり",
-     "src": "https://andwan.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
   },
   {
    "id": "PHkf5c74f",
