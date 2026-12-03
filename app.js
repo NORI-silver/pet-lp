@@ -12,6 +12,17 @@ var REVIEW_ON_CLICK = true;
 var DEMO = {tok: (function(){ try { var tok = new URLSearchParams(location.search).get("demo") || ""; return PUBLIC_PAUSE.indexOf(tok.split(".")[0]) < 0 ? tok : ""; } catch (e) { return ""; } })(), ok: false, name: ""};
 /* アクセス解析に操作の回数だけを送る（入力内容は送らない）。ga.js が動いていないときは何もしない */
 function track(name, params){ if (window.gtag) gtag("event", name, params || {}); }
+// 候補が画面の外で出たとき、画面の下で知らせる（2026-12-03 Nori「タクシーの申し込み全然ないけどなぜ？改善できないの？」。日時を入れたあと結果が2画面下に出て気づかれていなかった）
+function showPeek(n){
+  var pk = document.getElementById("resultsPeek"), tt = document.getElementById("partnerTitle"), pb = document.getElementById("pickBar");
+  if (!pk) { pk = document.createElement("button"); pk.type = "button"; pk.id = "resultsPeek"; pk.className = "results-peek"; pk.hidden = true; document.body.appendChild(pk);
+    pk.addEventListener("click", function(){ track("results_peek_click"); pk.hidden = true; var t = document.getElementById("partnerTitle"); if (t) window.scrollTo({top: t.getBoundingClientRect().top + scrollY - 80, behavior:"smooth"}); });
+    window.addEventListener("scroll", function(){ var t = document.getElementById("partnerTitle"); if (!pk.hidden && t && t.getBoundingClientRect().top < innerHeight * 0.8) pk.hidden = true; }, {passive:true}); }
+  if (!tt || tt.getBoundingClientRect().top < innerHeight || (pb && !pb.hidden)) return;
+  pk.textContent = n ? "会社と料金の目安が出ました（" + n + "社）↓" : "結果が出ました ↓";
+  if (pk.hidden) track("results_peek", {count: n || 0});
+  pk.hidden = false;
+}
 /* 計測に使う項目の名前（ペットごとの欄は pet_… にまとめる）。値は使わない */
 function fieldName(el){ return String(el && (el.name || el.id) || "").replace(/^p\d+_/, "pet_").slice(0, 40); }
 var formEntry = "";
@@ -33,7 +44,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
   var routeDetails = null, quoteCards = [], chosenQuote = null, chosenPicks = [], quoteSeq = 0, sending = false; // chosenPicks：複数社に依頼するとき選んだ会社
   var quoteLegs = null, chosenGo = null, chosenBack = null; // 往復を行き・帰りで別の会社に頼むとき
   var quoteTimer = 0, quoteRefreshTimer = 0, intakeEditing = false;
-  function clearPartners(){
+  function clearPartners(){ var rpk = document.getElementById("resultsPeek"); if (rpk) rpk.hidden = true;
     quoteSeq++; quoteCards = []; chosenQuote = null; chosenPicks = []; quoteLegs = null; chosenGo = null; chosenBack = null;
     $("partnerResults").hidden = true; $("partnerCards").replaceChildren(); $("partnerRest").replaceChildren(); $("partnerRestBtn").hidden = true; restOpen = false;
     $("legSplit").hidden = true; $("legGo").replaceChildren(); $("legBack").replaceChildren();
@@ -173,6 +184,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
       result.cards = visible(result.cards);
       quoteLegs = result.legs ? {go:visible(result.legs.go), back:visible(result.legs.back)} : null; scoresReady = result.scores === 1; // 予約のしくみが新しい版のときだけ星をまとめて取り寄せる
       paintPartners(result.cards);
+      showPeek(result.cards.length);
       // 戦略の数字（2026-11-08）：候補を出した回数・問い合わせできる会社が1社以上出た回数。1ページで1回だけ数える
       if (!partnersTracked) { var nb = result.cards.filter(function(c){ return !c.display_only; }).length; partnersTracked = true; track("view_partners", {count: result.cards.length, bookable: nb, pref: $("pref").value}); if (nb) track("view_bookable", {count: nb, pref: $("pref").value}); }
       quoteRefreshTimer = setTimeout(function(){clearPartners();queuePartners();}, 14*60000);
