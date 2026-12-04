@@ -80,7 +80,7 @@
     parents.forEach(function(par){
       var cs = cards.filter(function(c){ return c.parentNode === par; });
       var anchor = cs[cs.length - 1].nextSibling;
-      cs.slice().sort(function(a, b){ return (any ? a._rank - b._rank : 0) || a._ord - b._ord; }).forEach(function(c){ par.insertBefore(c, anchor); });
+      cs.slice().sort(function(a, b){ return (any ? a._rank - b._rank : 0) || ((a.querySelector(".fac-ask") ? 0 : 1) - (b.querySelector(".fac-ask") ? 0 : 1)) || a._ord - b._ord; }).forEach(function(c){ par.insertBefore(c, anchor); });
     });
     heads();
     now.textContent = "";

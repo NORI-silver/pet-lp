@@ -54,7 +54,8 @@ it._cl = it.hasAttribute("data-closed");
         else if (mode === "name") { var na = at(a,"data-name") || "", nb = at(b,"data-name") || ""; if (na !== nb) return na < nb ? -1 : 1; }
         else if (mode === "priceAsc") { var ya = a._yen || 1e12, yb = b._yen || 1e12; if (ya !== yb) return ya - yb; }
         else if (mode === "priceDesc") { var za = a._yen || -1, zb = b._yen || -1; if (za !== zb) return zb - za; }
-        return a._idx - b._idx;
+        // 問い合わせを送れるカードを先に（facility.js）
+        return (!a.querySelector(".fac-ask")-!b.querySelector(".fac-ask"))||a._idx-b._idx;
       });
       arr.forEach(function(it){ g[0].appendChild(it); });
     });
