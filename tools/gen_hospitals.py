@@ -327,9 +327,11 @@ def render_hub(ctx):
             data[pf] = d
     nvet = sum(len(v) for pf, v in VB.items() if gen_vetclinics._page_ok(v, gen_vetclinics.PREF_MIN))
     # [B] 2026-12-03 内部リンク：県のページ（いつもの病院）へ、このページから普通のリンクでも行けるようにする（これまで県の選択だけ）
-    vlinks = ('<div class="sh"><h2>県から動物病院をさがす</h2><p>県ごとのページで、近くの動物病院の診療時間と場所を見られます。</p></div><ul class="other">'
-              + ''.join(f'<li><a href="/hospital/{data[pf]["s"]}/">{e(pf)}の動物病院</a></li>' for _, prefs in ctx["emg_regions"] for pf in prefs if data[pf]["vet"][0])
-              + '</ul>')
+    _vl = [f'<li><a href="/hospital/{data[pf]["s"]}/">{e(pf)}の動物病院</a></li>' for _, prefs in ctx["emg_regions"] for pf in prefs if data[pf]["vet"][0]]
+    # 20県をこえたら折りたたむ（品質の決まり B5、2026-12-04）
+    vlinks = ('<div class="sh"><h2>県から動物病院をさがす</h2><p>県ごとのページで、近くの動物病院の診療時間と場所を見られます。</p></div>'
+              + (f'<details><summary>都道府県の一覧を開く（{len(_vl)}）</summary><ul class="other">' if len(_vl) >= 20 else '<ul class="other">')
+              + ''.join(_vl) + ('</ul></details>' if len(_vl) >= 20 else '</ul>'))
     TILES = [("vet", "🏥", "いつもの病院", "近くの動物病院・診療時間"),
              ("night", "🌙", "夜間・救急", "夜中・休日に診てほしい"),
              ("visit", "🏠", "往診", "家に来てほしい"),
