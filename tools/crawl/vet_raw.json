@@ -1,41 +1,62 @@
 {
- "_note": "w-guide sources batch 6",
- "search": [],
+ "_note": "w-guide sources batch 7",
+ "search": [
+  {
+   "pref": "q-catvomit",
+   "q": "猫 吐く 獣医師会"
+  },
+  {
+   "pref": "q-hematuria",
+   "q": "犬 血尿 獣医師会"
+  },
+  {
+   "pref": "q-escape",
+   "q": "猫 脱走 防止 環境省 屋内飼養"
+  },
+  {
+   "pref": "q-kennel",
+   "q": "ケンネルコフ 獣医師会 犬 咳"
+  },
+  {
+   "pref": "q-cough",
+   "q": "犬 咳 獣医師会 気管虚脱"
+  }
+ ],
  "fetch": [
   {
-   "pref": "saitama-choco",
-   "url": "https://www.saitama-vma.org/topics/%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88%E3%82%92%E7%8A%AC%E3%81%AB%E3%81%82%E3%81%92%E3%81%AA%E3%81%84%E3%81%A7%EF%BC%81/",
+   "pref": "merck-catvomit",
+   "url": "https://www.merckvetmanual.com/cat-owners/digestive-disorders-of-cats/vomiting-in-cats",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "osaka-cold",
-   "url": "https://www.osakafuju.or.jp/knowledge/daily_protection.html",
+   "pref": "merck-kennel",
+   "url": "https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/canine-infectious-respiratory-disease-complex",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "fukuoka-uro",
-   "url": "https://fukuoka-shiju.jp/medicine/medicine017/",
+   "pref": "merck-trachea",
+   "url": "https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/tracheal-collapse-in-small-animals",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "saitama-heat",
-   "url": "https://www.saitama-vma.org/topics/%E7%86%B1%E4%B8%AD%E7%97%87%E3%81%AB%E6%B3%A8%E6%84%8F%E3%81%97%E3%82%88%E3%81%86%EF%BC%81/",
+   "pref": "merck-hairball",
+   "url": "https://www.merckvetmanual.com/digestive-system/diseases-of-the-stomach-and-intestines-in-small-animals/gastrointestinal-obstruction-in-small-animals",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "tochigi-cold2",
-   "url": "https://www.tochigi-vet.or.jp/other/pet/pet_01_16.html",
-   "noscript": false,
+   "pref": "moe-indoorcat",
+   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/indoorcat.html",
+   "noscript": true,
    "max": 0
   },
   {
-   "pref": "tochigi-epi2",
-   "url": "https://www.tochigi-vet.or.jp/other/pet/pet_01_11.html",
-   "noscript": false,
+   "pref": "merck-uti-dog",
+   "url": "https://www.merckvetmanual.com/urinary-system/infectious-diseases-of-the-urinary-system-in-small-animals/bacterial-cystitis-in-small-animals",
+   "noscript": true,
    "max": 0
   }
  ]
