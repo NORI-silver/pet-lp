@@ -1,151 +1,135 @@
 {
- "_note": "w-guide sources batch 2 (12/4)",
+ "_note": "w-guide sources batch 3 (12/4)",
  "search": [
   {
-   "pref": "saitama-vma",
-   "q": "埼玉県獣医師会 犬 下痢 嘔吐"
+   "pref": "merck-seizure-s",
+   "q": "Merck Veterinary Manual dog owners seizure disorders"
   },
   {
-   "pref": "vma-diarrhea",
-   "q": "獣医師会 下痢 子犬 パルボ 受診"
+   "pref": "merck-uri-s",
+   "q": "Merck Veterinary Manual cat owners urinary obstruction"
   },
   {
-   "pref": "moe-cat-move",
-   "q": "環境省 猫 引っ越し 迷子 マイクロチップ 変更"
+   "pref": "vma-seizure",
+   "q": "獣医師会 犬 てんかん 発作 対処"
   },
   {
-   "pref": "jal-pet",
-   "q": "国内線 ペット 預かり 短頭種 JAL ANA"
+   "pref": "vma-cold",
+   "q": "獣医師会 犬 寒さ 冬 注意"
   },
   {
-   "pref": "chipcost",
-   "q": "マイクロチップ 装着 費用 獣医師会 助成 自治体"
+   "pref": "vma-cat-uri",
+   "q": "獣医師会 猫 下部尿路疾患 おしっこ"
+  },
+  {
+   "pref": "moe-cat-move2",
+   "q": "猫 引っ越し 脱走 防止 自治体 動物愛護センター"
+  },
+  {
+   "pref": "chip-fee",
+   "q": "マイクロチップ 装着 費用 円 動物病院 獣医師会"
   }
  ],
  "fetch": [
   {
-   "pref": "jvma-second",
-   "url": "https://jvma-vet.jp/mag/06111/a9.htm",
+   "pref": "merck-seizure",
+   "url": "https://www.merckvetmanual.com/dog-owners/brain-spinal-cord-and-nerve-disorders-of-dogs/seizure-disorders-in-dogs",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "shizu-swallow",
-   "url": "https://www.shizujyu.com/pages/325/",
+   "pref": "merck-cat-uri",
+   "url": "https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/urinary-tract-obstruction-in-cats",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "moe-food",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/petfood_guide_1808.html",
+   "pref": "jvma-chip",
+   "url": "https://jvma-vet.jp/microchip/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "moe-food-pdf",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/petfood_guide_1808/pdf/full.pdf",
+   "pref": "mc-faq",
+   "url": "https://reg.mc.env.go.jp/owner/faq",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "tokyo-food",
-   "url": "https://www.hokeniryo.metro.tokyo.lg.jp/kankyo/aigo/doubutsu_oshirase/petfood",
+   "pref": "mc-system",
+   "url": "https://reg.mc.env.go.jp/owner/microchip_registration_system",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "moe-catindoor",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/h2706e/pdf/full.pdf",
+   "pref": "kyoto-chip",
+   "url": "https://www.city.kyoto.lg.jp/hokenfukushi/page/0000311220.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "moe-catindoor2",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/h2711a/pdf/04.pdf",
+   "pref": "manno-chip",
+   "url": "https://www.town.manno.lg.jp/page/9086.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "moe-jutaku",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/h2202.pdf",
+   "pref": "ishioka-chip",
+   "url": "https://www.city.ishioka.lg.jp/kurashi_tetsuzuki/pet/pet/page009293.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "moe-dis",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/h3009a.html",
+   "pref": "hadano-chip",
+   "url": "https://www.city.hadano.kanagawa.jp/soshiki/7/1047/3/2447.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "moe-dis-b3a",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/h3009a/b-3a.pdf",
+   "pref": "hiroshima-chip",
+   "url": "https://www.pref.hiroshima.lg.jp/site/apc/hiroshima-mc.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "moe-dis-a1a",
+   "pref": "wbgt-poster",
+   "url": "https://www.wbgt.env.go.jp/pdf/pr/heatillness_poster_dobutsu_aigo_2025.pdf",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "moe-heat2",
+   "url": "https://www.env.go.jp/press/press_05067.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "jal-pet",
+   "url": "https://www.jal.co.jp/jp/ja/dom/support/pet/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "ana-pet",
+   "url": "https://www.ana.co.jp/ja/jp/guide/reservation/support/domestic/pets/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "nagasaki-heat",
+   "url": "https://www.pref.nagasaki.jp/doc/page-743643.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "bunkyo-heat",
+   "url": "https://www.city.bunkyo.lg.jp/b026/p007623.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "moe-dis-guide",
    "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/h3009a/a-1a.pdf",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "moe-dis-law",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/1_law/disaster.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "moe-heat",
-   "url": "https://www.env.go.jp/press/109590.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "chiba-heat",
-   "url": "https://www.pref.chiba.lg.jp/eishi/pet/inu-neko/petnettyuusyo.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "saitama-carsick",
-   "url": "https://www.saitama-vma.org/topics/%E4%B9%97%E3%82%8A%E7%89%A9%EF%BC%88%E8%BB%8A%EF%BC%89%E3%81%AB%E9%85%94%E3%81%A3%E3%81%A6%E3%81%97%E3%81%BE%E3%81%86%E3%83%AF%E3%83%B3%E3%81%A1%E3%82%83%E3%82%93%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AB/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "merck-gi",
-   "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-stomach-and-intestines-in-dogs",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "merck-flutd",
-   "url": "https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/feline-lower-urinary-tract-disorders",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "merck-foreign",
-   "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/foreign-bodies-in-dogs",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "avma2",
-   "url": "https://www.avma.org/resources/pet-owners/emergencycare/animal-emergencies",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "jsfm-cfc",
-   "url": "https://www.jsfm-catfriendly.com/cfc/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "moe-chipqa",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/pickup/chip_qa.html",
    "noscript": true,
    "max": 0
   }
