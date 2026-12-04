@@ -631,15 +631,19 @@ function xrows_(sh) {
 function xset_(sh, head, row, col, val) { var k = head.indexOf(col); if (k >= 0) sh.getRange(row, k + 1).setValue(val); }
 function extNever_(cat, fid, name) { return EXT_NEVER.some(function (x) { return x === fid || String(name || '').indexOf(x) >= 0; }); }
 // 送り先：提携していない会社のメール（止めた会社・連絡しない相手は null）
-function extTarget_(cat, fid) {
-  var x = xrows_(xlistSheet_());
+// fname を渡したときは、送り先のタブにまだ行のない会社も「送り先をさがして送る」（find）で返す（Nori 2026-12-04「全部出して」）。
+// その会社には Mac の AI が公式サイトからメールかフォームを見つけて送り、見つけた送り先をタブに足す。
+function extTarget_(cat, fid, fname) {
+  var x = xrows_(xlistSheet_()), hit = false;
   for (var i = 0; i < x.rows.length; i++) {
     var r = x.rows[i];
     if (String(r['分野']).trim() !== cat || String(r['ID']).trim() !== fid) continue;
+    hit = true;
     var mail = String(r['メール']).trim(), form = String(r['フォーム'] || '').trim(), okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail), okForm = /^https?:\/\/\S+$/.test(form);
     if ((!okMail && !okForm) || /^(止める|フォーム不可)$/.test(String(r['受け取り']).trim()) || extNever_(cat, fid, r['名前'])) return null;
     return { name: String(r['名前']).trim(), email: okMail ? mail : '', form: okMail ? '' : form, keep: String(r['受け取り']).trim() === '受け取る', row: r._row };
   }
+  if (!hit && fname && !extNever_(cat, fid, fname)) return { name: clip_(fname, 80).trim() || fid, email: '', form: '', find: true, keep: false, row: 0 };
   return null;
 }
 function extIsPartner_(cat, fid) {
@@ -721,7 +725,7 @@ function extAsk_(p) {
   if (!EXT_CATS[cat] || !fid || !name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'missing' };
   if (cat !== 'taxi' && extIsPartner_(cat, fid)) return facAsk_(p); // 提携している施設は今までの流れ
   if (cat === 'taxi' && extIsPartner_(cat, fid)) return { ok: false, error: 'partner' }; // 提携しているタクシーは、ふつうの問い合わせ（フォームの送信）で
-  var fv = facFields_(p), t = extTarget_(cat, fid);
+  var fv = facFields_(p), t = extTarget_(cat, fid, cat === 'taxi' ? '' : p.fname);
   if (!t) return { ok: false, error: 'no_route' };
   t.fid = fid;
   var alts = String(p.alts || '').split(',').map(function (x) { return clip_(x, 40).trim(); }).filter(function (x) { return x && x !== fid; }).slice(0, 6);
@@ -734,7 +738,7 @@ function extCreate_(cat, fid, t, o) {
   var mine = x.rows.filter(function (r) { return r['分野'] === cat && String(r['会社ID']) === fid && r['テスト'] !== '○'; });
   var replied = mine.some(function (r) { return [XREQ_ST.YES, XREQ_ST.NO, XREQ_ST.DONE].indexOf(r['結果']) >= 0; });
   if (!t.keep && !replied && mine.filter(function (r) { return r['結果'] === XREQ_ST.NONE; }).length >= EXT_NOREPLY_MAX) return { ok: false, error: 'no_reply_company' };
-  var lag = t.form ? EXT_FORM_LAG_H * 3600e3 : 0; // フォームの会社は届くのが遅れる
+  var lag = t.form || t.find ? EXT_FORM_LAG_H * 3600e3 : 0; // フォームの会社は届くのが遅れる
   var sendAt = extNextSend_(now), due = new Date(sendAt.getTime() + lag + (EXT_WAIT_H[cat] || 24) * 3600e3);
   if (cat === 'taxi' && o.pickupAt) { // タクシーはお迎えの1時間前には返事がそろうように。間に合わないときは送らない
     var lim = new Date(o.pickupAt - 3600e3);
@@ -761,7 +765,7 @@ function extCreate_(cat, fid, t, o) {
 }
 function extSendCompany_(cat, t, id, fv, due, test) {
   var live = EXT_LIVE && !test, b = extBrand_(cat);
-  if (live && t.form) return extFormMail_(cat, t, id, extSubject_(cat, fv, id), extMailText_(cat, t, id, fv, due), 1);
+  if (live && (t.form || t.find)) return extFormMail_(cat, t, id, extSubject_(cat, fv, id), extMailText_(cat, t, id, fv, due), 1);
   MailApp.sendEmail({ to: live ? t.email : adminEmail_(), name: b,
     subject: (live ? '' : '[まだ送っていません：' + t.name + ' あて] ') + extSubject_(cat, fv, id),
     body: extMailText_(cat, t, id, fv, due), htmlBody: extMailHtml_(cat, t, id, fv, due) });
@@ -770,9 +774,11 @@ function extSendCompany_(cat, t, id, fv, due, test) {
 // フォームだけの会社：運営者に「フォームで送る」を届ける（Mac の AI が入れる。門 tools/mon.py を通す）
 function extFormMail_(cat, t, id, subj, body, step) {
   MailApp.sendEmail({ to: adminEmail_(), name: extBrand_(cat),
-    subject: '[フォームで送る' + (step === 2 ? '・2通目（飼い主さまの連絡先）' : '') + '] ' + t.name + '（' + id + '）',
-    body: t.name + ' はメールの宛先がないので、公式サイトのフォームから送ってください（門 mon.py を通す）。' + (step === 2 ? '飼い主さまが選んだので、お名前とご連絡先を伝える2通目です。' : '') + '\n\n' +
-      '■ フォーム\n' + t.form + '\n\n■ 入れるもの\n・お名前：' + extBrand_(cat) + '（人の名前が必須なら、運営のメモの名前）\n・メール：' + CONFIG.FROM_EMAIL + '\n・電話・住所：必須の欄だけ、運営のメモのとおり\n・件名（欄があれば）：' + subj + '\n・本文：下の「ここから」〜「ここまで」をそのまま\n\n' +
+    subject: (t.find ? '[送り先をさがして送る' : '[フォームで送る') + (step === 2 ? '・2通目（飼い主さまの連絡先）' : '') + '] ' + t.name + '（' + id + '）',
+    body: (t.find
+      ? t.name + '（' + EXT_CATS[cat] + '・ID ' + (t.fid || '') + '）は、まだ送り先を集めていない施設です。公式サイト（pet-lp の tools/ のデータで ID を引く）からメールの宛先か問い合わせフォームを見つけて送ってください（門 mon.py を通す。メールなら件名と本文をそのまま）。見つけた宛先・フォームは、予約シートの「送り先（提携していない会社）」タブに足してください（次からは自動で送れます）。LINE・電話だけのときも、下のリンクを押してください。'
+      : t.name + ' はメールの宛先がないので、公式サイトのフォームから送ってください（門 mon.py を通す）。') + (step === 2 ? '飼い主さまが選んだので、お名前とご連絡先を伝える2通目です。' : '') + '\n\n' +
+      (t.form ? '■ フォーム\n' + t.form + '\n\n' : '') + '■ 入れるもの\n・お名前：' + extBrand_(cat) + '（人の名前が必須なら、運営のメモの名前）\n・メール：' + CONFIG.FROM_EMAIL + '\n・電話・住所：必須の欄だけ、運営のメモのとおり\n・件名（欄があれば）：' + subj + '\n・本文：下の「ここから」〜「ここまで」をそのまま\n\n' +
       '■ 画像の確認（ロボット確認）が出た・送れなかったときは、送らずにこのリンクを開いて「送れなかった」を押す\n（この会社を送り先から外し、飼い主さまにほかの候補をご案内します）\n' + xUrl_('xformng', id) + '\n\n' +
       '――――― ここから\n' + body + '\n――――― ここまで' });
 }
@@ -784,7 +790,9 @@ function extFormNgPage_(q) {
   if (q.go !== '1') return page_('フォームで送れなかったことにします', '<p>' + esc_(r['会社']) + '（' + esc_(r['受付番号']) + '）を送り先から外し、飼い主さまにほかの候補をご案内します。</p>' +
     '<form method="get" action="' + esc_(linkBase_()) + '" target="_top">' + hidden_('a', 'xformng') + hidden_('id', q.id) + hidden_('k', q.k) + hidden_('go', '1') + '<button type="submit">送れなかった</button></form>');
   var l = xlistSheet_(), lx = xrows_(l);
-  lx.rows.forEach(function (y) { if (String(y['分野']) === r['分野'] && String(y['ID']) === String(r['会社ID'])) { xset_(l, lx.head, y._row, '受け取り', 'フォーム不可'); xset_(l, lx.head, y._row, '変えた日時', new Date()); } });
+  var had = false;
+  lx.rows.forEach(function (y) { if (String(y['分野']) === r['分野'] && String(y['ID']) === String(r['会社ID'])) { had = true; xset_(l, lx.head, y._row, '受け取り', 'フォーム不可'); xset_(l, lx.head, y._row, '変えた日時', new Date()); } });
+  if (!had) l.appendRow([r['分野'], r['会社ID'], r['会社'], '', 'フォーム不可', new Date(), '送り先が見つからない・送れない', '']); // 送り先をさがしても見つからなかった施設
   if ([XREQ_ST.WAIT, XREQ_ST.QUEUE].indexOf(r['結果']) >= 0) { xset_(sh, x.head, r._row, '結果', XREQ_ST.SKIP); extTellOwner_(r, null); }
   return page_('外しました', '<p>' + esc_(r['会社']) + ' を送り先から外しました。' + ([XREQ_ST.WAIT, XREQ_ST.QUEUE].indexOf(r['結果']) >= 0 ? '飼い主さまにほかの候補をご案内しました。' : '') + '</p>');
 }
@@ -873,13 +881,13 @@ function extChoosePage_(q) {
   var fv = {}; try { fv = JSON.parse(r['項目JSON'] || '{}'); } catch (e) {}
   var tell = ['お名前：' + r['お名前'] + ' 様', 'メール：' + r['メール']].concat(r['電話'] ? ['電話：' + r['電話']] : []).concat(cat === 'taxi' ? ['くわしい住所（お迎え・行き先）'] : []);
   if (q.go === '1') {
-    var t = extTarget_(cat, String(r['会社ID'])) || { name: r['会社'], email: '' }, test = r['テスト'] === '○', live = EXT_LIVE && !test && (t.email || t.form);
+    var t = extTarget_(cat, String(r['会社ID']), r['会社']) || { name: r['会社'], email: '' }; t.fid = String(r['会社ID']); var test = r['テスト'] === '○', live = EXT_LIVE && !test && (t.email || t.form || t.find);
     xset_(sh, x.head, r._row, '結果', XREQ_ST.DONE); xset_(sh, x.head, r._row, '確定日時', new Date());
     var full = extRows_(cat, fv, true).map(function (y) { return '・' + y[1] + '：' + y[2]; }).join('\n');
     var subj2 = '【' + b + '】飼い主さまが貴社を選びました（' + r['受付番号'] + '）', body2 = r['会社'] + ' ご担当者さま\n\n先ほどは「お受けできる」とお返事いただき、ありがとうございました。飼い主さまが貴社を選びましたので、お名前とご連絡先をお伝えします。\n\n' +
         '■ お名前：' + r['お名前'] + ' 様\n■ メール：' + r['メール'] + (r['電話'] ? '\n■ 電話：' + r['電話'] : '') + '\n\n■ お問い合わせの内容（受付番号 ' + r['受付番号'] + '）\n' + full +
         '\n\nこのあとの' + (cat === 'taxi' ? '料金とお迎えの時刻のご案内' : 'ご案内') + 'は、飼い主さまへ直接お願いいたします。お名前とご連絡先は、このお問い合わせのためだけにお使いください。\n\n――――――――――\n' + b + '\nhttps://pet.shiokonbu.com/';
-    if (live && t.form) extFormMail_(cat, t, r['受付番号'], subj2, body2, 2);
+    if (live && (t.form || t.find)) extFormMail_(cat, t, r['受付番号'], subj2, body2, 2);
     else MailApp.sendEmail({ to: live ? t.email : adminEmail_(), replyTo: r['メール'], name: b, subject: (live ? '' : '[まだ送っていません：' + r['会社'] + ' あて] ') + subj2, body: body2 });
     MailApp.sendEmail({ to: test ? adminEmail_() : r['メール'], name: b, subject: (test ? '[テスト] ' : '') + '【' + b + '】' + r['会社'] + ' にお名前とご連絡先をお伝えしました',
       body: r['お名前'] + ' 様\n\n' + r['会社'] + ' に、お名前とご連絡先をお伝えしました。' + r['会社'] + ' から' + (cat === 'taxi' ? '料金とお迎えの時刻の' : '') + 'ご連絡があります。その内容でよければ、' + r['会社'] + ' とのあいだでご予約が決まります。\n\n■ 受付番号：' + r['受付番号'] +
@@ -920,7 +928,7 @@ function extTick() {
   x.rows.forEach(function (r) {
     var cat = r['分野'];
     if (r['結果'] === XREQ_ST.QUEUE && extInHours_(now) && (!EXT_DAILY || sent < EXT_DAILY || r['テスト'] === '○') && extQuotaOk_()) {
-      var t = extTarget_(cat, String(r['会社ID']));
+      var t = extTarget_(cat, String(r['会社ID']), r['会社']);
       if (!t) { xset_(sh, x.head, r._row, '結果', XREQ_ST.SKIP); return; }
       t.fid = String(r['会社ID']);
       var fv = {}; try { fv = JSON.parse(r['項目JSON'] || '{}'); } catch (e) {}
@@ -1312,7 +1320,7 @@ function cancelAfterText_(pt) {
 
 /*ROJIN_REVIEWS*/var ROJIN_REVIEW_PLACES = {"R105": {"place": "ChIJ81wI9zmHImARhtAOqSSG7xo", "name": "ペットケアサロンえがお", "addr": "千葉県佐倉市井野1327-2", "tel": "080-1351-9457"}, "R048": {"place": "ChIJHXNDl1lhGGAROzTX8FtPFKk", "name": "まるねこ", "addr": "東京都大田区羽田3-16-10", "tel": ""}};/*/ROJIN_REVIEWS*/
 /*PUBLIC_PAUSE*/var PUBLIC_PAUSE = ["D5598693", "P066"];/*/PUBLIC_PAUSE*/
-/*NO_ASK*/var NO_ASK = ["D0437ae3", "D06b72ea", "D0d1c8b4", "D1132ff9", "D18363bd", "D1e44e13", "D1f53c72", "D2a4caa6", "D3413153", "D3f74ac5", "D40a4aa0", "D436a86d", "D45d6d56", "D4adf70b", "D5f32b1e", "D6125f28", "D678e01f", "D68f9d95", "D692c9a6", "D6c3b09b", "D713b363", "D72024d3", "D72ab934", "D7847612", "D7922e74", "D7d26cb4", "D7d574bf", "D83f23cc", "D853ae97", "D8da1ced", "D91cc62f", "D9895b9b", "D98b1024", "Da9518d0", "Daed391e", "Db28bc5b", "Db405639", "Db9067d3", "Dbcd4199", "Dbf4a40c", "Dc2d8672", "Dd6859ef", "Ddc3e31e", "De65cb2d", "Dedcfcd2", "Df31960d", "Df997a81", "Dfad4b87", "Dfc6c94f", "Dfcb8480"];/*/NO_ASK*/
+/*NO_ASK*/var NO_ASK = ["D0437ae3", "D06b72ea", "D0d1c8b4", "D1132ff9", "D18363bd", "D1e44e13", "D1f53c72", "D2a4caa6", "D3413153", "D3c85024", "D3f74ac5", "D40a4aa0", "D436a86d", "D45d6d56", "D4adf70b", "D5f32b1e", "D6125f28", "D678e01f", "D68f9d95", "D692c9a6", "D6c3b09b", "D713b363", "D72024d3", "D72ab934", "D7847612", "D7922e74", "D7d26cb4", "D7d574bf", "D83f23cc", "D853ae97", "D8da1ced", "D91cc62f", "D9895b9b", "D98b1024", "Da9518d0", "Daed391e", "Db28bc5b", "Db405639", "Db9067d3", "Dbcd4199", "Dbf4a40c", "Dc2d8672", "Dd6859ef", "Ddc3e31e", "De65cb2d", "Dedcfcd2", "Df31960d", "Df997a81", "Dfad4b87", "Dfc6c94f", "Dfcb8480"];/*/NO_ASK*/
 function publicPaused_(id) { return PUBLIC_PAUSE.indexOf(id) >= 0; }
 
 function pickPartners_(r, stage) {

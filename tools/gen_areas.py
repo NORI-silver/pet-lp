@@ -2936,7 +2936,7 @@ import nosite
 print("nosite", nosite.build(ROOT), "files")
 # このサイトから問い合わせを届けられる、提携していない会社・施設のID（メールは入れない。元は pet-db の tools/ext_sendlist.py → tools/ext_ids.json）
 _ext = json.load(open(os.path.join(ROOT, "tools", "ext_ids.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "tools", "ext_ids.json")) else {"on": False, "ids": {}}
-open(os.path.join(ROOT, "ext-ids.json"), "w", encoding="utf-8").write(json.dumps({"on": bool(_ext.get("on")), "ids": _ext.get("ids", {})}, ensure_ascii=False, separators=(",", ":")) + "\n")
+open(os.path.join(ROOT, "ext-ids.json"), "w", encoding="utf-8").write(json.dumps({"on": bool(_ext.get("on")), "all": bool(_ext.get("all")), "no": _ext.get("no", []), "ids": _ext.get("ids", {})}, ensure_ascii=False, separators=(",", ":")) + "\n")
 # 各分野の入口にキービジュアル（気持ちに合う写真＋解決の1行。tools/keyvisual.py、Nori 2026-11-16「各カテゴリでキービジュアルいれて」）
 import keyvisual
 print("keyvisual", keyvisual.build(ROOT), "pages")

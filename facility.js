@@ -91,7 +91,7 @@ function el(tag, cls, text){ var x = document.createElement(tag); if (cls) x.cla
 var NOSITE = {sougi: 1, trainer: 1, sitter: 1, trim: 1, detective: 1};
 var EXT = {on: false, ids: {}};
 function staff(){ try { return localStorage.getItem("petStaff") === "1"; } catch (e) { return false; } }
-function extOk(cat, fid){ return !!fid && (EXT.on || staff()) && (EXT.ids[cat] || []).indexOf(fid) >= 0; }
+function extOk(cat, fid){ return !!fid && (EXT.on || staff()) && (EXT.no || []).indexOf(fid) < 0 && (EXT.all || (EXT.ids[cat] || []).indexOf(fid) >= 0); }
 function canSend(card){ return card.getAttribute("data-partner") === "1" || extOk(card.getAttribute("data-cat"), card.getAttribute("data-fid")); }
 
 var vals = {};
@@ -177,7 +177,7 @@ if (slot) { slot.insertBefore(q, slot.firstChild); if (slot.children.length === 
 else { var r = el("div", "fac-act"); r.appendChild(q); card.appendChild(r); }
 });
 }
-// 送れるカードを先頭へ・作り直したカードにも
+// 作り直したカードにもボタン
 function has(c){ return !!c.querySelector(".fac-ask"); }
 function askDone(){ askBtns(); var ps = []; cards.forEach(function(c){ if (ps.indexOf(c.parentNode) < 0) ps.push(c.parentNode); }); ps.forEach(function(p){ var cs = cards.filter(function(c){ return c.parentNode === p; }), e = cs[cs.length - 1].nextSibling; cs.filter(has).concat(cs.filter(function(c){ return !has(c); })).forEach(function(c){ p.insertBefore(c, e); }); }); }
 try { fetch("/ext-ids.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ids) EXT = j; askDone(); }).catch(askDone); } catch (e) { askDone(); }
@@ -202,7 +202,7 @@ return;
 if (href) { var s = el("a", "fac-site", acts ? "公式サイト ↗" : "公式サイトを見る ↗"); s.setAttribute("data-ga", ""); s.href = siteUrl(href, cat); s.target = "_blank"; s.rel = "noopener"; s.addEventListener("click", function(){ track("official_site", {company_name: (card.getAttribute("data-name") || "").slice(0, 80), host: hostOf(href), cat: cat, id: fid, pref: prefOf(card), from: "button"}); }); row.appendChild(s); }
 if (CONF[cat] && !NOSITE[cat]) { var q = el("button", acts ? "fc-a fc-a-note" : "", acts ? "問い合わせ文" : "問い合わせ文をつくる"); if (acts) q.setAttribute("aria-label", "問い合わせ文をつくる"); q.type = "button"; q.addEventListener("click", function(){ openAsk(card); }); row.appendChild(q); }
 var to = card.getAttribute("data-to");
-if (to && !card.querySelector(".emg-taxi:not(.fc-a-info)")) {  // 料金のリンクがあれば足さない
+if (to && !card.querySelector(".emg-taxi:not(.fc-a-info)")) {
 var tl = (card.getAttribute("data-to-label") || "ここ") + "までのペットタクシーの料金をくらべる";
 var t = el("a", acts ? "fac-taxi fc-a fc-a-car" : "fac-taxi", acts ? "ここまでペットタクシーで行く（料金の目安）" : tl + " →"); if (acts) t.setAttribute("aria-label", tl);
 var pf = prefOf(card);
