@@ -753,6 +753,9 @@ GUIDES.extend(HOSPITAL_GUIDES)
 # 検索の多い言葉に答える記事（ホテルの料金・年末年始・往診・セカンドオピニオンなど。tools/guides_topics.py、2026-12-04）。
 from guides_topics import TOPIC_GUIDES
 GUIDES.extend(TOPIC_GUIDES)
+# 第2弾：犬の具合が悪いとき（救急病院・下痢・嘔吐・誤飲・車酔い。tools/guides_topics2.py、2026-12-04）。
+from guides_topics2 import TOPIC_GUIDES2
+GUIDES.extend(TOPIC_GUIDES2)
 # 第3弾：けいれん・猫のおしっこ・マイクロチップの費用・チョコレート・寒さ対策（tools/guides_topics3.py、2026-12-04）。
 from guides_topics3 import TOPIC_GUIDES3
 GUIDES.extend(TOPIC_GUIDES3)

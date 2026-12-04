@@ -1062,6 +1062,8 @@ def block(b, heading=""):
 # → サイト名は「ペットのくらし窓口」、いちばん上のタクシーの案内・料金の欄・タクシーの締めの箱を出さず、その分野の一覧へつなぐ。
 NON_TAXI_CATS = ("procedure", "care", "money")
 from guides_topics import HUBS as _TOPIC_HUBS
+from guides_topics2 import HUBS2 as _TOPIC_HUBS2
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS2}
 from guides_topics3 import HUBS3 as _TOPIC_HUBS3
 _TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS3}
 def _related_info(g):
