@@ -12,7 +12,9 @@ Nori「追って送るなよ、ややこしい」「メールのラリーが少�
   台帳を見る   python3 tools/mon.py log [--days 1] [--company 名前]
   受付番号のない送信は、送ってはいけない。take が止めたら送らない（Noriさんに見せる）。
 
---purpose（用件）: お誘い・再お誘い・写真のお願い・紹介の依頼・返事・その他。返事（相手から来たメールへの答え）は --reply も付ける。
+--purpose（用件）: お誘い・再お誘い・写真のお願い・紹介の依頼・返事・申し込みの転送・その他。返事（相手から来たメールへの答え）は --reply も付ける。
+  申し込みの転送：飼い主さまの申し込みを会社へ届けるメール（「[送り先をさがして送る]」の依頼を含む）。
+  時間帯・1日の通数・同じ会社への日をまたいだ間隔は見ない（Nori 2026-12-02「時間や上限はなくていい」）。営業のメールは今までどおり。
 --gmail-sent: 送る前に pettaxi.yoyaku の送信済みを「to:宛先 newer_than:7d」でさがした件数（メールのときは必ず）。
 --nori 発言ID: Noriさんが「この会社にもう一度送って」「時間外でも送って」または該当するお礼だけの返信を明示承認したときだけ。同じ日の2通目・ほかの係が送信中のものは、これでも通さない。
 
@@ -244,9 +246,10 @@ def gate(a, t):
     if "nori" in a and not nori:
         out.append("--nori に Nori さんの承認発言IDを入れる")
     approved_thanks = bool(nori and reply and purpose == "返事" and method == "メール")
+    forward = purpose == "申し込みの転送"  # 飼い主さまの申し込みを届ける：時間・通数・間隔の制限なし（Nori 2026-12-02）
     if not company or not to: out.append("--company（会社名）と --to（宛先のメール・フォームのURL）を入れる")
     if method not in ("メール", "フォーム"): out.append("--method は メール か フォーム")
-    if not purpose: out.append("--purpose（用件：お誘い・再お誘い・写真のお願い・紹介の依頼・返事・その他）を入れる")
+    if not purpose: out.append("--purpose（用件：お誘い・再お誘い・写真のお願い・紹介の依頼・返事・申し込みの転送・その他）を入れる")
     # 連絡しない相手（Bande など。Noriさんが決めた相手）
     dnc = blocked_contacts()
     if dnc is None: out.append("連絡しない相手の一覧が読めない（pet-db か /mnt/project-files/mon/do_not_contact.json）。読めるまで送らない")
@@ -260,7 +263,7 @@ def gate(a, t):
     # 時間
     # 返事の承認IDを時間外の承認として流用しない。
     n = now()
-    if not (HOURS[0] <= n.hour < HOURS[1]) and (not nori or approved_thanks):
+    if not forward and not (HOURS[0] <= n.hour < HOURS[1]) and (not nori or approved_thanks):
         out.append(f"いま{n:%H:%M}。送るのは{HOURS[0]}時から{HOURS[1]}時まで（Noriさんが時間外でもと言ったら --nori 発言ID）")
     # 台帳：送信中・同じ日・同じ用件・7日
     rows = latest(read_ledger())
@@ -269,7 +272,7 @@ def gate(a, t):
         when = r["日時"][:16]
         if r["状態"] == "送信中":
             out.append(f"{r['係']}が{when}から送信中（{r['受付番号']}）。二重に送らない。送った・送っていないを送信済みで確かめて done を書く")
-        elif r["状態"] == "送信済み":
+        elif r["状態"] == "送信済み" and not forward:  # 申し込みの転送は1件ずつ別の申し込み
             day = r["日時"][:10]
             if day == f"{n:%Y-%m-%d}":
                 out.append(f"今日すでに送っている（{when}・{r['用件']}・{r['係']}）。同じ日の2通目は送らない（--nori でも通さない）")
@@ -282,10 +285,10 @@ def gate(a, t):
         g = a.get("gmail-sent")
         if g is None or not str(g).isdigit():
             out.append("送る前に pettaxi.yoyaku の送信済みを「to:宛先 newer_than:7d」でさがし、件数を --gmail-sent に入れる")
-        elif int(g) > 0 and not reply and not nori:
+        elif int(g) > 0 and not reply and not nori and not forward:
             out.append(f"送信済みに、この宛先へのメールが7日以内に{g}通ある（台帳にないもの）。送らない。台帳に足す")
         sent_today = sum(1 for r in rows if r["方法"] == "メール" and r["状態"] in ("送信済み", "送信中") and r["日時"][:10] == f"{n:%Y-%m-%d}")
-        if sent_today >= DAY_LIMIT:
+        if sent_today >= DAY_LIMIT and not forward:
             out.append(f"今日のメールが{sent_today}通。1日{DAY_LIMIT}通まで（明日にする）")
     return out + body_checks(t, company, to, approved_thanks=approved_thanks)
 
