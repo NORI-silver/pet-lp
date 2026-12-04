@@ -1,73 +1,73 @@
 {
- "_note": "w-guide sources batch 4",
+ "_note": "w-guide sources batch 5",
  "search": [
   {
-   "pref": "saitama-topics",
-   "q": "site:saitama-vma.org topics 犬 猫"
+   "pref": "q-choco",
+   "q": "犬 チョコレート 中毒 獣医師会"
   },
   {
-   "pref": "tochigi-topics",
-   "q": "栃木県獣医師会 健康と予防 ペット 一覧"
+   "pref": "q-epi",
+   "q": "犬 てんかん 発作 獣医師会 対処"
+  },
+  {
+   "pref": "q-cold",
+   "q": "犬 寒さ 対策 獣医師会 冬"
+  },
+  {
+   "pref": "q-uro",
+   "q": "猫 尿路結石 獣医師会"
+  },
+  {
+   "pref": "q-heat",
+   "q": "犬 熱中症 症状 応急処置 獣医師会"
   }
  ],
  "fetch": [
   {
-   "pref": "saitama-catpee",
-   "url": "https://www.saitama-vma.org/topics/%E5%AF%92%E3%81%84%E6%99%82%E6%9C%9F%E3%80%81%E7%8C%AB%E3%81%A1%E3%82%83%E3%82%93%E3%81%AE%E3%81%8A%E3%81%97%E3%81%A3%E3%81%93%E3%81%AB%E6%B3%A8%E6%84%8F/",
+   "pref": "saitama-food",
+   "url": "https://www.saitama-vma.org/topics/%E6%B0%97%E3%82%92%E4%BB%98%E3%81%91%E3%81%A6%EF%BC%81%E7%8A%AC%E3%83%BB%E7%8C%AB%E3%81%AB%E9%A3%9F%E3%81%B9%E3%81%95%E3%81%9B%E3%82%8B%E3%81%A8%E5%8D%B1%E9%99%BA%E3%81%A7%E3%81%99/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "merck-ureth",
-   "url": "https://www.merckvetmanual.com/urinary-system/urolithiasis-in-small-animals/urethral-obstruction-in-small-animals",
+   "pref": "saitama-cat5",
+   "url": "https://www.saitama-vma.org/topics/%E7%8C%AB%E3%81%AE%E9%A3%BC%E3%81%84%E4%B8%BB%E3%81%95%E3%82%93%E3%81%AB%E7%9F%A5%E3%81%A3%E3%81%A6%E3%81%8A%E3%81%84%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84%E7%8C%AB%E3%81%AE%E7%97%85%E6%B0%97%EF%BC%95/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "merck-epi",
-   "url": "https://www.merckvetmanual.com/nervous-system/epilepsy-in-small-animals/epilepsy-in-small-animals",
+   "pref": "merck-choco",
+   "url": "https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "tochigi-epi",
-   "url": "https://www.tochigi-vet.or.jp/other/pet/pet_01_11.html",
+   "pref": "merck-flutd",
+   "url": "https://www.merckvetmanual.com/urinary-system/noninfectious-diseases-of-the-urinary-system-in-small-animals/feline-lower-urinary-tract-disease",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "tochigi-cold",
-   "url": "https://www.tochigi-vet.or.jp/other/pet/pet_01_16.html",
+   "pref": "merck-uro",
+   "url": "https://www.merckvetmanual.com/urinary-system/urolithiasis-in-small-animals/urolithiasis-in-cats",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "cornell-seizure",
-   "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/managing-seizures",
+   "pref": "merck-heat",
+   "url": "https://www.merckvetmanual.com/emergency-medicine-and-critical-care/heatstroke/heatstroke-in-animals",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "jspca-chip",
-   "url": "https://jspca.or.jp/microchip.html",
+   "pref": "tochigi-food",
+   "url": "https://www.tochigi-vet.or.jp/other/pet/pet_01_14.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "jspca-escape",
-   "url": "https://jspca.or.jp/localcat_Q10_3.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "saitama-vma-top",
-   "url": "https://www.saitama-vma.org/topics/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "tochigi-pet",
-   "url": "https://www.tochigi-vet.or.jp/other/pet/",
+   "pref": "aspca-choco",
+   "url": "https://www.aspca.org/news/chocolate-toxicity-dogs",
    "noscript": true,
    "max": 0
   }
