@@ -1,186 +1,294 @@
 {
- "_note": "w-hospital: 獣医師会の会員病院の一覧をさがす",
- "search": [
+ "_note": "w-hospital probe",
+ "search": [],
+ "fetch": [
   {
    "pref": "埼玉県",
-   "q": "埼玉県獣医師会 動物病院 一覧"
+   "url": "https://www.saitama-vma.org/search/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "愛知県",
-   "q": "愛知県獣医師会 動物病院 一覧"
+   "url": "https://aichi-vet.or.jp/clinic/municipai-search.html",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "千葉県",
-   "q": "千葉県獣医師会 動物病院 一覧"
+   "url": "https://www.cpvma.com/hospital.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://t-vma.com/clinic-list/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://www.chibacityvet.com/memberhp",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "福岡県",
-   "q": "福岡県獣医師会 動物病院 一覧"
+   "url": "https://fukuoka-shiju.jp/memberslist/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "兵庫県",
-   "q": "兵庫県獣医師会 動物病院 一覧"
+   "url": "https://www.hyogo-vet-assoc.jp/branch/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "北海道",
-   "q": "北海道獣医師会 動物病院 一覧"
+   "url": "https://www.vets-sapporo.com/list/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "栃木県",
-   "q": "栃木県獣医師会 動物病院 一覧"
+   "url": "https://www.tochigi-vet.or.jp/hospital/ichiran.html",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "秋田県",
-   "q": "秋田県獣医師会 動物病院 一覧"
+   "url": "https://www.akitaken-juishikai.or.jp/hospital",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "鳥取県",
-   "q": "鳥取県獣医師会 動物病院 一覧"
+   "url": "https://www.tori-vet.jp/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "香川県",
-   "q": "香川県獣医師会 動物病院 一覧"
+   "url": "https://www.kagawaken-vet.jp/hospital/member/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "宮崎県",
-   "q": "宮崎県獣医師会 動物病院 一覧"
+   "url": "https://miyazaki-vet.com/pages/51/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "島根県",
-   "q": "島根県獣医師会 動物病院 一覧"
+   "url": "https://s-va.or.jp/hospital/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "佐賀県",
-   "q": "佐賀県獣医師会 動物病院 一覧"
+   "url": "http://www.sagajyu.com/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "福井県",
-   "q": "福井県獣医師会 動物病院 一覧"
+   "url": "https://fukuijuu.com/hospital/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "富山県",
-   "q": "富山県獣医師会 動物病院 一覧"
+   "url": "https://www.toyamavet.or.jp/vet_10.html",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "山形県",
-   "q": "山形県獣医師会 動物病院 一覧"
+   "url": "https://www.yamagata-vet.or.jp/?page_id=54",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "高知県",
-   "q": "高知県獣医師会 動物病院 一覧"
+   "url": "https://www.kochikenjuishikai.or.jp/hospital/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "徳島県",
-   "q": "徳島県獣医師会 動物病院 一覧"
+   "url": "https://tokuju.or.jp/animal-hospitals/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "静岡県",
-   "q": "静岡県獣医師会 動物病院 一覧"
+   "url": "https://opendata.pref.shizuoka.jp/dataset/12263.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "静岡県",
+   "url": "https://hvma.or.jp/members",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "広島県",
-   "q": "広島県獣医師会 動物病院 一覧"
+   "url": "https://www.pref.hiroshima.lg.jp/soshiki/85/sinnryousisetu.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "全国",
+   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E5%9F%BC%E7%8E%89%E7%9C%8C&address=",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "全国",
+   "url": "https://jvma-vet.jp/clinic/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "京都府",
-   "q": "京都府獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "茨城県",
-   "q": "茨城県獣医師会 動物病院 一覧"
+   "url": "https://kyotofu-jyui.or.jp/pages/29/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "新潟県",
-   "q": "新潟県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "宮城県",
-   "q": "宮城県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "群馬県",
-   "q": "群馬県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "長野県",
-   "q": "長野県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "岐阜県",
-   "q": "岐阜県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "三重県",
-   "q": "三重県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "鹿児島県",
-   "q": "鹿児島県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "岩手県",
-   "q": "岩手県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "青森県",
-   "q": "青森県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "沖縄県",
-   "q": "沖縄県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "大分県",
-   "q": "大分県獣医師会 動物病院 一覧"
+   "url": "https://www.niigatakenju.or.jp/pages/21/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "熊本県",
-   "q": "熊本県獣医師会 動物病院 一覧"
+   "url": "https://www.kumamoto-shijyu.jp/members",
+   "noscript": true,
+   "max": 0
   },
   {
-   "pref": "奈良県",
-   "q": "奈良県獣医師会 動物病院 一覧"
+   "pref": "大分県",
+   "url": "https://oita-vma.jp/hospital/",
+   "noscript": true,
+   "max": 0
   },
   {
-   "pref": "滋賀県",
-   "q": "滋賀県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "山口県",
-   "q": "山口県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "愛媛県",
-   "q": "愛媛県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "長崎県",
-   "q": "長崎県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "和歌山県",
-   "q": "和歌山県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "石川県",
-   "q": "石川県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "岡山県",
-   "q": "岡山県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "山梨県",
-   "q": "山梨県獣医師会 動物病院 一覧"
+   "pref": "大分県",
+   "url": "https://www.oitayufu-vet.jp/clinic/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "大阪府",
-   "q": "大阪府獣医師会 動物病院 一覧"
+   "url": "https://osakasiju.jp/memberlist/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "大阪府",
+   "url": "https://www.osakafuju.or.jp/search/",
+   "noscript": true,
+   "max": 0
   },
   {
    "pref": "神奈川県",
-   "q": "神奈川県獣医師会 動物病院 一覧"
+   "url": "https://www.kanagawa-vma-cb.com/list/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "鹿児島県",
+   "url": "https://kagoshima-vet.com/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "岐阜県",
+   "url": "https://www.gifuyakan.jp/member-hospital.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "岩手県",
+   "url": "https://www.ivma.jp/hospital/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "青森県",
+   "url": "http://aomori-jyuishikai.jp/clinic/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "滋賀県",
+   "url": "https://shigavet.com/hospitals/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "石川県",
+   "url": "https://www.ishikawa-vma.org/hospital/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "愛媛県",
+   "url": "http://ehimeken-vet.or.jp/vhp.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "長崎県",
+   "url": "https://nagasaki-vet.com/hospital/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "奈良県",
+   "url": "http://nara-vma.or.jp/vetinfo/index.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "宮城県",
+   "url": "https://miyaju.jp/search/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "群馬県",
+   "url": "http://gunma-vets.org/hospital.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "茨城県",
+   "url": "https://www.ibajyuu.com/byoin/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "新潟県",
+   "url": "https://www.pref.niigata.lg.jp/sec/kankyotaisaku/kyouryokubyouinaicho.html",
+   "noscript": true,
+   "max": 0
   }
- ],
- "fetch": []
+ ]
 }
