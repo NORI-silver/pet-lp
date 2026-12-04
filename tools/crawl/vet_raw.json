@@ -1,0 +1,159 @@
+{
+ "_note": "w-guide sources batch 1 (12/4)",
+ "search": [
+  {
+   "pref": "diarrhea",
+   "q": "犬 下痢 受診の目安 獣医師会"
+  },
+  {
+   "pref": "diarrhea2",
+   "q": "Merck Veterinary Manual diarrhea dogs owners"
+  },
+  {
+   "pref": "vomit",
+   "q": "犬 嘔吐 受診 目安 獣医師会"
+  },
+  {
+   "pref": "vomit2",
+   "q": "Merck Veterinary Manual vomiting dogs owners"
+  },
+  {
+   "pref": "swallow",
+   "q": "犬 誤飲 誤食 獣医師会"
+  },
+  {
+   "pref": "swallow2",
+   "q": "環境省 飼い主のためのペットフード・ガイドライン 与えてはいけない"
+  },
+  {
+   "pref": "swallow3",
+   "q": "ASPCA people foods to avoid feeding your pets"
+  },
+  {
+   "pref": "poison",
+   "q": "東京都 動物愛護相談センター 犬 猫 中毒 食べ物"
+  },
+  {
+   "pref": "cat-urine",
+   "q": "猫 尿が出ない 尿道閉塞 獣医師会"
+  },
+  {
+   "pref": "catvet",
+   "q": "日本獣医師会 猫 病院 連れて行く キャリー"
+  },
+  {
+   "pref": "catfriendly",
+   "q": "キャットフレンドリークリニック 認定 日本"
+  },
+  {
+   "pref": "visitvet",
+   "q": "往診獣医師協会 往診とは"
+  },
+  {
+   "pref": "second",
+   "q": "動物病院 セカンドオピニオン 獣医師会"
+  },
+  {
+   "pref": "catmove",
+   "q": "環境省 猫 室内飼い 引っ越し 脱走"
+  },
+  {
+   "pref": "catdisaster",
+   "q": "環境省 人とペットの災害対策ガイドライン 一般飼い主編 PDF"
+  },
+  {
+   "pref": "catdisaster2",
+   "q": "環境省 ペットの災害対策 猫 備え"
+  },
+  {
+   "pref": "dogcar",
+   "q": "犬 車 移動 熱中症 環境省"
+  },
+  {
+   "pref": "carsick",
+   "q": "犬 車酔い 獣医師会"
+  },
+  {
+   "pref": "jvma",
+   "q": "日本獣医師会 診療料金実態調査 令和5年"
+  },
+  {
+   "pref": "hotelyear",
+   "q": "ペットホテル 年末年始 予約 いつから 動物取扱業"
+  },
+  {
+   "pref": "hotelvaccine",
+   "q": "ペットホテル 狂犬病予防注射 済票 環境省 動物取扱業 基準"
+  },
+  {
+   "pref": "dogrunvac",
+   "q": "ドッグラン 利用条件 狂犬病 混合ワクチン 証明 公園"
+  },
+  {
+   "pref": "dogruncold",
+   "q": "犬 冬 散歩 寒さ 獣医師会"
+  },
+  {
+   "pref": "heat",
+   "q": "環境省 ペット 熱中症"
+  },
+  {
+   "pref": "anicom",
+   "q": "アニコム 家庭どうぶつ白書 下痢 嘔吐 請求"
+  },
+  {
+   "pref": "ipet",
+   "q": "アイペット 誤飲 請求 ランキング"
+  }
+ ],
+ "fetch": [
+  {
+   "pref": "jvma-r5",
+   "url": "https://jvma-vet.jp/clinic/ryokin_pdf/r5.pdf",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "avma",
+   "url": "https://www.avma.org/resources-tools/pet-owners/emergencycare/animal-emergencies",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "aspca",
+   "url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "moe-food",
+   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/petfood_guide_1904.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "moe-disaster",
+   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/r0503a.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "jhvca",
+   "url": "https://jhvca.main.jp/owner/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "merck-diarrhea",
+   "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/diarrhea-in-dogs",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "merck-vomit",
+   "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/vomiting-in-dogs",
+   "noscript": true,
+   "max": 0
+  }
+ ]
+}
