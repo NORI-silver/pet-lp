@@ -1064,6 +1064,8 @@ NON_TAXI_CATS = ("procedure", "care", "money")
 from guides_topics import HUBS as _TOPIC_HUBS
 from guides_topics2 import HUBS2 as _TOPIC_HUBS2
 _TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS2}
+from guides_topics3 import HUBS3 as _TOPIC_HUBS3
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS3}
 def _related_info(g):
     """タクシー以外の記事の「あわせて読みたい」は、同じ分野の記事から（タクシーの記事を混ぜない）"""
     pool = [x["slug"] for x in GUIDES if not taxi_intent(x) and x["slug"] != g["slug"]]
