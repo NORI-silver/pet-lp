@@ -1,672 +1,442 @@
 {
- "_note": "w-hospital batch7 details",
+ "_note": "w-hospital batch8",
  "search": [],
  "fetch": [
   {
-   "pref": "山梨県",
-   "url": "https://yamanashi-vet.or.jp/pages/11/",
+   "pref": "静岡県",
+   "url": "https://www.shizujyu.com/pages/12/",
    "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "山梨県",
-   "url": "https://yamanashi-vet.or.jp/pages/2/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "山梨県",
-   "url": "https://yamanashi-vet.or.jp/pages/7/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "山梨県",
-   "url": "https://yamanashi-vet.or.jp/pages/3/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "山梨県",
-   "url": "https://yamanashi-vet.or.jp/pages/4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "山梨県",
-   "url": "https://yamanashi-vet.or.jp/pages/10/",
-   "noscript": true,
-   "max": 0
+   "follow": "shizujyu\\.com/pages/\\d{3}/$",
+   "max": 45
   },
   {
-   "pref": "山梨県",
-   "url": "https://yamanashi-vet.or.jp/pages/12/",
+   "pref": "静岡県",
+   "url": "https://www.shizujyu.com/pages/13/",
    "noscript": true,
-   "max": 0
+   "follow": "shizujyu\\.com/pages/\\d{3}/$",
+   "max": 45
   },
   {
-   "pref": "山梨県",
-   "url": "https://yamanashi-vet.or.jp/pages/16/",
+   "pref": "静岡県",
+   "url": "https://www.shizujyu.com/pages/14/",
    "noscript": true,
-   "max": 0
+   "follow": "shizujyu\\.com/pages/\\d{3}/$",
+   "max": 45
   },
   {
-   "pref": "山梨県",
-   "url": "https://yamanashi-vet.or.jp/pages/5/",
+   "pref": "静岡県",
+   "url": "https://www.shizujyu.com/pages/15/",
    "noscript": true,
-   "max": 0
+   "follow": "shizujyu\\.com/pages/\\d{3}/$",
+   "max": 45
   },
   {
-   "pref": "山梨県",
-   "url": "https://yamanashi-vet.or.jp/pages/6/",
+   "pref": "静岡県",
+   "url": "https://www.shizujyu.com/pages/16/",
    "noscript": true,
-   "max": 0
+   "follow": "shizujyu\\.com/pages/\\d{3}/$",
+   "max": 45
   },
   {
-   "pref": "山梨県",
-   "url": "https://yamanashi-vet.or.jp/pages/0/",
+   "pref": "静岡県",
+   "url": "https://www.shizujyu.com/pages/17/",
    "noscript": true,
-   "max": 0
+   "follow": "shizujyu\\.com/pages/\\d{3}/$",
+   "max": 45
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-553/",
+   "pref": "静岡県",
+   "url": "https://www.shizujyu.com/pages/18/",
    "noscript": true,
-   "max": 0
+   "follow": "shizujyu\\.com/pages/\\d{3}/$",
+   "max": 45
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-279/",
+   "pref": "静岡県",
+   "url": "https://www.shizujyu.com/pages/19/",
    "noscript": true,
-   "max": 0
+   "follow": "shizujyu\\.com/pages/\\d{3}/$",
+   "max": 45
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-522/",
+   "pref": "静岡県",
+   "url": "https://www.shizujyu.com/pages/20/",
    "noscript": true,
-   "max": 0
+   "follow": "shizujyu\\.com/pages/\\d{3}/$",
+   "max": 45
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-297/",
+   "pref": "静岡県",
+   "url": "https://www.shizujyu.com/pages/21/",
    "noscript": true,
-   "max": 0
+   "follow": "shizujyu\\.com/pages/\\d{3}/$",
+   "max": 45
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-295/",
+   "pref": "三重県",
+   "url": "http://mie-vet.com/動物病院のご紹介/三泗支部/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-293/",
+   "pref": "三重県",
+   "url": "http://mie-vet.com/動物病院のご紹介/伊勢志摩支部/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-291/",
+   "pref": "三重県",
+   "url": "http://mie-vet.com/動物病院のご紹介/伊賀支部/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-289/",
+   "pref": "三重県",
+   "url": "http://mie-vet.com/動物病院のご紹介/松阪多気支部/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-285/",
+   "pref": "三重県",
+   "url": "http://mie-vet.com/動物病院のご紹介/桑員支部/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-283/",
+   "pref": "三重県",
+   "url": "http://mie-vet.com/動物病院のご紹介/津支部/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-281/",
+   "pref": "三重県",
+   "url": "http://mie-vet.com/動物病院のご紹介/紀州支部/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-277/",
+   "pref": "三重県",
+   "url": "http://mie-vet.com/動物病院のご紹介/鈴鹿支部/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-275/",
+   "pref": "山口県",
+   "url": "https://yamaguchi-vet.or.jp/74",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-273/",
+   "pref": "山口県",
+   "url": "https://yamaguchi-vet.or.jp/89",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-271/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/1/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-269/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/2/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-268/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/3/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-266/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/4/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-262/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/5/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-260/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/6/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-258/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/7/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-398/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/8/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-256/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/9/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-254/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/10/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-252/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/11/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-251/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/12/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-249/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/13/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-247/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/14/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-245/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/15/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-243/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/16/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-242/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/17/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-240/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/18/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-238/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/19/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-236/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/20/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-167/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/21/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-163/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/22/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-149/",
+   "pref": "福岡県",
+   "url": "https://e-fukujyu.com/animalhospitals/page/23/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-138/",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=1#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-133/",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=2#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-123/",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=3#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-501/",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=4#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-120/",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=5#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-118/",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=6#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-116/",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=7#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-114/",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=8#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-112/",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=9#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-110/",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=10#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-108/",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=11#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "徳島県",
-   "url": "https://tokuju.or.jp/animal-hospitals/hospitals-66/",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=12#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44201",
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/p267=13#block267",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44202",
+   "pref": "千葉県",
+   "url": "https://www.cpvma.com/hospital.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44203",
+   "pref": "栃木県",
+   "url": "https://www.tochigi-vet.or.jp/hospital/ichiran.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44204",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e9%9c%9e%e3%83%b6%e9%96%a2%e3%81%a9%e3%81%86%e3%81%b6%e3%81%a4%e3%82%af%e3%83%aa%e3%83%8b%e3%83%83%e3%82%af/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44205",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e4%b8%8a%e7%a6%8f%e5%b2%a1%ef%bd%8f%ef%bd%9a%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44206",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e3%81%af%e3%81%aa%e7%8a%ac%e7%8c%ab%e7%97%85%e9%99%a2/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44207",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e3%81%bd%e3%81%a3%e3%81%a8%e3%81%be%e3%82%80%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44208",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e9%ba%bb%e3%81%ae%e8%91%89%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44209",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e3%81%8b%e3%81%ae%e3%82%93%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44210",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e3%81%84%e3%81%be%e3%81%84%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44211",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e3%81%95%e3%81%84%e3%81%9f%e3%81%be%e5%8d%9a%e9%80%9a%e3%82%8a%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44212",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e6%9c%ac%e5%ba%84%e7%8a%ac%e7%8c%ab%e7%97%85%e9%99%a2/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44213",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e3%82%b3%e3%83%88%e3%83%bc%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44214",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e3%82%a8%e3%83%aa%e3%83%bc%e3%81%a9%e3%81%86%e3%81%b6%e3%81%a4%e3%81%ae%e7%97%85%e9%99%a2/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44341",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e3%81%9f%e3%81%8f%e3%81%be%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "大分県",
-   "url": "https://oita-vma.jp/hospital_details/?code=44462",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/%e8%8d%92%e5%b7%9d%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
    "noscript": true,
    "max": 0
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E4%BA%94%E6%A2%9D%E5%B8%82",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E5%8C%97%E8%91%9B%E5%9F%8E%E9%83%A1",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E5%90%89%E9%87%8E%E9%83%A1",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E5%A4%A7%E5%92%8C%E9%83%A1%E5%B1%B1%E5%B8%82",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E5%A4%A7%E5%92%8C%E9%AB%98%E7%94%B0%E5%B8%82",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E5%A4%A9%E7%90%86%E5%B8%82",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E5%A5%88%E8%89%AF%E5%B8%82",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E5%AE%87%E9%99%80%E5%B8%82",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E5%BE%A1%E6%89%80%E5%B8%82",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E6%A1%9C%E4%BA%95%E5%B8%82",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E6%A9%BF%E5%8E%9F%E5%B8%82",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E7%94%9F%E9%A7%92%E5%B8%82",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E7%94%9F%E9%A7%92%E9%83%A1",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E7%A3%AF%E5%9F%8E%E9%83%A1",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E8%91%9B%E5%9F%8E%E5%B8%82",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "奈良県",
-   "url": "http://nara-vma.or.jp/vetinfo/search.php?city=%E9%A6%99%E8%8A%9D%E5%B8%82",
-   "noscript": true,
-   "follow": "vetinfo/.*\\?no=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "岩手県",
-   "url": "https://www.ivma.jp/hospital/hospital.cgi?area=01",
-   "noscript": true,
-   "follow": "hospital\\.cgi\\?area=\\d+&(amp;)?id=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "岩手県",
-   "url": "https://www.ivma.jp/hospital/hospital.cgi?area=02",
-   "noscript": true,
-   "follow": "hospital\\.cgi\\?area=\\d+&(amp;)?id=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "岩手県",
-   "url": "https://www.ivma.jp/hospital/hospital.cgi?area=04",
-   "noscript": true,
-   "follow": "hospital\\.cgi\\?area=\\d+&(amp;)?id=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "岩手県",
-   "url": "https://www.ivma.jp/hospital/hospital.cgi?area=05",
-   "noscript": true,
-   "follow": "hospital\\.cgi\\?area=\\d+&(amp;)?id=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "岩手県",
-   "url": "https://www.ivma.jp/hospital/hospital.cgi?area=06",
-   "noscript": true,
-   "follow": "hospital\\.cgi\\?area=\\d+&(amp;)?id=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "岩手県",
-   "url": "https://www.ivma.jp/hospital/hospital.cgi?area=07",
-   "noscript": true,
-   "follow": "hospital\\.cgi\\?area=\\d+&(amp;)?id=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "岩手県",
-   "url": "https://www.ivma.jp/hospital/hospital.cgi?area=08",
-   "noscript": true,
-   "follow": "hospital\\.cgi\\?area=\\d+&(amp;)?id=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "岩手県",
-   "url": "https://www.ivma.jp/hospital/hospital.cgi?area=09",
-   "noscript": true,
-   "follow": "hospital\\.cgi\\?area=\\d+&(amp;)?id=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "岩手県",
-   "url": "https://www.ivma.jp/hospital/hospital.cgi?area=10",
-   "noscript": true,
-   "follow": "hospital\\.cgi\\?area=\\d+&(amp;)?id=\\d+",
-   "max": 40
-  },
-  {
-   "pref": "高知県",
-   "url": "https://www.kochikenjuishikai.or.jp/hospital/aki/index.html",
-   "noscript": true,
-   "follow": "/hospital/place/[^/]+$",
-   "max": 40
-  },
-  {
-   "pref": "高知県",
-   "url": "https://www.kochikenjuishikai.or.jp/hospital/chuo/index.html",
-   "noscript": true,
-   "follow": "/hospital/place/[^/]+$",
-   "max": 40
-  },
-  {
-   "pref": "高知県",
-   "url": "https://www.kochikenjuishikai.or.jp/hospital/hata/index.html",
-   "noscript": true,
-   "follow": "/hospital/place/[^/]+$",
-   "max": 40
-  },
-  {
-   "pref": "高知県",
-   "url": "https://www.kochikenjuishikai.or.jp/hospital/kacho/index.html",
-   "noscript": true,
-   "follow": "/hospital/place/[^/]+$",
-   "max": 40
-  },
-  {
-   "pref": "高知県",
-   "url": "https://www.kochikenjuishikai.or.jp/hospital/takaoka/index.html",
-   "noscript": true,
-   "follow": "/hospital/place/[^/]+$",
-   "max": 40
   }
  ]
 }
