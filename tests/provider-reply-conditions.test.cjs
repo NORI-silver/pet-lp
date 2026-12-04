@@ -16,7 +16,7 @@ test('oppotoは公式サイトの記載だけを出し、送迎・しつけの�
   assert.ok(!/しつけ/.test(h.services));
   const page = read('pet-hotel/shiga/index.html');
   assert.ok(!/chatgpt\.site/.test(page) && !/chatgpt\.site/.test(read('find-data/pet-hotel/shiga.json')) && !/chatgpt\.site/.test(read('webmcp/data.json')));
-  const from = page.indexOf('dogsalon oppoto</b></a><p class="pc-loc pin">');
+  const from = page.indexOf('dogsalon oppoto</b></span><p class="pc-loc pin">');  // 公式サイトへのリンクは外した（Nori 2026-12-04「全部出して」・tools/nosite.py）
   assert.ok(from > 0, 'oppotoのカードが見つかる');
   const card = page.slice(from, page.indexOf('ここまでペットタクシーで行く', from));
   const txt = card.replace(/<[^>]+>/g, ' ');

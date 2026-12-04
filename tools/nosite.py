@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # 分野 → そのデータ（事業者の url を集める）
-DATA = {"sougi": "sougi_facilities.json", "trainer": "trainers.json", "sitter": "sitters.json", "trim": "grooming.json", "detective": "maigo_private.json"}
+DATA = {"sougi": "sougi_facilities.json", "trainer": "trainers.json", "sitter": "sitters.json", "trim": "grooming.json", "detective": "maigo_private.json", "rojin": "rojin.json", "hotel": "hotels.json"}  # 老犬ホーム・ペットホテルも（Nori 2026-12-04「全部出して」）
 CATS = set(DATA)
 GOV = re.compile(r"(\.lg\.jp|\.go\.jp|\.ed\.jp)$|^(www\.)?(city|town|vill|pref)\.")
 KEEP = re.compile(r"(^|\.)(google\.[a-z.]+|goo\.gl|shiokonbu\.com)$")
@@ -21,6 +21,9 @@ def key(u):
     s = urlsplit(u.replace("&amp;", "&"))
     h = (s.hostname or "").lower()
     h = h[4:] if h.startswith("www.") else h
+    if h == "sites.google.com":  # Google サイトで作った公式サイト（/view/<名前>/ までで見分ける）
+        seg = [x for x in s.path.split("/") if x]
+        return h + "/" + "/".join(x.lower() for x in seg[:2])
     if SHARED.search(h):
         seg = [x for x in s.path.split("/") if x]
         return h + "/" + (seg[0].lower() if seg else "")
@@ -44,12 +47,12 @@ def hosts():
     hs = set()
     for u in us:
         h = (urlsplit(u).hostname or "").lower()
-        if h and not GOV.search(h) and not KEEP.search(h): hs.add(key(u))
+        if h and not GOV.search(h) and (h == "sites.google.com" or not KEEP.search(h)): hs.add(key(u))
     return hs
 
 
 # 公式サイトのリンクを残す分野のページ（同じ会社がほかの分野にも載っていても、ここでは外さない）
-OTHER = {"rojin-home", "pet-hotel", "hospital", "dogrun", "emergency", "hinan", "joto", "inu-yado", "pet-yado", "inu-cafe"}
+OTHER = {"hospital", "dogrun", "emergency", "hinan", "joto", "inu-yado", "pet-yado", "inu-cafe"}
 _HS = None
 
 
@@ -81,12 +84,12 @@ def build(root):
         top = rel.split(os.sep)[0]
         if rel != "." and (top.startswith(".") or top in ("tools", "booking", "docs", "tests", "node_modules", "img", "lib", "sns", "ai-kit") or top in OTHER): dn[:] = []; continue
         for f in fn:
-            if not (f.endswith(".html") or (f.endswith(".json") and top in ("sougi", "dog-trainer", "pet-sitter", "trimming", "pet-detective", "jichitai"))): continue
+            if not (f.endswith(".html") or (f.endswith(".json") and top in ("sougi", "dog-trainer", "pet-sitter", "trimming", "pet-detective", "jichitai", "rojin-home", "pet-hotel"))): continue
             p = os.path.join(dp, f)
             t = open(p, encoding="utf-8").read()
             if "http" not in t and "data-cat=" not in t: continue
             u = strip(t, hs)
-            if f.endswith(".html") and "/facility.js" not in u and re.search(r'data-cat="(sougi|trainer|sitter|trim|detective)" data-fid=', u):
+            if f.endswith(".html") and "/facility.js" not in u and re.search(r'data-cat="(sougi|trainer|sitter|trim|detective|rojin|hotel)" data-fid=', u):
                 u = u.replace("</body>", '<script src="/facility.js" defer></script>\n</body>', 1)  # 「このサイトから問い合わせる」を出す
             if u != t: open(p, "w", encoding="utf-8").write(u); n += 1
     return n

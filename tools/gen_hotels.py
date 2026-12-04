@@ -133,7 +133,7 @@ def _card(e, h):
         extra += f'<small>{e(label)}：{e(value)}</small>'
     city = f'<small>{e(h["city"])}</small>' if h.get("city") else ""
     # 条件が限定される送迎情報は、全国ページで県を切り替えても同じカードに残す。
-    scope_id = f' data-fid="{e(h["id"])}"' if h.get("pickup_comparison") else ""
+    scope_id = f' data-cat="hotel" data-fid="{e(h["id"])}" data-name="{e(h["name"])}"' + (' data-partner="1"' if h.get("partner") else '')  # facility.js（「このサイトから問い合わせる」。Nori 2026-12-04「全部出して」）
     return (f'<div class="emg-item emg-co" data-flags="{e(flags)}"{scope_id}{decisionfit.attrs("pet-hotel", h)}><a href="{e(h["url"])}" target="_blank" rel="noopener"><b>{e(h["name"])}</b></a>{city}{extra}{review_link("hotel", h, scope="facility")}{_GR.box(e, h.get("id"))}</div>')  # 口コミ（tools/gmap_reviews.py）
 
 import gmap_reviews as _GR
