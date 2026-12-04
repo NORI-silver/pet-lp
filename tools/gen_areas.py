@@ -1061,6 +1061,7 @@ def block(b, heading=""):
 # 迷子・登録・亡くなったとき・火葬・老犬ホーム・しつけ・シッター・ホテル・保険の記事は、ペットタクシーを探しに来た人ではない。
 # → サイト名は「ペットのくらし窓口」、いちばん上のタクシーの案内・料金の欄・タクシーの締めの箱を出さず、その分野の一覧へつなぐ。
 NON_TAXI_CATS = ("procedure", "care", "money")
+from guides_topics import HUBS as _TOPIC_HUBS
 def _related_info(g):
     """タクシー以外の記事の「あわせて読みたい」は、同じ分野の記事から（タクシーの記事を混ぜない）"""
     pool = [x["slug"] for x in GUIDES if not taxi_intent(x) and x["slug"] != g["slug"]]
@@ -1073,6 +1074,7 @@ def _related_info(g):
     return out[:3]
 def taxi_intent(g): return g.get("category") not in NON_TAXI_CATS
 def guide_hub(slug):
+    if slug in _TOPIC_HUBS: return _TOPIC_HUBS[slug]  # tools/guides_topics.py の記事（2026-12-04）
     if slug.startswith(("lost-", "found-")) or slug in ("microchip", "dog-registration", "moving-with-pet", "cant-keep-pet"):
         return ("/jichitai/maigo/", "迷子になったら：今日やること", "いなくなった市区町村で、今日やることを見る") if slug.startswith(("lost-", "found-")) else ("/jichitai/", "迷子・飼えなくなったとき", "困りごとから、次にやることを見る")
     if slug.startswith(("pet-cremation", "pet-died", "pet-death", "pet-memorial", "pet-loss", "pet-funeral", "pet-ashes")):
