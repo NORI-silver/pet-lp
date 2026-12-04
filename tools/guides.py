@@ -753,6 +753,9 @@ GUIDES.extend(HOSPITAL_GUIDES)
 # 検索の多い言葉に答える記事（ホテルの料金・年末年始・往診・セカンドオピニオンなど。tools/guides_topics.py、2026-12-04）。
 from guides_topics import TOPIC_GUIDES
 GUIDES.extend(TOPIC_GUIDES)
+# 第4弾：猫が吐く・犬の血尿・犬の咳・猫の脱走・犬の熱中症（tools/guides_topics4.py、2026-12-04）。
+from guides_topics4 import TOPIC_GUIDES4
+GUIDES.extend(TOPIC_GUIDES4)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":

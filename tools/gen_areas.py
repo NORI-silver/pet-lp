@@ -1062,6 +1062,8 @@ def block(b, heading=""):
 # → サイト名は「ペットのくらし窓口」、いちばん上のタクシーの案内・料金の欄・タクシーの締めの箱を出さず、その分野の一覧へつなぐ。
 NON_TAXI_CATS = ("procedure", "care", "money")
 from guides_topics import HUBS as _TOPIC_HUBS
+from guides_topics4 import HUBS4 as _TOPIC_HUBS4
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS4}
 def _related_info(g):
     """タクシー以外の記事の「あわせて読みたい」は、同じ分野の記事から（タクシーの記事を混ぜない）"""
     pool = [x["slug"] for x in GUIDES if not taxi_intent(x) and x["slug"] != g["slug"]]
