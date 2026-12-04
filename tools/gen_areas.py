@@ -1081,7 +1081,7 @@ def guide_hub(slug):
         return "/rojin-home/", "老犬ホーム・老猫ホーム", "都道府県ごとの老犬ホーム・老猫ホームを見る"
     if slug in ("choose-dog-trainer", "puppy-class", "dog-behavior-help", "dog-training-cost"):
         return "/dog-trainer/", "ドッグトレーナー・しつけ教室", "都道府県ごとのドッグトレーナー・しつけ教室を見る"
-    if slug in ("how-to-use-pet-sitter", "sitter-or-hotel", "cat-sitter", "pet-sitter-cost"):
+    if slug in ("how-to-use-pet-sitter", "sitter-or-hotel", "cat-sitter", "pet-sitter-cost", "pet-sitter-license"):
         return "/pet-sitter/", "ペットシッター", "都道府県ごとのペットシッターを見る"
     if slug == "trimming-cost":
         return "/trimming/", "トリミングサロン・出張トリミング", "都道府県ごとのトリミングサロン・出張トリミングを見る"

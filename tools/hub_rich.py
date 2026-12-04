@@ -30,7 +30,7 @@ def price_html(slug):
     trs = "".join(f"<tr><td>{lab}</td><td>{_yen(s['lo'])}〜{_yen(s['hi'])}</td><td>{_yen(s['mid'])}</td></tr>" for lab, s in rs)
     sec = (f'<!--hub-price--><div class="emg-tips hub-price" id="soba"><h2>{h["name"]}の料金の目安</h2>'
            f'<p>{WHEN}に各事業者が公表している料金から、それぞれのいちばん安い基本の料金を並べ、多い幅（安いほうから4分の1〜4分の3）とまん中の金額を出しました。</p>'
-           f'<div class="tbl"><table class="pp-tbl"><thead><tr><th>頼むこと</th><th>多い幅</th><th>まん中</th></tr></thead><tbody>{trs}</tbody></table></div>'
+           f'<div class="tbl"><table class="hp-tbl"><thead><tr><th>頼むこと</th><th>多い幅</th><th>まん中</th></tr></thead><tbody>{trs}</tbody></table></div>'
            f'<p>{h["note"]}</p><p>くわしくは記事「<a href="{GUIDE[slug][1]}">{GUIDE[slug][0]}</a>」へ。</p><p class="emg-tips-note">確定の料金は、問い合わせのときに事業者からの答えでご確認ください。</p></div><!--/hub-price-->')
     ans = "各事業者が公表している料金では、" + "、".join(f"{lab}は{_yen(s['lo'])}〜{_yen(s['hi'])}が多く、まん中は{_yen(s['mid'])}" for lab, s in rs) + "です。" + h["note"]
     return sec, ans
@@ -85,7 +85,7 @@ def detective(ROOT):
     if not (os.path.exists(f) and md and m3): return 0
     t0 = t = open(f, encoding="utf-8").read()
     sec = (f'<!--hub-price--><section style="padding-top:0"><div class="wrap"><div class="emg-tips hub-price" id="soba"><h2>ペット探偵の料金の目安</h2>'
-           f'<div class="tbl"><table class="pp-tbl"><thead><tr><th>プランの形</th><th>いちばん安い〜高い</th><th>まん中</th></tr></thead><tbody>'
+           f'<div class="tbl"><table class="hp-tbl"><thead><tr><th>プランの形</th><th>いちばん安い〜高い</th><th>まん中</th></tr></thead><tbody>'
            f'<tr><td>1日（6〜8時間）</td><td>{md[0]:,}円〜{md[2]:,}円</td><td>{md[1]:,}円</td></tr>'
            f'<tr><td>3日間</td><td>{m3[0]:,}円〜{m3[2]:,}円</td><td>{m3[1]:,}円</td></tr></tbody></table></div>'
            f'<p>{WHEN}に各社が公表しているプランのいちばん安い金額です。交通費・チラシ代・成功報酬が別にかかる会社があります。'

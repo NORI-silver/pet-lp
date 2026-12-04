@@ -36,17 +36,28 @@ def _pick(items, want, bad, lo, hi, keys=("料金",), extra=None):
         if best: vals.append(best)
     return vals
 
+MIN_N = 12
 def _stat(vals, step=100):
-    if len(vals) < 12: return None
+    if len(vals) < MIN_N: return None
     v = sorted(vals); n = len(v)
     r = lambda x: int(round(x / step) * step)
     return dict(lo=r(v[n // 4]), mid=r(statistics.median(v)), hi=r(v[(3 * n) // 4]), n=n)
 
 BAD_COMMON = r'延長|交通|出張費|頭目|ふえる|追加|割増|増し|キャンセル|入会|登録料|年会費|保証|駐車|深夜|早朝|夜間|時間外|鍵|カード|ポイント|割引|オフ|OFF|会員'
 
-def rows():
-    S = _j("sitters.json")["sitters"]; T = _j("trainers.json")["trainers"]; R = _j("rojin.json")["homes"]
-    G = _j("grooming.json")["groomers"]; F = _j("sougi_facilities.json")["facilities"]
+_CACHE = {}
+def _all():
+    if not _CACHE:
+        _CACHE.update(S=_j("sitters.json")["sitters"], T=_j("trainers.json")["trainers"], R=_j("rojin.json")["homes"],
+                      G=_j("grooming.json")["groomers"], F=_j("sougi_facilities.json")["facilities"])
+    return _CACHE
+def rows(keep=None, min_n=12):
+    """keep(it) で施設をしぼれる（県・市区町村のページ）。min_n より少ない料金からは出さない"""
+    global MIN_N
+    MIN_N = min_n
+    k = keep or (lambda it: True)
+    A = _all()
+    S, T, R, G, F = ([it for it in A[x] if k(it)] for x in "STRGF")
     out = {}
     out["pet-sitter"] = [
         ("お世話1回（30〜60分）", _stat(_pick(S, r'\d+\s*分|1回|１回|基本|訪問', BAD_COMMON + r'|散歩', 1500, 8000))),
@@ -55,7 +66,7 @@ def rows():
     out["dog-trainer"] = [
         ("レッスン1回（出張・個別）", _stat(_pick(T, r'1回|１回|\d+\s*分|単発|個別|出張', BAD_COMMON + r'|コース|\d+\s*回(?!\()|回数券|カウンセリング|パピー|グループ|預か|月謝|月額', 2000, 20000))),
         ("パピー・グループ教室（1回）", _stat(_pick(T, r'パピー|グループ|教室', BAD_COMMON + r'|コース|[2-9２-９]\s*回|回数券|預か|月', 500, 10000))),
-        ("預かり訓練（1か月）", _stat(_pick(T, r'預か', BAD_COMMON + r'1日|１日|1泊|日帰り', 30000, 400000), 1000)),
+        ("預かり訓練（1か月）", _stat(_pick(T, r'預か', BAD_COMMON + r'|1日|１日|1泊|日帰り', 30000, 400000), 1000)),
     ]
     out["rojin-home"] = [
         ("ずっと預ける（1か月・小型犬）", _stat(_pick(R, r'月|か月|ヶ月|ケ月', BAD_COMMON + r'|中型|大型|入所金|入居金|一時金|終生|生涯|一生|日|泊', 20000, 250000), 1000)),
@@ -74,7 +85,21 @@ def rows():
         ("個別火葬（小さな子の区分）", _stat(_pick(F, r'個別|一任|お骨上げ|返骨', r'合同|共同|立ち会|立会|納骨|埋葬料|追加', 5000, 80000, keys=("料金",), extra=pr))),
         ("立ち会い火葬（小さな子の区分）", _stat(_pick(F, r'立ち会|立会|お骨上げ|収骨', r'合同|共同|納骨|埋葬料|追加', 8000, 100000, keys=("料金",), extra=pr))),
     ]
+    MIN_N = 12
     return out
+
+SLUGS = {"pet-sitter", "dog-trainer", "rojin-home", "trimming", "sougi"}
+def box(slug, items, place, e=lambda x: x):
+    """県・市区町村のページの「◯◯の料金の目安」（そのページの施設だけで数える。6つ以上の料金があるときだけ）"""
+    if slug not in SLUGS or not items: return ""
+    ids = {id(it) for it in items}
+    names = {(it.get("name"), it.get("city")) for it in items}
+    rs = [(lab, s) for lab, s in rows(lambda it: (it.get("name"), it.get("city")) in names, 6).get(slug, []) if s]
+    if not rs: return ""
+    trs = "".join(f"<tr><td>{e(lab)}</td><td>{s['lo']:,}円〜{s['hi']:,}円</td><td>{s['mid']:,}円</td></tr>" for lab, s in rs)
+    return (f'<div class="emg-tips hub-price"><h2>{e(place)}の料金の目安</h2>'
+            f'<div class="tbl"><table class="hp-tbl"><thead><tr><th>頼むこと</th><th>多い幅</th><th>まん中</th></tr></thead><tbody>{trs}</tbody></table></div>'
+            f'<p class="emg-tips-note">2026年11月時点に、このページの事業者が公表している料金から、それぞれのいちばん安い基本の料金を数えたもの。多い幅は安いほうから4分の1〜4分の3です。確定の料金ではありません。</p></div>')
 
 if __name__ == "__main__":
     for k, v in rows().items():
