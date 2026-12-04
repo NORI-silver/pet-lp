@@ -1,53 +1,52 @@
 {
- "_note": "w-guide sources batch 8",
- "search": [
-  {
-   "pref": "q-jbvp-dog",
-   "q": "site:jbvp.org family dog 血尿"
-  },
-  {
-   "pref": "q-jbvp-cough",
-   "q": "site:jbvp.org family dog 咳"
-  },
-  {
-   "pref": "q-jbvp-kennel",
-   "q": "site:jbvp.org ケンネルコフ"
-  }
- ],
+ "_note": "w-guide sources batch 9",
+ "search": [],
  "fetch": [
   {
-   "pref": "jbvp-catvomit",
-   "url": "https://www.jbvp.org/family/cat/digestive_organ/03.html",
+   "pref": "jbvp-dogcyst",
+   "url": "https://www.jbvp.org/family/dog/urology/03.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "moe-catfull",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/h2706e/pdf/full.pdf",
+   "pref": "jbvp-catred",
+   "url": "https://www.jbvp.org/family/cat/urine/01.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "moe-cat04",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/h2711a/pdf/04.pdf",
+   "pref": "jbvp-kennel",
+   "url": "https://www.jbvp.org/family/dog/infection/05.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "chiba-neko",
-   "url": "https://www.pref.chiba.lg.jp/aigo/neko.html",
+   "pref": "jbvp-trachea",
+   "url": "https://www.jbvp.org/family/dog/respiratory/03.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "moe-howlost",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/shuyo/how.html",
+   "pref": "jbvp-mitral",
+   "url": "https://www.jbvp.org/family/dog/heart/01.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "osaka-cat",
-   "url": "https://www.city.osaka.lg.jp/higashinari/page/0000678773.html",
+   "pref": "jbvp-tcc",
+   "url": "https://www.jbvp.org/family/dog/neoplastic/19.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "jbvp-catpee2",
+   "url": "https://www.jbvp.org/family/cat/urine/02.html",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "jbvp-catanorexia",
+   "url": "https://www.jbvp.org/family/cat/digestive_organ/01.html",
    "noscript": true,
    "max": 0
   }
