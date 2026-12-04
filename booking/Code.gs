@@ -597,7 +597,7 @@ var EXT_LIVE = true;  // Nori 2026-12-02 決定カード「送って（申し込
 var EXT_DAILY = 0;           // 1日に会社へ送る数の上限（0＝上限なし。Nori 2026-12-02「時間や上限はなくていい」）
 var EXT_NOREPLY_MAX = 2;     // 一度も返事のない会社に、続けて送るのはここまで（「今後も受け取る」を押した会社は除く）
 var EXT_HOURS = null;        // 送る時間（null＝いつでもすぐ送る。前は [9, 18]）
-var EXT_NEVER = ['T138', 'Bande', 'バンデ']; // 連絡しない相手（pet-db の data/contacts/do_not_contact.json と同じ。Nori 2026-11-22）
+var EXT_NEVER = ['T138', 'TC070', 'Bande', 'バンデ']; // 連絡しない相手（pet-db の data/contacts/do_not_contact.json と同じ。Nori 2026-11-22）
 var EXT_CATS = { taxi: 'ペットタクシー', sougi: '火葬・霊園', trainer: 'しつけ・トレーニング', sitter: 'ペットシッター', trim: 'トリミング', detective: 'ペット探偵', rojin: '老犬ホーム', hotel: 'ペットホテル' };
 var EXT_WAIT_H = { taxi: 2, sougi: 3, detective: 3, sitter: 24, trainer: 24, trim: 24, rojin: 48, hotel: 24 }; // 返事を待つ時間（送ってから）
 var EXT_ASK = { // 会社にお願いすること（お受けできるときに、わかれば書いてほしいこと）
@@ -629,7 +629,9 @@ function xrows_(sh) {
   return { head: head, rows: v.map(function (r, i) { var d = { _row: i + 2 }; head.forEach(function (h, k) { d[h] = r[k]; }); return d; }) };
 }
 function xset_(sh, head, row, col, val) { var k = head.indexOf(col); if (k >= 0) sh.getRange(row, k + 1).setValue(val); }
-function extNever_(cat, fid, name) { return EXT_NEVER.some(function (x) { return x === fid || String(name || '').indexOf(x) >= 0; }); }
+var EXT_NEVER_HOSTS = ['bande.jellybean.jp']; // 連絡しない相手のドメイン（別の名前の店でも、宛先・フォームがここなら送らない。2026-12-04 goodone 船橋習志野店）
+function extNeverHost_(addr) { var h = String(addr || '').toLowerCase().replace(/^.*@/, '').replace(/^https?:\/\//, '').replace(/[\/:?#].*$/, '').replace(/^www\./, ''); return !!h && EXT_NEVER_HOSTS.some(function (n) { return h === n || h.slice(-n.length - 1) === '.' + n; }); }
+function extNever_(cat, fid, name, mail, form) { return extNeverHost_(mail) || extNeverHost_(form) || EXT_NEVER.some(function (x) { return x === fid || String(name || '').indexOf(x) >= 0; }); }
 // 送り先：提携していない会社のメール（止めた会社・連絡しない相手は null）
 // fname を渡したときは、送り先のタブにまだ行のない会社も「送り先をさがして送る」（find）で返す（Nori 2026-12-04「全部出して」）。
 // その会社には Mac の AI が公式サイトからメールかフォームを見つけて送り、見つけた送り先をタブに足す。
@@ -640,7 +642,7 @@ function extTarget_(cat, fid, fname) {
     if (String(r['分野']).trim() !== cat || String(r['ID']).trim() !== fid) continue;
     hit = true;
     var mail = String(r['メール']).trim(), form = String(r['フォーム'] || '').trim(), okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail), okForm = /^https?:\/\/\S+$/.test(form);
-    if ((!okMail && !okForm) || /^(止める|フォーム不可)$/.test(String(r['受け取り']).trim()) || extNever_(cat, fid, r['名前'])) return null;
+    if ((!okMail && !okForm) || /^(止める|フォーム不可)$/.test(String(r['受け取り']).trim()) || extNever_(cat, fid, r['名前'], mail, form)) return null;
     return { name: String(r['名前']).trim(), email: okMail ? mail : '', form: okMail ? '' : form, keep: String(r['受け取り']).trim() === '受け取る', row: r._row };
   }
   if (!hit && fname && !extNever_(cat, fid, fname)) return { name: clip_(fname, 80).trim() || fid, email: '', form: '', find: true, keep: false, row: 0 };
