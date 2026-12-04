@@ -1,0 +1,28 @@
+# 動物病院の網羅：tools/crawl/vet_raw.json の検索と獣医師会の一覧のページを tools/vet_raw.py が取り、ブランチ crawl-out-hosp に置く。何も送らない。
+name: vet-raw
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/crawl/vet_raw.json', 'tools/vet_raw.py']
+permissions:
+  contents: write
+concurrency:
+  group: vet-raw-hosp
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/vet_raw.py /tmp/out
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan crawl-out-hosp
+          git rm -rq --cached . && git clean -fdq
+          cp -r /tmp/out/. .
+          git add -A
+          git commit -qm "獣医師会の一覧 ${GITHUB_SHA::7}"
+          git push -q -f origin crawl-out-hosp
