@@ -499,6 +499,11 @@ def render_hotel(ctx, x):
     if ll and prec == "f": ld_main["geo"] = {"@type": "GeoCoordinates", "latitude": ll[0], "longitude": ll[1]}
     desc = lead + (pts[1] if len(pts) > 1 else "")
     if len(desc) > 150: desc = lead
+    if desc == lead:  # 2026-12-04 SEO 13時：要点の文が長くて説明文が1文だけになるホテルに、料金と載せている項目を短く足す
+        _pf = next((f for f in x.get("facts", []) if isinstance(f, dict) and f.get("k") == "料金" and isinstance(f.get("yen"), int)), None)
+        _add = (f"公式サイトの料金は{_pf['yen']:,}円から" + {"込": "（税込）", "抜": "（税抜）"}.get(_pf.get("tax"), "") + "。") if _pf else ""
+        if tparts: _add += f"{'・'.join(tparts)}を公式サイトの情報からまとめています。"
+        if len(desc + _add) <= 150: desc += _add
     has_pref = pf in _hotel_pref_pages()
     crumbs = [("ペットタクシー予約窓口", "/"), ("ペットホテル", "/pet-hotel/")] + ([(pf, f"/pet-hotel/{slug}/")] if has_pref else [])
     rel = ([(f"{pf}のペットホテル", f"/pet-hotel/{slug}/")] if has_pref else []) + [("全国のペットホテル", "/pet-hotel/"),
