@@ -1,66 +1,48 @@
-// 情報ページのカードの動き（手書き）。説明は tools/facility_cards.py の先頭。
 (function(){
 function track(n, p){ if (window.gtag) gtag("event", n, p || {}); }
 var GAS = "https://script.google.com/macros/s/AKfycbyy-cTvD-t8DFGhEyA2IbFiXWoB50kl_2_97WiVdMlXec8sIbI2NVUkkyn-45VkIMc_5g/exec";
 var CAMP = {sougi: "sougi_cards", sitter: "sitter_cards", trainer: "trainer_cards", rojin: "rojin_cards", trim: "trim_cards", hosp: "hospital_pages", inn: "inn_pages", cafe: "cafe_pages"};
+var L = "わかるところだけ入れてください。";
 var CONF = {
 sougi: {
 title: "火葬・霊園に問い合わせる",
-lead: "わかるところだけ入れてください。",
-fields: [
-["animal", "動物の種類", "text", "例：犬（トイプードル）、猫"],
-["weight", "体重", "text", "例：4kg"],
-["plan", "希望の火葬", ["", "個別火葬（立ち会い）", "個別火葬（おまかせ）", "合同火葬", "まだ決めていない"]],
-["pick", "お迎え", ["", "家まで来てほしい", "自分で連れて行く", "まだ決めていない"]],
-["date", "希望の日にち", "text", "例：11月10日の午前"],
-["city", "お住まいの市区町村", "text", "例：さいたま市浦和区"],
-["memo", "そのほか", "text", "例：お骨は持ち帰りたい"]
-],
+lead: L,
+fields: [["animal","動物の種類","text","例：犬（トイプードル）、猫"],["weight","体重","text","例：4kg"],["plan","希望の火葬", ["","個別火葬（立ち会い）","個別火葬（おまかせ）","合同火葬","まだ決めていない"]],["pick","お迎え", ["","家まで来てほしい","自分で連れて行く","まだ決めていない"]],["date","希望の日にち","text","例：11月10日の午前"],["city","お住まいの市区町村","text","例：さいたま市浦和区"],["memo","そのほか","text","例：お骨は持ち帰りたい"]],
 head: "ペットの火葬について教えてください。",
 tail: "料金と、ご都合のよい日時を教えていただけますか。"
 },
 sitter: {
 title: "ペットシッターに問い合わせる",
-lead: "わかるところだけ入れてください。",
-fields: [
-["animal", "動物の種類と頭数", "text", "例：猫2匹"],
-["days", "お世話をしてほしい日", "text", "例：12月28日〜1月3日"],
-["times", "1日の訪問", ["", "1日1回", "1日2回", "相談したい"]],
-["care", "お世話の内容", "text", "例：ごはん・トイレ・薬"],
-["city", "お住まいの市区町村", "text", "例：世田谷区"],
-["meet", "打ち合わせの希望日", "text", "例：12月中旬の土日"],
-["memo", "そのほか", "text", "例：鍵は手渡ししたい"]
-],
+lead: L,
+fields: [["animal","動物の種類と頭数","text","例：猫2匹"],["days","お世話をしてほしい日","text","例：12月28日〜1月3日"],["times","1日の訪問", ["","1日1回","1日2回","相談したい"]],["care","お世話の内容","text","例：ごはん・トイレ・薬"],["city","お住まいの市区町村","text","例：世田谷区"],["meet","打ち合わせの希望日","text","例：12月中旬の土日"],["memo","そのほか","text","例：鍵は手渡ししたい"]],
 head: "ペットシッターをお願いしたいです。",
 tail: "対応していただけるかと、料金を教えていただけますか。"
 },
 trainer: {
 title: "ドッグトレーナーに問い合わせる",
-lead: "わかるところだけ入れてください。",
-fields: [
-["dog", "犬種と年齢", "text", "例：柴犬・1歳"],
-["worry", "困っていること", "text", "例：散歩で引っぱる、来客にほえる"],
-["style", "希望の形", ["", "家に来てほしい（出張）", "教室・グループに通いたい", "預かりのトレーニング", "オンライン", "まだ決めていない"]],
-["city", "お住まいの市区町村", "text", "例：名古屋市千種区"],
-["when", "希望の曜日・時間", "text", "例：土日の午前"],
-["memo", "そのほか", "text", ""]
-],
+lead: L,
+fields: [["dog","犬種と年齢","text","例：柴犬・1歳"],["worry","困っていること","text","例：散歩で引っぱる、来客にほえる"],["style","希望の形", ["","家に来てほしい（出張）","教室・グループに通いたい","預かりのトレーニング","オンライン","まだ決めていない"]],["city","お住まいの市区町村","text","例：名古屋市千種区"],["when","希望の曜日・時間","text","例：土日の午前"],["memo","そのほか","text",""]],
 head: "犬のトレーニングについて相談したいです。",
 tail: "受けていただけるかと、料金を教えていただけますか。"
 },
 rojin: {
 title: "老犬ホームへの問い合わせ文をつくる", lead: "入れたところだけ文に入ります。空のままでもかまいません。",
-fields: [["dog", "犬種・年齢・体重", "text", "例：柴犬・15歳・9kg"], ["state", "いまの様子", "text", "例：歩けるが夜鳴きがある"], ["stay", "希望の預け方", ["", "ずっと預けたい（終生）", "短い期間だけ", "見学したい", "まだ決めていない"]], ["when", "いつごろから", "text", "例：来年1月から"], ["city", "お住まいの市区町村", "text", "例：横浜市港北区"], ["memo", "そのほか", "text", ""]],
+fields: [["dog","犬種・年齢・体重","text","例：柴犬・15歳・9kg"],["state","いまの様子","text","例：歩けるが夜鳴きがある"],["stay","希望の預け方", ["","ずっと預けたい（終生）","短い期間だけ","見学したい","まだ決めていない"]],["when","いつごろから","text","例：来年1月から"],["city","お住まいの市区町村","text","例：横浜市港北区"],["memo","そのほか","text",""]],
 head: "老犬ホームについて相談したいです。", tail: "受け入れていただけるかと、料金・見学の日程を教えていただけますか。"
 },
 detective: {
-title: "ペット探偵に問い合わせる", lead: "わかるところだけ入れてください。",
-fields: [["animal", "いなくなった子", "text", "例：猫（茶トラ・オス・5歳）"], ["feature", "目印", "text", "例：赤い首輪・しっぽが短い"], ["city", "いなくなった場所（市区町村・町名まで）", "text", "例：世田谷区上野毛"], ["date", "いついなくなったか", "text", "例：12月1日の夜"], ["state", "そのときの様子", "text", "例：玄関から外に出た"], ["memo", "そのほか", "text", ""]],
+title: "ペット探偵に問い合わせる", lead: L,
+fields: [["animal","いなくなった子","text","例：猫（茶トラ・オス・5歳）"],["feature","目印","text","例：赤い首輪・しっぽが短い"],["city","いなくなった場所（市区町村・町名まで）","text","例：世田谷区上野毛"],["date","いついなくなったか","text","例：12月1日の夜"],["state","そのときの様子","text","例：玄関から外に出た"],["memo","そのほか","text",""]],
 head: "迷子になったペットをさがしてほしいです。", tail: "お受けいただけるかと、料金・いつから動けるかを教えていただけますか。"
 },
+hotel: {
+title: "ペットホテルに問い合わせる", lead: L,
+fields: [["animal","動物・体重・頭数","text","例：柴犬・10kg・1匹"],["days","預けたい日","text","例：12月28日〜1月3日"],["memo","そのほか","text","例：薬を飲んでいる"]],
+head: "ペットホテルに預けたいです。", tail: "空きと料金を教えていただけますか。"
+},
 trim: {
-title: "トリミングサロンに問い合わせる", lead: "わかるところだけ入れてください。",
-fields: [["dog", "犬種・体重", "text", "例：トイプードル・3kg"], ["menu", "希望のメニュー", "text", "例：シャンプーとカット"], ["when", "希望の日時", "text", "例：12月の土曜の午前"], ["memo", "そのほか", "text", "例：シニアで長く立てない"]],
+title: "トリミングサロンに問い合わせる", lead: L,
+fields: [["dog","犬種・体重","text","例：トイプードル・3kg"],["menu","希望のメニュー","text","例：シャンプーとカット"],["when","希望の日時","text","例：12月の土曜の午前"],["memo","そのほか","text","例：シニアで長く立てない"]],
 head: "トリミングの予約について教えてください。", tail: "空いている日時と料金を教えていただけますか。"
 }
 };
@@ -88,7 +70,7 @@ try { var x = new URL(u); x.searchParams.set("utm_source", "pet.shiokonbu.com");
 }
 function prefOf(card){ var s = card.closest("[data-pref]"); return s ? s.getAttribute("data-pref") : ""; }
 function el(tag, cls, text){ var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
-var NOSITE = {sougi: 1, trainer: 1, sitter: 1, trim: 1, detective: 1};
+var NOSITE = {sougi: 1, trainer: 1, sitter: 1, trim: 1, detective: 1, rojin: 1, hotel: 1};
 var EXT = {on: false, ids: {}};
 function staff(){ try { return localStorage.getItem("petStaff") === "1"; } catch (e) { return false; } }
 function extOk(cat, fid){ return !!fid && (EXT.on || staff()) && (EXT.no || []).indexOf(fid) < 0 && (EXT.all || (EXT.ids[cat] || []).indexOf(fid) >= 0); }
@@ -177,7 +159,6 @@ if (slot) { slot.insertBefore(q, slot.firstChild); if (slot.children.length === 
 else { var r = el("div", "fac-act"); r.appendChild(q); card.appendChild(r); }
 });
 }
-// 作り直したカードにもボタン
 function has(c){ return !!c.querySelector(".fac-ask"); }
 function askDone(){ askBtns(); var ps = []; cards.forEach(function(c){ if (ps.indexOf(c.parentNode) < 0) ps.push(c.parentNode); }); ps.forEach(function(p){ var cs = cards.filter(function(c){ return c.parentNode === p; }), e = cs[cs.length - 1].nextSibling; cs.filter(has).concat(cs.filter(function(c){ return !has(c); })).forEach(function(c){ p.insertBefore(c, e); }); }); }
 try { fetch("/ext-ids.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ids) EXT = j; askDone(); }).catch(askDone); } catch (e) { askDone(); }
