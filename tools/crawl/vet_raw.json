@@ -1,135 +1,73 @@
 {
- "_note": "w-guide sources batch 3 (12/4)",
+ "_note": "w-guide sources batch 4",
  "search": [
   {
-   "pref": "merck-seizure-s",
-   "q": "Merck Veterinary Manual dog owners seizure disorders"
+   "pref": "saitama-topics",
+   "q": "site:saitama-vma.org topics 犬 猫"
   },
   {
-   "pref": "merck-uri-s",
-   "q": "Merck Veterinary Manual cat owners urinary obstruction"
-  },
-  {
-   "pref": "vma-seizure",
-   "q": "獣医師会 犬 てんかん 発作 対処"
-  },
-  {
-   "pref": "vma-cold",
-   "q": "獣医師会 犬 寒さ 冬 注意"
-  },
-  {
-   "pref": "vma-cat-uri",
-   "q": "獣医師会 猫 下部尿路疾患 おしっこ"
-  },
-  {
-   "pref": "moe-cat-move2",
-   "q": "猫 引っ越し 脱走 防止 自治体 動物愛護センター"
-  },
-  {
-   "pref": "chip-fee",
-   "q": "マイクロチップ 装着 費用 円 動物病院 獣医師会"
+   "pref": "tochigi-topics",
+   "q": "栃木県獣医師会 健康と予防 ペット 一覧"
   }
  ],
  "fetch": [
   {
-   "pref": "merck-seizure",
-   "url": "https://www.merckvetmanual.com/dog-owners/brain-spinal-cord-and-nerve-disorders-of-dogs/seizure-disorders-in-dogs",
+   "pref": "saitama-catpee",
+   "url": "https://www.saitama-vma.org/topics/%E5%AF%92%E3%81%84%E6%99%82%E6%9C%9F%E3%80%81%E7%8C%AB%E3%81%A1%E3%82%83%E3%82%93%E3%81%AE%E3%81%8A%E3%81%97%E3%81%A3%E3%81%93%E3%81%AB%E6%B3%A8%E6%84%8F/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "merck-cat-uri",
-   "url": "https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/urinary-tract-obstruction-in-cats",
+   "pref": "merck-ureth",
+   "url": "https://www.merckvetmanual.com/urinary-system/urolithiasis-in-small-animals/urethral-obstruction-in-small-animals",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "jvma-chip",
-   "url": "https://jvma-vet.jp/microchip/",
+   "pref": "merck-epi",
+   "url": "https://www.merckvetmanual.com/nervous-system/epilepsy-in-small-animals/epilepsy-in-small-animals",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "mc-faq",
-   "url": "https://reg.mc.env.go.jp/owner/faq",
+   "pref": "tochigi-epi",
+   "url": "https://www.tochigi-vet.or.jp/other/pet/pet_01_11.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "mc-system",
-   "url": "https://reg.mc.env.go.jp/owner/microchip_registration_system",
+   "pref": "tochigi-cold",
+   "url": "https://www.tochigi-vet.or.jp/other/pet/pet_01_16.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "kyoto-chip",
-   "url": "https://www.city.kyoto.lg.jp/hokenfukushi/page/0000311220.html",
+   "pref": "cornell-seizure",
+   "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/managing-seizures",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "manno-chip",
-   "url": "https://www.town.manno.lg.jp/page/9086.html",
+   "pref": "jspca-chip",
+   "url": "https://jspca.or.jp/microchip.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "ishioka-chip",
-   "url": "https://www.city.ishioka.lg.jp/kurashi_tetsuzuki/pet/pet/page009293.html",
+   "pref": "jspca-escape",
+   "url": "https://jspca.or.jp/localcat_Q10_3.html",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "hadano-chip",
-   "url": "https://www.city.hadano.kanagawa.jp/soshiki/7/1047/3/2447.html",
+   "pref": "saitama-vma-top",
+   "url": "https://www.saitama-vma.org/topics/",
    "noscript": true,
    "max": 0
   },
   {
-   "pref": "hiroshima-chip",
-   "url": "https://www.pref.hiroshima.lg.jp/site/apc/hiroshima-mc.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "wbgt-poster",
-   "url": "https://www.wbgt.env.go.jp/pdf/pr/heatillness_poster_dobutsu_aigo_2025.pdf",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "moe-heat2",
-   "url": "https://www.env.go.jp/press/press_05067.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "jal-pet",
-   "url": "https://www.jal.co.jp/jp/ja/dom/support/pet/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "ana-pet",
-   "url": "https://www.ana.co.jp/ja/jp/guide/reservation/support/domestic/pets/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "nagasaki-heat",
-   "url": "https://www.pref.nagasaki.jp/doc/page-743643.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "bunkyo-heat",
-   "url": "https://www.city.bunkyo.lg.jp/b026/p007623.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "moe-dis-guide",
-   "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/h3009a/a-1a.pdf",
+   "pref": "tochigi-pet",
+   "url": "https://www.tochigi-vet.or.jp/other/pet/",
    "noscript": true,
    "max": 0
   }
