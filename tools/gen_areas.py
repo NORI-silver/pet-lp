@@ -2821,12 +2821,19 @@ def _body_hash(u):
   if not os.path.exists(f): return None
   t = open(f, encoding="utf-8").read()
   m = re.search(r"<main.*?</main>", t, re.S)
-  t = re.sub(r"<script.*?</script>", "", m.group(0) if m else t, flags=re.S)
-  return hashlib.sha1(t.encode("utf-8")).hexdigest()[:16]
+  t = re.sub(r"<(script|style)\b.*?</\1>", "", m.group(0) if m else t, flags=re.S)
+  # [B] 2026-12-04：見える文字だけで決める（カードの形・class・画像のパスなどの直しでは日付を動かさない）。
+  # 前は <main> のタグごと比べていて、4日で1,300ページの日付が新しくなり、検索エンジンが lastmod を信用しなくなっていた。
+  t = re.sub(r"<[^>]+>", " ", t)
+  t = re.sub(r"\s+", " ", t).strip()
+  return "t:" + hashlib.sha1(t.encode("utf-8")).hexdigest()[:16]
 _lm_new = {}
 for u in urls:
   h = _body_hash(u); old_h, old_d = (_lm.get(u) or [None, None])
-  _lm_new[u] = [h, old_d if (old_h == h and old_d) else _today_jst]
+  if old_h and old_d and not str(old_h).startswith("t:"):
+    _lm_new[u] = [h, old_d]  # 前の数え方の行は、日付を変えずに新しい数え方へ移す（1回だけ）
+  else:
+    _lm_new[u] = [h, old_d if (old_h == h and old_d) else _today_jst]
 # 1行に1ページ（ほかのPRとぶつかったら、どちらかを取ってから gen_areas.py を実行し直せばそろう）
 open(_lm_path, "w", encoding="utf-8").write("{\n" + ",\n".join(json.dumps(u) + ": " + json.dumps(_lm_new[u]) for u in sorted(_lm_new)) + "\n}\n")
 def _lastmod(u):
