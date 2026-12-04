@@ -107,7 +107,7 @@ sys.path.insert(0,'tools')
 import hosp_find as H
 d=json.load(open('tools/vet_clinics.json',encoding='utf8'))['clinics']
 blank=[c for c in d if c.get('blank')]
-assert len(blank)==23, len(blank)
+assert 0 < len(blank) <= 23, len(blank)  # 獣医師会の一覧で時間などが分かった病院は blank を外す（2026-12-04）
 for c in blank:
     assert not any(c.get(k) for k in ('hours','closed','animals','spec','services','pay','facts'))
     y=H.record(c,c['pref'],set(),lambda *a:[])['y']
