@@ -34,8 +34,8 @@ function fieldLabel(cat, f){
 if (f[0] === "dog" && (cat === "trainer" || cat === "rojin")) return "犬種・年齢・体重";
 return cat === "rojin" && f[0] === "when" && fieldValue(cat, "stay") === "見学したい" ? "見学希望日" : f[1];
 }
-function buildText(cat, name){
-var c = CONF[cat], lines = [name ? name + " 御中" : "", "", c.head, ""];
+function buildText(cat, name, c){
+var lines = [name ? name + " 御中" : "", "", c.head, ""];
 c.fields.forEach(function(f){ var v = fieldValue(cat, f[0]); if (v) lines.push("・" + fieldLabel(cat, f) + "：" + v); });
 lines.push("", c.tail, "", "（pet.shiokonbu.com で見て、問い合わせました）");
 return lines.join("\n").replace(/^\n+/, "");
@@ -74,7 +74,7 @@ var visit = whenLab.textContent === "見学希望日";
 when.placeholder = visit ? "例：土曜の午前" : "例：来年1月から";
 if (whenChoices) whenChoices(visit ? FORM_SUGGESTIONS.when : FORM_SUGGESTIONS.start);
 }
-ta.value = buildText(cat, name);
+ta.value = buildText(cat, name, c);
 }
 function addField(fd, parent){
 var id = "fac_" + fd[0], lab = el("label", "", fd[1]); lab.htmlFor = id; parent.appendChild(lab);
