@@ -1,0 +1,46 @@
+name: ph1-harvest
+on:
+  push:
+    branches: ['NORI-silver-ph1-1']
+permissions:
+  contents: write
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        cat: [rojin, sitter, hotel, hospital, night]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pillow "opencv-python-headless<5"
+      - name: install new permits and list ids
+        run: |
+          cp "$(ls -S tools/*photo_permits.json | head -1)" /tmp/new_permits.json
+          cp /tmp/new_permits.json tools/photo_permits.json
+          python3 - <<'PY' > /tmp/ids.txt
+          import json
+          p=json.load(open('/tmp/new_permits.json'))['permits']
+          print(' '.join(f"{x['cat']}:{x['id']}" for x in p if x['cat']=='${{ matrix.cat }}' and x['date']=='2026-12-06'))
+          PY
+          wc -w /tmp/ids.txt
+      - name: read official sites
+        run: |
+          python3 tools/photo_harvest.py out $(cat /tmp/ids.txt)
+          cat out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          head -c 3000 out/summary.md || true
+      - name: push candidates
+        run: |
+          git config user.name "NORI-silver"
+          git config user.email "37014393+NORI-silver@users.noreply.github.com"
+          mv out /tmp/out
+          git checkout -q --orphan cand
+          git rm -rq --cached . && git clean -fdq
+          cp -r /tmp/out/. .
+          git add -A
+          git commit -qm "photo candidates ${{ matrix.cat }}"
+          git push -q -f origin HEAD:refs/heads/NORI-silver-ph1-cand-${{ matrix.cat }}
