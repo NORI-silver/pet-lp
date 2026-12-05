@@ -1,0 +1,224 @@
+{
+ "_説明": "公式サイトが開けず、ほかに問い合わせる手立てもない施設（Nori 2026-11-22「サイト開けなくて問い合わせないところは掲載しない」）。ここにある施設は一覧に戻さない（網羅のしらべで見つけても足さない）。開けるかどうかの点検は rules_check の [contact] と site_snap.py の alive。",
+ "checked": "2026-11-23",
+ "removed": [
+  {
+   "id": "T018",
+   "name": "しつけ方教室Play Bow",
+   "cat": "trainer",
+   "url": "http://playbow.sakura.ne.jp/",
+   "why": "公式サイトのアドレスがもう使われていない（ほかの問い合わせ先なし）"
+  },
+  {
+   "id": "S319",
+   "name": "わんにゃんシッター春",
+   "cat": "sitter",
+   "url": "https://wannyan-haru.club/",
+   "why": "公式サイトのアドレスがもう使われていない（ほかの問い合わせ先なし）"
+  },
+  {
+   "id": "G13084",
+   "name": "ウルトラ動物病院",
+   "cat": "vet",
+   "url": "http://www.ultra-vet.com",
+   "why": "公式サイトのドメインが売りに出ていて、獣医師会の一覧にも電話がない"
+  },
+  {
+   "id": "PH085",
+   "name": "ワンワンホテル",
+   "cat": "hotel",
+   "url": "https://www.wanwanhotelkobe.com/pethotel",
+   "why": "施設から掲載の取り下げの希望（2026-11-23 メール。人手がなく新規を止めている）"
+  },
+  {
+   "id": "T158",
+   "name": "幸せペットライフの家 わんず",
+   "cat": "trainer",
+   "url": "https://www.yano-dog1.com/",
+   "why": "リンク先は別の方（下野市の訓練士）のサイトで、この施設の公式サイトではない。施設の公式サイトは見つからない（2026-11-23）"
+  },
+  {
+   "id": "G13063",
+   "name": "大岡山動物病院",
+   "cat": "hospital",
+   "url": "https://ookayama-ah.com/",
+   "why": "公式サイトのアドレスが別のサイト（関係のない動画サイト）になっていて、ほかの問い合わせ先もない（2026-11-23）"
+  },
+  {
+   "id": "V056",
+   "name": "かやま往診専門動物病院",
+   "cat": "hospital",
+   "url": "https://kayama-oushin.com/",
+   "why": "施設から掲載の取り下げ希望。本人から再開の連絡があるまで再掲載しない。"
+  },
+  {
+   "id": "PHt535969a",
+   "name": "CocoA Dogkindergarten",
+   "cat": "hotel",
+   "url": "https://www.cocoa-dogkindergarten.com/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：当園ではトリミング・ホテルサービスは行っておりませんが系列店をご紹介させていただいております。"
+  },
+  {
+   "id": "PHt6b72153",
+   "name": "Petsalon J&C",
+   "cat": "hotel",
+   "url": "https://petsalon-jandc.com/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：A. はい、当日中であれば営業時間（8:00〜19:00）の範囲で承ります。仕事前にお預け→帰宅時にお迎え、というご利用も歓迎です。宿泊（ペットホテル）は行って"
+  },
+  {
+   "id": "PHt24bc213",
+   "name": "COTA HOUSE",
+   "cat": "hotel",
+   "url": "https://cotahouse.amebaownd.com/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：※ペットホテルは行っておりません。"
+  },
+  {
+   "id": "PHt1559576",
+   "name": "Dog salon ChocoNuts",
+   "cat": "hotel",
+   "url": "https://animalboard.jp/shop/choconuts",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：ペットホテル中止"
+  },
+  {
+   "id": "PH-ST0630",
+   "name": "ファニーテール",
+   "cat": "hotel",
+   "url": "https://www.funny-tail.com/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：2025年末をもちまして、ペットホテルサービスは終了とさせて頂きます。"
+  },
+  {
+   "id": "PHtcd1fd35",
+   "name": "犬家保育堂",
+   "cat": "hotel",
+   "url": "https://www.inuyahoikudo.jp/price/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：『デイケア・ホテル受入休止中』"
+  },
+  {
+   "id": "PHt81242b8",
+   "name": "FOR;REST",
+   "cat": "hotel",
+   "url": "http://for-rest.info/%E3%82%AB%E3%83%B3%E3%83%91%E3%83%8B%E3%83%BC/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：2022.08.30... ペットホテル終了のお知らせ"
+  },
+  {
+   "id": "PHt3917101",
+   "name": "Dog Salon LULUN",
+   "cat": "hotel",
+   "url": "https://dogsalon-lulun.com/hotel/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：※現在、ペットホテルのサービスは一時的に停止しております。"
+  },
+  {
+   "id": "PH-ST1226",
+   "name": "Grunewald 蕨店",
+   "cat": "hotel",
+   "url": "https://www.grunewald.jp/ShopWarabi",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：新規お客様の受付休止 及び ホテル（宿泊）業務休止のお知らせ"
+  },
+  {
+   "id": "PHt22d179f",
+   "name": "Wan River",
+   "cat": "hotel",
+   "url": "https://wanriver.wixsite.com/wanriver",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：・諸事情によりホテルの営業は、当面の間お休みさせて頂きます。現在、ご予約されているお客様に関しましてはお預かり致します。ご迷惑をおかけ致しますが、ご理解下さいま"
+  },
+  {
+   "id": "PH-ST1787",
+   "name": "うさぎ専門店 空とぶうさぎ川口店",
+   "cat": "hotel",
+   "url": "https://sorausa-k.com/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：※2024年8月末をもちましてペットホテルサービスを終了させていただきます。ご了承くださいませ"
+  },
+  {
+   "id": "PHtc27e96d",
+   "name": "トリミング・ペットホテル MEW-WAN",
+   "cat": "hotel",
+   "url": "http://www.mew-wan.com/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：2025.9 犬のホテル 現在休止中 です。"
+  },
+  {
+   "id": "PHC007",
+   "name": "DOG HOME",
+   "cat": "hotel",
+   "url": "http://doghome.minibird.jp/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：ホテルの営業は終了させていただいております。"
+  },
+  {
+   "id": "PHtd4b0959",
+   "name": "DOGGIE HOUSE",
+   "cat": "hotel",
+   "url": "https://doggie-house.jimdofree.com/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：トリミングサロン ホテル(現在お休み中)"
+  },
+  {
+   "id": "PHta0a2109",
+   "name": "LC 荏原中延店",
+   "cat": "hotel",
+   "url": "https://www.lc-dog.com/shop/ebaranakanobu",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：A 次の２つの理由からペットホテルの運営をあえて行っておりません。"
+  },
+  {
+   "id": "PHta609215",
+   "name": "PREGO",
+   "cat": "hotel",
+   "url": "https://prego.cafe/about.html",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：只今、ペットホテルご予約を停止しております。"
+  },
+  {
+   "id": "PHC048",
+   "name": "ドッグサロン&ドッグブティックCome Come LaBoo",
+   "cat": "hotel",
+   "url": "https://www.cclaboo.com/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：2021年11月1日 ドッグホテル 新規お客様受け入れ停止のご案内"
+  },
+  {
+   "id": "PHt719f594",
+   "name": "トリミングサロン ぶぶはうす",
+   "cat": "hotel",
+   "url": "https://bubuhouse.jp/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：ホテル業務終了のお知らせ"
+  },
+  {
+   "id": "PH-ST0640",
+   "name": "愛犬美容室 シェリー",
+   "cat": "hotel",
+   "url": "http://www7b.biglobe.ne.jp/shelly/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：2024年2月29日をもってペットホテルは終了となります。長らくありがとうございました。"
+  },
+  {
+   "id": "PHte826cd9",
+   "name": "Mom Dog",
+   "cat": "hotel",
+   "url": "http://www.momdog.net/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：※2023年12月最終営業日をもちまして、宿泊利用のドッグホテルを終了させていただくこととなりました。"
+  },
+  {
+   "id": "PHC204",
+   "name": "Pet Salon MocoMoco",
+   "cat": "hotel",
+   "url": "https://www.mocomoco-pet.com/",
+   "why": "公式サイトにペットホテルの終了・休止・受付停止と書いてある（2026-11-29）：ペットホテル （受付中止）"
+  },
+  {
+   "id": "PHk1dceeb",
+   "name": "ドッグサロンMerry",
+   "cat": "hotel",
+   "url": "https://pet.gyosha-guide.com/facility/42707",
+   "why": "公式サイトがなく、業者の一覧サイトのページだけだった（競合のサイトにリンクしない）"
+  },
+  {
+   "id": "Gk1dceeb",
+   "name": "ドッグサロンMerry",
+   "cat": "trim",
+   "url": "https://pet.gyosha-guide.com/facility/42707",
+   "why": "公式サイトがなく、業者の一覧サイトのページだけだった（競合のサイトにリンクしない）"
+  },
+  {
+   "id": "D105",
+   "name": "霧島ヶ丘公園 ばら園の中のドッグラン（試行）",
+   "cat": "dogrun",
+   "url": "https://www.city.kanoya.lg.jp/hisyo/shise/gaiyo/shicho/ikenr610.html",
+   "why": "鹿屋市から、試行のドッグランでいまはないので外してほしいとの依頼（2026-12 メール）"
+  }
+ ],
+ "url_removed": []
+}
