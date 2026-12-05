@@ -1,20 +1,5 @@
 {
- "_note": "w-hospital batch19 bind",
+ "_note": "w-hospital batch21 okazaki official",
  "search": [],
- "fetch": [
-  {
-   "pref": "愛知県",
-   "url": "https://aichi-vet.or.jp/_module/scripts/bind.js?v=17.0.8",
-   "noscript": false,
-   "follow": "x",
-   "max": 0
-  },
-  {
-   "pref": "愛知県",
-   "url": "https://aichi-vet.or.jp/_module/lib/lib.js?v=17.0.8",
-   "noscript": false,
-   "follow": "x",
-   "max": 0
-  }
- ]
+ "fetch": []
 }
