@@ -5,7 +5,7 @@
 # 守ること：ホテルからお金をもらわない。順位・おすすめなし。料金は公式サイトに書いてある分だけ。電話番号なし。公式サイトの情報。データ：tools/hotels.json。
 from facility_review_links import link as review_link
 import visual as _V  # 「見ておく◯つ」は共通の部品（トレーナーと同じ見た目）
-import json, os
+import json, os, re
 import gen_grooming
 
 J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hotels.json"), encoding="utf-8"))
@@ -133,16 +133,49 @@ def _card(e, h):
         extra += f'<small>{e(label)}：{e(value)}</small>'
     city = f'<small>{e(h["city"])}</small>' if h.get("city") else ""
     # 条件が限定される送迎情報は、全国ページで県を切り替えても同じカードに残す。
-    scope_id = f' data-fid="{e(h["id"])}"' if h.get("pickup_comparison") else ""
+    scope_id = f' data-cat="hotel" data-fid="{e(h["id"])}" data-name="{e(h["name"])}"' + (' data-partner="1"' if h.get("partner") else '')  # facility.js（「このサイトから問い合わせる」。Nori 2026-12-04「全部出して」）
     return (f'<div class="emg-item emg-co" data-flags="{e(flags)}"{scope_id}{decisionfit.attrs("pet-hotel", h)}><a href="{e(h["url"])}" target="_blank" rel="noopener"><b>{e(h["name"])}</b></a>{city}{extra}{review_link("hotel", h, scope="facility")}{_GR.box(e, h.get("id"))}</div>')  # 口コミ（tools/gmap_reviews.py）
 
 import gmap_reviews as _GR
 
 
+# タイトル・よくある質問の料金の幅には、1泊の基本料金と読める文だけを使う（前の取り込みには「3泊4日：2,000円」「1日前：3,000円」（取り消し料）「上限¥4,200」「訪問」のような文が残っているため）
+_FEE_NG = re.compile(r"日前|キャンセル|上限|訪問|体験|スクール|例[:：]|泊目|泊以上|(?<![0-9０-９])(?:[2-9２-９]|1[0-9])泊|[二三四五六七八九十]泊|12時間|一日二回|1日2回|練習|同室の|小動物|全日")
+_FEE_OK = re.compile(r"(?:1|１|一)泊|宿泊|ホテル|24時間|お泊")
+
+
+def _stay_yens(rs):
+    import fill_facts as _FF
+    return sorted(f["yen"] for h in rs for f in h.get("facts", []) if isinstance(f, dict) and f.get("k") == "料金" and isinstance(f.get("yen"), int)
+                  and _FF.stay_yen_ok(f.get("v") or "", f["yen"]) and _FEE_OK.search(f.get("v") or "") and not _FEE_NG.search(f.get("v") or "")
+                  and (_FF.yens(f.get("v") or "")[:1] == [f["yen"]]) and not re.search(r"別途|店休日|休業日|連泊|うさぎ|1日[:：]", f.get("v") or "")
+                  and not re.search(r"(?i)うさぎ|ラビット|rabbit|フクロウ|exo", h.get("name") or ""))  # 文の最初の金額が yen のものだけ
+
+
+def _meta(place, rs, title, desc):
+    """県・市区町村のページのタイトルと説明文に、公式サイトに出ている1泊の料金を入れる（3件以上のとき）。
+    2026-12-04 Nori「もっとやれ」：「ペットホテル」で品川区・目黒区・千葉市のページが6〜8位なのにクリック0。検索結果で料金が見えるように。"""
+    ys = _stay_yens(rs)
+    if len(ys) < 3:
+        return title, desc
+    t2 = f"{place}のペットホテル｜1泊{ys[0]:,}円から・大型犬・猫・夜間｜ペットのくらし窓口"
+    if len(t2) <= 45: title = t2
+    lo, hi = (ys[len(ys) // 10], ys[-1 - len(ys) // 10]) if len(ys) >= 10 else (ys[0], ys[-1])
+    add = f"1泊の料金は{lo:,}円〜{hi:,}円のホテルが多めです。" if len(ys) >= 10 else f"1泊の料金は{lo:,}円〜{hi:,}円です。"
+    head, sep, rest = desc.partition("探す方へ。")
+    if sep:
+        parts = [x for x in rest.split("。") if x]
+        for drop in range(len(parts) + 1):
+            body = "。".join(parts[:len(parts) - drop]) + ("。" if len(parts) > drop else "")
+            new = head + sep + add + body
+            if len(new) <= 160:
+                return title, new
+    return title, desc
+
+
 def _fee_text(rs, short=False):
     """公式サイトに書いてある1泊の料金（fill_facts.stay_yen_ok を通る yen だけ）から、その地域の幅を答える。3件より少ないときは決まり文句。"""
-    import fill_facts as _FF
-    ys = sorted(f["yen"] for h in rs for f in h.get("facts", []) if isinstance(f, dict) and f.get("k") == "料金" and isinstance(f.get("yen"), int) and _FF.stay_yen_ok(f.get("v") or "", f["yen"]))
+    ys = _stay_yens(rs)
     tail = "体の大きさ・日数・季節（連休や年末年始）で変わり、税込・税抜の書き方もホテルごとにちがいます。" if not short else "体の大きさ・日数・季節で変わり、税込・税抜の書き方もホテルごとにちがいます。"
     if len(ys) < 3:
         return "公式サイトに料金が書いてあるホテルは、カードに料金の目安を出しています。" + tail
@@ -263,6 +296,7 @@ CAT = dict(slug=SLUG, name="ペットホテル", unit="件", h1=H1, items=ACT, c
   links=[("大型犬を預けられるペットホテルの探し方", "/guide/large-dog-hotel/"), ("猫をペットホテルに預けるとき", "/guide/cat-hotel/"), ("ペットシッターとペットホテル、どちらがいい？", "/guide/sitter-or-hotel/"), ("トリミング・ペットホテルへの送迎ガイド", "/guide/grooming-hotel/"), ("全国のペットシッター", "/pet-sitter/")])
 
 # 2026-11-22：件数は足りても中身が薄い県（新しい薄いページは作らない。全国のページには載る）。中身を足したら外す
+CAT["meta_fn"] = _meta
 CAT["no_page"] = ('青森県', '岐阜県', '山梨県', '愛媛県', '富山県', '山形県')
 CAT["fact_cols"] = [("料金", ("料金",)), ("営業・受付時間", ("営業・受付時間",)), ("定休日", ("定休日",)), ("駐車場", ("駐車場",)), ("送迎", ("送迎",))]
 CAT["price_title"] = "料金（公式サイトの表示どおり）"
