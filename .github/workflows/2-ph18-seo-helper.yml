@@ -1,0 +1,84 @@
+# 一時の補助。目で確かめた動物病院342施設の公式サイトの写真（外観・室内・設備のみ）だけを入れる。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-ph18h']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/*ph18cand.zip /tmp/ph18cand.zip
+          git fetch origin main
+          git reset -q --hard origin/main
+          git log -1 --format='base %H'
+          mkdir /tmp/cand; (cd /tmp/cand && python3 -m zipfile -e /tmp/ph18cand.zip . ); ls /tmp/cand/img/hospital | wc -l
+          for f in tools/gen_areas.py tools/faccard.py tools/photo_import.py tools/photos.json tools/photo_permits.json; do echo "baseblob $f $(git rev-parse HEAD:$f)"; done
+          node -e "const z=require('zlib'),fs=require('fs');console.log('ROJIN_GZ_BEFORE',z.gzipSync(fs.readFileSync('rojin-home/index.html','utf8'),{level:9}).length)"
+          python3 - <<'PY'
+          import json,subprocess,sys
+          rows=json.load(open('/tmp/cand/index.json',encoding='utf8'))
+          ids={}
+          for r in rows: ids[(r['cat'],r['id'])]=r['name']
+          f='tools/photo_permits.json'; d=json.load(open(f,encoding='utf8'))
+          have={(x['cat'],x['id']) for x in d['permits']}
+          off={(x['cat'],x['id']) for k in ('declined','waiting') for x in d.get(k,[])}
+          n=0
+          for (c,i),nm in ids.items():
+              assert (c,i) not in off,(c,i)
+              if (c,i) in have: continue
+              d['permits'].append({"cat":c,"id":i,"name":nm,"scope":"公式サイトの写真（ユーザー指示）","by":"ユーザー（塩田）の指示","date":"2026-12-06","ref":"2026-12-06 ユーザー（塩田）が「許可は取ってるよ」「全部」と伝達し、写真の再開に「1」と回答（WhatsApp 01:51〜01:52）。事業者ごとの許可書ではない","credit":"写真："+nm}); n+=1
+          json.dump(d,open(f,'w',encoding='utf8'),indent=1,ensure_ascii=False); open(f,'a').write('\n')
+          print('permit rows added',n,'of',len(ids))
+          keep="hospital:G13483_4 hospital:G13526_1 hospital:G13526_4 hospital:G50804_3 hospital:G50976_1 hospital:G23060_1 hospital:G23060_3 hospital:G28015_3 hospital:G13456_2 hospital:G13362_1 hospital:G27078_1 hospital:G27078_5 hospital:G09023_1 hospital:G13098_5 hospital:G13133_1 hospital:G13229_2 hospital:G13229_3 hospital:G13318_1 hospital:G13038_2 hospital:G13058_1 hospital:G13074_1 hospital:G13074_2 hospital:G13074_3 hospital:G13074_4 hospital:G13074_5 hospital:G13088_1 hospital:G13088_3 hospital:G13111_1 hospital:G13111_2 hospital:G13111_3 hospital:G13140_2 hospital:G13149_3 hospital:G13169_5 hospital:G27060_1 hospital:G27060_2 hospital:G27095_1 hospital:G27095_2 hospital:G27095_3 hospital:G27095_4 hospital:G27139_1 hospital:G27152_1 hospital:G27152_2 hospital:G27152_3 hospital:G27204_2 hospital:G27238_1 hospital:G27240_2 hospital:G13198_1 hospital:G13218_3 hospital:G13226_3 hospital:G13259_2 hospital:G13326_1 hospital:G12002_5 hospital:G12010_5 hospital:G15003_1 hospital:G15005_3 hospital:G15005_4 hospital:G15005_5 hospital:G15009_2 hospital:G15011_1 hospital:G15011_2 hospital:G15011_3 hospital:G15011_4 hospital:G15011_5 hospital:G15012_3 hospital:G15012_4 hospital:G15013_2 hospital:G15015_1 hospital:G15015_5 hospital:G15019_1 hospital:G15019_2 hospital:G15019_3 hospital:G15019_4 hospital:G15019_5 hospital:G15033_1 hospital:G15033_2 hospital:G15038_1 hospital:G15038_3 hospital:G15038_4 hospital:G15042_5 hospital:G15045_1 hospital:G15052_4 hospital:G15058_2 hospital:G15058_3 hospital:G15059_1 hospital:G15059_2 hospital:G15059_3 hospital:G15059_4 hospital:G15059_5 hospital:G15064_3 hospital:G15074_1 hospital:G15074_2 hospital:G15074_3 hospital:G15092_1 hospital:G15096_3 hospital:G15098_4 hospital:G15101_3 hospital:G15113_1 hospital:G15113_3 hospital:G15113_4 hospital:G14179_1 hospital:G09014_1 hospital:G37004_2 hospital:G37004_3 hospital:G37004_4 hospital:G37004_5 hospital:G23024_1 hospital:G23082_5 hospital:G28013_5 hospital:G28087_2 hospital:G28087_4 hospital:G28030_4 hospital:G28033_2 hospital:G28033_3 hospital:G28033_4 hospital:G28033_5 hospital:G28046_3 hospital:G28046_4 hospital:G28046_5 hospital:G28056_3 hospital:G28056_4 hospital:G28057_1 hospital:G28061_4 hospital:G28066_2 hospital:G28073_1 hospital:G28074_2 hospital:G28078_1 hospital:G13443_1 hospital:G13443_4 hospital:G13505_1 hospital:G13505_2 hospital:G13505_3 hospital:G13505_5 hospital:G13602_1 hospital:G13605_1 hospital:G13648_3 hospital:G13648_4 hospital:G13652_1 hospital:G13657_1 hospital:G13657_2 hospital:G13657_3 hospital:G13662_2 hospital:G13662_3 hospital:G13682_2 hospital:G13682_4 hospital:G13699_2 hospital:G13700_1 hospital:G13700_2 hospital:G13700_3 hospital:G13700_4 hospital:G12061_3 hospital:G12063_2 hospital:G12063_4 hospital:G12064_1 hospital:G12065_2 hospital:G12066_1 hospital:G12066_2 hospital:G12066_3 hospital:G12066_4 hospital:G12066_5 hospital:G50316_1 hospital:G50529_1 hospital:G50529_2 hospital:G50529_3 hospital:G50597_1 hospital:G50607_1 hospital:G50607_3 hospital:G50702_1 hospital:G50833_2 hospital:G50833_3 hospital:G50833_5 hospital:G50835_3 hospital:G50837_4 hospital:G50838_1 hospital:G50839_2 hospital:G50839_3 hospital:G50839_4 hospital:G50840_2 hospital:G50840_4 hospital:G11008_1 hospital:G11008_2 hospital:G11008_3 hospital:G11008_4 hospital:G11009_1 hospital:G11013_2 hospital:G11015_1 hospital:G11015_5 hospital:G11031_2 hospital:G11032_2 hospital:G11032_4 hospital:G11040_3 hospital:G11040_5 hospital:G11048_1 hospital:G11053_1 hospital:G11060_4 hospital:G11060_5 hospital:G11070_1 hospital:G11077_1 hospital:G11077_5 hospital:G11086_2 hospital:G11091_1 hospital:G11091_2 hospital:G11091_3 hospital:G11091_4 hospital:G43045_1 hospital:G43049_4 hospital:G43053_3 hospital:G43063_1 hospital:G43075_4 hospital:G43082_1 hospital:G43086_3 hospital:G50124_3 hospital:G50131_1 hospital:G50131_2 hospital:G50131_3 hospital:G50131_5 hospital:G50200_1 hospital:G50200_2 hospital:G50200_3 hospital:G50200_5 hospital:G50267_1 hospital:G50267_5 hospital:G50346_1 hospital:G50346_2 hospital:G50346_3 hospital:G50416_2 hospital:G50416_3 hospital:G50416_4 hospital:G50447_5 hospital:G50476_1 hospital:G50574_1 hospital:G50574_2 hospital:G50574_3 hospital:G50606_1 hospital:G50606_2 hospital:G50606_5 hospital:G50639_1 hospital:G50670_1 hospital:G50705_1 hospital:G50710_2 hospital:G50710_3 hospital:G50717_1 hospital:G50717_3 hospital:G50775_5 hospital:G50779_1 hospital:G50779_2 hospital:G50785_4 hospital:G50846_4 hospital:G50848_2 hospital:G50848_4 hospital:G50849_3 hospital:G50853_1 hospital:G50853_2 hospital:G50854_1 hospital:G50854_2 hospital:G50854_3 hospital:G50855_3 hospital:G50855_4 hospital:G50856_2 hospital:G50856_4 hospital:G50856_5 hospital:G50857_1 hospital:G50857_2 hospital:G50861_1 hospital:G50861_2 hospital:G50861_3 hospital:G50861_5 hospital:G50863_2 hospital:G50867_2 hospital:G50870_1 hospital:G50870_3 hospital:G50870_5 hospital:G50886_1 hospital:G50888_1 hospital:G50889_3 hospital:G50894_1 hospital:G50900_1 hospital:G50914_2 hospital:G50923_1 hospital:G50923_2 hospital:G50932_1 hospital:G50932_2 hospital:G50934_2 hospital:G50947_5 hospital:G50954_1 hospital:G50954_2 hospital:G50954_3 hospital:G50954_4 hospital:G50954_5 hospital:G50959_1 hospital:G50965_1 hospital:G50966_1 hospital:G50968_4 hospital:G50969_1 hospital:G50969_2 hospital:G50969_3 hospital:G50969_5 hospital:G50970_1 hospital:G50970_2 hospital:G50970_3 hospital:G50970_5 hospital:G50991_2 hospital:G08001_1 hospital:G08001_2 hospital:G08001_4 hospital:G08001_5 hospital:G08002_2 hospital:G08005_1 hospital:G08005_3 hospital:G08005_4 hospital:G08005_5 hospital:G08006_1 hospital:G08007_1 hospital:G08007_2 hospital:G08008_1 hospital:G08008_2 hospital:G08008_3 hospital:G08021_4 hospital:G08033_3 hospital:G08038_2 hospital:G08045_1 hospital:G08045_4 hospital:G08045_5 hospital:G08047_5 hospital:G08048_3 hospital:G08048_5 hospital:G08050_5 hospital:G08052_1 hospital:G08069_1 hospital:G08069_2 hospital:G08069_5 hospital:G08071_1 hospital:G08071_5 hospital:G08082_1 hospital:G08083_1 hospital:G08083_5 hospital:G08084_1 hospital:G08085_1 hospital:G08085_2 hospital:G08085_3 hospital:G08085_4 hospital:G08093_1 hospital:G08096_1 hospital:G08097_2 hospital:G08097_3 hospital:G08101_1 hospital:G08101_2 hospital:G08101_3 hospital:G08101_4 hospital:G08102_1 hospital:G08106_1 hospital:G08106_2 hospital:G08106_3 hospital:G08106_4 hospital:G08108_1 hospital:G08108_4 hospital:G08108_5 hospital:G08113_3 hospital:G08116_4 hospital:G08118_3 hospital:G08140_1 hospital:G08142_1 hospital:G08143_1 hospital:G08143_2 hospital:G08143_4 hospital:G08143_5 hospital:G08145_3 hospital:G08146_3 hospital:G08146_5 hospital:G08149_3 hospital:G08150_1 hospital:G08151_1 hospital:G51024_1 hospital:G51024_2 hospital:G51024_3 hospital:G51028_1 hospital:G51028_2 hospital:G16012_4 hospital:G16012_5 hospital:G16018_1 hospital:G16018_2 hospital:G16021_5 hospital:G16030_2 hospital:G16030_3 hospital:G16030_4 hospital:G16030_5 hospital:G16032_2 hospital:G16032_3 hospital:G16032_5 hospital:G27257_1 hospital:G27257_2 hospital:G27258_1 hospital:G14175_1 hospital:G14175_3 hospital:G14180_5 hospital:G14181_1 hospital:G14181_2 hospital:G14181_3 hospital:G14181_5 hospital:G14182_1 hospital:G14184_1 hospital:G14184_2 hospital:G14184_3 hospital:G14184_5 hospital:G23001_3 hospital:G23001_4 hospital:G23002_1 hospital:G23002_2 hospital:G23002_4 hospital:G09005_1 hospital:G09005_2 hospital:G09005_4 hospital:G09005_5 hospital:G09006_1 hospital:G09007_2 hospital:G09007_3 hospital:G37001_1 hospital:G42055_1 hospital:G42055_2 hospital:G42055_4 hospital:G42055_5 hospital:G45006_3 hospital:G45006_4 hospital:G45006_5 hospital:G11001_1 hospital:G11002_1 hospital:G11002_4 hospital:G11002_5 hospital:G13348_3 hospital:G13348_5 hospital:G13349_3 hospital:G13350_3 hospital:G14188_2 hospital:G14188_3 hospital:G14190_4 hospital:G14192_2 hospital:G14193_1 hospital:G14193_2 hospital:G12046_1 hospital:G12046_2 hospital:G12046_3 hospital:G13351_1 hospital:G13351_2 hospital:G27261_1 hospital:G27261_3 hospital:G14201_1 hospital:G14201_3 hospital:G27263_4 hospital:G09011_5 hospital:G28001_3 hospital:G28001_5 hospital:G12047_1 hospital:G27264_1 hospital:G27264_4 hospital:G27265_1 hospital:G27265_2 hospital:G27266_3 hospital:G27269_1 hospital:G27271_3 hospital:G14208_4 hospital:G14210_1 hospital:G14210_2 hospital:G14210_3 hospital:G14211_3 hospital:G14211_5 hospital:G14221_1 hospital:G14221_4 hospital:G14224_1 hospital:G14225_2 hospital:G14225_5 hospital:G14228_2 hospital:G14229_1 hospital:G23003_1 hospital:G23003_5 hospital:G23004_2 hospital:G09017_1 hospital:G09017_2 hospital:G09017_4 hospital:G09017_5 hospital:G09020_2 hospital:G09022_1 hospital:G09022_3 hospital:G09022_5 hospital:G09024_1 hospital:G09027_2 hospital:G09027_3 hospital:G09028_1 hospital:G09028_4 hospital:G37002_4 hospital:G37003_1 hospital:G42056_3 hospital:G42056_4 hospital:G02003_2 hospital:G05001_1 hospital:G31004_1 hospital:G31004_2 hospital:G31004_3 hospital:G12048_3 hospital:G12048_4 hospital:G12048_5 hospital:G12050_2 hospital:G12051_1 hospital:G12051_2 hospital:G12051_3 hospital:G12051_4 hospital:G12051_5 hospital:G11003_5 hospital:G29085_1 hospital:G27272_1 hospital:G27272_2 hospital:G27273_1 hospital:G14235_1 hospital:G14235_3 hospital:G14237_2 hospital:G14237_3 hospital:G14238_1 hospital:G14238_2 hospital:G09031_1 hospital:G09032_1 hospital:G45008_4 hospital:G28002_2 hospital:G27274_1 hospital:G27274_5 hospital:G14242_3 hospital:G14244_1 hospital:G14249_1 hospital:G14250_2 hospital:G12054_3 hospital:G12054_4 hospital:G12054_5 hospital:G12055_4 hospital:G12055_5 hospital:G12056_3 hospital:G12059_1 hospital:G12060_4 hospital:G12060_5 hospital:G12069_1 hospital:G12070_1 hospital:G12070_3 hospital:G12072_1 hospital:G12072_2 hospital:G12072_3 hospital:G12072_4 hospital:G12072_5 hospital:G23007_1 hospital:G23007_2 hospital:G23007_3 hospital:G23007_4 hospital:G23007_5 hospital:G23018_2 hospital:G23023_1 hospital:G23026_5 hospital:G23027_1 hospital:G23027_2 hospital:G23030_1 hospital:G23034_1 hospital:G23041_2 hospital:G23041_5 hospital:G23046_3 hospital:G23046_5 hospital:G23052_3 hospital:G23052_5 hospital:G23059_1 hospital:G23059_3 hospital:G23059_5 hospital:G23061_2 hospital:G23061_3 hospital:G23064_1 hospital:G23066_1 hospital:G23066_4 hospital:G23066_5 hospital:G23071_1 hospital:G23077_3 hospital:G23077_4 hospital:G23089_1 hospital:G23089_2 hospital:G23096_3 hospital:G28004_4 hospital:G28032_1 hospital:G28043_2 hospital:G28043_4 hospital:G28051_1 hospital:G28051_5 hospital:G28076_2 hospital:G28079_2 hospital:G28079_5 hospital:G12078_1 hospital:G12085_1 hospital:G12086_4 hospital:G50953_2 hospital:G50953_3 hospital:G50953_4 hospital:G50953_5".split()
+          cmd=['python3','tools/photo_import.py','/tmp/cand','--keep']+keep
+          r=subprocess.run(cmd,capture_output=True,text=True); print(r.stdout[-1500:], r.stderr[-800:])
+          sys.exit(r.returncode)
+          PY
+          node tests/photo-ratio.test.cjs; git status --short | wc -l
+      - name: 作り直し2回（バイト一致の確認）
+        run: |
+          for i in 1 2; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git diff HEAD | md5sum > /tmp/dm$i.txt; echo "pass $i diffmd5 $(cat /tmp/dm$i.txt)"; done; echo "diff-md5 same: $(cmp -s /tmp/dm1.txt /tmp/dm2.txt && echo yes || echo no)"
+          node -e "const z=require('zlib'),fs=require('fs');console.log('ROJIN_GZ_AFTER',z.gzipSync(fs.readFileSync('rojin-home/index.html','utf8'),{level:9}).length)"
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          grep "^NG" /tmp/gate_rules.log | head -8 | cut -c1-300 | sed "s/^/RULESNG /" || true
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "TEST FAIL exit=$rc $f :: $(grep -E 'bytes gzipped|Error|FAIL' /tmp/one.log | head -3 | tr '\n' ' ')"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          exit $fail
+      - name: コミット
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --porcelain | awk '{print $2}' | grep -v -E '^(.github/)' > /tmp/commitset.txt; echo "COMMITSET files $(wc -l < /tmp/commitset.txt)"; xargs git add < /tmp/commitset.txt
+          git rm -q --cached -f .github/workflows/*seo-helper.yml .github/workflows/*ph18cand.zip 2>/dev/null || true
+          git commit -qm "[E] 動物病院の公式写真：330施設・592枚（施設の外観・室内の写真だけ。公式サイトの写真を目で確認したもの）"
+          git push -f origin HEAD:refs/heads/NORI-silver-ph18h-out
+          git log -1 --format='HEAD %H'
+      - name: 全国ページの実測
+        if: always()
+        run: |
+          git show origin/main:rojin-home/index.html | grep -o 'data-fid="[^"]*"' | sort -u > /tmp/fb.txt; grep -o 'data-fid="[^"]*"' rojin-home/index.html | sort -u > /tmp/fa.txt; echo "FIDS before $(wc -l < /tmp/fb.txt) after $(wc -l < /tmp/fa.txt) lost $(comm -23 /tmp/fb.txt /tmp/fa.txt | wc -l)"
+          git show origin/main:rojin-home/index.html > /tmp/m.html; node -e "const z=require('zlib'),fs=require('fs');for(const f of ['/tmp/m.html','rojin-home/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
+          git diff origin/main --stat -- rojin-home tools | tail -3
