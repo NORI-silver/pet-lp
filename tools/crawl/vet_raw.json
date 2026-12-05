@@ -1,20 +1,20 @@
 {
- "_note": "w-hospital batch18 okazaki",
+ "_note": "w-hospital batch19 bind",
  "search": [],
  "fetch": [
   {
    "pref": "愛知県",
-   "url": "https://www.city.okazaki.lg.jp/kurashi/pet/1012463/1002171.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|一覧|病院|委託)",
-   "max": 3
+   "url": "https://aichi-vet.or.jp/_module/scripts/bind.js?v=17.0.8",
+   "noscript": false,
+   "follow": "x",
+   "max": 0
   },
   {
    "pref": "愛知県",
-   "url": "https://www.city.okazaki.lg.jp/kurashi/pet/1013130/1014459.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|一覧|病院|委託)",
-   "max": 3
+   "url": "https://aichi-vet.or.jp/_module/lib/lib.js?v=17.0.8",
+   "noscript": false,
+   "follow": "x",
+   "max": 0
   }
  ]
 }
