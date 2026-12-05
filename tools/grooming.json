@@ -18285,6 +18285,36 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "Gtc2887d1",
+   "name": "しっぽの子",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "川崎市多摩区",
+   "url": "https://shipponoko.main.jp/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "・駐車場の有無、近くのコインパーキングの有無",
+     "src": "https://shipponoko.main.jp/access.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "猫さんコース 45分2匹まで ¥4,180／ショートヘア7kgまで ¥22,000",
+     "src": "https://shipponoko.main.jp/price.html",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 4180
+    }
+   ],
+   "checked": "2026-11-23",
+   "cat": true
+  },
+  {
    "id": "G-HT128",
    "name": "ドッグハウスSILKY",
    "prefs": [
@@ -31415,6 +31445,55 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "G-HT053",
+   "name": "ぺっとはうす あるポカ",
+   "prefs": [
+    "北海道"
+   ],
+   "city": "札幌市",
+   "url": "https://arupoka.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "※駐車場代金が別途かかります。",
+     "src": "https://arupoka.com/service/petsitter.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎をご希望されるお客様へ",
+     "src": "https://arupoka.com/service/trimming.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "また、安心安全のため初回時にはワクチン証明書をご掲示ください。",
+     "src": "https://arupoka.com/service/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：ペットホテル受付 10:00~18:00",
+     "src": "https://arupoka.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "Sチワワ：3,500円~",
+     "src": "https://arupoka.com/service/trimming.html",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3500
+    }
+   ]
+  },
+  {
    "id": "Gst47b59d8",
    "name": "Pets Tokyo小岩店",
    "prefs": [
@@ -37033,6 +37112,48 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "G-HT189",
+   "name": "ティンカーベル・JP",
+   "prefs": [
+    "福島県"
+   ],
+   "city": "会津若松市",
+   "url": "https://www.t-bell.jp/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "【営業時間】 9:00～18:00【定休日】 毎週木曜日",
+     "src": "https://www.t-bell.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "【3】ペットホテルのご利用料金は各種クレジットカード、paypayでのお支払いが可能です。",
+     "src": "https://www.t-bell.jp/hotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "チワワ スムース：3,300円~",
+     "src": "https://www.t-bell.jp/trimming",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3300
+    },
+    {
+     "k": "定休日",
+     "v": "【営業時間】 9:00~18:00【定休日】 毎週木曜日",
+     "src": "https://www.t-bell.jp/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ]
   },
   {
    "id": "Gte73a249",
@@ -49741,55 +49862,6 @@
    ]
   },
   {
-   "id": "G-HT053",
-   "name": "ぺっとはうす あるポカ",
-   "prefs": [
-    "北海道"
-   ],
-   "city": "札幌市",
-   "url": "https://arupoka.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "※駐車場代金が別途かかります。",
-     "src": "https://arupoka.com/service/petsitter.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎をご希望されるお客様へ",
-     "src": "https://arupoka.com/service/trimming.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "また、安心安全のため初回時にはワクチン証明書をご掲示ください。",
-     "src": "https://arupoka.com/service/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：ペットホテル受付 10:00~18:00",
-     "src": "https://arupoka.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "Sチワワ：3,500円~",
-     "src": "https://arupoka.com/service/trimming.html",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3500
-    }
-   ]
-  },
-  {
    "id": "G-HT121",
    "name": "ドッグハウストリミング麦",
    "prefs": [
@@ -59493,48 +59565,6 @@
      "k": "定休日",
      "v": "不定休",
      "src": "https://puppy-tail515.com/shop-info/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
-   "id": "G-HT189",
-   "name": "ティンカーベル・JP",
-   "prefs": [
-    "福島県"
-   ],
-   "city": "会津若松市",
-   "url": "https://www.t-bell.jp/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "【営業時間】 9:00～18:00【定休日】 毎週木曜日",
-     "src": "https://www.t-bell.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "【3】ペットホテルのご利用料金は各種クレジットカード、paypayでのお支払いが可能です。",
-     "src": "https://www.t-bell.jp/hotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "チワワ スムース：3,300円~",
-     "src": "https://www.t-bell.jp/trimming",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3300
-    },
-    {
-     "k": "定休日",
-     "v": "【営業時間】 9:00~18:00【定休日】 毎週木曜日",
-     "src": "https://www.t-bell.jp/",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -79283,36 +79313,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "Gtc2887d1",
-   "name": "しっぽの子",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "川崎市多摩区",
-   "url": "https://shipponoko.main.jp/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "・駐車場の有無、近くのコインパーキングの有無",
-     "src": "https://shipponoko.main.jp/access.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "猫さんコース 45分2匹まで ¥4,180／ショートヘア7kgまで ¥22,000",
-     "src": "https://shipponoko.main.jp/price.html",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 4180
-    }
-   ],
-   "checked": "2026-11-23",
-   "cat": true
   },
   {
    "id": "Gt10926a2",

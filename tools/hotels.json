@@ -10782,6 +10782,85 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH-HT272",
+   "name": "にゃーご花巻",
+   "prefs": [
+    "岩手県"
+   ],
+   "url": "https://nya-go.p-kit.com/userblog/index.php?action=view&blog_id=2158369",
+   "city": "花巻市",
+   "services": "ペットホテル",
+   "addr": "岩手県花巻市",
+   "cat": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "6泊7日(1週間)10,000円",
+     "src": "https://nya-go.p-kit.com/%E6%96%99%E9%87%91%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0.html",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 10000
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "通常営業時間 9:00から18:00",
+     "src": "https://nya-go.p-kit.com/%E6%96%99%E9%87%91%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "用意するもの",
+     "v": "混合ワクチン証明書 (写メをメールかメッセージメール添付で)事前に送信下さい。",
+     "src": "https://nya-go.p-kit.com/%E6%96%99%E9%87%91%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "PHtc2887d1",
+   "name": "しっぽの子",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "川崎市多摩区",
+   "url": "https://shipponoko.main.jp/",
+   "services": "ペットホテル、ペットシッター、老犬ホーム",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "・駐車場の有無、近くのコインパーキングの有無",
+     "src": "https://shipponoko.main.jp/access.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "5日間ありがとうございました!毎日同じ時間に写真付きで詳細を送っていただき助かりました。ペットカメラだけではわからない変化も見れて安心しました。ありがとうございます。",
+     "src": "https://shipponoko.main.jp/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "お世話の様子はメールまたはLINEにて写真付きで報告いたします（報告はお世話時間に含まれます）",
+     "src": "https://shipponoko.main.jp/use.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "通常宿泊プラン 1泊 5,400円・貸し切り宿泊プラン 1泊 8,400円・2匹目から 1泊 4,400円",
+     "src": "https://shipponoko.main.jp/price.html",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 5400
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHc607846",
    "name": "ペットシッター リトル・サマー",
    "prefs": [
@@ -14996,6 +15075,37 @@
    ],
    "checked": "2026-11-23",
    "pickup": true
+  },
+  {
+   "id": "PH-HT008",
+   "name": "ペットショップ アリス",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://petshop-alice.com/",
+   "city": "札幌市",
+   "services": "ペットホテル、トリミング",
+   "addr": "北海道札幌市豊平区西岡1条8丁目8-1DCMホーマック西岡店内",
+   "cat": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00～19:00",
+     "src": "https://petshop-alice.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：犬（小ケージ・5kg以下）2,750円・犬（中ケージ・10kg以下）3,850円・犬（サークル・20kg以下）4,950円・猫3,850円（税込）",
+     "src": "https://petshop-alice.com/price/",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 2750,
+     "tax": "込"
+    }
+   ]
   },
   {
    "id": "PHt3f1795d",
@@ -19698,6 +19808,111 @@
      "checked": "2026-12-03",
      "yen": 3850,
      "tax": "込"
+    }
+   ]
+  },
+  {
+   "id": "PH-HT057",
+   "name": "ぺっとはうす あるポカ",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://arupoka.com/",
+   "city": "札幌市",
+   "services": "ペットホテル、トリミング",
+   "addr": "北海道札幌市豊平区豊平5条3丁目2-26スギテックビル1階",
+   "cat": true,
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "※駐車場代金が別途かかります。",
+     "src": "https://arupoka.com/service/petsitter.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎をご希望されるお客様へ",
+     "src": "https://arupoka.com/service/trimming.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "また、安心安全のため初回時にはワクチン証明書をご掲示ください。",
+     "src": "https://arupoka.com/service/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：ペットホテル受付 10:00~18:00",
+     "src": "https://arupoka.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1日2回：小・中型犬 ~10kg 2,800円",
+     "src": "https://arupoka.com/service/kaigo.html",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 2800
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "猫ちゃんは専用のキャットルーム(3段ゲージ)でお預かり致します。(見守りカメラでお泊りの様子を見て頂けます）",
+     "src": "https://arupoka.com/service/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "食事・トイレ掃除・お部屋の換気など飼い主様へ写真付きで様子をご報告させていただきます。",
+     "src": "https://arupoka.com/service/petsitter.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "PH-HT221",
+   "name": "わんこのしっぽ",
+   "prefs": [
+    "福島県"
+   ],
+   "url": "https://www.wanshippo.com/",
+   "city": "福島市",
+   "services": "ペットホテル、トリミング、一時預かり",
+   "addr": "福島県福島市飯野町青木字長畑１０－１",
+   "large": true,
+   "large_basis": "文",
+   "cat": true,
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "送迎",
+     "v": "送迎なし(必要な場合、要相談)",
+     "src": "https://www.wanshippo.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "宿泊前に混合ワクチンの証明書を確認させていただきます。",
+     "src": "https://www.wanshippo.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "24時間対応ペットホテルで、小型犬から大型犬までのお泊り可能。",
+     "src": "https://www.wanshippo.com/",
+     "by": "site",
+     "checked": "2026-11-29"
     }
    ]
   },
@@ -28767,6 +28982,34 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHt9928d49",
+   "name": "保護猫施設 猫学園",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "町田市",
+   "url": "https://nekogakuen2020222.amebaownd.com/",
+   "services": "ペットホテル、老犬ホーム",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊5,000円。",
+     "src": "https://nekogakuen2020222.amebaownd.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "〇 専用駐車場はございません。",
+     "src": "https://nekogakuen2020222.amebaownd.com/pages/4161404/page_202008211417",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ],
+   "checked": "2026-11-23",
+   "cat": true
+  },
+  {
    "id": "PHtf8d607d",
    "name": "Little Sky",
    "prefs": [
@@ -32491,72 +32734,6 @@
    ]
   },
   {
-   "id": "PH-HT057",
-   "name": "ぺっとはうす あるポカ",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://arupoka.com/",
-   "city": "札幌市",
-   "services": "ペットホテル、トリミング",
-   "addr": "北海道札幌市豊平区豊平5条3丁目2-26スギテックビル1階",
-   "cat": true,
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "※駐車場代金が別途かかります。",
-     "src": "https://arupoka.com/service/petsitter.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎をご希望されるお客様へ",
-     "src": "https://arupoka.com/service/trimming.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "また、安心安全のため初回時にはワクチン証明書をご掲示ください。",
-     "src": "https://arupoka.com/service/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：ペットホテル受付 10:00~18:00",
-     "src": "https://arupoka.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "1日2回：小・中型犬 ~10kg 2,800円",
-     "src": "https://arupoka.com/service/kaigo.html",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 2800
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "猫ちゃんは専用のキャットルーム(3段ゲージ)でお預かり致します。(見守りカメラでお泊りの様子を見て頂けます）",
-     "src": "https://arupoka.com/service/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "食事・トイレ掃除・お部屋の換気など飼い主様へ写真付きで様子をご報告させていただきます。",
-     "src": "https://arupoka.com/service/petsitter.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
    "id": "PHt7f33e14",
    "name": "ペットクリエイターズ",
    "prefs": [
@@ -34180,6 +34357,50 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PH-HT313",
+   "name": "ティンカーベル・JP",
+   "prefs": [
+    "福島県"
+   ],
+   "url": "https://www.t-bell.jp/",
+   "city": "会津若松市",
+   "services": "ペットホテル、トリミング、動物病院",
+   "addr": "福島県会津若松市行仁町7-22",
+   "cat": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "【営業時間】 9:00～18:00【定休日】 毎週木曜日",
+     "src": "https://www.t-bell.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "【3】ペットホテルのご利用料金は各種クレジットカード、paypayでのお支払いが可能です。",
+     "src": "https://www.t-bell.jp/hotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "一泊：小型犬 3,300円(税込)／中型犬 3,850円(税込)",
+     "src": "https://www.t-bell.jp/hotel",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3300
+    },
+    {
+     "k": "定休日",
+     "v": "【営業時間】 9:00~18:00【定休日】 毎週木曜日",
+     "src": "https://www.t-bell.jp/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ]
   },
   {
    "id": "PHC149",
@@ -51763,50 +51984,6 @@
    ]
   },
   {
-   "id": "PH-HT313",
-   "name": "ティンカーベル・JP",
-   "prefs": [
-    "福島県"
-   ],
-   "url": "https://www.t-bell.jp/",
-   "city": "会津若松市",
-   "services": "ペットホテル、トリミング、動物病院",
-   "addr": "福島県会津若松市行仁町7-22",
-   "cat": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "【営業時間】 9:00～18:00【定休日】 毎週木曜日",
-     "src": "https://www.t-bell.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "【3】ペットホテルのご利用料金は各種クレジットカード、paypayでのお支払いが可能です。",
-     "src": "https://www.t-bell.jp/hotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "一泊：小型犬 3,300円(税込)／中型犬 3,850円(税込)",
-     "src": "https://www.t-bell.jp/hotel",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3300
-    },
-    {
-     "k": "定休日",
-     "v": "【営業時間】 9:00~18:00【定休日】 毎週木曜日",
-     "src": "https://www.t-bell.jp/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
    "id": "PHt3bfb44a",
    "name": "オレンジライフ湘南",
    "prefs": [
@@ -62536,43 +62713,6 @@
    ]
   },
   {
-   "id": "PH-HT272",
-   "name": "にゃーご花巻",
-   "prefs": [
-    "岩手県"
-   ],
-   "url": "https://nya-go.p-kit.com/userblog/index.php?action=view&blog_id=2158369",
-   "city": "花巻市",
-   "services": "ペットホテル",
-   "addr": "岩手県花巻市",
-   "cat": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "6泊7日(1週間)10,000円",
-     "src": "https://nya-go.p-kit.com/%E6%96%99%E9%87%91%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0.html",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 10000
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "通常営業時間 9:00から18:00",
-     "src": "https://nya-go.p-kit.com/%E6%96%99%E9%87%91%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "用意するもの",
-     "v": "混合ワクチン証明書 (写メをメールかメッセージメール添付で)事前に送信下さい。",
-     "src": "https://nya-go.p-kit.com/%E6%96%99%E9%87%91%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
    "id": "PHk815d1d",
    "name": "隠れ家やまちゃん",
    "prefs": [
@@ -64856,48 +64996,6 @@
      "src": "http://sp.raqmo.com/luckydog/index.php?shop_id=3991&page_id=3",
      "by": "site",
      "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHtc2887d1",
-   "name": "しっぽの子",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "川崎市多摩区",
-   "url": "https://shipponoko.main.jp/",
-   "services": "ペットホテル、ペットシッター、老犬ホーム",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "・駐車場の有無、近くのコインパーキングの有無",
-     "src": "https://shipponoko.main.jp/access.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "5日間ありがとうございました!毎日同じ時間に写真付きで詳細を送っていただき助かりました。ペットカメラだけではわからない変化も見れて安心しました。ありがとうございます。",
-     "src": "https://shipponoko.main.jp/",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "お世話の様子はメールまたはLINEにて写真付きで報告いたします（報告はお世話時間に含まれます）",
-     "src": "https://shipponoko.main.jp/use.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "料金",
-     "v": "通常宿泊プラン 1泊 5,400円・貸し切り宿泊プラン 1泊 8,400円・2匹目から 1泊 4,400円",
-     "src": "https://shipponoko.main.jp/price.html",
-     "by": "site",
-     "checked": "2026-12-01",
-     "yen": 5400
     }
    ],
    "checked": "2026-11-23"
@@ -75738,37 +75836,6 @@
    ]
   },
   {
-   "id": "PH-HT008",
-   "name": "ペットショップ アリス",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://petshop-alice.com/",
-   "city": "札幌市",
-   "services": "ペットホテル、トリミング",
-   "addr": "北海道札幌市豊平区西岡1条8丁目8-1DCMホーマック西岡店内",
-   "cat": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00～19:00",
-     "src": "https://petshop-alice.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "1泊：犬（小ケージ・5kg以下）2,750円・犬（中ケージ・10kg以下）3,850円・犬（サークル・20kg以下）4,950円・猫3,850円（税込）",
-     "src": "https://petshop-alice.com/price/",
-     "by": "site",
-     "checked": "2026-12-02",
-     "yen": 2750,
-     "tax": "込"
-    }
-   ]
-  },
-  {
    "id": "PH121",
    "name": "宇都宮白沢動物病院 ペットホテル",
    "prefs": [
@@ -75947,6 +76014,33 @@
    ],
    "checked": "2026-11-23",
    "cat": true
+  },
+  {
+   "id": "PHtd39a8bc",
+   "name": "MKPわんこホーム",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "横須賀市",
+   "url": "https://www.mkpwankohome.com/",
+   "services": "ペットホテル、老犬ホーム",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "・５スタンプで、次回以降お好きなタイミングで使えるペットホテル or 酸素室 300円引きチケットを差し上げます。",
+     "src": "https://www.mkpwankohome.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場はMKPわんこホームの前面か、すぐ近くのオーエムパーキング（写真の赤丸）の２番と６番をお使いいただけます。",
+     "src": "https://www.mkpwankohome.com/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PHk3d4225",
@@ -82389,45 +82483,6 @@
      "k": "定休日",
      "v": "年中無休",
      "src": "https://hapi-suma.jp/company/premier-dog-hotel/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
-   "id": "PH-HT221",
-   "name": "わんこのしっぽ",
-   "prefs": [
-    "福島県"
-   ],
-   "url": "https://www.wanshippo.com/",
-   "city": "福島市",
-   "services": "ペットホテル、トリミング、一時預かり",
-   "addr": "福島県福島市飯野町青木字長畑１０－１",
-   "large": true,
-   "large_basis": "文",
-   "cat": true,
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "送迎",
-     "v": "送迎なし(必要な場合、要相談)",
-     "src": "https://www.wanshippo.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "宿泊前に混合ワクチンの証明書を確認させていただきます。",
-     "src": "https://www.wanshippo.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "対象の動物",
-     "v": "24時間対応ペットホテルで、小型犬から大型犬までのお泊り可能。",
-     "src": "https://www.wanshippo.com/",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -97330,34 +97385,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PHt9928d49",
-   "name": "保護猫施設 猫学園",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "町田市",
-   "url": "https://nekogakuen2020222.amebaownd.com/",
-   "services": "ペットホテル、老犬ホーム",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1泊5,000円。",
-     "src": "https://nekogakuen2020222.amebaownd.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "〇 専用駐車場はございません。",
-     "src": "https://nekogakuen2020222.amebaownd.com/pages/4161404/page_202008211417",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23",
-   "cat": true
-  },
-  {
    "id": "PHt29765ca",
    "name": "橋山ドッグビューティーパーラー",
    "prefs": [
@@ -97405,33 +97432,6 @@
      "k": "料金",
      "v": "60cm（1泊 3,000円）",
      "src": "https://www.turtlekeeper.jp/turtle-pethotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHtd39a8bc",
-   "name": "MKPわんこホーム",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "横須賀市",
-   "url": "https://www.mkpwankohome.com/",
-   "services": "ペットホテル、老犬ホーム",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "・５スタンプで、次回以降お好きなタイミングで使えるペットホテル or 酸素室 300円引きチケットを差し上げます。",
-     "src": "https://www.mkpwankohome.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場はMKPわんこホームの前面か、すぐ近くのオーエムパーキング（写真の赤丸）の２番と６番をお使いいただけます。",
-     "src": "https://www.mkpwankohome.com/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/",
      "by": "site",
      "checked": "2026-11-23"
     }
