@@ -67,7 +67,7 @@ try {
    }
    if(cat==='rojin'){
     assert.deepEqual(await names(),['stay','when']);
-    assert.equal(await d.getByLabel('見学希望日',{exact:true}).isVisible(),true);
+    assert.equal(await d.getByRole('textbox',{name:'見学希望日',exact:true}).isVisible(),true);
     await pick('when','土日の午前').click();assert.equal(await box('when').inputValue(),'土日の午前');
    }
    if(cat==='sitter'){
@@ -77,7 +77,7 @@ try {
    await box(key).fill(custom);
    assert.equal(await box(key).evaluate(el=>document.activeElement===el),true);
    if(cat==='rojin'){
-    assert.deepEqual(await names(),first);assert.equal(await d.getByLabel('いつごろから',{exact:true}).isVisible(),true);
+    assert.deepEqual(await names(),first);assert.equal(await d.getByRole('textbox',{name:'いつごろから',exact:true}).isVisible(),true);
     assert.equal(await box('when').inputValue(),'');
     await pick('stay','見学したい').click();
     assert.equal(await box('when').inputValue(),'土日の午前');
