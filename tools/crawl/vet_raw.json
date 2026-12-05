@@ -1,206 +1,447 @@
 {
- "_note": "w-hospital batch12",
- "search": [
-  {
-   "pref": "東京都",
-   "q": "杉並区獣医師会 会員 動物病院 住所"
-  },
-  {
-   "pref": "東京都",
-   "q": "練馬区獣医師会 会員病院 一覧"
-  },
-  {
-   "pref": "東京都",
-   "q": "板橋区獣医師会 会員病院"
-  },
-  {
-   "pref": "東京都",
-   "q": "江戸川区獣医師会 会員病院"
-  },
-  {
-   "pref": "東京都",
-   "q": "葛飾区獣医師会 動物病院"
-  },
-  {
-   "pref": "東京都",
-   "q": "品川区獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "東京都",
-   "q": "目黒区獣医師会 動物病院"
-  },
-  {
-   "pref": "東京都",
-   "q": "中野区獣医師会 動物病院"
-  },
-  {
-   "pref": "東京都",
-   "q": "府中市獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "東京都",
-   "q": "調布市獣医師会 動物病院"
-  },
-  {
-   "pref": "大阪府",
-   "q": "豊中市獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "吹田市獣医師会 会員病院"
-  },
-  {
-   "pref": "大阪府",
-   "q": "枚方市獣医師会 動物病院"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "横須賀市獣医師会 会員病院"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "平塚市獣医師会 動物病院"
-  },
-  {
-   "pref": "埼玉県",
-   "q": "川口市獣医師会 動物病院"
-  },
-  {
-   "pref": "千葉県",
-   "q": "京葉地域獣医師会 会員病院 一覧"
-  },
-  {
-   "pref": "北海道",
-   "q": "旭川獣医師会 会員病院 一覧"
-  },
-  {
-   "pref": "福島県",
-   "q": "福島県獣医師会 支部 動物病院 一覧"
-  },
-  {
-   "pref": "岡山県",
-   "q": "倉敷市獣医師会 会員病院"
-  }
- ],
+ "_note": "w-hospital batch13",
+ "search": [],
  "fetch": [
   {
-   "pref": "福岡県",
-   "url": "https://fukuoka-shiju.jp/memberslist/",
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA/",
    "noscript": true,
-   "follow": "/member_",
-   "max": 60
+   "follow": "/area/",
+   "max": 0
   },
   {
-   "pref": "兵庫県",
-   "url": "https://www.amakaiju.com/search/index.html",
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E4%B8%AD%E5%A4%AE%E5%8C%BA/",
    "noscript": true,
-   "follow": "search/",
-   "max": 60
+   "follow": "/area/",
+   "max": 0
   },
   {
-   "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/hospital",
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%B8%AF%E5%8C%BA/",
    "noscript": true,
-   "follow": "hospital",
-   "max": 15
+   "follow": "/area/",
+   "max": 0
   },
   {
-   "pref": "島根県",
-   "url": "https://s-va.or.jp/hospital/",
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%96%B0%E5%AE%BF%E5%8C%BA/",
    "noscript": true,
-   "follow": "hospital",
-   "max": 25
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%96%87%E4%BA%AC%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%8F%B0%E6%9D%B1%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%A2%A8%E7%94%B0%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%B1%9F%E6%9D%B1%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%93%81%E5%B7%9D%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E7%9B%AE%E9%BB%92%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%A4%A7%E7%94%B0%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%B8%8B%E8%B0%B7%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E4%B8%AD%E9%87%8E%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%9D%89%E4%B8%A6%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E8%B1%8A%E5%B3%B6%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%8C%97%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E8%8D%92%E5%B7%9D%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%9D%BF%E6%A9%8B%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E7%B7%B4%E9%A6%AC%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E8%B6%B3%E7%AB%8B%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E8%91%9B%E9%A3%BE%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%B1%9F%E6%88%B8%E5%B7%9D%E5%8C%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%85%AB%E7%8E%8B%E5%AD%90%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E7%AB%8B%E5%B7%9D%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%AD%A6%E8%94%B5%E9%87%8E%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E4%B8%89%E9%B7%B9%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E9%9D%92%E6%A2%85%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%BA%9C%E4%B8%AD%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%98%AD%E5%B3%B6%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E8%AA%BF%E5%B8%83%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E7%94%BA%E7%94%B0%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%B0%8F%E9%87%91%E4%BA%95%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%B0%8F%E5%B9%B3%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%97%A5%E9%87%8E%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%9D%B1%E6%9D%91%E5%B1%B1%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%9B%BD%E5%88%86%E5%AF%BA%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%9B%BD%E7%AB%8B%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E7%A6%8F%E7%94%9F%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E7%8B%9B%E6%B1%9F%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%9D%B1%E5%A4%A7%E5%92%8C%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%B8%85%E7%80%AC%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%9D%B1%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%AD%A6%E8%94%B5%E6%9D%91%E5%B1%B1%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%A4%9A%E6%91%A9%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E7%A8%B2%E5%9F%8E%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E7%BE%BD%E6%9D%91%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E3%81%82%E3%81%8D%E3%82%8B%E9%87%8E%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E8%A5%BF%E6%9D%B1%E4%BA%AC%E5%B8%82/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E7%91%9E%E7%A9%82%E7%94%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E6%97%A5%E3%81%AE%E5%87%BA%E7%94%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%A5%A5%E5%A4%9A%E6%91%A9%E7%94%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%A4%A7%E5%B3%B6%E7%94%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
+  },
+  {
+   "pref": "東京都",
+   "url": "https://tvma.or.jp/area/%E5%85%AB%E4%B8%88%E7%94%BA/",
+   "noscript": true,
+   "follow": "/area/",
+   "max": 0
   },
   {
    "pref": "福島県",
-   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/",
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E7%9C%8C%E5%8C%97%E6%94%AF%E9%83%A8/",
    "noscript": true,
-   "follow": "登録病院検索",
-   "max": 20
+   "follow": "登録病院検索/県北支部",
+   "max": 40
   },
   {
-   "pref": "富山県",
-   "url": "https://www.toyamavet.or.jp/vet_10.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E9%83%A1%E5%B1%B1%E6%94%AF%E9%83%A8/",
    "noscript": true,
-   "follow": "vet_1",
-   "max": 4
+   "follow": "登録病院検索/郡山支部",
+   "max": 40
   },
   {
-   "pref": "山形県",
-   "url": "https://www.yamagata-vet.or.jp/?page_id=54",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E7%9C%8C%E4%B8%AD%E6%94%AF%E9%83%A8/",
    "noscript": true,
-   "follow": "page_id",
-   "max": 8
+   "follow": "登録病院検索/県中支部",
+   "max": 40
   },
   {
-   "pref": "佐賀県",
-   "url": "https://www.sagajyu.com/link6.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E7%9C%8C%E5%8D%97%E6%94%AF%E9%83%A8/",
    "noscript": true,
-   "follow": "link6",
-   "max": 2
+   "follow": "登録病院検索/県南支部",
+   "max": 40
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E4%BC%9A%E6%B4%A5%E6%94%AF%E9%83%A8/",
+   "noscript": true,
+   "follow": "登録病院検索/会津支部",
+   "max": 40
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E7%9B%B8%E5%8F%8C%E6%94%AF%E9%83%A8/",
+   "noscript": true,
+   "follow": "登録病院検索/相双支部",
+   "max": 40
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E3%81%84%E3%82%8F%E3%81%8D%E6%94%AF%E9%83%A8/",
+   "noscript": true,
+   "follow": "登録病院検索/いわき支部",
+   "max": 40
   },
   {
    "pref": "東京都",
-   "url": "https://www.s-vet.com/map/sugivet_map.htm",
+   "url": "http://www.nerima-vet.jp/hospital/map.html",
    "noscript": true,
-   "follow": "map",
-   "max": 4
+   "follow": "hospital",
+   "max": 30
   },
   {
    "pref": "東京都",
-   "url": "https://ota-vet.net/member-list/",
+   "url": "https://shinagawa-vet.com/map_index/",
    "noscript": true,
-   "follow": "member",
-   "max": 8
-  },
-  {
-   "pref": "神奈川県",
-   "url": "https://www.fujisawavma.com/%E4%BC%9A%E5%93%A1%E3%81%AE%E7%97%85%E9%99%A2",
-   "noscript": true,
-   "follow": "会員",
-   "max": 4
-  },
-  {
-   "pref": "長崎県",
-   "url": "https://nagasaki-vet.com/hospital/",
-   "noscript": true,
-   "follow": "hospital",
-   "max": 25
-  },
-  {
-   "pref": "鹿児島県",
-   "url": "https://kagoshima-vet.com/",
-   "noscript": true,
-   "follow": "(?i)(list|member|hospital|clinic|byoin|kaiin|病院|会員)",
-   "max": 10
-  },
-  {
-   "pref": "香川県",
-   "url": "https://kagawaken-vet.jp/hospital/member/",
-   "noscript": true,
-   "follow": "hospital",
-   "max": 20
-  },
-  {
-   "pref": "千葉県",
-   "url": "https://www.cpvma.com/hospital/keiyo.html",
-   "noscript": true,
-   "follow": "hospital/",
-   "max": 0
-  },
-  {
-   "pref": "千葉県",
-   "url": "https://www.cpvma.com/hospital/inba.html",
-   "noscript": true,
-   "follow": "hospital/",
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://vets-sapporo.com/list/",
-   "noscript": true,
-   "follow": "/list/",
-   "max": 20
+   "follow": "(map|hospital|clinic)",
+   "max": 30
   }
  ]
 }
