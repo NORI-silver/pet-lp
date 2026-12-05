@@ -765,6 +765,9 @@ GUIDES.extend(TOPIC_GUIDES4)
 # 第5弾：玉ねぎ・ぶどう・フィラリア予防・マダニとSFTS・避妊去勢の助成金（tools/guides_topics5.py、2026-12-05）。
 from guides_topics5 import TOPIC_GUIDES5
 GUIDES.extend(TOPIC_GUIDES5)
+# 第6弾：猫のワクチン・犬の混合ワクチン・キシリトール・犬の便秘・猫が食べない（tools/guides_topics6.py、2026-12-05）。
+from guides_topics6 import TOPIC_GUIDES6
+GUIDES.extend(TOPIC_GUIDES6)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
