@@ -1,319 +1,219 @@
 {
- "_note": "w-dogrun 12/6 #9",
+ "_note": "w-dogrun 12/6 #10",
  "search": [
   {
-   "pref": "S9:佐賀県",
-   "q": "佐賀県 ドッグラン 料金 営業時間 住所"
+   "pref": "S10:佐賀県",
+   "q": "佐賀県 ドッグラン 公園 市営"
   },
   {
-   "pref": "S9:佐賀県",
-   "q": "佐賀市 ドッグラン 利用"
+   "pref": "S10:島根県",
+   "q": "島根県 ドッグラン 公園 無料"
   },
   {
-   "pref": "S9:佐賀県",
-   "q": "唐津市 ドッグラン"
+   "pref": "S10:鹿児島県",
+   "q": "鹿児島市 ドッグラン 料金"
   },
   {
-   "pref": "S9:佐賀県",
-   "q": "鳥栖市 ドッグラン"
+   "pref": "S10:和歌山県",
+   "q": "和歌山市 ドッグラン 料金"
   },
   {
-   "pref": "S9:佐賀県",
-   "q": "伊万里 ドッグラン カフェ"
+   "pref": "S10:香川県",
+   "q": "高松市 ドッグラン 料金"
   },
   {
-   "pref": "S9:島根県",
-   "q": "島根県 ドッグラン 料金 営業時間 住所"
-  },
-  {
-   "pref": "S9:島根県",
-   "q": "松江市 ドッグラン"
-  },
-  {
-   "pref": "S9:島根県",
-   "q": "出雲市 ドッグラン"
-  },
-  {
-   "pref": "S9:島根県",
-   "q": "浜田市 ドッグラン"
-  },
-  {
-   "pref": "S9:島根県",
-   "q": "島根 道の駅 ドッグラン"
-  },
-  {
-   "pref": "S9:和歌山県",
-   "q": "和歌山県 ドッグラン 料金 住所"
-  },
-  {
-   "pref": "S9:和歌山県",
-   "q": "田辺市 ドッグラン"
-  },
-  {
-   "pref": "S9:和歌山県",
-   "q": "白浜 ドッグラン"
-  },
-  {
-   "pref": "S9:鹿児島県",
-   "q": "鹿児島県 ドッグラン 料金 住所"
-  },
-  {
-   "pref": "S9:鹿児島県",
-   "q": "霧島市 ドッグラン"
-  },
-  {
-   "pref": "S9:鹿児島県",
-   "q": "鹿屋市 ドッグラン"
-  },
-  {
-   "pref": "S9:香川県",
-   "q": "香川県 ドッグラン 料金 住所"
-  },
-  {
-   "pref": "S9:香川県",
-   "q": "丸亀市 ドッグラン"
-  },
-  {
-   "pref": "S9:高知県",
-   "q": "高知市 ドッグラン 料金"
-  },
-  {
-   "pref": "S9:高知県",
-   "q": "高知県 ドッグラン 公園"
-  },
-  {
-   "pref": "S9:広島県",
-   "q": "福山市 ドッグラン"
-  },
-  {
-   "pref": "S9:広島県",
-   "q": "広島市 ドッグラン 料金 住所"
-  },
-  {
-   "pref": "S9:山口県",
-   "q": "下関市 ドッグラン 料金"
-  },
-  {
-   "pref": "S9:山口県",
-   "q": "宇部市 ドッグラン"
-  },
-  {
-   "pref": "S9:沖縄県",
-   "q": "沖縄県 ドッグラン 料金 住所"
-  },
-  {
-   "pref": "S9:沖縄県",
-   "q": "那覇市 ドッグラン"
-  },
-  {
-   "pref": "S9:青森県",
-   "q": "青森県 ドッグラン 料金 住所"
-  },
-  {
-   "pref": "S9:青森県",
-   "q": "八戸市 ドッグラン"
-  },
-  {
-   "pref": "S9:徳島県",
-   "q": "徳島県 ドッグラン 料金 住所"
-  },
-  {
-   "pref": "S9:大分県",
-   "q": "大分県 ドッグラン 料金 住所"
-  },
-  {
-   "pref": "S9:大分県",
-   "q": "別府市 ドッグラン"
+   "pref": "S10:高知県",
+   "q": "高知県 ドッグラン 料金 住所 営業時間"
   }
  ],
  "fetch": [
   {
-   "pref": "N9:東京都",
-   "url": "http://kibadogrun.tokyo/s/howto/index",
+   "pref": "N10:佐賀県",
+   "url": "https://jasmin-house.sakura.ne.jp/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:東京都",
-   "url": "https://www.yoyogidogrun.jp/home/%E3%81%94%E5%88%A9%E7%94%A8%E6%96%B9%E6%B3%95",
+   "pref": "N10:佐賀県",
+   "url": "https://dogrunhills.jimdofree.com/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:神奈川県",
-   "url": "https://wandream-vet.com/service/dogrun.html",
+   "pref": "N10:佐賀県",
+   "url": "https://yokoimama.web.fc2.com/plan.html",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:大阪府",
-   "url": "https://www.wgpw.jp/dogrun/",
+   "pref": "N10:佐賀県",
+   "url": "https://wansupe.com/feature/dog-run/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:愛知県",
-   "url": "https://wwzoo.jp/facility/%E5%B0%8F%E5%9E%8B%E7%8A%AC%E5%B0%82%E7%94%A8%E3%83%89%E3%83%83%E3%82%B0%E3%83%A9%E3%83%B3/",
+   "pref": "N10:島根県",
+   "url": "https://riku-ocean.crayonsite.net/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:愛知県",
-   "url": "https://www.ohnogokurakujikouen.jp/archives/14467",
+   "pref": "N10:島根県",
+   "url": "https://dogparkminiaturegarden.com/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:愛知県",
-   "url": "https://studio-dogrun.com/price.html",
+   "pref": "N10:島根県",
+   "url": "https://www.shinko-ko.jp/dogrun",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:愛知県",
-   "url": "https://dogcafe-run.com/dogrun/",
+   "pref": "N10:島根県",
+   "url": "https://satoyamatogenkyo-project.com/dogrun",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:兵庫県",
-   "url": "https://grc.dog/information",
+   "pref": "N10:和歌山県",
+   "url": "https://dg-glamping.com/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:埼玉県",
-   "url": "https://the-doggys-park.com/",
+   "pref": "N10:和歌山県",
+   "url": "https://hanayo.co.jp/dogcafe/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:福岡県",
-   "url": "https://www.ajpark.jp/facilities/dogrun",
+   "pref": "N10:和歌山県",
+   "url": "https://dpcv.jp/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:福岡県",
-   "url": "https://longvacationresort.jp/dogrun/",
+   "pref": "N10:鹿児島県",
+   "url": "https://dogforesta.com/price/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:静岡県",
-   "url": "https://www.welovedogs.jp/station/dogrun/",
+   "pref": "N10:鹿児島県",
+   "url": "http://www.kawaharakan.com/tamari_dogrun.php",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:北海道",
-   "url": "https://dogrun-sapporo.com/",
+   "pref": "N10:香川県",
+   "url": "https://www.sanukidoubutsu.com/dogrun",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:北海道",
-   "url": "https://dogrun-born.localinfo.jp/",
+   "pref": "N10:高知県",
+   "url": "https://moromoro.my.coocan.jp/dokkurankouchi.html",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:広島県",
-   "url": "https://www.toffee.co.jp/dog-run/",
+   "pref": "N10:高知県",
+   "url": "https://dog-and-sea.com/dog-run/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:宮城県",
-   "url": "https://paws-living.com/dogrun/",
+   "pref": "N10:広島県",
+   "url": "https://yaburo.dog/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:新潟県",
-   "url": "http://www.yoshida-fureai.com/event/5081.html",
+   "pref": "N10:広島県",
+   "url": "https://gohoubicafe.wixsite.com/gohobi",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:新潟県",
-   "url": "https://wonderrun.com/dog-run/",
+   "pref": "N10:広島県",
+   "url": "http://kazenotokei.com/pg5725007.html",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:新潟県",
-   "url": "https://www.million-pet.jp/dogrun/",
+   "pref": "N10:広島県",
+   "url": "https://enrich-fu.jimdofree.com/%E3%83%89%E3%83%83%E3%82%B0%E3%83%A9%E3%83%B3/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:長野県",
-   "url": "https://alpico-resortlife.co.jp/business/dogrun/",
+   "pref": "N10:山口県",
+   "url": "https://atsumo-go-with-wanko-shimonoseki.com/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:長野県",
-   "url": "https://furusato-nakano.info/facility_05.php",
+   "pref": "N10:山口県",
+   "url": "https://orange-park.net/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:長野県",
-   "url": "https://nagatofarm.com/dogrun/",
+   "pref": "N10:山口県",
+   "url": "https://petsalon-chiko.com/dogpark",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:岐阜県",
-   "url": "https://hirugano-picnicgarden.com/pet/",
+   "pref": "N10:山口県",
+   "url": "https://oteranoniwa.jp/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:大阪府",
-   "url": "https://hnt-ubanvillagepark.jimdoweb.com/",
+   "pref": "N10:山口県",
+   "url": "https://sky-petcare.jp/free/dogrun",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:宮崎県",
-   "url": "https://otukisun.info/",
+   "pref": "N10:青森県",
+   "url": "https://hachinohe-base-camdog.com/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   },
   {
-   "pref": "N9:宮城県",
-   "url": "https://mitakido.jp/",
+   "pref": "N10:青森県",
+   "url": "https://dogrunhappy.jimdofree.com/",
    "noscript": true,
-   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要)",
+   "follow": "(?i)(access|アクセス|price|ryokin|料金|rule|ルール|riyou|利用|規約|about|info|company|shop|会社概要|dog)",
    "max": 2
   }
  ]
