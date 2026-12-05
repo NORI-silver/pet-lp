@@ -759,6 +759,12 @@ GUIDES.extend(TOPIC_GUIDES2)
 # 第3弾：けいれん・猫のおしっこ・マイクロチップの費用・チョコレート・寒さ対策（tools/guides_topics3.py、2026-12-04）。
 from guides_topics3 import TOPIC_GUIDES3
 GUIDES.extend(TOPIC_GUIDES3)
+# 第4弾：猫が吐く・犬の血尿・犬の咳・猫の脱走・犬の熱中症（tools/guides_topics4.py、2026-12-04）。
+from guides_topics4 import TOPIC_GUIDES4
+GUIDES.extend(TOPIC_GUIDES4)
+# 第5弾：玉ねぎ・ぶどう・フィラリア予防・マダニとSFTS・避妊去勢の助成金（tools/guides_topics5.py、2026-12-05）。
+from guides_topics5 import TOPIC_GUIDES5
+GUIDES.extend(TOPIC_GUIDES5)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
