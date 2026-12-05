@@ -768,6 +768,9 @@ GUIDES.extend(TOPIC_GUIDES5)
 # 第6弾：猫のワクチン・犬の混合ワクチン・キシリトール・犬の便秘・猫が食べない（tools/guides_topics6.py、2026-12-05）。
 from guides_topics6 import TOPIC_GUIDES6
 GUIDES.extend(TOPIC_GUIDES6)
+# 第7弾：猫とユリ・犬の歯みがき・犬の肥満・犬の外耳炎・犬のかゆみ（tools/guides_topics7.py、2026-12-05）。
+from guides_topics7 import TOPIC_GUIDES7
+GUIDES.extend(TOPIC_GUIDES7)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
