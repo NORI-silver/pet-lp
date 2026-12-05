@@ -680,6 +680,9 @@ def render_article(ctx, a):
 """ + ctx["foot_noband"]()
 
 # ── 全国のページ（/dogrun/） ──
+HUB_MAX = 5
+
+
 def render_hub(ctx):
     e, SITE = ctx["e"], ctx["SITE"]
     url = f"{SITE}/{SLUG}/"
@@ -701,8 +704,11 @@ def render_hub(ctx):
         for pf in prefs:
             rs = BY.get(pf, [])
             if rs:
-                inner = '<div class="ux-list">' + "".join(ff_card(e, d) for d in rs) + "</div>"
-                inner += f'<p class="emg-all"><a href="{href(pf)}">{e(pf)}のドッグラン（料金・時間・登録のくわしい表）</a></p>'
+                # 12/5 全国のページは軽く（tests/info-light：圧縮して60KBまで）。県ごとに項目の多いランを HUB_MAX か所だけ出し、のこりは県のページで
+                show = sorted(rs, key=lambda d: -sum(1 for k, _ in FIELDS if d.get(k)))[:HUB_MAX]
+                inner = '<div class="ux-list">' + "".join(ff_card(e, d) for d in show) + "</div>"
+                more = f"ほかの{len(rs) - len(show)}か所もふくめた" if len(rs) > len(show) else ""
+                inner += f'<p class="emg-all"><a href="{href(pf)}">{more}{e(pf)}のドッグラン（料金・時間・登録のくわしい表）</a></p>'
                 body += f'<section class="emg-pref" data-pref="{e(pf)}"><h4><a href="{href(pf)}">{e(pf)}のドッグラン（{len(rs)}か所）</a></h4>{inner}</section>\n'
             else:
                 body += f'<section class="emg-pref ux-nolist" data-pref="{e(pf)}"><h4>{e(pf)}</h4><p class="emg-none">{e(NONE.get(pf, "まだ載せていません。"))}見つけしだい足します。</p></section>\n'

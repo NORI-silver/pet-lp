@@ -240,6 +240,32 @@
    }
   },
   {
+   "id": "D071",
+   "pref": "福岡県",
+   "city": "春日市",
+   "name": "県営春日公園ドッグラン",
+   "url": "https://www.pref.fukuoka.lg.jp/contents/dog-run.html",
+   "addr": "春日市原町3-1-4",
+   "hours": "9時〜17時（通年。雨や点検の日は休み）",
+   "fee": "1頭200円（はじめに別に登録料）",
+   "size": "フリーエリア（小型〜大型犬）・小型犬エリア（約2,100㎡）",
+   "need": "犬鑑札またはマイクロチップ登録証明書、狂犬病予防注射の証明、混合ワクチンの接種証明",
+   "web": {
+    "src": "https://www.pref.fukuoka.lg.jp/contents/dog-run.html",
+    "checked": "2026-11-25",
+    "text": "メニューを飛ばして本文へ 検索エリアへ 。文字サイズ・背景色変更 文字サイズ。有料老人ホーム【事業者の皆さま向け】 。特 徴 ・小型・中型犬専用施設で、ベンチも多く、足元に照明設備が整っており、飼い主さんも見守りやすい施設です。特 徴 ・小型犬から大型犬までが遊べるフリーエリア、小型犬のみが遊べる小型犬エリアに分かれています。特 徴 ・小型犬エリア、フリーエリアがある県内最大級の広さを有する施設です。"
+   },
+   "equip": "犬用洗い場・あずまや。木陰が多い",
+   "season": "1月4日〜12月28日",
+   "reg": "愛犬の登録が必要（春日公園ドッグランで受付）",
+   "limit": "利用者1人につき1頭（2人で3頭まで）",
+   "ng": "月齢6か月未満の子犬",
+   "src": [
+    "https://kasugapark.com/riyou/"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
    "id": "D198",
    "kind": "民間",
    "pref": "茨城県",
@@ -325,32 +351,6 @@
    "season": "1月4日〜12月28日",
    "equip": "天然芝・犬用洗い場・ベンチ・足元の照明",
    "closed": "第2・第4木曜は14:00まで"
-  },
-  {
-   "id": "D071",
-   "pref": "福岡県",
-   "city": "春日市",
-   "name": "県営春日公園ドッグラン",
-   "url": "https://www.pref.fukuoka.lg.jp/contents/dog-run.html",
-   "addr": "春日市原町3-1-4",
-   "hours": "9時〜17時（通年。雨や点検の日は休み）",
-   "fee": "1頭200円（はじめに別に登録料）",
-   "size": "フリーエリア（小型〜大型犬）・小型犬エリア（約2,100㎡）",
-   "need": "犬鑑札またはマイクロチップ登録証明書、狂犬病予防注射の証明、混合ワクチンの接種証明",
-   "web": {
-    "src": "https://www.pref.fukuoka.lg.jp/contents/dog-run.html",
-    "checked": "2026-11-25",
-    "text": "メニューを飛ばして本文へ 検索エリアへ 。文字サイズ・背景色変更 文字サイズ。有料老人ホーム【事業者の皆さま向け】 。特 徴 ・小型・中型犬専用施設で、ベンチも多く、足元に照明設備が整っており、飼い主さんも見守りやすい施設です。特 徴 ・小型犬から大型犬までが遊べるフリーエリア、小型犬のみが遊べる小型犬エリアに分かれています。特 徴 ・小型犬エリア、フリーエリアがある県内最大級の広さを有する施設です。"
-   },
-   "equip": "犬用洗い場・あずまや。木陰が多い",
-   "season": "1月4日〜12月28日",
-   "reg": "愛犬の登録が必要（春日公園ドッグランで受付）",
-   "limit": "利用者1人につき1頭（2人で3頭まで）",
-   "ng": "月齢6か月未満の子犬",
-   "src": [
-    "https://kasugapark.com/riyou/"
-   ],
-   "checked": "2026年12月5日"
   },
   {
    "id": "D072",
@@ -1961,6 +1961,30 @@
    "around": "公園は高い木が少なく日かげがとても少ないので、夏は熱中症に注意（公園の案内より）"
   },
   {
+   "id": "D024",
+   "pref": "愛知県",
+   "name": "大高緑地ドッグラン（県営）",
+   "city": "名古屋市緑区",
+   "url": "https://www.aichi-koen.com/odaka_dogrun/",
+   "addr": "名古屋市緑区大高町字高山1-1",
+   "reg": "常駐の管理人はいない。出入口の利用規約を読んで自己責任で使う",
+   "limit": "1人2頭まで",
+   "web": {
+    "src": "https://www.aichi-koen.com/odaka_dogrun/",
+    "checked": "2026-11-25",
+    "text": "文字サイズ変更。デイキャンプ場（有料サイト・無料サイト） 。"
+   },
+   "hours": "6時30分〜日没",
+   "fee": "無料",
+   "size": "約1,150㎡（ひろば1 900㎡は大型犬・小型犬の区別なし、ふれあいひろば 250㎡）",
+   "equip": "水飲み場・トイレマーカー・ベンチ",
+   "ng": "鑑札・注射済票を付けていない犬、3種以上のワクチンを接種していない犬、病気の犬、発情中の犬",
+   "src": [
+    "https://www.pref.aichi.jp/soshiki/koen/0000014203.html"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
    "id": "D019",
    "pref": "埼玉県",
    "name": "大間木ドッグラン",
@@ -2960,6 +2984,24 @@
    ]
   },
   {
+   "id": "D249",
+   "pref": "神奈川県",
+   "name": "扇町クリーンセンタードッグラン",
+   "city": "小田原市",
+   "kind": "公営",
+   "url": "https://www.city.odawara.kanagawa.jp/field/envi/pet-wildlife/pet/p41001.html",
+   "fee": "無料（駐車場も無料）",
+   "size": "約850㎡。土曜と日曜を小型・中型犬の専用日と大型犬の専用日に分ける（月によって入れかわる）",
+   "reg": "初めてのときに受付で利用申請書を書き、1頭ごとに年間パスポートを発行",
+   "limit": "飼い主1人につき2頭まで",
+   "need": "令和7年度か令和8年度の狂犬病予防注射を打った日が分かるもの",
+   "parking": "無料の駐車場あり",
+   "src": [
+    "https://www.city.odawara.kanagawa.jp/field/envi/pet-wildlife/pet/p41001.html"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
    "id": "D217",
    "kind": "民間",
    "pref": "千葉県",
@@ -3011,30 +3053,6 @@
     "checked": "2026-11-25",
     "text": "文字サイズ・色変更 。おすすめの レジャー・プール 。"
    }
-  },
-  {
-   "id": "D024",
-   "pref": "愛知県",
-   "name": "大高緑地ドッグラン（県営）",
-   "city": "名古屋市緑区",
-   "url": "https://www.aichi-koen.com/odaka_dogrun/",
-   "addr": "名古屋市緑区大高町字高山1-1",
-   "reg": "常駐の管理人はいない。出入口の利用規約を読んで自己責任で使う",
-   "limit": "1人2頭まで",
-   "web": {
-    "src": "https://www.aichi-koen.com/odaka_dogrun/",
-    "checked": "2026-11-25",
-    "text": "文字サイズ変更。デイキャンプ場（有料サイト・無料サイト） 。"
-   },
-   "hours": "6時30分〜日没",
-   "fee": "無料",
-   "size": "約1,150㎡（ひろば1 900㎡は大型犬・小型犬の区別なし、ふれあいひろば 250㎡）",
-   "equip": "水飲み場・トイレマーカー・ベンチ",
-   "ng": "鑑札・注射済票を付けていない犬、3種以上のワクチンを接種していない犬、病気の犬、発情中の犬",
-   "src": [
-    "https://www.pref.aichi.jp/soshiki/koen/0000014203.html"
-   ],
-   "checked": "2026年12月5日"
   },
   {
    "id": "D038",
@@ -3761,6 +3779,223 @@
    ]
   },
   {
+   "id": "D244",
+   "pref": "長野県",
+   "name": "小布施ドッグラン広場",
+   "city": "小布施町",
+   "kind": "公営",
+   "url": "https://www.town.obuse.nagano.jp/site/sougoukouen/docs/5149.html",
+   "hours": "日の出から日没まで",
+   "fee": "無料",
+   "reg": "施設にある利用者カードに書く",
+   "size": "フリーエリア・中型・大型犬用エリア・小型犬用エリア・リード散策エリア",
+   "ng": "発情期・生理中のメス犬、法律にもとづく登録と予防接種をしていない犬",
+   "src": [
+    "https://www.town.obuse.nagano.jp/site/sougoukouen/docs/5149.html"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D246",
+   "pref": "栃木県",
+   "name": "三王山ふれあい公園 ドッグラン",
+   "city": "下野市",
+   "kind": "公営",
+   "url": "https://www.sannouyama-fureai-park.com/?page_id=9",
+   "hours": "9:00〜日没（最終17:30、最終受付17:00）",
+   "fee": "1回1頭220円（毎回、管理事務所で申請と支払い）",
+   "size": "小型犬エリアと中・大型犬エリア（日によって変わる）",
+   "limit": "犬は最大3頭まで。18歳以上の飼い主が1人以上一緒に入る",
+   "need": "1年以内の狂犬病予防注射済票と5種以上の混合ワクチンの証明書（初めてのときに受付で見せる）",
+   "ng": "発情中の犬（出血中と出血が終わってから約2週間）",
+   "src": [
+    "https://www.sannouyama-fureai-park.com/?page_id=9"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D247",
+   "pref": "山梨県",
+   "name": "富士川親水公園ドッグラン",
+   "city": "富士川町",
+   "kind": "公営",
+   "url": "https://www.town.fujikawa.yamanashi.jp/docs/2024051300016/",
+   "hours": "日の出から日没まで",
+   "closed": "休みなし（維持管理・イベント・天災で休むことがある）",
+   "size": "1,100㎡、全面芝生。小型犬用・中・大型犬用など3つのエリア",
+   "reg": "専用のアプリ（Wan!Pass）で犬の情報と狂犬病予防注射の証明を登録し、認証を受ける（町内に住みスマートフォンのない人だけ書面で登録）",
+   "access": "道の駅富士川から歩いて行ける",
+   "src": [
+    "https://www.town.fujikawa.yamanashi.jp/docs/2024051300016/"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D248",
+   "pref": "千葉県",
+   "name": "DOG PARK INAGE（稲毛海浜公園）",
+   "city": "千葉市美浜区",
+   "kind": "公営",
+   "url": "https://sunsetbeachpark.jp/activity/dog-run/",
+   "addr": "千葉市美浜区高浜7-2（稲毛海浜公園）",
+   "hours": "10:00〜17:00（最終入場16:30）",
+   "closed": "月曜（祝日の場合は翌日）",
+   "fee": "大人（中学生以上）1人と犬1頭で800円、犬の追加1頭400円。3歳以下は無料",
+   "size": "約5,000㎡の天然芝と木陰エリア",
+   "need": "1年以内の混合ワクチンの接種証明書と狂犬病ワクチンの接種証明書（写真でもよい）",
+   "src": [
+    "https://sunsetbeachpark.jp/activity/dog-run/"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D250",
+   "pref": "神奈川県",
+   "name": "中野公園 ドッグラン（海老名運動公園）",
+   "city": "海老名市",
+   "kind": "公営",
+   "url": "https://www.ebinasportspark.jp/nakano/facility/detail/id=168",
+   "addr": "海老名市中野一丁目2314番2（中野公園）",
+   "fee": "無料",
+   "limit": "犬の頭数・大きさの制限はない",
+   "src": [
+    "https://www.ebinasportspark.jp/nakano/facility/detail/id=168"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D251",
+   "pref": "埼玉県",
+   "name": "川里中央公園 ドッグラン広場",
+   "city": "鴻巣市",
+   "kind": "公営",
+   "url": "https://www.city.kounosu.saitama.jp/page/3849.html",
+   "hours": "6時〜18時（6月〜9月は5時〜19時）。時間内でも日没後は使えない",
+   "closed": "休場日なし（維持管理で使えない日がある）",
+   "fee": "無料（市への利用登録が必要）",
+   "reg": "鴻巣市に住む18歳以上の飼い主が登録できる。有効期限は狂犬病予防注射の日から1年間",
+   "need": "利用登録申請書兼誓約書・鴻巣市の鑑札・狂犬病予防注射済票・犬の写真（縦3.5cm×横2.5cm）2枚",
+   "size": "小型・中型犬エリアと大型犬エリア",
+   "equip": "手洗いの水道",
+   "ng": "発情期のメス犬・病気の犬",
+   "src": [
+    "https://www.city.kounosu.saitama.jp/page/3849.html"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D252",
+   "pref": "埼玉県",
+   "name": "大間近隣公園（大間見晴らしの丘）ドッグラン広場",
+   "city": "鴻巣市",
+   "kind": "公営",
+   "url": "https://www.city.kounosu.saitama.jp/page/3849.html",
+   "hours": "6時〜18時（6月〜9月は5時〜19時）。時間内でも日没後は使えない",
+   "closed": "休場日なし（維持管理で使えない日がある）",
+   "fee": "無料（市への利用登録が必要）",
+   "reg": "鴻巣市に住む18歳以上の飼い主が登録できる。有効期限は狂犬病予防注射の日から1年間",
+   "need": "利用登録申請書兼誓約書・鴻巣市の鑑札・狂犬病予防注射済票・犬の写真（縦3.5cm×横2.5cm）2枚",
+   "size": "小型・中型犬エリアと大型犬エリア",
+   "equip": "手洗いの水道",
+   "ng": "発情期のメス犬・病気の犬",
+   "src": [
+    "https://www.city.kounosu.saitama.jp/page/3849.html"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D255",
+   "pref": "大阪府",
+   "name": "福万寺町市民運動広場南面 ドッグラン",
+   "city": "八尾市",
+   "kind": "公営",
+   "url": "https://www.city.yao.osaka.jp/bunka_sports_event/sports/1011000/1011006/1011012.html",
+   "place": "八尾市福万寺町六丁目・七丁目・八丁目（大阪府恩智川治水緑地の中）",
+   "hours": "9時〜17時（5月20日〜8月31日は19時まで）",
+   "closed": "年末年始（12月29日〜1月3日）のほかは無休",
+   "fee": "無料",
+   "size": "小型犬用と中・大型犬用",
+   "parking": "約60台（無料）",
+   "ng": "飼い犬登録をしていない犬・1年以内に狂犬病予防注射を受けていない犬・発情期と妊娠中のメス犬",
+   "rules": "ドッグランの中で飲食・喫煙・おもちゃの持ちこみ・おやつをあげることはしない",
+   "src": [
+    "https://www.city.yao.osaka.jp/bunka_sports_event/sports/1011000/1011006/1011012.html"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D256",
+   "pref": "大阪府",
+   "name": "大枝公園 ドッグラン（府営）",
+   "city": "守口市",
+   "kind": "公営",
+   "url": "https://www.oeda-park.jp/news/2469/",
+   "addr": "守口市松下町1-80（大枝公園）",
+   "reg": "大枝公園パークセンターで利用登録し、入場許可証を受け取る",
+   "need": "飼い犬登録番号と狂犬病予防注射済票の番号（守口市以外でもよい。注射は毎年）",
+   "size": "小型犬と中・大型犬でエリアが分かれる",
+   "limit": "飼い主が制御できる頭数だけ",
+   "src": [
+    "https://www.oeda-park.jp/news/2469/"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D257",
+   "pref": "大阪府",
+   "name": "りんくうアイスパーク ドッグラン",
+   "city": "泉佐野市",
+   "kind": "公営",
+   "url": "https://www.city.izumisano.lg.jp/kakuka/seicyou/omotenasi/menu/rinkuicepark/11274.html",
+   "hours": "9時〜21時（21時に消灯）",
+   "size": "小型犬専用フィールドと大型犬エリア",
+   "limit": "犬1頭につき飼い主1人以上",
+   "ng": "発情期の犬・1年以内に狂犬病予防接種を受けていない犬",
+   "parking": "りんくうアイスパーク駐車場（最初の30分無料、120分まで300円、以降60分ごとに300円。最大は平日500円・土日祝700円）",
+   "src": [
+    "https://www.city.izumisano.lg.jp/kakuka/seicyou/omotenasi/menu/rinkuicepark/11274.html"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D259",
+   "pref": "愛知県",
+   "name": "ミササガパーク（猿渡公園）ドッグラン",
+   "city": "刈谷市",
+   "kind": "公営",
+   "url": "https://mississauga-park.com/dogrun",
+   "addr": "刈谷市半城土西町2-4（ミササガパーク）",
+   "hours": "平日7:00〜18:00、土日祝8:00〜18:00",
+   "closed": "年末年始（12月31日〜1月2日）・ベーカリーカフェの臨時休業日",
+   "fee": "無料",
+   "size": "小型犬（おおむね体重10kg未満）専用。地面は化粧砂利",
+   "need": "1年以内の予防接種（狂犬病・5種以上の混合ワクチン）",
+   "note": "管理スタッフはいない",
+   "src": [
+    "https://mississauga-park.com/dogrun"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D262",
+   "pref": "群馬県",
+   "name": "ドッグパークおおた",
+   "city": "太田市",
+   "kind": "公営",
+   "url": "https://www.city.ota.gunma.jp/page/1050920.html",
+   "closed": "毎週水曜 8時〜17時（メンテナンス）",
+   "fee": "無料",
+   "size": "大・中型犬エリア（体重8kg以上・約3,000㎡）と小型犬エリア（体重8kg未満）",
+   "parking": "専用駐車場33台（敷地内）",
+   "reg": "年度ごとの利用登録（有効期限は毎年6月30日）。市のWebフォームで登録",
+   "need": "1年以内の狂犬病予防注射の済票（金属プレート）と1年以内の3種以上混合ワクチン接種証明書の写真",
+   "src": [
+    "https://www.city.ota.gunma.jp/page/1050920.html",
+    "https://www.city.ota.gunma.jp/page/1058416.html"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
    "id": "D218",
    "kind": "民間",
    "pref": "千葉県",
@@ -4183,6 +4418,183 @@
     "https://www.city.ishikari.hokkaido.jp/kurashi/kankyo/1001827/1002643.html"
    ],
    "ng": "繁殖シーズン中の雌犬、狂犬病予防接種・畜犬登録を済ませていない犬",
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D240",
+   "pref": "山形県",
+   "name": "フェアウェイペットメモリアルパーク ドッグラン",
+   "city": "山形市",
+   "kind": "民間",
+   "url": "https://www.fairway-pet-memorial-park.jp/dogrun/",
+   "addr": "山形市大字長谷堂字小川倉2067-1",
+   "closed": "毎週火曜（祝日のときは開いて、次の平日が休み）。年末年始。会議などでほかの曜日に休むこともある",
+   "note": "12月は雪の季節のため外の水道を止め、建物の入口の水だけ使える",
+   "src": [
+    "https://www.fairway-pet-memorial-park.jp/dogrun/",
+    "https://www.fairway-pet-memorial-park.jp/dogrun/rule.html"
+   ],
+   "checked": "2026年12月5日",
+   "fee": "1頭1回1,000円（2頭目から500円）",
+   "need": "1年以内の狂犬病予防接種の証明（1歳未満はなくてよい）",
+   "ng": "発情期のメス犬・病気の犬",
+   "size": "小型犬・大型犬それぞれのフィールド"
+  },
+  {
+   "id": "D241",
+   "pref": "北海道",
+   "name": "オホーツク流氷公園 ドッグラン（道立）",
+   "city": "紋別市",
+   "kind": "公営",
+   "url": "https://seaicepark.jp/topics/10272/",
+   "season": "5月7日〜10月18日（令和8年度）",
+   "reg": "管理事務所で利用登録が必要",
+   "need": "畜犬登録済またはマイクロチップ装着済で、1年以内に狂犬病予防接種を済ませていること",
+   "parking": "あおぞら交流館前の駐車場",
+   "src": [
+    "https://seaicepark.jp/topics/10272/"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D242",
+   "pref": "北海道",
+   "name": "いわみざわ公園 ドッグラン",
+   "city": "岩見沢市",
+   "kind": "公営",
+   "url": "https://iwamizawa-park.com/trim/dogrun/",
+   "season": "4月29日〜11月3日（冬は閉鎖。開いている期間は休みなし）",
+   "hours": "9:00〜17:00",
+   "place": "いわみざわ公園 動物ふれあい広場の中",
+   "fee": "無料",
+   "size": "約1,100㎡",
+   "equip": "犬の水飲み場・足洗い場",
+   "ng": "1年以内に狂犬病の予防接種を受けていない犬・畜犬登録していない犬・発情期のメス",
+   "note": "混む時期・芝刈り・清掃消毒の作業で一時的に閉めることがある",
+   "src": [
+    "https://iwamizawa-park.com/trim/dogrun/"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D243",
+   "pref": "京都府",
+   "name": "Dog Park 山国",
+   "city": "京都市右京区",
+   "kind": "民間",
+   "url": "https://dogpark-yamaguni.com/",
+   "addr": "京都市右京区京北比賀江町藤原5-2",
+   "fee": "1頭1,000円（2頭目から500円）",
+   "size": "小型犬エリア 約600㎡、中・大型犬エリア 約1,500㎡",
+   "need": "1年以内の狂犬病予防接種と混合ワクチン（5種以上）の証明書を持っていく",
+   "ng": "発情期の犬",
+   "rules": "ドッグランの中では水分補給のほかは飲食できない",
+   "equip": "ドッグカフェ（Cafe JoJo）",
+   "src": [
+    "https://dogpark-yamaguni.com/"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D245",
+   "pref": "岐阜県",
+   "name": "岐阜県百年公園 ドッグラン",
+   "city": "関市",
+   "kind": "公営",
+   "url": "https://hyakunen-kouen.jp/news/204",
+   "addr": "関市小屋名1966（岐阜県百年公園）",
+   "reg": "北口公園事務所で利用登録",
+   "need": "5種以上のワクチンの証明書・狂犬病予防注射済書・身分を証明できるもの",
+   "src": [
+    "https://hyakunen-kouen.jp/news/204"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D253",
+   "pref": "埼玉県",
+   "name": "ふじみ野市・三芳町環境センター ドッグラン",
+   "city": "ふじみ野市",
+   "kind": "公営",
+   "url": "https://www.city.fujimino.saitama.jp/soshikiichiran/kankyoka/kankyokakari/pet/1161.html",
+   "addr": "ふじみ野市駒林1117（環境センター内）",
+   "size": "約1,270㎡（大型犬用・小型犬用 各1か所）",
+   "parking": "20台",
+   "need": "1年以内に予防接種（狂犬病・各種ワクチン）を受けていること",
+   "ng": "発情期のメス犬",
+   "rules": "食べ物・ベビーカー・おもちゃは持ちこめない",
+   "note": "防災調整池を使った施設のため、大雨・荒天のときは使えない",
+   "src": [
+    "https://www.city.fujimino.saitama.jp/soshikiichiran/kankyoka/kankyokakari/pet/1161.html",
+    "https://www.town.saitama-miyoshi.lg.jp/life/gomi/dogran.html"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D258",
+   "pref": "大阪府",
+   "name": "わんパークみねづか（峰塚公園）",
+   "city": "羽曳野市",
+   "kind": "公営",
+   "url": "https://www.city.habikino.lg.jp/soshiki/doboku/dourokouen/kouennkankei/mineduka/15491.html",
+   "fee": "無料",
+   "closed": "毎月第3木曜の9時〜17時（メンテナンス）",
+   "size": "約650㎡（小型犬エリア 約150㎡＝体高50cm未満、中・大型犬エリア 約500㎡＝体高50cm以上）",
+   "parking": "峰塚公園駐車場（有料）",
+   "ng": "凶暴性のある犬・発情中のメス犬・伝染病の犬・ワクチン未接種の犬・1年以内に狂犬病ワクチンを接種していない犬",
+   "src": [
+    "https://www.city.habikino.lg.jp/soshiki/doboku/dourokouen/kouennkankei/mineduka/15491.html"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D260",
+   "pref": "京都府",
+   "name": "福智山ろく花公園 ドッグラン",
+   "city": "福知山市",
+   "kind": "公営",
+   "url": "https://hanakouen.com/free/dogrun",
+   "hours": "開園日の9:00〜16:00（天候で変わる）",
+   "closed": "福智山ろく花公園の休園日",
+   "fee": "会員登録料1,000円（1年ごとに更新）",
+   "size": "8kg以下と9〜18kgで分かれる。入れるのは18kg以下",
+   "need": "狂犬病接種証明書（バッジでもよい）と3種以上の混合ワクチン接種証明書",
+   "src": [
+    "https://hanakouen.com/free/dogrun"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D261",
+   "pref": "栃木県",
+   "name": "小山ふれあいドッグラン広場",
+   "city": "小山市",
+   "kind": "公営",
+   "url": "https://www.city.oyama.tochigi.jp/kurashi/gomi-seikatsu/pet/dog-run.html",
+   "hours": "4月〜9月 6時〜19時、10月〜3月 7時〜17時",
+   "closed": "毎週月曜（祝日は開く）・年末年始（12月29日〜1月3日）",
+   "reg": "市の公式LINEのメニューから会員登録（クレジットカードの登録が必要）。入退場もLINEのメニューで行う",
+   "need": "鑑札の登録番号と1年以内の狂犬病予防注射の接種日",
+   "note": "有料（登録した頭数分の料金がかかる）",
+   "src": [
+    "https://www.city.oyama.tochigi.jp/kurashi/gomi-seikatsu/pet/dog-run.html"
+   ],
+   "checked": "2026年12月5日"
+  },
+  {
+   "id": "D263",
+   "pref": "群馬県",
+   "name": "桐生市南公園 ドッグエリア",
+   "city": "桐生市",
+   "kind": "公営",
+   "url": "https://minamikouen.com/information/%E3%83%89%E3%83%83%E3%82%B0%E3%82%A8%E3%83%AA%E3%82%A2open%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/",
+   "hours": "南公園の開園日の9時〜17時",
+   "fee": "年間パスポート1,000円、一日券300円",
+   "size": "小型〜中型犬だけ",
+   "need": "最新の狂犬病予防注射済の金属プレートと3種以上の混合ワクチン接種証明書の写真",
+   "src": [
+    "https://minamikouen.com/information/%E3%83%89%E3%83%83%E3%82%B0%E3%82%A8%E3%83%AA%E3%82%A2open%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/"
+   ],
    "checked": "2026年12月5日"
   },
   {
@@ -4779,26 +5191,6 @@
    }
   },
   {
-   "id": "D240",
-   "pref": "山形県",
-   "name": "フェアウェイペットメモリアルパーク ドッグラン",
-   "city": "山形市",
-   "kind": "民間",
-   "url": "https://www.fairway-pet-memorial-park.jp/dogrun/",
-   "addr": "山形市大字長谷堂字小川倉2067-1",
-   "closed": "毎週火曜（祝日のときは開いて、次の平日が休み）。年末年始。会議などでほかの曜日に休むこともある",
-   "note": "12月は雪の季節のため外の水道を止め、建物の入口の水だけ使える",
-   "src": [
-    "https://www.fairway-pet-memorial-park.jp/dogrun/",
-    "https://www.fairway-pet-memorial-park.jp/dogrun/rule.html"
-   ],
-   "checked": "2026年12月5日",
-   "fee": "1頭1回1,000円（2頭目から500円）",
-   "need": "1年以内の狂犬病予防接種の証明（1歳未満はなくてよい）",
-   "ng": "発情期のメス犬・病気の犬",
-   "size": "小型犬・大型犬それぞれのフィールド"
-  },
-  {
    "id": "D028",
    "pref": "北海道",
    "name": "根崎公園ドッグラン",
@@ -4833,6 +5225,20 @@
     "https://www.city.kishiwada.lg.jp/page/132-manabichuuoukouendogrun.html",
     "https://www.city.kishiwada.lg.jp/page/132-chuo-map.html"
    ]
+  },
+  {
+   "id": "D254",
+   "pref": "大阪府",
+   "name": "南寝屋川公園 ドッグラン",
+   "city": "寝屋川市",
+   "kind": "公営",
+   "url": "https://www.city.neyagawa.osaka.jp/organization_list/toshidesign/toshiyonka/sinai_no_kouenn_ni_tuite/26726.html",
+   "hours": "6時〜19時",
+   "size": "奇数日は小型犬（おおむね10kg未満）、偶数日は中・大型犬（おおむね10kg以上）",
+   "src": [
+    "https://www.city.neyagawa.osaka.jp/organization_list/toshidesign/toshiyonka/sinai_no_kouenn_ni_tuite/26726.html"
+   ],
+   "checked": "2026年12月5日"
   },
   {
    "id": "D033",
@@ -4947,412 +5353,6 @@
     "checked": "2026-11-25",
     "text": "サービスエリアのドッグラン | ドラぷら(NEXCO東日本) 。東日本エリアの高速道路 料金表一覧 。ETC利用可能エリアと料金所番号 。サービスエリア サービスエリア。サービスエリア トップ 。サービスエリア検索 道路名・サービスエリア名から検索する 。エリアコンシェルジェの耳寄り情報 最新記事一覧 。エリアコンシェルジェのおすすめ！ ハイウェイウォーカー 。サービスエリア サービスエリア トップ 。サービスエリア 。サービスエリアの施設・サービス紹介 。サービスエリアのドッグラン。サービスエリアの施設・サービス紹介 メニュー 。サービスエリアの施設・サービス紹介 トップ 。軽食・カフェ・レストラン レストラン 。バリアフリー 障がい者等用駐車スペース 。車椅子の無料貸出し 。高速道路・ETCサービス サービスエリア・コンシェルジェ 。那須高原サービスエリア（下り）。リードを外し、愛犬が自由に走り回ることのできるドッグランを、那須高原サービスエリアなどに設置しています。そのほか、水のみ場があるエリアもありますので、愛犬を連れてのドライブにぜひ、ご利用ください。サービスエリア検索にてご確認いただけます。ドッグランがあるサービスエリア 。有珠山サービスエリア（下り）。長者原サービスエリア（下り）。「サービスエリア」の お知らせ。サービス エリア 検索 。サービスエリアを検索する。サービスエリア名。サービスエリア検索 。エリアコンシェルジェのおすすめ！ 。サービスエリアへのご出店 。このエリアでICを探す 。【E55】徳島南部自動車道（無料区間） 。【E52】中部横断自動車道（無料区間） 。【E10】東九州自動車道（無料区間） 。【E78】東九州自動車道（無料区間） 。【E38】道東自動車道（無料区間） 。【E44】道東自動車道（無料区間） 。【E55】高知東部自動車道（無料区間） 。【E42】紀勢自動車道（無料区間） 。【E63】日高自動車道（無料区間） 。【E62】深川留萌自動車道（無料区間） 。【E13】東北中央自動車道（無料区間） 。日立有料道路 。川平有料道路 。【E4A】第二みちのく有料道路 。八王子バイパス（無料） 。【E67】中部縦貫自動車道（無料区間） 。【E50】常陸那珂有料道路 。【E72】北近畿豊岡自動車道（無料区間） 。【E90】堺泉北道路(無料区間) 。【E4A】みちのく有料道路 。東京高速道路ＫＫ線（無料） 。【E9】山陰自動車道（無料区間） 。姫路バイパス（無料） 。【E41】能越自動車道（無料区間） 。【E45】三陸自動車道（無料区間） 。【E58】南風原道路（無料） 。【E69】三遠南信自動車道（無料区間） 。箱根新道（無料） 。【E5A】黒松内新道（無料） 。【E54】松江自動車道（無料区間） 。【E54】尾道自動車道（無料区間） 。【E39】旭川紋別自動車道（無料） 。【E60】帯広広尾自動車道（無料） 。【E75】東広島呉自動車道（無料） 。【E46】釜石自動車道（無料区間） 。【E2】山口宇部道路（無料） 。西富士道路（無料） 。山口宇部道路（無料） 。【E7】日本海東北自動車道（無料区間） 。【E7】秋田自動車道（無料区間） 。【E29】鳥取自動車道（無料区間） 。【E24】京奈和自動車道（無料区間） 。"
    }
-  },
-  {
-   "id": "D241",
-   "pref": "北海道",
-   "name": "オホーツク流氷公園 ドッグラン（道立）",
-   "city": "紋別市",
-   "kind": "公営",
-   "url": "https://seaicepark.jp/topics/10272/",
-   "season": "5月7日〜10月18日（令和8年度）",
-   "reg": "管理事務所で利用登録が必要",
-   "need": "畜犬登録済またはマイクロチップ装着済で、1年以内に狂犬病予防接種を済ませていること",
-   "parking": "あおぞら交流館前の駐車場",
-   "src": [
-    "https://seaicepark.jp/topics/10272/"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D242",
-   "pref": "北海道",
-   "name": "いわみざわ公園 ドッグラン",
-   "city": "岩見沢市",
-   "kind": "公営",
-   "url": "https://iwamizawa-park.com/trim/dogrun/",
-   "season": "4月29日〜11月3日（冬は閉鎖。開いている期間は休みなし）",
-   "hours": "9:00〜17:00",
-   "place": "いわみざわ公園 動物ふれあい広場の中",
-   "fee": "無料",
-   "size": "約1,100㎡",
-   "equip": "犬の水飲み場・足洗い場",
-   "ng": "1年以内に狂犬病の予防接種を受けていない犬・畜犬登録していない犬・発情期のメス",
-   "note": "混む時期・芝刈り・清掃消毒の作業で一時的に閉めることがある",
-   "src": [
-    "https://iwamizawa-park.com/trim/dogrun/"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D243",
-   "pref": "京都府",
-   "name": "Dog Park 山国",
-   "city": "京都市右京区",
-   "kind": "民間",
-   "url": "https://dogpark-yamaguni.com/",
-   "addr": "京都市右京区京北比賀江町藤原5-2",
-   "fee": "1頭1,000円（2頭目から500円）",
-   "size": "小型犬エリア 約600㎡、中・大型犬エリア 約1,500㎡",
-   "need": "1年以内の狂犬病予防接種と混合ワクチン（5種以上）の証明書を持っていく",
-   "ng": "発情期の犬",
-   "rules": "ドッグランの中では水分補給のほかは飲食できない",
-   "equip": "ドッグカフェ（Cafe JoJo）",
-   "src": [
-    "https://dogpark-yamaguni.com/"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D244",
-   "pref": "長野県",
-   "name": "小布施ドッグラン広場",
-   "city": "小布施町",
-   "kind": "公営",
-   "url": "https://www.town.obuse.nagano.jp/site/sougoukouen/docs/5149.html",
-   "hours": "日の出から日没まで",
-   "fee": "無料",
-   "reg": "施設にある利用者カードに書く",
-   "size": "フリーエリア・中型・大型犬用エリア・小型犬用エリア・リード散策エリア",
-   "ng": "発情期・生理中のメス犬、法律にもとづく登録と予防接種をしていない犬",
-   "src": [
-    "https://www.town.obuse.nagano.jp/site/sougoukouen/docs/5149.html"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D245",
-   "pref": "岐阜県",
-   "name": "岐阜県百年公園 ドッグラン",
-   "city": "関市",
-   "kind": "公営",
-   "url": "https://hyakunen-kouen.jp/news/204",
-   "addr": "関市小屋名1966（岐阜県百年公園）",
-   "reg": "北口公園事務所で利用登録",
-   "need": "5種以上のワクチンの証明書・狂犬病予防注射済書・身分を証明できるもの",
-   "src": [
-    "https://hyakunen-kouen.jp/news/204"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D246",
-   "pref": "栃木県",
-   "name": "三王山ふれあい公園 ドッグラン",
-   "city": "下野市",
-   "kind": "公営",
-   "url": "https://www.sannouyama-fureai-park.com/?page_id=9",
-   "hours": "9:00〜日没（最終17:30、最終受付17:00）",
-   "fee": "1回1頭220円（毎回、管理事務所で申請と支払い）",
-   "size": "小型犬エリアと中・大型犬エリア（日によって変わる）",
-   "limit": "犬は最大3頭まで。18歳以上の飼い主が1人以上一緒に入る",
-   "need": "1年以内の狂犬病予防注射済票と5種以上の混合ワクチンの証明書（初めてのときに受付で見せる）",
-   "ng": "発情中の犬（出血中と出血が終わってから約2週間）",
-   "src": [
-    "https://www.sannouyama-fureai-park.com/?page_id=9"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D247",
-   "pref": "山梨県",
-   "name": "富士川親水公園ドッグラン",
-   "city": "富士川町",
-   "kind": "公営",
-   "url": "https://www.town.fujikawa.yamanashi.jp/docs/2024051300016/",
-   "hours": "日の出から日没まで",
-   "closed": "休みなし（維持管理・イベント・天災で休むことがある）",
-   "size": "1,100㎡、全面芝生。小型犬用・中・大型犬用など3つのエリア",
-   "reg": "専用のアプリ（Wan!Pass）で犬の情報と狂犬病予防注射の証明を登録し、認証を受ける（町内に住みスマートフォンのない人だけ書面で登録）",
-   "access": "道の駅富士川から歩いて行ける",
-   "src": [
-    "https://www.town.fujikawa.yamanashi.jp/docs/2024051300016/"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D248",
-   "pref": "千葉県",
-   "name": "DOG PARK INAGE（稲毛海浜公園）",
-   "city": "千葉市美浜区",
-   "kind": "公営",
-   "url": "https://sunsetbeachpark.jp/activity/dog-run/",
-   "addr": "千葉市美浜区高浜7-2（稲毛海浜公園）",
-   "hours": "10:00〜17:00（最終入場16:30）",
-   "closed": "月曜（祝日の場合は翌日）",
-   "fee": "大人（中学生以上）1人と犬1頭で800円、犬の追加1頭400円。3歳以下は無料",
-   "size": "約5,000㎡の天然芝と木陰エリア",
-   "need": "1年以内の混合ワクチンの接種証明書と狂犬病ワクチンの接種証明書（写真でもよい）",
-   "src": [
-    "https://sunsetbeachpark.jp/activity/dog-run/"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D249",
-   "pref": "神奈川県",
-   "name": "扇町クリーンセンタードッグラン",
-   "city": "小田原市",
-   "kind": "公営",
-   "url": "https://www.city.odawara.kanagawa.jp/field/envi/pet-wildlife/pet/p41001.html",
-   "fee": "無料（駐車場も無料）",
-   "size": "約850㎡。土曜と日曜を小型・中型犬の専用日と大型犬の専用日に分ける（月によって入れかわる）",
-   "reg": "初めてのときに受付で利用申請書を書き、1頭ごとに年間パスポートを発行",
-   "limit": "飼い主1人につき2頭まで",
-   "need": "令和7年度か令和8年度の狂犬病予防注射を打った日が分かるもの",
-   "parking": "無料の駐車場あり",
-   "src": [
-    "https://www.city.odawara.kanagawa.jp/field/envi/pet-wildlife/pet/p41001.html"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D250",
-   "pref": "神奈川県",
-   "name": "中野公園 ドッグラン（海老名運動公園）",
-   "city": "海老名市",
-   "kind": "公営",
-   "url": "https://www.ebinasportspark.jp/nakano/facility/detail/id=168",
-   "addr": "海老名市中野一丁目2314番2（中野公園）",
-   "fee": "無料",
-   "limit": "犬の頭数・大きさの制限はない",
-   "src": [
-    "https://www.ebinasportspark.jp/nakano/facility/detail/id=168"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D251",
-   "pref": "埼玉県",
-   "name": "川里中央公園 ドッグラン広場",
-   "city": "鴻巣市",
-   "kind": "公営",
-   "url": "https://www.city.kounosu.saitama.jp/page/3849.html",
-   "hours": "6時〜18時（6月〜9月は5時〜19時）。時間内でも日没後は使えない",
-   "closed": "休場日なし（維持管理で使えない日がある）",
-   "fee": "無料（市への利用登録が必要）",
-   "reg": "鴻巣市に住む18歳以上の飼い主が登録できる。有効期限は狂犬病予防注射の日から1年間",
-   "need": "利用登録申請書兼誓約書・鴻巣市の鑑札・狂犬病予防注射済票・犬の写真（縦3.5cm×横2.5cm）2枚",
-   "size": "小型・中型犬エリアと大型犬エリア",
-   "equip": "手洗いの水道",
-   "ng": "発情期のメス犬・病気の犬",
-   "src": [
-    "https://www.city.kounosu.saitama.jp/page/3849.html"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D252",
-   "pref": "埼玉県",
-   "name": "大間近隣公園（大間見晴らしの丘）ドッグラン広場",
-   "city": "鴻巣市",
-   "kind": "公営",
-   "url": "https://www.city.kounosu.saitama.jp/page/3849.html",
-   "hours": "6時〜18時（6月〜9月は5時〜19時）。時間内でも日没後は使えない",
-   "closed": "休場日なし（維持管理で使えない日がある）",
-   "fee": "無料（市への利用登録が必要）",
-   "reg": "鴻巣市に住む18歳以上の飼い主が登録できる。有効期限は狂犬病予防注射の日から1年間",
-   "need": "利用登録申請書兼誓約書・鴻巣市の鑑札・狂犬病予防注射済票・犬の写真（縦3.5cm×横2.5cm）2枚",
-   "size": "小型・中型犬エリアと大型犬エリア",
-   "equip": "手洗いの水道",
-   "ng": "発情期のメス犬・病気の犬",
-   "src": [
-    "https://www.city.kounosu.saitama.jp/page/3849.html"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D253",
-   "pref": "埼玉県",
-   "name": "ふじみ野市・三芳町環境センター ドッグラン",
-   "city": "ふじみ野市",
-   "kind": "公営",
-   "url": "https://www.city.fujimino.saitama.jp/soshikiichiran/kankyoka/kankyokakari/pet/1161.html",
-   "addr": "ふじみ野市駒林1117（環境センター内）",
-   "size": "約1,270㎡（大型犬用・小型犬用 各1か所）",
-   "parking": "20台",
-   "need": "1年以内に予防接種（狂犬病・各種ワクチン）を受けていること",
-   "ng": "発情期のメス犬",
-   "rules": "食べ物・ベビーカー・おもちゃは持ちこめない",
-   "note": "防災調整池を使った施設のため、大雨・荒天のときは使えない",
-   "src": [
-    "https://www.city.fujimino.saitama.jp/soshikiichiran/kankyoka/kankyokakari/pet/1161.html",
-    "https://www.town.saitama-miyoshi.lg.jp/life/gomi/dogran.html"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D254",
-   "pref": "大阪府",
-   "name": "南寝屋川公園 ドッグラン",
-   "city": "寝屋川市",
-   "kind": "公営",
-   "url": "https://www.city.neyagawa.osaka.jp/organization_list/toshidesign/toshiyonka/sinai_no_kouenn_ni_tuite/26726.html",
-   "hours": "6時〜19時",
-   "size": "奇数日は小型犬（おおむね10kg未満）、偶数日は中・大型犬（おおむね10kg以上）",
-   "src": [
-    "https://www.city.neyagawa.osaka.jp/organization_list/toshidesign/toshiyonka/sinai_no_kouenn_ni_tuite/26726.html"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D255",
-   "pref": "大阪府",
-   "name": "福万寺町市民運動広場南面 ドッグラン",
-   "city": "八尾市",
-   "kind": "公営",
-   "url": "https://www.city.yao.osaka.jp/bunka_sports_event/sports/1011000/1011006/1011012.html",
-   "place": "八尾市福万寺町六丁目・七丁目・八丁目（大阪府恩智川治水緑地の中）",
-   "hours": "9時〜17時（5月20日〜8月31日は19時まで）",
-   "closed": "年末年始（12月29日〜1月3日）のほかは無休",
-   "fee": "無料",
-   "size": "小型犬用と中・大型犬用",
-   "parking": "約60台（無料）",
-   "ng": "飼い犬登録をしていない犬・1年以内に狂犬病予防注射を受けていない犬・発情期と妊娠中のメス犬",
-   "rules": "ドッグランの中で飲食・喫煙・おもちゃの持ちこみ・おやつをあげることはしない",
-   "src": [
-    "https://www.city.yao.osaka.jp/bunka_sports_event/sports/1011000/1011006/1011012.html"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D256",
-   "pref": "大阪府",
-   "name": "大枝公園 ドッグラン（府営）",
-   "city": "守口市",
-   "kind": "公営",
-   "url": "https://www.oeda-park.jp/news/2469/",
-   "addr": "守口市松下町1-80（大枝公園）",
-   "reg": "大枝公園パークセンターで利用登録し、入場許可証を受け取る",
-   "need": "飼い犬登録番号と狂犬病予防注射済票の番号（守口市以外でもよい。注射は毎年）",
-   "size": "小型犬と中・大型犬でエリアが分かれる",
-   "limit": "飼い主が制御できる頭数だけ",
-   "src": [
-    "https://www.oeda-park.jp/news/2469/"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D257",
-   "pref": "大阪府",
-   "name": "りんくうアイスパーク ドッグラン",
-   "city": "泉佐野市",
-   "kind": "公営",
-   "url": "https://www.city.izumisano.lg.jp/kakuka/seicyou/omotenasi/menu/rinkuicepark/11274.html",
-   "hours": "9時〜21時（21時に消灯）",
-   "size": "小型犬専用フィールドと大型犬エリア",
-   "limit": "犬1頭につき飼い主1人以上",
-   "ng": "発情期の犬・1年以内に狂犬病予防接種を受けていない犬",
-   "parking": "りんくうアイスパーク駐車場（最初の30分無料、120分まで300円、以降60分ごとに300円。最大は平日500円・土日祝700円）",
-   "src": [
-    "https://www.city.izumisano.lg.jp/kakuka/seicyou/omotenasi/menu/rinkuicepark/11274.html"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D258",
-   "pref": "大阪府",
-   "name": "わんパークみねづか（峰塚公園）",
-   "city": "羽曳野市",
-   "kind": "公営",
-   "url": "https://www.city.habikino.lg.jp/soshiki/doboku/dourokouen/kouennkankei/mineduka/15491.html",
-   "fee": "無料",
-   "closed": "毎月第3木曜の9時〜17時（メンテナンス）",
-   "size": "約650㎡（小型犬エリア 約150㎡＝体高50cm未満、中・大型犬エリア 約500㎡＝体高50cm以上）",
-   "parking": "峰塚公園駐車場（有料）",
-   "ng": "凶暴性のある犬・発情中のメス犬・伝染病の犬・ワクチン未接種の犬・1年以内に狂犬病ワクチンを接種していない犬",
-   "src": [
-    "https://www.city.habikino.lg.jp/soshiki/doboku/dourokouen/kouennkankei/mineduka/15491.html"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D259",
-   "pref": "愛知県",
-   "name": "ミササガパーク（猿渡公園）ドッグラン",
-   "city": "刈谷市",
-   "kind": "公営",
-   "url": "https://mississauga-park.com/dogrun",
-   "addr": "刈谷市半城土西町2-4（ミササガパーク）",
-   "hours": "平日7:00〜18:00、土日祝8:00〜18:00",
-   "closed": "年末年始（12月31日〜1月2日）・ベーカリーカフェの臨時休業日",
-   "fee": "無料",
-   "size": "小型犬（おおむね体重10kg未満）専用。地面は化粧砂利",
-   "need": "1年以内の予防接種（狂犬病・5種以上の混合ワクチン）",
-   "note": "管理スタッフはいない",
-   "src": [
-    "https://mississauga-park.com/dogrun"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D260",
-   "pref": "京都府",
-   "name": "福智山ろく花公園 ドッグラン",
-   "city": "福知山市",
-   "kind": "公営",
-   "url": "https://hanakouen.com/free/dogrun",
-   "hours": "開園日の9:00〜16:00（天候で変わる）",
-   "closed": "福智山ろく花公園の休園日",
-   "fee": "会員登録料1,000円（1年ごとに更新）",
-   "size": "8kg以下と9〜18kgで分かれる。入れるのは18kg以下",
-   "need": "狂犬病接種証明書（バッジでもよい）と3種以上の混合ワクチン接種証明書",
-   "src": [
-    "https://hanakouen.com/free/dogrun"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D261",
-   "pref": "栃木県",
-   "name": "小山ふれあいドッグラン広場",
-   "city": "小山市",
-   "kind": "公営",
-   "url": "https://www.city.oyama.tochigi.jp/kurashi/gomi-seikatsu/pet/dog-run.html",
-   "hours": "4月〜9月 6時〜19時、10月〜3月 7時〜17時",
-   "closed": "毎週月曜（祝日は開く）・年末年始（12月29日〜1月3日）",
-   "reg": "市の公式LINEのメニューから会員登録（クレジットカードの登録が必要）。入退場もLINEのメニューで行う",
-   "need": "鑑札の登録番号と1年以内の狂犬病予防注射の接種日",
-   "note": "有料（登録した頭数分の料金がかかる）",
-   "src": [
-    "https://www.city.oyama.tochigi.jp/kurashi/gomi-seikatsu/pet/dog-run.html"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D262",
-   "pref": "群馬県",
-   "name": "ドッグパークおおた",
-   "city": "太田市",
-   "kind": "公営",
-   "url": "https://www.city.ota.gunma.jp/page/1050920.html",
-   "closed": "毎週水曜 8時〜17時（メンテナンス）",
-   "fee": "無料",
-   "size": "大・中型犬エリア（体重8kg以上・約3,000㎡）と小型犬エリア（体重8kg未満）",
-   "parking": "専用駐車場33台（敷地内）",
-   "reg": "年度ごとの利用登録（有効期限は毎年6月30日）。市のWebフォームで登録",
-   "need": "1年以内の狂犬病予防注射の済票（金属プレート）と1年以内の3種以上混合ワクチン接種証明書の写真",
-   "src": [
-    "https://www.city.ota.gunma.jp/page/1050920.html",
-    "https://www.city.ota.gunma.jp/page/1058416.html"
-   ],
-   "checked": "2026年12月5日"
-  },
-  {
-   "id": "D263",
-   "pref": "群馬県",
-   "name": "桐生市南公園 ドッグエリア",
-   "city": "桐生市",
-   "kind": "公営",
-   "url": "https://minamikouen.com/information/%E3%83%89%E3%83%83%E3%82%B0%E3%82%A8%E3%83%AA%E3%82%A2open%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/",
-   "hours": "南公園の開園日の9時〜17時",
-   "fee": "年間パスポート1,000円、一日券300円",
-   "size": "小型〜中型犬だけ",
-   "need": "最新の狂犬病予防注射済の金属プレートと3種以上の混合ワクチン接種証明書の写真",
-   "src": [
-    "https://minamikouen.com/information/%E3%83%89%E3%83%83%E3%82%B0%E3%82%A8%E3%83%AA%E3%82%A2open%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/"
-   ],
-   "checked": "2026年12月5日"
   }
  ],
  "none": {
