@@ -646,7 +646,8 @@ def render_article(ctx, a):
         sel = [d for d in RUNS if a["list"](d)]
         lst = (f'<h2>{e(a["short"])}の一覧（{len(sel)}か所）</h2><p>都道府県の順で、おすすめ順ではありません。名前を押すと、料金・時間・条件のくわしい情報を見られます。</p>'
                + art_list_html(e, a["list"], [p for _, ps in ctx["emg_regions"] for p in ps]))
-        items = [{"@type": "ListItem", "position": i + 1, "url": SITE + href(d["pref"]) + "#" + d["id"], "name": d["name"]} for i, d in enumerate(sel)]
+        # 12/6 構造化データは先頭100か所まで（軽いページの上限。numberOfItems は全部の数）
+        items = [{"@type": "ListItem", "position": i + 1, "url": SITE + href(d["pref"]) + "#" + d["id"], "name": d["name"]} for i, d in enumerate(sel[:100])]
     objs = [crumbs(SITE, [("ペットタクシー予約窓口", SITE + "/"), ("全国のドッグラン", f"{SITE}/{SLUG}/"), (a["short"], url)]),
             {"@context": "https://schema.org", "@type": "Article", "headline": a["title"](), "description": desc, "dateModified": a.get("modified", "2026-11-02"),
              "author": {"@type": "Organization", "name": "ペットタクシー予約窓口"}, "mainEntityOfPage": url}]
@@ -655,7 +656,7 @@ def render_article(ctx, a):
                      "creator": {"@type": "Organization", "name": "ペットタクシー予約窓口"}, "spatialCoverage": "日本",
                      "variableMeasured": ["利用料（無料・有料）", "利用登録", "必要なもの・条件", "小型犬エリア", "利用時間", "都道府県ごとの数"]})
     if items:
-        objs.append({"@context": "https://schema.org", "@type": "ItemList", "name": a["short"], "numberOfItems": len(items), "itemListElement": items})
+        objs.append({"@context": "https://schema.org", "@type": "ItemList", "name": a["short"], "numberOfItems": len(sel), "itemListElement": items})
     return ctx["head"](title, desc, url, ld_json(objs)) + f"""
 <main>
 <section class="area-hero">
@@ -680,6 +681,9 @@ def render_article(ctx, a):
 """ + ctx["foot_noband"]()
 
 # ── 全国のページ（/dogrun/） ──
+HUB_MAX = 5
+
+
 def render_hub(ctx):
     e, SITE = ctx["e"], ctx["SITE"]
     url = f"{SITE}/{SLUG}/"
@@ -701,8 +705,11 @@ def render_hub(ctx):
         for pf in prefs:
             rs = BY.get(pf, [])
             if rs:
-                inner = '<div class="ux-list">' + "".join(ff_card(e, d) for d in rs) + "</div>"
-                inner += f'<p class="emg-all"><a href="{href(pf)}">{e(pf)}のドッグラン（料金・時間・登録のくわしい表）</a></p>'
+                # 12/5 全国のページは軽く（tests/info-light：圧縮して60KBまで）。県ごとに項目の多いランを HUB_MAX か所だけ出し、のこりは県のページで
+                show = sorted(rs, key=lambda d: -sum(1 for k, _ in FIELDS if d.get(k)))[:HUB_MAX]
+                inner = '<div class="ux-list">' + "".join(ff_card(e, d) for d in show) + "</div>"
+                more = f"ほかの{len(rs) - len(show)}か所もふくめた" if len(rs) > len(show) else ""
+                inner += f'<p class="emg-all"><a href="{href(pf)}">{more}{e(pf)}のドッグラン（料金・時間・登録のくわしい表）</a></p>'
                 body += f'<section class="emg-pref" data-pref="{e(pf)}"><h4><a href="{href(pf)}">{e(pf)}のドッグラン（{len(rs)}か所）</a></h4>{inner}</section>\n'
             else:
                 body += f'<section class="emg-pref ux-nolist" data-pref="{e(pf)}"><h4>{e(pf)}</h4><p class="emg-none">{e(NONE.get(pf, "まだ載せていません。"))}見つけしだい足します。</p></section>\n'
