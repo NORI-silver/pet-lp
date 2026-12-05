@@ -46,7 +46,7 @@ head: "トリミングの予約について教えてください。", tail: "空
 }
 };
 var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.6 3.6 7.4-7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-var st = document.createElement("link"); st.rel = "stylesheet"; st.href = "/facility.css?v=2"; document.head.appendChild(st);
+var st = document.createElement("link"); st.rel = "stylesheet"; st.href = "/facility.css?v=3"; document.head.appendChild(st);
 
 function siteUrl(u, cat){
 try { var x = new URL(u); x.searchParams.set("utm_source", "pet.shiokonbu.com"); x.searchParams.set("utm_medium", "referral"); x.searchParams.set("utm_campaign", CAMP[cat] || "info_cards"); return x.toString(); } catch (e) { return u; }
@@ -63,7 +63,7 @@ var formModule;
 function openAsk(card, button){
 if (button.disabled) return;
 button.disabled = true;
-if (!formModule) formModule = import("/facility-form.js?v=1");
+if (!formModule) formModule = import("/facility-form.js?v=2");
 formModule.then(function(m){
 m.openAsk(card, {CONF: CONF, NOSITE: NOSITE, extOk: extOk, canSend: canSend,
   track: track, siteUrl: siteUrl, hostOf: hostOf, prefOf: prefOf, el: el});
