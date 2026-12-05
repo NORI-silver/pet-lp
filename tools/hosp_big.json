@@ -1,0 +1,628 @@
+{
+ "_説明": "動物病院の公式サイトに書いてある、大型犬の受け入れ・設備の文（tools/hosp_big.py が作る。帯は hosp_find.big_of）。",
+ "items": {
+  "http://ejiri-pc.com/": {
+   "name": "えじりペットクリニック",
+   "q": [
+    "小鳥から大型犬まで対応できます",
+    "小動物から大型犬まで撮影可能です"
+   ],
+   "src": "https://ejiri-pc.com/clinic.html",
+   "checked": "2026-11-29"
+  },
+  "http://grace-ah.com/": {
+   "name": "グラース動物病院",
+   "q": [
+    "診察台は大型犬も乗せやすいように電動で上下します"
+   ],
+   "src": "https://grace-ah.com/facility.html",
+   "checked": "2026-11-29"
+  },
+  "http://hikaru-ah.sakura.ne.jp": {
+   "name": "ひかる動物病院",
+   "q": [
+    "小型犬から大型犬まで入院可能です"
+   ],
+   "src": "https://hikaru-ah.sakura.ne.jp/facilities/",
+   "checked": "2026-11-29"
+  },
+  "http://irodori-ah.net/": {
+   "name": "彩り動物病院",
+   "q": [
+    "大型犬専用のスペースもございます"
+   ],
+   "src": "http://irodori-ah.net/medicalcare/",
+   "checked": "2026-11-29"
+  },
+  "http://kanedo.jp/": {
+   "name": "動物病院かねがふち",
+   "q": [
+    "大型犬の診察に対応した広めの診察室です"
+   ],
+   "src": "https://kanedo.jp/byouin.html",
+   "checked": "2026-11-29"
+  },
+  "http://midori-vetmed.jp/": {
+   "name": "緑の森動物クリニック",
+   "q": [
+    "大型犬でも対応できるよう広めにしてあります",
+    "大型犬のための大きなお部屋も奥にあります"
+   ],
+   "src": "http://midori-vetmed.jp/menu",
+   "checked": "2026-11-29"
+  },
+  "http://nac-kyoto.com/": {
+   "name": "京都夜間どうぶつ診療所",
+   "q": [
+    "大型犬も入院可能なサイズで、全部で６室ありますので重症患者様が重なったときにも対応できます",
+    "また大型犬にも対応可能な高濃度酸素集中治療室がございますので、すぐには診察できない場合にも酸素吸入をすることができます"
+   ],
+   "src": "http://nac-kyoto.com/about/",
+   "checked": "2026-11-29"
+  },
+  "http://nishishiba-ah.com/": {
+   "name": "西柴動物病院",
+   "q": [
+    "大型犬にも対応出来るようやや広めになっています",
+    "犬専用入院室 大型犬対応入院室",
+    "犬専用入院室には大型犬にも対応しています"
+   ],
+   "src": "http://nishishiba-ah.com/facilities.html",
+   "checked": "2026-11-29"
+  },
+  "http://nomura-ah.com/": {
+   "name": "野村動物病院",
+   "q": [
+    "大型犬用のスペースもあります"
+   ],
+   "src": "https://nomura-ah.com/pg639.html",
+   "checked": "2026-11-29"
+  },
+  "http://www.akabanepet.com/": {
+   "name": "赤羽ペットクリニック",
+   "q": [
+    "大型犬でも入院できる大きさのゲージもご用意しています"
+   ],
+   "src": "https://www.akabanepet.com/facilities",
+   "checked": "2026-11-29"
+  },
+  "http://www.ashiato-ah.com/index.html": {
+   "name": "あしあと動物病院",
+   "q": [
+    "下段は二部屋を結合できるようになっているので 大型犬でも広々 と入院していただくことができます"
+   ],
+   "src": "https://www.ashiato-ah.com/introduction.html",
+   "checked": "2026-11-29"
+  },
+  "http://www.bb-animal.com/": {
+   "name": "ブンブン動物病院",
+   "q": [
+    "大型のわんちゃんの診療の際は、"
+   ],
+   "src": "http://www.bb-animal.com/",
+   "checked": "2026-11-29"
+  },
+  "http://www.doc-shibaura.com/": {
+   "name": "芝浦ペットクリニック",
+   "q": [
+    "小型犬から超大型犬まできれいに撮れる最新のレントゲンです"
+   ],
+   "src": "https://www.doc-shibaura.com/facilities.html",
+   "checked": "2026-11-29"
+  },
+  "http://www.k-a-c.net/": {
+   "name": "金町アニマルクリニック",
+   "q": [
+    "第二診察室は、大型犬の診察がしやすいよう広いスペースを確保しており、壁側には処方食のサンプルを置いています",
+    "大型犬用入院室も1室あります",
+    "酸素とガス麻酔の量がコントロールできるようになっていて 小動物から大型犬までガス麻酔が可能になります"
+   ],
+   "src": "https://k-a-c.net/kac/about/",
+   "checked": "2026-11-29"
+  },
+  "http://www.koide-ah.com/": {
+   "name": "こいで動物病院",
+   "q": [
+    "また、当院では入院施設を備えております(大型犬対応可)"
+   ],
+   "src": "https://koide-ah.com/service/",
+   "checked": "2026-11-29"
+  },
+  "http://www.kudo-ah.jp/": {
+   "name": "工藤動物病院",
+   "q": [
+    "動けない大型犬やお体の不自由な飼い主様はお電話にて往診のご相談をください"
+   ],
+   "src": "http://www.kudo-ah.jp/",
+   "checked": "2026-11-29"
+  },
+  "http://www.minagawa-pc.com/": {
+   "name": "みながわペットクリニック",
+   "q": [
+    "大型犬用診察台",
+    "大型犬用犬舎"
+   ],
+   "src": "https://www.minagawa-pc.com/institution.html",
+   "checked": "2026-11-29"
+  },
+  "http://www.minato-animal.com/index.html": {
+   "name": "湊どうぶつ病院",
+   "q": [
+    "おり猫から大型犬まで使用可能です"
+   ],
+   "src": "https://www.minato-animal.com/pg03-1.html",
+   "checked": "2026-11-29"
+  },
+  "http://www.nihonbashiah.jp/": {
+   "name": "日本橋動物病院",
+   "q": [
+    "超大型犬が2匹同時に、飼い主さまご家族4人でも"
+   ],
+   "src": "https://www.nihonbashiah.jp/about/",
+   "checked": "2026-11-29"
+  },
+  "http://www.nikotama-ah.com": {
+   "name": "にこたま動物病院",
+   "q": [
+    "☆1.5m×2m四方の大型犬も広々の完全個室"
+   ],
+   "src": "https://www.nikotama-ah.com/",
+   "checked": "2026-11-29"
+  },
+  "http://www.simba.bz": {
+   "name": "シンバアニマルホスピタル",
+   "q": [
+    "大型犬の診察も可能な大きめの診察室です"
+   ],
+   "src": "https://simba.bz/facility/",
+   "checked": "2026-11-29"
+  },
+  "http://www.takahashi-dogcat.com/index.html": {
+   "name": "高橋犬猫病院",
+   "q": [
+    "● 犬 （小型犬から大型犬まで）",
+    "大型犬用"
+   ],
+   "src": "http://www.takahashi-dogcat.com/index.html",
+   "checked": "2026-11-29"
+  },
+  "https://ackobe.com/facility/": {
+   "name": "神戸アニマルクリニック",
+   "q": [
+    "大型犬にも対応できる体重計がございます",
+    "大型犬でも入りやすいよう広めの診察室にしております",
+    "小型〜大型犬まで対応可能です",
+    "大型犬でも乗りやすい高さです"
+   ],
+   "src": "https://ackobe.com/facility/",
+   "checked": "2026-11-29"
+  },
+  "https://adachi-ah.jp/": {
+   "name": "あだち動物病院",
+   "q": [
+    "室内犬〜超大型犬まで診療しております"
+   ],
+   "src": "https://adachi-ah.jp/sinryo-taishou.html",
+   "checked": "2026-11-29"
+  },
+  "https://ah.aeonpet.com/nagoya-yakan-emergency/": {
+   "name": "名古屋西動物夜間救急医療センター",
+   "q": [
+    "夜間はスタッフ数が少ないため超大型犬は受け入れができません"
+   ],
+   "src": "https://ah.aeonpet.com/nagoya-yakan-emergency/",
+   "checked": "2026-11-29"
+  },
+  "https://ah.aeonpet.com/sakai-yakan-emergency/": {
+   "name": "堺動物夜間救急クリニック",
+   "q": [
+    "夜間はスタッフ数が少ないため超大型犬は受け入れができません"
+   ],
+   "src": "https://ah.aeonpet.com/sakai-yakan-emergency/",
+   "checked": "2026-11-29"
+  },
+  "https://ah.aeonpet.com/tokyo-yakan-emergency/": {
+   "name": "杉並動物夜間救急医療センター",
+   "q": [
+    "夜間はスタッフ数が少ないため超大型犬は受け入れができません"
+   ],
+   "src": "https://ah.aeonpet.com/tokyo-yakan-emergency/",
+   "checked": "2026-11-29"
+  },
+  "https://aipet.info/": {
+   "name": "アイペット動物病院",
+   "q": [
+    "診察台は、昇降式になっているので、大型犬も楽に乗れます",
+    "隔離の必要な入院や集中治療・超大型犬の入院などに活躍します(温度その他の管理は個室単独で行います)"
+   ],
+   "src": "https://aipet.info/?page_id=13",
+   "checked": "2026-11-29"
+  },
+  "https://atago-ah.com/": {
+   "name": "あたご犬猫病院",
+   "q": [
+    "犬用・猫用で入院室を分けることで、別の種類の動物がいることによるストレスがないよう配慮しており、大型犬用の広々とした入院室も備えています"
+   ],
+   "src": "https://atago-ah.com/facility/",
+   "checked": "2026-11-29"
+  },
+  "https://bekki-vo.com/": {
+   "name": "べっき獣医整形外科",
+   "q": [
+    "特殊な手術方法であるTPLOは超小型犬（体重1kg）から超大型犬（90kg以上）まで実施経験があり、難解と言われる膝蓋骨脱臼併発例では、自身が考案した手術方法によりこれまでの報告よりも優れた成績を1回の手術で得ることができます"
+   ],
+   "src": "https://bekki-vo.com/medical/",
+   "checked": "2026-11-29"
+  },
+  "https://coma-petclinic.com/": {
+   "name": "往診専門 comaペットクリニック",
+   "q": [
+    "大型犬や多頭飼育で連れていくのが困難"
+   ],
+   "src": "https://coma-petclinic.com/",
+   "checked": "2026-11-29"
+  },
+  "https://hana-pecha.jp/clinic/": {
+   "name": "ハナペチャアニマルクリニック",
+   "q": [
+    "猫や小型犬から大型犬まで、様々な体型の撮影が可能です"
+   ],
+   "src": "https://hana-pecha.jp/clinic/",
+   "checked": "2026-11-29"
+  },
+  "https://haru-hina.jp/": {
+   "name": "はるひな動物病院",
+   "q": [
+    "天井高の広々とした空間ですので、大型犬も安心してお越しください",
+    "大型犬用の専用ケージも完備",
+    "大型犬も利用可能な洗い場があるので、安心してお任せください"
+   ],
+   "src": "https://haru-hina.jp/about/",
+   "checked": "2026-11-29"
+  },
+  "https://ibarakimotomachi-ah.com/": {
+   "name": "茨木元町どうぶつ病院",
+   "q": [
+    "大型犬の入院室に相当する広さです"
+   ],
+   "src": "https://ibarakimotomachi-ah.com/catfriendlyclinic",
+   "checked": "2026-11-29"
+  },
+  "https://inuneko-vet.com/": {
+   "name": "なかやま犬猫病院",
+   "q": [
+    "・大型犬や多頭飼育で動物病院に連れて行くのが困難"
+   ],
+   "src": "https://inuneko-vet.com/",
+   "checked": "2026-11-29"
+  },
+  "https://irie-ah.com/access/": {
+   "name": "四国動物医療センター",
+   "q": [
+    "小型犬から大型犬までの収容が可能"
+   ],
+   "src": "https://irie-ah.com/guide/",
+   "checked": "2026-11-29"
+  },
+  "https://jamc.co.jp/waiting/": {
+   "name": "日本動物医療センター",
+   "q": [
+    "・大型犬用の診察室を配備",
+    "・大型犬用の入院室を配備"
+   ],
+   "src": "https://jamc.co.jp/waiting/",
+   "checked": "2026-11-29"
+  },
+  "https://kawamura-ah.com/": {
+   "name": "川村動物病院",
+   "q": [
+    "大型犬も収容可能なICUケージです"
+   ],
+   "src": "https://kawamura-ah.com/facility",
+   "checked": "2026-11-29"
+  },
+  "https://konangran-ah.com/": {
+   "name": "港南グラン動物病院",
+   "q": [
+    "大型犬も対応可能な撮影台です"
+   ],
+   "src": "https://konangran-ah.com/clinic/",
+   "checked": "2026-11-29"
+  },
+  "https://konomiah.com/jikangai.html": {
+   "name": "konomi動物病院",
+   "q": [
+    "大型犬にも対応していますのでご自由にお使いください",
+    "大型犬でも十分に対応できる大きめの手術台を用意しています"
+   ],
+   "src": "https://konomiah.com/shisetsu.html",
+   "checked": "2026-11-29"
+  },
+  "https://kotoh-ah.jp": {
+   "name": "ことう動物病院",
+   "q": [
+    "大型犬対応の診察室（1診）はエコーを置いてもなお十分な広さです"
+   ],
+   "src": "https://kotoh-ah.jp/facility/",
+   "checked": "2026-11-29"
+  },
+  "https://lifesupport-ah.com/": {
+   "name": "北摂ライフサポート動物病院",
+   "q": [
+    "小型犬から大型犬まで対応可能です",
+    "大型犬舎もあるので、大型犬でも安心です"
+   ],
+   "src": "https://lifesupport-ah.com/our-hospital/",
+   "checked": "2026-11-29"
+  },
+  "https://maimelon.frappe.jp/": {
+   "name": "みにぃ犬猫病院",
+   "q": [
+    "体重計付きの診察台は、大型犬も乗せやすいように電動で上下動します",
+    "大型犬も撮影できるレントゲン設備を備えております"
+   ],
+   "src": "https://maimelon.frappe.jp/hospital/index.html",
+   "checked": "2026-11-29"
+  },
+  "https://milainoanimal.jp/yakan/": {
+   "name": "ミライノ動物病院 夜間救急",
+   "q": [
+    "また部屋の仕切りを取ることで大型犬も入院できます",
+    "猫から大型犬までを余裕でカバーする大容量X線管球を搭載しており、鮮明な画像で短時間撮影が可能です"
+   ],
+   "src": "https://milainoanimal.jp/about/",
+   "checked": "2026-11-29"
+  },
+  "https://miyata-ah.com/guidance-2": {
+   "name": "みやた動物病院",
+   "q": [
+    "大型犬も広く使える診察室です"
+   ],
+   "src": "https://miyata-ah.com/guidance-2",
+   "checked": "2026-11-29"
+  },
+  "https://one-for-animals.co.jp/chiba/": {
+   "name": "ONE千葉どうぶつ整形外科センター",
+   "q": [
+    "超大型犬・大型用入院室と一般入院室、猫用入院室、ICU入院室をそれぞれ完備しています"
+   ],
+   "src": "https://one-for-animals.co.jp/about/hospitalization/",
+   "checked": "2026-11-29"
+  },
+  "https://one-for-animals.co.jp/jiyugaoka/": {
+   "name": "ONE自由が丘どうぶつ整形外科・リハビリセンター",
+   "q": [
+    "超大型犬・大型用入院室と一般入院室、猫用入院室、ICU入院室をそれぞれ完備しています"
+   ],
+   "src": "https://one-for-animals.co.jp/about/hospitalization/",
+   "checked": "2026-11-29"
+  },
+  "https://one-for-animals.co.jp/yokohama/": {
+   "name": "ONE横浜どうぶつ整形外科センター",
+   "q": [
+    "超大型犬・大型用入院室と一般入院室、猫用入院室、ICU入院室をそれぞれ完備しています"
+   ],
+   "src": "https://one-for-animals.co.jp/about/hospitalization/",
+   "checked": "2026-11-29"
+  },
+  "https://oshinjuiharano.com": {
+   "name": "ホームズ動物往診所",
+   "q": [
+    "大型犬や多頭飼いのためワクチンだけでも動物病院に 連れて行くのが大変"
+   ],
+   "src": "https://oshinjuiharano.com/about",
+   "checked": "2026-11-29"
+  },
+  "https://peraichi.com/landing_pages/view/mariko123anivet/": {
+   "name": "まりこ動物往診所",
+   "q": [
+    "大型犬や多頭飼い、通院が苦手な猫などワクチンだけでも動物病院に連れていくことが大変"
+   ],
+   "src": "https://peraichi.com/landing_pages/view/mariko123anivet/",
+   "checked": "2026-11-29"
+  },
+  "https://pinoa-animal-vet.com": {
+   "name": "往診動物病院 Pinoa.",
+   "q": [
+    "・大型犬や多頭飼育で連れて行くのが大変"
+   ],
+   "src": "https://pinoa-animal-vet.com",
+   "checked": "2026-11-29"
+  },
+  "https://pokkur-ah.com/": {
+   "name": "ポックル動物病院",
+   "q": [
+    "小型犬から大型犬まで、ワンちゃんの診療をします"
+   ],
+   "src": "https://pokkur-ah.com/menu/",
+   "checked": "2026-11-29"
+  },
+  "https://polaris-ah.com": {
+   "name": "ポラリス往診どうぶつ病院",
+   "q": [
+    "大型犬や多頭飼育のため連れていくのが大変"
+   ],
+   "src": "https://polaris-ah.com",
+   "checked": "2026-11-29"
+  },
+  "https://rsaitomcl.wixsite.com/my-site-1": {
+   "name": "二俣川どうぶつ病院",
+   "q": [
+    "小動物から大型犬まで撮影可能なX線装置を備えています"
+   ],
+   "src": "https://rsaitomcl.wixsite.com/my-site-1/about-4",
+   "checked": "2026-11-29"
+  },
+  "https://sakura-shirai-ah.com/": {
+   "name": "しらい動物病院 中志津本院",
+   "q": [
+    "また、酸素室付きICUを9室や、大型犬用犬舎もあるため、エキゾチックアニマルから猫ちゃん、小型～大型犬まで対応することができます",
+    "大型犬用犬舎"
+   ],
+   "src": "https://sakura-shirai-ah.com/",
+   "checked": "2026-11-29"
+  },
+  "https://sueyoshiac.wixsite.com/sueyoshi-ac": {
+   "name": "末吉動物病院",
+   "q": [
+    "​大型犬も余裕を持って入れる広さです"
+   ],
+   "src": "https://sueyoshiac.wixsite.com/sueyoshi-ac/blank-20",
+   "checked": "2026-11-29"
+  },
+  "https://tsukuba-animal.com/": {
+   "name": "学園の森訪問診療アニマルクリニック",
+   "q": [
+    "大型犬や、多頭飼育で動物病院に連れて行くのが大変"
+   ],
+   "src": "https://tsukuba-animal.com/",
+   "checked": "2026-11-29"
+  },
+  "https://www.friends-ah.com/": {
+   "name": "フレンズ動物病院",
+   "q": [
+    "【大型犬用の入院室】"
+   ],
+   "src": "https://www.friends-ah.com/hospital.html",
+   "checked": "2026-11-29"
+  },
+  "https://www.goto-animal.jp/": {
+   "name": "後藤アニマルホスピタル",
+   "q": [
+    "大型犬にも対応"
+   ],
+   "src": "https://www.goto-animal.jp/aboutus/",
+   "checked": "2026-11-29"
+  },
+  "https://www.hachioji-amc.com/largedog.html": {
+   "name": "クラーク動物病院",
+   "q": [
+    "大型犬・超大型犬にも対応",
+    "トップページ > クラーク動物病院について > 大型犬・超大型犬にも対応",
+    "クラーク動物病院では、大型犬・超大型犬にも安全・安心に対応できるよう、院内設備と診療体制を整えています",
+    "大型犬用入院室"
+   ],
+   "src": "https://www.hachioji-amc.com/about/largedog/",
+   "checked": "2026-11-29"
+  },
+  "https://www.hakata-dcm.jp/sisetsu/nyuuin_dog/": {
+   "name": "博多犬猫医療センター",
+   "q": [
+    "超大型犬が入れるパドックもあります",
+    "下の段の仕切りを外すことで、大型犬も入室可能です",
+    "毎分２０Lの高流量設計のため炭酸ガスの蓄積を防ぎ、大型犬用ICUでも安心して使うことが可能です"
+   ],
+   "src": "https://www.hakata-dcm.jp/sisetsu/nyuuin_dog/",
+   "checked": "2026-11-29"
+  },
+  "https://www.hanayama-petclinic.com/": {
+   "name": "はなやまペットクリニック",
+   "q": [
+    "小型犬から大型犬まで犬種問わず診療しております"
+   ],
+   "src": "https://www.hanayama-petclinic.com/",
+   "checked": "2026-11-29"
+  },
+  "https://www.kushida-vet.jp/information": {
+   "name": "串田動物病院",
+   "q": [
+    "診察台は、大型犬用と小動物用があります"
+   ],
+   "src": "https://www.kushida-vet.jp/information",
+   "checked": "2026-11-29"
+  },
+  "https://www.mkt-ah.jp/": {
+   "name": "南柏たなか動物病院",
+   "q": [
+    "広めのお部屋なので大型犬でもゆったりと診察できます"
+   ],
+   "src": "https://www.mkt-ah.jp/%E7%97%85%E9%99%A2%E6%A1%88%E5%86%85.html",
+   "checked": "2026-11-29"
+  },
+  "https://www.nagahara-ah.com/facility/": {
+   "name": "永原動物病院",
+   "q": [
+    "大型犬も安心して来院いただけます",
+    "多頭飼育の方や大型犬もゆっくり待っていただける、広いスペースになっております"
+   ],
+   "src": "https://www.nagahara-ah.com/facility/",
+   "checked": "2026-11-29"
+  },
+  "https://www.otaniah.com/": {
+   "name": "オタニ動物病院",
+   "q": [
+    "神戸市長田区のオタニ動物病院｜大型犬の手術・犬猫の助産も対応",
+    "神戸市長田区のオタニ動物病院｜大型犬の手術も対応しています",
+    "大型犬の診察や手術もお気軽にご相談ください"
+   ],
+   "src": "https://www.otaniah.com/",
+   "checked": "2026-11-29"
+  },
+  "https://www.pokapoka-ah.com/": {
+   "name": "ぽかぽか動物病院",
+   "q": [
+    "診察台は大型犬も乗りやすい高さまで調節できるものになっています"
+   ],
+   "src": "https://www.pokapoka-ah.com/facility",
+   "checked": "2026-11-29"
+  },
+  "https://www.satovc.com/": {
+   "name": "佐藤獣医科",
+   "q": [
+    "大型犬も2頭入院可能です"
+   ],
+   "src": "https://www.satovc.com/",
+   "checked": "2026-11-29"
+  },
+  "https://www.setagaya-sakura-ah.com/": {
+   "name": "世田谷かける動物病院",
+   "q": [
+    "多様な犬種に対応しておりますので、小型犬から大型犬までお気軽にご相談ください"
+   ],
+   "src": "https://www.setagaya-sakura-ah.com/",
+   "checked": "2026-11-29"
+  },
+  "https://www.suzukivet.com/": {
+   "name": "すずき動物病院",
+   "q": [
+    "超大型犬でも対応可能な、余裕のある広さと高さがあります"
+   ],
+   "src": "https://www.suzukivet.com/",
+   "checked": "2026-11-29"
+  },
+  "https://www.tagaraah.com/": {
+   "name": "田柄動物病院",
+   "q": [
+    "大型犬でも乗り降りしやすいように床近くまで下がります"
+   ],
+   "src": "https://www.tagaraah.com/%E5%BD%93%E9%99%A2%E6%A1%88%E5%86%85/%E9%99%A2%E5%86%85%E3%82%AE%E3%83%A3%E3%83%A9%E3%83%AA%E3%83%BC/",
+   "checked": "2026-11-29"
+  },
+  "https://www.tojo-animalhospital.com/": {
+   "name": "東条動物病院",
+   "q": [
+    "大型犬も入院可能な入院室をご用意しています"
+   ],
+   "src": "https://www.tojo-animalhospital.com/",
+   "checked": "2026-11-29"
+  },
+  "https://yamanoue-ah.com/hospital-introduction/ope/": {
+   "name": "山之上動物病院",
+   "q": [
+    "大型犬も入院できる大型のケージが4部屋、中型ケージを00室配備されており、ICU装置よる集中治療もできる体制となっています"
+   ],
+   "src": "https://yamanoue-ah.com/hospital-introduction/ope/",
+   "checked": "2026-11-29"
+  },
+  "https://yokoi-ac.com/facility": {
+   "name": "よこい動物クリニック",
+   "q": [
+    "大型犬の診察と、超音波検査、撮影後のレントゲンの説明を行う部屋です",
+    "昇降式の診察台があり、大型犬でも容易に乗り降りできるようになっています",
+    "トイレ前室には大型犬まで利用できるリードフック、猫のキャリーケースを置く台もあり、中から施錠ができますので、どうぞ、前室まで一緒にお連れ下さい"
+   ],
+   "src": "https://yokoi-ac.com/facility",
+   "checked": "2026-11-29"
+  }
+ }
+}
