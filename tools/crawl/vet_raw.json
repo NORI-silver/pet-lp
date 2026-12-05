@@ -1,1366 +1,1154 @@
 {
- "_note": "w-hospital batch15 city lists",
- "search": [
+ "_note": "w-hospital batch16a city lists",
+ "search": [],
+ "fetch": [
   {
    "pref": "北海道",
-   "q": "小樽市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.otaru.lg.jp/docs/2020101100148/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "北海道",
-   "q": "室蘭市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.muroran.lg.jp/life/?content=234",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "北海道",
-   "q": "釧路市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.noboribetsu.lg.jp/article/2025031300026/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "北海道",
-   "q": "網走市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kushiro.lg.jp/kurashi/doubutsu/1004359/1004360.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "北海道",
-   "q": "江別市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.abashiri.hokkaido.jp/soshiki/10/6410.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "北海道",
-   "q": "名寄市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ebetsu.hokkaido.jp/soshiki/shiminseikatsu/132.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "北海道",
-   "q": "登別市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "http://www.city.nayoro.lg.jp/section/kankyou/vdh2d100000038vg.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "北海道",
-   "q": "恵庭市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.eniwa.hokkaido.jp/soshikikarasagasu/seikatsukankyoubu/datutannso/kankyoseisakushitsu_kankyoka/kankyo_pet/1/1237.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "北海道",
-   "q": "伊達市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.fukushima-date.lg.jp/soshiki/86/27354.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "北海道",
-   "q": "北広島市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.date.hokkaido.jp/hotnews/detail/00000716.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "北海道",
-   "q": "石狩市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kitahiroshima.hokkaido.jp/hotnews/detail/00136473.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "北海道",
-   "q": "北斗市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ishikari.hokkaido.jp/kurashi/dobutsu/1001845/1002434.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.city.hokuto.hokkaido.jp/docs/997.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "青森県",
-   "q": "十和田市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.towada.lg.jp/kurashi/seikatsu/animal_pet/to_all_dog_owners.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "青森県",
-   "q": "三沢市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.misawa.lg.jp/index.cfm/22,18865,71,478,html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "青森県",
-   "q": "むつ市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.mutsu.lg.jp/kurashi/kankyo/kankyo/pet_dog.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "岩手県",
-   "q": "花巻市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.hanamaki.iwate.jp/kurashi/kankyo/pet/1001142.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "岩手県",
-   "q": "北上市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kitakami.iwate.jp/life/soshikikarasagasu/kankyoseisakuka/kankyoukakari/3/5235.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "岩手県",
-   "q": "一関市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ichinoseki.iwate.jp/archive/contents-154746",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "岩手県",
-   "q": "奥州市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.oshu.iwate.jp/soshiki/5/1051/9/2/3187.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "岩手県",
-   "q": "滝沢市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.takizawa.iwate.jp/kurashi/kankyo/pet-animal/p20241206155426",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "宮城県",
-   "q": "石巻市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ishinomaki.lg.jp/cont/10301000/1077/20160225105930.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "宮城県",
-   "q": "気仙沼市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.natori.miyagi.jp/page/4751.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "宮城県",
-   "q": "名取市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tagajo.miyagi.jp/kankyo/kurashi/pet/kyokenbyo.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "宮城県",
-   "q": "多賀城市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.iwanuma.miyagi.jp/kurashi/pet/shuugou_chuusha.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "宮城県",
-   "q": "岩沼市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tome.miyagi.jp/kankyo/kurashi/sekatsukankyo/pet/kyokenbyo/syugotyusya.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "宮城県",
-   "q": "登米市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.kuriharacity.jp/w009/030/010/2024/379/text379/kurihara379_22.txt?329931",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "宮城県",
-   "q": "栗原市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "宮城県",
-   "q": "大崎市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.osaki.miyagi.jp/shisei/soshikikarasagasu/shiminkyodousuishimbu/kankyohozenka/1/2/1977.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "秋田県",
-   "q": "秋田市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.akita.lg.jp/kurashi/pet/1005361/1042759/1042760.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
+  },
+  {
+   "pref": "秋田県",
+   "url": "https://www.city.kitaakita.akita.jp/news/p20250428135913",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "山形県",
-   "q": "山形市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.yamagata-yamagata.lg.jp/kurashi/pet/1006549/1005134.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "山形県",
-   "q": "米沢市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.yonezawa.yamagata.jp/soshiki/3/seian/3/652.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "山形県",
-   "q": "鶴岡市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tsuruoka.lg.jp/kurashi/dobutsu/kenko0120260330.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "山形県",
-   "q": "酒田市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.sakata.lg.jp/kurashi/doubutsu/pet/inu-touroku-cyusya.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "山形県",
-   "q": "寒河江市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.sagae.yamagata.jp/kenko_fukushi/kenko/dog_pet.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "山形県",
-   "q": "東根市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.higashine.yamagata.jp/news/2208",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "福島県",
-   "q": "会津若松市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.aizuwakamatsu.fukushima.jp/docs/2008100900013/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "福島県",
-   "q": "須賀川市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.sukagawa.fukushima.jp/kurashi/pet/kainushi/1002395.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "福島県",
-   "q": "喜多方市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kitakata.fukushima.jp/soshiki/kankyo/472.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "古河市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ibaraki-koga.lg.jp/soshiki/kankyo/2/1675.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "石岡市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ishioka.lg.jp/kurashi_tetsuzuki/pet/pet/page002977.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "結城市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.yuki.lg.jp/kurashi-tetsuzuki/kankyou-koutsuu/pet/page000632.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "龍ケ崎市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ryugasaki.ibaraki.jp/kurashi/kankyo/pet/2013081502569.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "常総市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.joso.lg.jp/kurashi_gyousei/kurashi/gomi_kankyou/pet/rabies_r5.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "常陸太田市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.hitachiota.ibaraki.jp/kurashi/gomi-kankyo/pet-animal/page009415.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "笠間市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kasama.lg.jp/page/page000339.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "取手市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.toride.ibaraki.jp/kankyo/kurashi/kankyo/pet/kyoukennbyouyobou.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "牛久市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ushiku.lg.jp/kurashi-tetsuduki/tetsuduki-madoguti/pet-gairaiseibutsu/dog-cat/kyokenbyo-yobochusha/page007487.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "ひたちなか市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.hitachinaka.lg.jp/kurashi/pet/1007334/1005654/1005655.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "鹿嶋市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://city.kashima.ibaraki.jp/soshiki/30/2366.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "守谷市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.moriya.ibaraki.jp/kurashi_tetsuzuki/pet_doubutsu/1002110/1002115.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "常陸大宮市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.hitachiomiya.lg.jp/kurashi_gyousei/kurashi/pet_shokubutsu/pet/page000175.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "那珂市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.naka.lg.jp/kurashi-tetsuduki/pet/page007459.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "筑西市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.chikusei.lg.jp/kurashi-tetsuzuki/doubutsu/page003536.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "神栖市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kamisu.ibaraki.jp/living/pet/1001499/1001505.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "茨城県",
-   "q": "小美玉市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.omitama.lg.jp/0112/info-0000001107-0.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "栃木県",
-   "q": "足利市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ashikaga.tochigi.jp/living/000018/000129/000574/p004149.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "栃木県",
-   "q": "栃木市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tochigi.lg.jp/life/1/13/64/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "栃木県",
-   "q": "佐野市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.sano.lg.jp/soshikiichiran/nourin/kankyoseisakuka/gyomuannai/3/3883.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "栃木県",
-   "q": "鹿沼市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kanuma.tochigi.jp/0127/info-0000005785-0.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "栃木県",
-   "q": "小山市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.oyama.tochigi.jp/kurashi/gomi-seikatsu/pet/page001068.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "栃木県",
-   "q": "大田原市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ohtawara.tochigi.jp/docs/2013082775603/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "栃木県",
-   "q": "那須塩原市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.nasushiobara.tochigi.jp/soshikikarasagasu/np/1/2104.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "群馬県",
-   "q": "桐生市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kiryu.lg.jp/kurashi/kankyo/pet/1001130.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "群馬県",
-   "q": "太田市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://city.pier.news/article/56619",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "群馬県",
-   "q": "館林市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ota.gunma.jp/page/1460.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "群馬県",
-   "q": "渋川市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tatebayashi.gunma.jp/s025/kurashi/110/050/20200108110000.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "群馬県",
-   "q": "藤岡市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.shibukawa.lg.jp/kurashi/000066/000068/p001472.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "群馬県",
-   "q": "富岡市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.fujioka.gunma.jp/soshiki/sinrinkankyobu/kankyo/4/1461.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "群馬県",
-   "q": "安中市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.annaka.lg.jp/page/1681.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "行田市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.gyoda.lg.jp/soshiki/kenkouhukushibu/kenko/gyomu/pet_animal/dog/3391.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "秩父市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.chichibu.lg.jp/2104.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "所沢市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://city.chichibu.lg.jp/1808.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "飯能市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tokorozawa.saitama.jp/kurashi/pet/syugou.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "加須市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.hanno.lg.jp/soshikikarasagasu/kankyokeizaibu/kankyomidorimizuka/1002.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "東松山市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kazo.lg.jp/soshiki/kakyou_seisaku/pet/5246.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "春日部市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.higashimatsuyama.lg.jp/soshiki/13/1709.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "狭山市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kasukabe.lg.jp/soshikikarasagasu/recyclesuishinka/gyomuannai/6/2/3821.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "羽生市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.sayama.saitama.jp/kurashi/ecopet/pets/syuugoutyuusya.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "鴻巣市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.hanyu.lg.jp/docs/2014040101304/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "深谷市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kounosu.saitama.jp/page/1253.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "上尾市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.fukaya.saitama.jp/soshiki/kankyosuido/kankyoeisei/tanto/petto/1391342148418.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "戸田市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ageo.lg.jp/page/39-tikukenntouroku.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "入間市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.toda.saitama.jp/koho-toda/260301/osirase09.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "朝霞市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.iruma.saitama.jp/soshiki/sekatsukankyoka/pet_animal/pet/431.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "志木市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.asaka.lg.jp/soshiki/14/kyoukenbyou.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "桶川市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.shiki.lg.jp/soshiki/16/1177.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "八潮市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.okegawa.lg.jp/soshiki/shiminseikatsu/kanri/gomi/pet/1672.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "三郷市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.yashio.lg.jp/kurashi/gomi_kankyo/pet/r7tyuusya.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "蓮田市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.misato.lg.jp/material/files/group/24/otozure2025.pdf",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "坂戸市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.hasuda.saitama.jp/kankyo/kurashi/dobutsu/pet/inunotouroku.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "鶴ヶ島市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.sakado.lg.jp/soshiki/20/228.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "ふじみ野市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tsurugashima.lg.jp/kurashi-tetsuduki/eisei-pet/pet/page002219.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "埼玉県",
-   "q": "白岡市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.fujimino.saitama.jp/soshikiichiran/kankyoka/kankyokakari/pet/1518.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
+  },
+  {
+   "pref": "埼玉県",
+   "url": "https://www.city.shiraoka.lg.jp/soshiki/seikatsukeizaibu/kankyoka/2_2/9523.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "千葉県",
-   "q": "茂原市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.mobara.chiba.jp/0000000539.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "千葉県",
-   "q": "流山市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.nagareyama.chiba.jp/life/1002584/1002623/1002633.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "千葉県",
-   "q": "八千代市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.yachiyo.lg.jp/soshiki/22/21886.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "千葉県",
-   "q": "君津市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kimitsu.lg.jp/soshiki/15/811.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "千葉県",
-   "q": "四街道市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.yotsukaido.chiba.jp/kurashi/kankyo/pet/inutouroku-clinic.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "千葉県",
-   "q": "八街市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.yachimata.lg.jp/soshiki/21/13922.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "千葉県",
-   "q": "印西市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.inzai.lg.jp/0000001117.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "千葉県",
-   "q": "白井市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.shiroi.chiba.jp/soshiki/shimin/k01/kan04/kan05/kan06/9032.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "千葉県",
-   "q": "香取市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.katori.lg.jp/living/kankyoeisei/Inu-Neko/inu_neko.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "立川市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tachikawa.lg.jp/kurashi/seikatsu/1001667/1002457/1002469.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "武蔵野市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.musashino.lg.jp/kurashi_tetsuzuki/pet/1005116.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "三鷹市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.mitaka.lg.jp/c_faq/062/062428.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "青梅市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ome.tokyo.jp/soshiki/22/135.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "府中市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.fuchu.tokyo.jp/kurashi/tetuduki/pet/kyoukennbyouyoboutyuusya.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "昭島市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.akishima.lg.jp/kurashi/seikatsu/1002559/1002565.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "調布市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.chofu.lg.jp/070010/p050137.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "小金井市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kodaira.tokyo.jp/kurashi/082/082793.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "小平市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.hino.lg.jp/kurashi/sumai/pet/1007572.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "日野市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kokubunji.tokyo.jp/kurashi/online/download/seikatsu/1004578.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "国分寺市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kunitachi.tokyo.jp/soshiki/Dept03/Div07/Sec02/gyomu/0131/0132/1461065889932.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "国立市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.fussa.tokyo.jp/life/residence/pet/1002909.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "福生市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tama.lg.jp/kurashi/kankyo/pet/1002361.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "多摩市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.inagi.tokyo.jp/kurashi/pet/1005220/1005225.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "東京都",
-   "q": "稲城市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "東京都",
-   "q": "あきる野市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.akiruno.tokyo.jp/soshiki/5-6-0-0-0_10.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "神奈川県",
-   "q": "逗子市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.zushi.kanagawa.jp/kurashi/sumai/1002282/1013681.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "神奈川県",
-   "q": "三浦市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.miura.kanagawa.jp/soshiki/kankyoka/kaiinudoubutu/87.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "神奈川県",
-   "q": "大和市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.yamato.lg.jp/gyosei/soshik/15/ikimono/pet/6302.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "神奈川県",
-   "q": "伊勢原市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.isehara.kanagawa.jp/docs/2014062600113/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "神奈川県",
-   "q": "海老名市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ebina.kanagawa.jp/guide/kurashi/pet/1003420.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "神奈川県",
-   "q": "座間市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.zama.kanagawa.jp/kurashi/doubutsu/pet/1002513.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "神奈川県",
-   "q": "綾瀬市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ayase.kanagawa.jp/soshiki/iryokenkoka/pet_dobutsu/1/550.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "新潟県",
-   "q": "三条市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.sanjo.niigata.jp/soshiki/shimimbu/kankyoka/kankyoeisei/petto/inu/2576.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "新潟県",
-   "q": "柏崎市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kashiwazaki.lg.jp/soshikiichiran/shiminseikatsubu/shiminka/3/faq/13/2858.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "新潟県",
-   "q": "新発田市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.shibata.lg.jp/kurashi/gomi/pet/1020427.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "新潟県",
-   "q": "十日町市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tokamachi.lg.jp/soshiki/kankyoenergybu/kankyoeiseika/2/gyomu/9008.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "新潟県",
-   "q": "村上市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.murakami.lg.jp/life/sub/8/15/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "新潟県",
-   "q": "燕市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tsubame.niigata.jp/soshiki/shimin_seikatsu/3/2/1391.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "新潟県",
-   "q": "妙高市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.myoko.niigata.jp/docs/2458.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "新潟県",
-   "q": "上越市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.joetsu.niigata.jp/soshiki/kankyo/pet.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "新潟県",
-   "q": "阿賀野市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.agano.niigata.jp/soshiki/shiminseikatsuka/gomi_kankyo_pets/2/2775.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "新潟県",
-   "q": "佐渡市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.sado.niigata.jp/soshiki/2013/68025.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "新潟県",
-   "q": "魚沼市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.uonuma.lg.jp/site/shinsei-navi/2013.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "富山県",
-   "q": "高岡市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.takaoka.toyama.jp/soshiki/shiminseikatsuka/2/2/1/3922.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "富山県",
-   "q": "砺波市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tonami.lg.jp/info/37094p/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "富山県",
-   "q": "射水市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.imizu.toyama.jp/event-topics/svTopiDtl.aspx?servno=4837",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "石川県",
-   "q": "七尾市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.nanao.lg.jp/kankyo/kurashi/recycling/kankyo/inu.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "石川県",
-   "q": "加賀市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kaga.ishikawa.jp/soshiki/siminseikatu/kankyo/2_1/9266.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "石川県",
-   "q": "羽咋市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.hakui.lg.jp/soshiki/soumubu/hisyo/7/2/740.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "石川県",
-   "q": "かほく市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kahoku.lg.jp/001/105/d000192.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "石川県",
-   "q": "白山市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.hakusan.lg.jp/seikatsu/kankyo/1001753/1001756.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "石川県",
-   "q": "野々市市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.nonoichi.lg.jp/soshiki/6/59181.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "福井県",
-   "q": "敦賀市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tsuruga.lg.jp/page/1257.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "福井県",
-   "q": "小浜市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www1.city.obama.fukui.jp/kurashi/eisei-kankyo/petto/todokede.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "福井県",
-   "q": "鯖江市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.echizen.lg.jp/office/kankyounourin/051/inu.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "福井県",
-   "q": "越前市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福井県",
-   "q": "坂井市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "山梨県",
-   "q": "南アルプス市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.fukui-sakai.lg.jp/kankyou/kurashi/pet/kyokenbyo.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "山梨県",
-   "q": "北杜市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.minami-alps.yamanashi.jp/docs/1541.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "山梨県",
-   "q": "甲斐市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.hokuto.yamanashi.jp/docs/1432.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "山梨県",
-   "q": "笛吹市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.kai.yamanashi.jp/page/4042.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "山梨県",
-   "q": "上野原市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.uenohara.yamanashi.jp/page/107260.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "山梨県",
-   "q": "中央市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.chuo.yamanashi.jp/soshiki/siminnkannkyouka/kankyoutantou/pet_doubutsu/326.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "長野県",
-   "q": "上田市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.ueda.nagano.jp/soshiki/seikan/59161.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "長野県",
-   "q": "諏訪市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.suwa.lg.jp/soshiki/10/2069.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "長野県",
-   "q": "伊那市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.inacity.jp/kurashi/pet/pet_news/kyokenbyoyobo.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "長野県",
-   "q": "中野市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "長野県",
-   "q": "茅野市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "長野県",
-   "q": "安曇野市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.chino.lg.jp/soshiki/kankyo/251.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "岐阜県",
-   "q": "高山市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.takayama.lg.jp/kurashi/1000022/1000125/1009348.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "岐阜県",
-   "q": "多治見市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.tajimi.lg.jp/kurashi_tetsuduzuki/sumai_seikatsu_dobutsu/1005528/1005529.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "岐阜県",
-   "q": "関市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.seki.lg.jp/0000015650.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "岐阜県",
-   "q": "中津川市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "岐阜県",
-   "q": "羽島市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "岐阜県",
-   "q": "美濃加茂市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "岐阜県",
-   "q": "土岐市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "岐阜県",
-   "q": "可児市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "岐阜県",
-   "q": "瑞穂市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "静岡県",
-   "q": "沼津市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "静岡県",
-   "q": "熱海市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "静岡県",
-   "q": "三島市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "静岡県",
-   "q": "伊東市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "静岡県",
-   "q": "島田市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "静岡県",
-   "q": "磐田市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "静岡県",
-   "q": "焼津市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "静岡県",
-   "q": "掛川市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "静岡県",
-   "q": "藤枝市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "静岡県",
-   "q": "御殿場市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "静岡県",
-   "q": "伊豆の国市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://www.city.nakatsugawa.lg.jp/soshikikarasagasu/kenkoka/1/1/831.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|\\.csv|ichiran|list|byoin|byouin|hospital|一覧|病院|委託|名簿)",
+   "max": 2
   },
   {
    "pref": "愛知県",
-   "q": "津島市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "刈谷市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "西尾市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "蒲郡市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "犬山市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "常滑市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "江南市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "東海市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "大府市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "知多市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "知立市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "尾張旭市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "豊明市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "田原市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "清須市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "弥富市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "みよし市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "あま市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "長久手市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "三重県",
-   "q": "伊勢市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "三重県",
-   "q": "桑名市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "三重県",
-   "q": "名張市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "三重県",
-   "q": "伊賀市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "滋賀県",
-   "q": "長浜市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "滋賀県",
-   "q": "栗東市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "滋賀県",
-   "q": "甲賀市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "滋賀県",
-   "q": "野洲市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "滋賀県",
-   "q": "高島市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "京都府",
-   "q": "福知山市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "京都府",
-   "q": "舞鶴市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "京都府",
-   "q": "亀岡市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "京都府",
-   "q": "城陽市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "京都府",
-   "q": "向日市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "京都府",
-   "q": "長岡京市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "京都府",
-   "q": "八幡市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "京都府",
-   "q": "京田辺市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "京都府",
-   "q": "木津川市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "岸和田市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "池田市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "泉大津市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "高槻市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "貝塚市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "守口市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "茨木市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "泉佐野市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "富田林市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "河内長野市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "松原市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "大東市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "柏原市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "羽曳野市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "門真市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "摂津市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "高石市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "泉南市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "四條畷市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "交野市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "大阪狭山市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大阪府",
-   "q": "阪南市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "洲本市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "芦屋市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "豊岡市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "赤穂市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "西脇市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "高砂市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "丹波篠山市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "丹波市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "南あわじ市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "淡路市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "加東市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "たつの市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "奈良県",
-   "q": "大和高田市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "奈良県",
-   "q": "大和郡山市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "奈良県",
-   "q": "天理市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "奈良県",
-   "q": "橿原市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "奈良県",
-   "q": "桜井市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "奈良県",
-   "q": "香芝市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "奈良県",
-   "q": "葛城市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "和歌山県",
-   "q": "海南市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "和歌山県",
-   "q": "橋本市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "和歌山県",
-   "q": "田辺市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "和歌山県",
-   "q": "紀の川市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "和歌山県",
-   "q": "岩出市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "鳥取県",
-   "q": "米子市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "鳥取県",
-   "q": "倉吉市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "鳥取県",
-   "q": "境港市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "島根県",
-   "q": "松江市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "島根県",
-   "q": "浜田市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "島根県",
-   "q": "出雲市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "岡山県",
-   "q": "総社市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "岡山県",
-   "q": "瀬戸内市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "岡山県",
-   "q": "赤磐市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "広島県",
-   "q": "三原市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "広島県",
-   "q": "尾道市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "山口県",
-   "q": "萩市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "山口県",
-   "q": "防府市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "山口県",
-   "q": "下松市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "山口県",
-   "q": "光市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "山口県",
-   "q": "長門市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "山口県",
-   "q": "周南市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "徳島県",
-   "q": "鳴門市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "徳島県",
-   "q": "小松島市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "徳島県",
-   "q": "阿南市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "香川県",
-   "q": "高松市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛媛県",
-   "q": "宇和島市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛媛県",
-   "q": "八幡浜市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛媛県",
-   "q": "新居浜市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛媛県",
-   "q": "西条市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛媛県",
-   "q": "大洲市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛媛県",
-   "q": "四国中央市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "愛媛県",
-   "q": "東温市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "高知県",
-   "q": "安芸市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "高知県",
-   "q": "南国市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "高知県",
-   "q": "四万十市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "大牟田市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "飯塚市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "田川市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "筑後市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "行橋市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "中間市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "筑紫野市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "春日市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "大野城市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "宗像市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "太宰府市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "古賀市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "福津市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "糸島市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "福岡県",
-   "q": "那珂川市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "佐賀県",
-   "q": "唐津市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "佐賀県",
-   "q": "鳥栖市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "佐賀県",
-   "q": "伊万里市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "長崎県",
-   "q": "島原市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "長崎県",
-   "q": "諫早市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "長崎県",
-   "q": "大村市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "長崎県",
-   "q": "五島市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "熊本県",
-   "q": "八代市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "熊本県",
-   "q": "荒尾市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "熊本県",
-   "q": "山鹿市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "熊本県",
-   "q": "菊池市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "熊本県",
-   "q": "宇城市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "熊本県",
-   "q": "阿蘇市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "熊本県",
-   "q": "天草市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "熊本県",
-   "q": "合志市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大分県",
-   "q": "別府市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大分県",
-   "q": "中津市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大分県",
-   "q": "日田市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "大分県",
-   "q": "宇佐市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "宮崎県",
-   "q": "延岡市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "宮崎県",
-   "q": "小林市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "宮崎県",
-   "q": "日向市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "沖縄県",
-   "q": "宜野湾市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "沖縄県",
-   "q": "石垣市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "沖縄県",
-   "q": "浦添市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "沖縄県",
-   "q": "名護市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "沖縄県",
-   "q": "沖縄市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "沖縄県",
-   "q": "豊見城市 狂犬病予防注射 実施 動物病院 一覧"
-  },
-  {
-   "pref": "沖縄県",
-   "q": "うるま市 狂犬病予防注射 実施 動物病院 一覧"
+   "url": "https://aichi-vet.or.jp/clinic/okazakiminami-ah.html",
+   "noscript": false,
+   "follow": "x",
+   "max": 0
   }
- ],
- "fetch": []
+ ]
 }
