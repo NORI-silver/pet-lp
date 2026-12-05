@@ -152,3 +152,4 @@
 - 2026-12-04 [B] ガイド記事5本を新しく（猫が吐く・犬の血尿・犬の咳・猫の脱走を防ぐ・犬の熱中症。日本臨床獣医学フォーラム・獣医師会・Merck Veterinary Manual・環境省・自治体のページから。tools/guides_topics4.py）w-guide
 - 2026-12-05 [B] ガイド記事5本を新しく（犬が玉ねぎ・ねぎを食べたら、犬がぶどう・レーズンを食べたら、犬のフィラリア予防、犬・猫のマダニ対策とSFTS、避妊・去勢手術の助成金。MSD Veterinary Manual・コーネル大学・厚生労働省・自治体のページから。tools/guides_topics5.py）w-guide
 - 2026-12-05 [B] ガイド記事5本を新しく（猫のワクチン、犬の混合ワクチン、犬がキシリトールを食べたら、犬の便秘、猫がごはんを食べない（脂肪肝）。WSAVAのガイドライン（日本語版）・MSD Veterinary Manual・コーネル大学・イリノイ大学から。tools/guides_topics6.py）w-guide
+- 2026-12-05 [B] ガイド記事5本を新しく（猫とユリ、犬の歯みがきと歯周病、犬の肥満とダイエット、犬の耳のかゆみ・外耳炎、犬が体をかゆがる。FDA・MSD Veterinary Manual・コーネル大学・WSAVAから。tools/guides_topics7.py）w-guide
