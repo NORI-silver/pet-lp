@@ -30,6 +30,16 @@ def _page_ok(v, n):
     return len(v) >= n and (_w(v) >= 500 or len(v) >= (26 if n == CITY_MIN else 35))
 
 
+# [B] 2026-12-05：名前と住所だけの病院が多く、そのページだけの字数が thin_gate の基準に届かない市（tools/vetclinic_fold.json）は
+# ページを作らず、県のページの中に載せる。前にあったURLは県のページへ移す案内だけにする（gen_joto の市のページと同じ）。
+_FOLD_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vetclinic_fold.json")
+FOLD = {tuple(x) for x in (json.load(open(_FOLD_F, encoding="utf-8")).get("cities", []) if os.path.exists(_FOLD_F) else [])}
+
+
+def _city_ok(pf, ct, v):
+    return _page_ok(v, CITY_MIN) and bool(cslug(pf, ct)) and (pf, ct) not in FOLD
+
+
 def by_pref():
     out = {}
     for c in VC["clinics"]:
@@ -274,7 +284,7 @@ def pages(ctx):
         ps = PS[pf]
         cities = {}
         for c in cs: cities.setdefault(c["city"], []).append(c)
-        big = {ct: v for ct, v in cities.items() if _page_ok(v, CITY_MIN) and cslug(pf, ct)}
+        big = {ct: v for ct, v in cities.items() if _city_ok(pf, ct, v)}
         # 市区町村のページ
         for ct, v in big.items():
             v = _sort(v)
@@ -352,7 +362,7 @@ def urls(SITE):
         if not _page_ok(cs, PREF_MIN): continue
         cities = {}
         for c in cs: cities.setdefault(c["city"], []).append(c)
-        out += [f"{SITE}/hospital/{PS[pf]}/{cslug(pf, ct)}/" for ct, v in cities.items() if _page_ok(v, CITY_MIN) and cslug(pf, ct)]
+        out += [f"{SITE}/hospital/{PS[pf]}/{cslug(pf, ct)}/" for ct, v in cities.items() if _city_ok(pf, ct, v)]
         out.append(f"{SITE}/hospital/{PS[pf]}/")
     return out
 
@@ -362,3 +372,13 @@ def write_all(ROOT, ctx):
         p = os.path.join(ROOT, rel)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, "w", encoding="utf-8").write(html)
+    PS = _pslug()
+    for pf, ct in sorted(FOLD):
+        sl = cslug(pf, ct)
+        f = os.path.join(ROOT, "hospital", PS.get(pf, ""), sl or "", "index.html")
+        if not sl or not os.path.exists(f): continue
+        to = f"/hospital/{PS[pf]}/"
+        open(f, "w", encoding="utf-8").write(
+            f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">'
+            f'<link rel="canonical" href="{ctx["SITE"]}{to}"><meta http-equiv="refresh" content="0; url={to}">'
+            f'<title>{pf}の動物病院</title></head><body><p><a href="{to}">{pf}の動物病院</a>に移しました（{ct}の動物病院も載っています）。</p></body></html>\n')
