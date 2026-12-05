@@ -1,0 +1,266 @@
+diff --git a/tools/cardphoto.py b/tools/cardphoto.py
+index b986fd1..c77f72b 100644
+--- a/tools/cardphoto.py
++++ b/tools/cardphoto.py
+@@ -41,6 +41,19 @@ CSS = ('<style id="cp-css">'
+        '</style>')
+ 
+ 
++_KINDS = None
++def kind_label(path):
++    """写真1枚の種類の言葉（外観・室内…）。tools/photo_kinds.json にあるものだけ。なければ空（Nori 2026-12-06：外観・室内・居室などを見て選びたい）。"""
++    global _KINDS
++    if _KINDS is None:
++        try:
++            d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo_kinds.json"), encoding="utf-8"))
++            _KINDS = ({k: d["kinds"][v] for k, v in d["photos"].items()})
++        except Exception:
++            _KINDS = {}
++    return _KINDS.get(path, "")
++
++
+ def norm(u):
+     u = html.unescape(u or "").split("#")[0]
+     u = re.sub(r"[?&]utm_[^&]*", "", u)
+@@ -69,7 +82,7 @@ def strip(x, name, gph="", compact=False):
+     ps = x["photos"][:5]
+     alt = html.escape(re.sub(r"<[^>]+>", "", name))
+     rs = x.get("ratio") or []
+-    imgs = "".join(f'<i class="cs-ph-i"><img class="b" src="{html.escape(p)}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="{html.escape(p)}" alt="{alt}の写真{i + 1}" loading="lazy" decoding="async"></i>' for i, p in enumerate(ps))
++    imgs = "".join(f'<i class="cs-ph-i"><img class="b" src="{html.escape(p)}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="{html.escape(p)}" alt="{alt}の写真{i + 1}{"（" + kind_label(p) + "）" if kind_label(p) else ""}" loading="lazy" decoding="async"></i>' for i, p in enumerate(ps))
+     n = f'<span class="cs-ph-n" aria-hidden="true">📷 {len(ps)}</span>' if len(ps) > 1 else ""
+     cr = ""
+     if x.get("by") != "owner" and x.get("credit"):  # サイトの決まり（CC BY など）や事業者の許可の条件で出どころの表示が要る
+@@ -78,7 +91,7 @@ def strip(x, name, gph="", compact=False):
+     # 全国ページ（SEO 検査の上限 60KB gzip）だけ、1枚目の写真は書いておき（JS がなくても・読み込み中も空にならない）、2枚目以降・ぼかしの背景・枚数の札は ga.js が足す
+     # （_1 〜 _N の並びの写真に限る。枚数・ドット・矢印・全体表示・出どころの表示は同じ）。県のページは今まで通り全部書く。
+     if compact and ps[0].endswith("_1.webp") and all(p == ps[0][:-6] + "%d.webp" % (i + 1) for i, p in enumerate(ps)):
+-        return (f'<div class="cs-ph"{g} data-n="{len(ps)}"><div class="cs-ph-s"><i class="cs-ph-i"><img src="{html.escape(ps[0])}" alt="{alt}の写真1" loading="lazy" decoding="async"></i></div>{cr}</div>')
++        return (f'<div class="cs-ph"{g} data-n="{len(ps)}"><div class="cs-ph-s"><i class="cs-ph-i"><img src="{html.escape(ps[0])}" alt="{alt}の写真1{"（" + kind_label(ps[0]) + "）" if kind_label(ps[0]) else ""}" loading="lazy" decoding="async"></i></div>{cr}</div>')
+     return f'<div class="cs-ph"{g}><div class="cs-ph-s">{imgs}</div>{n}{cr}</div>'
+ 
+ 
+diff --git a/tools/cardpolicy.py b/tools/cardpolicy.py
+index 47f9976..d31f25d 100644
+--- a/tools/cardpolicy.py
++++ b/tools/cardpolicy.py
+@@ -477,7 +477,9 @@ def card(blk, h, cat, more=None, compact=False):
+     top = f'<div class="pc-top"><a class="pc-n" href="{E(url)}" target="_blank" rel="noopener"><b>{E(name)}</b></a>' + (f'<span class="pc-cl">{E(cl)}中</span>' if cl else "") + f'{loc}</div>'
+     li = []
+     for icn, lab, val, f in fl:
+-        if not val: continue  # 公式サイトに書いていない項目は出さない（「未確認」「不明」と出さない。Nori 2026-11-29）
++        if not val:  # 公式サイトに書いていない項目：「未確認」「不明」とは出さない（Nori 2026-11-29）。料金と受け入れだけは、行を消さず中立の「事業者に問い合わせ」を出す（Nori 2026-12-06「1」：料金の行がないと壊れて見える）
++            if lab in ("料金", "受け入れ") and icn in ("yen", "paw"): li.append(f'<li class="{icn}"><b>{lab}</b><span>事業者に問い合わせ</span></li>')
++            continue
+         v = E(val)
+         li.append(f'<li class="{icn}"><b>{lab}</b><span>{v}</span></li>')  # 項目の絵はCSS（::before）。1枚ずつSVGを置かない（重いページの容量のため。ラベルの文字が意味を持つ）
+     shown = " ".join(v for _, _, v, _ in fl)
+diff --git a/tools/photo_kind_gap.py b/tools/photo_kind_gap.py
+new file mode 100644
+index 0000000..446f450
+--- /dev/null
++++ b/tools/photo_kind_gap.py
+@@ -0,0 +1,19 @@
++#!/usr/bin/env python3
++# [C] 写真の種類（tools/photo_kinds.json）から、カードごとに「外観・居室・屋外・室内」がそろっているかを数える。読むだけ。
++# 使い方: python3 tools/photo_kind_gap.py [カテゴリ名 例: rojin]
++import json, os, re, sys, collections
++here = os.path.dirname(os.path.abspath(__file__))
++d = json.load(open(os.path.join(here, "photo_kinds.json"), encoding="utf-8"))
++per = collections.defaultdict(list)
++for path, k in d["photos"].items():
++    m = re.match(r"(/img/fac/[^/]+/)(.+?)_\d+\.webp$", path)
++    if m and (len(sys.argv) < 2 or m.group(1).endswith("/" + sys.argv[1] + "/")): per[m.group(2)].append(k)
++need = {"E": "外観", "S": "居室", "P": "屋外", "I": "室内"}
++miss = collections.Counter(); full = 0
++for fid, ks in per.items():
++    ms = [v for k, v in need.items() if k not in ks]
++    full += not ms
++    for m_ in ms: miss[m_] += 1
++print(f"施設 {len(per)} 件のうち、外観・居室・屋外・室内がそろう {full} 件")
++print("欠けている種類（施設数）:", dict(miss))
++print("1〜2枚だけの施設:", sum(1 for ks in per.values() if len(ks) <= 2), "件")
+diff --git a/tools/photo_kinds.json b/tools/photo_kinds.json
+new file mode 100644
+index 0000000..cfc0644
+--- /dev/null
++++ b/tools/photo_kinds.json
+@@ -0,0 +1,177 @@
++{
++"_説明": "写真1枚ごとの種類。E=外観 R=受付 I=室内 S=居室・預かり部屋 P=屋外・運動場 T=スタッフ A=動物のみ。tools/cardphoto.py が写真のalt（外観の写真…）に使い、tools/photo_kind_gap.py が「外観・居室・屋外がそろっているか」を数える。ラベルは目視（2026-12-06、老犬ホーム163枚）。",
++"kinds": {
++"E": "外観",
++"R": "受付",
++"I": "室内",
++"S": "居室・預かり部屋",
++"P": "屋外・運動場",
++"A": "動物",
++"T": "スタッフ"
++},
++"photos": {
++"/img/fac/rojin/R004_1.webp": "P",
++"/img/fac/rojin/R005_1.webp": "I",
++"/img/fac/rojin/R005_2.webp": "I",
++"/img/fac/rojin/R005_3.webp": "E",
++"/img/fac/rojin/R005_4.webp": "I",
++"/img/fac/rojin/R006_1.webp": "S",
++"/img/fac/rojin/R006_5.webp": "S",
++"/img/fac/rojin/R007_1.webp": "E",
++"/img/fac/rojin/R007_2.webp": "S",
++"/img/fac/rojin/R007_3.webp": "S",
++"/img/fac/rojin/R009_1.webp": "A",
++"/img/fac/rojin/R010_1.webp": "R",
++"/img/fac/rojin/R011_1.webp": "R",
++"/img/fac/rojin/R012_1.webp": "T",
++"/img/fac/rojin/R013_10.webp": "P",
++"/img/fac/rojin/R013_11.webp": "P",
++"/img/fac/rojin/R013_4.webp": "P",
++"/img/fac/rojin/R013_5.webp": "S",
++"/img/fac/rojin/R013_6.webp": "P",
++"/img/fac/rojin/R013_7.webp": "P",
++"/img/fac/rojin/R013_8.webp": "P",
++"/img/fac/rojin/R013_9.webp": "P",
++"/img/fac/rojin/R014_2.webp": "E",
++"/img/fac/rojin/R015_11.webp": "E",
++"/img/fac/rojin/R015_12.webp": "E",
++"/img/fac/rojin/R015_13.webp": "E",
++"/img/fac/rojin/R015_14.webp": "I",
++"/img/fac/rojin/R015_15.webp": "I",
++"/img/fac/rojin/R015_16.webp": "E",
++"/img/fac/rojin/R016_3.webp": "P",
++"/img/fac/rojin/R016_8.webp": "I",
++"/img/fac/rojin/R016_9.webp": "P",
++"/img/fac/rojin/R017_1.webp": "R",
++"/img/fac/rojin/R017_3.webp": "I",
++"/img/fac/rojin/R017_4.webp": "I",
++"/img/fac/rojin/R017_5.webp": "E",
++"/img/fac/rojin/R019_1.webp": "S",
++"/img/fac/rojin/R019_2.webp": "I",
++"/img/fac/rojin/R019_3.webp": "S",
++"/img/fac/rojin/R021_1.webp": "E",
++"/img/fac/rojin/R021_2.webp": "S",
++"/img/fac/rojin/R021_3.webp": "S",
++"/img/fac/rojin/R021_4.webp": "S",
++"/img/fac/rojin/R022_5.webp": "I",
++"/img/fac/rojin/R024_1.webp": "S",
++"/img/fac/rojin/R024_2.webp": "S",
++"/img/fac/rojin/R025_10.webp": "S",
++"/img/fac/rojin/R025_11.webp": "S",
++"/img/fac/rojin/R025_12.webp": "R",
++"/img/fac/rojin/R025_13.webp": "I",
++"/img/fac/rojin/R025_14.webp": "I",
++"/img/fac/rojin/R025_15.webp": "S",
++"/img/fac/rojin/R025_16.webp": "I",
++"/img/fac/rojin/R025_5.webp": "E",
++"/img/fac/rojin/R026_10.webp": "I",
++"/img/fac/rojin/R026_3.webp": "E",
++"/img/fac/rojin/R026_4.webp": "S",
++"/img/fac/rojin/R026_5.webp": "P",
++"/img/fac/rojin/R026_6.webp": "P",
++"/img/fac/rojin/R026_7.webp": "S",
++"/img/fac/rojin/R026_8.webp": "S",
++"/img/fac/rojin/R026_9.webp": "I",
++"/img/fac/rojin/R028_1.webp": "E",
++"/img/fac/rojin/R028_3.webp": "R",
++"/img/fac/rojin/R030_5.webp": "S",
++"/img/fac/rojin/R030_7.webp": "E",
++"/img/fac/rojin/R030_8.webp": "I",
++"/img/fac/rojin/R032_7.webp": "S",
++"/img/fac/rojin/R033_13.webp": "E",
++"/img/fac/rojin/R033_14.webp": "I",
++"/img/fac/rojin/R033_15.webp": "S",
++"/img/fac/rojin/R033_16.webp": "I",
++"/img/fac/rojin/R033_17.webp": "I",
++"/img/fac/rojin/R033_18.webp": "P",
++"/img/fac/rojin/R035_10.webp": "S",
++"/img/fac/rojin/R036_11.webp": "E",
++"/img/fac/rojin/R040_5.webp": "S",
++"/img/fac/rojin/R042_1.webp": "S",
++"/img/fac/rojin/R042_3.webp": "S",
++"/img/fac/rojin/R042_4.webp": "S",
++"/img/fac/rojin/R045_1.webp": "P",
++"/img/fac/rojin/R045_2.webp": "P",
++"/img/fac/rojin/R045_3.webp": "P",
++"/img/fac/rojin/R045_4.webp": "P",
++"/img/fac/rojin/R045_5.webp": "P",
++"/img/fac/rojin/R047_1.webp": "A",
++"/img/fac/rojin/R048_1.webp": "S",
++"/img/fac/rojin/R048_2.webp": "A",
++"/img/fac/rojin/R053_5.webp": "E",
++"/img/fac/rojin/R058_1.webp": "S",
++"/img/fac/rojin/R059_3.webp": "E",
++"/img/fac/rojin/R062_3.webp": "S",
++"/img/fac/rojin/R064_11.webp": "E",
++"/img/fac/rojin/R066_10.webp": "E",
++"/img/fac/rojin/R066_11.webp": "S",
++"/img/fac/rojin/R069_2.webp": "A",
++"/img/fac/rojin/R069_3.webp": "A",
++"/img/fac/rojin/R069_4.webp": "A",
++"/img/fac/rojin/R071_1.webp": "A",
++"/img/fac/rojin/R080_2.webp": "P",
++"/img/fac/rojin/R086_3.webp": "I",
++"/img/fac/rojin/R088_12.webp": "S",
++"/img/fac/rojin/R092_1.webp": "S",
++"/img/fac/rojin/R092_2.webp": "R",
++"/img/fac/rojin/R092_3.webp": "I",
++"/img/fac/rojin/R094_1.webp": "A",
++"/img/fac/rojin/R094_2.webp": "A",
++"/img/fac/rojin/R094_3.webp": "A",
++"/img/fac/rojin/R096_4.webp": "S",
++"/img/fac/rojin/R099_3.webp": "E",
++"/img/fac/rojin/R101_1.webp": "A",
++"/img/fac/rojin/R105_1.webp": "S",
++"/img/fac/rojin/R106_1.webp": "E",
++"/img/fac/rojin/R106_2.webp": "E",
++"/img/fac/rojin/R106_3.webp": "E",
++"/img/fac/rojin/R106_4.webp": "E",
++"/img/fac/rojin/R106_5.webp": "I",
++"/img/fac/rojin/R106_6.webp": "S",
++"/img/fac/rojin/R106_7.webp": "I",
++"/img/fac/rojin/R106_8.webp": "P",
++"/img/fac/rojin/R107_1.webp": "E",
++"/img/fac/rojin/R108_1.webp": "E",
++"/img/fac/rojin/R108_2.webp": "P",
++"/img/fac/rojin/R108_3.webp": "E",
++"/img/fac/rojin/R108_4.webp": "P",
++"/img/fac/rojin/R108_5.webp": "P",
++"/img/fac/rojin/R108_6.webp": "E",
++"/img/fac/rojin/R108_7.webp": "S",
++"/img/fac/rojin/R108_8.webp": "S",
++"/img/fac/rojin/R113_2.webp": "P",
++"/img/fac/rojin/R116_7.webp": "S",
++"/img/fac/rojin/R118_5.webp": "E",
++"/img/fac/rojin/R130_1.webp": "A",
++"/img/fac/rojin/R140_2.webp": "P",
++"/img/fac/rojin/R140_3.webp": "I",
++"/img/fac/rojin/R140_4.webp": "E",
++"/img/fac/rojin/R147_11.webp": "P",
++"/img/fac/rojin/R149_5.webp": "P",
++"/img/fac/rojin/R157_1.webp": "A",
++"/img/fac/rojin/R158_2.webp": "E",
++"/img/fac/rojin/R160_1.webp": "E",
++"/img/fac/rojin/R160_2.webp": "E",
++"/img/fac/rojin/R160_3.webp": "P",
++"/img/fac/rojin/R162_2.webp": "E",
++"/img/fac/rojin/R162_3.webp": "I",
++"/img/fac/rojin/R162_4.webp": "S",
++"/img/fac/rojin/R163_1.webp": "P",
++"/img/fac/rojin/R4c599701_1.webp": "E",
++"/img/fac/rojin/R4c599701_2.webp": "I",
++"/img/fac/rojin/R4c599701_3.webp": "I",
++"/img/fac/rojin/R4c599701_4.webp": "I",
++"/img/fac/rojin/R4c599701_5.webp": "R",
++"/img/fac/rojin/RD033_1.webp": "E",
++"/img/fac/rojin/RD033_2.webp": "S",
++"/img/fac/rojin/RD033_3.webp": "S",
++"/img/fac/rojin/RD033_4.webp": "P",
++"/img/fac/rojin/RD033_5.webp": "P",
++"/img/fac/rojin/RD033_6.webp": "I",
++"/img/fac/rojin/RD065_1.webp": "E",
++"/img/fac/rojin/RD065_2.webp": "E",
++"/img/fac/rojin/RD065_3.webp": "E",
++"/img/fac/rojin/RD065_4.webp": "E",
++"/img/fac/rojin/Rt3b3fbed_1.webp": "E"
++}
++}
+\ No newline at end of file

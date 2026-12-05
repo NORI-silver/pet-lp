@@ -1,0 +1,85 @@
+name: pf1-helper
+on:
+  push:
+    branches: ['NORI-silver-pf3']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: apply patch and rules
+        run: |
+          git config user.name NORI-silver
+          git config user.email 37014393+NORI-silver@users.noreply.github.com
+          echo node_modules >> .git/info/exclude; echo package.json >> .git/info/exclude; echo package-lock.json >> .git/info/exclude; git apply --index .github/workflows/*pf1.patch
+          python3 - <<'PY'
+          p='AGENTS.md'; L=open(p,encoding='utf-8').read().split('\n')
+          i=next(k for k,l in enumerate(L) if l.startswith('- タクシー・しつけ・シッター・火葬／霊園・ペット探偵'))
+          L.insert(i+1,'- 施設カードの「料金」「受け入れ」が空のときは、行を消さず中立の「事業者に問い合わせ」を出す（Nori 2026-12-06「1」：料金の行がないと壊れて見える）。「未確認」「不明」とは書かない。`tools/cardpolicy.py` の `card()`。写真1枚ごとの種類（外観・室内・居室・屋外など）は `tools/photo_kinds.json`（目視。`tools/photo_kind_gap.py` で欠けを数える）、`tools/cardphoto.py` が alt に入れる。')
+          open(p,'w',encoding='utf-8').write('\n'.join(L))
+          h='docs/ai/handoff.md'
+          t=open(h,encoding='utf-8').read()
+          if not t.endswith('\n'): t+='\n'
+          t+='- 2026-12-06 [E] カードの料金・受け入れが空のとき「事業者に問い合わせ」を出す（cardpolicy.py）・写真の種類ラベル（老犬ホーム66件分、photo_kinds.json）を alt に（cardphoto.py）。Nori「1」。\n'
+          open(h,'w',encoding='utf-8').write(t)
+          PY
+      - name: generate twice
+        run: |
+          python3 tools/gen_areas.py . 2>&1 | tail -15
+          rm -rf tools/__pycache__
+          python3 tools/gen_areas.py . 2>&1 | tail -3
+          rm -rf tools/__pycache__
+          git status --short > /tmp/st2.txt
+          git diff --stat | tail -2
+          git add -A -n | wc -l
+      - name: byte stability
+        run: |
+          git add -A; git write-tree > /tmp/t1
+          python3 tools/gen_areas.py . > /dev/null 2>&1; rm -rf tools/__pycache__
+          git add -A; git write-tree > /tmp/t2
+          cmp /tmp/t1 /tmp/t2 && echo STABLE
+      - name: checks
+        run: |
+          python3 tools/seo_check.py . 2>&1 | tail -15; echo "seo=${PIPESTATUS[0]}"
+          python3 tools/rules_check.py . 2>&1 | tail -15; echo "rules=${PIPESTATUS[0]}"
+          python3 tools/feedback_check.py . 2>&1 | tail -3
+          python3 tools/consistency_check.py . 2>&1 | tail -3
+          for f in tests/*.test.cjs; do node "$f" >/dev/null 2>&1 && echo "ok $f" || echo "FAIL $f"; done
+        continue-on-error: true
+      - name: size
+        run: |
+          python3 - <<'PY'
+          import gzip
+          print('rojin-home gz', len(gzip.compress(open('rojin-home/index.html','rb').read(),9)))
+          PY
+          git diff --cached --stat | tail -1
+      - name: phone_check
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock playwright@1.48.2 >/dev/null 2>&1
+          npx playwright install --with-deps chromium >/dev/null 2>&1
+          node tools/phone_check.cjs --changed 2>&1 | tail -15
+          head -40 /tmp/phone-check/report.md
+      - name: push result
+        run: |
+          git config user.name "NORI-silver"
+          git config user.email "37014393+NORI-silver@users.noreply.github.com"
+          git rm -rfq --cached .github/workflows/*pf1* 
+          git add -A
+          rm -f .github/workflows/*pf1*; git add -A
+          git commit -qm "[E] 料金・受け入れが空のときは「事業者に問い合わせ」・写真の種類ラベル（老犬ホーム）"
+          git push -q -f origin HEAD:refs/heads/NORI-silver-pf3x-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone
+          path: /tmp/phone-check
