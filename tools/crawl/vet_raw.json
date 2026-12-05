@@ -1,33 +1,20 @@
 {
- "_note": "w-hospital batch17 okazaki",
- "search": [
-  {
-   "pref": "愛知県",
-   "q": "岡崎市 狂犬病予防注射 動物病院 一覧"
-  },
-  {
-   "pref": "愛知県",
-   "q": "岡崎市獣医師会 会員 動物病院 診療時間"
-  },
-  {
-   "pref": "愛知県",
-   "q": "岡崎市 犬の登録 注射済票 交付 動物病院"
-  }
- ],
+ "_note": "w-hospital batch18 okazaki",
+ "search": [],
  "fetch": [
   {
    "pref": "愛知県",
-   "url": "https://www.ishihara-vh.com/cont9/main.html",
+   "url": "https://www.city.okazaki.lg.jp/kurashi/pet/1012463/1002171.html",
    "noscript": true,
-   "follow": "(?i)cont9",
-   "max": 15
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|一覧|病院|委託)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "url": "https://www.city.okazaki.lg.jp/",
+   "url": "https://www.city.okazaki.lg.jp/kurashi/pet/1013130/1014459.html",
    "noscript": true,
-   "follow": "x",
-   "max": 0
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|一覧|病院|委託)",
+   "max": 3
   }
  ]
 }
