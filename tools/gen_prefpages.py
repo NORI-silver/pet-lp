@@ -255,6 +255,7 @@ def render_pref(ctx, cat, pf, rows, city=None):
                     _parts = [x for x in _rest.split("。") if x]
                     _new = _head + _sep + _add + "。".join(_parts[:-1]) + ("。" if len(_parts) > 1 else "")
                 if len(_new) <= 160: desc = _new
+    if cat.get("meta_fn"): title, desc = cat["meta_fn"](place, rs, title, desc)  # 分野ごとの足し（ペットホテルは1泊の料金。2026-12-04）
     if seo.get("title"): title = seo["title"]
     if seo.get("desc"): desc = seo["desc"]
     faq = cat["faq"](place, rs, n)
