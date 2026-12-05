@@ -1,207 +1,206 @@
 {
- "_note": "w-hospital batch11",
+ "_note": "w-hospital batch12",
  "search": [
   {
-   "pref": "秋田県",
-   "q": "秋田県獣医師会 会員 動物病院"
-  },
-  {
-   "pref": "島根県",
-   "q": "島根県獣医師会 動物病院 一覧"
-  },
-  {
-   "pref": "福島県",
-   "q": "福島県獣医師会 会員病院"
-  },
-  {
-   "pref": "福島県",
-   "q": "郡山市獣医師会 動物病院"
-  },
-  {
-   "pref": "福島県",
-   "q": "いわき市 動物病院 獣医師会 会員"
-  },
-  {
-   "pref": "富山県",
-   "q": "富山県獣医師会 会員病院 一覧"
-  },
-  {
-   "pref": "山形県",
-   "q": "山形県獣医師会 動物病院 会員"
-  },
-  {
-   "pref": "佐賀県",
-   "q": "佐賀県獣医師会 会員病院"
+   "pref": "東京都",
+   "q": "杉並区獣医師会 会員 動物病院 住所"
   },
   {
    "pref": "東京都",
-   "q": "杉並区獣医師会 動物病院 一覧"
+   "q": "練馬区獣医師会 会員病院 一覧"
   },
   {
    "pref": "東京都",
-   "q": "大田区獣医師会 会員病院"
-  },
-  {
-   "pref": "千葉県",
-   "q": "船橋市獣医師会 会員病院"
+   "q": "板橋区獣医師会 会員病院"
   },
   {
    "pref": "東京都",
-   "q": "町田市獣医師会 動物病院"
+   "q": "江戸川区獣医師会 会員病院"
+  },
+  {
+   "pref": "東京都",
+   "q": "葛飾区獣医師会 動物病院"
+  },
+  {
+   "pref": "東京都",
+   "q": "品川区獣医師会 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "目黒区獣医師会 動物病院"
+  },
+  {
+   "pref": "東京都",
+   "q": "中野区獣医師会 動物病院"
+  },
+  {
+   "pref": "東京都",
+   "q": "府中市獣医師会 動物病院 一覧"
+  },
+  {
+   "pref": "東京都",
+   "q": "調布市獣医師会 動物病院"
+  },
+  {
+   "pref": "大阪府",
+   "q": "豊中市獣医師会 動物病院 一覧"
+  },
+  {
+   "pref": "大阪府",
+   "q": "吹田市獣医師会 会員病院"
+  },
+  {
+   "pref": "大阪府",
+   "q": "枚方市獣医師会 動物病院"
   },
   {
    "pref": "神奈川県",
-   "q": "藤沢市獣医師会 会員病院"
+   "q": "横須賀市獣医師会 会員病院"
   },
   {
-   "pref": "鹿児島県",
-   "q": "鹿児島県獣医師会 動物病院 一覧 会員"
+   "pref": "神奈川県",
+   "q": "平塚市獣医師会 動物病院"
   },
   {
-   "pref": "長崎県",
-   "q": "長崎県獣医師会 会員病院 一覧"
+   "pref": "埼玉県",
+   "q": "川口市獣医師会 動物病院"
+  },
+  {
+   "pref": "千葉県",
+   "q": "京葉地域獣医師会 会員病院 一覧"
+  },
+  {
+   "pref": "北海道",
+   "q": "旭川獣医師会 会員病院 一覧"
+  },
+  {
+   "pref": "福島県",
+   "q": "福島県獣医師会 支部 動物病院 一覧"
+  },
+  {
+   "pref": "岡山県",
+   "q": "倉敷市獣医師会 会員病院"
   }
  ],
  "fetch": [
   {
-   "pref": "北海道",
-   "url": "https://www.vets-sapporo.com/list/",
-   "noscript": true,
-   "follow": "/list/",
-   "max": 40
-  },
-  {
-   "pref": "福岡県",
-   "url": "https://kitakyu-vet.com/clinic-list/",
-   "noscript": true,
-   "follow": "clinic",
-   "max": 20
-  },
-  {
    "pref": "福岡県",
    "url": "https://fukuoka-shiju.jp/memberslist/",
    "noscript": true,
-   "follow": "memberslist",
-   "max": 15
-  },
-  {
-   "pref": "神奈川県",
-   "url": "https://yvma.or.jp/hospital/",
-   "noscript": true,
-   "follow": "/hospital/",
-   "max": 30
-  },
-  {
-   "pref": "神奈川県",
-   "url": "https://www.k-vma.com/member-map/",
-   "noscript": true,
-   "follow": "member",
-   "max": 8
-  },
-  {
-   "pref": "東京都",
-   "url": "https://setagaya.vets.tokyo/list/",
-   "noscript": true,
-   "follow": "/list",
-   "max": 8
-  },
-  {
-   "pref": "東京都",
-   "url": "https://adachi-vets.com/list.html",
-   "noscript": true,
-   "follow": "list",
-   "max": 2
-  },
-  {
-   "pref": "千葉県",
-   "url": "https://www.cpvma.com/hospital.html",
-   "noscript": true,
-   "follow": "hospital/",
-   "max": 14
-  },
-  {
-   "pref": "千葉県",
-   "url": "https://www.chibacityvet.com/memberhp",
-   "noscript": true,
-   "follow": "member",
-   "max": 6
-  },
-  {
-   "pref": "兵庫県",
-   "url": "http://himeji-vet-assoc.jp/qanda.html",
-   "noscript": true,
-   "follow": "qanda|member|list",
-   "max": 3
+   "follow": "/member_",
+   "max": 60
   },
   {
    "pref": "兵庫県",
    "url": "https://www.amakaiju.com/search/index.html",
    "noscript": true,
-   "follow": "search",
-   "max": 12
+   "follow": "search/",
+   "max": 60
   },
   {
-   "pref": "兵庫県",
-   "url": "https://www.nishinomiyashiju.jp/vetlist.html",
-   "noscript": true,
-   "follow": "vetlist",
-   "max": 2
-  },
-  {
-   "pref": "大阪府",
-   "url": "https://sakaishijuuishikai.info/search-ah/sakai/",
-   "noscript": true,
-   "follow": "search-ah",
-   "max": 10
-  },
-  {
-   "pref": "大阪府",
-   "url": "https://higashiosakajuishikai.jp/",
-   "noscript": true,
-   "follow": "(?i)(list|member|hospital|clinic|search|byoin|kaiin|page|area|ku|shi|病院|会員)",
-   "max": 6
-  },
-  {
-   "pref": "香川県",
-   "url": "https://www.kagawaken-vet.jp/hospital/member/",
+   "pref": "秋田県",
+   "url": "https://www.akitaken-juishikai.or.jp/hospital",
    "noscript": true,
    "follow": "hospital",
    "max": 15
   },
   {
-   "pref": "愛知県",
-   "url": "https://toyotavet.com/hosp.html",
+   "pref": "島根県",
+   "url": "https://s-va.or.jp/hospital/",
    "noscript": true,
-   "follow": "hosp",
+   "follow": "hospital",
+   "max": 25
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/",
+   "noscript": true,
+   "follow": "登録病院検索",
+   "max": 20
+  },
+  {
+   "pref": "富山県",
+   "url": "https://www.toyamavet.or.jp/vet_10.html",
+   "noscript": true,
+   "follow": "vet_1",
+   "max": 4
+  },
+  {
+   "pref": "山形県",
+   "url": "https://www.yamagata-vet.or.jp/?page_id=54",
+   "noscript": true,
+   "follow": "page_id",
+   "max": 8
+  },
+  {
+   "pref": "佐賀県",
+   "url": "https://www.sagajyu.com/link6.html",
+   "noscript": true,
+   "follow": "link6",
    "max": 2
   },
   {
-   "pref": "鳥取県",
-   "url": "https://www.tori-vet.jp/",
+   "pref": "東京都",
+   "url": "https://www.s-vet.com/map/sugivet_map.htm",
    "noscript": true,
-   "follow": "(?i)(list|member|hospital|clinic|search|byoin|kaiin|page|area|ku|shi|病院|会員)",
-   "max": 12
+   "follow": "map",
+   "max": 4
   },
   {
-   "pref": "栃木県",
-   "url": "https://www.tochigi-vet.or.jp/activity/kansen/utsunomiya.html",
+   "pref": "東京都",
+   "url": "https://ota-vet.net/member-list/",
    "noscript": true,
-   "follow": "kansen",
-   "max": 15
+   "follow": "member",
+   "max": 8
   },
   {
-   "pref": "広島県",
-   "url": "http://www.kamon.ne.jp/~veterinary/ichirann.html",
+   "pref": "神奈川県",
+   "url": "https://www.fujisawavma.com/%E4%BC%9A%E5%93%A1%E3%81%AE%E7%97%85%E9%99%A2",
    "noscript": true,
-   "follow": "ichiran",
-   "max": 2
+   "follow": "会員",
+   "max": 4
   },
   {
-   "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/",
+   "pref": "長崎県",
+   "url": "https://nagasaki-vet.com/hospital/",
    "noscript": true,
-   "follow": "(?i)(list|member|hospital|clinic|search|byoin|kaiin|page|area|ku|shi|病院|会員)",
+   "follow": "hospital",
+   "max": 25
+  },
+  {
+   "pref": "鹿児島県",
+   "url": "https://kagoshima-vet.com/",
+   "noscript": true,
+   "follow": "(?i)(list|member|hospital|clinic|byoin|kaiin|病院|会員)",
    "max": 10
+  },
+  {
+   "pref": "香川県",
+   "url": "https://kagawaken-vet.jp/hospital/member/",
+   "noscript": true,
+   "follow": "hospital",
+   "max": 20
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://www.cpvma.com/hospital/keiyo.html",
+   "noscript": true,
+   "follow": "hospital/",
+   "max": 0
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://www.cpvma.com/hospital/inba.html",
+   "noscript": true,
+   "follow": "hospital/",
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://vets-sapporo.com/list/",
+   "noscript": true,
+   "follow": "/list/",
+   "max": 20
   }
  ]
 }
