@@ -21828,6 +21828,72 @@
    "pickup": true
   },
   {
+   "id": "PH-HT057",
+   "name": "ぺっとはうす あるポカ",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://arupoka.com/",
+   "city": "札幌市",
+   "services": "ペットホテル、トリミング",
+   "addr": "北海道札幌市豊平区豊平5条3丁目2-26スギテックビル1階",
+   "cat": true,
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "※駐車場代金が別途かかります。",
+     "src": "https://arupoka.com/service/petsitter.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎をご希望されるお客様へ",
+     "src": "https://arupoka.com/service/trimming.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "また、安心安全のため初回時にはワクチン証明書をご掲示ください。",
+     "src": "https://arupoka.com/service/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：ペットホテル受付 10:00~18:00",
+     "src": "https://arupoka.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1日2回：小・中型犬 ~10kg 2,800円",
+     "src": "https://arupoka.com/service/kaigo.html",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 2800
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "猫ちゃんは専用のキャットルーム(3段ゲージ)でお預かり致します。(見守りカメラでお泊りの様子を見て頂けます）",
+     "src": "https://arupoka.com/service/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "食事・トイレ掃除・お部屋の換気など飼い主様へ写真付きで様子をご報告させていただきます。",
+     "src": "https://arupoka.com/service/petsitter.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
    "id": "PH-HT088",
    "name": "トリミングサロンWagTail",
    "prefs": [
@@ -34600,72 +34666,6 @@
      "k": "様子の報告",
      "v": "◇ペットさんの様子を写真付きのメールやLINE、または日誌にてご報告いたします。",
      "src": "https://www.petsitter-hanahana.com/concept.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
-   "id": "PH-HT057",
-   "name": "ぺっとはうす あるポカ",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://arupoka.com/",
-   "city": "札幌市",
-   "services": "ペットホテル、トリミング",
-   "addr": "北海道札幌市豊平区豊平5条3丁目2-26スギテックビル1階",
-   "cat": true,
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "※駐車場代金が別途かかります。",
-     "src": "https://arupoka.com/service/petsitter.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎をご希望されるお客様へ",
-     "src": "https://arupoka.com/service/trimming.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "また、安心安全のため初回時にはワクチン証明書をご掲示ください。",
-     "src": "https://arupoka.com/service/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：ペットホテル受付 10:00~18:00",
-     "src": "https://arupoka.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "1日2回：小・中型犬 ~10kg 2,800円",
-     "src": "https://arupoka.com/service/kaigo.html",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 2800
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "猫ちゃんは専用のキャットルーム(3段ゲージ)でお預かり致します。(見守りカメラでお泊りの様子を見て頂けます）",
-     "src": "https://arupoka.com/service/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "食事・トイレ掃除・お部屋の換気など飼い主様へ写真付きで様子をご報告させていただきます。",
-     "src": "https://arupoka.com/service/petsitter.html",
      "by": "site",
      "checked": "2026-11-30"
     }
@@ -59851,6 +59851,45 @@
    ],
    "checked": "2026-11-23",
    "cat": true
+  },
+  {
+   "id": "PH-HT221",
+   "name": "わんこのしっぽ",
+   "prefs": [
+    "福島県"
+   ],
+   "url": "https://www.wanshippo.com/",
+   "city": "福島市",
+   "services": "ペットホテル、トリミング、一時預かり",
+   "addr": "福島県福島市飯野町青木字長畑１０－１",
+   "large": true,
+   "large_basis": "文",
+   "cat": true,
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "送迎",
+     "v": "送迎なし(必要な場合、要相談)",
+     "src": "https://www.wanshippo.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "宿泊前に混合ワクチンの証明書を確認させていただきます。",
+     "src": "https://www.wanshippo.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "24時間対応ペットホテルで、小型犬から大型犬までのお泊り可能。",
+     "src": "https://www.wanshippo.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ]
   },
   {
    "id": "PHtc770b11",
@@ -86315,45 +86354,6 @@
      "k": "定休日",
      "v": "年中無休",
      "src": "https://hapi-suma.jp/company/premier-dog-hotel/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
-   "id": "PH-HT221",
-   "name": "わんこのしっぽ",
-   "prefs": [
-    "福島県"
-   ],
-   "url": "https://www.wanshippo.com/",
-   "city": "福島市",
-   "services": "ペットホテル、トリミング、一時預かり",
-   "addr": "福島県福島市飯野町青木字長畑１０－１",
-   "large": true,
-   "large_basis": "文",
-   "cat": true,
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "送迎",
-     "v": "送迎なし(必要な場合、要相談)",
-     "src": "https://www.wanshippo.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "宿泊前に混合ワクチンの証明書を確認させていただきます。",
-     "src": "https://www.wanshippo.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "対象の動物",
-     "v": "24時間対応ペットホテルで、小型犬から大型犬までのお泊り可能。",
-     "src": "https://www.wanshippo.com/",
      "by": "site",
      "checked": "2026-11-29"
     }
