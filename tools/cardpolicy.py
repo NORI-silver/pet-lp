@@ -477,7 +477,9 @@ def card(blk, h, cat, more=None, compact=False):
     top = f'<div class="pc-top"><a class="pc-n" href="{E(url)}" target="_blank" rel="noopener"><b>{E(name)}</b></a>' + (f'<span class="pc-cl">{E(cl)}中</span>' if cl else "") + f'{loc}</div>'
     li = []
     for icn, lab, val, f in fl:
-        if not val: continue  # 公式サイトに書いていない項目は出さない（「未確認」「不明」と出さない。Nori 2026-11-29）
+        if not val:  # 公式サイトに書いていない項目：「未確認」「不明」とは出さない（Nori 2026-11-29）。料金と受け入れだけは、行を消さず中立の「事業者に問い合わせ」を出す（Nori 2026-12-06「1」：料金の行がないと壊れて見える）
+            if lab in ("料金", "受け入れ") and icn in ("yen", "paw"): li.append(f'<li class="{icn}"><b>{lab}</b><span>事業者に問い合わせ</span></li>')
+            continue
         v = E(val)
         li.append(f'<li class="{icn}"><b>{lab}</b><span>{v}</span></li>')  # 項目の絵はCSS（::before）。1枚ずつSVGを置かない（重いページの容量のため。ラベルの文字が意味を持つ）
     shown = " ".join(v for _, _, v, _ in fl)

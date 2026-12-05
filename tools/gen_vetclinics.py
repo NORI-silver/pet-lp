@@ -252,6 +252,16 @@ NOTE = ('<p class="emg-note">当サイトとは別の病院です。{src}{how}�
         '行く前に必ず病院の公式サイトでご確認ください。この一覧は無料の情報で、病院からお金をもらっていません。掲載の内容の誤りや、掲載をやめたいご希望は、<a href="/contact/">お問い合わせ</a>からお知らせください。</p>')
 
 
+def _srcs(pf, cs):
+    """県の病院の出どころの名前（多い順に3つまで）。獣医師会の一覧と市の一覧などを合わせた県があるため（2026-12-04）。"""
+    import collections
+    base = (VC["sources"].get(pf) or {}).get("name")
+    ns = collections.Counter(c.get("src_name") or base for c in cs)
+    ns.pop(None, None)
+    top = [n for n, _ in ns.most_common(3)]
+    return "・".join(top) + ("など" if len(ns) > 3 else "")
+
+
 def pages(ctx):
     """[(相対パス, html)] と URL の一覧。"""
     e, SITE = ctx["e"], ctx["SITE"]
@@ -260,7 +270,7 @@ def pages(ctx):
     lede_c = lambda ct: f"かかりつけの病院さがし、引っ越してきたばかりのとき、いつもの病院がお休みの日に。{e(ct)}の動物病院を、診療時間・休診日・診てもらえる動物と一緒にまとめました。"
     for pf, cs in by_pref().items():
         if not _page_ok(cs, PREF_MIN): continue
-        srcname = VC["sources"][pf]["name"]
+        srcname = _srcs(pf, cs)
         ps = PS[pf]
         cities = {}
         for c in cs: cities.setdefault(c["city"], []).append(c)
