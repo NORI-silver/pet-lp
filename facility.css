@@ -31,3 +31,11 @@
 .fac-bottom button:disabled{opacity:.65;cursor:default}
 .fac-dlg .fac-bottom .fac-msg{margin:6px 0 0}
 .fac-dlg .fac-bottom .fac-msg:empty{display:none}
+
+.fac-choice-line{display:flex;gap:4px;align-items:stretch}
+.fac-choice-line input{flex:1;min-width:0}
+.fac-choice-toggle,.fac-choice-list button{min-height:44px;border:1px solid #d9cfc4;border-radius:8px;background:#faf7f4;color:#302922;padding:5px 8px;font:inherit;font-size:.82rem;cursor:pointer}
+.fac-choice-toggle{flex:none;white-space:nowrap}
+.fac-choice-toggle[aria-expanded=true]{background:#fff1e3;border-color:#a84300}
+.fac-choice-list:not([hidden]){display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.fac-choice button:focus-visible{outline:2px solid #a84300;outline-offset:-2px}
