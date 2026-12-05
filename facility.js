@@ -1,6 +1,5 @@
 (function(){
 function track(n, p){ if (window.gtag) gtag("event", n, p || {}); }
-var GAS = "https://script.google.com/macros/s/AKfycbyy-cTvD-t8DFGhEyA2IbFiXWoB50kl_2_97WiVdMlXec8sIbI2NVUkkyn-45VkIMc_5g/exec";
 var CAMP = {sougi: "sougi_cards", sitter: "sitter_cards", trainer: "trainer_cards", rojin: "rojin_cards", trim: "trim_cards", hosp: "hospital_pages", inn: "inn_pages", cafe: "cafe_pages"};
 var L = "わかるところだけ入れてください。";
 var CONF = {
@@ -47,7 +46,7 @@ head: "トリミングの予約について教えてください。", tail: "空
 }
 };
 var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.6 3.6 7.4-7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-var st = document.createElement("link"); st.rel = "stylesheet"; st.href = "/facility.css"; document.head.appendChild(st);
+var st = document.createElement("link"); st.rel = "stylesheet"; st.href = "/facility.css?v=2"; document.head.appendChild(st);
 
 function siteUrl(u, cat){
 try { var x = new URL(u); x.searchParams.set("utm_source", "pet.shiokonbu.com"); x.searchParams.set("utm_medium", "referral"); x.searchParams.set("utm_campaign", CAMP[cat] || "info_cards"); return x.toString(); } catch (e) { return u; }
@@ -60,127 +59,26 @@ function staff(){ try { return localStorage.getItem("petStaff") === "1"; } catch
 function extOk(cat, fid){ return !!fid && (EXT.on || staff()) && (EXT.no || []).indexOf(fid) < 0 && (EXT.all || (EXT.ids[cat] || []).indexOf(fid) >= 0); }
 function canSend(card){ return card.getAttribute("data-partner") === "1" || extOk(card.getAttribute("data-cat"), card.getAttribute("data-fid")); }
 
-var vals = {};
-var dlg = null;
-function fieldValue(cat, key){
-var v = k => (vals[cat + "." + k] || "").trim();
-if (key === "dog" && (cat === "trainer" || cat === "rojin")) {
-var w = v("weight");
-return [v("breed"), v("age"), w && (w + (/kg|㎏/i.test(w) ? "" : " kg"))].filter(Boolean).join("・");
+var formModule;
+function openAsk(card, button){
+if (button.disabled) return;
+button.disabled = true;
+if (!formModule) formModule = import("/facility-form.js?v=1");
+formModule.then(function(m){
+m.openAsk(card, {CONF: CONF, NOSITE: NOSITE, extOk: extOk, canSend: canSend,
+  track: track, siteUrl: siteUrl, hostOf: hostOf, prefOf: prefOf, el: el});
+button.disabled = false;
+}).catch(function(){
+formModule = null;
+button.disabled = false;
+var note = button.nextElementSibling;
+if (!note || !note.classList.contains("fac-form-error")) {
+note = el("span", "fac-form-error", "フォームを開けませんでした。ページを読み直してください。");
+note.setAttribute("role", "status");
+button.after(note);
 }
-return v(key);
-}
-function fieldLabel(cat, f){
-if (f[0] === "dog" && (cat === "trainer" || cat === "rojin")) return "犬種・年齢・体重";
-return cat === "rojin" && f[0] === "when" && fieldValue(cat, "stay") === "見学したい" ? "見学希望日" : f[1];
-}
-function buildText(cat, name){
-var c = CONF[cat], lines = [name ? name + " 御中" : "", "", c.head, ""];
-c.fields.forEach(function(f){ var v = fieldValue(cat, f[0]); if (v) lines.push("・" + fieldLabel(cat, f) + "：" + v); });
-lines.push("", c.tail, "", "（pet.shiokonbu.com で見て、問い合わせました）");
-return lines.join("\n").replace(/^\n+/, "");
-}
-function copy(t, done){
-function fb(){ try { var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); ta.remove(); return ok; } catch (e) { return false; } }
-if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(fb()); });
-else done(fb());
-}
-function openAsk(card){
-var cat = card.getAttribute("data-cat"), c = CONF[cat]; if (!c) return;
-var name = card.getAttribute("data-name") || "", href = card.getAttribute("data-site") || "";
-if (!dlg) { dlg = el("dialog", "fac-dlg"); document.body.appendChild(dlg); }
-var f = el("form"); f.method = "dialog";
-var split=cat==="trainer"||cat==="rojin", body=f, topClose;
-if (split) {
-dlg.classList.add("fac-compact");
-f.className = "fac-layout";
-var title=el("h3","",c.title); title.id="fac-title";
-topClose = el("button", "fac-top-close", "閉じる"); topClose.type = "button";
-topClose.addEventListener("click", () => dlg.close());
-var bar = el("header", "fac-top"); bar.append(title, topClose); f.appendChild(bar);
-body = el("div", "fac-scroll"); f.appendChild(body);
-dlg.setAttribute("aria-labelledby", title.id);
-} else { dlg.classList.remove("fac-compact"); dlg.removeAttribute("aria-labelledby"); f.appendChild(el("h3", "", c.title)); }
-var partner = card.getAttribute("data-partner") === "1", ext = !partner && extOk(cat, card.getAttribute("data-fid") || ""), ns = NOSITE[cat];
-body.appendChild(el("p", "", "宛先：" + name + "。" + c.lead + (partner || ext ? (split ? "" : "下から、このサイトを通して空き状況を問い合わせられます。") : "お名前・連絡先は入れていないので、公式サイトのお問い合わせ欄に貼ったあと、ご自分で書き足してください。当サイトからは何も送りません。")));
-if (ext && split) body.appendChild(el("p", "", "未提携です。返信がなければ別の施設をご案内します。連絡先の共有は申込み後です。"));
-else if (ext) body.appendChild(el("p", "", "当サイトと提携していない" + (cat === "detective" ? "会社" : "施設") + "のため、お返事が来ないことがあります。お返事がないときは、ほかの" + (cat === "detective" ? "会社" : "施設") + "をメールでご案内します。お名前と連絡先は、あなたが申し込むときだけお伝えします。"));
-var ta = el("textarea"); ta.setAttribute("aria-label", "問い合わせ文");
-var when, whenLab;
-function sync(){
-if (when) { whenLab.textContent = fieldLabel(cat, ["when", "いつごろから"]); when.placeholder = whenLab.textContent === "見学希望日" ? "例：土曜の午前" : "例：来年1月から"; }
-ta.value = buildText(cat, name);
-}
-function addField(fd, parent){
-var id = "fac_" + fd[0], lab = el("label", "", fd[1]); lab.htmlFor = id; parent.appendChild(lab);
-var inp;
-if (Array.isArray(fd[2])) { inp = el("select"); fd[2].forEach(function(o){ var op = el("option", "", o || "えらんでください"); op.value = o; inp.appendChild(op); }); }
-else { inp = el("input"); inp.type = "text"; inp.placeholder = fd[3] || ""; inp.maxLength = 80; inp.autocomplete = "off"; }
-if (split && fd[0] === "weight") inp.inputMode = "decimal";
-if (split && cat === "rojin" && fd[0] === "when") { when = inp; whenLab = lab; }
-inp.id = id; inp.value = vals[cat + "." + fd[0]] || "";
-function save(){ vals[cat + "." + fd[0]] = inp.value; sync(); }
-inp.addEventListener("input", save); inp.addEventListener("change", save);
-parent.appendChild(inp);
-}
-c.fields.forEach(function(fd){
-if (!split || fd[0] !== "dog") { addField(fd, body); return; }
-addField(["breed", "犬種", "text", "例：セントバーナード"], body);
-var row = el("div", "fac-pet-pair"), left = el("div"), right = el("div");
-addField(["age", "年齢", "text", "例：8歳"], left);
-addField(["weight", "体重（kg）", "text", "例：50"], right);
-row.append(left, right); body.appendChild(row);
 });
-var lab2 = el("label", "", "できあがった文（直してもかまいません）"); if (!ns) { body.appendChild(lab2); body.appendChild(ta); } sync();
-var btns = el("div", "fac-btns"), bc = el("button", "fac-copy", "文をコピーする"); bc.type = "button";
-bc.addEventListener("click", function(){
-track("copy_inquiry", {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card)});
-copy(ta.value, function(ok){ bc.textContent = ok ? "コピーしました。公式サイトに貼ってください" : "コピーできませんでした。文を長押しして選んでください"; setTimeout(function(){ bc.textContent = "文をコピーする"; }, 4000); });
-});
-if (!ns) btns.appendChild(bc);
-if (partner || ext) {
-var sb = el("div", "fac-send"), nm = el("input"), em = el("input"), ag = el("input"), ms = el("p", "fac-msg"), sd = el("button", "fac-copy", "空き状況を問い合わせる");
-nm.placeholder = "お名前（必須）"; nm.maxLength = 60; em.type = "email"; em.placeholder = "メールアドレス（必須・お返事をお知らせします）"; em.maxLength = 120;
-if (split) {
-nm.id = "fac-contact-name"; nm.placeholder = ""; nm.autocomplete = "name";
-em.id = "fac-contact-email"; em.placeholder = ""; em.autocomplete = "email";
-} ag.type = "checkbox"; ag.id = "facAg"; sd.type = "button";
-var al = el("label", "", " 上の条件を " + name + " に送ることに同意します（お名前・メールは申込みが決まるまで伝えません）"); al.htmlFor = "facAg"; al.prepend(ag); al.style.fontWeight = "400";
-sb.appendChild(el("h3", "", "このサイトから問い合わせる（無料）"));
-if (split) {
-var nl = el("label", "", "お名前（必須）"), eml = el("label", "", "メールアドレス（必須）");
-nl.htmlFor = nm.id; eml.htmlFor = em.id;
-ms.setAttribute("role", "status");
-sb.append(nl, nm, eml, em, al);
-} else sb.append(nm, em, al, sd, ms);
-sd.addEventListener("click", function(){
-if (!nm.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { ms.textContent = "お名前とメールアドレスを入れてください。"; if (split) (!nm.value.trim() ? nm : em).focus(); return; }
-if (!ag.checked) { ms.textContent = "お送りしてよいかの印を付けてください。"; if (split) ag.focus(); return; }
-sd.disabled = true; ms.textContent = "送っています…";
-var mine = card.closest(".fr,.emg-pref,section") || document, alts = [];
-[mine, document].forEach(function(root){ Array.prototype.forEach.call(root.querySelectorAll("[data-cat=" + cat + "][data-fid]"), function(x){ var id = x.getAttribute("data-fid"); if (x !== card && alts.length < 6 && alts.indexOf(id) < 0 && canSend(x)) alts.push(id); }); });
-var b = new URLSearchParams({kind: partner ? "fac_ask" : "ext_ask", alts: alts.join(","), cat: cat, fid: card.getAttribute("data-fid") || "", fname: name, name: nm.value.trim(), email: em.value.trim(), text: ta.value, page: location.pathname, fields: JSON.stringify(c.fields.map(function(x){ return [x[0], fieldValue(cat, x[0])]; }))});
-fetch(GAS, {method: "POST", body: b}).then(function(r){ return r.json(); }).then(function(j){
-if (j && j.ok) { ms.textContent = (j.queued ? j.send_at + "にお送りします。" : "お送りしました。") + "お返事が届いたらメールでお知らせします。" + (j.due ? j.due + "ごろまでにお返事がなければ、ほかの施設をご案内します。" : "その内容で申し込むまで、確定しません。"); track("generate_lead", {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"}); }
-else { sd.disabled = false; ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; }
-}).catch(function(){ sd.disabled = false; ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
-});
-body.appendChild(sb);
 }
-if (href) { var go = el("a", "fac-go", "公式サイトを開く ↗"); go.setAttribute("data-ga", ""); go.href = siteUrl(href, cat); go.target = "_blank"; go.rel = "noopener"; go.addEventListener("click", function(){ track("official_site", {company_name: (card.getAttribute("data-name") || "").slice(0, 80), host: hostOf(href), cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "dialog"}); }); btns.appendChild(go); }
-if (split) {
-if (btns.childNodes.length) body.appendChild(btns);
-if (sd) { var foot = el("footer", "fac-bottom"); foot.append(sd, ms); f.appendChild(foot); }
-} else {
-var bx = el("button", "fac-x", "閉じる"); bx.value = "close"; btns.appendChild(bx);
-f.appendChild(btns);
-}
-dlg.replaceChildren(f);
-if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-if (topClose) { topClose.focus({preventScroll:true}); body.scrollTop = 0; }
-track("open_inquiry", {cat: cat, id: card.getAttribute("data-fid") || ""});
-}
-
 function hostOf(u){ try { return new URL(u, location.href).hostname; } catch (e) { return ""; } }
 var cards = Array.prototype.slice.call(document.querySelectorAll(".emg-item[data-cat], .pd-card[data-cat]"));
 if (!cards.length) return;
@@ -190,7 +88,7 @@ var cat = card.getAttribute("data-cat");
 if (!NOSITE[cat] || !CONF[cat] || card.querySelector(".fac-ask") || !canSend(card)) return;
 var slot = card.querySelector(".ux-c-a"), q = el("button", "fac-ask", "このサイトから問い合わせる"); q.type = "button";
 q.style.cssText = "border:0;border-radius:999px;background:var(--o,#e67e22);color:#fff;font-weight:800;padding:10px 8px;font-size:.88rem;font-family:inherit;cursor:pointer;width:100%";
-q.addEventListener("click", function(){ openAsk(card); });
+q.addEventListener("click", function(){ openAsk(card, this); });
 if (slot) { slot.insertBefore(q, slot.firstChild); if (slot.children.length === 1) slot.style.gridTemplateColumns = "1fr"; }
 else { var r = el("div", "fac-act"); r.appendChild(q); card.appendChild(r); }
 });
@@ -213,11 +111,11 @@ if (pca) {
 var pb = pca.querySelector("a[href^='http']"), pt = card.querySelector(".pc-go a"), nm = (card.getAttribute("data-name") || "").slice(0, 80);
 if (pb && href) { pb.setAttribute("data-ga", ""); pb.href = siteUrl(href, cat); pb.addEventListener("click", function(){ track("official_site", {company_name: nm, host: hostOf(href), cat: cat, id: fid, pref: prefOf(card), from: "button"}); }); }
 if (pt) { pt.setAttribute("data-ga", ""); pt.addEventListener("click", function(){ track("facility_taxi", {cat: cat, id: fid, pref: prefOf(card)}); }); }
-if (CONF[cat] && !NOSITE[cat]) { var pq = el("button", "pc-ask", "問い合わせ文"); pq.setAttribute("aria-label", "問い合わせ文をつくる"); pq.type = "button"; pq.addEventListener("click", function(){ openAsk(card); }); pca.appendChild(pq); }
+if (CONF[cat] && !NOSITE[cat]) { var pq = el("button", "pc-ask", "問い合わせ文"); pq.setAttribute("aria-label", "問い合わせ文をつくる"); pq.type = "button"; pq.addEventListener("click", function(){ openAsk(card, this); }); pca.appendChild(pq); }
 return;
 }
 if (href) { var s = el("a", "fac-site", acts ? "公式サイト ↗" : "公式サイトを見る ↗"); s.setAttribute("data-ga", ""); s.href = siteUrl(href, cat); s.target = "_blank"; s.rel = "noopener"; s.addEventListener("click", function(){ track("official_site", {company_name: (card.getAttribute("data-name") || "").slice(0, 80), host: hostOf(href), cat: cat, id: fid, pref: prefOf(card), from: "button"}); }); row.appendChild(s); }
-if (CONF[cat] && !NOSITE[cat]) { var q = el("button", acts ? "fc-a fc-a-note" : "", acts ? "問い合わせ文" : "問い合わせ文をつくる"); if (acts) q.setAttribute("aria-label", "問い合わせ文をつくる"); q.type = "button"; q.addEventListener("click", function(){ openAsk(card); }); row.appendChild(q); }
+if (CONF[cat] && !NOSITE[cat]) { var q = el("button", acts ? "fc-a fc-a-note" : "", acts ? "問い合わせ文" : "問い合わせ文をつくる"); if (acts) q.setAttribute("aria-label", "問い合わせ文をつくる"); q.type = "button"; q.addEventListener("click", function(){ openAsk(card, this); }); row.appendChild(q); }
 var to = card.getAttribute("data-to");
 if (to && !card.querySelector(".emg-taxi:not(.fc-a-info)")) {
 var tl = (card.getAttribute("data-to-label") || "ここ") + "までのペットタクシーの料金をくらべる";
