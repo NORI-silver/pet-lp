@@ -1,0 +1,84 @@
+# 一時の補助。目で確かめたペットシッター250事業者の公式サイトの写真（人・文字・ロゴ・コラージュを除く）だけを入れる。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-ph4s']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/*ph4cand.zip /tmp/ph4cand.zip
+          git fetch origin main
+          git reset -q --hard origin/main
+          git log -1 --format='base %H'
+          mkdir /tmp/cand; (cd /tmp/cand && python3 -m zipfile -e /tmp/ph4cand.zip . ); ls /tmp/cand/img/sitter | wc -l
+          for f in tools/gen_areas.py tools/faccard.py tools/photo_import.py tools/photos.json tools/photo_permits.json; do echo "baseblob $f $(git rev-parse HEAD:$f)"; done
+          node -e "const z=require('zlib'),fs=require('fs');console.log('ROJIN_GZ_BEFORE',z.gzipSync(fs.readFileSync('rojin-home/index.html','utf8'),{level:9}).length)"
+          python3 - <<'PY'
+          import json,subprocess,sys
+          rows=json.load(open('/tmp/cand/index.json',encoding='utf8'))
+          ids={}
+          for r in rows: ids[(r['cat'],r['id'])]=r['name']
+          f='tools/photo_permits.json'; d=json.load(open(f,encoding='utf8'))
+          have={(x['cat'],x['id']) for x in d['permits']}
+          off={(x['cat'],x['id']) for k in ('declined','waiting') for x in d.get(k,[])}
+          n=0
+          for (c,i),nm in ids.items():
+              assert (c,i) not in off,(c,i)
+              if (c,i) in have: continue
+              d['permits'].append({"cat":c,"id":i,"name":nm,"scope":"公式サイトの写真（ユーザー指示）","by":"ユーザー（塩田）の指示","date":"2026-12-06","ref":"2026-12-06 ユーザー（塩田）が「許可は取ってるよ」「全部」と伝達し、写真の再開に「1」と回答（WhatsApp 01:51〜01:52）。事業者ごとの許可書ではない","credit":"写真："+nm}); n+=1
+          json.dump(d,open(f,'w',encoding='utf8'),indent=1,ensure_ascii=False); open(f,'a').write('\n')
+          print('permit rows added',n,'of',len(ids))
+          keep="sitter:Sc607846_1 sitter:S-ST0410_1 sitter:S-ST0410_2 sitter:S-ST0410_3 sitter:S-ST0410_4 sitter:S-ST0410_5 sitter:Scd0d4fd_1 sitter:Scd0d4fd_3 sitter:Scd0d4fd_4 sitter:Scd0d4fd_5 sitter:Sc7d90de_2 sitter:Sc7d90de_3 sitter:Sc7d90de_4 sitter:Ske6c071_2 sitter:St92be271_2 sitter:St6960fe6_5 sitter:S-ST1532_2 sitter:S-ST1532_4 sitter:Stdabbffc_2 sitter:Stdabbffc_3 sitter:Stdabbffc_4 sitter:S148_1 sitter:St6df28c3_1 sitter:S322_2 sitter:S323_2 sitter:S323_3 sitter:S323_4 sitter:S323_5 sitter:S268_1 sitter:S286_1 sitter:S286_2 sitter:S-HT033_1 sitter:S-HT033_4 sitter:S-HT033_5 sitter:Std615b0e_2 sitter:S115_1 sitter:S115_2 sitter:S115_3 sitter:S133_1 sitter:S133_2 sitter:S133_3 sitter:S155_1 sitter:S155_2 sitter:S155_3 sitter:St77b37bf_2 sitter:S-ST0145_1 sitter:S-ST0145_2 sitter:Stffd3276_1 sitter:Stffd3276_2 sitter:Stffd3276_3 sitter:Stffd3276_4 sitter:Snk015_1 sitter:St1eb2197_2 sitter:St1eb2197_3 sitter:St9a12e61_1 sitter:St9a12e61_3 sitter:St9a12e61_4 sitter:St9a12e61_5 sitter:S244_2 sitter:S244_3 sitter:St4e0359d_1 sitter:S202_1 sitter:S202_2 sitter:S202_3 sitter:S202_4 sitter:S270_1 sitter:Scb7f493_1 sitter:Sce644d1_1 sitter:S-HT035_3 sitter:S-HT035_4 sitter:S-HT035_5 sitter:St5da8852_1 sitter:St5da8852_2 sitter:St4831618_1 sitter:S-HT047_1 sitter:S-HT047_2 sitter:S-HT047_3 sitter:St9f4a29b_1 sitter:St9f4a29b_2 sitter:St9f4a29b_3 sitter:S302_4 sitter:SC042_1 sitter:SC042_3 sitter:SC042_4 sitter:SC042_5 sitter:Snk019_2 sitter:Snk019_3 sitter:Scfc42e2_1 sitter:Stee0c316_1 sitter:Stee0c316_2 sitter:Snk001_5 sitter:S110_2 sitter:S110_3 sitter:S134_2 sitter:S134_3 sitter:S140_1 sitter:S140_2 sitter:S140_3 sitter:S321_3 sitter:S321_4 sitter:St6cc9160_1 sitter:Sc1eed9c_2 sitter:Sc1eed9c_5 sitter:S337_3 sitter:S337_4 sitter:S337_5 sitter:St7f6f43a_4 sitter:St7f6f43a_5 sitter:S-ST1622_1 sitter:S-HT031_1 sitter:St6a27534_1 sitter:Sca09238_2 sitter:Sk131312_1 sitter:S-HT041_1 sitter:S-HT041_3 sitter:S-HT041_4 sitter:S-HT041_5 sitter:S193_1 sitter:S193_2 sitter:S193_3 sitter:S213_2 sitter:S213_3 sitter:Snk022_1 sitter:Snk022_2 sitter:Snk022_3 sitter:Snk022_4 sitter:S-HT008_5 sitter:Stf13c5af_3 sitter:Stf13c5af_4 sitter:Stf13c5af_5 sitter:S146_2 sitter:S146_3 sitter:S154_1 sitter:S154_2 sitter:S154_3 sitter:S154_4 sitter:S180_2 sitter:S180_3 sitter:S204_3 sitter:S314_2 sitter:S314_3 sitter:S314_4 sitter:S314_5 sitter:Sk1303a7_1 sitter:Sk1303a7_4 sitter:Sk1303a7_5 sitter:S117_1 sitter:S117_2 sitter:S117_3 sitter:S119_2 sitter:S119_3 sitter:S124_1 sitter:S124_2 sitter:S124_3 sitter:S125_2 sitter:S125_3 sitter:S135_1 sitter:S135_2 sitter:S135_3 sitter:S149_1 sitter:S149_2 sitter:S149_3 sitter:S164_1 sitter:S169_2 sitter:S169_3 sitter:S-SK032_2 sitter:S-SK032_3 sitter:S113_2 sitter:S113_3 sitter:S113_4 sitter:S113_5 sitter:S136_1 sitter:S-HT012_4 sitter:Snk016_3 sitter:S-HT016_2 sitter:S-HT016_3 sitter:S-HT016_4 sitter:S-HT016_5 sitter:S-ST1529_2 sitter:S-ST1529_3 sitter:S138_1 sitter:S138_2 sitter:S138_3 sitter:S199_2 sitter:S199_3 sitter:S236_2 sitter:S236_3 sitter:Stcc61d84_3 sitter:St2217bfc_1 sitter:St0e6d7ea_1 sitter:St0e6d7ea_2 sitter:St0e6d7ea_3 sitter:S220_1 sitter:S220_2 sitter:S223_2 sitter:St72bf924_1 sitter:S-HT019_2 sitter:S-HT019_3 sitter:S-HT019_5 sitter:S230_2 sitter:S230_3 sitter:St1f0fa6a_2 sitter:St1f0fa6a_3 sitter:St1f0fa6a_4 sitter:St33d89dc_3 sitter:St33d89dc_4 sitter:St6e5b2c4_3 sitter:St6e5b2c4_5 sitter:St5bdbaf3_5 sitter:St5737809_1 sitter:St5737809_2 sitter:St5737809_3 sitter:St5737809_4 sitter:St5737809_5 sitter:Std87b361_2 sitter:Std87b361_3 sitter:Std87b361_4 sitter:S256_1 sitter:S256_2 sitter:Std235132_1 sitter:S-HT025_1 sitter:S-HT025_2 sitter:S-HT025_4 sitter:Snk036_1 sitter:Snk036_2 sitter:Snk036_3 sitter:Sk7421dd_1 sitter:Sk7421dd_2 sitter:Sk7421dd_3 sitter:S194_2 sitter:S210_2 sitter:S210_3 sitter:S250_2 sitter:S250_3 sitter:S250_5 sitter:S261_2 sitter:S261_3 sitter:S278_2 sitter:S278_3 sitter:S278_5 sitter:S-ST0150_1 sitter:S150_1 sitter:S150_2 sitter:S150_3 sitter:S159_2 sitter:S159_3 sitter:Stb187078_1 sitter:Stb187078_2 sitter:S170_1 sitter:S170_2 sitter:S275_1 sitter:S275_2 sitter:S-ST1190_1 sitter:S-ST1190_3 sitter:S185_4 sitter:Scc56a8d_1 sitter:Scc56a8d_2 sitter:Scc56a8d_3 sitter:Scc56a8d_4 sitter:Snk032_1 sitter:Snk032_4 sitter:St8782f38_3 sitter:S-HT043_2 sitter:SC070_2 sitter:St387944a_5 sitter:S-ST1047_3 sitter:S183_1 sitter:S183_2 sitter:S222_1 sitter:S222_2 sitter:S222_3 sitter:S224_1 sitter:S224_2 sitter:S279_1 sitter:S279_2 sitter:Std7fa223_1 sitter:Std7fa223_2 sitter:Stab8c3f2_2 sitter:Stab8c3f2_4 sitter:St9ebddde_4 sitter:St9ebddde_5 sitter:Sta3e6d9c_1 sitter:Sta3e6d9c_4 sitter:Sta3e6d9c_5 sitter:S228_1 sitter:S228_2 sitter:S271_1 sitter:S271_2 sitter:S271_3 sitter:St672fd08_4 sitter:St675eb78_1 sitter:Snk026_2 sitter:SC008_1 sitter:SC008_2 sitter:SC008_3 sitter:S191_1 sitter:S191_2 sitter:S191_3 sitter:S237_1 sitter:S237_2 sitter:St77b762f_2 sitter:St77b762f_3 sitter:St77b762f_4 sitter:Snk005_1 sitter:Snk005_2 sitter:Snk005_3 sitter:Snk005_4 sitter:S166_3 sitter:S166_5 sitter:St0268419_3 sitter:Scf95ca1_1 sitter:Scf95ca1_2 sitter:Scf95ca1_3 sitter:Scf95ca1_4 sitter:S-ST0256_1 sitter:S-ST0256_3 sitter:S-ST0256_4 sitter:S-ST0256_5 sitter:St00511ed_1 sitter:St00511ed_2 sitter:Sc97b323_1 sitter:Sc97b323_2 sitter:Sc97b323_3 sitter:S174_1 sitter:S-ST0586_2 sitter:S157_3 sitter:S157_4 sitter:S157_5 sitter:St7079a77_1 sitter:S-ST0711_1 sitter:S225_2 sitter:S225_3 sitter:S242_1 sitter:Stca90bff_1 sitter:Stca90bff_2 sitter:Stca90bff_3 sitter:Stca90bff_4 sitter:Stca90bff_5 sitter:St5677b6b_2 sitter:St5677b6b_3 sitter:St5677b6b_4 sitter:St7abf7a9_1 sitter:St7abf7a9_3 sitter:S207_2 sitter:S231_1 sitter:S239_1 sitter:S254_1 sitter:S254_2 sitter:S254_3 sitter:S259_1 sitter:S259_2 sitter:S259_3 sitter:S276_2 sitter:S276_3 sitter:S284_1 sitter:St3c1d2b0_1 sitter:St3c1d2b0_2 sitter:St3c1d2b0_3 sitter:St21e1f8d_2 sitter:SC064_2 sitter:Sce2b5b9_1 sitter:Sce2b5b9_2 sitter:Sce2b5b9_3 sitter:Sce2b5b9_4 sitter:St93865bc_1 sitter:St93865bc_2 sitter:Sk0a83aa_1 sitter:Sk0a83aa_2 sitter:Stc1472d3_4 sitter:Snk028_1 sitter:Snk028_2 sitter:Snk028_3 sitter:Snk028_4 sitter:Snk028_5 sitter:Snk038_1 sitter:Snk038_3 sitter:S219_1 sitter:S277_1 sitter:S277_2 sitter:S277_3 sitter:S318_1 sitter:S318_2 sitter:S318_3 sitter:S318_4 sitter:S318_5 sitter:Sta7b7916_3 sitter:Sta7b7916_5 sitter:S260_1 sitter:St554946a_1 sitter:Scf47b77_1 sitter:Scf47b77_4 sitter:Sk19d44c_1 sitter:Sk19d44c_2 sitter:Sk19d44c_3 sitter:S287_1 sitter:S287_2 sitter:S287_3 sitter:Sk0d54e5_1 sitter:Sk00d77c_3 sitter:St2715196_2 sitter:S-HT010_1 sitter:S-HT010_2 sitter:St0d0eb92_1 sitter:S-ST1234_4 sitter:St20f63ae_4 sitter:Stcd15e12_1 sitter:Stcd15e12_2 sitter:Stcd15e12_3 sitter:Stcd15e12_4 sitter:Stcd15e12_5 sitter:Snk014_3 sitter:Snk014_4 sitter:S258_1 sitter:S258_2 sitter:S258_3 sitter:Stb41e586_1 sitter:Stb41e586_2 sitter:Stb41e586_3 sitter:Stb41e586_4 sitter:Stb41e586_5 sitter:S-HT021_1 sitter:S-HT021_2 sitter:S-HT021_3 sitter:S329_1 sitter:S329_2 sitter:S329_3 sitter:S329_4 sitter:S329_5 sitter:Snk011_1 sitter:Snk011_2 sitter:St2268364_5 sitter:Sk645c83_2 sitter:Snk040_4 sitter:S-HT053_1 sitter:S-HT053_2 sitter:S249_1 sitter:S249_2 sitter:S-HT054_3 sitter:S-HT054_4 sitter:S-HT054_5 sitter:S-ST0020_1 sitter:S-ST0020_2 sitter:S-ST0020_5 sitter:St805b901_2 sitter:St805b901_3 sitter:St805b901_5 sitter:Sk6ab3ea_1 sitter:Sk6ab3ea_3 sitter:S152_1 sitter:S152_2 sitter:S152_4 sitter:S152_5 sitter:S282_3 sitter:Stfb29a2d_1 sitter:Stfb29a2d_2 sitter:Stfb29a2d_5 sitter:Stf3e54a6_1 sitter:Stf3e54a6_2 sitter:Stf3e54a6_3 sitter:Stf3e54a6_4 sitter:St46539a4_1 sitter:St46539a4_2 sitter:St46539a4_3 sitter:Sc23c7dc_2 sitter:S-ST0782_2 sitter:S-ST0782_3 sitter:St8a0cd0a_2 sitter:St8a0cd0a_3 sitter:S-HT003_1 sitter:St864039e_1 sitter:St864039e_3 sitter:St864039e_5 sitter:S-ST0608_1 sitter:St3b5c7bd_1 sitter:St3b5c7bd_2 sitter:St3b5c7bd_3 sitter:St3b5c7bd_4 sitter:St3b5c7bd_5 sitter:S172_1 sitter:S172_2 sitter:S172_3 sitter:S172_4 sitter:S172_5 sitter:SC003_2 sitter:SC028_1 sitter:SC028_4 sitter:SC067_1 sitter:SC067_2 sitter:St140abb7_1 sitter:St140abb7_2 sitter:St140abb7_3 sitter:St140abb7_4 sitter:St140abb7_5 sitter:St4294cff_2 sitter:St4294cff_3 sitter:Sc092b10_1 sitter:Sc092b10_2 sitter:Sc092b10_3 sitter:Snk039_4 sitter:St56f0ac0_2 sitter:St56f0ac0_3 sitter:St56f0ac0_4 sitter:S-ST0549_1 sitter:S-ST0549_2 sitter:S-ST0549_3 sitter:S-ST0549_4 sitter:St30e42ed_4 sitter:SC006_1 sitter:SC006_2 sitter:SC006_3 sitter:S252_4 sitter:S326_3 sitter:Stf0328d3_2 sitter:Stf0328d3_3 sitter:Stf0328d3_4 sitter:Stf0328d3_5 sitter:Snk012_3 sitter:Snk012_5 sitter:S-HT039_1 sitter:St7ad4fae_1 sitter:S-ST0687_1 sitter:Sce5cb1e_3 sitter:Sce5cb1e_4 sitter:S-ST0798_5 sitter:St0ab892f_1 sitter:SC023_5 sitter:St79282c2_1 sitter:St543eb82_1 sitter:St543eb82_2 sitter:St543eb82_3 sitter:St6db801b_1 sitter:Sc1fa21f_4 sitter:S-ST1607_4 sitter:S-ST1372_1 sitter:Stdc20d17_1 sitter:Sk0bfea5_1 sitter:Sk0bfea5_3".split()
+          cmd=['python3','tools/photo_import.py','/tmp/cand','--keep']+keep
+          r=subprocess.run(cmd,capture_output=True,text=True); print(r.stdout[-1500:], r.stderr[-800:])
+          sys.exit(r.returncode)
+          PY
+          node tests/photo-ratio.test.cjs; git status --short | wc -l
+      - name: 作り直し2回（バイト一致の確認）
+        run: |
+          for i in 1 2; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git diff HEAD | md5sum > /tmp/dm$i.txt; echo "pass $i diffmd5 $(cat /tmp/dm$i.txt)"; done; echo "diff-md5 same: $(cmp -s /tmp/dm1.txt /tmp/dm2.txt && echo yes || echo no)"
+          node -e "const z=require('zlib'),fs=require('fs');console.log('ROJIN_GZ_AFTER',z.gzipSync(fs.readFileSync('rojin-home/index.html','utf8'),{level:9}).length)"
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          grep "^NG" /tmp/gate_rules.log | head -8 | cut -c1-300 | sed "s/^/RULESNG /" || true
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "TEST FAIL exit=$rc $f :: $(grep -E 'bytes gzipped|Error|FAIL' /tmp/one.log | head -3 | tr '\n' ' ')"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          exit $fail
+      - name: コミット
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --porcelain | awk '{print $2}' | grep -v -E '^(.github/)' > /tmp/commitset.txt; echo "COMMITSET files $(wc -l < /tmp/commitset.txt)"; xargs git add < /tmp/commitset.txt
+          git rm -q --cached -f .github/workflows/*seo-helper.yml .github/workflows/*ph4cand.zip 2>/dev/null || true
+          git commit -qm "[E] ペットシッターの公式写真：250事業者・537枚（公式サイトの写真・内容を目で確認したものだけ）"
+          git push -f origin HEAD:refs/heads/NORI-silver-ph4s-out
+          git log -1 --format='HEAD %H'
+      - name: 全国ページの実測
+        if: always()
+        run: |
+          git show origin/main:rojin-home/index.html | grep -o 'data-fid="[^"]*"' | sort -u > /tmp/fb.txt; grep -o 'data-fid="[^"]*"' rojin-home/index.html | sort -u > /tmp/fa.txt; echo "FIDS before $(wc -l < /tmp/fb.txt) after $(wc -l < /tmp/fa.txt) lost $(comm -23 /tmp/fb.txt /tmp/fa.txt | wc -l)"
+          git show origin/main:rojin-home/index.html > /tmp/m.html; node -e "const z=require('zlib'),fs=require('fs');for(const f of ['/tmp/m.html','rojin-home/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
+          git diff origin/main --stat -- rojin-home tools | tail -3
