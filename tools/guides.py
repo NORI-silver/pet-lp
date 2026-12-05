@@ -774,6 +774,9 @@ GUIDES.extend(TOPIC_GUIDES7)
 # 第8弾：猫の便秘・猫の下痢・犬の花粉症・年末年始の誤飲・犬の膵炎（tools/guides_topics8.py、2026-12-05）。
 from guides_topics8 import TOPIC_GUIDES8
 GUIDES.extend(TOPIC_GUIDES8)
+# 第9弾：猫の腎臓病・猫の風邪・犬の目やに・犬が足を引きずる・猫の甲状腺機能亢進症（tools/guides_topics9.py、2026-12-05）。
+from guides_topics9 import TOPIC_GUIDES9
+GUIDES.extend(TOPIC_GUIDES9)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
