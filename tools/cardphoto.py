@@ -41,6 +41,19 @@ CSS = ('<style id="cp-css">'
        '</style>')
 
 
+_KINDS = None
+def kind_label(path):
+    """写真1枚の種類の言葉（外観・室内…）。tools/photo_kinds.json にあるものだけ。なければ空（Nori 2026-12-06：外観・室内・居室などを見て選びたい）。"""
+    global _KINDS
+    if _KINDS is None:
+        try:
+            d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo_kinds.json"), encoding="utf-8"))
+            _KINDS = ({k: d["kinds"][v] for k, v in d["photos"].items()})
+        except Exception:
+            _KINDS = {}
+    return _KINDS.get(path, "")
+
+
 def norm(u):
     u = html.unescape(u or "").split("#")[0]
     u = re.sub(r"[?&]utm_[^&]*", "", u)
@@ -69,7 +82,7 @@ def strip(x, name, gph="", compact=False):
     ps = x["photos"][:5]
     alt = html.escape(re.sub(r"<[^>]+>", "", name))
     rs = x.get("ratio") or []
-    imgs = "".join(f'<i class="cs-ph-i"><img class="b" src="{html.escape(p)}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="{html.escape(p)}" alt="{alt}の写真{i + 1}" loading="lazy" decoding="async"></i>' for i, p in enumerate(ps))
+    imgs = "".join(f'<i class="cs-ph-i"><img class="b" src="{html.escape(p)}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="{html.escape(p)}" alt="{alt}の写真{i + 1}{"（" + kind_label(p) + "）" if kind_label(p) else ""}" loading="lazy" decoding="async"></i>' for i, p in enumerate(ps))
     n = f'<span class="cs-ph-n" aria-hidden="true">📷 {len(ps)}</span>' if len(ps) > 1 else ""
     cr = ""
     if x.get("by") != "owner" and x.get("credit"):  # サイトの決まり（CC BY など）や事業者の許可の条件で出どころの表示が要る
@@ -78,7 +91,7 @@ def strip(x, name, gph="", compact=False):
     # 全国ページ（SEO 検査の上限 60KB gzip）だけ、1枚目の写真は書いておき（JS がなくても・読み込み中も空にならない）、2枚目以降・ぼかしの背景・枚数の札は ga.js が足す
     # （_1 〜 _N の並びの写真に限る。枚数・ドット・矢印・全体表示・出どころの表示は同じ）。県のページは今まで通り全部書く。
     if compact and ps[0].endswith("_1.webp") and all(p == ps[0][:-6] + "%d.webp" % (i + 1) for i, p in enumerate(ps)):
-        return (f'<div class="cs-ph"{g} data-n="{len(ps)}"><div class="cs-ph-s"><i class="cs-ph-i"><img src="{html.escape(ps[0])}" alt="{alt}の写真1" loading="lazy" decoding="async"></i></div>{cr}</div>')
+        return (f'<div class="cs-ph"{g} data-n="{len(ps)}"><div class="cs-ph-s"><i class="cs-ph-i"><img src="{html.escape(ps[0])}" alt="{alt}の写真1{"（" + kind_label(ps[0]) + "）" if kind_label(ps[0]) else ""}" loading="lazy" decoding="async"></i></div>{cr}</div>')
     return f'<div class="cs-ph"{g}><div class="cs-ph-s">{imgs}</div>{n}{cr}</div>'
 
 
