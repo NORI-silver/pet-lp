@@ -21,6 +21,6 @@ function check(p){
   assert.ok(/data-taxi-cta="/.test(h) || p==='sougi/index.html', p+' has no pet taxi button (tools/taxi_cta.py)');
 }
 DIRS.forEach(d=>{ if(fs.existsSync(d)) walk(d); });
-for(const f of ALLOW){ const n=fs.statSync('.'+f).size; assert.ok(n<=MAX_JS, f+' is '+n+' bytes (limit '+MAX_JS+')'); }
+for(const f of [...ALLOW,'/facility-form.js']){ const n=fs.statSync('.'+f).size; assert.ok(n<=MAX_JS, f+' is '+n+' bytes (limit '+MAX_JS+')'); }
 assert.ok(pages>100, 'only '+pages+' info pages found');
 console.log('PASS: '+pages+' info pages stay light (largest '+big[1]+' '+Math.round(big[0]/1024)+'KB gz)');
