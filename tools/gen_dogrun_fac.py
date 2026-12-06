@@ -140,7 +140,7 @@ RADJ = {"北海道":["東北"],"東北":["関東","中部","北海道"],"関東"
 
 
 # 薄さの境目にあるページはリンク文言の追加で薄い判定と往復するので、固定で外す（s857664 と同じ手）
-MORE_SKIP = {"/dogrun/chiba/d178/"}
+MORE_SKIP = {"/dogrun/chiba/d178/", "/dogrun/kanagawa/d078/", "/dogrun/kanagawa/d015/"}
 
 
 def _more_links():
