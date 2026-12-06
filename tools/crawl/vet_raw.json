@@ -1,167 +1,48 @@
 {
- "_note": "w-dogrun 12/6 #30 fetch",
+ "_note": "w-dogrun 12/6 #31 fetch",
  "search": [],
  "fetch": [
   {
-   "pref": "N30:x",
-   "url": "https://dog-run.jp/",
+   "pref": "N31:x",
+   "url": "https://www.dalwhinnie-village.com/dog-run",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|village|park)",
+   "max": 5
   },
   {
-   "pref": "N30:x",
-   "url": "http://www.104942.jp/",
+   "pref": "N31:x",
+   "url": "https://www.dalwhinnie-village.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|village|park)",
+   "max": 5
   },
   {
-   "pref": "N30:x",
-   "url": "http://www.welina-dogpark.com/",
+   "pref": "N31:x",
+   "url": "https://www.dogresort-hitachi.com/dayuse/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|village|park)",
+   "max": 5
   },
   {
-   "pref": "N30:x",
-   "url": "https://wanandwan.com/dogrun/price/",
+   "pref": "N31:x",
+   "url": "https://www.dogresort-hitachi.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|village|park)",
+   "max": 5
   },
   {
-   "pref": "N30:x",
-   "url": "https://dogrun-ishihara.com/",
+   "pref": "N31:x",
+   "url": "https://ishikari-kanri.main.jp/park_tar/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|village|park)",
+   "max": 5
   },
   {
-   "pref": "N30:x",
-   "url": "https://www.dag-cafe.jp/dogrun",
+   "pref": "N31:x",
+   "url": "https://www.city.ishikari.hokkaido.jp/soshiki/toshis/2915.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://www.ani-terrace.com/dog_run/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://whatawon.co.jp/info_dogrun/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://www.ramber-dog-field.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://megdog.jp/dogrun.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://www.yuenabc.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://www.joyful-ak.com/petworld/dogrun",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://mppf.or.jp/awaki/dogrun/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://doggarden.jp/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://michinoku55dog.com/doglandk/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://www.dogwoodgarden.jp/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://cafekuruminoki.com/about",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://cabotcha.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://rosa-field.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://www.liberty2014.jp/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://fgkomono.com/dog_garden/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://hotel-mild.jp/green-tail-cafe/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
-  },
-  {
-   "pref": "N30:x",
-   "url": "https://www.dogcafeokiku.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
-   "max": 4
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|village|park)",
+   "max": 5
   }
  ]
 }
