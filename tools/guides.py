@@ -851,6 +851,9 @@ GUIDES.extend(TOPIC_GUIDES31)
 # 第32弾：犬のがん・猫のがんのサイン・チェリーアイ・犬の疥癬と毛包虫症・猫アレルギー（tools/guides_topics32.py、2026-12-06）。
 from guides_topics32 import TOPIC_GUIDES32
 GUIDES.extend(TOPIC_GUIDES32)
+# 第33弾：犬の寿命・猫の寿命・犬の肝臓の病気・犬のワクチンの副反応・犬の耳血腫（tools/guides_topics33.py、2026-12-06）。
+from guides_topics33 import TOPIC_GUIDES33
+GUIDES.extend(TOPIC_GUIDES33)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
