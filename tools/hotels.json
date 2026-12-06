@@ -21828,6 +21828,72 @@
    "pickup": true
   },
   {
+   "id": "PH-HT057",
+   "name": "ぺっとはうす あるポカ",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://arupoka.com/",
+   "city": "札幌市",
+   "services": "ペットホテル、トリミング",
+   "addr": "北海道札幌市豊平区豊平5条3丁目2-26スギテックビル1階",
+   "cat": true,
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "※駐車場代金が別途かかります。",
+     "src": "https://arupoka.com/service/petsitter.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎をご希望されるお客様へ",
+     "src": "https://arupoka.com/service/trimming.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "また、安心安全のため初回時にはワクチン証明書をご掲示ください。",
+     "src": "https://arupoka.com/service/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：ペットホテル受付 10:00~18:00",
+     "src": "https://arupoka.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1日2回：小・中型犬 ~10kg 2,800円",
+     "src": "https://arupoka.com/service/kaigo.html",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 2800
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "猫ちゃんは専用のキャットルーム(3段ゲージ)でお預かり致します。(見守りカメラでお泊りの様子を見て頂けます）",
+     "src": "https://arupoka.com/service/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "様子の報告",
+     "v": "食事・トイレ掃除・お部屋の換気など飼い主様へ写真付きで様子をご報告させていただきます。",
+     "src": "https://arupoka.com/service/petsitter.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
    "id": "PH-HT088",
    "name": "トリミングサロンWagTail",
    "prefs": [
@@ -31559,6 +31625,128 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH086",
+   "name": "武田動物病院",
+   "prefs": [
+    "兵庫県"
+   ],
+   "city": "神戸市須磨区",
+   "url": "https://www.takeda-ah.com/pet/pethotel/",
+   "large": true,
+   "services": "動物病院のペットホテル（犬・猫）",
+   "cat": true,
+   "vet": true,
+   "max_kg": 50,
+   "large_basis": "料金表",
+   "trust": {
+    "visit": {
+     "v": "見学できる",
+     "quote": "お部屋は事前に見学していただくことも可能です",
+     "src": "https://www.takeda-ah.com/pet/pethotel/",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "神保保第0718012号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "神戸市",
+     "until": "2029-03-07",
+     "by": "site",
+     "src": "https://www.takeda-ah.com/pet/pethotel/",
+     "quote": "神保保第0718012号"
+    }
+   },
+   "facts": [
+    {
+     "k": "料金",
+     "v": "投薬が必要で薬が3種類以上の場合、投薬料として一泊500円頂戴します。",
+     "src": "https://www.takeda-ah.com/pet/pethotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預かり、お迎えどちらも診療時間内にお願いします。午前は9時～12時、午後は16時～19時です。",
+     "src": "https://www.takeda-ah.com/pet/pethotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "当院には駐車場が6台分ございます。",
+     "src": "https://www.takeda-ah.com/overview/contact/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "対応クレジットカード",
+     "src": "https://www.takeda-ah.com/guide/owner/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "ワクチン証明書",
+     "src": "https://www.takeda-ah.com/guide/owner/",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "id": "PH089",
+   "name": "ファミリー動物クリニック",
+   "prefs": [
+    "兵庫県"
+   ],
+   "city": "神戸市北区",
+   "url": "https://family-ac.com/pet-hotel/",
+   "large": true,
+   "services": "動物病院のペットホテル（犬・猫）",
+   "cat": true,
+   "vet": true,
+   "large_basis": "料金表",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "4500円～/泊。4000円・5000円～/泊",
+     "src": "https://family-ac.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "15台駐車可能",
+     "src": "https://family-ac.com/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00～19:00",
+     "src": "https://family-ac.com/trimming/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日：毎水曜日・日曜日",
+     "src": "https://family-ac.com/trimming/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "10種以上のワクチンを接種していること、発情がきている仔犬は参加を控えてください。",
+     "src": "https://family-ac.com/puppy-training/",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ]
+  },
+  {
    "id": "PHtf8d607d",
    "name": "Little Sky",
    "prefs": [
@@ -34600,72 +34788,6 @@
      "k": "様子の報告",
      "v": "◇ペットさんの様子を写真付きのメールやLINE、または日誌にてご報告いたします。",
      "src": "https://www.petsitter-hanahana.com/concept.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
-  },
-  {
-   "id": "PH-HT057",
-   "name": "ぺっとはうす あるポカ",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://arupoka.com/",
-   "city": "札幌市",
-   "services": "ペットホテル、トリミング",
-   "addr": "北海道札幌市豊平区豊平5条3丁目2-26スギテックビル1階",
-   "cat": true,
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "※駐車場代金が別途かかります。",
-     "src": "https://arupoka.com/service/petsitter.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎をご希望されるお客様へ",
-     "src": "https://arupoka.com/service/trimming.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "また、安心安全のため初回時にはワクチン証明書をご掲示ください。",
-     "src": "https://arupoka.com/service/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：ペットホテル受付 10:00~18:00",
-     "src": "https://arupoka.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "1日2回：小・中型犬 ~10kg 2,800円",
-     "src": "https://arupoka.com/service/kaigo.html",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 2800
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "猫ちゃんは専用のキャットルーム(3段ゲージ)でお預かり致します。(見守りカメラでお泊りの様子を見て頂けます）",
-     "src": "https://arupoka.com/service/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "様子の報告",
-     "v": "食事・トイレ掃除・お部屋の換気など飼い主様へ写真付きで様子をご報告させていただきます。",
-     "src": "https://arupoka.com/service/petsitter.html",
      "by": "site",
      "checked": "2026-11-30"
     }
@@ -50336,6 +50458,56 @@
    "large_basis": "文"
   },
   {
+   "id": "PH088",
+   "name": "たむら動物病院",
+   "prefs": [
+    "兵庫県"
+   ],
+   "city": "神戸市須磨区",
+   "url": "https://www.tamura-ah.jp/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB",
+   "large": true,
+   "services": "動物病院のペットホテル（犬・猫）",
+   "cat": true,
+   "vet": true,
+   "large_basis": "料金表",
+   "trust": {
+    "reg": {
+     "no": "神保保第0712001号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "神戸市",
+     "until": "2027-05-06",
+     "by": "site",
+     "src": "https://www.tamura-ah.jp/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB",
+     "quote": "神保保第0712001号"
+    }
+   },
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "伝染病蔓延予防のため、1年以内に混合ワクチンを接種していないワンちゃん、ねこちゃんはお預かりできません。",
+     "src": "https://www.tamura-ah.jp/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場は、病院前に4台分ございます。",
+     "src": "https://www.tamura-ah.jp/%E4%BA%A4%E9%80%9A%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1泊2日：小型犬・猫6,600円・中型犬8,800円・大型犬11,000円",
+     "src": "https://www.tamura-ah.jp/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 6600
+    }
+   ]
+  },
+  {
    "id": "PHt4796e8f",
    "name": "トリミングサロン とっぷどっぐ",
    "prefs": [
@@ -59851,6 +60023,45 @@
    ],
    "checked": "2026-11-23",
    "cat": true
+  },
+  {
+   "id": "PH-HT221",
+   "name": "わんこのしっぽ",
+   "prefs": [
+    "福島県"
+   ],
+   "url": "https://www.wanshippo.com/",
+   "city": "福島市",
+   "services": "ペットホテル、トリミング、一時預かり",
+   "addr": "福島県福島市飯野町青木字長畑１０－１",
+   "large": true,
+   "large_basis": "文",
+   "cat": true,
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "送迎",
+     "v": "送迎なし(必要な場合、要相談)",
+     "src": "https://www.wanshippo.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "宿泊前に混合ワクチンの証明書を確認させていただきます。",
+     "src": "https://www.wanshippo.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "24時間対応ペットホテルで、小型犬から大型犬までのお泊り可能。",
+     "src": "https://www.wanshippo.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ]
   },
   {
    "id": "PHtc770b11",
@@ -71246,6 +71457,36 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH-HT238",
+   "name": "ふれあい動物病院",
+   "prefs": [
+    "青森県"
+   ],
+   "url": "http://fureai-ah.net/service/index.html",
+   "city": "十和田市",
+   "services": "ペットホテル、トリミング、動物病院",
+   "addr": "青森県十和田市西二十二番町5-1",
+   "cat": true,
+   "vet": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "※駐車場5台",
+     "src": "http://fureai-ah.net/hospital_guide/index.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "(※お互いのワンちゃん・ネコちゃんを感染症から守るためです。",
+     "src": "http://fureai-ah.net/service/index.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ]
+  },
+  {
    "id": "PH-HT041",
    "name": "ドッグサロンRa+",
    "prefs": [
@@ -71948,128 +72189,6 @@
      "k": "駐車場",
      "v": "駐車スペース3台分のご用意があります。",
      "src": "https://toah.jp/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "PH086",
-   "name": "武田動物病院",
-   "prefs": [
-    "兵庫県"
-   ],
-   "city": "神戸市須磨区",
-   "url": "https://www.takeda-ah.com/pet/pethotel/",
-   "large": true,
-   "services": "動物病院のペットホテル（犬・猫）",
-   "cat": true,
-   "vet": true,
-   "max_kg": 50,
-   "large_basis": "料金表",
-   "trust": {
-    "visit": {
-     "v": "見学できる",
-     "quote": "お部屋は事前に見学していただくことも可能です",
-     "src": "https://www.takeda-ah.com/pet/pethotel/",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "神保保第0718012号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "神戸市",
-     "until": "2029-03-07",
-     "by": "site",
-     "src": "https://www.takeda-ah.com/pet/pethotel/",
-     "quote": "神保保第0718012号"
-    }
-   },
-   "facts": [
-    {
-     "k": "料金",
-     "v": "投薬が必要で薬が3種類以上の場合、投薬料として一泊500円頂戴します。",
-     "src": "https://www.takeda-ah.com/pet/pethotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "お預かり、お迎えどちらも診療時間内にお願いします。午前は9時～12時、午後は16時～19時です。",
-     "src": "https://www.takeda-ah.com/pet/pethotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "当院には駐車場が6台分ございます。",
-     "src": "https://www.takeda-ah.com/overview/contact/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "対応クレジットカード",
-     "src": "https://www.takeda-ah.com/guide/owner/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "ワクチン証明書",
-     "src": "https://www.takeda-ah.com/guide/owner/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "PH089",
-   "name": "ファミリー動物クリニック",
-   "prefs": [
-    "兵庫県"
-   ],
-   "city": "神戸市北区",
-   "url": "https://family-ac.com/pet-hotel/",
-   "large": true,
-   "services": "動物病院のペットホテル（犬・猫）",
-   "cat": true,
-   "vet": true,
-   "large_basis": "料金表",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "4500円～/泊。4000円・5000円～/泊",
-     "src": "https://family-ac.com/pet-hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "15台駐車可能",
-     "src": "https://family-ac.com/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00～19:00",
-     "src": "https://family-ac.com/trimming/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "定休日：毎水曜日・日曜日",
-     "src": "https://family-ac.com/trimming/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "10種以上のワクチンを接種していること、発情がきている仔犬は参加を控えてください。",
-     "src": "https://family-ac.com/puppy-training/",
      "by": "site",
      "checked": "2026-11-23"
     }
@@ -80356,56 +80475,6 @@
    "large_basis": "文"
   },
   {
-   "id": "PH088",
-   "name": "たむら動物病院",
-   "prefs": [
-    "兵庫県"
-   ],
-   "city": "神戸市須磨区",
-   "url": "https://www.tamura-ah.jp/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB",
-   "large": true,
-   "services": "動物病院のペットホテル（犬・猫）",
-   "cat": true,
-   "vet": true,
-   "large_basis": "料金表",
-   "trust": {
-    "reg": {
-     "no": "神保保第0712001号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "神戸市",
-     "until": "2027-05-06",
-     "by": "site",
-     "src": "https://www.tamura-ah.jp/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB",
-     "quote": "神保保第0712001号"
-    }
-   },
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "伝染病蔓延予防のため、1年以内に混合ワクチンを接種していないワンちゃん、ねこちゃんはお預かりできません。",
-     "src": "https://www.tamura-ah.jp/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場は、病院前に4台分ございます。",
-     "src": "https://www.tamura-ah.jp/%E4%BA%A4%E9%80%9A%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "1泊2日：小型犬・猫6,600円・中型犬8,800円・大型犬11,000円",
-     "src": "https://www.tamura-ah.jp/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB",
-     "by": "site",
-     "checked": "2026-12-01",
-     "yen": 6600
-    }
-   ]
-  },
-  {
    "id": "PHk69f092",
    "name": "WANLS STYLE",
    "prefs": [
@@ -86315,45 +86384,6 @@
      "k": "定休日",
      "v": "年中無休",
      "src": "https://hapi-suma.jp/company/premier-dog-hotel/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
-   "id": "PH-HT221",
-   "name": "わんこのしっぽ",
-   "prefs": [
-    "福島県"
-   ],
-   "url": "https://www.wanshippo.com/",
-   "city": "福島市",
-   "services": "ペットホテル、トリミング、一時預かり",
-   "addr": "福島県福島市飯野町青木字長畑１０－１",
-   "large": true,
-   "large_basis": "文",
-   "cat": true,
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "送迎",
-     "v": "送迎なし(必要な場合、要相談)",
-     "src": "https://www.wanshippo.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "宿泊前に混合ワクチンの証明書を確認させていただきます。",
-     "src": "https://www.wanshippo.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "対象の動物",
-     "v": "24時間対応ペットホテルで、小型犬から大型犬までのお泊り可能。",
-     "src": "https://www.wanshippo.com/",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -95735,36 +95765,6 @@
      "k": "用意するもの",
      "v": "1年以内の混合ワクチン接種済み",
      "src": "https://www.cosmosdobutsuclinic.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
-   "id": "PH-HT238",
-   "name": "ふれあい動物病院",
-   "prefs": [
-    "青森県"
-   ],
-   "url": "http://fureai-ah.net/service/index.html",
-   "city": "十和田市",
-   "services": "ペットホテル、トリミング、動物病院",
-   "addr": "青森県十和田市西二十二番町5-1",
-   "cat": true,
-   "vet": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "※駐車場5台",
-     "src": "http://fureai-ah.net/hospital_guide/index.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "(※お互いのワンちゃん・ネコちゃんを感染症から守るためです。",
-     "src": "http://fureai-ah.net/service/index.html",
      "by": "site",
      "checked": "2026-11-29"
     }
