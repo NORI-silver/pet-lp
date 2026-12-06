@@ -1,0 +1,1636 @@
+@charset "UTF-8";
+/* Scss Document */
+/* CSS Document */
+* {
+  box-sizing: border-box;
+  text-decoration: none !important;
+  font-family: "NotoSansCJKjp-Regular";
+  color: #804f22; }
+
+html {
+  font-size: 22px; }
+  html i {
+    font-style: normal !important; }
+
+@font-face {
+  font-family: "NotoSansCJKjp-Regular";
+  src: url(../webfont/NotoSansCJKjp-Regular.woff); }
+
+@font-face {
+  font-family: "NotoSerifJP-Regular";
+  src: url(../webfont/NotoSerifJP-Regular.woff); }
+
+@font-face {
+  font-family: "NotoSansCJKjp-Regular_ver.woff";
+  src: url(../webfont/NotoSansCJKjp-Regular_ver.woff); }
+
+@font-face {
+  font-family: "NotoSerifJP-t.woff";
+  src: url(../webfont/NotoSerifCJKjp-Regular.woff); }
+
+@font-face {
+  font-family: "NotoSansCJKjp-Light";
+  src: url(../webfont/NotoSansCJKjp-Light.woff); }
+
+.selifFont {
+  font-family: "游明朝体", "Yu Mincho", "YuMincho", "NotoSerifCJKjp-Regular", serif; }
+
+.fSize16 {
+  font-size: 16px;
+  /*IE9以下で反映されるよう記述*/
+  font-size: 0.72727rem; }
+  @media only screen and (max-width: 1280px) {
+    .fSize16 {
+      font-size: 16px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.72727rem; } }
+  @media only screen and (max-width: 1024px) {
+    .fSize16 {
+      font-size: 16px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.72727rem; } }
+  @media only screen and (max-width: 768px) {
+    .fSize16 {
+      font-size: 14.54545px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.66116rem; } }
+  @media only screen and (max-width: 640px) {
+    .fSize16 {
+      font-size: 13.33333px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.60606rem; } }
+
+.fSize18 {
+  font-size: 18px;
+  /*IE9以下で反映されるよう記述*/
+  font-size: 0.81818rem; }
+  @media only screen and (max-width: 1280px) {
+    .fSize18 {
+      font-size: 18px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.81818rem; } }
+  @media only screen and (max-width: 1024px) {
+    .fSize18 {
+      font-size: 18px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.81818rem; } }
+  @media only screen and (max-width: 768px) {
+    .fSize18 {
+      font-size: 16.36364px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.7438rem; } }
+  @media only screen and (max-width: 640px) {
+    .fSize18 {
+      font-size: 15px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.68182rem; } }
+
+.fSize24 {
+  font-size: 24px;
+  /*IE9以下で反映されるよう記述*/
+  font-size: 1.09091rem; }
+  @media only screen and (max-width: 1280px) {
+    .fSize24 {
+      font-size: 24px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 1.09091rem; } }
+  @media only screen and (max-width: 1024px) {
+    .fSize24 {
+      font-size: 24px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 1.09091rem; } }
+  @media only screen and (max-width: 768px) {
+    .fSize24 {
+      font-size: 21.81818px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.99174rem; } }
+  @media only screen and (max-width: 640px) {
+    .fSize24 {
+      font-size: 20px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.90909rem; } }
+
+.fSize30 {
+  font-size: 30px;
+  /*IE9以下で反映されるよう記述*/
+  font-size: 1.36364rem; }
+  @media only screen and (max-width: 1280px) {
+    .fSize30 {
+      font-size: 30px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 1.36364rem; } }
+  @media only screen and (max-width: 1024px) {
+    .fSize30 {
+      font-size: 30px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 1.36364rem; } }
+  @media only screen and (max-width: 768px) {
+    .fSize30 {
+      font-size: 27.27273px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 1.23967rem; } }
+  @media only screen and (max-width: 640px) {
+    .fSize30 {
+      font-size: 25px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 1.13636rem; } }
+
+.fSize38 {
+  font-size: 38px;
+  /*IE9以下で反映されるよう記述*/
+  font-size: 1.72727rem; }
+  @media only screen and (max-width: 1280px) {
+    .fSize38 {
+      font-size: 38px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 1.72727rem; } }
+  @media only screen and (max-width: 1024px) {
+    .fSize38 {
+      font-size: 38px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 1.72727rem; } }
+  @media only screen and (max-width: 768px) {
+    .fSize38 {
+      font-size: 34.54545px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 1.57025rem; } }
+  @media only screen and (max-width: 640px) {
+    .fSize38 {
+      font-size: 31.66667px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 1.43939rem; } }
+
+button:focus,
+a:focus {
+  outline: none; }
+
+input[type=submit], button {
+  -webkit-appearance: none; }
+
+.textIndent {
+  text-indent: -1rem;
+  padding-left: 1rem; }
+
+_::-webkit-full-page-media,
+_:future,
+:root .textIndent {
+  text-indent: -0.8em; }
+
+/* Safari用のハックは、Chromeに適用されないようにする */
+@supports (-webkit-touch-callout: none) {
+  body {
+    /* Safari用のハック */
+    height: -webkit-fill-available; } }
+
+/* Safari用のハックは、Chromeに適用されないようにする */
+@supports (-webkit-touch-callout: none) {
+  body {
+    /* Safari用のハック */
+    height: -webkit-fill-available; } }
+
+article {
+  overflow: hidden; }
+
+.oh {
+  overflow: hidden; }
+
+.w_1800 {
+  width: 95%;
+  max-width: 1800px;
+  margin: 0 auto;
+  display: block; }
+
+.w_1790 {
+  width: 95%;
+  margin: 0 auto;
+  display: block;
+  max-width: 1790px; }
+
+.w_1680 {
+  width: 95%;
+  margin: 0 auto;
+  display: block;
+  max-width: 1680px; }
+
+.w_1600 {
+  width: 95%;
+  margin: 0 auto;
+  display: block;
+  max-width: 1600px; }
+
+.w_1440 {
+  width: 95%;
+  margin: 0 auto;
+  max-width: 1440px; }
+
+.w_1340 {
+  width: 95%;
+  margin: 0 auto;
+  max-width: 1340px; }
+
+.w_1280 {
+  width: 95%;
+  display: block;
+  margin: 0 auto;
+  max-width: 1280px; }
+
+.w_1200 {
+  width: 95%;
+  display: block;
+  margin: 0 auto;
+  max-width: 1200px; }
+
+.w_1100 {
+  width: 95%;
+  display: block;
+  margin: 0 auto;
+  max-width: 1100px; }
+
+.w_1000 {
+  width: 95%;
+  display: block;
+  margin: 0 auto;
+  max-width: 1000px; }
+
+.w_960 {
+  width: 95%;
+  max-width: 960px;
+  margin: 0 auto; }
+
+.w_940 {
+  width: 95%;
+  max-width: 940px;
+  margin: 0 auto; }
+
+.w_840 {
+  width: 95%;
+  max-width: 840px;
+  margin: 0 auto; }
+
+.w_780 {
+  width: 95%;
+  max-width: 780px;
+  margin: 0 auto; }
+
+.w_640 {
+  width: 95%;
+  max-width: 640px;
+  margin: 0 auto; }
+
+.spBr {
+  display: none; }
+
+@media only screen and (max-width: 1280px) {
+  html {
+    font-size: 20px; } }
+
+@media only screen and (max-width: 1024px) {
+  html {
+    font-size: 18px; } }
+
+@media only screen and (max-width: 768px) {
+  html {
+    font-size: 16px; }
+  .pcBr {
+    display: none; } }
+
+@media only screen and (max-width: 640px) {
+  html {
+    font-size: 14px; }
+  .spBr {
+    display: block; }
+  .fSize16 {
+    font-size: 1rem; }
+  .fSize18 {
+    font-size: 1rem; } }
+
+header {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  max-width: 1850px;
+  z-index: 50; }
+  header h1 {
+    position: absolute;
+    left: 0;
+    top: 0; }
+  header .time {
+    position: absolute;
+    right: 0;
+    top: 0; }
+
+.swiper-container {
+  width: 100%;
+  height: 100vh;
+  max-height: 875px; }
+  .swiper-container .swiper-wrapper {
+    width: 100%;
+    height: 100%; }
+    .swiper-container .swiper-wrapper .swiper-slide {
+      width: 100%;
+      height: 100%;
+      background-repeat: no-repeat;
+      background-position: 50%;
+      background-size: cover; }
+    .swiper-container .swiper-wrapper #fade01 {
+      background-image: url(../images/fade01.jpg); }
+    .swiper-container .swiper-wrapper #fade02 {
+      background-image: url(../images/fade02.jpg); }
+    .swiper-container .swiper-wrapper #fade03 {
+      background-image: url(../images/fade03.jpg); }
+  .swiper-container .fadeInChatch {
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    transform: translateY(-40%);
+    z-index: 150;
+    width: 38vw; }
+    .swiper-container .fadeInChatch img {
+      width: 100%;
+      height: auto; }
+
+.Gnav {
+  width: 100%; }
+  .Gnav li a {
+    padding: 25px 0;
+    border-radius: 20px;
+    background-image: url(../images/navBg.png);
+    background-position: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center; }
+    .Gnav li a img {
+      margin: 0 auto; }
+    .Gnav li a figure figcaption {
+      margin-top: 8px; }
+
+.navCover {
+  background-color: #fffdf2; }
+
+.negf figure {
+  position: absolute;
+  bottom: 0; }
+  .negf figure:nth-child(1) {
+    left: 10vw;
+    bottom: 2vw; }
+  .negf figure:nth-child(2) {
+    right: 10vw; }
+
+main {
+  overflow: hidden; }
+
+.circleBox:before {
+  content: "";
+  position: absolute;
+  bottom: -45%;
+  left: -15%;
+  width: 40vw;
+  height: 40vw;
+  border-radius: 50%;
+  background-color: #fef6e9;
+  z-index: -1; }
+
+.circleBox:after {
+  content: "";
+  position: absolute;
+  bottom: -40%;
+  right: -5%;
+  width: 25vw;
+  height: 25vw;
+  border-radius: 50%;
+  background-color: #fef6e9;
+  z-index: -1; }
+
+.secTop120-Bot300 {
+  padding-top: 120px;
+  padding-left: 0px;
+  padding-bottom: 300px;
+  padding-right: 0px; }
+  @media only screen and (max-width: 1440px) {
+    .secTop120-Bot300 {
+      padding-top: 8.33333vw;
+      padding-left: 0vw;
+      padding-bottom: 20.83333vw;
+      padding-right: 0vw; } }
+  @media only screen and (max-width: 550px) {
+    .secTop120-Bot300 {
+      padding-top: 12.5vw;
+      padding-left: 0vw;
+      padding-bottom: 31.25vw;
+      padding-right: 0vw; } }
+
+.newsBox figure .time {
+  font-size: 16px;
+  /*IE9以下で反映されるよう記述*/
+  font-size: 0.72727rem;
+  margin-top: 15px;
+  display: block; }
+  @media only screen and (max-width: 1280px) {
+    .newsBox figure .time {
+      font-size: 16px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.72727rem; } }
+  @media only screen and (max-width: 1024px) {
+    .newsBox figure .time {
+      font-size: 16px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.72727rem; } }
+  @media only screen and (max-width: 768px) {
+    .newsBox figure .time {
+      font-size: 14.54545px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.66116rem; } }
+  @media only screen and (max-width: 640px) {
+    .newsBox figure .time {
+      font-size: 13.33333px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.60606rem; } }
+
+.newsBox figure figcaption {
+  font-size: 16px;
+  /*IE9以下で反映されるよう記述*/
+  font-size: 0.72727rem; }
+  @media only screen and (max-width: 1280px) {
+    .newsBox figure figcaption {
+      font-size: 16px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.72727rem; } }
+  @media only screen and (max-width: 1024px) {
+    .newsBox figure figcaption {
+      font-size: 16px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.72727rem; } }
+  @media only screen and (max-width: 768px) {
+    .newsBox figure figcaption {
+      font-size: 14.54545px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.66116rem; } }
+  @media only screen and (max-width: 640px) {
+    .newsBox figure figcaption {
+      font-size: 13.33333px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.60606rem; } }
+
+.btnCenter .btn {
+  margin: 0 auto; }
+
+.btn {
+  background-image: url(../images/btnBg.jpg);
+  display: block;
+  text-align: center;
+  width: 100%;
+  max-width: 210px;
+  padding-bottom: 5px;
+  border-radius: 40px; }
+  .btn:hover {
+    animation: btnHover linear 5s infinite; }
+  .btn span {
+    font-size: 16px;
+    /*IE9以下で反映されるよう記述*/
+    font-size: 0.72727rem; }
+    @media only screen and (max-width: 1280px) {
+      .btn span {
+        font-size: 16px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.72727rem; } }
+    @media only screen and (max-width: 1024px) {
+      .btn span {
+        font-size: 16px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.72727rem; } }
+    @media only screen and (max-width: 768px) {
+      .btn span {
+        font-size: 14.54545px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.66116rem; } }
+    @media only screen and (max-width: 640px) {
+      .btn span {
+        font-size: 13.33333px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.60606rem; } }
+
+@keyframes btnHover {
+  0% {
+    background-position: 0 100%; }
+  100% {
+    background-position: 100% 100%; } }
+
+.s42g:nth-child(1) {
+  width: 55%; }
+  .s42g:nth-child(1) figure {
+    width: 110%; }
+    .s42g:nth-child(1) figure img {
+      width: 100%;
+      height: auto; }
+
+.s42g:nth-child(2) {
+  width: 45%; }
+
+.vd984 {
+  background-image: url(../images/btnBg.jpg);
+  padding: 10px;
+  border-radius: 15px; }
+  .vd984 .inner {
+    position: relative;
+    border-radius: 5px;
+    padding: 15px 20px;
+    background-color: #f7eedf; }
+    .vd984 .inner > i {
+      position: absolute;
+      top: -12px;
+      left: 24%;
+      transform: translateY(-90%); }
+
+.flex-row-reverse .s42g:nth-child(1) {
+  position: relative; }
+
+.flex-row-reverse .s42g:nth-child(1) figure {
+  position: absolute;
+  top: 0;
+  right: 0; }
+
+.flex-row-reverse .s42g:nth-child(2) {
+  padding: 6vw 0;
+  display: flex;
+  flex-direction: row-reverse;
+  position: relative;
+  z-index: 160; }
+
+.asatBox {
+  position: relative; }
+  .asatBox .asat01 {
+    position: absolute;
+    top: 7vw;
+    right: 0;
+    z-index: -1; }
+  .asatBox .asat02 {
+    position: absolute;
+    top: 28vw;
+    left: 12vw;
+    z-index: -1; }
+
+.secTop120 {
+  padding-top: 120px;
+  padding-left: 0px;
+  padding-bottom: 0px;
+  padding-right: 0px; }
+  @media only screen and (max-width: 1440px) {
+    .secTop120 {
+      padding-top: 8.33333vw;
+      padding-left: 0vw;
+      padding-bottom: 0vw;
+      padding-right: 0vw; } }
+  @media only screen and (max-width: 550px) {
+    .secTop120 {
+      padding-top: 12.5vw;
+      padding-left: 0vw;
+      padding-bottom: 0vw;
+      padding-right: 0vw; } }
+
+.sec120 {
+  padding-top: 120px;
+  padding-left: 0px;
+  padding-bottom: 120px;
+  padding-right: 0px; }
+  @media only screen and (max-width: 1440px) {
+    .sec120 {
+      padding-top: 8.33333vw;
+      padding-left: 0vw;
+      padding-bottom: 8.33333vw;
+      padding-right: 0vw; } }
+  @media only screen and (max-width: 550px) {
+    .sec120 {
+      padding-top: 12.5vw;
+      padding-left: 0vw;
+      padding-bottom: 12.5vw;
+      padding-right: 0vw; } }
+
+.secBot120 {
+  padding-top: 0px;
+  padding-left: 0px;
+  padding-bottom: 120px;
+  padding-right: 0px; }
+  @media only screen and (max-width: 1440px) {
+    .secBot120 {
+      padding-top: 0vw;
+      padding-left: 0vw;
+      padding-bottom: 8.33333vw;
+      padding-right: 0vw; } }
+  @media only screen and (max-width: 550px) {
+    .secBot120 {
+      padding-top: 0vw;
+      padding-left: 0vw;
+      padding-bottom: 12.5vw;
+      padding-right: 0vw; } }
+
+.instagramBox a {
+  display: block; }
+
+.lineBanner a {
+  display: block;
+  max-width: 580px;
+  width: 100%;
+  margin: 0 auto; }
+
+footer {
+  background-color: #fffdf2; }
+  footer p,
+  footer span,
+  footer i {
+    font-size: 18px;
+    /*IE9以下で反映されるよう記述*/
+    font-size: 0.81818rem; }
+    @media only screen and (max-width: 1280px) {
+      footer p,
+      footer span,
+      footer i {
+        font-size: 18px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.81818rem; } }
+    @media only screen and (max-width: 1024px) {
+      footer p,
+      footer span,
+      footer i {
+        font-size: 18px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.81818rem; } }
+    @media only screen and (max-width: 768px) {
+      footer p,
+      footer span,
+      footer i {
+        font-size: 16.36364px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.7438rem; } }
+    @media only screen and (max-width: 640px) {
+      footer p,
+      footer span,
+      footer i {
+        font-size: 15px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.68182rem; } }
+  footer a {
+    font-size: 15px;
+    /*IE9以下で反映されるよう記述*/
+    font-size: 0.68182rem; }
+    @media only screen and (max-width: 1280px) {
+      footer a {
+        font-size: 15px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.68182rem; } }
+    @media only screen and (max-width: 1024px) {
+      footer a {
+        font-size: 15px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.68182rem; } }
+    @media only screen and (max-width: 768px) {
+      footer a {
+        font-size: 13.63636px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.61983rem; } }
+    @media only screen and (max-width: 640px) {
+      footer a {
+        font-size: 12.5px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.56818rem; } }
+  footer .gd83:nth-child(2) .mapBox iframe {
+    width: 100%;
+    height: 300px; }
+  footer .gd83:nth-child(3) nav {
+    width: 100%; }
+    footer .gd83:nth-child(3) nav:nth-child(1) {
+      display: block;
+      margin: 0 0 auto auto;
+      max-width: 240px; }
+      footer .gd83:nth-child(3) nav:nth-child(1) ul {
+        display: flex;
+        justify-content: space-between; }
+    footer .gd83:nth-child(3) nav:nth-child(2) {
+      display: block; }
+      footer .gd83:nth-child(3) nav:nth-child(2) ul {
+        display: flex;
+        justify-content: space-between; }
+  footer .mng {
+    padding: 0 0 0 10px;
+    border-left: 2px solid #804f22; }
+  footer .copy {
+    width: 100%;
+    display: block;
+    font-size: 13px;
+    /*IE9以下で反映されるよう記述*/
+    font-size: 0.59091rem;
+    border-top: 1px solid #804f22;
+    padding-top: 20px;
+    margin-top: 40px; }
+    @media only screen and (max-width: 1280px) {
+      footer .copy {
+        font-size: 13px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.59091rem; } }
+    @media only screen and (max-width: 1024px) {
+      footer .copy {
+        font-size: 13px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.59091rem; } }
+    @media only screen and (max-width: 768px) {
+      footer .copy {
+        font-size: 11.81818px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.53719rem; } }
+    @media only screen and (max-width: 640px) {
+      footer .copy {
+        font-size: 10.83333px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.49242rem; } }
+
+/*facility*/
+.headBox {
+  width: 100%;
+  height: 540px;
+  background-repeat: no-repeat;
+  background-position: 50%;
+  background-size: cover;
+  position: relative; }
+  .headBox .headBoxText {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 100%;
+    text-align: center;
+    transform: translateY(-50%); }
+    .headBox .headBoxText:after {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 393px;
+      height: 267px;
+      background-image: url(../images/headTxtBg.png);
+      background-size: cover;
+      transform: translateY(-50%) translateX(-50%);
+      z-index: 1;
+      opacity: 0.8; }
+    .headBox .headBoxText span {
+      position: relative;
+      z-index: 2;
+      font-size: 58px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 2.63636rem;
+      text-shadow: 2px 2px 0 #fff, -2px 2px 0 #fff, 2px -2px 0 #fff, -2px -2px 0 #fff;
+      color: #804f22; }
+      @media only screen and (max-width: 1280px) {
+        .headBox .headBoxText span {
+          font-size: 58px;
+          /*IE9以下で反映されるよう記述*/
+          font-size: 2.63636rem; } }
+      @media only screen and (max-width: 1024px) {
+        .headBox .headBoxText span {
+          font-size: 58px;
+          /*IE9以下で反映されるよう記述*/
+          font-size: 2.63636rem; } }
+      @media only screen and (max-width: 768px) {
+        .headBox .headBoxText span {
+          font-size: 52.72727px;
+          /*IE9以下で反映されるよう記述*/
+          font-size: 2.39669rem; } }
+      @media only screen and (max-width: 640px) {
+        .headBox .headBoxText span {
+          font-size: 48.33333px;
+          /*IE9以下で反映されるよう記述*/
+          font-size: 2.19697rem; } }
+
+.facilityHead {
+  background-image: url(../images/facility.jpg); }
+
+.ni4 figure:nth-child(even) {
+  margin-top: 45%; }
+
+/*fee*/
+.feeHead {
+  background-image: url(../images/fee.jpg); }
+
+.stlipBorder {
+  padding-top: 40px;
+  padding-left: 80px;
+  padding-bottom: 40px;
+  padding-right: 80px;
+  position: relative;
+  background-color: #fff;
+  border-radius: 15px; }
+  @media only screen and (max-width: 1440px) {
+    .stlipBorder {
+      padding-top: 2.77778vw;
+      padding-left: 5.55556vw;
+      padding-bottom: 2.77778vw;
+      padding-right: 5.55556vw; } }
+  @media only screen and (max-width: 550px) {
+    .stlipBorder {
+      padding-top: 4.16667vw;
+      padding-left: 8.33333vw;
+      padding-bottom: 4.16667vw;
+      padding-right: 8.33333vw; } }
+  .stlipBorder:after {
+    content: "";
+    border-radius: 15px;
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateY(-50%) translateX(-50%);
+    width: calc(100% + 25px);
+    height: calc(100% + 25px);
+    background-image: url(../images/feeStripe.png);
+    z-index: -1; }
+
+.kmem li {
+  margin-bottom: 15px; }
+
+.kmem p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22px;
+  /*IE9以下で反映されるよう記述*/
+  font-size: 1rem; }
+  @media only screen and (max-width: 1280px) {
+    .kmem p {
+      font-size: 22px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 1rem; } }
+  @media only screen and (max-width: 1024px) {
+    .kmem p {
+      font-size: 22px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 1rem; } }
+  @media only screen and (max-width: 768px) {
+    .kmem p {
+      font-size: 20px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.90909rem; } }
+  @media only screen and (max-width: 640px) {
+    .kmem p {
+      font-size: 18.33333px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.83333rem; } }
+  .kmem p .circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #f39800; }
+  .kmem p span:nth-child(2) {
+    width: calc(100% - 50px); }
+
+.textcolorf39800 {
+  color: #f39800; }
+
+.decoCircle img {
+  position: absolute; }
+  .decoCircle img:nth-child(1) {
+    right: 0;
+    top: 0;
+    width: 34vw; }
+  .decoCircle img:nth-child(2) {
+    top: 10%;
+    left: 0;
+    width: 25vw; }
+
+.fee06 {
+  background-image: url(../images/fee06.png); }
+
+.d83j li {
+  background-color: #f6ebd7;
+  border-radius: 35px;
+  padding: 15px;
+  margin-bottom: 25px; }
+  .d83j li:last-child {
+    margin-bottom: 0; }
+  .d83j li p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; }
+    .d83j li p span:nth-child(1) {
+      width: 50px;
+      position: relative;
+      text-align: center; }
+      .d83j li p span:nth-child(1) i {
+        color: #ffdb20;
+        position: relative;
+        z-index: 2;
+        top: 5px;
+        font-size: 17px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.77273rem; }
+        @media only screen and (max-width: 1280px) {
+          .d83j li p span:nth-child(1) i {
+            font-size: 17px;
+            /*IE9以下で反映されるよう記述*/
+            font-size: 0.77273rem; } }
+        @media only screen and (max-width: 1024px) {
+          .d83j li p span:nth-child(1) i {
+            font-size: 17px;
+            /*IE9以下で反映されるよう記述*/
+            font-size: 0.77273rem; } }
+        @media only screen and (max-width: 768px) {
+          .d83j li p span:nth-child(1) i {
+            font-size: 15.45455px;
+            /*IE9以下で反映されるよう記述*/
+            font-size: 0.70248rem; } }
+        @media only screen and (max-width: 640px) {
+          .d83j li p span:nth-child(1) i {
+            font-size: 14.16667px;
+            /*IE9以下で反映されるよう記述*/
+            font-size: 0.64394rem; } }
+      .d83j li p span:nth-child(1):after {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 35px;
+        height: 30px;
+        top: 50%;
+        left: 50%;
+        transform: translateY(-50%) translateX(-50%);
+        background-image: url(../images/fee08.png);
+        background-repeat: no-repeat;
+        background-position: 50%;
+        background-size: cover;
+        z-index: 1; }
+    .d83j li p span:nth-child(2) {
+      width: calc(100% - 60px); }
+
+.dom9 {
+  background-image: url(../images/feebg.png);
+  padding-top: 100px;
+  padding-left: 0px;
+  padding-bottom: 100px;
+  padding-right: 0px; }
+  @media only screen and (max-width: 1440px) {
+    .dom9 {
+      padding-top: 6.94444vw;
+      padding-left: 0vw;
+      padding-bottom: 6.94444vw;
+      padding-right: 0vw; } }
+  @media only screen and (max-width: 550px) {
+    .dom9 {
+      padding-top: 10.41667vw;
+      padding-left: 0vw;
+      padding-bottom: 10.41667vw;
+      padding-right: 0vw; } }
+  .dom9 .kdsmke li {
+    margin-bottom: 15px; }
+    .dom9 .kdsmke li:last-child {
+      margin-bottom: 0; }
+  .dom9 .kdsmke p {
+    display: flex; }
+    .dom9 .kdsmke p span {
+      font-size: 16px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.72727rem; }
+      @media only screen and (max-width: 1280px) {
+        .dom9 .kdsmke p span {
+          font-size: 16px;
+          /*IE9以下で反映されるよう記述*/
+          font-size: 0.72727rem; } }
+      @media only screen and (max-width: 1024px) {
+        .dom9 .kdsmke p span {
+          font-size: 16px;
+          /*IE9以下で反映されるよう記述*/
+          font-size: 0.72727rem; } }
+      @media only screen and (max-width: 768px) {
+        .dom9 .kdsmke p span {
+          font-size: 14.54545px;
+          /*IE9以下で反映されるよう記述*/
+          font-size: 0.66116rem; } }
+      @media only screen and (max-width: 640px) {
+        .dom9 .kdsmke p span {
+          font-size: 13.33333px;
+          /*IE9以下で反映されるよう記述*/
+          font-size: 0.60606rem; } }
+      .dom9 .kdsmke p span:nth-child(1) {
+        width: 28px; }
+      .dom9 .kdsmke p span:nth-child(2) {
+        width: calc(100% - 30px); }
+  .dom9 .pin img {
+    position: absolute; }
+    .dom9 .pin img:nth-child(2) {
+      left: 20px;
+      top: -10px; }
+    .dom9 .pin img:nth-child(1) {
+      right: 20px;
+      top: -10px; }
+
+/*news*/
+.newsHead {
+  background-image: url(../images/news.jpg); }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center; }
+  .pagination li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 16px;
+    /*IE9以下で反映されるよう記述*/
+    font-size: 0.72727rem; }
+    @media only screen and (max-width: 1280px) {
+      .pagination li {
+        font-size: 16px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.72727rem; } }
+    @media only screen and (max-width: 1024px) {
+      .pagination li {
+        font-size: 16px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.72727rem; } }
+    @media only screen and (max-width: 768px) {
+      .pagination li {
+        font-size: 14.54545px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.66116rem; } }
+    @media only screen and (max-width: 640px) {
+      .pagination li {
+        font-size: 13.33333px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.60606rem; } }
+    .pagination li a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      font-size: 16px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.72727rem; }
+      @media only screen and (max-width: 1280px) {
+        .pagination li a {
+          font-size: 16px;
+          /*IE9以下で反映されるよう記述*/
+          font-size: 0.72727rem; } }
+      @media only screen and (max-width: 1024px) {
+        .pagination li a {
+          font-size: 16px;
+          /*IE9以下で反映されるよう記述*/
+          font-size: 0.72727rem; } }
+      @media only screen and (max-width: 768px) {
+        .pagination li a {
+          font-size: 14.54545px;
+          /*IE9以下で反映されるよう記述*/
+          font-size: 0.66116rem; } }
+      @media only screen and (max-width: 640px) {
+        .pagination li a {
+          font-size: 13.33333px;
+          /*IE9以下で反映されるよう記述*/
+          font-size: 0.60606rem; } }
+    .pagination li.active {
+      background-color: #f39800;
+      color: #fff; }
+
+/*trimming*/
+.trimmingHead {
+  background-image: url(../images/trimming.jpg); }
+
+.f943 li {
+  border-radius: 35px;
+  background-color: #fff4ef;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px; }
+  .f943 li:last-child {
+    margin-bottom: 0; }
+  .f943 li > div:nth-child(1) {
+    width: 350px;
+    position: relative; }
+  .f943 li > div:nth-child(2) {
+    width: calc(100% - 380px); }
+  .f943 li figure {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2; }
+    .f943 li figure figcaption {
+      background-color: #fff4ef;
+      padding-right: 20px; }
+  .f943 li .dot {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    border-bottom: 2px dotted #804f22;
+    z-index: 1; }
+
+.hackF943 li {
+  background-color: #fffdf2; }
+  .hackF943 li figure figcaption {
+    background-color: #fffdf2; }
+
+.textColorRed {
+  color: #e11b29; }
+
+.k93 {
+  background-image: url(../images/feebg.png);
+  padding-top: 60px;
+  padding-left: 40px;
+  padding-bottom: 60px;
+  padding-right: 40px;
+  border-radius: 15px; }
+  @media only screen and (max-width: 1440px) {
+    .k93 {
+      padding-top: 4.16667vw;
+      padding-left: 2.77778vw;
+      padding-bottom: 4.16667vw;
+      padding-right: 2.77778vw; } }
+  @media only screen and (max-width: 550px) {
+    .k93 {
+      padding-top: 6.25vw;
+      padding-left: 4.16667vw;
+      padding-bottom: 6.25vw;
+      padding-right: 4.16667vw; } }
+  .k93 ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between; }
+    .k93 ul li {
+      width: 47%;
+      padding: 5px 0; }
+      .k93 ul li p {
+        font-size: 16px;
+        /*IE9以下で反映されるよう記述*/
+        font-size: 0.72727rem; }
+        @media only screen and (max-width: 1280px) {
+          .k93 ul li p {
+            font-size: 16px;
+            /*IE9以下で反映されるよう記述*/
+            font-size: 0.72727rem; } }
+        @media only screen and (max-width: 1024px) {
+          .k93 ul li p {
+            font-size: 16px;
+            /*IE9以下で反映されるよう記述*/
+            font-size: 0.72727rem; } }
+        @media only screen and (max-width: 768px) {
+          .k93 ul li p {
+            font-size: 14.54545px;
+            /*IE9以下で反映されるよう記述*/
+            font-size: 0.66116rem; } }
+        @media only screen and (max-width: 640px) {
+          .k93 ul li p {
+            font-size: 13.33333px;
+            /*IE9以下で反映されるよう記述*/
+            font-size: 0.60606rem; } }
+
+.kee li {
+  text-indent: -0.8rem; }
+
+.kee p {
+  font-size: 16px;
+  /*IE9以下で反映されるよう記述*/
+  font-size: 0.72727rem; }
+  @media only screen and (max-width: 1280px) {
+    .kee p {
+      font-size: 16px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.72727rem; } }
+  @media only screen and (max-width: 1024px) {
+    .kee p {
+      font-size: 16px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.72727rem; } }
+  @media only screen and (max-width: 768px) {
+    .kee p {
+      font-size: 14.54545px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.66116rem; } }
+  @media only screen and (max-width: 640px) {
+    .kee p {
+      font-size: 13.33333px;
+      /*IE9以下で反映されるよう記述*/
+      font-size: 0.60606rem; } }
+
+.hackdom9 {
+  background-image: url(../images/trimming_18.png); }
+
+.indexNewsBox li:nth-child(4) {
+  display: none; }
+
+.spNavBtn {
+  position: fixed;
+  display: none;
+  width: 40px;
+  height: 40px;
+  background-color: #fff;
+  z-index: 150;
+  top: 25px;
+  right: 10px; }
+  .spNavBtn span {
+    width: 80%;
+    height: 2px;
+    background-color: #f39800;
+    display: block;
+    position: absolute;
+    left: 50%;
+    transform: translateY(-50%) translateX(-50%);
+    transition: 0.2s; }
+    .spNavBtn span:nth-child(1) {
+      top: 35%; }
+    .spNavBtn span:nth-child(2) {
+      top: 65%; }
+  .spNavBtn.move_btn {
+    z-index: 550; }
+    .spNavBtn.move_btn span {
+      top: 50%;
+      left: 50%; }
+      .spNavBtn.move_btn span:nth-child(1) {
+        transform: translateY(-50%) translateX(-50%) rotate(45deg); }
+      .spNavBtn.move_btn span:nth-child(2) {
+        transform: translateY(-50%) translateX(-50%) rotate(-45deg); }
+
+.spNavCover {
+  position: fixed;
+  display: none;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 500;
+  background-color: rgba(255, 255, 255, 0.8); }
+  .spNavCover .innerSpNavCover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-align: center; }
+    .spNavCover .innerSpNavCover li {
+      padding: 10px 0; }
+      .spNavCover .innerSpNavCover li a {
+        display: block;
+        padding: 10px 0;
+        font-size: 20px; }
+
+.spTime {
+  display: none; }
+
+.fbanner img{
+  border-radius: 20px;
+}
+.faradi img{
+  border-radius: 20px;
+}
+
+.spfixtel{
+  display: none;
+}
+
+
+.fbanner ul li:nth-child(1){
+  background-color: #FFE53B;
+  background-image: linear-gradient(147deg, #FFE53B 0%, #FF2525 74%);
+  padding: 20px;
+  text-align: center;
+  border: 1px solid #804f22;
+  border-bottom: none;
+}
+.fbanner ul li:nth-child(2){
+  background-color: #fff3f8;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid #804f22;
+  border-top: none;
+}
+.fbtitle1{
+  font-size: 30px;
+  font-weight: bold;
+  color: #fff;
+}
+.fbtitle2{
+  font-size: 16px;
+  color: #fff;
+}
+.fbcon1{
+  font-size: 40px;
+  font-weight: bold;
+}
+.fbcon1 span{
+  font-size: 16px;
+}
+
+.gallery{
+  display: flex;
+  flex-wrap: wrap;
+}
+.gallery li{
+  width: 25%;
+  height: 250px;
+  overflow: hidden;
+  padding: 10px;
+}
+.face_line ul{
+  display: flex;
+  flex-wrap: wrap;
+}
+.face_line ul li{
+  width: 50%;
+  padding: 3%;
+}
+
+
+
+@media only screen and (max-width: 1870px) {
+  .negf figure:nth-child(2) {
+    right: 4vw; }
+    .negf figure:nth-child(2) img {
+      width: 29vw;
+      height: auto; }
+  .negf figure:nth-child(1) {
+    left: 4vw; }
+    .negf figure:nth-child(1) img {
+      width: 31vw;
+      height: auto; } }
+
+@media only screen and (max-width: 1280px) {
+  header h1 a img {
+    width: 300px;
+    height: auto; }
+  header .time img {
+    width: 300px;
+    height: auto; }
+  .swiper-container {
+    height: 60vw; }
+  .Gnav li a {
+    padding: 13px 0; } }
+
+@media only screen and (max-width: 1024px) {
+  .f943 li > div:nth-child(1) {
+    width: 240px; }
+  .f943 li > div:nth-child(2) {
+    width: calc(100% - 260px); }
+  .navCover {
+    display: none; }
+  .headBox {
+    height: 400px; }
+  .headBox .headBoxText:after {
+    width: 300px;
+    height: 203px; }
+  .spNavBtn {
+    display: block; }
+  
+    .gallery li{
+      width: 50%;
+      padding: 2%;
+      height: 200px;
+    }
+
+    .face_line ul li{
+      width: 100%;
+      padding: 3%;
+      text-align: center;
+    }
+    
+  
+  
+  }
+
+@media only screen and (max-width: 768px) {
+  .spTime {
+    display: block;
+    margin-top: 35px; }
+    .spTime img {
+      margin: 0 auto; }
+  .k93 ul li {
+    width: 100%;
+    padding: 5px 0; }
+    .k93 ul li p {
+      font-size: 1rem; }
+  .trimmingImg {
+    overflow-x: scroll;
+    position: relative; }
+    .trimmingImg:before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      content: "左右にスクロール";
+      text-align: center;
+      color: #e11b29; }
+    .trimmingImg img {
+      margin-top: 20px;
+      max-width: unset; }
+  .f943 li {
+    border-radius: 15px;
+    padding: 10px 15px;
+    margin-bottom: 10px; }
+  .f943 li {
+    flex-wrap: wrap; }
+  .f943 li > div:nth-child(1) {
+    width: 100%; }
+  .f943 li > div:nth-child(2) {
+    width: 100%; }
+    .f943 li > div:nth-child(2) p {
+      font-size: 1rem; }
+  .ni4 figure:nth-child(even) {
+    margin-top: 20%; }
+  header .time {
+    display: none; }
+  .indexNewsBox li:nth-child(4) {
+    display: block; }
+  .s42g:nth-child(1) {
+    width: 100%; }
+  .s42g:nth-child(2) {
+    width: 100%; }
+  .s42g:nth-child(1) figure {
+    width: 100%; }
+  .flex-row-reverse .s42g:nth-child(1) figure {
+    position: unset; }
+  .s42g:nth-child(2) {
+    width: 100%;
+    justify-content: center; }
+  .flex-row-reverse .s42g:nth-child(2) {
+    padding: 0; }
+  footer .gd83:nth-child(3) nav:nth-child(2) {
+    display: none; }
+  footer .gd83:nth-child(3) nav:nth-child(1) {
+    margin: 0 auto; } }
+
+@media only screen and (max-width: 640px) {
+  .f943 li {
+    padding: 20px 15px; }
+  .headBox .headBoxText span {
+    font-size: 2rem; }
+  .kee p {
+    font-size: 0.9rem; }
+  .dom9 .kdsmke p span {
+    font-size: 0.9rem; }
+  .d83j li {
+    margin-bottom: 10px; }
+  .d83j li {
+    border-radius: 15px;
+    padding: 8px;
+    margin-bottom: 20px; }
+  .d83j li p span:nth-child(1):after {
+    width: 25px;
+    height: 21px; }
+  .d83j li p span:nth-child(1) {
+    width: 35px; }
+  .d83j li p span:nth-child(2) {
+    width: calc(100% - 35px); }
+  .kmem p .circle {
+    width: 25px;
+    height: 25px; }
+  .kmem p span:nth-child(2) {
+    width: calc(100% - 35px); }
+  .stlipBorder:after {
+    width: calc(100% + 10px);
+    height: calc(100% + 10px); }
+  .stlipBorder {
+    padding-top: 45px;
+    padding-left: 20px;
+    padding-bottom: 45px;
+    padding-right: 20px; }
+  
+    .imar {
+      margin-top: 110px;
+  }
+  
+  
+  
+  }
+  @media only screen and (max-width: 640px) and (max-width: 960px) {
+    .stlipBorder {
+      padding-top: 4.6875vw;
+      padding-left: 2.08333vw;
+      padding-bottom: 4.6875vw;
+      padding-right: 2.08333vw; } }
+  @media only screen and (max-width: 640px) and (max-width: 550px) {
+    .stlipBorder {
+      padding-top: 7.03125vw;
+      padding-left: 3.125vw;
+      padding-bottom: 7.03125vw;
+      padding-right: 3.125vw; } }
+
+@media only screen and (max-width: 640px) {
+  .headBox {
+    height: 300px; }
+  .headBox .headBoxText:after {
+    width: 230px;
+    height: 156px; }
+  .swiper-container {
+    height: 80vw; }
+  .swiper-container .fadeInChatch {
+    left: 18%;
+    width: 70vw; }
+  footer p,
+  footer span,
+  footer i {
+    font-size: 0.9rem; }
+  .newsBox figure figcaption {
+    font-size: 0.9rem; }
+  
+  .footerpad{
+    padding-bottom: 80px;
+  }
+
+  .spfixtel{
+    display: block;
+    position: fixed;
+    z-index: 999;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+  }
+  .spfixtel a{
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    text-align: center;
+    background-color: #804f22;
+    color: #fff;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+  }
+
+  .fbanner ul li:nth-child(1){
+    background-color: #FFE53B;
+    background-image: linear-gradient(147deg, #FFE53B 0%, #FF2525 74%);
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #804f22;
+    border-bottom: none;
+  }
+  .fbanner ul li:nth-child(2){
+    background-color: #fff3f8;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #804f22;
+    border-top: none;
+  }
+  .fbtitle1{
+    font-size: 26px;
+    font-weight: bold;
+    color: #fff;
+  }
+  .fbtitle2{
+    font-size: 13px;
+    color: #fff;
+    margin-top:5px;
+  }
+  .fbcon1{
+    font-size: 35px;
+    font-weight: bold;
+  }
+  .fbcon1 span{
+    font-size: 16px;
+  }
+  .block740{
+    display: block;
+  }
+
+  .gallery li{
+    width: 50%;
+    padding: 2%;
+    height: 150px;
+  }
+
+  }
+
+@media only screen and (max-width: 400px) {
+  .headBox .headBoxText {
+    transform: translateY(0%); }
+  .headBox .headBoxText span {
+    text-shadow: 1px 1px 0 #fff, -1px 1px 0 #fff, 1px -1px 0 #fff, -1px -1px 0 #fff; }
+  .headBox .headBoxText:after {
+    width: 185px;
+    height: 125px; }
+  .vd984 .inner > i {
+    width: 140px;
+    display: inline-block; }
+  .spTime {
+    margin: 0 auto;
+    margin-top: 25px;
+    width: 95%; }
+  header h1 a img {
+    width: 250px;
+    height: auto; }
+  .newsBox figure figcaption {
+    font-size: 1rem; }
+  
+  
+    .gallery li{
+      width: 50%;
+      padding: 2%;
+      height: 120px;
+    }
+
+  
+  }
