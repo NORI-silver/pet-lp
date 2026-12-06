@@ -795,6 +795,9 @@ GUIDES.extend(TOPIC_GUIDES14)
 # 第15弾：犬の膀胱結石・アジソン病・猫のリンパ腫・皮膚糸状菌症・猫の高血圧（tools/guides_topics15.py、2026-12-06）。
 from guides_topics15 import TOPIC_GUIDES15
 GUIDES.extend(TOPIC_GUIDES15)
+# 第16弾：犬の多飲多尿・猫の脱水・犬の腎臓病・猫の結膜炎・犬の緑内障（tools/guides_topics16.py、2026-12-06）。
+from guides_topics16 import TOPIC_GUIDES16
+GUIDES.extend(TOPIC_GUIDES16)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
