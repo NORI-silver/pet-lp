@@ -1,190 +1,279 @@
 {
- "_note": "w-dogrun 12/6 #21 rich park search",
- "search": [
+ "_note": "w-dogrun 12/6 #22 rich park fetch",
+ "search": [],
+ "fetch": [
   {
-   "pref": "N21:兵庫県",
-   "q": "尼崎の森中央緑地 ドッグラン 利用"
+   "pref": "N22:兵庫県",
+   "url": "https://www.hyogo-park.or.jp/amagasaki/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:兵庫県",
-   "q": "丹波並木道中央公園 ドッグラン"
+   "pref": "N22:兵庫県",
+   "url": "https://www.hyogo-park.or.jp/static/amagasaki/contents/faq/voice.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 1
   },
   {
-   "pref": "N21:愛知県",
-   "q": "愛・地球博記念公園 ドッグラン 利用"
+   "pref": "N22:兵庫県",
+   "url": "https://namikimichi-park.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:愛知県",
-   "q": "木曽川祖父江緑地 ドッグラン"
+   "pref": "N22:愛知県",
+   "url": "https://www.aichi-koen.com/moricoro/riyouannai/ryokin/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 4
   },
   {
-   "pref": "N21:岐阜県",
-   "q": "岐阜ファミリーパーク ドッグラン"
+   "pref": "N22:愛知県",
+   "url": "https://www.aichi-koen.com/moricoro/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:滋賀県",
-   "q": "希望が丘文化公園 ドッグラン"
+   "pref": "N22:愛知県",
+   "url": "https://www.sobue-park.com/guidance/manners/index.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 5
   },
   {
-   "pref": "N21:京都府",
-   "q": "山城総合運動公園 太陽が丘 ドッグラン"
+   "pref": "N22:愛知県",
+   "url": "https://www.kisosansenkoen.jp/~wildnature/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 5
   },
   {
-   "pref": "N21:京都府",
-   "q": "木津川運動公園 ドッグラン"
+   "pref": "N22:岐阜県",
+   "url": "https://gifu-family-park.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:奈良県",
-   "q": "馬見丘陵公園 ドッグラン"
+   "pref": "N22:滋賀県",
+   "url": "https://www.kiboupark-shiga.or.jp/rules",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 5
   },
   {
-   "pref": "N21:山口県",
-   "q": "きらら浜 ドッグラン 山口県"
+   "pref": "N22:京都府",
+   "url": "https://www.kyoto-park.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:大分県",
-   "q": "大分スポーツ公園 ドッグラン"
+   "pref": "N22:京都府",
+   "url": "https://fmtpark.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:北海道",
-   "q": "十勝エコロジーパーク ドッグラン"
+   "pref": "N22:奈良県",
+   "url": "https://www.pref.nara.lg.jp/n002/p151386.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 2
   },
   {
-   "pref": "N21:北海道",
-   "q": "噴火湾パノラマパーク ドッグラン"
+   "pref": "N22:奈良県",
+   "url": "https://www.hanwa-ex.com/wan-park/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 4
   },
   {
-   "pref": "N21:秋田県",
-   "q": "秋田県立中央公園 ドッグラン"
+   "pref": "N22:山口県",
+   "url": "https://www.kirara-memorial-park.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:福島県",
-   "q": "あづま総合運動公園 ドッグラン"
+   "pref": "N22:大分県",
+   "url": "https://www.oita-sportspark.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:群馬県",
-   "q": "観音山ファミリーパーク ドッグラン"
+   "pref": "N22:北海道",
+   "url": "https://tokachi-ecopark.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:群馬県",
-   "q": "ぐんまフラワーパーク ドッグラン"
+   "pref": "N22:北海道",
+   "url": "http://panorama.town.yakumo.hokkaido.jp/faq/index.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 3
   },
   {
-   "pref": "N21:栃木県",
-   "q": "みかも山公園 ドッグラン"
+   "pref": "N22:秋田県",
+   "url": "https://www.akisouko.com/chuo/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:栃木県",
-   "q": "井頭公園 ドッグラン"
+   "pref": "N22:福島県",
+   "url": "https://www.azumapark.or.jp/user-guide/%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E3%81%94%E8%B3%AA%E5%95%8F/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 3
   },
   {
-   "pref": "N21:茨城県",
-   "q": "笠間芸術の森公園 ドッグラン"
+   "pref": "N22:群馬県",
+   "url": "https://kfp-tomo.org/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:茨城県",
-   "q": "涸沼自然公園 ドッグラン"
+   "pref": "N22:群馬県",
+   "url": "https://www.flower-park.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:富山県",
-   "q": "太閤山ランド ドッグラン"
+   "pref": "N22:栃木県",
+   "url": "https://www.park-tochigi.com/mikamo",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:大阪府",
-   "q": "久宝寺緑地 ドッグラン"
+   "pref": "N22:栃木県",
+   "url": "https://www.city.moka.lg.jp/citypromotion/about/19528.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 2
   },
   {
-   "pref": "N21:静岡県",
-   "q": "浜名湖ガーデンパーク ドッグラン 利用"
+   "pref": "N22:茨城県",
+   "url": "https://www.city.kasama.lg.jp/sp/page/page009378.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 2
   },
   {
-   "pref": "N21:静岡県",
-   "q": "富士山こどもの国 ドッグラン"
+   "pref": "N22:富山県",
+   "url": "https://www.toyamap.or.jp/taikou-land/info_map/file/rule.pdf",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 1
   },
   {
-   "pref": "N21:埼玉県",
-   "q": "武蔵丘陵森林公園 ドッグラン 利用"
+   "pref": "N22:富山県",
+   "url": "https://www.toyamap.or.jp/taikou-land/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:新潟県",
-   "q": "国営越後丘陵公園 ドッグラン"
+   "pref": "N22:長野県",
+   "url": "https://www.azumino-koen.jp/horigane_hotaka/new/topics.php?id=1391",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 2
   },
   {
-   "pref": "N21:長野県",
-   "q": "アルプスあづみの公園 ドッグラン"
+   "pref": "N22:長野県",
+   "url": "https://www.azumino-koen.jp/faq/01/03.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 2
   },
   {
-   "pref": "N21:兵庫県",
-   "q": "播磨中央公園 ドッグラン"
+   "pref": "N22:岡山県",
+   "url": "https://www.okayama-momo.jp/info/%E3%83%9A%E3%83%83%E3%83%88%E9%80%A3%E3%82%8C%E3%81%A7%E3%81%AE%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 2
   },
   {
-   "pref": "N21:兵庫県",
-   "q": "三木総合防災公園 ドッグラン"
+   "pref": "N22:広島県",
+   "url": "https://ryokka-c.jp/about/dogrun.php",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 4
   },
   {
-   "pref": "N21:岐阜県",
-   "q": "国営木曽三川公園 ドッグラン"
+   "pref": "N22:兵庫県",
+   "url": "https://www.yumebutai.co.jp/pet/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 4
   },
   {
-   "pref": "N21:北海道",
-   "q": "滝野すずらん丘陵公園 ドッグラン"
+   "pref": "N22:千葉県",
+   "url": "https://dogdeptminamiboso.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 6
   },
   {
-   "pref": "N21:兵庫県",
-   "q": "明石海峡公園 ドッグラン"
+   "pref": "N22:千葉県",
+   "url": "https://dogdeptminamiboso.com/ocean/index.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 3
   },
   {
-   "pref": "N21:宮城県",
-   "q": "県民の森 ドッグラン 宮城"
+   "pref": "N22:岡山県",
+   "url": "https://grass-grass.jp/shop_kurashiki",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 2
   },
   {
-   "pref": "N21:熊本県",
-   "q": "熊本県 公園 ドッグラン 県営"
+   "pref": "N22:大阪府",
+   "url": "https://grass-grass.jp/shop_sakai",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 2
   },
   {
-   "pref": "N21:岡山県",
-   "q": "岡山県 県営 公園 ドッグラン"
+   "pref": "N22:三重県",
+   "url": "https://www.grass-grass.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 8
   },
   {
-   "pref": "N21:広島県",
-   "q": "広島県 県立 公園 ドッグラン"
+   "pref": "N22:広島県",
+   "url": "https://the-outlets-hiroshima.com/features/pet",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 2
   },
   {
-   "pref": "N21:石川県",
-   "q": "石川県 県営 公園 ドッグラン"
+   "pref": "N22:広島県",
+   "url": "https://www.dogdept.com/news/201804/1506.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 1
   },
   {
-   "pref": "N21:福井県",
-   "q": "福井県 公園 ドッグラン 県営"
-  },
-  {
-   "pref": "N21:千葉県",
-   "q": "ペテモ ドッグラン 店舗"
-  },
-  {
-   "pref": "N21:神奈川県",
-   "q": "DOG DEPT 横浜 港の見える丘 ドッグラン"
-  },
-  {
-   "pref": "N21:広島県",
-   "q": "DOG DEPT THE OUTLETS HIROSHIMA ドッグラン"
-  },
-  {
-   "pref": "N21:千葉県",
-   "q": "DOG DEPT 安房白浜 ドッグラン"
-  },
-  {
-   "pref": "N21:岡山県",
-   "q": "GRASS 倉敷 ドッグラン"
-  },
-  {
-   "pref": "N21:三重県",
-   "q": "GRASS 伊勢志摩 ドッグラン"
-  },
-  {
-   "pref": "N21:大阪府",
-   "q": "GRASS 堺 ウミソバ ドッグラン"
+   "pref": "N22:静岡県",
+   "url": "https://www.hamanako-gardenpark.jp/parkmap/west/dogrun.php",
+   "noscript": false,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
+   "max": 1
   }
- ],
- "fetch": []
+ ]
 }
