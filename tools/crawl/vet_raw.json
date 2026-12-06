@@ -1,182 +1,195 @@
 {
- "_note": "w-dogrun 12/6 #27 search",
- "search": [
+ "_note": "w-dogrun 12/6 #28 fetch",
+ "search": [],
+ "fetch": [
   {
-   "pref": "N27:青森県",
-   "q": "青森県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:群馬県",
+   "url": "https://koyo-e-dog-terrace.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:青森県",
-   "q": "青森県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:群馬県",
+   "url": "https://www.meiken-bokujou.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:群馬県",
-   "q": "群馬県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:愛媛県",
+   "url": "https://www.okamuran.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:群馬県",
-   "q": "群馬県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:新潟県",
+   "url": "https://www.earthdogs.jp/dog-run/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:愛媛県",
-   "q": "愛媛県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:福島県",
+   "url": "https://ruffruff66.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:愛媛県",
-   "q": "愛媛県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:福島県",
+   "url": "https://minto-no-mori.com/dog-run/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:新潟県",
-   "q": "新潟県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:宮崎県",
+   "url": "https://otukisun.info/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:新潟県",
-   "q": "新潟県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:宮崎県",
+   "url": "https://dogandcampsuzu.studio.site/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:福島県",
-   "q": "福島県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:鹿児島県",
+   "url": "https://dogrun-youclear.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:福島県",
-   "q": "福島県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:鹿児島県",
+   "url": "https://dogs-garden.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:宮崎県",
-   "q": "宮崎県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:高知県",
+   "url": "https://oniwa-kochi.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:宮崎県",
-   "q": "宮崎県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:徳島県",
+   "url": "https://douai-tokushima.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:鹿児島県",
-   "q": "鹿児島県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:長野県",
+   "url": "https://jazzydog-japan.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:鹿児島県",
-   "q": "鹿児島県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:長野県",
+   "url": "https://furusato-nakano.info/facility_05.php",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:山形県",
-   "q": "山形県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:長野県",
+   "url": "https://alpico-resortlife.co.jp/business/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:山形県",
-   "q": "山形県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:岐阜県",
+   "url": "https://www.wanens.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:高知県",
-   "q": "高知県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:石川県",
+   "url": "https://kibagata.com/pages/dogrun.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:高知県",
-   "q": "高知県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:熊本県",
+   "url": "https://castle-pet.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:徳島県",
-   "q": "徳島県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:熊本県",
+   "url": "https://www.aso-kugino.jp/asobou_dogrun.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:徳島県",
-   "q": "徳島県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:熊本県",
+   "url": "https://aso-marron.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:長野県",
-   "q": "長野県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:宮城県",
+   "url": "https://bowmu.dog/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:長野県",
-   "q": "長野県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:宮城県",
+   "url": "https://www.gamoupark.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:岐阜県",
-   "q": "岐阜県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:島根県",
+   "url": "https://wanandwan.com/dogrun/park/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:岐阜県",
-   "q": "岐阜県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:島根県",
+   "url": "https://satoyamatogenkyo-project.com/dogrun",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:石川県",
-   "q": "石川県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
+   "pref": "N28:山口県",
+   "url": "https://sakura-park.moriwa.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:石川県",
-   "q": "石川県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:青森県",
+   "url": "https://www.dlsc-relist.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   },
   {
-   "pref": "N27:熊本県",
-   "q": "熊本県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
-  },
-  {
-   "pref": "N27:熊本県",
-   "q": "熊本県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
-  },
-  {
-   "pref": "N27:宮城県",
-   "q": "宮城県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
-  },
-  {
-   "pref": "N27:宮城県",
-   "q": "宮城県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
-  },
-  {
-   "pref": "N27:島根県",
-   "q": "島根県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
-  },
-  {
-   "pref": "N27:島根県",
-   "q": "島根県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
-  },
-  {
-   "pref": "N27:山口県",
-   "q": "山口県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
-  },
-  {
-   "pref": "N27:山口県",
-   "q": "山口県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
-  },
-  {
-   "pref": "N27:沖縄県",
-   "q": "沖縄県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
-  },
-  {
-   "pref": "N27:沖縄県",
-   "q": "沖縄県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
-  },
-  {
-   "pref": "N27:岡山県",
-   "q": "岡山県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
-  },
-  {
-   "pref": "N27:岡山県",
-   "q": "岡山県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
-  },
-  {
-   "pref": "N27:秋田県",
-   "q": "秋田県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
-  },
-  {
-   "pref": "N27:秋田県",
-   "q": "秋田県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
-  },
-  {
-   "pref": "N27:和歌山県",
-   "q": "和歌山県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
-  },
-  {
-   "pref": "N27:和歌山県",
-   "q": "和歌山県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
-  },
-  {
-   "pref": "N27:佐賀県",
-   "q": "佐賀県 ドッグラン 利用規約 料金 ワクチン証明 利用時間"
-  },
-  {
-   "pref": "N27:佐賀県",
-   "q": "佐賀県 ドッグラン 有料 天然芝 小型犬 大型犬 駐車場 公式"
+   "pref": "N28:青森県",
+   "url": "https://www.aomori-animal.jp/visitor_dogrun_kiyaku.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms)",
+   "max": 4
   }
- ],
- "fetch": []
+ ]
 }
