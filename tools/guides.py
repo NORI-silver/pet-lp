@@ -789,6 +789,9 @@ GUIDES.extend(TOPIC_GUIDES12)
 # 第13弾：犬の甲状腺機能低下症・肛門腺・猫エイズ・犬の乳腺腫瘍・ホットスポット（tools/guides_topics13.py、2026-12-06）。
 from guides_topics13 import TOPIC_GUIDES13
 GUIDES.extend(TOPIC_GUIDES13)
+# 第14弾：猫の口内炎・猫の肥大型心筋症・犬の気管虚脱・前十字靭帯断裂・股関節形成不全（tools/guides_topics14.py、2026-12-06）。
+from guides_topics14 import TOPIC_GUIDES14
+GUIDES.extend(TOPIC_GUIDES14)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
