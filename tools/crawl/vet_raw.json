@@ -1,456 +1,550 @@
 {
-"_note": "w-hospital batch34 site search",
-"search": [
-{
-"pref": "愛知県",
-"q": "小牧獣医科病院 小牧市",
-"id": "G50233"
-},
-{
-"pref": "愛知県",
-"q": "よしざき動物病院 小牧市",
-"id": "G50405"
-},
-{
-"pref": "愛知県",
-"q": "つかはら動物病院 小牧市",
-"id": "G50582"
-},
-{
-"pref": "愛知県",
-"q": "こじま動物病院 小牧市",
-"id": "G50659"
-},
-{
-"pref": "愛知県",
-"q": "ポンポン動物病院 小牧市",
-"id": "G51124"
-},
-{
-"pref": "愛知県",
-"q": "こまきやま動物病院 小牧市",
-"id": "G51134"
-},
-{
-"pref": "愛知県",
-"q": "別所動物病院 小牧市",
-"id": "G51144"
-},
-{
-"pref": "愛知県",
-"q": "野村犬猫病院 小牧市",
-"id": "G51148"
-},
-{
-"pref": "愛知県",
-"q": "リバティー動物病院 予防医療センター 小牧市",
-"id": "G51326"
-},
-{
-"pref": "愛知県",
-"q": "ハーモニー動物病院 小牧市",
-"id": "G51327"
-},
-{
-"pref": "愛知県",
-"q": "おおはし動物病院 小牧市",
-"id": "G51331"
-},
-{
-"pref": "愛知県",
-"q": "たかはし動物病院 小牧市",
-"id": "G51333"
-},
-{
-"pref": "千葉県",
-"q": "七光台どうぶつ病院 野田市",
-"id": "G12072"
-},
-{
-"pref": "千葉県",
-"q": "みずき動物病院 野田市",
-"id": "G12070"
-},
-{
-"pref": "千葉県",
-"q": "くくる動物病院 野田市",
-"id": "G12085"
-},
-{
-"pref": "千葉県",
-"q": "うめさと動物病院 野田市",
-"id": "G12086"
-},
-{
-"pref": "千葉県",
-"q": "アイペット動物病院 野田市",
-"id": "G12071"
-},
-{
-"pref": "千葉県",
-"q": "関宿動物病院 野田市",
-"id": "G12087"
-},
-{
-"pref": "千葉県",
-"q": "堤動物病院 野田市",
-"id": "G50115"
-},
-{
-"pref": "千葉県",
-"q": "ないとう犬猫病院 野田市",
-"id": "G50554"
-},
-{
-"pref": "千葉県",
-"q": "とねがわ動物病院 野田市",
-"id": "G50568"
-},
-{
-"pref": "千葉県",
-"q": "エルム動物病院 野田市",
-"id": "G50734"
-},
-{
-"pref": "東京都",
-"q": "みのり動物クリニック 文京区",
-"id": "G13358"
-},
-{
-"pref": "東京都",
-"q": "パティ動物病院 文京区",
-"id": "G13585"
-},
-{
-"pref": "東京都",
-"q": "白石動物病院 文京区",
-"id": "G13586"
-},
-{
-"pref": "神奈川県",
-"q": "まつもと動物病院 厚木市",
-"id": "G14010"
-},
-{
-"pref": "神奈川県",
-"q": "さくら動物病院 厚木市",
-"id": "G14004"
-},
-{
-"pref": "神奈川県",
-"q": "あおき動物病院 厚木市",
-"id": "G14001"
-},
-{
-"pref": "神奈川県",
-"q": "あつぎさつき公園動物病院 厚木市",
-"id": "G14002"
-},
-{
-"pref": "神奈川県",
-"q": "石井どうぶつ病院 厚木市",
-"id": "G14003"
-},
-{
-"pref": "神奈川県",
-"q": "清田動物病院 厚木市",
-"id": "G14005"
-},
-{
-"pref": "神奈川県",
-"q": "とも動物病院 厚木市",
-"id": "G14006"
-},
-{
-"pref": "神奈川県",
-"q": "豊浦獣医科クリニック 厚木市",
-"id": "G14007"
-},
-{
-"pref": "神奈川県",
-"q": "長谷川動物病院 厚木市",
-"id": "G14008"
-},
-{
-"pref": "神奈川県",
-"q": "ぽてと動物病院 厚木市",
-"id": "G14009"
-},
-{
-"pref": "神奈川県",
-"q": "吉岡動物病院 厚木市",
-"id": "G50322"
-},
-{
-"pref": "北海道",
-"q": "まつもと動物病院 函館市",
-"id": "G01287"
-},
-{
-"pref": "北海道",
-"q": "オオツ動物病院 函館市",
-"id": "G01284"
-},
-{
-"pref": "北海道",
-"q": "たやまち動物クリニック 函館市",
-"id": "G01277"
-},
-{
-"pref": "北海道",
-"q": "いなふね動物病院 函館市",
-"id": "G01278"
-},
-{
-"pref": "北海道",
-"q": "うちだ動物病院 函館市",
-"id": "G01279"
-},
-{
-"pref": "北海道",
-"q": "五稜郭動物病院 函館市",
-"id": "G01280"
-},
-{
-"pref": "北海道",
-"q": "SeaGo動物病院 函館市",
-"id": "G01281"
-},
-{
-"pref": "北海道",
-"q": "あきた動物病院 函館市",
-"id": "G01282"
-},
-{
-"pref": "北海道",
-"q": "昭和動物病院 函館市",
-"id": "G01283"
-},
-{
-"pref": "北海道",
-"q": "ひょうどう動物病院 函館市",
-"id": "G01285"
-},
-{
-"pref": "北海道",
-"q": "ベリイどうぶつ病院 函館市",
-"id": "G01286"
-},
-{
-"pref": "愛知県",
-"q": "あおぞら動物病院 稲沢市",
-"id": "G51345"
-},
-{
-"pref": "愛知県",
-"q": "大澤獣医科医院 稲沢市",
-"id": "G50136"
-},
-{
-"pref": "愛知県",
-"q": "安達動物病院 稲沢市",
-"id": "G50378"
-},
-{
-"pref": "愛知県",
-"q": "そぶえ動物病院 稲沢市",
-"id": "G50610"
-},
-{
-"pref": "愛知県",
-"q": "アシスト動物病院 稲沢市",
-"id": "G51121"
-},
-{
-"pref": "愛知県",
-"q": "すてっぷ動物病院 稲沢市",
-"id": "G51126"
-},
-{
-"pref": "愛知県",
-"q": "ヨシダ動物クリニック 稲沢市",
-"id": "G51344"
-},
-{
-"pref": "愛知県",
-"q": "平和動物病院 稲沢市",
-"id": "G51346"
-},
-{
-"pref": "愛知県",
-"q": "ココ動物病院 稲沢市",
-"id": "G51347"
-},
-{
-"pref": "愛知県",
-"q": "マカナ動物病院 稲沢市",
-"id": "G51349"
-},
-{
-"pref": "愛知県",
-"q": "犬猫病院ゆいまーる 稲沢市",
-"id": "G51351"
-},
-{
-"pref": "群馬県",
-"q": "さくら動物病院 太田市",
-"id": "G51532"
-},
-{
-"pref": "群馬県",
-"q": "戸田動物病院 太田市",
-"id": "G51533"
-},
-{
-"pref": "群馬県",
-"q": "新田動物病院 太田市",
-"id": "G10092"
-},
-{
-"pref": "群馬県",
-"q": "こまいぎペットクリニック 太田市",
-"id": "G10093"
-},
-{
-"pref": "群馬県",
-"q": "こぐれ動物病院 太田市",
-"id": "G50663"
-},
-{
-"pref": "群馬県",
-"q": "金子動物病院 太田市",
-"id": "G51013"
-},
-{
-"pref": "群馬県",
-"q": "ほしの動物病院 太田市",
-"id": "G51534"
-},
-{
-"pref": "愛媛県",
-"q": "ひまわり動物病院 今治市",
-"id": "G38017"
-},
-{
-"pref": "愛媛県",
-"q": "東予動物病院 今治市",
-"id": "G38013"
-},
-{
-"pref": "愛媛県",
-"q": "あいけんペットクリニック 今治市",
-"id": "G38014"
-},
-{
-"pref": "愛媛県",
-"q": "南動物病院 今治市",
-"id": "G38015"
-},
-{
-"pref": "愛媛県",
-"q": "動物病院善診堂 今治市",
-"id": "G38016"
-},
-{
-"pref": "愛媛県",
-"q": "とりう動物病院 今治市",
-"id": "G38018"
-},
-{
-"pref": "愛媛県",
-"q": "大三島ここ動物病院 今治市",
-"id": "G38019"
-},
-{
-"pref": "愛媛県",
-"q": "ほんぐう動物病院 今治市",
-"id": "G38020"
-},
-{
-"pref": "愛媛県",
-"q": "さくらい動物クリニック 今治市",
-"id": "G38021"
-},
-{
-"pref": "愛媛県",
-"q": "MIRU動物病院 今治市",
-"id": "G38022"
-},
-{
-"pref": "愛媛県",
-"q": "ひあさ動物クリニック しまなみアニマルウェルネスセンター 今治市",
-"id": "G38023"
-},
-{
-"pref": "北海道",
-"q": "アース動物病院 北見市",
-"id": "G01001"
-},
-{
-"pref": "北海道",
-"q": "のどか動物病院 北見市",
-"id": "G01002"
-},
-{
-"pref": "北海道",
-"q": "カレント動物病院 北見市",
-"id": "G01003"
-},
-{
-"pref": "北海道",
-"q": "若葉動物病院 北見市",
-"id": "G01004"
-},
-{
-"pref": "北海道",
-"q": "ノルド動物病院 北見市",
-"id": "G01005"
-},
-{
-"pref": "北海道",
-"q": "北見動物病院 北見市",
-"id": "G01006"
-},
-{
-"pref": "北海道",
-"q": "緑ヶ丘公園動物病院 北見市",
-"id": "G01007"
-},
-{
-"pref": "北海道",
-"q": "トコロペットクリニック 北見市",
-"id": "G01008"
-},
-{
-"pref": "北海道",
-"q": "たんの動物病院 北見市",
-"id": "G01009"
-},
-{
-"pref": "北海道",
-"q": "岡田動物病院 北見市",
-"id": "G01010"
-},
-{
-"pref": "北海道",
-"q": "猫の病院 北見市",
-"id": "G50079"
-},
-{
-"pref": "三重県",
-"q": "クローバー動物病院 松阪市",
-"id": "G24052"
-},
-{
-"pref": "三重県",
-"q": "小山動物病院 松阪市",
-"id": "G24053"
-},
-{
-"pref": "三重県",
-"q": "たんぽぽ動物病院 松阪市",
-"id": "G24054"
-}
-],
-"fetch": []
+ "_note": "w-hospital batch35 site fetch (from batch34 search)",
+ "search": [],
+ "fetch": [
+  {
+   "pref": "",
+   "url": "https://www.komaki-vc.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G50233"
+  },
+  {
+   "pref": "",
+   "url": "http://www.wannyann.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G50405"
+  },
+  {
+   "pref": "",
+   "url": "https://www.tsukahara-ah.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G50582"
+  },
+  {
+   "pref": "",
+   "url": "https://aichi-vet.or.jp/clinic/kojima-ah.html",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 1,
+   "id": "G50659"
+  },
+  {
+   "pref": "",
+   "url": "https://pp-animal.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51124"
+  },
+  {
+   "pref": "",
+   "url": "https://komakiyamaah.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51134"
+  },
+  {
+   "pref": "",
+   "url": "https://bessho-animal.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51144"
+  },
+  {
+   "pref": "",
+   "url": "https://www.nomurainuneko.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51148"
+  },
+  {
+   "pref": "",
+   "url": "https://aichi-vet.or.jp/clinic/libertyAHPM.html",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 1,
+   "id": "G51326"
+  },
+  {
+   "pref": "",
+   "url": "https://harmony-vh.sakura.ne.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51327"
+  },
+  {
+   "pref": "",
+   "url": "https://www.oohashi-v.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51331"
+  },
+  {
+   "pref": "",
+   "url": "https://www.takahashi-vet.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51333"
+  },
+  {
+   "pref": "",
+   "url": "https://www.nanakodai-animal.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G12072"
+  },
+  {
+   "pref": "",
+   "url": "https://mizuki-ah.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G12070"
+  },
+  {
+   "pref": "",
+   "url": "https://www.cucuru-ah.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G12085"
+  },
+  {
+   "pref": "",
+   "url": "http://umesato-ah.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G12086"
+  },
+  {
+   "pref": "",
+   "url": "https://www.noda-ah.info/2022/08/14/10038/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G12071"
+  },
+  {
+   "pref": "",
+   "url": "http://tonegawa-ah.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G50568"
+  },
+  {
+   "pref": "",
+   "url": "https://t-vma.com/clinic-list/elm/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 1,
+   "id": "G50734"
+  },
+  {
+   "pref": "",
+   "url": "https://www.minori-ac.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G13358"
+  },
+  {
+   "pref": "",
+   "url": "https://shiraishi-vet.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G13586"
+  },
+  {
+   "pref": "",
+   "url": "https://sakura-vet.la.coocan.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G14004"
+  },
+  {
+   "pref": "",
+   "url": "https://www.ishii-animal.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G14003"
+  },
+  {
+   "pref": "",
+   "url": "https://tomo-ah.eco.coocan.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G14006"
+  },
+  {
+   "pref": "",
+   "url": "https://www.s-tvc.co.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G14007"
+  },
+  {
+   "pref": "",
+   "url": "https://hasegawa-animal.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G14008"
+  },
+  {
+   "pref": "",
+   "url": "https://www.potato-ah.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G14009"
+  },
+  {
+   "pref": "",
+   "url": "https://yoshioka-vet.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G50322"
+  },
+  {
+   "pref": "",
+   "url": "http://www.matsumoto-ah.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G01287"
+  },
+  {
+   "pref": "",
+   "url": "https://otsu-animalhp.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G01284"
+  },
+  {
+   "pref": "",
+   "url": "https://www.hokkaido-juishikai.jp/animal/%E3%81%84%E3%81%AA%E3%81%B5%E3%81%AD%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-4/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 1,
+   "id": "G01278"
+  },
+  {
+   "pref": "",
+   "url": "https://www.hokkaido-juishikai.jp/animal/%E4%BA%94%E7%A8%9C%E9%83%AD%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-4/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 1,
+   "id": "G01280"
+  },
+  {
+   "pref": "",
+   "url": "https://www.hokkaido-juishikai.jp/animal/seago%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-4/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 1,
+   "id": "G01281"
+  },
+  {
+   "pref": "",
+   "url": "https://www.akita-pet-clinic.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G01282"
+  },
+  {
+   "pref": "",
+   "url": "https://aketama.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G01283"
+  },
+  {
+   "pref": "",
+   "url": "https://www.hokkaido-juishikai.jp/animal/%E3%83%99%E3%83%AA%E3%82%A4%E3%81%A9%E3%81%86%E3%81%B6%E3%81%A4%E7%97%85%E9%99%A2-4/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 1,
+   "id": "G01286"
+  },
+  {
+   "pref": "",
+   "url": "http://www.aozora-vet.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51345"
+  },
+  {
+   "pref": "",
+   "url": "https://www.osawa-vet.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G50136"
+  },
+  {
+   "pref": "",
+   "url": "https://www.assist-ah.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51121"
+  },
+  {
+   "pref": "",
+   "url": "https://step-ac.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51126"
+  },
+  {
+   "pref": "",
+   "url": "http://www.yoshida-ac.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51344"
+  },
+  {
+   "pref": "",
+   "url": "https://heiwa-ah.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51346"
+  },
+  {
+   "pref": "",
+   "url": "https://www.coco-ac.info/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51347"
+  },
+  {
+   "pref": "",
+   "url": "https://makana-ah.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51349"
+  },
+  {
+   "pref": "",
+   "url": "https://yuimaar.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51351"
+  },
+  {
+   "pref": "",
+   "url": "http://www.sakura-ah.co.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51532"
+  },
+  {
+   "pref": "",
+   "url": "http://todaah4649.s205.xrea.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51533"
+  },
+  {
+   "pref": "",
+   "url": "https://komaigi-pet-cl.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G10093"
+  },
+  {
+   "pref": "",
+   "url": "https://hoshino-ah.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51534"
+  },
+  {
+   "pref": "",
+   "url": "https://www.himawari-veterinary.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G38017"
+  },
+  {
+   "pref": "",
+   "url": "https://minami-doubutu.co.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G38015"
+  },
+  {
+   "pref": "",
+   "url": "http://www.zenshindou.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G38016"
+  },
+  {
+   "pref": "",
+   "url": "https://tekuteku.pet/spot-28691.html",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G38018"
+  },
+  {
+   "pref": "",
+   "url": "http://www.hongu-ah.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G38020"
+  },
+  {
+   "pref": "",
+   "url": "https://sakurai-veterinary-clinic.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G38021"
+  },
+  {
+   "pref": "",
+   "url": "https://miru-ah.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G38022"
+  },
+  {
+   "pref": "",
+   "url": "https://hiasa-animal-clinic.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G38023"
+  },
+  {
+   "pref": "",
+   "url": "https://www.earth-pet.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G01001"
+  },
+  {
+   "pref": "",
+   "url": "https://www.hokkaido-juishikai.jp/animal/%E8%8B%A5%E8%91%89%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-4/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 1,
+   "id": "G01004"
+  },
+  {
+   "pref": "",
+   "url": "http://nord-ah.com/%E3%83%8E%E3%83%AB%E3%83%89%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2/2",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G01005"
+  },
+  {
+   "pref": "",
+   "url": "https://www.earth-pet.jp/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G01006"
+  },
+  {
+   "pref": "",
+   "url": "https://www.hokkaido-juishikai.jp/animal/%E7%B7%91%E3%83%B6%E4%B8%98%E5%85%AC%E5%9C%92%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-4/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 1,
+   "id": "G01007"
+  },
+  {
+   "pref": "",
+   "url": "https://www.hokkaido-juishikai.jp/animal/%E3%83%88%E3%82%B3%E3%83%AD%E3%83%9A%E3%83%83%E3%83%88%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF-4/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 1,
+   "id": "G01008"
+  },
+  {
+   "pref": "",
+   "url": "https://www.hokkaido-juishikai.jp/animal/%E5%B2%A1%E7%94%B0%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-4/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 1,
+   "id": "G01010"
+  },
+  {
+   "pref": "",
+   "url": "https://www.hokkaido-juishikai.jp/animal/%E7%8C%AB%E3%81%AE%E7%97%85%E9%99%A2-4/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 1,
+   "id": "G50079"
+  },
+  {
+   "pref": "",
+   "url": "https://www.clover-vet.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G24052"
+  },
+  {
+   "pref": "",
+   "url": "https://www.ms1.mctv.ne.jp/koyama_ah/index.html",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G24053"
+  },
+  {
+   "pref": "",
+   "url": "https://tanpopo-ac.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G24054"
+  }
+ ]
 }
