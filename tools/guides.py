@@ -836,6 +836,9 @@ GUIDES.extend(TOPIC_GUIDES26)
 # 第27弾：犬が食べてはいけないもの・犬の年齢換算・犬の食物アレルギー・ケンネルコフ・冬の危険（tools/guides_topics27.py、2026-12-06）。
 from guides_topics27 import TOPIC_GUIDES27
 GUIDES.extend(TOPIC_GUIDES27)
+# 第28弾：猫の熱・猫が水をたくさん飲む・猫が食べてはいけないもの・猫のけいれん・猫がひもを飲みこんだら（tools/guides_topics28.py、2026-12-06）。
+from guides_topics28 import TOPIC_GUIDES28
+GUIDES.extend(TOPIC_GUIDES28)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
