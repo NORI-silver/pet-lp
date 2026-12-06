@@ -12,7 +12,6 @@ REL_FIRST = {
     "dog-vomiting": ["cat-vomiting", "dog-bloat", "dog-pancreatitis"],
     "cat-vomiting": ["dog-vomiting", "cat-hairball", "cat-not-eating"],
     "dog-vaccine": ["cat-vaccine", "dog-heartworm", "pet-tick"],
-    "cat-vaccine": ["dog-vaccine", "cat-cold", "pet-flea"],
     "dog-blood-urine": ["cat-cystitis", "cat-urine-blocked", "dog-diabetes"],
     # 同じ症状・続けて読む記事
     "cat-cystitis": ["cat-urine-blocked", "cat-diabetes", "cat-kidney-disease"],
@@ -31,7 +30,7 @@ REL_FIRST = {
     "pet-new-year": ["dog-pancreatitis", "dog-swallowed", "dog-xylitol"],
     "pet-tick": ["pet-flea", "dog-heartworm", "dog-itching"],
     "pet-flea": ["pet-tick", "dog-itching", "dog-pollen-allergy"],
-    "dog-itching": ["pet-flea", "dog-pollen-allergy", "dog-ear"],
+    "dog-itching": ["pet-flea", "dog-hot-spot", "dog-pollen-allergy"],
     "dog-pollen-allergy": ["dog-itching", "pet-flea", "dog-eye"],
     "dog-ear": ["dog-itching", "dog-pollen-allergy", "dog-dental"],
     "dog-eye": ["dog-cataract", "dog-pollen-allergy", "cat-cold"],
@@ -39,5 +38,8 @@ REL_FIRST = {
     "cat-lily": ["cat-not-eating", "cat-kidney-disease", "pet-new-year"],
     "dog-separation-anxiety": ["puppy-biting", "dog-behavior-help", "sitter-or-hotel"],
     "puppy-biting": ["dog-separation-anxiety", "puppy-class", "dog-behavior-help"],
-    "spay-neuter-subsidy": ["dog-pyometra"],
+    "spay-neuter-subsidy": ["dog-pyometra", "dog-mammary-tumor"],
+    "dog-pyometra": ["dog-mammary-tumor", "spay-neuter-subsidy", "dog-diabetes"],
+    "dog-cushing": ["dog-hypothyroid", "dog-diabetes", "dog-itching"],
+    "cat-vaccine": ["dog-vaccine", "cat-fiv", "cat-cold"],
 }
