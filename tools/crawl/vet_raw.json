@@ -1,272 +1,374 @@
 {
- "_note": "w-dogrun 12/6 #24 official fetch",
- "search": [],
- "fetch": [
+ "_note": "w-dogrun 12/6 #25 search",
+ "search": [
   {
-   "pref": "N24:北海道",
-   "url": "https://www.hkdballpark.com/activity/69/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:北海道",
+   "q": "北海道 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:北海道",
-   "url": "https://www.town.kuriyama.hokkaido.jp/site/shisetsu/661.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:青森県",
+   "q": "青森県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:青森県",
-   "url": "https://www.aomori-animal.jp/visitor_dogrun_kiyaku.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 5
+   "pref": "N25:岩手県",
+   "q": "岩手県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:宮城県",
-   "url": "https://sendai-ekihigashi.net/wp-content/themes/one_theme/img/top_cont02.pdf?3",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 1
+   "pref": "N25:宮城県",
+   "q": "宮城県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:山梨県",
-   "url": "https://www.kirienomori.jp/facility/35/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:秋田県",
+   "q": "秋田県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:長野県",
-   "url": "https://www.gaas-port.jp/20_suzaka/procedure/295",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:山形県",
+   "q": "山形県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:長野県",
-   "url": "https://yamabiko.okaya-park.com/shizen/dogrun/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:福島県",
+   "q": "福島県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:岐阜県",
-   "url": "https://chikusan-center.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 6
+   "pref": "N25:茨城県",
+   "q": "茨城県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:静岡県",
-   "url": "https://www.kusanagi-sportscomplex.jp/dogrun/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:群馬県",
+   "q": "群馬県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:愛知県",
-   "url": "https://www.ohnogokurakujikouen.jp/archives/14467",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:埼玉県",
+   "q": "埼玉県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:滋賀県",
-   "url": "http://www.koujinyama-park.com/posts/news10.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:千葉県",
+   "q": "千葉県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:京都府",
-   "url": "https://kyoto-ani-love.com/service/dog-run/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:東京都",
+   "q": "東京都 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:鳥取県",
-   "url": "https://www.tottori-resorts.com/2025/05/08/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 1
+   "pref": "N25:神奈川県",
+   "q": "神奈川県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:広島県",
-   "url": "https://midori-gr.com/shinrin/about/dog_garden/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:新潟県",
+   "q": "新潟県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:徳島県",
-   "url": "https://douai-tokushima.com/files/uploads/riyoukiyaku.pdf",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 1
+   "pref": "N25:富山県",
+   "q": "富山県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:徳島県",
-   "url": "https://douai-tokushima.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 5
+   "pref": "N25:石川県",
+   "q": "石川県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:岡山県",
-   "url": "https://www.farmpark.co.jp/doitsunomori/animal_event_list/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:福井県",
+   "q": "福井県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:茨城県",
-   "url": "https://kinugreenpark.jp/dog_run",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:山梨県",
+   "q": "山梨県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:島根県",
-   "url": "https://satoyamatogenkyo-project.com/dogrun",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:長野県",
+   "q": "長野県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:山口県",
-   "url": "https://oteranoniwa.jp/price/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:岐阜県",
+   "q": "岐阜県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:山口県",
-   "url": "https://ggg-oneone.com/dog-run/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:静岡県",
+   "q": "静岡県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:三重県",
-   "url": "https://www.yamaterrace.com/price/dogrun/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:愛知県",
+   "q": "愛知県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:福島県",
-   "url": "https://hnt-ubanvillagepark.jimdoweb.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 2
+   "pref": "N25:三重県",
+   "q": "三重県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:新潟県",
-   "url": "https://www.million-pet.jp/dogrun/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:滋賀県",
+   "q": "滋賀県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:富山県",
-   "url": "https://dogpark-f.com/price.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:京都府",
+   "q": "京都府 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:長野県",
-   "url": "https://jazzydog-japan.com/terms/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:大阪府",
+   "q": "大阪府 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:静岡県",
-   "url": "http://izudogland.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 5
+   "pref": "N25:兵庫県",
+   "q": "兵庫県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:愛知県",
-   "url": "https://www.dogwith.jp/dogrun/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:奈良県",
+   "q": "奈良県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:滋賀県",
-   "url": "https://minori-farm.jp/service02/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 2
+   "pref": "N25:和歌山県",
+   "q": "和歌山県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:大阪府",
-   "url": "https://sk-dogrunhill.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:鳥取県",
+   "q": "鳥取県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:群馬県",
-   "url": "https://www.meiken-bokujou.com/dogrun/dogrunguide/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:島根県",
+   "q": "島根県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:群馬県",
-   "url": "https://cafedogrun-housen.com/dogrun",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:岡山県",
+   "q": "岡山県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:栃木県",
-   "url": "https://www.romanticmura.com/news/detail.php?n=0947",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 2
+   "pref": "N25:広島県",
+   "q": "広島県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:神奈川県",
-   "url": "https://www.241.co.jp/dogrun/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:山口県",
+   "q": "山口県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:神奈川県",
-   "url": "https://www.fishon-oz.jp/dogrun/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 3
+   "pref": "N25:徳島県",
+   "q": "徳島県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:宮城県",
-   "url": "https://yamanokawa.jp/dogrunterms/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:香川県",
+   "q": "香川県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:三重県",
-   "url": "https://fecr.jp/plan/dogrun/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 2
+   "pref": "N25:愛媛県",
+   "q": "愛媛県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
   },
   {
-   "pref": "N24:岐阜県",
-   "url": "https://www.wanens.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|note|注意|map|地図)",
-   "max": 4
+   "pref": "N25:高知県",
+   "q": "高知県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
+  },
+  {
+   "pref": "N25:福岡県",
+   "q": "福岡県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
+  },
+  {
+   "pref": "N25:佐賀県",
+   "q": "佐賀県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
+  },
+  {
+   "pref": "N25:長崎県",
+   "q": "長崎県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
+  },
+  {
+   "pref": "N25:熊本県",
+   "q": "熊本県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
+  },
+  {
+   "pref": "N25:大分県",
+   "q": "大分県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
+  },
+  {
+   "pref": "N25:宮崎県",
+   "q": "宮崎県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
+  },
+  {
+   "pref": "N25:鹿児島県",
+   "q": "鹿児島県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
+  },
+  {
+   "pref": "N25:沖縄県",
+   "q": "沖縄県 ドッグラン 小型犬エリア 大型犬エリア 料金 営業時間 定休日"
+  },
+  {
+   "pref": "N25:北海道",
+   "q": "北海道 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:青森県",
+   "q": "青森県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:岩手県",
+   "q": "岩手県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:宮城県",
+   "q": "宮城県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:秋田県",
+   "q": "秋田県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:山形県",
+   "q": "山形県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:福島県",
+   "q": "福島県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:茨城県",
+   "q": "茨城県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:群馬県",
+   "q": "群馬県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:埼玉県",
+   "q": "埼玉県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:千葉県",
+   "q": "千葉県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:東京都",
+   "q": "東京都 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:神奈川県",
+   "q": "神奈川県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:新潟県",
+   "q": "新潟県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:富山県",
+   "q": "富山県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:石川県",
+   "q": "石川県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:福井県",
+   "q": "福井県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:山梨県",
+   "q": "山梨県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:長野県",
+   "q": "長野県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:岐阜県",
+   "q": "岐阜県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:静岡県",
+   "q": "静岡県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:愛知県",
+   "q": "愛知県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:三重県",
+   "q": "三重県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:滋賀県",
+   "q": "滋賀県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:京都府",
+   "q": "京都府 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:大阪府",
+   "q": "大阪府 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:兵庫県",
+   "q": "兵庫県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:奈良県",
+   "q": "奈良県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:和歌山県",
+   "q": "和歌山県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:鳥取県",
+   "q": "鳥取県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:島根県",
+   "q": "島根県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:岡山県",
+   "q": "岡山県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:広島県",
+   "q": "広島県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:山口県",
+   "q": "山口県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:徳島県",
+   "q": "徳島県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:香川県",
+   "q": "香川県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:愛媛県",
+   "q": "愛媛県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:高知県",
+   "q": "高知県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:福岡県",
+   "q": "福岡県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:佐賀県",
+   "q": "佐賀県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:長崎県",
+   "q": "長崎県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:熊本県",
+   "q": "熊本県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:大分県",
+   "q": "大分県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:宮崎県",
+   "q": "宮崎県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:鹿児島県",
+   "q": "鹿児島県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
+  },
+  {
+   "pref": "N25:沖縄県",
+   "q": "沖縄県 ドッグラン 鑑札 狂犬病予防注射済票 誓約書 利用時間 公園"
   }
- ]
+ ],
+ "fetch": []
 }
