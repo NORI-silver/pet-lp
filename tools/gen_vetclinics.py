@@ -40,6 +40,40 @@ def _city_ok(pf, ct, v):
     return _page_ok(v, CITY_MIN) and bool(cslug(pf, ct)) and (pf, ct) not in FOLD
 
 
+# [B] 2026-12-06 政令市の区のページ（/hospital/<県>/<市>/<区>/）。市のページがある市だけ、区の病院が CITY_MIN 院以上で
+# 中身（_w）が 500 字以上ある区だけを1ページにする（院数だけでは作らない：名前と住所だけの区は薄いので）。区は住所から読む。
+WARD_SLUG = {
+    "中央区": "chuo-ku", "北区": "kita-ku", "南区": "minami-ku", "西区": "nishi-ku", "東区": "higashi-ku",
+    "葵区": "aoi-ku", "清水区": "shimizu-ku", "駿河区": "suruga-ku", "浜名区": "hamana-ku", "天竜区": "tenryu-ku",
+    "左京区": "sakyo-ku", "右京区": "ukyo-ku", "伏見区": "fushimi-ku", "西京区": "nishikyo-ku", "上京区": "kamigyo-ku",
+    "中京区": "nakagyo-ku", "下京区": "shimogyo-ku", "山科区": "yamashina-ku",
+    "堺区": "sakai-ku", "中区": "naka-ku", "美原区": "mihara-ku",
+    "天王寺区": "tennoji-ku", "城東区": "joto-ku", "住吉区": "sumiyoshi-ku", "阿倍野区": "abeno-ku", "東住吉区": "higashisumiyoshi-ku",
+    "垂水区": "tarumi-ku", "須磨区": "suma-ku", "東灘区": "higashinada-ku", "灘区": "nada-ku",
+    "佐伯区": "saeki-ku", "安佐南区": "asaminami-ku", "安佐北区": "asakita-ku",
+    "見沼区": "minuma-ku", "浦和区": "urawa-ku", "大宮区": "omiya-ku", "緑区": "midori-ku",
+    "江南区": "konan-ku", "秋葉区": "akiha-ku", "西蒲区": "nishikan-ku",
+    "青葉区": "aoba-ku", "港南区": "konan-ku", "都筑区": "tsuzuki-ku", "神奈川区": "kanagawa-ku", "港北区": "kohoku-ku",
+    "金沢区": "kanazawa-ku", "戸塚区": "totsuka-ku", "磯子区": "isogo-ku", "鶴見区": "tsurumi-ku", "旭区": "asahi-ku",
+    "名東区": "meito-ku", "中川区": "nakagawa-ku", "千種区": "chikusa-ku",
+}
+
+def ward_of(c):
+    import unicodedata
+    a = unicodedata.normalize("NFKC", c.get("addr") or "")
+    m = re.search(re.escape(c["city"]) + r"(.{1,4}?区)", a)
+    return m.group(1) if m else None
+
+def wards(pf, ct, v):
+    """{区: [病院]}（ページにできる区だけ）。市のページがある市だけ。"""
+    if not ct.endswith("市") or not _city_ok(pf, ct, v): return {}
+    out = {}
+    for c in v:
+        w = ward_of(c)
+        if w and w in WARD_SLUG: out.setdefault(w, []).append(c)
+    return {w: x for w, x in out.items() if len(x) >= CITY_MIN and _w(x) >= 500 and len(x) < len(v)}
+
+
 def by_pref():
     out = {}
     for c in VC["clinics"]:
@@ -299,6 +333,28 @@ def pages(ctx):
                      + "".join(card(e, c, srcname) for c in v) + '</div>'
                      + f'<p class="lede" style="margin-top:22px">{lede_c(ct)}</p>' + _answer(e, ct, v, csrc, False, pf, ps) + _taxi_box(e, pf, ps) + NOTE.format(src=e(csrc), how=_how(csrc))
                      + f'<p class="emg-note"><a href="/hospital/{ps}/">{e(pf)}のほかの市区町村の動物病院</a>・<a href="/hospital/night/{ps}/">{e(pf)}の夜間・救急の動物病院</a></p>')
+            wd = wards(pf, ct, v)
+            if wd:
+                inner += (f'<div class="sh"><h2>区でえらぶ</h2></div><ul class="other" style="justify-content:flex-start">'
+                          + "".join(f'<li><a href="/hospital/{ps}/{cslug(pf, ct)}/{WARD_SLUG[w]}/">{e(ct)}{e(w)}<small>{len(x)}院</small></a></li>' for w, x in wd.items()) + '</ul>')
+            for w, x in wd.items():
+                x = _sort(x); place = f"{ct}{w}"
+                wurl = f"{SITE}/hospital/{ps}/{cslug(pf, ct)}/{WARD_SLUG[w]}/"
+                wcr = crumbs + [(f"{place}の動物病院", f"/hospital/{ps}/{cslug(pf, ct)}/{WARD_SLUG[w]}/")]
+                wcrumb = ' › '.join(f'<a href="{u}">{e(n)}</a>' for n, u in wcr[:-1]) + f' › {e(w)}'
+                sn2 = {c.get("src_name") for c in x}
+                wsrc = sn2.pop() if len(sn2) == 1 and None not in sn2 else srcname
+                winner = (gen_hospitals.finder(ctx, "", pf, ct)
+                          + f'<div class="emg hf-static"><h2 class="emg-region">{e(place)}の動物病院 {len(x)}院（町の名前の順）</h2>'
+                          + "".join(card(e, c, srcname) for c in x) + '</div>'
+                          + f'<p class="lede" style="margin-top:22px">{lede_c(place)}</p>' + _answer(e, place, x, wsrc, False, pf, ps) + _taxi_box(e, pf, ps) + NOTE.format(src=e(wsrc), how=_how(wsrc))
+                          + f'<p class="emg-note"><a href="/hospital/{ps}/{cslug(pf, ct)}/">{e(ct)}のほかの区の動物病院</a>・<a href="/hospital/night/{ps}/">{e(pf)}の夜間・救急の動物病院</a></p>')
+                out.append((f"hospital/{ps}/{cslug(pf, ct)}/{WARD_SLUG[w]}/index.html", _page(ctx,
+                    f"{place}の動物病院 {len(x)}院｜診療時間・休診日・うさぎや鳥を診るか・駐車場",
+                    f"{pf}{place}の動物病院{len(x)}院を、診療時間・休診日・診てもらえる動物（犬・猫・うさぎ・鳥など）・駐車場と公式サイトへのリンクで一覧にしました。19時以降も診る病院や、日曜日に開いている病院もわかります。",
+                    wurl, _ld(SITE, wcr, wurl, x, f"{place}の動物病院", _qa(place, x, wsrc, False, pf)), wcrumb, f"{e(pf)}{e(ct)}・{len(x)}院・無料の一覧", f"{e(place)}の動物病院",
+                    f"かかりつけの病院さがし、引っ越してきたばかりのとき、いつもの病院がお休みの日に。{e(place)}の動物病院を、診療時間・休診日・診てもらえる動物と一緒にまとめました。", winner)))
+                urls.append(wurl)
             out.append((f"hospital/{ps}/{cslug(pf, ct)}/index.html", _page(ctx,
                 f"{ct}の動物病院 {len(v)}院｜診療時間・休診日・うさぎや鳥を診るか・駐車場",
                 f"{pf}{ct}の動物病院{len(v)}院を、診療時間・休診日・診てもらえる動物（犬・猫・うさぎ・鳥など）・駐車場と公式サイトへのリンクで一覧にしました。19時以降も診る病院や、日曜日に開いている病院もわかります。",
@@ -363,6 +419,7 @@ def urls(SITE):
         cities = {}
         for c in cs: cities.setdefault(c["city"], []).append(c)
         out += [f"{SITE}/hospital/{PS[pf]}/{cslug(pf, ct)}/" for ct, v in cities.items() if _city_ok(pf, ct, v)]
+        out += [f"{SITE}/hospital/{PS[pf]}/{cslug(pf, ct)}/{WARD_SLUG[w]}/" for ct, v in cities.items() for w in wards(pf, ct, v)]
         out.append(f"{SITE}/hospital/{PS[pf]}/")
     return out
 
