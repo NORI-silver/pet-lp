@@ -1,188 +1,416 @@
 {
- "_note": "w-hospital batch37 municipal/association lists",
- "search": [],
- "fetch": [
+ "_note": "w-hospital batch38 near-miss cities",
+ "search": [
   {
-   "pref": "秋田県",
-   "url": "https://www.city.akita.lg.jp/kurashi/pet/1005361/1042759/1042760.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
+   "pref": "群馬県",
+   "q": "桑原動物病院 前橋市",
+   "id": "G10020"
   },
   {
-   "pref": "秋田県",
-   "url": "https://www.city.daisen.lg.jp/docs/2013100200063/",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
+   "pref": "群馬県",
+   "q": "川島動物病院 前橋市",
+   "id": "G10005"
   },
   {
-   "pref": "秋田県",
-   "url": "https://www.city.noshiro.lg.jp/kurashi/gomi-eisei/inu-neko/803",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "秋田県",
-   "url": "https://www.city.yokote.lg.jp/kurashi/1001147/1001303/1002732.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "秋田県",
-   "url": "https://www.city.yurihonjo.lg.jp/1000002/1001866/1008019.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "香川県",
-   "url": "https://www.kagawaken-vet.jp/hospital/member/",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "香川県",
-   "url": "https://www.city.marugame.lg.jp/page/1680.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "香川県",
-   "url": "https://www.city.sakaide.lg.jp/soshiki/kenkou/inu-kyoukenbyou.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "香川県",
-   "url": "https://www.city.kanonji.kagawa.jp/soshiki/10/13707.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "香川県",
-   "url": "https://www.city.mitoyo.lg.jp/kakuka/shiminkankyou/eisei/2/doubutuaigo/961.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "岩手県",
-   "url": "https://www.city.morioka.iwate.jp/kurashi/pet/pet_kurashi/1001674.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "千葉県",
-   "url": "https://t-vma.com/hospital/abiko/",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "千葉県",
-   "url": "https://t-vma.com/hospital/noda/",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.city.iwamizawa.hokkaido.jp/soshiki/kankyohozenka/kanei/pet/16882.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "愛知県",
-   "url": "https://www.city.owariasahi.lg.jp/page/2468.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "愛知県",
-   "url": "https://www.city.handa.lg.jp/machi/dobutsu/1006883/1005531/1003227.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "愛知県",
-   "url": "https://www.city.seto.aichi.jp/docs/2024/02/08/00505308033/00505308033.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "岐阜県",
-   "url": "https://www.town.ginan.lg.jp/secure/1154/%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2%E4%B8%80%E8%A6%A7.pdf",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "滋賀県",
-   "url": "https://www.city.hikone.lg.jp/kakuka/shimin_kankyo/5/6/29117.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
-  },
-  {
-   "pref": "埼玉県",
-   "url": "https://www.city.fukaya.saitama.jp/soshiki/kankyosuido/kankyoeisei/tanto/petto/1391342148418.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
+   "pref": "島根県",
+   "q": "ひまわり動物病院 松江市",
+   "id": "G50497"
   },
   {
    "pref": "東京都",
-   "url": "https://www.city.hino.lg.jp/kurashi/sumai/pet/1007572.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
+   "q": "グリーンパーク動物病院 武蔵野市",
+   "id": "G13294"
   },
   {
-   "pref": "山口県",
-   "url": "https://www.city.iwakuni.lg.jp/soshiki/22/1618.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
+   "pref": "群馬県",
+   "q": "とまる動物病院 前橋市",
+   "id": "G10001"
+  },
+  {
+   "pref": "群馬県",
+   "q": "たかはし動物病院 前橋市",
+   "id": "G10010"
+  },
+  {
+   "pref": "群馬県",
+   "q": "かすかわ動物病院 前橋市",
+   "id": "G10012"
+  },
+  {
+   "pref": "群馬県",
+   "q": "人見動物病院 前橋市",
+   "id": "G10016"
+  },
+  {
+   "pref": "群馬県",
+   "q": "ひごし動物病院 前橋市",
+   "id": "G10018"
+  },
+  {
+   "pref": "群馬県",
+   "q": "みやま犬猫病院 前橋市",
+   "id": "G10021"
+  },
+  {
+   "pref": "石川県",
+   "q": "すずき動物病院 小松市",
+   "id": "G17003"
+  },
+  {
+   "pref": "石川県",
+   "q": "ワンBOX犬猫動物病院 小松市",
+   "id": "G17010"
+  },
+  {
+   "pref": "東京都",
+   "q": "やり動物病院 文京区",
+   "id": "G13583"
+  },
+  {
+   "pref": "東京都",
+   "q": "みのり動物クリニック 文京区",
+   "id": "G13584"
+  },
+  {
+   "pref": "東京都",
+   "q": "豊田動物病院 武蔵野市",
+   "id": "G13606"
+  },
+  {
+   "pref": "東京都",
+   "q": "本宿犬猫病院 武蔵野市",
+   "id": "G13607"
+  },
+  {
+   "pref": "群馬県",
+   "q": "早部動物病院 前橋市",
+   "id": "G10008"
+  },
+  {
+   "pref": "石川県",
+   "q": "坂井獣医科動物病院 小松市",
+   "id": "G17002"
+  },
+  {
+   "pref": "石川県",
+   "q": "松下獣医科医院 小松市",
+   "id": "G17005"
+  },
+  {
+   "pref": "石川県",
+   "q": "矢田獣医科病院 小松市",
+   "id": "G17006"
+  },
+  {
+   "pref": "石川県",
+   "q": "山口動物病院 小松市",
+   "id": "G17007"
+  },
+  {
+   "pref": "石川県",
+   "q": "ひろい動物病院 小松市",
+   "id": "G17008"
+  },
+  {
+   "pref": "石川県",
+   "q": "加賀おかだ動物病院 小松市",
+   "id": "G17009"
+  },
+  {
+   "pref": "石川県",
+   "q": "やわた犬猫クリニック 小松市",
+   "id": "G17011"
+  },
+  {
+   "pref": "石川県",
+   "q": "Pimu小鳥の病院 小松市",
+   "id": "G51016"
+  },
+  {
+   "pref": "島根県",
+   "q": "松江動物病院 松江市",
+   "id": "G50222"
+  },
+  {
+   "pref": "島根県",
+   "q": "ハセガワ動物病院 松江市",
+   "id": "G50519"
+  },
+  {
+   "pref": "島根県",
+   "q": "おおくさ動物病院 松江市",
+   "id": "G51700"
+  },
+  {
+   "pref": "島根県",
+   "q": "岡本動物病院 松江市",
+   "id": "G51701"
+  },
+  {
+   "pref": "島根県",
+   "q": "シートン動物病院 松江市",
+   "id": "G51702"
+  },
+  {
+   "pref": "島根県",
+   "q": "城北通り動物病院松江 松江市",
+   "id": "G51703"
+  },
+  {
+   "pref": "島根県",
+   "q": "野いちご動物病院 松江市",
+   "id": "G51704"
+  },
+  {
+   "pref": "島根県",
+   "q": "比津が丘動物病院 松江市",
+   "id": "G51705"
+  },
+  {
+   "pref": "石川県",
+   "q": "なかがわ動物病院 小松市",
+   "id": "G17004"
+  },
+  {
+   "pref": "群馬県",
+   "q": "東日本ペットクリニック 前橋市",
+   "id": "G10004"
+  },
+  {
+   "pref": "群馬県",
+   "q": "伊藤動物病院 前橋市",
+   "id": "G10007"
+  },
+  {
+   "pref": "群馬県",
+   "q": "エル動物病院 前橋市",
+   "id": "G10009"
+  },
+  {
+   "pref": "群馬県",
+   "q": "アニマペットクリニック 前橋市",
+   "id": "G10011"
+  },
+  {
+   "pref": "群馬県",
+   "q": "きよさと動物病院 前橋市",
+   "id": "G10013"
+  },
+  {
+   "pref": "群馬県",
+   "q": "田所動物病院 前橋市",
+   "id": "G10014"
+  },
+  {
+   "pref": "群馬県",
+   "q": "山田どうぶつ病院 前橋市",
+   "id": "G10015"
+  },
+  {
+   "pref": "茨城県",
+   "q": "小松崎獣医科病院 土浦市",
+   "id": "G08087"
+  },
+  {
+   "pref": "奈良県",
+   "q": "エトスベットクリニック 生駒市",
+   "id": "G29007"
+  },
+  {
+   "pref": "奈良県",
+   "q": "のびペットクリニック 生駒市",
+   "id": "G29008"
+  },
+  {
+   "pref": "奈良県",
+   "q": "わくだ動物病院 生駒市",
+   "id": "G29009"
+  },
+  {
+   "pref": "奈良県",
+   "q": "Rootsどうぶつ病院 生駒市",
+   "id": "G29010"
+  },
+  {
+   "pref": "新潟県",
+   "q": "ステラ動物病院 長岡市",
+   "id": "G15043"
   },
   {
    "pref": "長野県",
-   "url": "https://www.city.iida.lg.jp/soshiki/19/inunokaikata.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
+   "q": "あずさ家畜医院 松本市",
+   "id": "G20030"
   },
   {
-   "pref": "岡山県",
-   "url": "https://www.city.tsuyama.lg.jp/article?articleId=65b395cf319ffe392a8068c8",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
+   "pref": "長野県",
+   "q": "協同乳業株中信診療所 松本市",
+   "id": "G20041"
   },
   {
-   "pref": "千葉県",
-   "url": "https://www.city.abiko.chiba.jp/kurashi/pet/pet/kyokenbyou.html",
-   "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
+   "pref": "東京都",
+   "q": "パティ動物病院 文京区",
+   "id": "G13585"
   },
   {
-   "pref": "大阪府",
-   "url": "https://www.city.ikeda.osaka.jp/soshiki/siminseikatsu/kankyo/kaiinu/1415934996879.html",
+   "pref": "東京都",
+   "q": "白石動物病院 文京区",
+   "id": "G13586"
+  },
+  {
+   "pref": "茨城県",
+   "q": "筑波動物病院 土浦市",
+   "id": "G50132"
+  },
+  {
+   "pref": "新潟県",
+   "q": "紺和動物病院 長岡市",
+   "id": "G50273"
+  },
+  {
+   "pref": "新潟県",
+   "q": "たぐち動物病院 長岡市",
+   "id": "G50599"
+  },
+  {
+   "pref": "群馬県",
+   "q": "田村COWクリニック 前橋市",
+   "id": "G51008"
+  },
+  {
+   "pref": "茨城県",
+   "q": "飯村産業動物診療所 土浦市",
+   "id": "G51020"
+  },
+  {
+   "pref": "奈良県",
+   "q": "タガワアニマルホームドクター 生駒市",
+   "id": "G51045"
+  },
+  {
+   "pref": "東京都",
+   "q": "てらぞの動物病院 武蔵野市",
+   "id": "G51575"
+  },
+  {
+   "pref": "東京都",
+   "q": "サカキバラ動物病院 武蔵野市",
+   "id": "G51577"
+  },
+  {
+   "pref": "東京都",
+   "q": "吉祥寺どうぶつ病院 武蔵野市",
+   "id": "G51578"
+  },
+  {
+   "pref": "東京都",
+   "q": "田中どうぶつ病院 武蔵野市",
+   "id": "G51579"
+  }
+ ],
+ "fetch": [
+  {
+   "pref": "",
+   "url": "http://www.pet-hospital.org/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
-   "max": 4
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G13293"
+  },
+  {
+   "pref": "",
+   "url": "http://hon-gou.net/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G13226"
+  },
+  {
+   "pref": "",
+   "url": "http://ohmura-ah.com",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G13292"
+  },
+  {
+   "pref": "",
+   "url": "https://www.kaneko-a-h.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G10003"
+  },
+  {
+   "pref": "",
+   "url": "https://ishikawa-animal.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G10022"
+  },
+  {
+   "pref": "",
+   "url": "https://mohriah.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G32003"
+  },
+  {
+   "pref": "",
+   "url": "https://www.inutosanin.jp/spots/matsue-koshibara-animal-hospital-2",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G50113"
+  },
+  {
+   "pref": "",
+   "url": "https://www.hidamari-hosp.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51573"
+  },
+  {
+   "pref": "",
+   "url": "http://www.chuopethospital.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G10002"
+  },
+  {
+   "pref": "",
+   "url": "https://www.funatsu-animalhospital.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G10006"
+  },
+  {
+   "pref": "",
+   "url": "https://hagiwara-pet.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G10019"
+  },
+  {
+   "pref": "",
+   "url": "https://www.minori-ac.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G13358"
+  },
+  {
+   "pref": "",
+   "url": "https://www.kaozora-ah.com/",
+   "noscript": true,
+   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+   "max": 3,
+   "id": "G51576"
   }
  ]
 }
