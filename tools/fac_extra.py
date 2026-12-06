@@ -49,6 +49,7 @@ CATS = {
         "帰りの足（夜中に終わることがあります）"]),
 }
 ROOT_ = "."
+EMG_ = {"hospitals": {}}
 
 
 def _prefs_from_dogrun():
@@ -58,8 +59,9 @@ def _prefs_from_dogrun():
 
 def build(ROOT, EMG, pref_fare, night_href=None):
     """pref_fare(県名) -> [(km, '6,600円（3,000〜11,800円）', 根拠)] ／ night_href(県名, 病院id) -> その病院の施設ページのURLか None"""
-    global ROOT_
+    global ROOT_, EMG_
     ROOT_ = ROOT
+    EMG_ = EMG
     S2P = _prefs_from_dogrun()
     e = html.escape
     n = 0
@@ -85,6 +87,8 @@ def _inject(h, cat, pf, fid, EMG, pref_fare, night_href, e):
     blocks = []
     if C["hosp"] and not (cat == "hospital" and "ほかの夜間・救急の動物病院とくらべる" in h):
         hs = [x for x in EMG["hospitals"].get(pf, []) if (x.get("id") or "").lower() != fid.lower()]
+        if cat == "dogrun":
+            hs = _dog_hosp(pf, fid, hs)
         if hs:
             li = ""
             for x in hs[:6]:
@@ -118,6 +122,44 @@ def _inject(h, cat, pf, fid, EMG, pref_fare, night_href, e):
     if "data-fac-extra" not in h:
         h = h.replace('<div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">行く前に確かめること', '<div class="emg-tips" data-fac-extra="1"><h2 style="font-size:1.05em;margin:0 0 6px">行く前に確かめること', 1)
     return h
+
+
+# [B] 2026-12-06 ドッグランの施設ページが4つ以上ある県では、夜間・救急の病院の同じ一覧が全部のページに出て
+# thin_gate のひな形（5ページ以上）になり、ページを足すたびに同じ県のほかのページの字数が減っていた。
+# その県では、ドッグランから近い順に3院まで、1院がドッグランのページに出るのは3ページまでにする（実行のたびに同じ結果）。
+# 3つ以下の県と、ほかの分野（火葬・病院・カフェ・宿）は前のまま。
+DOG_HOSP_N, DOG_HOSP_LOAD = 3, 3
+_DOG_HOSP = {}
+
+
+def _dog_hosp(pf, fid, hs):
+    if pf not in _DOG_HOSP:
+        import gen_dogrun as G, geodata, math
+        d = os.path.join(ROOT_, "dogrun", G.PSLUG[pf])
+        fids = sorted(x for x in os.listdir(d) if re.fullmatch(r"d\d+", x) and os.path.isfile(os.path.join(d, x, "index.html"))) if os.path.isdir(d) else []
+        out = {}
+        if len(fids) >= 4:
+            byid = {r["id"].lower(): r for r in G.RUNS}
+            def km(a, b):
+                if not a or not b: return 1e9
+                la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+                h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+                return 12742 * math.asin(min(1, math.sqrt(h)))
+            allh = EMG_["hospitals"].get(pf, [])
+            hll = [geodata.city_ll(pf, x.get("city", "")) for x in allh]
+            load = [0] * len(allh)
+            for f in fids:
+                r = byid.get(f)
+                rll = geodata.facility_ll("dogrun.json", r)[0] if r else None
+                order = sorted(range(len(allh)), key=lambda i: (round(km(rll, hll[i]), 1), i))
+                pick = [i for i in order if load[i] < DOG_HOSP_LOAD][:DOG_HOSP_N]
+                if len(pick) < 2:
+                    pick += [i for i in sorted(order, key=lambda i: (load[i], order.index(i))) if i not in pick][:2 - len(pick)]
+                for i in pick: load[i] += 1
+                out[f] = [allh[i] for i in pick]
+        _DOG_HOSP[pf] = out
+    m = _DOG_HOSP[pf]
+    return m.get(fid.lower(), hs) if m else hs
 
 
 def _slug(pf):
