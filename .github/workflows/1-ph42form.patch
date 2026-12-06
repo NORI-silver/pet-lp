@@ -1,0 +1,99 @@
+diff --git a/facility-form.js b/facility-form.js
+index 1ea3c6cd2..0b7867d0e 100644
+--- a/facility-form.js
++++ b/facility-form.js
+@@ -40,8 +40,8 @@ var QUESTIONS = {
+ var PRIORITY_CHOICES = {
+  trainer: {worry:["散歩で引っぱる","ほえる","かむ","トイレ","留守番"]},
+  rojin: {state:["歩行に介助が必要","食事に介助が必要","排泄に介助が必要"]},
+- sitter: {care:["ごはん","トイレのお世話","お散歩","投薬"]},
+- trim: {dog:["トイプードル","柴犬","ミックス"]},
++ sitter: {care:["ごはん","トイレのお世話","お散歩","投薬"],days:["1日だけ","数日間","定期的に","未定"]},
++ trim: {dog:["トイプードル","柴犬","ミックス"],when:["平日の午前","平日の午後","土日の午前","土日の午後","未定"]},
+  hotel: {days:["日程は未定","週末で相談"],animal:["小型犬","中型犬","大型犬","猫"],memo:["投薬あり","介助あり"]},
+  detective: {date:["日時は不明"],animal:["犬","猫","小鳥"]}
+ };
+@@ -50,6 +50,13 @@ var SHORT_CHOICES = {
+  "ずっと預けたい（終生）":"終生で預ける","短い期間だけ":"短期で預ける",
+  "見学したい":"見学したい","まだ決めていない":"未定"
+ };
++var DATE_ERR = "希望日を入れてください（決まっていなければ「未定」）";
++var REQUIRED = {
++ hotel: {days:DATE_ERR, animal:"種類と体重を入れてください（わからなければ「不明」）"},
++ trim: {dog:"犬種と体重を入れてください（わからなければ「不明」）", when:DATE_ERR},
++ sitter: {days:DATE_ERR},
++ detective: {date:"いなくなった日時を入れてください（わからなければ「不明」）", animal:"種類を入れてください（わからなければ「不明」）"}
++};
+ var MULTI = {trainer:"worry",rojin:"state",sitter:"care",hotel:"memo"};
+ function isVisit(){ return /^(見学したい|見学希望|見学のみ|見学)$/.test(fieldValue("rojin","stay")); }
+ var vals = {};
+@@ -113,10 +120,10 @@ review = el("ul", "fac-review-list");
+ preview.append(el("summary", "", "施設に送る内容を確認"), review);
+ second.append(el("p", "fac-step-count", "2 / 2"), secondTitle, el("p", "fac-recipient", "宛先：" + name), details, preview, secondBody);
+ body.append(main, second);
+-if (ext) secondBody.appendChild(el("p", "", "未提携です。返信がなければ別の施設をご案内します。連絡先の共有は申込み後です。"));
++if (ext) secondBody.appendChild(el("p", "", "この施設は当サイトと提携していません。返事がないときは、ほかの施設をご案内します。お名前とメールは、あなたが申し込むまで施設には伝えません。"));
+ } else {
+ body.appendChild(el("p", "", "宛先：" + name + "。" + c.lead + (partner || ext ? "下から、このサイトを通して空き状況を問い合わせられます。" : "お名前・連絡先は入れていないので、公式サイトのお問い合わせ欄に貼ったあと、ご自分で書き足してください。当サイトからは何も送りません。")));
+-if (ext) body.appendChild(el("p", "", "当サイトと提携していない施設のため、お返事が来ないことがあります。お返事がないときは、ほかの施設をメールでご案内します。お名前と連絡先は、あなたが申し込むときだけお伝えします。"));
++if (ext) body.appendChild(el("p", "", "この施設は当サイトと提携していません。返事がないときは、ほかの施設をご案内します。お名前とメールは、あなたが申し込むまで施設には伝えません。"));
+ }
+ var ta = el("textarea"); ta.setAttribute("aria-label", "問い合わせ文");
+ var when, whenLab, whenChoices, whenMode, closeChoices;
+@@ -235,6 +242,8 @@ addField(["age", "年齢", "text", "例：8歳"], left);
+ addField(["weight", "体重（kg）", "text", "例：50"], right);
+ row.append(left, right); parent.appendChild(row);
+ });
++var need = split && REQUIRED[cat] || {};
++Object.keys(need).forEach(function(k){ var lb = blocks[k] && blocks[k].querySelector("label"); if (lb) lb.appendChild(el("span", "", "（必須）")); });
+ var output = split ? secondBody : body;
+ var lab2 = el("label", "", "できあがった文（直してもかまいません）"); if (!ns) { output.appendChild(lab2); output.appendChild(ta); } sync();
+ var btns = el("div", "fac-btns"), bc = el("button", "fac-copy", "文をコピーする"); bc.type = "button";
+@@ -291,7 +300,17 @@ next.hidden = to === 2; actions.hidden = to === 1;
+ if (focus) (to === 2 ? secondTitle : firstTitle).focus({preventScroll:true});
+ body.scrollTop = 0;
+ }
+-next.addEventListener("click", () => showStep(2, true));
++next.addEventListener("click", () => {
++var first = null;
++Object.keys(need).forEach(function(k){
++var blk = blocks[k], old = blk.querySelector(".fac-err"); if (old) old.remove();
++if (fieldValue(cat, k)) return;
++var m = el("p", "fac-err", need[k]); m.setAttribute("role", "alert"); m.style.cssText = "color:#b3261e;font-size:.85rem;margin:4px 0"; blk.appendChild(m);
++if (!first) first = blk.querySelector("input,select");
++});
++if (first) { first.focus(); return; }
++showStep(2, true);
++});
+ back.addEventListener("click", () => { if (!sd || !sd.disabled) showStep(1, true); });
+ showStep(1, false);
+ } else {
+diff --git a/index.html b/index.html
+index 4bd688ab6..106af3937 100644
+--- a/index.html
++++ b/index.html
+@@ -875,11 +875,11 @@ footer .foot-cats a{font-weight:700;color:var(--ink)}
+             <select id="riders" name="riders" required><option value="">選んでください</option><option>0人（ペットだけ）</option><option selected>1人</option><option>2人</option><option>3人</option></select></div>
+           <label class="chk opt-lite" hidden><input type="checkbox" id="petOnly" name="pet_only" value="1"> ペットだけで乗る（飼い主さんは乗らない）</label>
+           <div class="only-box opt-lite" id="onlyBox" hidden>
+-            <div class="f"><label for="handFrom">お迎えでペットを渡す人<span class="need">必須</span></label><input type="text" id="handFrom" name="hand_from" maxlength="100" placeholder="例：家族（母）・ペットホテルの受付"></div>
+-            <div class="f"><label for="handTo">行き先で受け取る人<span class="need">必須</span></label><input type="text" id="handTo" name="hand_to" maxlength="100" placeholder="例：動物病院の受付・祖父"></div>
++            <div class="f"><label for="handFrom">お迎えでペットを渡す人<span class="any">わかれば</span></label><input type="text" id="handFrom" name="hand_from" maxlength="100" placeholder="例：家族（母）・ペットホテルの受付"></div>
++            <div class="f"><label for="handTo">行き先で受け取る人<span class="any">わかれば</span></label><input type="text" id="handTo" name="hand_to" maxlength="100" placeholder="例：動物病院の受付・祖父"></div>
+           </div>
+-          <div class="f opt-lite"><label for="luggage">荷物の量<span class="need">必須</span></label>
+-            <select id="luggage" name="luggage" required><option value="">選んでください</option><option selected>手荷物くらい</option><option>多め（スーツケース・大きなケージ・カートなど）</option></select></div>
++          <div class="f opt-lite"><label for="luggage">荷物の量<span class="any">わかれば</span></label>
++            <select id="luggage" name="luggage"><option value="">選んでください</option><option selected>手荷物くらい</option><option>多め（スーツケース・大きなケージ・カートなど）</option></select></div>
+           <button type="button" class="btn see-btn" id="seeBtn" aria-describedby="seeBtnHelp">会社と料金を見る</button>
+           <p class="see-sub" id="seeBtnHelp">入力した条件で、会社と料金の目安を確認できます。確認は無料で、このボタンでは問い合わせは送信されません。</p>
+           <div class="est" id="est" hidden aria-live="polite"></div>
+@@ -2401,7 +2401,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す
+   function syncOnly(){
+     var on = $("petOnly").checked;
+     $("onlyBox").hidden = !on; $("ridersF").hidden = on;
+-    $("handFrom").required = on; $("handTo").required = on;
++    $("handFrom").required = false; $("handTo").required = false;
+     if (on) $("riders").value = "0人（ペットだけ）";
+     else if (/^0/.test($("riders").value)) $("riders").value = "";
+   }
