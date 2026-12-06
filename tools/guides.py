@@ -829,6 +829,14 @@ GUIDES.extend(TOPIC_GUIDES24)
 from guides_topics25 import TOPIC_GUIDES25
 GUIDES.extend(TOPIC_GUIDES25)
 
+# 第26弾：子犬を迎えたら1週間・歯の生え変わり・猫の口のにおい・猫の熱中症・猫のかゆみ（tools/guides_topics26.py、2026-12-06）。
+from guides_topics26 import TOPIC_GUIDES26
+GUIDES.extend(TOPIC_GUIDES26)
+
+# 第27弾：犬が食べてはいけないもの・犬の年齢換算・犬の食物アレルギー・ケンネルコフ・冬の危険（tools/guides_topics27.py、2026-12-06）。
+from guides_topics27 import TOPIC_GUIDES27
+GUIDES.extend(TOPIC_GUIDES27)
+
 for guide in GUIDES:
     if guide["slug"] == "hospital":
         guide["sections"].append(("病院名から行き方と移動の準備を調べる", [("links", [
