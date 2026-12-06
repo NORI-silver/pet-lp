@@ -153,8 +153,8 @@ def _dog_hosp(pf, fid, hs):
                 rll = geodata.facility_ll("dogrun.json", r)[0] if r else None
                 order = sorted(range(len(allh)), key=lambda i: (round(km(rll, hll[i]), 1), i))
                 pick = [i for i in order if load[i] < DOG_HOSP_LOAD][:DOG_HOSP_N]
-                if len(pick) < 2:
-                    pick += [i for i in sorted(order, key=lambda i: (load[i], order.index(i))) if i not in pick][:2 - len(pick)]
+                if len(pick) < 2:  # 近い病院が使い切られたときも、1院が出るのは DOG_HOSP_LOAD ページまで（病院の少ない県では出ないページもある）
+                    pick += [i for i in sorted(order, key=lambda i: (load[i], order.index(i))) if i not in pick and load[i] < DOG_HOSP_LOAD][:2 - len(pick)]
                 for i in pick: load[i] += 1
                 out[f] = [allh[i] for i in pick]
         _DOG_HOSP[pf] = out
