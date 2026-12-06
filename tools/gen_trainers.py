@@ -52,8 +52,10 @@ def _card(e, t):
         _ls = [a for a in t["assoc"].split("・") if a in _al]
         _rest = [ASSOC.get(a, a) for a in t["assoc"].split("・") if a not in _al]
         _LAB = {"JAHA": "JAHAのしつけ教室一覧に掲載", "JAPDT": "JAPDTの会員トレーナー一覧に掲載"}
-        if _ls: extra += '<small>' + e("・".join(_LAB.get(a, a) for a in _ls)) + '（' + e(_al.get("checked", "")) + '確認。一覧に載っているだけで、資格や認定の確認ではありません）</small>'
+        if _ls: extra += '<small>' + e("・".join(_LAB.get(a, a) for a in _ls)) + '（会員の一覧に載っていることで、資格の認定ではない）</small>'
         if _rest: extra += '<small>協会の一覧：' + e("・".join(_rest)) + '</small>'
+    _cl = [k for k in (t.get("cred_listed") or {}) if k != "checked"]
+    if _cl: extra += '<small>資格の確認：' + e("・".join(c + "（認定団体の認定トレーナー一覧に掲載）" for c in _cl)) + '</small>'
     if t.get("addr"): extra += f'<small>所在地：{e(t["addr"])}</small>'
     # [B] 2026-11-22 Nori「他のサイトにいって追加で調べることがないように」：公式サイトに書いてある料金・時間・休み・対象・出張費・お支払いもカードに
     fx = {}
