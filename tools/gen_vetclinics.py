@@ -210,7 +210,7 @@ def _answer(e, place, cs, srcname, many=False, pf=None, ps=None):
 
 
 def _taxi_box(e, pf, pslug):
-    return (f'<div class="emg-tips" data-taxi-cta="hosp-pref"><h4>動物病院まで、ペットタクシーで行く</h4>'
+    return (f'<div class="emg-tips" data-taxi-cta="hosp-pref"><h4><span aria-hidden="true">🚕</span> 動物病院まで、ペットタクシーで行く</h4>'
             f'<p>通院・入院のお迎え・手術の日など、前もって決まっている移動は、ペットタクシーの料金をくらべて問い合わせできます（無料）。当日の依頼もできます。下の病院のカードの「この病院までの料金をくらべる」を押すと、病院の所在地が行き先に入ります。</p>'
             f'<p><a class="btn" href="/?pref={quote(pf)}#form">{e(pf)}のペットタクシーの料金をくらべる →</a></p>'
             f'<p class="emg-tips-note">表示されるのは概算で、確定料金ではありません。</p></div>')
