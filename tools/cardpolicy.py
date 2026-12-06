@@ -350,6 +350,8 @@ def trainer_overlay(h):
     if re.search(r"(体験|お試し|初回)[^。]{0,10}(無料|0円)|無料(体験|カウンセリング|相談)", t): out.append("初回無料あり")
     elif _fact(h, "初回・体験"): out.append("初回体験あり")
     if re.search(r"オンライン", h.get("services", "")): out.append("オンラインも")
+    # 資格の認定団体の一覧で本人が載っていると分かった資格（Y&I Dog Academy 2026-12-04 のお申し出）
+    for c in [k for k in (h.get("cred_listed") or {}) if k != "checked"]: out.append(c + "の資格を確認済み")
     if h.get("assoc_listed") or h.get("assoc"): out.append("団体の名簿に掲載")
     return out[:2]
 
@@ -390,7 +392,10 @@ def trainer_detail(h):
     al = h.get("assoc_listed") or {}
     ls = [k for k in al if k != "checked"]
     lab = {"JAHA": "JAHAのしつけ教室一覧に掲載", "JAPDT": "JAPDTの会員トレーナー一覧に掲載"}
-    if ls: rows.append(("団体の一覧", "・".join(lab.get(a, a) for a in ls) + "（" + al.get("checked", "") + "確認。一覧に載っているだけで、資格や認定の確認ではありません）", None, None))
+    cl = [k for k in (h.get("cred_listed") or {}) if k != "checked"]
+    if cl: rows.append(("資格の確認", "・".join(c + "：認定団体の認定トレーナー一覧に掲載（資格を確認済み）" for c in cl), None, None))
+    # 出典・確認日はカードに出さない（Nori 2026-11-30）
+    if ls: rows.append(("団体の一覧", "・".join(lab.get(a, a) for a in ls) + "（会員の一覧に載っていることで、資格の認定ではない）", None, None))
     return rows
 
 
