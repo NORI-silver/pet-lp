@@ -111,6 +111,8 @@ def attrs(e, cat, item, tags, name, to="", to_label=""):
     a = f' data-cat="{e(cat)}" data-fid="{e(item.get("id", ""))}" data-name="{e(name)}" data-tags="{e("|".join(tags))}"'
     if item.get("partner"): a += ' data-partner="1"'
     why = NO_DEST.get(item.get("id", "")) if cat == "trainer" and to else None
+    # 住所が市区町村・町名までで番地や建物の数字がない教室も「area」と同じ扱い（行き先の場所として正確でない。main 2026-12-06 承認：しつけの追加で登録簿が町名までのもの）
+    if not why and cat == "trainer" and to and not re.search(r"[\d０-９]", to): why = "area"
     if why: a += f' data-to-note="{why}"'
     elif to: a += f' data-to="{e(to[:80])}" data-to-label="{e(to_label)}"'
     return a
