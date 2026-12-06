@@ -1,0 +1,3884 @@
+diff --git a/tests/trainer-no-dest.test.cjs b/tests/trainer-no-dest.test.cjs
+index 5c9299b0e..63a086190 100644
+--- a/tests/trainer-no-dest.test.cjs
++++ b/tests/trainer-no-dest.test.cjs
+@@ -41,7 +41,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+ for (const id of BRANCH.concat(AREA)) assert.ok(seen[id], id + ": find-data にある");
+ // 対象以外（住所が1つの教室）は今までと同じ：行き先あり、「／」なし、番地などの数字あり
+ const rest = Object.entries(withTo);
+-assert.strictEqual(rest.length, 225, "対象以外で行き先のある教室は225件: " + rest.length);
++assert.strictEqual(rest.length, 226, "対象以外で行き先のある教室は226件（2026-12-06：BONZ を足した。ほかに足した教室は services が「しつけ」だけで、通う場所の印がなく行き先を入れない）: " + rest.length);
+ for (const [fid, to] of rest) { assert.ok(!/[／;；]/.test(to), fid + ": 住所が2つ以上のものは残っていない: " + to); assert.ok(/[\d０-９]/.test(to), fid + ": 番地などのない行き先は残っていない: " + to); }
+ assert.strictEqual(withTo["T054"], "愛知県名古屋市緑区鳴海町北浦72-1");
+ assert.ok(withTo["T114"], "T114（京都の事業所の指定）は行き先のまま");
+diff --git a/tools/trainer_add.py b/tools/trainer_add.py
+new file mode 100644
+index 000000000..22b3cdcfc
+--- /dev/null
++++ b/tools/trainer_add.py
+@@ -0,0 +1,66 @@
++"""しつけ教室（trainers.json）に、公式サイトで住所と動物取扱業（訓練）の登録を確かめた教室を足す。
++
++使い方：python3 tools/trainer_add.py tools/trainer_add_XXXX.json
++元の JSON は {"rows": [...]}。各行：id, name, prefs, city, addr, url, src, checked, cert, services, facts。
++何度動かしても同じ結果（id がすでにあれば足さない。同じ公式サイトか同じ名前があれば足さない。delisted.json にあれば足さない）。
++すでにある行は置きかえない。
++"""
++import json, os, re, sys
++from urllib.parse import urlparse
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++SHARED = {"kowapets.co.jp", "aeonpet.com", "petmaruesu.com", "ahb.jpn.com", "petplus-trimming.com", "canup.dog",
++          "aikensalon.com", "eonet.ne.jp", "big-advance.site", "r.goope.jp", "site.everyone-web.com", "my.canva.site",
++          "wixsite.com", "jimdofree.com", "exblog.jp", "fc2.com", "canva.site", "biglobe.ne.jp",
++          "playbow.jp", "schoolofdog.tokyo", "wiz-dog.com", "soup-spoon.com", "dogresearch.jp"}
++
++
++def host(u):
++    return urlparse(u).netloc.lower().replace("www.", "")
++
++
++def key(u):
++    h = host(u)
++    return (h + urlparse(u).path.rstrip("/")) if any(h.endswith(s) for s in SHARED) else h
++
++
++def removed():
++    try:
++        d = json.load(open(os.path.join(HERE, "delisted.json"), encoding="utf-8"))
++    except (OSError, ValueError):
++        return set()
++    L = d.get("removed", []) if isinstance(d, dict) else d
++    return {key(x.get("url", "")) for x in L if isinstance(x, dict) and x.get("url")} | \
++           {x.get("id") for x in L if isinstance(x, dict) and x.get("id")}
++
++
++def main(src):
++    rows = json.load(open(src, encoding="utf-8"))["rows"]
++    gone = removed()
++    path = os.path.join(HERE, "trainers.json")
++    d = json.load(open(path, encoding="utf-8"))
++    L = d["trainers"]
++    ids = {r["id"] for r in L}
++    keys = {key(r.get("url", "")) for r in L}
++    names = {re.sub(r"\s", "", r["name"]).lower() for r in L}
++    n = 0
++    for x in rows:
++        nm = re.sub(r"\s", "", x["name"]).lower()
++        why = None
++        if x["id"] in ids: why = "id"
++        elif x["id"] in gone or key(x["url"]) in gone: why = "delisted"
++        elif key(x["url"]) in keys: why = "url"
++        elif nm in names: why = "name"
++        if why:
++            print("skip", why, x["id"], x["name"])
++            continue
++        L.append(x); ids.add(x["id"]); keys.add(key(x["url"])); names.add(nm); n += 1
++        print("add", x["id"], x["name"])
++    if n:
++        with open(path, "w", encoding="utf-8") as f:
++            json.dump(d, f, ensure_ascii=False, indent=1)
++    print("trainers.json +", n, "of", len(rows))
++
++
++if __name__ == "__main__":
++    main(sys.argv[1])
+diff --git a/tools/trainer_add_batch1.json b/tools/trainer_add_batch1.json
+new file mode 100644
+index 000000000..a96afbdec
+--- /dev/null
++++ b/tools/trainer_add_batch1.json
+@@ -0,0 +1,3751 @@
++{
++ "rows": [
++  {
++   "id": "Ts854911",
++   "name": "シンシアドッグトレーニング",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "川口市",
++   "url": "http://www.sincere-dog.com/",
++   "addr": "埼玉県川口市差間234-40",
++   "services": "しつけ",
++   "src": "http://www.sincere-dog.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsde833e",
++   "name": "Dog School Quirrly",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "さいたま市",
++   "url": "https://www.dogschool-quirrly.com/",
++   "addr": "埼玉県さいたま市・春日部市",
++   "services": "しつけ",
++   "src": "https://www.dogschool-quirrly.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第69-0370号"
++  },
++  {
++   "id": "Tsd39e51",
++   "name": "Momi's House",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "加須市",
++   "url": "https://momishouse.com/",
++   "addr": "埼玉県加須市",
++   "services": "しつけ",
++   "src": "https://momishouse.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 68-0291"
++  },
++  {
++   "id": "Tsf42226",
++   "name": "西原ドッグスクール",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "朝霞市",
++   "url": "https://www.nishihara-dog.com/",
++   "addr": "埼玉県朝霞市",
++   "services": "しつけ",
++   "src": "https://www.nishihara-dog.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts0fbd40",
++   "name": "ここ犬",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "久喜市",
++   "url": "https://kokoinu.com/",
++   "addr": "埼玉県久喜市",
++   "services": "しつけ",
++   "src": "https://kokoinu.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts6b30ac",
++   "name": "ドッグスクールTSUTSUMI",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "千葉市",
++   "url": "https://dogschool-tsutsumi.com/",
++   "addr": "千葉県千葉市",
++   "services": "しつけ",
++   "src": "https://dogschool-tsutsumi.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsfb583e",
++   "name": "犬のしつけ教室 BONHEUR",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "千葉市稲毛区",
++   "url": "https://happybonheur.net/",
++   "addr": "千葉県千葉市稲毛区稲毛町5-190-10",
++   "services": "しつけ",
++   "src": "https://happybonheur.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第40100号"
++  },
++  {
++   "id": "Tsb52e4e",
++   "name": "篠原ドッグスクール",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "流山市",
++   "url": "http://shinoharadogschool.jp/",
++   "addr": "千葉県流山市",
++   "services": "しつけ",
++   "src": "http://shinoharadogschool.jp/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsddbac1",
++   "name": "kumidogschool",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "船橋市",
++   "url": "https://www.kumidogschool.com/",
++   "addr": "千葉県船橋市",
++   "services": "しつけ",
++   "src": "https://www.kumidogschool.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts6ad788",
++   "name": "ONLY WAN（市原市）",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "市原市",
++   "url": "https://i-onlywan.com/",
++   "addr": "千葉県市原市",
++   "services": "しつけ",
++   "src": "https://i-onlywan.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts56d0b0",
++   "name": "Dog School Spica",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "東金市",
++   "url": "https://dog-school-spica.com/",
++   "addr": "千葉県東金市",
++   "services": "しつけ",
++   "src": "https://dog-school-spica.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 19-山健福432-1"
++  },
++  {
++   "id": "Ts5daa67",
++   "name": "小田ドッグスクール",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "松戸市",
++   "url": "http://odadogschool.com/",
++   "addr": "千葉県松戸市小金原5-34-24",
++   "services": "しつけ",
++   "src": "http://odadogschool.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts81e271",
++   "name": "ONEFLAP",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "横浜市神奈川区",
++   "url": "https://oneflap.co.jp/school/",
++   "addr": "神奈川県横浜市神奈川区六角橋1-32-7",
++   "services": "しつけ",
++   "src": "https://oneflap.co.jp/school/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts15b3ca",
++   "name": "WANCOTT",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "横浜市中区",
++   "url": "https://www.wancott.com/dogschool/",
++   "addr": "神奈川県横浜市中区山下町168-1",
++   "services": "しつけ",
++   "src": "https://www.wancott.com/dogschool/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts7a4919",
++   "name": "横浜安達ドッグスクール",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "横浜市旭区",
++   "url": "https://www.adachidogschool.com/",
++   "addr": "神奈川県横浜市旭区市沢町362",
++   "services": "しつけ",
++   "src": "https://www.adachidogschool.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts95f503",
++   "name": "Dogtraining NOAH",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "さいたま市見沼区",
++   "url": "https://dogtrainingnoah.com/",
++   "addr": "埼玉県さいたま市見沼区丸ヶ崎1569-15",
++   "services": "しつけ",
++   "src": "https://dogtrainingnoah.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第790号"
++  },
++  {
++   "id": "Tsf98dbd",
++   "name": "noynao",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "所沢市",
++   "url": "https://noynao.com/",
++   "addr": "埼玉県所沢市",
++   "services": "しつけ",
++   "src": "https://noynao.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第76-0243号"
++  },
++  {
++   "id": "Ts53d871",
++   "name": "ドッグスクール ヴィッセ",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "横浜市中区",
++   "url": "https://visse.co.jp/",
++   "addr": "神奈川県横浜市中区立野67-7",
++   "services": "しつけ",
++   "src": "https://visse.co.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 30-0072"
++  },
++  {
++   "id": "Ts3bba5b",
++   "name": "大島ドッグトレーニングスクール",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "横浜市泉区",
++   "url": "https://www.odts.jp/",
++   "addr": "神奈川県横浜市泉区上飯田町3896",
++   "services": "しつけ",
++   "src": "https://www.odts.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 88-052"
++  },
++  {
++   "id": "Tsecb1fc",
++   "name": "臨港ドッグスクール",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "横浜市港北区",
++   "url": "http://rinko-dogschool.com/",
++   "addr": "神奈川県横浜市港北区新吉田町5848-1",
++   "services": "しつけ",
++   "src": "http://rinko-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 80-086"
++  },
++  {
++   "id": "Tsa5228b",
++   "name": "ドッグスクール わん!ステップ",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "横浜市青葉区",
++   "url": "https://www.dogschoolwanstep.com/",
++   "addr": "神奈川県横浜市青葉区桜台3-80",
++   "services": "しつけ",
++   "src": "https://www.dogschoolwanstep.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第82-0328号"
++  },
++  {
++   "id": "Tsd7dd0e",
++   "name": "DOGSTARS 日本大通り店",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "横浜市中区",
++   "url": "https://dogstars.jp/",
++   "addr": "神奈川県横浜市中区弁天通1-1",
++   "services": "しつけ",
++   "src": "https://dogstars.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）の登録あり"
++  },
++  {
++   "id": "Tsed3989",
++   "name": "1stドッグスクール",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "大阪市東淀川区",
++   "url": "https://www.dog1st.net/",
++   "addr": "大阪府大阪市東淀川区",
++   "services": "しつけ",
++   "src": "https://www.dog1st.net/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsb36eb1",
++   "name": "帝塚山ショードッグ&しつけスクール",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "大阪市阿倍野区",
++   "url": "https://kinjiitoidog.jp/",
++   "addr": "大阪府大阪市阿倍野区",
++   "services": "しつけ",
++   "src": "https://kinjiitoidog.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 070032D"
++  },
++  {
++   "id": "Tsd3950f",
++   "name": "犬の幼稚園プルミエール迎賓館",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "大阪市天王寺区",
++   "url": "https://premiere-geihinkan.com/",
++   "addr": "大阪府大阪市天王寺区",
++   "services": "しつけ",
++   "src": "https://premiere-geihinkan.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 160057D"
++  },
++  {
++   "id": "Tscff26b",
++   "name": "FAMILIARIS",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "東大阪市",
++   "url": "https://www.familiaris-dogtraining.com/",
++   "addr": "大阪府東大阪市",
++   "services": "しつけ",
++   "src": "https://www.familiaris-dogtraining.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 大阪第50334号/50332号"
++  },
++  {
++   "id": "Tsbfaa0c",
++   "name": "eve(イヴ)",
++   "prefs": [
++    "兵庫県"
++   ],
++   "city": "神戸市中央区",
++   "url": "https://www.eve2005ibukibrave.com/",
++   "addr": "兵庫県神戸市中央区",
++   "services": "しつけ",
++   "src": "https://www.eve2005ibukibrave.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 神保保第0307020号"
++  },
++  {
++   "id": "Ts5ad576",
++   "name": "CONOCER PERROS",
++   "prefs": [
++    "兵庫県"
++   ],
++   "city": "神戸市北区",
++   "url": "https://conocer-perros.com/",
++   "addr": "兵庫県神戸市北区",
++   "services": "しつけ",
++   "src": "https://conocer-perros.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts2070c6",
++   "name": "垂水多聞ドッグスクール",
++   "prefs": [
++    "兵庫県"
++   ],
++   "city": "神戸市垂水区",
++   "url": "https://tamon-dog.com/",
++   "addr": "兵庫県神戸市垂水区",
++   "services": "しつけ",
++   "src": "https://tamon-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 0812001"
++  },
++  {
++   "id": "Ts74a389",
++   "name": "ミキコドッグスクール",
++   "prefs": [
++    "京都府"
++   ],
++   "city": "京都市山科区",
++   "url": "https://mikikodogschool.com/",
++   "addr": "京都府京都市山科区",
++   "services": "しつけ",
++   "src": "https://mikikodogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 京都市登録第250054号"
++  },
++  {
++   "id": "Ts2c6d62",
++   "name": "マツナガドッグスクール",
++   "prefs": [
++    "京都府"
++   ],
++   "city": "京都市右京区",
++   "url": "https://mdogsc.com/",
++   "addr": "京都府京都市右京区",
++   "services": "しつけ",
++   "src": "https://mdogsc.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第230031号"
++  },
++  {
++   "id": "Tsb0cd01",
++   "name": "Dog Training GINGA",
++   "prefs": [
++    "京都府"
++   ],
++   "city": "京都市伏見区",
++   "url": "https://ginga2019.com/",
++   "addr": "京都府京都市伏見区",
++   "services": "しつけ",
++   "src": "https://ginga2019.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tscd6dd5",
++   "name": "京洛警察犬訓練所",
++   "prefs": [
++    "京都府"
++   ],
++   "city": "京都市西京区",
++   "url": "https://kyorak.com/",
++   "addr": "京都府京都市西京区",
++   "services": "しつけ",
++   "src": "https://kyorak.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 060181号"
++  },
++  {
++   "id": "Tsd7b16f",
++   "name": "mum dog",
++   "prefs": [
++    "京都府"
++   ],
++   "city": "京都市南区",
++   "url": "https://mumdog-kyoto.com/",
++   "addr": "京都府京都市南区",
++   "services": "しつけ",
++   "src": "https://mumdog-kyoto.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts12fec5",
++   "name": "京丹波警察犬訓練所",
++   "prefs": [
++    "京都府"
++   ],
++   "city": "京丹波町",
++   "url": "https://www.kyotanba-dog.com/",
++   "addr": "京都府京丹波町",
++   "services": "しつけ",
++   "src": "https://www.kyotanba-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 京都府登録第040091-4号"
++  },
++  {
++   "id": "Ts4553a6",
++   "name": "フリールドッグスクール",
++   "prefs": [
++    "愛知県"
++   ],
++   "city": "名古屋市緑区",
++   "url": "http://furire.com/",
++   "addr": "愛知県名古屋市緑区",
++   "services": "しつけ",
++   "src": "http://furire.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第0914094号"
++  },
++  {
++   "id": "Ts031576",
++   "name": "エンパシードッグトレーニング協会",
++   "prefs": [
++    "愛知県"
++   ],
++   "city": "長久手市",
++   "url": "https://www.empathy-dog.org/",
++   "addr": "愛知県長久手市",
++   "services": "しつけ",
++   "src": "https://www.empathy-dog.org/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts873202",
++   "name": "イン ザ ドッグ",
++   "prefs": [
++    "愛知県"
++   ],
++   "city": "名古屋市名東区",
++   "url": "https://www.inthedog.co.jp/",
++   "addr": "愛知県名古屋市名東区",
++   "services": "しつけ",
++   "src": "https://www.inthedog.co.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第031106号 有効期限 令和8年12月"
++  },
++  {
++   "id": "Tsabafca",
++   "name": "DOG DUCA",
++   "prefs": [
++    "愛知県"
++   ],
++   "city": "名古屋市守山区",
++   "url": "https://dogduca.com/",
++   "addr": "愛知県名古屋市守山区",
++   "services": "しつけ",
++   "src": "https://dogduca.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第0713044号"
++  },
++  {
++   "id": "Tsc6282f",
++   "name": "イケガミドッグスクール",
++   "prefs": [
++    "愛知県"
++   ],
++   "city": "東郷町",
++   "url": "https://www.ikegami-dogschool.com/",
++   "addr": "愛知県東郷町",
++   "services": "しつけ",
++   "src": "https://www.ikegami-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts8d4121",
++   "name": "ドッグトレーニング光山",
++   "prefs": [
++    "静岡県"
++   ],
++   "city": "静岡市清水区",
++   "url": "https://dt-kouyama.com/",
++   "addr": "静岡県静岡市清水区",
++   "services": "しつけ",
++   "src": "https://dt-kouyama.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 220106513"
++  },
++  {
++   "id": "Ts56e51f",
++   "name": "天野ドッグスクール",
++   "prefs": [
++    "静岡県"
++   ],
++   "city": "静岡市清水区",
++   "url": "https://www.amanodogschool.com/",
++   "addr": "静岡県静岡市清水区",
++   "services": "しつけ",
++   "src": "https://www.amanodogschool.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsb43a95",
++   "name": "Spottie's Spot",
++   "prefs": [
++    "静岡県"
++   ],
++   "city": "静岡市清水区",
++   "url": "https://www.spotties-spot.jp/",
++   "addr": "静岡県静岡市清水区",
++   "services": "しつけ",
++   "src": "https://www.spotties-spot.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 220120510"
++  },
++  {
++   "id": "Tseefc29",
++   "name": "Dog School サカモト",
++   "prefs": [
++    "静岡県"
++   ],
++   "city": "静岡市葵区",
++   "url": "https://dog-school-sakamoto.com/",
++   "addr": "静岡県静岡市葵区",
++   "services": "しつけ",
++   "src": "https://dog-school-sakamoto.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 220106013"
++  },
++  {
++   "id": "Ts285c36",
++   "name": "wanwanトレーニングテラオ",
++   "prefs": [
++    "静岡県"
++   ],
++   "city": "静岡市葵区",
++   "url": "https://wan2-tr.com/",
++   "addr": "静岡県静岡市葵区",
++   "services": "しつけ",
++   "src": "https://wan2-tr.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第220116011号"
++  },
++  {
++   "id": "Ts2e5455",
++   "name": "DOG STAR TrainingSchool",
++   "prefs": [
++    "静岡県"
++   ],
++   "city": "牧之原市",
++   "url": "https://school-dog.com/",
++   "addr": "静岡県牧之原市",
++   "services": "しつけ",
++   "src": "https://school-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 静岡227211006号"
++  },
++  {
++   "id": "Ts3455a6",
++   "name": "アイソピア☆ドッグスクール",
++   "prefs": [
++    "滋賀県"
++   ],
++   "city": "大津市",
++   "url": "https://aisopia-dog.exp.jp/",
++   "addr": "滋賀県大津市",
++   "services": "しつけ",
++   "src": "https://aisopia-dog.exp.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 大健保動セ第157-10132-04号"
++  },
++  {
++   "id": "Tsaace0f",
++   "name": "後藤ドッグスクール",
++   "prefs": [
++    "奈良県"
++   ],
++   "city": "大和高田市",
++   "url": "https://gotoudogschool.jimdofree.com/",
++   "addr": "奈良県大和高田市",
++   "services": "しつけ",
++   "src": "https://gotoudogschool.jimdofree.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 2073068"
++  },
++  {
++   "id": "Ts5a19eb",
++   "name": "関西ドッグスクール",
++   "prefs": [
++    "奈良県"
++   ],
++   "city": "三宅町",
++   "url": "https://www.kansai-dogschool.com/",
++   "addr": "奈良県三宅町",
++   "services": "しつけ",
++   "src": "https://www.kansai-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsa825d0",
++   "name": "飼い主さんのためのしつけ教室",
++   "prefs": [
++    "奈良県"
++   ],
++   "city": "香芝市",
++   "url": "https://www.ds-for-owners.com/",
++   "addr": "奈良県香芝市",
++   "services": "しつけ",
++   "src": "https://www.ds-for-owners.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第6213001号"
++  },
++  {
++   "id": "Tsd768ea",
++   "name": "松岡警察犬・家庭犬訓練所",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "福岡市東区",
++   "url": "https://www.dogschool-matsuoka.com/",
++   "addr": "福岡県福岡市東区",
++   "services": "しつけ",
++   "src": "https://www.dogschool-matsuoka.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 E0402018"
++  },
++  {
++   "id": "Tsf73c17",
++   "name": "Dog School ぽち",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "福岡市",
++   "url": "https://dogpochi.pet/",
++   "addr": "福岡県福岡市",
++   "services": "しつけ",
++   "src": "https://dogpochi.pet/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsfe972e",
++   "name": "ドッグライフプランナーズ福岡校",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "福岡市南区",
++   "url": "https://dlp-fuk.com/",
++   "addr": "福岡県福岡市南区",
++   "services": "しつけ",
++   "src": "https://dlp-fuk.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第E202003/E202004号"
++  },
++  {
++   "id": "Tse14bb1",
++   "name": "ドッグスクール小野",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "福岡市早良区",
++   "url": "http://www5a.biglobe.ne.jp/~ds-ono/index.htm",
++   "addr": "福岡県福岡市早良区",
++   "services": "しつけ",
++   "src": "http://www5a.biglobe.ne.jp/~ds-ono/index.htm",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsd98472",
++   "name": "ライトンドッグスクール",
++   "prefs": [
++    "熊本県"
++   ],
++   "city": "熊本市東区",
++   "url": "https://www.lightendogschool.com/",
++   "addr": "熊本県熊本市東区",
++   "services": "しつけ",
++   "src": "https://www.lightendogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 熊市訓第H29-1号"
++  },
++  {
++   "id": "Ts1348b4",
++   "name": "松尾愛犬訓練学校",
++   "prefs": [
++    "熊本県"
++   ],
++   "city": "宇土市",
++   "url": "https://matsuoaiken.com/",
++   "addr": "熊本県宇土市",
++   "services": "しつけ",
++   "src": "https://matsuoaiken.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts7a3ff1",
++   "name": "ドッグトレーナーおぎの",
++   "prefs": [
++    "北海道"
++   ],
++   "city": "札幌市北区",
++   "url": "https://sapporo-dog-kunren.com/",
++   "addr": "北海道札幌市北区",
++   "services": "しつけ",
++   "src": "https://sapporo-dog-kunren.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tscec094",
++   "name": "Pooch",
++   "prefs": [
++    "北海道"
++   ],
++   "city": "札幌市中央区",
++   "url": "https://poochsapporo.com/",
++   "addr": "北海道札幌市中央区",
++   "services": "しつけ",
++   "src": "https://poochsapporo.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts67b88b",
++   "name": "マキドッグスクール",
++   "prefs": [
++    "北海道"
++   ],
++   "city": "札幌市南区",
++   "url": "https://maki-dog.com/",
++   "addr": "北海道札幌市南区",
++   "services": "しつけ",
++   "src": "https://maki-dog.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsc48d16",
++   "name": "仙台第二警察犬訓練所",
++   "prefs": [
++    "宮城県"
++   ],
++   "city": "仙台市泉区",
++   "url": "https://sen-pd2-kunren.com/",
++   "addr": "宮城県仙台市泉区",
++   "services": "しつけ",
++   "src": "https://sen-pd2-kunren.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsa17d77",
++   "name": "with DOG",
++   "prefs": [
++    "宮城県"
++   ],
++   "city": "仙台市青葉区",
++   "url": "https://withdog-sendai.jp/",
++   "addr": "宮城県仙台市青葉区",
++   "services": "しつけ",
++   "src": "https://withdog-sendai.jp/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsd8c1c4",
++   "name": "DOG SCHOOL ONE LIFE",
++   "prefs": [
++    "岡山県"
++   ],
++   "city": "岡山市南区",
++   "url": "https://www.dogschool-onelife.co.jp/",
++   "addr": "岡山県岡山市南区",
++   "services": "しつけ",
++   "src": "https://www.dogschool-onelife.co.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第24064号"
++  },
++  {
++   "id": "Ts27ed56",
++   "name": "ODAドッグスクール",
++   "prefs": [
++    "岡山県"
++   ],
++   "city": "岡山県",
++   "url": "http://oda-dogschool.com/",
++   "addr": "岡山県",
++   "services": "しつけ",
++   "src": "http://oda-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第23052号"
++  },
++  {
++   "id": "Ts98b4f6",
++   "name": "れんこんドッグスクール",
++   "prefs": [
++    "岡山県"
++   ],
++   "city": "岡山市東区",
++   "url": "https://renkon-dog.com/",
++   "addr": "岡山県岡山市東区",
++   "services": "しつけ",
++   "src": "https://renkon-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第19140060号"
++  },
++  {
++   "id": "Tsb15fb2",
++   "name": "Doggy Tree",
++   "prefs": [
++    "広島県"
++   ],
++   "city": "広島市中区",
++   "url": "https://doggy-tree.com/",
++   "addr": "広島県広島市中区",
++   "services": "しつけ",
++   "src": "https://doggy-tree.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第220009号"
++  },
++  {
++   "id": "Ts61826a",
++   "name": "credo K-9",
++   "prefs": [
++    "広島県"
++   ],
++   "city": "広島市安佐北区",
++   "url": "https://www.credo-k-9.com/",
++   "addr": "広島県広島市安佐北区",
++   "services": "しつけ",
++   "src": "https://www.credo-k-9.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts718b14",
++   "name": "たんぽぽドッグスクール",
++   "prefs": [
++    "香川県"
++   ],
++   "city": "高松市",
++   "url": "https://tanpopo-dogschool.com/",
++   "addr": "香川県高松市",
++   "services": "しつけ",
++   "src": "https://tanpopo-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第54015号"
++  },
++  {
++   "id": "Tsccea9f",
++   "name": "青空ドッグスクール",
++   "prefs": [
++    "香川県"
++   ],
++   "city": "三木町",
++   "url": "https://www.aozora-dogschool.com/",
++   "addr": "香川県三木町",
++   "services": "しつけ",
++   "src": "https://www.aozora-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第24005号"
++  },
++  {
++   "id": "Ts632872",
++   "name": "Dog Logic School",
++   "prefs": [
++    "香川県"
++   ],
++   "city": "まんのう町",
++   "url": "https://doglogicschool.com/",
++   "addr": "香川県まんのう町",
++   "services": "しつけ",
++   "src": "https://doglogicschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 34497"
++  },
++  {
++   "id": "Ts827c03",
++   "name": "えひめドッグスクール",
++   "prefs": [
++    "愛媛県"
++   ],
++   "city": "愛媛県",
++   "url": "https://ehime-ds.jimdofree.com/",
++   "addr": "愛媛県",
++   "services": "しつけ",
++   "src": "https://ehime-ds.jimdofree.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第405号"
++  },
++  {
++   "id": "Ts983a2b",
++   "name": "村山ドッグスクール",
++   "prefs": [
++    "新潟県"
++   ],
++   "city": "新潟市北区",
++   "url": "https://murayamadogschool.com/",
++   "addr": "新潟県新潟市北区",
++   "services": "しつけ",
++   "src": "https://murayamadogschool.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Ts93566d",
++   "name": "フジタドッグスクール",
++   "prefs": [
++    "新潟県"
++   ],
++   "city": "十日町市",
++   "url": "https://www.fujitadog-school.com/",
++   "addr": "新潟県十日町市",
++   "services": "しつけ",
++   "src": "https://www.fujitadog-school.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsfd6fbe",
++   "name": "MARO",
++   "prefs": [
++    "新潟県"
++   ],
++   "city": "柏崎市",
++   "url": "https://dogmaro.com/",
++   "addr": "新潟県柏崎市",
++   "services": "しつけ",
++   "src": "https://dogmaro.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 柏保第1204009"
++  },
++  {
++   "id": "Ts6c356e",
++   "name": "せいろうドッグスクール",
++   "prefs": [
++    "新潟県"
++   ],
++   "city": "聖籠町",
++   "url": "http://seiro-dog.com/",
++   "addr": "新潟県聖籠町",
++   "services": "しつけ",
++   "src": "http://seiro-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 芝保(生)第1304004号"
++  },
++  {
++   "id": "Ts93e64e",
++   "name": "はぎわら",
++   "prefs": [
++    "長野県"
++   ],
++   "city": "千曲市",
++   "url": "https://www.dogschool-hagiwara.com/",
++   "addr": "長野県千曲市",
++   "services": "しつけ",
++   "src": "https://www.dogschool-hagiwara.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 29第11-09012394号"
++  },
++  {
++   "id": "Tsdd6f76",
++   "name": "クイック",
++   "prefs": [
++    "長野県"
++   ],
++   "city": "佐久市",
++   "url": "https://dogschool-quick.com/",
++   "addr": "長野県佐久市",
++   "services": "しつけ",
++   "src": "https://dogschool-quick.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第01025614号"
++  },
++  {
++   "id": "Ts7f0d9f",
++   "name": "Genius",
++   "prefs": [
++    "長野県"
++   ],
++   "city": "佐久市",
++   "url": "https://www.nagano-dogschool.com/",
++   "addr": "長野県佐久市",
++   "services": "しつけ",
++   "src": "https://www.nagano-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第5-01027214号"
++  },
++  {
++   "id": "Ts41fc1e",
++   "name": "小佐野",
++   "prefs": [
++    "栃木県"
++   ],
++   "city": "佐野市",
++   "url": "https://www.dogschool-kosano.net/",
++   "addr": "栃木県佐野市",
++   "services": "しつけ",
++   "src": "https://www.dogschool-kosano.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 026"
++  },
++  {
++   "id": "Tse4575b",
++   "name": "栃木県警察犬訓練所",
++   "prefs": [
++    "栃木県"
++   ],
++   "city": "下野市",
++   "url": "https://www.tochigi-dogschool.com/",
++   "addr": "栃木県下野市",
++   "services": "しつけ",
++   "src": "https://www.tochigi-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 06訓第004号"
++  },
++  {
++   "id": "Tsf50686",
++   "name": "真中",
++   "prefs": [
++    "茨城県"
++   ],
++   "city": "筑西市",
++   "url": "https://manakadogschool.com/",
++   "addr": "茨城県筑西市",
++   "services": "しつけ",
++   "src": "https://manakadogschool.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tse00374",
++   "name": "ドッグナーサリースクールHachi",
++   "prefs": [
++    "群馬県"
++   ],
++   "city": "館林市",
++   "url": "https://www.dogschool-hachi.com/",
++   "addr": "群馬県館林市",
++   "services": "しつけ",
++   "src": "https://www.dogschool-hachi.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsdc7d00",
++   "name": "群馬ドッグセンター",
++   "prefs": [
++    "群馬県"
++   ],
++   "city": "太田市",
++   "url": "https://www.gunma-dog.com/",
++   "addr": "群馬県太田市",
++   "services": "しつけ",
++   "src": "https://www.gunma-dog.com/",
++   "checked": "2026-12-06",
++   "facts": []
++  },
++  {
++   "id": "Tsb2b804",
++   "name": "永田",
++   "prefs": [
++    "茨城県"
++   ],
++   "city": "笠間市",
++   "url": "https://www.nagata-dog.com/",
++   "addr": "茨城県笠間市",
++   "services": "しつけ",
++   "src": "https://www.nagata-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第585号"
++  },
++  {
++   "id": "Tsa6b600",
++   "name": "ぽぽハウス",
++   "prefs": [
++    "群馬県"
++   ],
++   "city": "前橋市",
++   "url": "https://popo-house.com/",
++   "addr": "群馬県前橋市",
++   "services": "しつけ",
++   "src": "https://popo-house.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第010000-22-7号"
++  },
++  {
++   "id": "Tscc8bd7",
++   "name": "Wanlife（古河）",
++   "prefs": [
++    "茨城県"
++   ],
++   "city": "古河市",
++   "url": "https://dogtrainingwanlife.com/",
++   "addr": "茨城県古河市",
++   "services": "しつけ",
++   "src": "https://dogtrainingwanlife.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 茨城県第3305号"
++  },
++  {
++   "id": "Ts4f93c1",
++   "name": "Dog Nook",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "世田谷区",
++   "url": "https://dognook.net/",
++   "addr": "東京都世田谷区世田谷4丁目",
++   "services": "しつけ",
++   "src": "https://dognook.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 東京都訓第007812号"
++  },
++  {
++   "id": "Tsb77ff3",
++   "name": "ドギーステップ",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "世田谷区",
++   "url": "https://doggy-step.com/",
++   "addr": "東京都世田谷区代沢3-1-13",
++   "services": "しつけ",
++   "src": "https://doggy-step.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）の登録あり"
++  },
++  {
++   "id": "Ts4aaa8c",
++   "name": "犬のほいくえん NaNairo",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "世田谷区",
++   "url": "https://d-n-nanairo.com/",
++   "addr": "東京都世田谷区若林1-7-1",
++   "services": "しつけ",
++   "src": "https://d-n-nanairo.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 25東京都訓第008931号"
++  },
++  {
++   "id": "Ts20e9b3",
++   "name": "JOIE DE LA VIE",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "杉並区",
++   "url": "https://joiedelavie.org/",
++   "addr": "東京都杉並区堀ノ内1-9-5",
++   "services": "しつけ",
++   "src": "https://joiedelavie.org/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 24東京都訓第006733号"
++  },
++  {
++   "id": "Tsc3cc26",
++   "name": "dog fun",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "港区",
++   "url": "https://dogfun-mococo.com/",
++   "addr": "東京都港区南青山7-10-7 Barbizon39 1F",
++   "services": "しつけ",
++   "src": "https://dogfun-mococo.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）の登録あり"
++  },
++  {
++   "id": "Tsefd884",
++   "name": "WAN'S ワンズ",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "足立区",
++   "url": "https://wans11.com/",
++   "addr": "東京都足立区弘道1-1-5",
++   "services": "しつけ",
++   "src": "https://wans11.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 25東京都訓第009032"
++  },
++  {
++   "id": "Tsab7823",
++   "name": "APOLLO Dog Training",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "練馬区",
++   "url": "https://apollo-dog.jp/",
++   "addr": "東京都練馬区向山4-26-10",
++   "services": "しつけ",
++   "src": "https://apollo-dog.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 008037、令和6年1月登録"
++  },
++  {
++   "id": "Tsfb87dc",
++   "name": "Lab.BLANC",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "町田市",
++   "url": "https://lab-blanc.com/",
++   "addr": "東京都町田市常盤町3616",
++   "services": "しつけ",
++   "src": "https://lab-blanc.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 25東京都訓第101380（期限 令和12年10月）"
++  },
++  {
++   "id": "Tsc7f0b4",
++   "name": "ドッグスクールマリン",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "八王子市",
++   "url": "https://marine-dog.jp/",
++   "addr": "東京都八王子市横川町974-8",
++   "services": "しつけ",
++   "src": "https://marine-dog.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）の登録あり"
++  },
++  {
++   "id": "Tsed93ad",
++   "name": "WANPO",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "北区",
++   "url": "https://wanpo-co.com/",
++   "addr": "東京都北区田端5-12-12 丸山ビル1F",
++   "services": "しつけ",
++   "src": "https://wanpo-co.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第001488号"
++  },
++  {
++   "id": "Tsc51fd8",
++   "name": "School of DOG 二子玉川店",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "世田谷区",
++   "url": "https://schoolofdog.tokyo/futako/",
++   "addr": "東京都世田谷区玉川1-19-2",
++   "services": "しつけ",
++   "src": "https://schoolofdog.tokyo/futako/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）の登録あり"
++  },
++  {
++   "id": "Ts931be8",
++   "name": "ABOUT DOGS",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "船橋市",
++   "url": "https://ab-dogs.com/",
++   "addr": "千葉県船橋市西船1-21-7",
++   "services": "しつけ",
++   "src": "https://ab-dogs.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第10号4-1号"
++  },
++  {
++   "id": "Ts3725ce",
++   "name": "Suzuki Dog Training",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "流山市",
++   "url": "https://suzuki-dog.com/",
++   "addr": "千葉県流山市青田",
++   "services": "しつけ",
++   "src": "https://suzuki-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 10-松健福289-1（期限 令和12年4月）"
++  },
++  {
++   "id": "Ts81c8ce",
++   "name": "東大阪ドッグスクール",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "東大阪市",
++   "url": "https://osaka-dog.com/",
++   "addr": "大阪府東大阪市東豊浦町6-13",
++   "services": "しつけ",
++   "src": "https://osaka-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 1795-4号"
++  },
++  {
++   "id": "Ts539c74",
++   "name": "ドッグスクール マリーノ",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "北九州市小倉南区",
++   "url": "https://dog-school-marino.com/",
++   "addr": "福岡県北九州市小倉南区徳吉東1-6-7",
++   "services": "しつけ",
++   "src": "https://dog-school-marino.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）の登録あり"
++  },
++  {
++   "id": "Tsbdbbde",
++   "name": "ボンドドッグスクール",
++   "prefs": [
++    "福島県"
++   ],
++   "city": "福島市",
++   "url": "https://bonddogschool.com/",
++   "addr": "福島県福島市荒井字横塚3-19",
++   "services": "しつけ",
++   "src": "https://bonddogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 福島県元福保訓練第8号（期限 令和11年11月）"
++  },
++  {
++   "id": "Ts1e4ed1",
++   "name": "ドッグスクールシェリー 内山校",
++   "prefs": [
++    "愛知県"
++   ],
++   "city": "名古屋市千種区",
++   "url": "https://dog-cherie.com/",
++   "addr": "愛知県名古屋市千種区内山1-1-26",
++   "services": "しつけ",
++   "src": "https://dog-cherie.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第270409号（期限 令和13年2月）"
++  },
++  {
++   "id": "Tsdd6495",
++   "name": "ドッグスクールマツモト (警察犬松本訓練所)",
++   "prefs": [
++    "宮城県"
++   ],
++   "city": "大崎市",
++   "url": "https://dogschool-matsumoto.com/",
++   "addr": "宮城県大崎市古川清水沢字向原6-5",
++   "services": "しつけ",
++   "src": "https://dogschool-matsumoto.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第0604541001号"
++  },
++  {
++   "id": "Tsbca857",
++   "name": "Dog support B.B",
++   "prefs": [
++    "兵庫県"
++   ],
++   "city": "丹波篠山市",
++   "url": "https://dogsupportbb.jimdofree.com/",
++   "addr": "兵庫県丹波篠山市福住461-1",
++   "services": "しつけ",
++   "src": "https://dogsupportbb.jimdofree.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 090079D・E (訓練)"
++  },
++  {
++   "id": "Ts69affb",
++   "name": "エレノアドッグスクール",
++   "prefs": [
++    "兵庫県"
++   ],
++   "city": "姫路市",
++   "url": "https://eleanordogschool.wixsite.com/",
++   "addr": "兵庫県姫路市四郷町坂元16",
++   "services": "しつけ",
++   "src": "https://eleanordogschool.wixsite.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 姫路市訓練 第424-052号"
++  },
++  {
++   "id": "Ts1466d6",
++   "name": "姫路ドッグトレーニング",
++   "prefs": [
++    "兵庫県"
++   ],
++   "city": "姫路市飾磨区",
++   "url": "https://himeji-dogtraining.com/",
++   "addr": "兵庫県姫路市飾磨区恵美酒137-7",
++   "services": "しつけ",
++   "src": "https://himeji-dogtraining.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 姫路市訓練 第418-041号"
++  },
++  {
++   "id": "Ts647faa",
++   "name": "わんこの学校 ひまわり幼稚園 天王寺てんしば校",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "大阪市天王寺区",
++   "url": "https://wankonchi.jp/",
++   "addr": "大阪府大阪市天王寺区茶臼山町5-55",
++   "services": "しつけ",
++   "src": "https://wankonchi.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 200061D（期限 令和12年6月）"
++  },
++  {
++   "id": "Ts0d97be",
++   "name": "CORE-style",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "北九州市若松区",
++   "url": "https://corestyle.info/",
++   "addr": "福岡県北九州市若松区頓田764-5",
++   "services": "しつけ",
++   "src": "https://corestyle.info/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第20038号"
++  },
++  {
++   "id": "Ts2b4314",
++   "name": "ヨシムラドッグスクール",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "大阪市住之江区",
++   "url": "https://dog-school.jp/",
++   "addr": "大阪府大阪市住之江区東加賀屋3-14-9",
++   "services": "しつけ",
++   "src": "https://dog-school.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）の登録あり"
++  },
++  {
++   "id": "Tsffde0b",
++   "name": "DogRemisis",
++   "prefs": [
++    "兵庫県"
++   ],
++   "city": "西宮市",
++   "url": "https://dogremisis.net/",
++   "addr": "兵庫県西宮市山口町中野61-1",
++   "services": "しつけ",
++   "src": "https://dogremisis.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第244503号"
++  },
++  {
++   "id": "Tsc5b4f7",
++   "name": "ドッグズライフサポート",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "北九州市小倉南区",
++   "url": "https://dogslifesupport.jp/",
++   "addr": "福岡県北九州市小倉南区母原内河野924",
++   "services": "しつけ",
++   "src": "https://dogslifesupport.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 13008"
++  },
++  {
++   "id": "Ts82e8c7",
++   "name": "ドッグトレーナー田口 (タッグハウス)",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "八尾市",
++   "url": "https://dogtrainertaguchi.com/",
++   "addr": "大阪府八尾市長池町4-102-31",
++   "services": "しつけ",
++   "src": "https://dogtrainertaguchi.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 4537-4（期限 R10.9）"
++  },
++  {
++   "id": "Ts60a8e8",
++   "name": "MAI Dog School",
++   "prefs": [
++    "福島県"
++   ],
++   "city": "郡山市",
++   "url": "https://maidogschool.com/",
++   "addr": "福島県郡山市大槻町字三角田69-6",
++   "services": "しつけ",
++   "src": "https://maidogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 福島県8郡保訓練第32号、登録 令和8年5月"
++  },
++  {
++   "id": "Tsd7cd87",
++   "name": "福島郡山ドッグスクール ペシェ",
++   "prefs": [
++    "福島県"
++   ],
++   "city": "郡山市",
++   "url": "https://dogpeche.web.fc2.com/",
++   "addr": "福島県郡山市桑野2-25-16 ウエストハイツ202",
++   "services": "しつけ",
++   "src": "https://dogpeche.web.fc2.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 福島県4郡保訓練第27号（期限 令和10年1月 (URL由来の名前。サイトの正式表示名をカード作成時に確認して)）"
++  },
++  {
++   "id": "Ts63eab6",
++   "name": "Buddy Dog",
++   "prefs": [
++    "山梨県"
++   ],
++   "city": "山梨市",
++   "url": "https://buddy-dog.jp/",
++   "addr": "山梨県山梨市牧丘町牧平283-1",
++   "services": "しつけ",
++   "src": "https://buddy-dog.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第3201121号"
++  },
++  {
++   "id": "Ts0481b9",
++   "name": "Dog Believe",
++   "prefs": [
++    "石川県"
++   ],
++   "city": "白山市",
++   "url": "https://dog-believe.com/",
++   "addr": "石川県白山市小柳町ろ114-5",
++   "services": "しつけ",
++   "src": "https://dog-believe.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第319D017号"
++  },
++  {
++   "id": "Ts2264cf",
++   "name": "ドッグスクール ループ",
++   "prefs": [
++    "三重県"
++   ],
++   "city": "伊賀市",
++   "url": "https://dogschool-loop.com/",
++   "addr": "三重県伊賀市寺脇300-2",
++   "services": "しつけ",
++   "src": "https://dogschool-loop.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 賀訓第25-2号"
++  },
++  {
++   "id": "Tsaf1829",
++   "name": "ペットサービスもごせ",
++   "prefs": [
++    "福島県"
++   ],
++   "city": "福島市",
++   "url": "https://mogose.jp/",
++   "addr": "福島県福島市森合西養山14-1",
++   "services": "しつけ",
++   "src": "https://mogose.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 福島県2福保訓練第21号"
++  },
++  {
++   "id": "Ts8b78d9",
++   "name": "田中ドッグトレーニングスクール",
++   "prefs": [
++    "岐阜県"
++   ],
++   "city": "土岐市",
++   "url": "https://tanaka-fdts.com/",
++   "addr": "岐阜県土岐市妻木町3234-109",
++   "services": "しつけ",
++   "src": "https://tanaka-fdts.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 東保第500号-080037(訓練) (掲載済みの四日市 田中警察犬訓練所とは別)"
++  },
++  {
++   "id": "Ts5c5314",
++   "name": "ともいき",
++   "prefs": [
++    "岐阜県"
++   ],
++   "city": "岐阜市",
++   "url": "https://tomo-iki.jp/",
++   "addr": "岐阜県岐阜市岩地2-4-3",
++   "services": "しつけ",
++   "src": "https://tomo-iki.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 岐阜市第120252号(訓練)（期限 令和12年10月）"
++  },
++  {
++   "id": "Ts4fe397",
++   "name": "HTH Dog School",
++   "prefs": [
++    "宮崎県"
++   ],
++   "city": "宮崎市",
++   "url": "https://hthdogschool.com/",
++   "addr": "宮崎県宮崎市清武町加納乙320-38",
++   "services": "しつけ",
++   "src": "https://hthdogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 ・保管 宮保衞指令第122号197"
++  },
++  {
++   "id": "Ts69bf2d",
++   "name": "Dog School Nocks",
++   "prefs": [
++    "佐賀県"
++   ],
++   "city": "小城市",
++   "url": "https://nocks-ds.jp/",
++   "addr": "佐賀県小城市三日月町堀江360-17",
++   "services": "しつけ",
++   "src": "https://nocks-ds.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第41590259号"
++  },
++  {
++   "id": "Tsaa8414",
++   "name": "PLAYBOW 中目黒店",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "目黒区",
++   "url": "https://playbow.jp/nakameguro/",
++   "addr": "東京都目黒区中目黒2-10-14",
++   "services": "しつけ",
++   "src": "https://playbow.jp/nakameguro/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 26東京都訓第003365号（期限 令和13年11月）"
++  },
++  {
++   "id": "Tsba623f",
++   "name": "ドッグトレーニングARCH",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "荒川区",
++   "url": "https://arch-dogtraining.com/",
++   "addr": "東京都荒川区西日暮里6-30-7-401",
++   "services": "しつけ",
++   "src": "https://arch-dogtraining.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 25東京都訓第006998号（期限 令和13年3月）"
++  },
++  {
++   "id": "Tsb40e65",
++   "name": "PuKuPuKu",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "八王子市",
++   "url": "https://pukupuku-dog.com/",
++   "addr": "東京都八王子市中野上町5-37-2",
++   "services": "しつけ",
++   "src": "https://pukupuku-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 24東京都訓第102890号（期限 令和12年1月）"
++  },
++  {
++   "id": "Tsd92c9d",
++   "name": "たまとポチ",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "八王子市",
++   "url": "https://tamatopochi.com/",
++   "addr": "東京都八王子市宇津木町815-3",
++   "services": "しつけ",
++   "src": "https://tamatopochi.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 16東京都訓第100011号"
++  },
++  {
++   "id": "Ts7743d3",
++   "name": "WIZ-DOG CLUB 町田多摩境",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "町田市",
++   "url": "https://wiz-dog.com/school/tamasakai.htm",
++   "addr": "東京都町田市小山ヶ丘3-6-6",
++   "services": "しつけ",
++   "src": "https://wiz-dog.com/school/tamasakai.htm",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 17東京都 訓練 第102518号"
++  },
++  {
++   "id": "Tsc122fc",
++   "name": "わんこびより",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "八王子市",
++   "url": "https://wankobiyori.co.jp/",
++   "addr": "東京都八王子市下柚木2-7-3",
++   "services": "しつけ",
++   "src": "https://wankobiyori.co.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 24東京都訓第103518号（期限 令和11年5月）"
++  },
++  {
++   "id": "Ts5492ee",
++   "name": "久保木ドッグスクール",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "八王子市",
++   "url": "https://kuboki-ds.com/",
++   "addr": "東京都八王子市長房町1281-8",
++   "services": "しつけ",
++   "src": "https://kuboki-ds.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 11東京都訓第100513号"
++  },
++  {
++   "id": "Ts8b15f1",
++   "name": "Paw Dog (カミヤマドッグトレーニング)",
++   "prefs": [
++    "愛知県"
++   ],
++   "city": "刈谷市",
++   "url": "https://kamiyama-dogtraining.com/",
++   "addr": "愛知県刈谷市銀座4-78-2",
++   "services": "しつけ",
++   "src": "https://kamiyama-dogtraining.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 動本第1705号（期限 令和12年10月）"
++  },
++  {
++   "id": "Tsdb5944",
++   "name": "わんtogether",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "吹田市",
++   "url": "https://wan-together.net/",
++   "addr": "大阪府吹田市青葉丘北11-12",
++   "services": "しつけ",
++   "src": "https://wan-together.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 兵動第2214031号(訓練)（期限 2027年11月）"
++  },
++  {
++   "id": "Ts29182d",
++   "name": "キャナップ犬のようちえん",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "大阪市西区",
++   "url": "https://canup.dog/",
++   "addr": "大阪府大阪市西区北堀江3-6-21",
++   "services": "しつけ",
++   "src": "https://canup.dog/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 3411-4"
++  },
++  {
++   "id": "Tse48288",
++   "name": "椿ドッグスクール",
++   "prefs": [
++    "兵庫県"
++   ],
++   "city": "姫路市",
++   "url": "https://tsubaki-dogschool.com/",
++   "addr": "兵庫県姫路市飾東町佐良和181-1",
++   "services": "しつけ",
++   "src": "https://tsubaki-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 姫路市訓練 第421-048号"
++  },
++  {
++   "id": "Tsc2a433",
++   "name": "わんココドッグスクール",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "河内長野市",
++   "url": "https://wancoco.net/",
++   "addr": "大阪府河内長野市松ヶ丘東町1804-10",
++   "services": "しつけ",
++   "src": "https://wancoco.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 4299-4"
++  },
++  {
++   "id": "Ts71abc5",
++   "name": "oluolu dog school",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "大阪市福島区",
++   "url": "https://oluoluhukusima.com/",
++   "addr": "大阪府大阪市福島区大開3丁目1-21",
++   "services": "しつけ",
++   "src": "https://oluoluhukusima.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 220027D (訓練)"
++  },
++  {
++   "id": "Ts5720e2",
++   "name": "わんトピア",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "多摩市",
++   "url": "https://wantopia.net/",
++   "addr": "東京都多摩市一ノ宮3-5-22",
++   "services": "しつけ",
++   "src": "https://wantopia.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第103368号（期限 令和10年4月）"
++  },
++  {
++   "id": "Ts6f397e",
++   "name": "家庭犬マナートレーニング",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "宗像市",
++   "url": "https://goodog.site/",
++   "addr": "福岡県宗像市赤間4-3-1-512",
++   "services": "しつけ",
++   "src": "https://goodog.site/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第4057400003号"
++  },
++  {
++   "id": "Ts62a54b",
++   "name": "富岡ドッグスクール",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "北九州市戸畑区",
++   "url": "https://tomioka-dogschool.com/",
++   "addr": "福岡県北九州市戸畑区中原東3-12-15",
++   "services": "しつけ",
++   "src": "https://tomioka-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第19040号"
++  },
++  {
++   "id": "Ts3c662b",
++   "name": "犬の先生",
++   "prefs": [
++    "奈良県"
++   ],
++   "city": "北葛城郡広陵町",
++   "url": "https://inuno-sensei.jimdofree.com/",
++   "addr": "奈良県北葛城郡広陵町百済1049",
++   "services": "しつけ",
++   "src": "https://inuno-sensei.jimdofree.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第2103008号 / 保管 第2103009号"
++  },
++  {
++   "id": "Ts8eb8e7",
++   "name": "DOG TRUST",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "八王子市",
++   "url": "https://dogtrust.jp/",
++   "addr": "東京都八王子市大和田町6",
++   "services": "しつけ",
++   "src": "https://dogtrust.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 21東京都訓第100484号（期限 2027年1月）"
++  },
++  {
++   "id": "Tsb252fc",
++   "name": "犬のしつけ学園",
++   "prefs": [
++    "愛知県"
++   ],
++   "city": "あま市",
++   "url": "https://inunogakuen.com/",
++   "addr": "愛知県あま市丹波堂立16",
++   "services": "しつけ",
++   "src": "https://inunogakuen.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 動尾第196号、期間 R8.9～R13.9"
++  },
++  {
++   "id": "Ts97214e",
++   "name": "smile with DoG",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "板橋区",
++   "url": "https://smile-with-dog.com/",
++   "addr": "東京都板橋区志村3-24",
++   "services": "しつけ",
++   "src": "https://smile-with-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 24東京都訓第008420号 (保管・訓練)"
++  },
++  {
++   "id": "Ts33dbdb",
++   "name": "伊藤警察犬訓練所",
++   "prefs": [
++    "宮崎県"
++   ],
++   "city": "門川町",
++   "url": "https://itoukeisatsuken.com/",
++   "addr": "宮崎県門川町南町6-4-4",
++   "services": "しつけ",
++   "src": "https://itoukeisatsuken.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 4046-2752-5"
++  },
++  {
++   "id": "Tsd60912",
++   "name": "三重県伊賀第一ドッグスクール",
++   "prefs": [
++    "三重県"
++   ],
++   "city": "伊賀市",
++   "url": "https://miedai1dog.com/",
++   "addr": "三重県伊賀市丸柱419-2",
++   "services": "しつけ",
++   "src": "https://miedai1dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第26-1号"
++  },
++  {
++   "id": "Ts912269",
++   "name": "神田ドッグスクール",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "川崎市多摩区",
++   "url": "https://kanda-dogschool.com/",
++   "addr": "神奈川県川崎市多摩区南生田2-31-29",
++   "services": "しつけ",
++   "src": "https://kanda-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 川崎市19多訓第4号"
++  },
++  {
++   "id": "Ts14aa4b",
++   "name": "MUSASHI Dog-Training",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "江戸川区",
++   "url": "https://634dt.jimdofree.com/",
++   "addr": "東京都江戸川区鹿骨3-3-14-301",
++   "services": "しつけ",
++   "src": "https://634dt.jimdofree.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 17東京都訓第102555号"
++  },
++  {
++   "id": "Ts6fdd8f",
++   "name": "SBJ dog training",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "大田区",
++   "url": "https://sbj-dog-training.jimdofree.com/",
++   "addr": "東京都大田区大森東5-28-12",
++   "services": "しつけ",
++   "src": "https://sbj-dog-training.jimdofree.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 東京都訓004009"
++  },
++  {
++   "id": "Tsbc8476",
++   "name": "ノア",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "茅ヶ崎市",
++   "url": "https://dog-noah.jp/training/",
++   "addr": "神奈川県茅ヶ崎市浜須賀2-11",
++   "services": "しつけ",
++   "src": "https://dog-noah.jp/training/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 230276 (さいたまの Dogtraining NOAH とは別)"
++  },
++  {
++   "id": "Tsc9e007",
++   "name": "いぬとかんがえる",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "印旛郡栄町",
++   "url": "https://inutokangaeru.com/",
++   "addr": "千葉県印旛郡栄町竜角寺台1-2-1",
++   "services": "しつけ",
++   "src": "https://inutokangaeru.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 09印健福2085号 (表示名はサイトのヘッダーから読んで)"
++  },
++  {
++   "id": "Ts4cd4bf",
++   "name": "ZAKURBORDER (サクールボーダー)",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "藤沢市",
++   "url": "https://zakur-bo.com/",
++   "addr": "神奈川県藤沢市大庭5463-8",
++   "services": "しつけ",
++   "src": "https://zakur-bo.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 動愛第230331号（期限 2029年3月）"
++  },
++  {
++   "id": "Ts6cc332",
++   "name": "ゆまドッグスクール",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "鎌倉市",
++   "url": "https://yuma-dogschool.jp/",
++   "addr": "神奈川県鎌倉市腰越1667",
++   "services": "しつけ",
++   "src": "https://yuma-dogschool.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第220182号"
++  },
++  {
++   "id": "Ts601b2a",
++   "name": "ドッグライフファクトリー",
++   "prefs": [
++    "北海道"
++   ],
++   "city": "帯広市",
++   "url": "https://doglifefactory.com/",
++   "addr": "北海道帯広市東1条南30丁目1-12",
++   "services": "しつけ",
++   "src": "https://doglifefactory.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 120740002（期限 令和9年5月）"
++  },
++  {
++   "id": "Ts2e77bf",
++   "name": "ドッグスクール大澤",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "川崎市麻生区",
++   "url": "https://dogschool-oosawa.com/",
++   "addr": "神奈川県川崎市麻生区王禅寺西7-29-20",
++   "services": "しつけ",
++   "src": "https://dogschool-oosawa.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 川崎市24麻訓第2号（期限 令和10年3月）"
++  },
++  {
++   "id": "Ts4e53b0",
++   "name": "ドッグリサーチ 練馬春日町",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "練馬区",
++   "url": "https://dogresearch.jp/nerima-kasugacho/",
++   "addr": "東京都練馬区春日町5-33-29 かすがコーポラス109",
++   "services": "しつけ",
++   "src": "https://dogresearch.jp/nerima-kasugacho/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 22東京都訓第007537号（期限 令和9年10月 (練馬春日町店のみ。荻窪など他店舗は別番号)）"
++  },
++  {
++   "id": "Ts05bd37",
++   "name": "溝部ドッグトレーニングスクール",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "座間市",
++   "url": "https://mizobedogschool.com/",
++   "addr": "神奈川県座間市東原1-9-37",
++   "services": "しつけ",
++   "src": "https://mizobedogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 動愛第210346号"
++  },
++  {
++   "id": "Ts5bbec1",
++   "name": "いずみ愛犬訓練学校",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "茅ヶ崎市",
++   "url": "https://petdog.jp/",
++   "addr": "神奈川県茅ヶ崎市芹沢876-4",
++   "services": "しつけ",
++   "src": "https://petdog.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 動愛第190146号"
++  },
++  {
++   "id": "Ts1fc399",
++   "name": "Dog ciTy",
++   "prefs": [
++    "兵庫県"
++   ],
++   "city": "姫路市",
++   "url": "https://dogcity-info.jimdofree.com/",
++   "addr": "兵庫県姫路市安富町瀬川639",
++   "services": "しつけ",
++   "src": "https://dogcity-info.jimdofree.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 姫路訓練 第416-03801号"
++  },
++  {
++   "id": "Tse7b5f6",
++   "name": "FULFILLドッグサロン",
++   "prefs": [
++    "青森県"
++   ],
++   "city": "弘前市",
++   "url": "https://fulfill-dogtraining.com/",
++   "addr": "青森県弘前市田町4-7-13-102",
++   "services": "しつけ",
++   "src": "https://fulfill-dogtraining.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第234005号"
++  },
++  {
++   "id": "Ts2260c1",
++   "name": "MELEE(メレ) 犬の幼稚園",
++   "prefs": [
++    "長野県"
++   ],
++   "city": "長野市",
++   "url": "https://melee-dog.com/",
++   "addr": "長野県長野市青木島町綱島270-4",
++   "services": "しつけ",
++   "src": "https://melee-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第212004号"
++  },
++  {
++   "id": "Ts7a870a",
++   "name": "POPDOG",
++   "prefs": [
++    "兵庫県"
++   ],
++   "city": "伊丹市",
++   "url": "https://popdog-training.com/",
++   "addr": "兵庫県伊丹市中野西3-118",
++   "services": "しつけ",
++   "src": "https://popdog-training.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第1814424号（期限 令和11年1月）"
++  },
++  {
++   "id": "Ts788579",
++   "name": "ワンコ・ワークス",
++   "prefs": [
++    "静岡県"
++   ],
++   "city": "袋井市",
++   "url": "https://wancoworks.com/",
++   "addr": "静岡県袋井市村松2463",
++   "services": "しつけ",
++   "src": "https://wancoworks.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 第227622025号 (サイト内で番号表記が /info では 227610010 と不一致。トップページの住所で掲載し、番号の不一致はカードには出さない)"
++  },
++  {
++   "id": "Ts4c8d6c",
++   "name": "ワンダフルパートナー",
++   "prefs": [
++    "茨城県"
++   ],
++   "city": "水戸市",
++   "url": "https://wonderful-partner.com/",
++   "addr": "茨城県水戸市大塚町1803-3",
++   "services": "しつけ",
++   "src": "https://wonderful-partner.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 茨城県1260号(訓練)"
++  },
++  {
++   "id": "Tsa1aa26",
++   "name": "A-side",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "大阪市旭区",
++   "url": "https://a-side-dog.com/",
++   "addr": "大阪府大阪市旭区赤川4-9-16",
++   "services": "しつけ",
++   "src": "https://a-side-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 100035D (訓練)"
++  },
++  {
++   "id": "Ts659a4e",
++   "name": "AILU DOG SCHOOL",
++   "prefs": [
++    "滋賀県"
++   ],
++   "city": "大津市",
++   "url": "https://ailudogschool.com/",
++   "addr": "滋賀県大津市月輪3-23-6",
++   "services": "しつけ",
++   "src": "https://ailudogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 大健保動セ第157-10180-04号"
++  },
++  {
++   "id": "Ts617450",
++   "name": "PONO",
++   "prefs": [
++    "群馬県"
++   ],
++   "city": "富岡市",
++   "url": "https://trimming-salon-pono.com/",
++   "addr": "群馬県富岡市下高瀬201-5",
++   "services": "しつけ",
++   "src": "https://trimming-salon-pono.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 群動愛第0525-102号（期限 2030年11月）"
++  },
++  {
++   "id": "Tsc5622a",
++   "name": "withsarada FIELD",
++   "prefs": [
++    "神奈川県"
++   ],
++   "city": "横浜市南区",
++   "url": "https://k9sarada.com/",
++   "addr": "神奈川県横浜市南区永田東3-17-29-101",
++   "services": "しつけ",
++   "src": "https://k9sarada.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 40-0181（期限 2030年12月 (横浜市登録)）"
++  },
++  {
++   "id": "Ts23c6d0",
++   "name": "ANIMO",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "東村山市",
++   "url": "https://animo-dog.net/",
++   "addr": "東京都東村山市栄町2-28-12",
++   "services": "しつけ",
++   "src": "https://animo-dog.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 103498（満了 2029-04）"
++  },
++  {
++   "id": "Tse0eed0",
++   "name": "wamiハッピードッグ",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "日野市",
++   "url": "https://wamihappydog.com/",
++   "addr": "東京都日野市程久保3-37-3",
++   "services": "しつけ",
++   "src": "https://wamihappydog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 102519、2027-08 (登録簿の 'i love wolves' は同一事業者。1件だけ)"
++  },
++  {
++   "id": "Ts1da285",
++   "name": "DOG SCHOOL SORTE",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "日野市",
++   "url": "https://dogschoolsorte.com/",
++   "addr": "東京都日野市旭が丘2-19-6",
++   "services": "しつけ",
++   "src": "https://dogschoolsorte.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 103506、2029-04"
++  },
++  {
++   "id": "Tsffd2f2",
++   "name": "Dog&You Training School",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "町田市",
++   "url": "https://dogandyou.info/",
++   "addr": "東京都町田市木曽西5-5-8",
++   "services": "しつけ",
++   "src": "https://dogandyou.info/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 103344、2028-02"
++  },
++  {
++   "id": "Ts131037",
++   "name": "HUND TRAINING ZART",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "清瀬市",
++   "url": "https://h-t-zart.com/",
++   "addr": "東京都清瀬市上清戸1-7-2",
++   "services": "しつけ",
++   "src": "https://h-t-zart.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 100879、2027-09"
++  },
++  {
++   "id": "Tse92e1b",
++   "name": "Dog School YAMAGATA",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "狛江市",
++   "url": "https://dogschoolyamagata.net/",
++   "addr": "東京都狛江市東和泉3-2-2",
++   "services": "しつけ",
++   "src": "https://dogschoolyamagata.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 103712、2030-08 ('WAIZU' 同一事業者。1件だけ)"
++  },
++  {
++   "id": "Tsbdd449",
++   "name": "LOVE DOG",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "調布市",
++   "url": "https://lovedog.tokyo/",
++   "addr": "東京都調布市多摩川4-2-1",
++   "services": "しつけ",
++   "src": "https://lovedog.tokyo/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 102163、2030-08"
++  },
++  {
++   "id": "Ts315dab",
++   "name": "Murphy House AZABU",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "港区",
++   "url": "https://murphy-house.com/",
++   "addr": "東京都港区麻布十番2-5-9",
++   "services": "しつけ",
++   "src": "https://murphy-house.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 004839、2030-09"
++  },
++  {
++   "id": "Ts0e3b9e",
++   "name": "匹田 ドッグライフサポート",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "杉並区",
++   "url": "https://hikita1970.wixsite.com/dogs",
++   "addr": "東京都杉並区清水3-15-21",
++   "services": "しつけ",
++   "src": "https://hikita1970.wixsite.com/dogs",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 004529、2029-11"
++  },
++  {
++   "id": "Ts24fc63",
++   "name": "Parco del Cane (トリプレッタ)",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "世田谷区",
++   "url": "https://tripletta.com/",
++   "addr": "東京都世田谷区用賀4-31-18",
++   "services": "しつけ",
++   "src": "https://tripletta.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 001213、2027-03"
++  },
++  {
++   "id": "Tsa72343",
++   "name": "Dog Academia",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "世田谷区",
++   "url": "https://dog-academia.com/",
++   "addr": "東京都世田谷区池尻1-6-6",
++   "services": "しつけ",
++   "src": "https://dog-academia.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 002546、2028-10"
++  },
++  {
++   "id": "Ts45a0bb",
++   "name": "DOG LOVERS CLUB",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "世田谷区",
++   "url": "https://dog-lovers-club.com/",
++   "addr": "東京都世田谷区奥沢7-9-2",
++   "services": "しつけ",
++   "src": "https://dog-lovers-club.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 005400、2027-02"
++  },
++  {
++   "id": "Ts4e7588",
++   "name": "DOGGYS FELLOW",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "世田谷区",
++   "url": "https://doggys-fellow.jp/",
++   "addr": "東京都世田谷区経堂5-31-11",
++   "services": "しつけ",
++   "src": "https://doggys-fellow.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 006514、2029-11"
++  },
++  {
++   "id": "Tsb76f73",
++   "name": "HIPSTER★DOG",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "中央区",
++   "url": "https://hipsterdog.tokyo/",
++   "addr": "東京都中央区勝どき3-9-10",
++   "services": "しつけ",
++   "src": "https://hipsterdog.tokyo/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 005424、2031-04"
++  },
++  {
++   "id": "Ts7b6f8d",
++   "name": "Dogs & I",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "葛飾区",
++   "url": "https://dogs-i.com/",
++   "addr": "東京都葛飾区南水元1-22-9",
++   "services": "しつけ",
++   "src": "https://dogs-i.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 003883、2028-03"
++  },
++  {
++   "id": "Ts9d4f7e",
++   "name": "M DOG SCHOOL",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "品川区",
++   "url": "https://m-dogschool.com/",
++   "addr": "東京都品川区大井2-17-4",
++   "services": "しつけ",
++   "src": "https://m-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 006848、2030-07"
++  },
++  {
++   "id": "Tscc4e8d",
++   "name": "岡部ドッグスクール",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "大田区",
++   "url": "https://t-ods.com/",
++   "addr": "東京都大田区南六郷2-39-7",
++   "services": "しつけ",
++   "src": "https://t-ods.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 002292、2028-10 (同サイトが 'ドッグトレーニング 今村' 'Glanz Dog Service' の登録も兼ねる。別掲載はしない)"
++  },
++  {
++   "id": "Ts0f29d8",
++   "name": "ユリドッグスクール",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "大田区",
++   "url": "https://doggy-angel.com/",
++   "addr": "東京都大田区矢口1-14-2",
++   "services": "しつけ",
++   "src": "https://doggy-angel.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 003618、2027-06"
++  },
++  {
++   "id": "Ts7f2508",
++   "name": "とのとの",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "町田市",
++   "url": "https://tonotono.jp/",
++   "addr": "東京都町田市金井2-28-16",
++   "services": "しつけ",
++   "src": "https://tonotono.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 102005（満了 2029-08）"
++  },
++  {
++   "id": "Ts421250",
++   "name": "わんダフルネイチャーヴィレッジ",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "あきる野市",
++   "url": "https://wnv.tokyo/",
++   "addr": "東京都あきる野市上代継字白岩600",
++   "services": "しつけ",
++   "src": "https://wnv.tokyo/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 102635（満了 2028-05）"
++  },
++  {
++   "id": "Ts0fd55c",
++   "name": "Hello doggie",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "多摩市",
++   "url": "https://hellodoggie.info/",
++   "addr": "東京都多摩市",
++   "services": "しつけ",
++   "src": "https://hellodoggie.info/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 101957（満了 2028-02）"
++  },
++  {
++   "id": "Ts3d8873",
++   "name": "アラクゥルル",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "調布市",
++   "url": "https://ala-que.wixsite.com/home",
++   "addr": "東京都調布市飛田給1-16-12",
++   "services": "しつけ",
++   "src": "https://ala-que.wixsite.com/home",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 102272（満了 2031-03）"
++  },
++  {
++   "id": "Ts78bffe",
++   "name": "らくわん",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "西東京市",
++   "url": "https://rakuwan.com/",
++   "addr": "東京都西東京市緑町3-5-18",
++   "services": "しつけ",
++   "src": "https://rakuwan.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 101808（満了 2028-06）"
++  },
++  {
++   "id": "Ts4b2786",
++   "name": "with you",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "八王子市",
++   "url": "https://withyoupetcare.com/",
++   "addr": "東京都八王子市小比企町1860-3",
++   "services": "しつけ",
++   "src": "https://withyoupetcare.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 103621（満了 2030-01）"
++  },
++  {
++   "id": "Ts819775",
++   "name": "どうぶつのおうち",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "豊島区",
++   "url": "https://d-ouchi.jp/",
++   "addr": "東京都豊島区北大塚3-17-5",
++   "services": "しつけ",
++   "src": "https://d-ouchi.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 006737（満了 2030-05）"
++  },
++  {
++   "id": "Ts049234",
++   "name": "ヌーノクラブ",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "中野区",
++   "url": "https://nunoclub.com/",
++   "addr": "東京都中野区上高田5-47-3",
++   "services": "しつけ",
++   "src": "https://nunoclub.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 001525（満了 2027-05）"
++  },
++  {
++   "id": "Ts6b4e20",
++   "name": "La.lahnドッグスティール",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "中野区",
++   "url": "https://la-lahn.jp/",
++   "addr": "東京都中野区野方1-42-19",
++   "services": "しつけ",
++   "src": "https://la-lahn.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 007505（満了 2027-08）"
++  },
++  {
++   "id": "Ts68f21d",
++   "name": "True Colors",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "港区",
++   "url": "https://truecolors.tokyo/",
++   "addr": "東京都港区東麻布1-17-12",
++   "services": "しつけ",
++   "src": "https://truecolors.tokyo/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 005934（満了 2028-06）"
++  },
++  {
++   "id": "Tsc1a719",
++   "name": "ココ・パル",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "港区",
++   "url": "https://cocopal.co/",
++   "addr": "東京都港区南青山7-12-10",
++   "services": "しつけ",
++   "src": "https://cocopal.co/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 006163（満了 2029-01）"
++  },
++  {
++   "id": "Ts366920",
++   "name": "Brown",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "目黒区",
++   "url": "https://brown-life.jp/dogtraining",
++   "addr": "東京都目黒区青葉台2-16-11",
++   "services": "しつけ",
++   "src": "https://brown-life.jp/dogtraining",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 004468（満了 2029-09）"
++  },
++  {
++   "id": "Tsc4f89f",
++   "name": "Grunewald",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "目黒区",
++   "url": "https://grunewald.jp/MeguroTraining",
++   "addr": "東京都目黒区目黒本町4-4-15",
++   "services": "しつけ",
++   "src": "https://grunewald.jp/MeguroTraining",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 004512（満了 2030-01）"
++  },
++  {
++   "id": "Tsb98041",
++   "name": "やまくま",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "目黒区",
++   "url": "https://yamakuma-dog.com/",
++   "addr": "東京都目黒区五本木1-5-10",
++   "services": "しつけ",
++   "src": "https://yamakuma-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 005125（満了 2031-07）"
++  },
++  {
++   "id": "Tsf9a586",
++   "name": "TURN-A",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "目黒区",
++   "url": "https://turn-a.jp/",
++   "addr": "東京都目黒区東山1-17-7",
++   "services": "しつけ",
++   "src": "https://turn-a.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 007596（満了 2027-12）"
++  },
++  {
++   "id": "Ts1d7730",
++   "name": "ワールド ワン",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "目黒区",
++   "url": "https://world-wan.com/",
++   "addr": "東京都目黒区東山3-14-6",
++   "services": "しつけ",
++   "src": "https://world-wan.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 007601（満了 2028-03）"
++  },
++  {
++   "id": "Ts035a0a",
++   "name": "soup*spoon",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "世田谷区",
++   "url": "https://soup-spoon.com/",
++   "addr": "東京都世田谷区北沢2-7-2",
++   "services": "しつけ",
++   "src": "https://soup-spoon.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 006243（満了 2029-04）"
++  },
++  {
++   "id": "Ts686e7d",
++   "name": "Le Lien",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "世田谷区",
++   "url": "https://lelien111.net/",
++   "addr": "東京都世田谷区三宿1-1-12",
++   "services": "しつけ",
++   "src": "https://lelien111.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 008366（満了 2029-11）"
++  },
++  {
++   "id": "Ts621653",
++   "name": "パウ東京 (Paw Tokyo)",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "品川区",
++   "url": "https://pawtokyo.com/",
++   "addr": "東京都品川区西品川1-29-12",
++   "services": "しつけ",
++   "src": "https://pawtokyo.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 008926（満了 2030-12）"
++  },
++  {
++   "id": "Tsb5f77a",
++   "name": "PEANUTS CLUB",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "新宿区",
++   "url": "https://peanuts-club.jp/",
++   "addr": "東京都新宿区赤城元町4-11",
++   "services": "しつけ",
++   "src": "https://peanuts-club.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 006670（満了 2030-04）"
++  },
++  {
++   "id": "Tse44fa6",
++   "name": "pieni",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "新宿区",
++   "url": "https://dogs-yoyogi.com/",
++   "addr": "東京都新宿区西新宿5-8-3",
++   "services": "しつけ",
++   "src": "https://dogs-yoyogi.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 008470（満了 2030-01）"
++  },
++  {
++   "id": "Tsc16a11",
++   "name": "ケーエムドッグ",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "足立区",
++   "url": "https://kmdog11.com/",
++   "addr": "東京都足立区江北7-26-3",
++   "services": "しつけ",
++   "src": "https://kmdog11.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 002734（満了 2030-01）"
++  },
++  {
++   "id": "Ts5317a7",
++   "name": "トガシドッグスクール",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "足立区",
++   "url": "https://wan-playl.com/",
++   "addr": "東京都足立区西新井1-12-10",
++   "services": "しつけ",
++   "src": "https://wan-playl.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 003568（満了 2027-04）"
++  },
++  {
++   "id": "Ts234c2a",
++   "name": "Dog's Heartfelt Life",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "足立区",
++   "url": "https://chiisanpo-dog.tokyo/",
++   "addr": "東京都足立区興野1-1-2",
++   "services": "しつけ",
++   "src": "https://chiisanpo-dog.tokyo/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 006752（満了 2030-05）"
++  },
++  {
++   "id": "Ts06e6f5",
++   "name": "Dog House NIZE",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "足立区",
++   "url": "https://doghousenize.my.canva.site/",
++   "addr": "東京都足立区加賀1-10-13",
++   "services": "しつけ",
++   "src": "https://doghousenize.my.canva.site/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 007723（満了 2028-04）"
++  },
++  {
++   "id": "Ts96c142",
++   "name": "Doggy Heart",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "荒川区",
++   "url": "https://doggyheart.net/",
++   "addr": "東京都荒川区町屋1-19-6",
++   "services": "しつけ",
++   "src": "https://doggyheart.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 007362（満了 2027-04）"
++  },
++  {
++   "id": "Ts308478",
++   "name": "ワンPeace",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "荒川区",
++   "url": "https://wanpeace111.com/",
++   "addr": "東京都荒川区東尾久5-28-1",
++   "services": "しつけ",
++   "src": "https://wanpeace111.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 008766（満了 2030-10）"
++  },
++  {
++   "id": "Ts8b9405",
++   "name": "Ala del Labrador",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "板橋区",
++   "url": "https://ala-del-labrador.com/",
++   "addr": "東京都板橋区赤塚8-19-10",
++   "services": "しつけ",
++   "src": "https://ala-del-labrador.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 006515（満了 2029-11）"
++  },
++  {
++   "id": "Ts83ce50",
++   "name": "Famille",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "江戸川区",
++   "url": "https://maison-famille.com/training.html",
++   "addr": "東京都江戸川区東瑞江1-32-4",
++   "services": "しつけ",
++   "src": "https://maison-famille.com/training.html",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 002393（満了 2029-01）"
++  },
++  {
++   "id": "Ts346e81",
++   "name": "ドッグホームリハ",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "江戸川区",
++   "url": "https://dog-home-reha.jimdofree.com/",
++   "addr": "東京都江戸川区船堀4-12-8",
++   "services": "しつけ",
++   "src": "https://dog-home-reha.jimdofree.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 005557（満了 2027-07）"
++  },
++  {
++   "id": "Tsa6415c",
++   "name": "one room",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "大田区",
++   "url": "https://oneroom-cozycozy.com/",
++   "addr": "東京都大田区千鳥2-12-15",
++   "services": "しつけ",
++   "src": "https://oneroom-cozycozy.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 007520（満了 2027-09）"
++  },
++  {
++   "id": "Ts617fc6",
++   "name": "DOG TRAINING KATO",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "新座市",
++   "url": "https://dogkato.exblog.jp/",
++   "addr": "埼玉県新座市栄2-4-11",
++   "services": "しつけ",
++   "src": "https://dogkato.exblog.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 55-0079"
++  },
++  {
++   "id": "Tsb7c36f",
++   "name": "LOY DOG",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "和光市",
++   "url": "https://loydog.com/",
++   "addr": "埼玉県和光市南1-14-12",
++   "services": "しつけ",
++   "src": "https://loydog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 55-0333"
++  },
++  {
++   "id": "Ts87c4b1",
++   "name": "Dog Star Happiness",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "北本市",
++   "url": "https://dog-s-h.com/",
++   "addr": "埼玉県北本市下石戸1-11",
++   "services": "しつけ",
++   "src": "https://dog-s-h.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 56-0255"
++  },
++  {
++   "id": "Tsd952cf",
++   "name": "マスターピースケネル",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "本庄市",
++   "url": "https://masterpiecekennelhome.com/",
++   "addr": "埼玉県本庄市寿3-7-12",
++   "services": "しつけ",
++   "src": "https://masterpiecekennelhome.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 63-0070"
++  },
++  {
++   "id": "Ts509945",
++   "name": "深谷ドッグスクール 育わん幼稚園",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "深谷市",
++   "url": "https://fukaya-dogschool.com/",
++   "addr": "埼玉県深谷市武蔵野2283-3",
++   "services": "しつけ",
++   "src": "https://fukaya-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 64-0503"
++  },
++  {
++   "id": "Tsb93091",
++   "name": "リッチタイム",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "行田市",
++   "url": "https://petservise-richtime.com/dogtrainingservise.html",
++   "addr": "埼玉県行田市長野4-28-9",
++   "services": "しつけ",
++   "src": "https://petservise-richtime.com/dogtrainingservise.html",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 68-0234"
++  },
++  {
++   "id": "Ts11fdd3",
++   "name": "あさおかドッグスクール",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "三郷市",
++   "url": "https://asaokadog.com/",
++   "addr": "埼玉県三郷市谷口133-25",
++   "services": "しつけ",
++   "src": "https://asaokadog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 70-0141"
++  },
++  {
++   "id": "Ts106264",
++   "name": "asone",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "草加市",
++   "url": "https://asone-dog.com/",
++   "addr": "埼玉県草加市氷川町2179-33",
++   "services": "しつけ",
++   "src": "https://asone-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 75-0203"
++  },
++  {
++   "id": "Tsd23fbb",
++   "name": "ハティ",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "日高市",
++   "url": "https://h-dogs.wixsite.com/dogschool-hatty",
++   "addr": "埼玉県日高市中沢702-13",
++   "services": "しつけ",
++   "src": "https://h-dogs.wixsite.com/dogschool-hatty",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 76-0081"
++  },
++  {
++   "id": "Ts7e3696",
++   "name": "ドッグライフサポート Mon Chien",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "日高市",
++   "url": "https://monchien-dog.com/",
++   "addr": "埼玉県日高市田波目770-1",
++   "services": "しつけ",
++   "src": "https://monchien-dog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 76-0259"
++  },
++  {
++   "id": "Tsf35629",
++   "name": "犬のやど くーのしっぽ",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "所沢市",
++   "url": "https://inunoyado.com/",
++   "addr": "埼玉県所沢市北中3-108-18",
++   "services": "しつけ",
++   "src": "https://inunoyado.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 76-0421"
++  },
++  {
++   "id": "Ts663c8c",
++   "name": "Pet Studio Hocci",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "入間市",
++   "url": "https://hocci-pal.jp/",
++   "addr": "埼玉県入間市東町1-2-22",
++   "services": "しつけ",
++   "src": "https://hocci-pal.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 76-0506"
++  },
++  {
++   "id": "Tsaf0b6e",
++   "name": "シアタードッグス",
++   "prefs": [
++    "埼玉県"
++   ],
++   "city": "戸田市",
++   "url": "https://theater-dogs.com/",
++   "addr": "埼玉県戸田市川岸2-6-3",
++   "services": "しつけ",
++   "src": "https://theater-dogs.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 77-0023"
++  },
++  {
++   "id": "Ts8c4280",
++   "name": "NBPドッグスクール",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "香取市",
++   "url": "https://nbp-co.jp/",
++   "addr": "千葉県香取市長山317-15",
++   "services": "しつけ",
++   "src": "https://nbp-co.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 21-香健福1646-1（期限 令和9年3月）"
++  },
++  {
++   "id": "Ts92fc85",
++   "name": "ペットシッター和ペット",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "松戸市",
++   "url": "https://petsitter-wapet.co.jp/",
++   "addr": "千葉県松戸市稔台7-28-5",
++   "services": "しつけ",
++   "src": "https://petsitter-wapet.co.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 13-松健福573-1（期限 令和10年 (シッター主体、訓練登録あり)）"
++  },
++  {
++   "id": "Tsbbcedf",
++   "name": "キャピラノ・ドッグ・トレーニング",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "枚方市",
++   "url": "https://capilano-dog-training.com/",
++   "addr": "大阪府枚方市岡山手町",
++   "services": "しつけ",
++   "src": "https://capilano-dog-training.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 00179-4"
++  },
++  {
++   "id": "Tsec6abc",
++   "name": "よしもとドッグトレーニングスクール",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "池田市",
++   "url": "https://ydogts.com/",
++   "addr": "大阪府池田市神田",
++   "services": "しつけ",
++   "src": "https://ydogts.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 00321-4"
++  },
++  {
++   "id": "Tscf6849",
++   "name": "阪奈警察犬訓練所",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "大東市",
++   "url": "https://hanna-dog-school.com/",
++   "addr": "大阪府大東市龍間",
++   "services": "しつけ",
++   "src": "https://hanna-dog-school.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 00393-4"
++  },
++  {
++   "id": "Ts7342a5",
++   "name": "新大阪警察犬訓練所",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "摂津市",
++   "url": "https://shin-osaka-pd.com/",
++   "addr": "大阪府摂津市南別府町",
++   "services": "しつけ",
++   "src": "https://shin-osaka-pd.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 00412-4"
++  },
++  {
++   "id": "Ts3a3994",
++   "name": "大阪第一ドッグトレーニングセンター",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "高槻市",
++   "url": "https://osakadaiichidog.com/",
++   "addr": "大阪府高槻市萩谷",
++   "services": "しつけ",
++   "src": "https://osakadaiichidog.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 01005-4"
++  },
++  {
++   "id": "Ts2f0743",
++   "name": "Leialoha",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "東大阪市",
++   "url": "https://leialoha.jp/about/",
++   "addr": "大阪府東大阪市太平寺",
++   "services": "しつけ",
++   "src": "https://leialoha.jp/about/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 02223-4"
++  },
++  {
++   "id": "Ts30dd6f",
++   "name": "大阪まつばらドッグスクール",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "松原市",
++   "url": "https://ptilovemomota.wixsite.com/osaka-matsubara-dog",
++   "addr": "大阪府松原市三宅中",
++   "services": "しつけ",
++   "src": "https://ptilovemomota.wixsite.com/osaka-matsubara-dog",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 02741-4"
++  },
++  {
++   "id": "Ts181291",
++   "name": "DOG WOOF by popomeip",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "守口市",
++   "url": "https://popomeip.com/",
++   "addr": "大阪府守口市南寺方東通",
++   "services": "しつけ",
++   "src": "https://popomeip.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 02969-4"
++  },
++  {
++   "id": "Tsd3e2d7",
++   "name": "ひなたほっこり",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "箕面市",
++   "url": "https://wanchan-sitter.com/",
++   "addr": "大阪府箕面市箕面",
++   "services": "しつけ",
++   "src": "https://wanchan-sitter.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 03024-4"
++  },
++  {
++   "id": "Ts9e43c0",
++   "name": "Dog School Yoku Mana",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "寝屋川市",
++   "url": "https://yokumana.net/",
++   "addr": "大阪府寝屋川市萱島東",
++   "services": "しつけ",
++   "src": "https://yokumana.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 03522-4"
++  },
++  {
++   "id": "Tsd619f8",
++   "name": "らぶどっぐ豆",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "岸和田市",
++   "url": "https://rabudogmame-osaka.net/",
++   "addr": "大阪府岸和田市上松町",
++   "services": "しつけ",
++   "src": "https://rabudogmame-osaka.net/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 03834-4"
++  },
++  {
++   "id": "Ts480cac",
++   "name": "GIFT-from dogs",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "茨木市",
++   "url": "https://gift-fromdogs.com/",
++   "addr": "大阪府茨木市安威",
++   "services": "しつけ",
++   "src": "https://gift-fromdogs.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 03927-4"
++  },
++  {
++   "id": "Tsc84582",
++   "name": "枚方津田愛犬スクール",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "寝屋川市",
++   "url": "https://h-tuda-dog-school.com/",
++   "addr": "大阪府寝屋川市大利町",
++   "services": "しつけ",
++   "src": "https://h-tuda-dog-school.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 04193-4"
++  },
++  {
++   "id": "Ts6f049f",
++   "name": "ドッグスクール OHANA",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "河内長野市",
++   "url": "https://dogschool-ohana.jp/",
++   "addr": "大阪府河内長野市南貴望ヶ丘",
++   "services": "しつけ",
++   "src": "https://dogschool-ohana.jp/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 04398-4"
++  },
++  {
++   "id": "Tsce0625",
++   "name": "Dogvariety Littlepine",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "箕面市",
++   "url": "https://dogvariety-littlepine.com/",
++   "addr": "大阪府箕面市上止々呂美",
++   "services": "しつけ",
++   "src": "https://dogvariety-littlepine.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 04667-4"
++  },
++  {
++   "id": "Ts0748a7",
++   "name": "エコル犬の出張訓練",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "和泉市",
++   "url": "https://ecole-syuchoukunren.jimdofree.com/",
++   "addr": "大阪府和泉市府中町",
++   "services": "しつけ",
++   "src": "https://ecole-syuchoukunren.jimdofree.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 04711-4"
++  },
++  {
++   "id": "Tsdde5a7",
++   "name": "Link Dog",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "藤井寺市",
++   "url": "https://colors-dog.com/link-dog/",
++   "addr": "大阪府藤井寺市北岡",
++   "services": "しつけ",
++   "src": "https://colors-dog.com/link-dog/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 05161-4"
++  },
++  {
++   "id": "Ts3f24ab",
++   "name": "LIBERO",
++   "prefs": [
++    "大阪府"
++   ],
++   "city": "池田市",
++   "url": "https://libero-dogschool.com/",
++   "addr": "大阪府池田市旭丘",
++   "services": "しつけ",
++   "src": "https://libero-dogschool.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 05254-4"
++  },
++  {
++   "id": "Tsd6ce24",
++   "name": "Dog Life Support Kei",
++   "prefs": [
++    "愛知県"
++   ],
++   "city": "西尾市",
++   "url": "https://doglife-kei.com/",
++   "addr": "愛知県西尾市一色町一色間浜畑39",
++   "services": "しつけ",
++   "src": "https://doglife-kei.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 動本第1252号（期限 令和11年10月）"
++  },
++  {
++   "id": "Ts94dd54",
++   "name": "せんだ警察犬家庭犬訓練所",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "那珂川市",
++   "url": "https://trainer-senda.com/",
++   "addr": "福岡県那珂川市後野937-6",
++   "services": "しつけ",
++   "src": "https://trainer-senda.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 4059400007"
++  },
++  {
++   "id": "Ts14ea48",
++   "name": "Dog Training WILD HALF",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "那珂川市",
++   "url": "https://dtwh.info/",
++   "addr": "福岡県那珂川市松木2-112-1",
++   "services": "しつけ",
++   "src": "https://dtwh.info/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 4059400018"
++  },
++  {
++   "id": "Ts605b00",
++   "name": "ドッグスクール・ミッキー",
++   "prefs": [
++    "福岡県"
++   ],
++   "city": "糸島市",
++   "url": "https://ds-mickey.com/",
++   "addr": "福岡県糸島市高田2丁目16-25",
++   "services": "しつけ",
++   "src": "https://ds-mickey.com/",
++   "checked": "2026-12-06",
++   "facts": [],
++   "cert": "動物取扱業（訓練）登録 4060400009（期限 令和9年3月）"
++  }
++ ]
++}
+\ No newline at end of file
+diff --git a/tools/trainer_add_bonz.json b/tools/trainer_add_bonz.json
+new file mode 100644
+index 000000000..93bd8ee97
+--- /dev/null
++++ b/tools/trainer_add_bonz.json
+@@ -0,0 +1,34 @@
++{
++ "rows": [
++  {
++   "id": "Ts53dc32",
++   "name": "BONZ DOGRUN",
++   "prefs": [
++    "東京都"
++   ],
++   "city": "北区",
++   "url": "https://www.bonz.jp/",
++   "addr": "東京都北区滝野川3丁目51番3号 コグレビル1F・B1F",
++   "services": "しつけ、犬の保育園",
++   "src": "https://www.bonz.jp/?page_id=95",
++   "checked": "2026-12-06",
++   "cert": "動物取扱業（訓練）登録 23東京都訓第008127号（有効期間の末日 令和11年3月27日）",
++   "facts": [
++    {
++     "k": "料金",
++     "v": "しつけコース：10回コース50000円（有効期限3ヶ月）",
++     "src": "https://www.bonz.jp/?page_id=991",
++     "by": "site",
++     "checked": "2026-12-06"
++    },
++    {
++     "k": "資格",
++     "v": "ドッグトレーナーA級、トリマーC級、ドッグアロマセラピスト、愛玩動物飼養管理士1級",
++     "src": "https://www.bonz.jp/?page_id=991",
++     "by": "site",
++     "checked": "2026-12-06"
++    }
++   ]
++  }
++ ]
++}
+\ No newline at end of file
