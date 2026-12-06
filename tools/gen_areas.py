@@ -1082,12 +1082,38 @@ from guides_topics10 import HUBS10 as _TOPIC_HUBS10
 _TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS10}
 from guides_topics11 import HUBS11 as _TOPIC_HUBS11
 _TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS11}
+from guides_topics12 import HUBS12 as _TOPIC_HUBS12
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS12}
+from guides_topics13 import HUBS13 as _TOPIC_HUBS13
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS13}
+from guides_topics14 import HUBS14 as _TOPIC_HUBS14
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS14}
+from guides_topics15 import HUBS15 as _TOPIC_HUBS15
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS15}
+from guides_topics16 import HUBS16 as _TOPIC_HUBS16
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS16}
+from guides_topics17 import HUBS17 as _TOPIC_HUBS17
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS17}
+from guides_topics18 import HUBS18 as _TOPIC_HUBS18
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS18}
+from guides_topics19 import HUBS19 as _TOPIC_HUBS19
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS19}
+from guides_topics20 import HUBS20 as _TOPIC_HUBS20
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS20}
+from guides_links import REL_FIRST
+def _rel_slug(r):
+    """related は slug か ("名前", "/guide/<slug>/") の形。記事でないリンクは None"""
+    if isinstance(r, str): return r
+    m = re.fullmatch(r"/guide/([^/]+)/", r[1]) if isinstance(r, (tuple, list)) and len(r) > 1 else None
+    return m.group(1) if m else None
 def _related_info(g):
     """タクシー以外の記事の「あわせて読みたい」は、同じ分野の記事から（タクシーの記事を混ぜない）"""
     pool = [x["slug"] for x in GUIDES if not taxi_intent(x) and x["slug"] != g["slug"]]
     hub = guide_hub(g["slug"])[0]
     same = [x for x in pool if guide_hub(x)[0] == hub]
-    out = [x for x in g["related"] if x in pool]
+    out = []
+    for x in REL_FIRST.get(g["slug"], []) + [_rel_slug(r) for r in g["related"]]:
+        if x and x in pool and x not in out: out.append(x)
     for x in same + pool:
         if len(out) >= 3: break
         if x not in out: out.append(x)
@@ -1571,7 +1597,7 @@ PT_FAQ = [
  ("キャンセルになったら手数料はどうなりますか？", "いまは手数料はいただいていません。将来いただくことになった場合も、送迎をしなかったときはかかりません。キャンセル料は会社さまのキャンセル規定のとおりで、キャンセル料に手数料をかけることはありません。なお、送迎があったかどうかは、送迎のあとに飼い主さんにも確かめ、月末のご報告と照らし合わせます（提携規約の第9条）。"),
  ("条件に合わないお問い合わせが届くことはありますか？", "お申し込みでうかがった条件（お迎えできるエリア、乗せられる動物、送迎できる時間、大型犬の体重や頭数、同乗の人数、ケージ）に合わないお問い合わせはお届けしません。たとえば犬・猫だけの会社さまにうさぎのお問い合わせは届かず、エリアの外のお問い合わせも届きません。条件がまだ分からない項目があるときは、メールに「引き受ける前にご確認ください」と書いてお届けしますので、できないときはお受けにならないでください。条件はメールでいつでも変えられます。"),
  ("ほかの予約サイトや自社の予約と一緒に使えますか？", "はい。いまの予約の受け方はそのままで、当サイトのお問い合わせを一つの窓口として足していただくイメージです。"),
- ("いまの候補の一覧で、会社さまはどう見えていますか？", "当サイトでは、公式サイトに公開されている料金表と営業時間をもとに、各地の会社を候補として表示しています。提携していない会社さまは、社名と公式サイトへのリンク、料金の目安を載せています（口コミは出さず、お店の場所はおおまかにしています）。飼い主さんは当サイトから問い合わせを送れないため、公式サイトで直接お問い合わせいただく形です。提携いただくと、社名の横に印が付き、地図サービスの口コミ（星と本文）も表示され、飼い主さんが当サイトから空き状況と料金を問い合わせできるようになります。載せ方の修正や、掲載をやめたいご希望は、お問い合わせからいつでもお知らせください。"),
+ ("いまの候補の一覧で、会社さまはどう見えていますか？", "当サイトでは、公式サイトに公開されている料金表と営業時間をもとに、各地の会社を候補として表示しています。提携していない会社さまも、社名と料金の目安を載せています（口コミは出さず、お店の場所はおおまかにしています）。飼い主さんが申し込んだときだけ、当サイトからその会社にメールを1通お送りします。お名前と連絡先は、申込みが決まるまで伝えません。提携いただくと、社名の横に印が付き、地図サービスの口コミ（星と本文）も表示され、飼い主さんが当サイトから空き状況と料金を問い合わせできるようになります。載せ方の修正や、掲載をやめたいご希望は、お問い合わせからいつでもお知らせください。"),
  ("やめたいときはどうすればいいですか？", "メールでお知らせいただければ、いつでも止められます。違約金などはありません。すでに確定している予約は、最後までお願いします。"),
 ]
 

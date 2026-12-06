@@ -783,6 +783,33 @@ GUIDES.extend(TOPIC_GUIDES10)
 # 第11弾：猫の糖尿病・ノミ対策・犬の分離不安・子犬の甘噛み・猫の毛玉（tools/guides_topics11.py、2026-12-06）。
 from guides_topics11 import TOPIC_GUIDES11
 GUIDES.extend(TOPIC_GUIDES11)
+# 第12弾：犬の子宮蓄膿症・胃拡張胃捻転・クッシング症候群・猫のぜんそく・犬の白内障（tools/guides_topics12.py、2026-12-06）。
+from guides_topics12 import TOPIC_GUIDES12
+GUIDES.extend(TOPIC_GUIDES12)
+# 第13弾：犬の甲状腺機能低下症・肛門腺・猫エイズ・犬の乳腺腫瘍・ホットスポット（tools/guides_topics13.py、2026-12-06）。
+from guides_topics13 import TOPIC_GUIDES13
+GUIDES.extend(TOPIC_GUIDES13)
+# 第14弾：猫の口内炎・猫の肥大型心筋症・犬の気管虚脱・前十字靭帯断裂・股関節形成不全（tools/guides_topics14.py、2026-12-06）。
+from guides_topics14 import TOPIC_GUIDES14
+GUIDES.extend(TOPIC_GUIDES14)
+# 第15弾：犬の膀胱結石・アジソン病・猫のリンパ腫・皮膚糸状菌症・猫の高血圧（tools/guides_topics15.py、2026-12-06）。
+from guides_topics15 import TOPIC_GUIDES15
+GUIDES.extend(TOPIC_GUIDES15)
+# 第16弾：犬の多飲多尿・猫の脱水・犬の腎臓病・猫の結膜炎・犬の緑内障（tools/guides_topics16.py、2026-12-06）。
+from guides_topics16 import TOPIC_GUIDES16
+GUIDES.extend(TOPIC_GUIDES16)
+# 第17弾：猫伝染性腹膜炎・猫白血病ウイルス・犬のリンパ腫・犬のパルボ・猫の膵炎（tools/guides_topics17.py、2026-12-06）。
+from guides_topics17 import TOPIC_GUIDES17
+GUIDES.extend(TOPIC_GUIDES17)
+# 第18弾：人にうつるペットの病気・犬猫の海外渡航・飼い犬の咬傷の届出・地域猫・ペットフードの表示（tools/guides_topics18.py、2026-12-06）。
+from guides_topics18 import TOPIC_GUIDES18
+GUIDES.extend(TOPIC_GUIDES18)
+# 第19弾：子犬・子猫を買うときの決まり・子猫を見つけたら・集合住宅の決まり・猫の室内飼い・散歩のマナー（tools/guides_topics19.py、2026-12-06）。
+from guides_topics19 import TOPIC_GUIDES19
+GUIDES.extend(TOPIC_GUIDES19)
+# 第20弾：うさぎが食べない・うさぎの歯・ハムスターの下痢・モルモットのビタミンC・インコの毛引き（tools/guides_topics20.py、2026-12-06）。
+from guides_topics20 import TOPIC_GUIDES20
+GUIDES.extend(TOPIC_GUIDES20)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
