@@ -1,199 +1,108 @@
 {
- "_note": "w-hospital batch39 akita sites",
- "search": [
-  {
-   "pref": "秋田県",
-   "q": "日の出動物病院 大仙市",
-   "id": "G50082"
-  },
-  {
-   "pref": "秋田県",
-   "q": "松野どうぶつ病院 秋田市",
-   "id": "G50216"
-  },
-  {
-   "pref": "秋田県",
-   "q": "小林動物病院 秋田市",
-   "id": "G50228"
-  },
-  {
-   "pref": "秋田県",
-   "q": "斎藤動物病院 秋田市",
-   "id": "G50269"
-  },
-  {
-   "pref": "秋田県",
-   "q": "とよおか動物病院 湯沢市",
-   "id": "G50562"
-  },
-  {
-   "pref": "秋田県",
-   "q": "こうほく動物病院 秋田市",
-   "id": "G50664"
-  },
-  {
-   "pref": "秋田県",
-   "q": "オノ動物病院 由利本荘市",
-   "id": "G50722"
-  },
-  {
-   "pref": "秋田県",
-   "q": "くさなぎ・動物クリニック 大仙市",
-   "id": "G51708"
-  },
-  {
-   "pref": "秋田県",
-   "q": "熊谷動物診療所 大仙市",
-   "id": "G51709"
-  },
-  {
-   "pref": "秋田県",
-   "q": "コスモペットクリニック 大仙市",
-   "id": "G51710"
-  },
-  {
-   "pref": "秋田県",
-   "q": "かざわペットクリニック 大仙市",
-   "id": "G51711"
-  },
-  {
-   "pref": "秋田県",
-   "q": "角館動物病院 仙北市",
-   "id": "G51712"
-  },
-  {
-   "pref": "秋田県",
-   "q": "あべ動物病院 由利本荘市",
-   "id": "G51713"
-  },
-  {
-   "pref": "秋田県",
-   "q": "よさい動物病院 由利本荘市",
-   "id": "G51714"
-  },
-  {
-   "pref": "秋田県",
-   "q": "秋田市 動物病院 診療時間",
-   "id": "AKQ0"
-  },
-  {
-   "pref": "秋田県",
-   "q": "横手市 動物病院",
-   "id": "AKQ1"
-  },
-  {
-   "pref": "秋田県",
-   "q": "湯沢市 動物病院",
-   "id": "AKQ2"
-  },
-  {
-   "pref": "秋田県",
-   "q": "大館市 動物病院",
-   "id": "AKQ3"
-  },
-  {
-   "pref": "秋田県",
-   "q": "能代市 動物病院",
-   "id": "AKQ4"
-  },
-  {
-   "pref": "秋田県",
-   "q": "男鹿市 動物病院",
-   "id": "AKQ5"
-  },
-  {
-   "pref": "秋田県",
-   "q": "潟上市 動物病院",
-   "id": "AKQ6"
-  },
-  {
-   "pref": "秋田県",
-   "q": "鹿角市 動物病院",
-   "id": "AKQ7"
-  },
-  {
-   "pref": "秋田県",
-   "q": "北秋田市 動物病院",
-   "id": "AKQ8"
-  },
-  {
-   "pref": "秋田県",
-   "q": "にかほ市 動物病院",
-   "id": "AKQ9"
-  }
- ],
+ "_note": "w-hospital batch40 hokkaido association district lists",
+ "search": [],
  "fetch": [
   {
-   "pref": "",
-   "url": "https://akitakomatsu-ah.com/tegata.html",
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6539",
    "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
-   "max": 3,
-   "id": "G05001"
+   "max": 0
   },
   {
-   "pref": "秋田県",
-   "url": "https://www.akita-vet.com/",
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6541",
    "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
-   "max": 3,
-   "id": "AKNEW0"
+   "max": 0
   },
   {
-   "pref": "秋田県",
-   "url": "https://www.ogiwara-pc.jp/",
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6543",
    "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
-   "max": 3,
-   "id": "AKNEW1"
+   "max": 0
   },
   {
-   "pref": "秋田県",
-   "url": "https://tegatayama-suzuki.com/",
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6545",
    "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
-   "max": 3,
-   "id": "AKNEW2"
+   "max": 0
   },
   {
-   "pref": "秋田県",
-   "url": "https://akita-yobo-ah.com/",
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6547",
    "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
-   "max": 3,
-   "id": "AKNEW3"
+   "max": 0
   },
   {
-   "pref": "秋田県",
-   "url": "https://www.yaguchiakita.com/",
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6549",
    "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
-   "max": 3,
-   "id": "AKNEW4"
+   "max": 0
   },
   {
-   "pref": "秋田県",
-   "url": "https://hinode-ac.com/",
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6551",
    "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
-   "max": 3,
-   "id": "AKNEW5"
+   "max": 0
   },
   {
-   "pref": "秋田県",
-   "url": "https://abeanimalclinic.ciao.jp/",
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6553",
    "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
-   "max": 3,
-   "id": "AKNEW6"
+   "max": 0
   },
   {
-   "pref": "秋田県",
-   "url": "https://www.kaoru-vet.com/",
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6555",
    "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
-   "max": 3,
-   "id": "AKNEW7"
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6557",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6559",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6561",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6563",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6565",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6567",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=6569",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/?page_id=22024",
+   "noscript": true,
+   "max": 0
   }
  ]
 }
