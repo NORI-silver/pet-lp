@@ -64,8 +64,50 @@ def _addr(d):
     return a if a.startswith(d["pref"]) else d["pref"] + a
 
 
+# [B] 2026-12-06 同じ県の施設ページが4つ以上あると、くらべる表（県の最初の10か所）が全部の施設ページと県のページに
+# 同じ行で出て、thin_gate のひな形（5ページ以上）になり、そのページの名前・料金などまで数えられなくなっていた
+# （北海道 D264 は1ページ足すと 895→700 字）。4つ以上の県だけ、表をそのページの近い順に選び、ほかの施設ページの表に
+# 出るのは1か所につき2ページまでにする（実行のたびに同じ結果）。3つ以下の県は前のまま。
+CMP_MAX, CMP_LOAD = 4, 2
+
+
+def _km(a, b):
+    import math
+    if not a or not b: return 1e9
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 12742 * math.asin(min(1, math.sqrt(h)))
+
+
+def _cmp_rows():
+    ll = {d["id"]: geodata.facility_ll("dogrun.json", d)[0] for p in G.BY for d in G.BY[p]}
+    bypref = {}
+    for d in PAGES: bypref.setdefault(d["pref"], []).append(d)
+    out = {}
+    for pf, pgs in bypref.items():
+        if len(pgs) < 4: continue
+        load = {}
+        for d in sorted(pgs, key=lambda x: x["id"]):
+            cand = sorted((x for x in G.BY[pf] if x["id"] != d["id"]), key=lambda x: (round(_km(ll[d["id"]], ll[x["id"]]), 1), x["id"]))
+            pick = []
+            for x in cand:
+                if load.get(x["id"], 0) >= CMP_LOAD: continue
+                pick.append(x); load[x["id"]] = load.get(x["id"], 0) + 1
+                if len(pick) >= CMP_MAX: break
+            if len(pick) < 2:  # 近い施設がほかの表で使い切られたときは、出ている数の少ない順に2つまで足す
+                for x in sorted((x for x in cand if x not in pick), key=lambda x: (load.get(x["id"], 0), cand.index(x)))[:2 - len(pick)]:
+                    pick.append(x); load[x["id"]] = load.get(x["id"], 0) + 1
+            out[d["id"]] = [d] + pick
+    return out
+
+
+CMP_ROWS = None
+
+
 def _cmp(e, d):
-    same = G.BY[d["pref"]][:10]
+    global CMP_ROWS
+    if CMP_ROWS is None: CMP_ROWS = _cmp_rows()
+    same = CMP_ROWS.get(d["id"]) or G.BY[d["pref"]][:10]
     if len(same) < 3: return ""
     body = ""
     for x in same:
@@ -98,7 +140,7 @@ RADJ = {"北海道":["東北"],"東北":["関東","中部","北海道"],"関東"
 
 
 # 薄さの境目にあるページはリンク文言の追加で薄い判定と往復するので、固定で外す（s857664 と同じ手）
-MORE_SKIP = {"/dogrun/chiba/d178/"}
+MORE_SKIP = {"/dogrun/chiba/d178/", "/dogrun/kanagawa/d078/", "/dogrun/kanagawa/d015/"}
 
 
 def _more_links():
