@@ -786,6 +786,9 @@ GUIDES.extend(TOPIC_GUIDES11)
 # 第12弾：犬の子宮蓄膿症・胃拡張胃捻転・クッシング症候群・猫のぜんそく・犬の白内障（tools/guides_topics12.py、2026-12-06）。
 from guides_topics12 import TOPIC_GUIDES12
 GUIDES.extend(TOPIC_GUIDES12)
+# 第13弾：犬の甲状腺機能低下症・肛門腺・猫エイズ・犬の乳腺腫瘍・ホットスポット（tools/guides_topics13.py、2026-12-06）。
+from guides_topics13 import TOPIC_GUIDES13
+GUIDES.extend(TOPIC_GUIDES13)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
