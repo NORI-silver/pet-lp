@@ -1,0 +1,543 @@
+<!DOCTYPE html><!--[if lt IE 7]>      <html class="no-js lt-ie10 lt-ie9 lt-ie8 lt-ie7"> <![endif]--><!--[if IE 7]>         <html class="no-js lt-ie10 lt-ie9 lt-ie8"> <![endif]--><!--[if IE 8]>         <html class="no-js lt-ie10 lt-ie9"> <![endif]--><!--[if IE 9]>         <html class="no-js lt-ie10"> <![endif]--><!--[if(gt IE 9)|!(IE)]><!--><html class="no-js" lang="ja"><!--<![endif]--><head>
+<style>
+
+    .default-font-Gothic {
+      font-family: メイリオ, Meiryo, ヒラギノ角ゴ Pro W3, Hiragino Kaku Gothic Pro, Osaka, ＭＳ Ｐゴシック, sans-serif;
+    }
+    .slider-wrapper.default-font-Gothic .nivo-caption {
+      font-family: メイリオ, Meiryo, ヒラギノ角ゴ Pro W3, Hiragino Kaku Gothic Pro, Osaka, ＭＳ Ｐゴシック, sans-serif;
+    }
+  
+
+    .default-font-MingDynastyBody {
+      font-family: ヒラギノ明朝 Pro W6, Hiragino Mincho Pro, HGS明朝E, ＭＳ Ｐ明朝, serif;
+    }
+    .slider-wrapper.default-font-MingDynastyBody .nivo-caption {
+      font-family: ヒラギノ明朝 Pro W6, Hiragino Mincho Pro, HGS明朝E, ＭＳ Ｐ明朝, serif;
+    }
+  
+
+    .default-font-RoundLetters {
+      font-family: Lucida Grande, segoe UI, ヒラギノ丸ゴ ProN W4, Hiragino Maru Gothic Pro, HG丸ゴシックM-PRO, HGMaruGothicMPRO, メイリオ, Meiryo, Verdana, Arial, sans-serif;
+    }
+    .slider-wrapper.default-font-RoundLetters .nivo-caption {
+      font-family: Lucida Grande, segoe UI, ヒラギノ丸ゴ ProN W4, Hiragino Maru Gothic Pro, HG丸ゴシックM-PRO, HGMaruGothicMPRO, メイリオ, Meiryo, Verdana, Arial, sans-serif;
+    }
+  
+
+    .default-font-SemiCursiveScript {
+      font-family: HG行書体, HGP行書体, cursive;
+    }
+    .slider-wrapper.default-font-SemiCursiveScript .nivo-caption {
+      font-family: HG行書体, HGP行書体, cursive;
+    }
+  
+
+    .default-font-SansSerif {
+      font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+    }
+    .slider-wrapper.default-font-SansSerif .nivo-caption {
+      font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+    }
+  
+
+    .default-font-Serif {
+      font-family: Times New Roman, Times, serif;
+    }
+    .slider-wrapper.default-font-Serif .nivo-caption {
+      font-family: Times New Roman, Times, serif;
+    }
+  
+
+    .default-font-Monospace {
+      font-family: Courier, monospace;
+    }
+    .slider-wrapper.default-font-Monospace .nivo-caption {
+      font-family: Courier, monospace;
+    }
+  
+
+    .default-font-Cursive {
+      font-family: Zapf Chancery, cursive;
+    }
+    .slider-wrapper.default-font-Cursive .nivo-caption {
+      font-family: Zapf Chancery, cursive;
+    }
+  
+</style>
+
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      
+
+      <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self' *.web.gogo.jp web.gogo.jp *.imobile.co.jp *.google-analytics.com *.googletagmanager.com *.googleadservices.com *.facebook.com x.com *.best-hp.jp *.google.com *.google.co.jp *.youtube.com *.googleapis.com *.ytimg.com blueimp.github.io connect.facebook.net *.twitter.com platform.twitter.com typesquare.com *.typesquare.com *.s3-ap-northeast-1.amazonaws.com *.s3.ap-northeast-1.amazonaws.com s3.ap-northeast-1.amazonaws.com *.cloudfront.net hp-kouza.com *.hp-kouza.com shopifycdn.com *.shopifycdn.com shopify.com *.shopify.com shopifysvc.com *.shopifysvc.com myshopify.com *.myshopify.com ts3en4x7g9.execute-api.ap-northeast-1.amazonaws.com h6jecf25m4.execute-api.ap-northeast-1.amazonaws.com dc532sz925.execute-api.ap-northeast-1.amazonaws.com etfaojeysi.execute-api.ap-northeast-1.amazonaws.com n0yl5yzp2e.execute-api.ap-northeast-1.amazonaws.com xmeb14x31e.execute-api.ap-northeast-1.amazonaws.com bgdlaoivq5.execute-api.ap-northeast-1.amazonaws.com dev.visualwebsiteoptimizer.com stats.g.doubleclick.net *.clarity.ms *.indeed.com *.amazon.co.jp *.tkc.jp *.smartpage.jp *.coiney.com *.tkc-nf.com *.yahoo.co.jp;
+    script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: *.web.gogo.jp web.gogo.jp *.imobile.co.jp *.googletagmanager.com *.google-analytics.com *.googleadservices.com *.facebook.com *.ytimg.com x.com *.googleapis.com blueimp.github.io cdnjs.cloudflare.com ajaxzip3.github.io yubinbango.github.io typesquare.com *.typesquare.com *.bootstrapcdn.com cdn.jsdelivr.net *.cloudfront.net shopifycdn.com *.shopifycdn.com shopify.com *.shopify.com shopifysvc.com *.shopifysvc.com myshopify.com *.myshopify.com platform.twitter.com connect.facebook.net *.s3.ap-northeast-1.amazonaws.com s3.ap-northeast-1.amazonaws.com *.gstatic.com *.google.com *.youtube.com googleads.g.doubleclick.net *.clarity.ms xs690878.xsrv.jp accaii.com analyzer51.fc2.com api1.ai-honyaku.com app.meo-dash.com assets.pinterest.com b90.yahoo.co.jp b92.yahoo.co.jp c.la1-c2cs-hnd.salesforceliveagent.com cdn.gtranslate.net cdn.weglot.com cocoreview.com code.jquery.com consent.cookiebot.com console.nomoca-ai.com conv.indeed.com cse.google.com d1euehvbqdc1n9.cloudfront.net d1m61nrojuix3e.cloudfront.net delivery.satr.jp faq-bot.ai i.socdm.com i28.dga.jp js.adsrvr.org js.hs-scripts.com js.hscta.net js.ptengine.jp kitchen.juicer.cc lampchat.io log.ma-jin.jp p8-test.imobile.co.jp pagead2.googlesyndication.com panda.kasika.io s.yimg.jp sales-crowd.jp satori.segs.jp sdk.hellouniweb.com search.canon-sas.co.jp tag.brick.tools theta360.com translate.google.com www.canon-sas.co.jp www.googleadservices.com www.googleoptimize.com www.googletagmanager.com www.ie-miru.jp www.ilist.jp www.instagram.com www.tiktok.com ai-chatbot.tayori.com app.chatplus.jp bonobo.tkc.best-hp.jp br-a01.hm-f.jp contents-lb01.hm-f.jp contents.bownow.jp d-tekunosu.tkc.best-hp.jp d.la1-c2cs-hnd.salesforceliveagent.com d.line-cdn.net d.line-scdn.net effort-english.tkc.best-hp.jp embed.typeform.com form-gw.hm-f.jp github.com gogo-jp.translate.goog group-h.worldjumper.com hikari-dc.com i-fieldnet.com js.fout.jp kouboujumoku.tkc.best-hp.jp mattstow.com nippondenkosangyo.wepage.com online-yakuzaishi.tkc.best-hp.jp printbar.konicaminolta.jp rakunan-kyoto.com sakurakoumuten.tkc.best-hp.jp schema.org sdks.shopifycdn.com stackoverflow.com static.hotjar.com tairanaojishoten.tkc.best-hp.jp tg.socdm.com tkc.best-hp.jp tracking.sitest.jp user.bell-face.com webpush.satori.cloud www.chikacli-machida.com www.chikaclimachida.com www.clarity.ms www.cosmo-ladies.com www.google-analytics.com www.hosoya-naika.com www.kobe-kdc.com www.kodomo-ainomori.com www.kounaizakaiinn.com www.kukihara-k.com www.misyuku-cl.com www.nakashima-mri.jp www.nihonshisui.co.jp www.noguchi-kucyo.com www.omono-clinic.jp www.renomos.com www.sakurazaka-clinic.com www.smartpage.jp www.ticthen.com www.yokohama-ibd-yanagawa-bc.jp www.yokoyamahifuka-nagaoka.com www.facebook.com www.google.com www.togasakigyne.com www.youtube.com scripts.clarity.ms fonts.gstatic.com translate.googleapis.com www.gstatic.com www.pearl-shika.jp script.hotjar.com lh3.googleusercontent.com www.yoshida-naika-cl.com d27fysgg6wpl43.cloudfront.net consentcdn.cookiebot.com lixil-reformshop.jp www.advance-sekita.com www.lixil-reformshop.jp al-s.dc-tag.jp cdn.audiencedata.net cdn.cookie.sync.usonar.jp cdn.kitchen.juicer.cc dmp.im-apps.net panel.interactive-circle.jp pixel.tapad.com s.dc-tag.jp sync.im-apps.net sync.logly.co.jp uh.nakanohito.jp www.rikken-housing.com xs708227.xsrv.jp www.mino-peace.com appimg.chatplus.jp www.e-ootaki.co.jp www.dit-ms.co.jp syndication.twitter.com www.stjnet.com cdn.millvi.com dc.miovp.com video.cpcdn.com www.saneikousan.com hm.mieru-ca.com www.best-hp.jp pr-lp.net www.q2-prod-test06.imobile.co.jp keijiban.wepage.com www.nds-rexa.com rekisika003.wepage.com img.ak.impact-ad.jp penta.a.one.impact-ad.jp www.replus-gaiheki.com aud.adjust-net.jp d.turn.com dpm.demdex.net match.adsrvr.org s.side3.zucks.net trc.taboola.com ttr.adjust-net.jp pigeon.kasika.io piwik.kasika.io www.ehouse-ltd.co.jp cdn.ie-miru.jp maps.googleapis.com social-plugins.line.me www.line-website.com www.marukoh.com www.alumitech.co.jp insight.adsrvr.org www.wakoseiki.biz sf16-website-login.neutral.ttwstatic.com www.imobile.co.jp www.sou-ken.net www.kumaken.com bid.g.doubleclick.net napoli2.typeform.com s.yjtag.jp js-na2.hs-analytics.net js-na2.hs-banner.com js-na2.hscollectedforms.net no-cache.hubspot.com www.mtnc.jp cs.gssprt.jp pi.pardot.com www.atoms.co.jp www.teamviewer.com image.chatplus.jp www.konanbousai.com www.akitamen.com www.ask-2014.com www.belega-kyoto.com www.belega-tokyo.com www.bene-fit-fitting.co.jp www.chitafuto.co.jp www.chizue.com www.chouseikai.jp www.confectionery.jp www.denke.co.jp www.fg-kikai.co.jp www.foxg1.jp www.fujigiken.net www.fujine.com www.gaia-gyosei.com www.helixextension.co.jp www.higashi-saiwai-cl.jp www.ipona.biz www.japan-selfcare-i.jp www.kabuki-syndrome.jp www.kiryu319.co.jp www.kofusencha.com www.konbi-chatnoir.com www.marikoji.co.jp www.mdraft.co.jp www.mitsuba-choukokujo.com www.naritaap.com www.n-vec.co.jp www.ohashi-chem.com www.osakariki.co.jp www.osyltd.co.jp www.ponpokonetwork.or.jp www.rokujiya.co.jp www.ryuyukan.net www.sgp.or.jp www.shirohebijinja.com www.smp-t.com www.surimi-marutaka.co.jp www.taisei-ele.co.jp www.tenyoscissors.com www.volclay.jp www.yabuizu1934.jp;
+    style-src 'self' 'unsafe-inline' *.web.gogo.jp web.gogo.jp *.imobile.co.jp *.google.com *.googletagmanager.com *.google-analytics.com *.googleadservices.com *.facebook.com *.ytimg.com x.com *.bootstrapcdn.com *.googleapis.com *.gstatic.com platform.twitter.com connect.facebook.net shopifycdn.com *.shopifycdn.com shopify.com *.shopify.com shopifysvc.com *.shopifysvc.com myshopify.com *.myshopify.com *.s3.ap-northeast-1.amazonaws.com s3.ap-northeast-1.amazonaws.com cdn.jsdelivr.net cdnjs.cloudflare.com fonts.googleapis.com use.fontawesome.com assets.peraichi.com cdn.peraichi.com denkapolymer-recruit.co.jp mock-imobile.s3.amazonaws.com s3-ap-northeast-1.amazonaws.com www.d3sys.jp www.facebook.com www.google-analytics.com www.google.com www.googletagmanager.com www.togasakigyne.com www.youtube.com scripts.clarity.ms www.clarity.ms www.noguchi-kucyo.com s.yimg.jp fonts.gstatic.com translate.google.com translate.googleapis.com www.gstatic.com www.pearl-shika.jp cdn.weglot.com script.hotjar.com static.hotjar.com tag.brick.tools app.meo-dash.com lh3.googleusercontent.com www.yoshida-naika-cl.com d27fysgg6wpl43.cloudfront.net www.kobe-kdc.com sdk.hellouniweb.com consent.cookiebot.com consentcdn.cookiebot.com lixil-reformshop.jp www.advance-sekita.com www.lixil-reformshop.jp al-s.dc-tag.jp b92.yahoo.co.jp cdn.audiencedata.net cdn.cookie.sync.usonar.jp cdn.kitchen.juicer.cc dmp.im-apps.net googleads.g.doubleclick.net kitchen.juicer.cc lampchat.io panel.interactive-circle.jp pixel.tapad.com s.dc-tag.jp sync.im-apps.net sync.logly.co.jp tg.socdm.com uh.nakanohito.jp www.googleadservices.com www.rikken-housing.com xs708227.xsrv.jp www.kukihara-k.com www.canon-sas.co.jp d.line-scdn.net www.mino-peace.com app.chatplus.jp appimg.chatplus.jp cdn.gtranslate.net www.e-ootaki.co.jp cse.google.com www.dit-ms.co.jp contents.bownow.jp syndication.twitter.com www.stjnet.com www.hosoya-naika.com sdks.shopifycdn.com cocoreview.com console.nomoca-ai.com js.hscta.net api1.ai-honyaku.com assets.pinterest.com www.instagram.com www.nakashima-mri.jp cdn.millvi.com d1euehvbqdc1n9.cloudfront.net dc.miovp.com js.ptengine.jp tracking.sitest.jp video.cpcdn.com www.renomos.com faq-bot.ai ai-chatbot.tayori.com www.saneikousan.com hm.mieru-ca.com www.best-hp.jp www.googleoptimize.com www.omono-clinic.jp www.kodomo-ainomori.com www.yokoyamahifuka-nagaoka.com pr-lp.net www.misyuku-cl.com code.jquery.com www.q2-prod-test06.imobile.co.jp printbar.konicaminolta.jp sakurakoumuten.tkc.best-hp.jp www.kounaizakaiinn.com www.chikacli-machida.com d-tekunosu.tkc.best-hp.jp tairanaojishoten.tkc.best-hp.jp bonobo.tkc.best-hp.jp www.ticthen.com d1m61nrojuix3e.cloudfront.net online-yakuzaishi.tkc.best-hp.jp kouboujumoku.tkc.best-hp.jp effort-english.tkc.best-hp.jp accaii.com keijiban.wepage.com www.yokohama-ibd-yanagawa-bc.jp www.nds-rexa.com pagead2.googlesyndication.com rekisika003.wepage.com www.cosmo-ladies.com img.ak.impact-ad.jp js.fout.jp penta.a.one.impact-ad.jp www.replus-gaiheki.com aud.adjust-net.jp d.turn.com dpm.demdex.net match.adsrvr.org s.side3.zucks.net trc.taboola.com ttr.adjust-net.jp panda.kasika.io pigeon.kasika.io piwik.kasika.io www.ehouse-ltd.co.jp search.canon-sas.co.jp cdn.ie-miru.jp maps.googleapis.com social-plugins.line.me www.ie-miru.jp www.line-website.com conv.indeed.com www.marukoh.com delivery.satr.jp satori.segs.jp analyzer51.fc2.com www.alumitech.co.jp insight.adsrvr.org js.adsrvr.org www.wakoseiki.biz sf16-website-login.neutral.ttwstatic.com www.tiktok.com www.imobile.co.jp www.sou-ken.net sales-crowd.jp www.kumaken.com ajaxzip3.github.io bid.g.doubleclick.net embed.typeform.com napoli2.typeform.com s.yjtag.jp js-na2.hs-analytics.net js-na2.hs-banner.com js-na2.hscollectedforms.net js.hs-scripts.com no-cache.hubspot.com theta360.com c.la1-c2cs-hnd.salesforceliveagent.com d.la1-c2cs-hnd.salesforceliveagent.com www.ilist.jp www.mtnc.jp cs.gssprt.jp log.ma-jin.jp www.nihonshisui.co.jp pi.pardot.com www.atoms.co.jp www.teamviewer.com image.chatplus.jp www.konanbousai.com www.akitamen.com www.ask-2014.com www.belega-kyoto.com www.belega-tokyo.com www.bene-fit-fitting.co.jp www.chitafuto.co.jp www.chizue.com www.chouseikai.jp www.confectionery.jp www.denke.co.jp www.fg-kikai.co.jp www.foxg1.jp www.fujigiken.net www.fujine.com www.gaia-gyosei.com www.helixextension.co.jp www.higashi-saiwai-cl.jp www.ipona.biz www.japan-selfcare-i.jp www.kabuki-syndrome.jp www.kiryu319.co.jp www.kofusencha.com www.konbi-chatnoir.com www.marikoji.co.jp www.mdraft.co.jp www.mitsuba-choukokujo.com www.naritaap.com www.n-vec.co.jp www.ohashi-chem.com www.osakariki.co.jp www.osyltd.co.jp www.ponpokonetwork.or.jp www.rokujiya.co.jp www.ryuyukan.net www.sgp.or.jp www.shirohebijinja.com www.smp-t.com www.surimi-marutaka.co.jp www.taisei-ele.co.jp www.tenyoscissors.com www.volclay.jp www.yabuizu1934.jp;
+    img-src 'self' data: *.web.gogo.jp web.gogo.jp *.imobile.co.jp *.google.com *.google.co.jp *.googletagmanager.com *.google-analytics.com *.googleadservices.com *.facebook.com *.ytimg.com x.com platform.twitter.com connect.facebook.net *.gstatic.com *.twitter.com hp-kouza.com *.hp-kouza.com *.cloudfront.net shopifycdn.com *.shopifycdn.com shopify.com *.shopify.com shopifysvc.com *.shopifysvc.com myshopify.com *.myshopify.com *.s3.ap-northeast-1.amazonaws.com s3.ap-northeast-1.amazonaws.com googleads.g.doubleclick.net *.clarity.ms dev.visualwebsiteoptimizer.com c.bing.com accaii.com adnexus.jp analyzer51.fc2.com b91.yahoo.co.jp b97.yahoo.co.jp calendar.google.com conv.indeed.com en-gage.net img.icons8.com no-cache.hubspot.com scdn.line-apps.com storage.googleapis.com tr.line.me www.facebook.com www.googleadservices.com ac3.i2i.jp ad.duga.jp ad.jp.ap.valuecommerce.com ad.qzin.jp admall.jp affiliate.entireweb.com affiliate.hash-e.jp affpartner.com akacyankodomo.com api.qrserver.com appexchange.salesforce.com audiostock.jp banner.csasp.jp banner.cybershop-affiliate.jp banner.levwell.jp banner.themediaplanets.com bizitai.jp blogger.googleusercontent.com byoinnavi.jp carcare291.wepage.com cdn-icons-png.flaticon.com cdn.airrsv.net cdn.discordapp.com cdn.jsdelivr.net cdn.peraichi.com cdn.poney.jp cdn.snsimg.carview.co.jp clinic.jiko24.jp clinics-cloud.com coiney.com d1euehvbqdc1n9.cloudfront.net d3d490cizl1cnr.cloudfront.net dc.miovp.com dfilm.jp dietnavi.com ecnavi.jp ethos-tv.jp ex-pa.jp files.coiney.com.s3.amazonaws.com gigaplus.makeshop.jp good-luck11.info h-navi.jp hbb.afl.rakuten.co.jp hitwebcounter.com homepagenopro.com i0.wp.com images-ext-1.discordapp.net images.unsplash.com img-public.healmate.jp img.digiket.net img.fruitmail.net img.furusato-tax.jp img.gendama.jp img.hapitas.jp img.happymail.co.jp img.minnanokaigo.com img.moppy.jp img.shinobi.jp img.shop-pro.jp img.youtube.com imgdisp.infocart.jp infoq.jp ir-jp.amazon-adsystem.com jima.or.jp job.mynavi.jp job.rikunabi.com ka2.org konicaminolta.jp lab.k2-interactive.co.jp lifemedia.jp lixil-reformshop.jp m-affiliate.casino-wonder.com m.media-amazon.com makeshop-multi-images.akamaized.net mente.jma.or.jp mintj.com mizutanihifukanaika.com monitor.macromill.com mttag.com my.prima-tool.com myasp-ao.com na01.safelinks.protection.outlook.com ofpnmcalabcbjgholdjcjblkibolbppb p2.tkcnf-stg.imobile.co.jp pcmax.jp pharms-cloud.com pixel-vault.com pixelarchivenow.com placehold.jp pointdream.jp pointier.net pr-lp.net qr-official.line.me raku2page.ditproducts.com reform-contact.com regimag.jp reserva.be rsvirus.jp s3-ap-northeast-1.amazonaws.com saiyo.kyujinbox.com seikei-online.jp shishubyo-navi.jp smileworks.xsrv.jp static-v2.estama.jp static.job-medley.com storage.talent-clip.jp sugu-kinen.jp superaf.jp support.universalview.jp t.afi-b.com t23m-navi.jp tabiiro.jp taijouhoushin-yobou.jp taxac.info tenshoku.mynavi.jp thumbnail.image.rakuten.co.jp tinyurl.com tkc-nf.com track.affiliate-b.com tracker-pm2.casino-wonder.com twemoji.maxcdn.com upload.wikimedia.org utonaseitaisalon.fem.jp via.placeholder.com waki-ase.jp wakiase-navi.jp www.affiliate-b.com www.afi-b.com www.alg-immunotherapy.jp www.anicom-sompo.co.jp www.athome.co.jp www.business1.jp www.chobirich.com www.city.kani.lg.jp www.city.nagasaki.lg.jp www.coolverre.com www.cranehill.net www.d3sys.jp www.designshikaku.net www.dlsite.com www.esthe-ranking.jp www.f-counter.net www.fruitmail.net www.fujisan.co.jp www.furusato-tax.jp www.gmo-ps.com www.guppy.jp www.hatomarksite.com www.hisamitsu.co.jp www.house-gmen.com www.hsk-archi.co.jp www.ii-ie2.net www.infocart.jp www.infotop.jp www.interconnect.co.jp www.ipet-ins.com www.jma.or.jp www.know-vpd.jp www.kuroda-dmcl.com www.lancers.jp www.lixil-reform.net www.lixil-reformshop.jp www.lixil-th.co.jp www.lixil.co.jp www.mag2.com www.meti.go.jp www.mina-family.jp www.netmile.co.jp www.nihonhiryo.com www.nipponplan.com www.nishidakodomo.com www.nitto-home.com www.noguchi-kucyo.com www.npa.go.jp www.onakanohanashi.com www.orangeribbon.jp www.palpis.net www.paypalobjects.com www.pococa.com www.pref.shizuoka.jp www.ribilo.com www.s-search.com www.sandbox.paypal.com www.sangetsu.co.jp www.satofull.jp www.sezaki.jp www.shinsaku-metal.com www.smts.jp www.st-grp.co.jp www.star7.jp www.suganami-inc.co.jp www.suruga-ya.jp www.teamviewer.com www.tirakita.com www.torezista.com www.toto.co.jp www.yamatofinancial.jp www.ykkap.co.jp www10.a8.net www11.a8.net www12.a8.net www13.a8.net www14.a8.net www15.a8.net www16.a8.net www17.a8.net www18.a8.net www19.a8.net www20.a8.net www21.a8.net www22.a8.net www23.a8.net www24.a8.net www25.a8.net www26.a8.net www27.a8.net www28.a8.net www29.a8.net xa.shinobi.jp www.google-analytics.com www.google.com www.googletagmanager.com www.togasakigyne.com www.youtube.com scripts.clarity.ms www.clarity.ms s.yimg.jp fonts.gstatic.com translate.google.com translate.googleapis.com www.gstatic.com www.pearl-shika.jp cdn.weglot.com script.hotjar.com static.hotjar.com tag.brick.tools app.meo-dash.com lh3.googleusercontent.com www.yoshida-naika-cl.com cdnjs.cloudflare.com d27fysgg6wpl43.cloudfront.net www.kobe-kdc.com sdk.hellouniweb.com consent.cookiebot.com consentcdn.cookiebot.com www.advance-sekita.com al-s.dc-tag.jp b92.yahoo.co.jp cdn.audiencedata.net cdn.cookie.sync.usonar.jp cdn.kitchen.juicer.cc dmp.im-apps.net kitchen.juicer.cc lampchat.io panel.interactive-circle.jp pixel.tapad.com s.dc-tag.jp sync.im-apps.net sync.logly.co.jp tg.socdm.com uh.nakanohito.jp www.rikken-housing.com xs708227.xsrv.jp www.kukihara-k.com www.canon-sas.co.jp d.line-scdn.net www.mino-peace.com app.chatplus.jp appimg.chatplus.jp cdn.gtranslate.net www.e-ootaki.co.jp cse.google.com www.dit-ms.co.jp contents.bownow.jp syndication.twitter.com www.stjnet.com www.hosoya-naika.com sdks.shopifycdn.com cocoreview.com console.nomoca-ai.com js.hscta.net api1.ai-honyaku.com assets.pinterest.com www.instagram.com www.nakashima-mri.jp cdn.millvi.com js.ptengine.jp tracking.sitest.jp video.cpcdn.com www.renomos.com faq-bot.ai ai-chatbot.tayori.com www.saneikousan.com hm.mieru-ca.com www.best-hp.jp www.googleoptimize.com www.omono-clinic.jp www.kodomo-ainomori.com www.yokoyamahifuka-nagaoka.com www.misyuku-cl.com code.jquery.com www.q2-prod-test06.imobile.co.jp printbar.konicaminolta.jp sakurakoumuten.tkc.best-hp.jp www.kounaizakaiinn.com www.chikacli-machida.com d-tekunosu.tkc.best-hp.jp tairanaojishoten.tkc.best-hp.jp bonobo.tkc.best-hp.jp www.ticthen.com d1m61nrojuix3e.cloudfront.net online-yakuzaishi.tkc.best-hp.jp kouboujumoku.tkc.best-hp.jp effort-english.tkc.best-hp.jp keijiban.wepage.com www.yokohama-ibd-yanagawa-bc.jp www.nds-rexa.com pagead2.googlesyndication.com rekisika003.wepage.com www.cosmo-ladies.com img.ak.impact-ad.jp js.fout.jp penta.a.one.impact-ad.jp www.replus-gaiheki.com aud.adjust-net.jp d.turn.com dpm.demdex.net match.adsrvr.org s.side3.zucks.net trc.taboola.com ttr.adjust-net.jp panda.kasika.io pigeon.kasika.io piwik.kasika.io www.ehouse-ltd.co.jp search.canon-sas.co.jp cdn.ie-miru.jp maps.googleapis.com social-plugins.line.me www.ie-miru.jp www.line-website.com www.marukoh.com delivery.satr.jp satori.segs.jp www.alumitech.co.jp insight.adsrvr.org js.adsrvr.org www.wakoseiki.biz sf16-website-login.neutral.ttwstatic.com www.tiktok.com www.imobile.co.jp www.sou-ken.net sales-crowd.jp www.kumaken.com ajaxzip3.github.io bid.g.doubleclick.net embed.typeform.com napoli2.typeform.com s.yjtag.jp js-na2.hs-analytics.net js-na2.hs-banner.com js-na2.hscollectedforms.net js.hs-scripts.com theta360.com c.la1-c2cs-hnd.salesforceliveagent.com d.la1-c2cs-hnd.salesforceliveagent.com www.ilist.jp www.mtnc.jp cs.gssprt.jp log.ma-jin.jp www.nihonshisui.co.jp pi.pardot.com www.atoms.co.jp image.chatplus.jp www.konanbousai.com www.akitamen.com www.ask-2014.com www.belega-kyoto.com www.belega-tokyo.com www.bene-fit-fitting.co.jp www.chitafuto.co.jp www.chizue.com www.chouseikai.jp www.confectionery.jp www.denke.co.jp www.fg-kikai.co.jp www.foxg1.jp www.fujigiken.net www.fujine.com www.gaia-gyosei.com www.helixextension.co.jp www.higashi-saiwai-cl.jp www.ipona.biz www.japan-selfcare-i.jp www.kabuki-syndrome.jp www.kiryu319.co.jp www.kofusencha.com www.konbi-chatnoir.com www.marikoji.co.jp www.mdraft.co.jp www.mitsuba-choukokujo.com www.naritaap.com www.n-vec.co.jp www.ohashi-chem.com www.osakariki.co.jp www.osyltd.co.jp www.ponpokonetwork.or.jp www.rokujiya.co.jp www.ryuyukan.net www.sgp.or.jp www.shirohebijinja.com www.smp-t.com www.surimi-marutaka.co.jp www.taisei-ele.co.jp www.tenyoscissors.com www.volclay.jp www.yabuizu1934.jp;
+    font-src 'self' data: typesquare.com *.typesquare.com *.cloudfront.net *.bootstrapcdn.com *.googleapis.com *.gstatic.com connect.facebook.net platform.twitter.com web.gogo.jp www.facebook.com www.google-analytics.com www.google.com www.googletagmanager.com www.togasakigyne.com www.youtube.com scripts.clarity.ms www.clarity.ms www.noguchi-kucyo.com s.yimg.jp fonts.gstatic.com translate.google.com translate.googleapis.com www.gstatic.com www.pearl-shika.jp cdn.weglot.com script.hotjar.com static.hotjar.com tag.brick.tools app.meo-dash.com lh3.googleusercontent.com www.yoshida-naika-cl.com cdnjs.cloudflare.com d27fysgg6wpl43.cloudfront.net www.kobe-kdc.com sdk.hellouniweb.com consent.cookiebot.com consentcdn.cookiebot.com lixil-reformshop.jp www.advance-sekita.com www.lixil-reformshop.jp al-s.dc-tag.jp b92.yahoo.co.jp cdn.audiencedata.net cdn.cookie.sync.usonar.jp cdn.kitchen.juicer.cc dmp.im-apps.net googleads.g.doubleclick.net kitchen.juicer.cc lampchat.io panel.interactive-circle.jp pixel.tapad.com s.dc-tag.jp sync.im-apps.net sync.logly.co.jp tg.socdm.com uh.nakanohito.jp www.googleadservices.com www.rikken-housing.com xs708227.xsrv.jp www.kukihara-k.com www.canon-sas.co.jp d.line-scdn.net www.mino-peace.com app.chatplus.jp appimg.chatplus.jp cdn.gtranslate.net www.e-ootaki.co.jp cse.google.com www.dit-ms.co.jp contents.bownow.jp syndication.twitter.com www.stjnet.com www.hosoya-naika.com sdks.shopifycdn.com cocoreview.com console.nomoca-ai.com js.hscta.net api1.ai-honyaku.com assets.pinterest.com www.instagram.com www.nakashima-mri.jp cdn.millvi.com d1euehvbqdc1n9.cloudfront.net dc.miovp.com js.ptengine.jp tracking.sitest.jp video.cpcdn.com www.renomos.com cdn.jsdelivr.net faq-bot.ai ai-chatbot.tayori.com www.saneikousan.com hm.mieru-ca.com www.best-hp.jp www.googleoptimize.com www.omono-clinic.jp www.kodomo-ainomori.com www.yokoyamahifuka-nagaoka.com pr-lp.net www.misyuku-cl.com code.jquery.com www.q2-prod-test06.imobile.co.jp printbar.konicaminolta.jp sakurakoumuten.tkc.best-hp.jp www.kounaizakaiinn.com www.chikacli-machida.com d-tekunosu.tkc.best-hp.jp tairanaojishoten.tkc.best-hp.jp bonobo.tkc.best-hp.jp www.ticthen.com d1m61nrojuix3e.cloudfront.net online-yakuzaishi.tkc.best-hp.jp kouboujumoku.tkc.best-hp.jp effort-english.tkc.best-hp.jp accaii.com keijiban.wepage.com www.yokohama-ibd-yanagawa-bc.jp www.nds-rexa.com pagead2.googlesyndication.com rekisika003.wepage.com www.cosmo-ladies.com img.ak.impact-ad.jp js.fout.jp penta.a.one.impact-ad.jp www.replus-gaiheki.com aud.adjust-net.jp d.turn.com dpm.demdex.net match.adsrvr.org s.side3.zucks.net trc.taboola.com ttr.adjust-net.jp panda.kasika.io pigeon.kasika.io piwik.kasika.io www.ehouse-ltd.co.jp search.canon-sas.co.jp cdn.ie-miru.jp maps.googleapis.com social-plugins.line.me www.ie-miru.jp www.line-website.com conv.indeed.com www.marukoh.com delivery.satr.jp satori.segs.jp analyzer51.fc2.com www.alumitech.co.jp insight.adsrvr.org js.adsrvr.org www.wakoseiki.biz sf16-website-login.neutral.ttwstatic.com www.tiktok.com www.imobile.co.jp www.sou-ken.net sales-crowd.jp www.kumaken.com ajaxzip3.github.io bid.g.doubleclick.net embed.typeform.com napoli2.typeform.com s.yjtag.jp js-na2.hs-analytics.net js-na2.hs-banner.com js-na2.hscollectedforms.net js.hs-scripts.com no-cache.hubspot.com theta360.com c.la1-c2cs-hnd.salesforceliveagent.com d.la1-c2cs-hnd.salesforceliveagent.com www.ilist.jp www.mtnc.jp cs.gssprt.jp log.ma-jin.jp www.nihonshisui.co.jp pi.pardot.com www.atoms.co.jp www.teamviewer.com image.chatplus.jp www.konanbousai.com www.akitamen.com www.ask-2014.com www.belega-kyoto.com www.belega-tokyo.com www.bene-fit-fitting.co.jp www.chitafuto.co.jp www.chizue.com www.chouseikai.jp www.confectionery.jp www.denke.co.jp www.fg-kikai.co.jp www.foxg1.jp www.fujigiken.net www.fujine.com www.gaia-gyosei.com www.helixextension.co.jp www.higashi-saiwai-cl.jp www.ipona.biz www.japan-selfcare-i.jp www.kabuki-syndrome.jp www.kiryu319.co.jp www.kofusencha.com www.konbi-chatnoir.com www.marikoji.co.jp www.mdraft.co.jp www.mitsuba-choukokujo.com www.naritaap.com www.n-vec.co.jp www.ohashi-chem.com www.osakariki.co.jp www.osyltd.co.jp www.ponpokonetwork.or.jp www.rokujiya.co.jp www.ryuyukan.net www.sgp.or.jp www.shirohebijinja.com www.smp-t.com www.surimi-marutaka.co.jp www.taisei-ele.co.jp www.tenyoscissors.com www.volclay.jp www.yabuizu1934.jp;
+    media-src 'self' *.web.gogo.jp web.gogo.jp *.imobile.co.jp *.cloudfront.net shopifycdn.com *.shopifycdn.com shopify.com *.shopify.com shopifysvc.com *.shopifysvc.com myshopify.com *.myshopify.com *.s3.ap-northeast-1.amazonaws.com s3.ap-northeast-1.amazonaws.com *.google.com *.googletagmanager.com *.google-analytics.com *.googleadservices.com *.facebook.com *.ytimg.com x.com d27fysgg6wpl43.cloudfront.net dl.dropbox.com dl.dropboxusercontent.com drive.google.com f.easyuploader.app forest-inlet.github.io form.business1.jp orthokeratology.jp p8-test.imobile.co.jp video.cpcdn.com connect.facebook.net platform.twitter.com www.facebook.com www.google-analytics.com www.google.com www.googletagmanager.com www.togasakigyne.com www.youtube.com scripts.clarity.ms www.clarity.ms www.noguchi-kucyo.com s.yimg.jp fonts.gstatic.com translate.google.com translate.googleapis.com www.gstatic.com www.pearl-shika.jp cdn.weglot.com script.hotjar.com static.hotjar.com tag.brick.tools app.meo-dash.com lh3.googleusercontent.com www.yoshida-naika-cl.com cdnjs.cloudflare.com www.kobe-kdc.com sdk.hellouniweb.com consent.cookiebot.com consentcdn.cookiebot.com lixil-reformshop.jp www.advance-sekita.com www.lixil-reformshop.jp al-s.dc-tag.jp b92.yahoo.co.jp cdn.audiencedata.net cdn.cookie.sync.usonar.jp cdn.kitchen.juicer.cc dmp.im-apps.net googleads.g.doubleclick.net kitchen.juicer.cc lampchat.io panel.interactive-circle.jp pixel.tapad.com s.dc-tag.jp sync.im-apps.net sync.logly.co.jp tg.socdm.com uh.nakanohito.jp www.googleadservices.com www.rikken-housing.com xs708227.xsrv.jp www.kukihara-k.com www.canon-sas.co.jp d.line-scdn.net www.mino-peace.com app.chatplus.jp appimg.chatplus.jp cdn.gtranslate.net www.e-ootaki.co.jp cse.google.com www.dit-ms.co.jp contents.bownow.jp syndication.twitter.com www.stjnet.com www.hosoya-naika.com sdks.shopifycdn.com cocoreview.com console.nomoca-ai.com js.hscta.net api1.ai-honyaku.com assets.pinterest.com www.instagram.com www.nakashima-mri.jp cdn.millvi.com d1euehvbqdc1n9.cloudfront.net dc.miovp.com js.ptengine.jp tracking.sitest.jp www.renomos.com cdn.jsdelivr.net faq-bot.ai ai-chatbot.tayori.com www.saneikousan.com hm.mieru-ca.com www.best-hp.jp www.googleoptimize.com www.omono-clinic.jp www.kodomo-ainomori.com www.yokoyamahifuka-nagaoka.com pr-lp.net www.misyuku-cl.com code.jquery.com www.q2-prod-test06.imobile.co.jp printbar.konicaminolta.jp sakurakoumuten.tkc.best-hp.jp www.kounaizakaiinn.com www.chikacli-machida.com d-tekunosu.tkc.best-hp.jp tairanaojishoten.tkc.best-hp.jp bonobo.tkc.best-hp.jp www.ticthen.com d1m61nrojuix3e.cloudfront.net online-yakuzaishi.tkc.best-hp.jp kouboujumoku.tkc.best-hp.jp effort-english.tkc.best-hp.jp accaii.com keijiban.wepage.com www.yokohama-ibd-yanagawa-bc.jp www.nds-rexa.com pagead2.googlesyndication.com rekisika003.wepage.com www.cosmo-ladies.com img.ak.impact-ad.jp js.fout.jp penta.a.one.impact-ad.jp www.replus-gaiheki.com aud.adjust-net.jp d.turn.com dpm.demdex.net match.adsrvr.org s.side3.zucks.net trc.taboola.com ttr.adjust-net.jp panda.kasika.io pigeon.kasika.io piwik.kasika.io www.ehouse-ltd.co.jp search.canon-sas.co.jp cdn.ie-miru.jp maps.googleapis.com social-plugins.line.me www.ie-miru.jp www.line-website.com conv.indeed.com www.marukoh.com delivery.satr.jp satori.segs.jp analyzer51.fc2.com www.alumitech.co.jp insight.adsrvr.org js.adsrvr.org www.wakoseiki.biz sf16-website-login.neutral.ttwstatic.com www.tiktok.com www.imobile.co.jp www.sou-ken.net sales-crowd.jp www.kumaken.com ajaxzip3.github.io bid.g.doubleclick.net embed.typeform.com napoli2.typeform.com s.yjtag.jp js-na2.hs-analytics.net js-na2.hs-banner.com js-na2.hscollectedforms.net js.hs-scripts.com no-cache.hubspot.com theta360.com c.la1-c2cs-hnd.salesforceliveagent.com d.la1-c2cs-hnd.salesforceliveagent.com www.ilist.jp www.mtnc.jp cs.gssprt.jp log.ma-jin.jp www.nihonshisui.co.jp pi.pardot.com www.atoms.co.jp www.teamviewer.com image.chatplus.jp www.konanbousai.com www.akitamen.com www.ask-2014.com www.belega-kyoto.com www.belega-tokyo.com www.bene-fit-fitting.co.jp www.chitafuto.co.jp www.chizue.com www.chouseikai.jp www.confectionery.jp www.denke.co.jp www.fg-kikai.co.jp www.foxg1.jp www.fujigiken.net www.fujine.com www.gaia-gyosei.com www.helixextension.co.jp www.higashi-saiwai-cl.jp www.ipona.biz www.japan-selfcare-i.jp www.kabuki-syndrome.jp www.kiryu319.co.jp www.kofusencha.com www.konbi-chatnoir.com www.marikoji.co.jp www.mdraft.co.jp www.mitsuba-choukokujo.com www.naritaap.com www.n-vec.co.jp www.ohashi-chem.com www.osakariki.co.jp www.osyltd.co.jp www.ponpokonetwork.or.jp www.rokujiya.co.jp www.ryuyukan.net www.sgp.or.jp www.shirohebijinja.com www.smp-t.com www.surimi-marutaka.co.jp www.taisei-ele.co.jp www.tenyoscissors.com www.volclay.jp www.yabuizu1934.jp;
+    connect-src 'self' *.web.gogo.jp web.gogo.jp *.imobile.co.jp *.google-analytics.com *.googletagmanager.com *.googleadservices.com *.facebook.com x.com *.best-hp.jp *.google.com *.google.co.jp *.youtube.com *.googleapis.com *.ytimg.com blueimp.github.io connect.facebook.net *.twitter.com platform.twitter.com typesquare.com *.typesquare.com *.s3-ap-northeast-1.amazonaws.com *.s3.ap-northeast-1.amazonaws.com s3.ap-northeast-1.amazonaws.com *.cloudfront.net hp-kouza.com *.hp-kouza.com shopifycdn.com *.shopifycdn.com shopify.com *.shopify.com shopifysvc.com *.shopifysvc.com myshopify.com *.myshopify.com ts3en4x7g9.execute-api.ap-northeast-1.amazonaws.com h6jecf25m4.execute-api.ap-northeast-1.amazonaws.com dc532sz925.execute-api.ap-northeast-1.amazonaws.com etfaojeysi.execute-api.ap-northeast-1.amazonaws.com n0yl5yzp2e.execute-api.ap-northeast-1.amazonaws.com xmeb14x31e.execute-api.ap-northeast-1.amazonaws.com bgdlaoivq5.execute-api.ap-northeast-1.amazonaws.com dev.visualwebsiteoptimizer.com stats.g.doubleclick.net *.clarity.ms *.indeed.com *.amazon.co.jp *.tkc.jp *.smartpage.jp *.coiney.com *.tkc-nf.com *.yahoo.co.jp *.bootstrapcdn.com *.gstatic.com xs690878.xsrv.jp cdn.jsdelivr.net cdnjs.cloudflare.com fonts.googleapis.com use.fontawesome.com assets.peraichi.com cdn.peraichi.com denkapolymer-recruit.co.jp mock-imobile.s3.amazonaws.com s3-ap-northeast-1.amazonaws.com www.d3sys.jp yubinbango.github.io www.facebook.com www.google-analytics.com www.google.com www.googletagmanager.com www.togasakigyne.com www.youtube.com scripts.clarity.ms www.clarity.ms www.noguchi-kucyo.com s.yimg.jp fonts.gstatic.com translate.google.com translate.googleapis.com www.gstatic.com www.pearl-shika.jp cdn.weglot.com script.hotjar.com static.hotjar.com tag.brick.tools app.meo-dash.com lh3.googleusercontent.com www.yoshida-naika-cl.com d27fysgg6wpl43.cloudfront.net www.kobe-kdc.com sdk.hellouniweb.com consent.cookiebot.com consentcdn.cookiebot.com lixil-reformshop.jp www.advance-sekita.com www.lixil-reformshop.jp al-s.dc-tag.jp b92.yahoo.co.jp cdn.audiencedata.net cdn.cookie.sync.usonar.jp cdn.kitchen.juicer.cc dmp.im-apps.net googleads.g.doubleclick.net kitchen.juicer.cc lampchat.io panel.interactive-circle.jp pixel.tapad.com s.dc-tag.jp sync.im-apps.net sync.logly.co.jp tg.socdm.com uh.nakanohito.jp www.googleadservices.com www.rikken-housing.com xs708227.xsrv.jp www.kukihara-k.com www.canon-sas.co.jp d.line-scdn.net www.mino-peace.com app.chatplus.jp appimg.chatplus.jp cdn.gtranslate.net www.e-ootaki.co.jp cse.google.com www.dit-ms.co.jp contents.bownow.jp syndication.twitter.com www.stjnet.com www.hosoya-naika.com sdks.shopifycdn.com cocoreview.com console.nomoca-ai.com js.hscta.net api1.ai-honyaku.com assets.pinterest.com www.instagram.com www.nakashima-mri.jp cdn.millvi.com d1euehvbqdc1n9.cloudfront.net dc.miovp.com js.ptengine.jp tracking.sitest.jp video.cpcdn.com www.renomos.com faq-bot.ai ai-chatbot.tayori.com www.saneikousan.com hm.mieru-ca.com www.best-hp.jp www.googleoptimize.com www.omono-clinic.jp www.kodomo-ainomori.com www.yokoyamahifuka-nagaoka.com pr-lp.net www.misyuku-cl.com code.jquery.com www.q2-prod-test06.imobile.co.jp printbar.konicaminolta.jp sakurakoumuten.tkc.best-hp.jp www.kounaizakaiinn.com www.chikacli-machida.com d-tekunosu.tkc.best-hp.jp tairanaojishoten.tkc.best-hp.jp bonobo.tkc.best-hp.jp www.ticthen.com d1m61nrojuix3e.cloudfront.net online-yakuzaishi.tkc.best-hp.jp kouboujumoku.tkc.best-hp.jp effort-english.tkc.best-hp.jp accaii.com keijiban.wepage.com www.yokohama-ibd-yanagawa-bc.jp www.nds-rexa.com pagead2.googlesyndication.com rekisika003.wepage.com www.cosmo-ladies.com img.ak.impact-ad.jp js.fout.jp penta.a.one.impact-ad.jp www.replus-gaiheki.com aud.adjust-net.jp d.turn.com dpm.demdex.net match.adsrvr.org s.side3.zucks.net trc.taboola.com ttr.adjust-net.jp panda.kasika.io pigeon.kasika.io piwik.kasika.io www.ehouse-ltd.co.jp search.canon-sas.co.jp cdn.ie-miru.jp maps.googleapis.com social-plugins.line.me www.ie-miru.jp www.line-website.com conv.indeed.com www.marukoh.com delivery.satr.jp satori.segs.jp analyzer51.fc2.com www.alumitech.co.jp insight.adsrvr.org js.adsrvr.org www.wakoseiki.biz sf16-website-login.neutral.ttwstatic.com www.tiktok.com www.imobile.co.jp www.sou-ken.net sales-crowd.jp www.kumaken.com ajaxzip3.github.io bid.g.doubleclick.net embed.typeform.com napoli2.typeform.com s.yjtag.jp js-na2.hs-analytics.net js-na2.hs-banner.com js-na2.hscollectedforms.net js.hs-scripts.com no-cache.hubspot.com theta360.com c.la1-c2cs-hnd.salesforceliveagent.com d.la1-c2cs-hnd.salesforceliveagent.com www.ilist.jp www.mtnc.jp cs.gssprt.jp log.ma-jin.jp www.nihonshisui.co.jp pi.pardot.com www.atoms.co.jp www.teamviewer.com image.chatplus.jp www.konanbousai.com www.akitamen.com www.ask-2014.com www.belega-kyoto.com www.belega-tokyo.com www.bene-fit-fitting.co.jp www.chitafuto.co.jp www.chizue.com www.chouseikai.jp www.confectionery.jp www.denke.co.jp www.fg-kikai.co.jp www.foxg1.jp www.fujigiken.net www.fujine.com www.gaia-gyosei.com www.helixextension.co.jp www.higashi-saiwai-cl.jp www.ipona.biz www.japan-selfcare-i.jp www.kabuki-syndrome.jp www.kiryu319.co.jp www.kofusencha.com www.konbi-chatnoir.com www.marikoji.co.jp www.mdraft.co.jp www.mitsuba-choukokujo.com www.naritaap.com www.n-vec.co.jp www.ohashi-chem.com www.osakariki.co.jp www.osyltd.co.jp www.ponpokonetwork.or.jp www.rokujiya.co.jp www.ryuyukan.net www.sgp.or.jp www.shirohebijinja.com www.smp-t.com www.surimi-marutaka.co.jp www.taisei-ele.co.jp www.tenyoscissors.com www.volclay.jp www.yabuizu1934.jp;
+    frame-src *;">
+  
+
+  <title>医院案内 | ウィン動物病院　大阪府池田市｜安心｜的確｜優しいスタッフ｜話しやすい</title>
+  <meta name="description" content="ウィン動物病院は地域密着のホームドクター さらには高度医療機関・夜間救急病院・各科専門病院と連携したトータル的サポートで飼主様に御満足いただける 『連れていってよかった』 と言ってもらえる動物病院です。">
+  <meta name="keywords" content="池田市,動物病院,犬,猫,下痢,嘔吐,皮膚,優しい,ホテル,トリミング">
+  <meta name="viewport" content="width=device-width">
+  <link id="base-css" rel="stylesheet" href="/design/css/base.css?v=10.16.0">
+  
+  <link id="common-css" rel="stylesheet" href="/design/css/common.css?v=10.16.0"><link id="ad-css" rel="stylesheet" href="/design/css/ad.css?v=10.16.0">
+  <link id="layout-css" rel="stylesheet" href="/design/layoutB-max/css/layout.css?v=10.16.0">
+  <link id='global-navi-F004' rel='stylesheet' href='/design/css/global-navi/global-navi-F004.css'/><link id='footer-003' rel='stylesheet' href='/design/css/footer/footer-003.css'/><link id='heading-A002' rel='stylesheet' href='/design/css/heading/heading-A002.css'/><link id='heading-G011' rel='stylesheet' href='/design/css/heading/heading-G011.css'/><link id='heading-C004' rel='stylesheet' href='/design/css/heading/heading-C004.css'/><link id='heading-C006' rel='stylesheet' href='/design/css/heading/heading-C006.css'/><link id='bnr-007' rel='stylesheet' href='/design/css/bnr/bgwhole-textwhole_007.css'/>
+<link rel='stylesheet' id='site-width-superwide-css' href='/design/css/site-width-superwide.css'>
+<style id='cms-bg-style' type='text/css'>
+div.bg-color {background-color: #FFE5EE;}
+</style>
+<style id='cms-bg-mainvisual-style' type='text/css'>
+</style>
+<style id='cms-other-style' type='text/css'>
+div.border {
+                        border-top: 5px solid #f0728c;
+border-bottom: 6px solid #f0728c;
+}
+div.wrapper {
+                        padding-top: 5px;
+padding-bottom: 6px;
+}
+footer {
+                          border-top: 1px solid #cccccc; padding-top: 20px;
+                        }
+</style>
+<style id='cms-color-style' type='text/css'>
+div.outer { color: #333333; }
+div.outer a { color: #f0728c; }
+div.outer a:hover { color: #997f42; }
+[data-module-type*=editable] table th { background-color: #f0728c; color: #ffffff; }
+[data-module-type*=editable] table td { background-color: #ffffff; color: #333333; }
+[data-module-type*=editable] .table-bordered th,
+                        [data-module-type*=editable] .table-bordered td { border: 1px solid #cccccc; }
+                        [data-module-type*=editable] .table-bordered tbody:first-child tr:first-child th,
+                        [data-module-type*=editable] .table-bordered tbody:first-child tr:first-child td { border-top: 1px solid #cccccc; }
+                        [data-module-type*=editable] .table-underline th,
+                        [data-module-type*=editable] .table-underline td { border-bottom: 1px solid #cccccc; }
+[data-module-type*=editable] hr { border-top: 1px solid #cccccc; }
+[data-module-type*=calendar] table th { color: #ffffff; }[data-module-type*=calendar] table th { background-color: #5E5E5E; }[data-module-type*=calendar] table td:not(:has(.holiday)) { color: #333333; }[data-module-type*=calendar] .calendar-table tbody tr.cl-day-status td .cl-day.holiday { color: #FE3E44; }[data-module-type*=calendar] .calendar-table tbody tr.cl-day-status td .cl-day.sunday { color: #FE3E44; }[data-module-type*=calendar] table.calendar-table thead tr.day-of-week th { border-bottom-color: #cccccc; }[data-module-type*=calendar] table.calendar-table tbody tr.cl-day-status td { border-color: #cccccc; }[data-module-type*=calendar] .ex-column { color: #333333; }[data-module-type*=calendar] .ex-column { background-color: #ffffff; }div#g-translate-wrap { background-color: #ffffff; }
+div#g-translate-title { color: #333333; }
+ol#breadcrumb li { color: #333333; }
+ol#breadcrumb li a { color: #0088cc; }
+ol#breadcrumb li a:hover { color: #005580; }
+</style>
+<style id='cms-header-footer-style' type='text/css'>
+header div#header-logo a { color: #333333;}
+header div#header-logo a:hover { color: #333333;}
+header div.area-text-h1 { color: #333333;}
+footer [data-module-type=footer-logo] a { color: #333333;}
+footer [data-module-type=footer-logo] a:hover { color: #333333;}
+footer ul#footer-link-list li a { color: #333333;}
+footer ul#footer-link-list li a:hover { color: #f0728c;}
+footer address#footer-copyright { color: #333333; text-align: right;}
+</style>
+
+<link id="print-css" rel="stylesheet" href="/design/css/print.css?v=10.16.0" media="print">
+  
+
+
+
+      
+  
+
+
+
+</head>
+<body data-font="timezone" data-timezone="ja">
+
+
+
+  <div id="g-translate-wrap" class="g-translate-simple clearfix"><div id="container-g-translate" class="g-container" style="display:none;">
+                                      
+                                    </div>
+  </div>
+  
+<div id='bg-color-pat' class='bg-color  '></div>
+
+
+
+
+<div id='border' class='border' data-top='5' data-bottom='6'></div>
+<div id="outer" class="outer">
+    <div id="wrapper" class="wrapper">
+      <div id="container" class="layout-max-mainvisual container-size-superwide">
+        <div class="container">
+          <div class="header-wrap">
+            <header data-pc-fixed="0" data-mobile-fixed="0">
+              <!--▼スマートフォン用メニュー-->
+              <div class="visible-phone">
+                <div class="navbar">
+                  <!-- ▼ボタン -->
+                  <a class="btn btn-navbar " data-toggle="collapse" data-target=".nav-collapse"><img src="/design/images/common/btn-sp-menu.png" alt="MENU"></a>
+                  <!-- ▲ボタン -->
+                  <div class="container">
+                    <div class="nav-collapse collapse">
+                      <nav class="global-nav-side-F004-pink" style="">
+                        <ul id="global-nav-s"><li><a href="https://www.winah.jp/page1">ホーム</a></li>
+<li class="active"><a href="https://www.winah.jp/clinic">医院案内</a></li>
+<li><a href="https://www.winah.jp/shinryou">診療案内</a></li>
+<li><a href="https://www.winah.jp/other">その他のサービス</a></li>
+<li><a href="https://www.winah.jp/check">うちの子チェック</a></li>
+<li><a href="https://www.winah.jp/blog">院長ブログ（スタッフ）</a></li>
+</ul>
+                      </nav>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!--▲スマートフォン用メニュー-->
+              <div class="row-fluid">
+                <div class="area-text-h1 text-h1-upper" data-role="content-h1-upper"><div class="text-align-h1"></div></div>
+                <div class="header-inner clearfix" data-role="header"><div class=" span3" data-module-type="cell"><div class="header-inner-content" data-module-type="header-logo">
+    <div class="site-name logo-left" id="header-logo" data-param="ウィン動物病院" data-align="left"><h1><a href="https://www.winah.jp/"><img src="/library/5a1772cf6162bed771527ccd/674961e279810c238540bc2e.png" alt="ウィン動物病院" class=""></a></h1></div>
+  </div></div><div class=" span1" data-module-type="cell"></div><div class=" span5" data-module-type="cell"><div class="header-inner-content" data-module-type="paragraph-editable"><div data-layout="1">
+    <div>
+      <p style="text-align: center;"><font color="#fe0000"><span style="font-size: 24px;">11/24(火) 休診です ^^</span></font></p>
+    </div>
+  </div>
+</div></div><div class=" span3" data-module-type="cell"><div class="header-inner-content" data-module-type="image-editable">
+  <div data-layout="1">
+    <div>
+      <span class="tel-link" href="tel:0120771215" data-tel="0120771215"><img title="フリーダイヤル" class="image-style-undefined" ondragstart="return false;" onselectstart="return false;" oncontextmenu="return false;" alt="フリーダイヤル" src="/library/5a1772cf6162bed771527ccd/674964ceae5f58236871368a.png" unselectable="on"></span>
+    </div>
+  </div>
+</div></div></div>
+                <div class="area-text-h1 text-h1-bottom" data-role="content-h1-bottom"><div class="text-align-h1"></div></div>
+              </div>
+            </header>
+          </div>
+          <div class="row global-nav-upper-wrap">
+            <div class="span12">
+              <nav class="hidden-phone global-nav-upper-F004-pink global-nav-upper-item7" style="">
+                <ul id="global-nav" class="global-nav-upper "><li><a href='https://www.winah.jp/page1' >ホーム</a></li>
+<li class='active'><a href='https://www.winah.jp/clinic' >医院案内</a></li>
+<li><a href='https://www.winah.jp/shinryou' >診療案内</a></li>
+<li><a href='https://www.winah.jp/other' >その他のサービス</a></li>
+<li><a href='https://www.winah.jp/check' >うちの子チェック</a></li>
+<li><a href='https://www.winah.jp/blog' >院長ブログ（スタッフ）</a></li>
+</ul>
+              </nav>
+            </div>
+          </div>
+          <!-- パンくずリストここから -->
+          <div class="row breadcrumb-wrap">
+            <div class="span12">
+              
+            </div>
+          </div>
+          <!-- パンくずリストここまで -->
+          <div class="row socialbar-upper-wrap">
+            <div class="span12">
+              <div id='socialbar' class='off' style='display:none;'><ul id='snsbar'><li class='tw-btn'>
+    <a href="https://twitter.com/share" class="twitter-share-button" data-lang="ja" data-count="none" data-url="https://www.winah.jp/clinic">ツイート</a>
+  </li></ul>
+    <!-- twitter -->
+    
+
+    <style>
+      ul#snsbar {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      ul#snsbar:after {
+        content: " ";
+        display: block;
+        clear: both;
+      }
+      ul#snsbar li {
+        float: left;
+        margin: 0;
+        padding: 0;
+        margin-right: 10px;
+        height: 30px;
+      }
+      ul#snsbar .pluginCountButton {
+        display: none;
+      }
+      ul#snsbar iframe.twitter-share-button {
+        width: 90px !important;
+        visibility: visible !important;
+        position: static !important;
+        height: 20px !important;
+      }
+    </style>
+  </div>
+            </div>
+          </div>
+        </div>
+        <div class="container-fluid">
+          <div class="row">
+            <div class="span12">
+              
+            </div>
+          </div>
+        </div>
+        <div class="container">
+          <div class="row">
+            <div class="span12">
+              <div data-role="contents"><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span3" data-module-type="cell"><div data-module-type="banner"><a ondragstart="return false;" data-page-id="5b2c6980383942ba08e0f8ba" data-file-download="" target="" data-heading-id="" data-part="null" href="https://www.winah.jp/news"><div class="bnr-wrapper bnr-007-pink bnr-bgwhole-textwhole bnr-space-on clearfix bnr-catch-white bnr-catch-desc-white bnr-desc-white bnr-btn-white btn-animate btn-animate-aqua bnr-al-c">
+    <div class="bnr-area-bg">
+      <div class="bnr-area-text" onmouseout="this.style.opacity=' ';" onmouseover="this.style.opacity=' ';" style="background-color: rgba(99, 194, 229, 0.8);">
+        <div class="bnr-catch-desc" style="font-weight: normal; color: rgb(255, 255, 255); display: none;"></div>
+        <div class="bnr-catch" style="font-weight: bold; color: rgb(255, 255, 255); display: block;">お知らせ<div class="bnr-catch-underline" style="background-color: rgb(255, 255, 255);"></div></div>
+        <div class="bnr-desc" style="font-weight: normal; color: rgb(255, 255, 255); display: none;"></div>
+        <div class="bnr-area-btn" style="display: block;">
+          <div class="bnr-btn bnr-btn-color-with004" onmouseout="this.style.opacity=' ';" onmouseover="this.style.opacity=' ';">
+            <div class="bnr-btn-inner" style="background: rgb(255, 255, 255); color: rgb(99, 194, 229);">
+              
+              <span class="content-btn-text">MORE</span>
+              <i class="icon-chevron-right"></i>
+            </div>
+          </div>
+        </div>        
+      </div>
+    </div>
+  </div></a></div></div><div class=" span3" data-module-type="cell"><div data-module-type="banner"><a ondragstart="return false;" data-page-id="66eb8ed9e4a16e24bb2bc3f2" data-file-download="" target="" data-heading-id="" data-part="null" href="https://www.winah.jp/feature"><div class="bnr-wrapper bnr-007-pink bnr-bgwhole-textwhole bnr-space-on clearfix bnr-catch-white bnr-catch-desc-white bnr-desc-white bnr-btn-white btn-animate btn-animate-pink bnr-al-c">
+    <div class="bnr-area-bg">
+      <div class="bnr-area-text" onmouseout="this.style.opacity=' ';" onmouseover="this.style.opacity=' ';" style="background-color: rgba(236, 136, 176, 0.8);">
+        <div class="bnr-catch-desc" style="font-weight: normal; color: rgb(255, 255, 255); display: none;"></div>
+        <div class="bnr-catch" style="font-weight: bold; color: rgb(255, 255, 255); display: block;">当院の特長 <div class="bnr-catch-underline" style="background-color: rgb(255, 255, 255);"></div></div>
+        <div class="bnr-desc" style="font-weight: normal; color: rgb(255, 255, 255); display: none;"></div>
+        <div class="bnr-area-btn" style="display: block;">
+          <div class="bnr-btn bnr-btn-color-with004" onmouseout="this.style.opacity=' ';" onmouseover="this.style.opacity=' ';">
+            <div class="bnr-btn-inner" style="background: rgb(255, 255, 255); color: rgb(236, 136, 176);">
+              
+              <span class="content-btn-text">MORE</span>
+              <i class="icon-chevron-right"></i>
+            </div>
+          </div>
+        </div>        
+      </div>
+    </div>
+  </div></a></div></div><div class=" span3" data-module-type="cell"><div data-module-type="banner"><a ondragstart="return false;" data-page-id="5a6060e2ba4d08140b9ebf1d" data-file-download="" target="" data-heading-id="" data-part="null" href="https://www.winah.jp/yakan"><div class="bnr-wrapper bnr-007-pink bnr-bgwhole-textwhole bnr-space-on clearfix bnr-catch-white bnr-catch-desc-white bnr-desc-white bnr-btn-white btn-animate btn-animate-green bnr-al-c">
+    <div class="bnr-area-bg">
+      <div class="bnr-area-text" onmouseout="this.style.opacity=' ';" onmouseover="this.style.opacity=' ';" style="background-color: rgba(93, 222, 188, 0.8);">
+        <div class="bnr-catch-desc" style="font-weight: normal; color: rgb(255, 255, 255); display: none;"></div>
+        <div class="bnr-catch" style="font-weight: bold; color: rgb(255, 255, 255); display: block;">夜間救急病院
+のご紹介<div class="bnr-catch-underline" style="background-color: rgb(255, 255, 255);"></div></div>
+        <div class="bnr-desc" style="font-weight: normal; color: rgb(255, 255, 255); display: none;"></div>
+        <div class="bnr-area-btn" style="display: block;">
+          <div class="bnr-btn bnr-btn-color-with004" onmouseout="this.style.opacity=' ';" onmouseover="this.style.opacity=' ';">
+            <div class="bnr-btn-inner" style="background: rgb(255, 255, 255); color: rgb(93, 222, 188);">
+              
+              <span class="content-btn-text">MORE</span>
+              <i class="icon-chevron-right"></i>
+            </div>
+          </div>
+        </div>        
+      </div>
+    </div>
+  </div></a></div></div><div class=" span2" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span10" data-module-type="cell"><div data-module-type="heading"><h2 class="design-tmpl h2-A002-pink" data-default-design="simple" data-default-color="pink" data-design-class="h2-D010-pink"><font class="default-font-Gothic">医院案内</font></h2></div><div data-module-type="heading"><h3 class="design-tmpl h3-G011-pink" data-default-design="simple" data-default-color="pink" data-design-class="h3-C004-pink">当院のコンセプト</h3></div></div><div class=" span1" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span6" data-module-type="cell"><div data-module-type="paragraph-editable"><div data-layout="1" data-sp-layout="off"><div><p><span style="font-size: 16px;">ペットさんを飼うことや、動物病院に行くのが初めての方、</span></p><p><font size="3">「どうぞ安心してください…」</font></p><p><font size="3">どんなことでも、何でも相談できる動物病院です。</font></p><p><font size="3"><br></font><span style="font-size: 16px;">人間の病院でもよくありますが<br></span><span style="font-size: 16px;">話しにくい先生、聞きにくい先生、よくわかんない先生、<br>話が長い先生、</span><span style="font-size: 16px;">ましては怒る先生で&nbsp;<br></span><span style="font-size: 16px;">がっかりした経験は</span><span style="font-size: 16px;">ありませんか(汗…)</span></p><p><font color="#cf4068" size="4"><b style="">「先生、うちの子どうしよう？」</b></font></p><p><font size="3">そんな相談を気軽にできる病院でありたいと平成8年 池田市畑に開院し、<br></font><span style="font-size: 16px;">おかげさまで、令和8年4月で30周年です。</span></p><p><font size="3">たくさんの、本当にたくさんの飼主様に支えられ、心より感謝申し上げます。<br></font><span style="font-size: 16px;"><br>動物病院で、正確な診断・適切な治療は当然のこと、<br></span><span style="font-size: 16px;">私たちが大切にしていることは「飼主様とのコミュニケーション」です。</span></p><p><span style="font-size: 16px;">言葉の話せないペットの診断は、飼い主様からの情報が診断・治療にとても<br>役立ちます。</span></p><p><b><font size="3"><font color="#f0728c"><br></font></font></b></p><p><b><font size="3"><font color="#f0728c">■</font>　いつから、どんな様子でしたか？</font></b></p><p><b><font size="3"><font color="#f0728c">■</font>　思い当たる原因は なかったですか？</font></b></p><p><b><font size="3"><br></font></b></p><p><font size="3">デリケートなペットたちにとって 重要なことです。<br></font><span style="font-size: 16px;">話しにくい先生やスタッフでは何もわかりません。</span></p><p><font size="3">当院自慢の、動物大好き、笑顔が素敵な優しいスタッフたちが応対します</font>。<br></p><p><font size="3">また 治療において、検査が必要な場合、なぜ必要なのか<br>その結果からの診断理由も飼主様にきちんと簡潔に説明します。<br>専門的に詳しく知りたい方、要点だけ簡潔に知りたい方など<br>飼主様のご希望に合わせて対応をいたします。</font></p><p><font size="3">なお、採血や治療・処置は飼主様の目の前で行います。<br>で、注射や採決が上手です。(飼主様が仰います 笑)</font></p><p><font size="3">いつも「迅速で的確な診断」を心掛けています。<br>信頼される主治医でありたいと思います。どんなことでも ご相談ください。</font></p><p style="text-align: start;"><span style="font-size: 16px; text-align: right;">　　　　　　　　　　　　　　　　&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;院長　永山 俊雄</span></p><p></p></div> </div> </div></div><div class=" span4" data-module-type="cell"><div data-module-type="image-editable">
+  <div data-layout="1">
+    <div>
+      <img title="当院のコンセプト" class="image-style-undefined" ondragstart="return false;" onselectstart="return false;" oncontextmenu="return false;" alt="当院のコンセプト" src="/library/5a1772cf6162bed771527ccd/5a615cddf32c690328128bb0.jpg" unselectable="on">
+    </div>
+  </div>
+</div></div><div class=" span1" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span10" data-module-type="cell"><div data-module-type="html-editable">
+  <div class="tag"><p style="text-align: right;"><a href="#outer"><img src="/library/5a1772cf6162bed771527ccd/607e2aba2a7b78b017cd8f2b.png" unselectable="on" oncontextmenu="return false;" ondragstart="return false;" start="return false;" class="" title="TOPへもどる" alt="TOPへもどる" onselectstart="return false;"></a></p></div>
+</div></div><div class=" span1" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span10" data-module-type="cell"><div data-module-type="heading"><h3 class="design-tmpl h3-G011-pink" data-default-design="simple" data-default-color="pink" data-design-class="h3-C004-pink">施設・設備</h3></div></div><div class=" span1" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span3" data-module-type="cell"><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-D001-pink">受付</h4></div><div data-module-type="pwithimg-editable">
+  <div data-layout="c1">
+    <div>
+      <img title="受付" class="image-style-undefined" ondragstart="return false;" onselectstart="return false;" oncontextmenu="return false;" alt="受付" src="/library/5a1772cf6162bed771527ccd/5a6173cb06c92bfa3085996b.jpg" unselectable="on">
+      <div>
+        <p><font size="3">
+          受付にて当院自慢のスタッフが<br></font><span style="font-size: 16px;">お出迎えします。</span></p>
+      </div>
+    </div>
+  </div>
+</div></div><div class=" span3" data-module-type="cell"><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-D001-pink">待合室</h4></div><div data-module-type="pwithimg-editable">
+  <div data-layout="c1">
+    <div>
+      <img title="待合室" class="image-style-undefined" ondragstart="return false;" onselectstart="return false;" oncontextmenu="return false;" alt="待合室" src="/library/5a1772cf6162bed771527ccd/5a61753106c92bfa30859a31.png" unselectable="on">
+      <div>
+        <p><font size="3">
+          待合室は、ゆったりと座って頂けます。
+        </font></p>
+      </div>
+    </div>
+  </div>
+</div></div><div class=" span3" data-module-type="cell"><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-D001-pink">診察室1</h4></div><div data-module-type="pwithimg-editable">
+  <div data-layout="c1">
+    <div>
+      <img title="診察室1" class="image-style-undefined" ondragstart="return false;" onselectstart="return false;" oncontextmenu="return false;" alt="診察室1" src="/library/5a1772cf6162bed771527ccd/5a617531655ba12f34ebe62d.png" unselectable="on">
+      <div>
+        <p><font size="3">
+          新しく診察室も増えました。
+        </font></p>
+      </div>
+    </div>
+  </div>
+</div></div><div class=" span2" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span3" data-module-type="cell"><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-D001-pink">診察室2</h4></div><div data-module-type="pwithimg-editable">
+  <div data-layout="c1">
+    <div>
+      <img title="診察室2" class="image-style-undefined" ondragstart="return false;" onselectstart="return false;" oncontextmenu="return false;" alt="診察室2" src="/library/5a1772cf6162bed771527ccd/5a617538979e920e1bfd83f8.png" unselectable="on">
+      <div>
+        <p><font size="3">
+          診察室は2部屋あります。
+        </font></p>
+      </div>
+    </div>
+  </div>
+</div></div><div class=" span3" data-module-type="cell"><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-D001-pink">入院室</h4></div><div data-module-type="pwithimg-editable">
+  <div data-layout="c1">
+    <div>
+      <img title="入院室" class="image-style-undefined" ondragstart="return false;" onselectstart="return false;" oncontextmenu="return false;" alt="入院室" src="/library/5a1772cf6162bed771527ccd/5a61753205844dee21821eeb.png" unselectable="on">
+      <div>
+        <p><font size="3">
+          小型から大型の動物たちが過ごすことが可能な入院室です。
+        </font></p>
+      </div>
+    </div>
+  </div>
+</div></div><div class=" span3" data-module-type="cell"><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-D001-pink">ICU完備</h4></div><div data-module-type="pwithimg-editable">
+  <div data-layout="c1">
+    <div>
+      <img title="ICU完備" class="image-style-undefined" ondragstart="return false;" onselectstart="return false;" oncontextmenu="return false;" alt="ICU完備" src="/library/5a1772cf6162bed771527ccd/5a6173cb979e920e1bfd8370.jpg" unselectable="on">
+      <div>
+        <p><font size="3">
+          当院では、ICUを複数保有し、<br></font><span style="font-size: 16px;">重症症例をしっかりと</span><span style="font-size: 16px;">見守ることが<br>できる環境を整えております。</span></p><p><font size="3">温度、湿度、酸素濃度の調節が<br>できる入院用ゲージです。</font></p><p><font size="3">手術後の麻酔の覚めが早く、呼吸疾患や高齢の動物にも、抜群の効果を発揮します。
+&nbsp;</font>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </p>
+      </div>
+    </div>
+  </div>
+</div></div><div class=" span2" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span3" data-module-type="cell"><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-D001-pink">レントゲン・エコーその他設備</h4></div><div data-module-type="pwithimg-editable">
+  <div data-layout="c1">
+    <div>
+      <img title="レントゲン・エコーその他設備" class="image-style-undefined" ondragstart="return false;" onselectstart="return false;" oncontextmenu="return false;" alt="レントゲン・エコーその他設備" src="/library/5a1772cf6162bed771527ccd/5a6173cb655ba12f34ebe563.jpg" unselectable="on">
+      <div>
+        <p><br></p>
+      </div>
+    </div>
+  </div>
+</div></div><div class=" span8" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span11" data-module-type="cell"><div data-module-type="html-editable">
+  <div class="tag"><p style="text-align: right;"><a href="#outer"><img src="/library/5a1772cf6162bed771527ccd/607e2aba2a7b78b017cd8f2b.png" unselectable="on" oncontextmenu="return false;" ondragstart="return false;" start="return false;" class="" title="TOPへもどる" alt="TOPへもどる" onselectstart="return false;"></a></p></div>
+</div></div><div class=" span1" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span10" data-module-type="cell"><div data-module-type="heading"><h3 class="design-tmpl h3-G011-pink" data-default-design="simple" data-default-color="pink" data-design-class="h3-C004-pink">アクセス</h3></div><div data-module-type="map-original"><iframe width="100%" height="280" frameborder="0" style="border: 0;" allowfullscreen="" src="https://www.google.com/maps/embed/v1/place?language=ja&amp;q=%E3%80%92563-0021%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B1%A0%E7%94%B0%E5%B8%82%E7%95%911-5-1%E3%80%80%E3%82%A6%E3%82%A3%E3%83%B3%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2&amp;zoom=17&amp;key=[鍵]"></iframe></div></div><div class=" span1" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span10" data-module-type="cell"><div data-module-type="paragraph-editable">
+  <div data-layout="1">
+    <div>
+      <p><font size="3">〒563-0021　大阪府池田市畑1-5-1 <br>阪急石橋駅 池田駅より 阪急バス「呉羽の里」バス停下車2分<br>阪急石橋駅 池田駅より　阪急バス「呉羽の里」バス停下車2分&nbsp;<br>駐車場：7台分あり</font></p>
+    </div>
+  </div>
+</div><div data-module-type="html-editable">
+  <div class="tag"><p style="text-align: right;"><a href="#outer"><img src="/library/5a1772cf6162bed771527ccd/607e2aba2a7b78b017cd8f2b.png" unselectable="on" oncontextmenu="return false;" ondragstart="return false;" start="return false;" class="" title="TOPへもどる" alt="TOPへもどる" onselectstart="return false;"></a></p></div>
+</div></div><div class=" span1" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span10" data-module-type="cell"><div data-module-type="heading"><h3 class="design-tmpl h3-C006-pink" data-default-design="simple" data-default-color="pink" data-design-class="h3-C004-pink">院長紹介</h3></div></div><div class=" span1" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span4" data-module-type="cell"><div data-module-type="image-editable">
+  <div data-layout="1">
+    <div>
+      <img title="院長" class="image-style-undefined" ondragstart="return false;" onselectstart="return false;" oncontextmenu="return false;" alt="院長" src="/library/5a1772cf6162bed771527ccd/5a6177ed78592f2e343e0159.jpg" unselectable="on">
+    </div>
+  </div>
+</div></div><div class=" span6" data-module-type="cell"><div data-module-type="paragraph-editable">
+  <div data-layout="1">
+    <div>
+      <p><b><font size="4">
+      永山 俊雄
+      </font></b></p>
+    </div>
+  </div>
+</div><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-D001-pink">経歴</h4></div><div data-module-type="paragraph-editable">
+  <div data-layout="1">
+    <div>
+      <p><font size="3">1964年7月 大阪生まれ。A型 獅子座<br>日本大学 獣医学科卒。<br>兵庫県 溝口動物病院にて恩師・溝口五常院長に師事。<br>平成8年池田市畑に開院、現在に至る。</font><br></p><p><font size="3"><br></font></p><p><font size="3">所属 日本獣医皮膚科学会 ・日本獣医がん学会</font></p>
+    </div>
+  </div>
+</div><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-D001-pink">コメント</h4></div><div data-module-type="paragraph-editable">
+  <div data-layout="1">
+    <div>
+      <p><font size="3">大切な家族の命を預かることは 動物病院の使命です。<br>病気を治すことはもちろん、そのために必要不可欠な<br>飼主様とのコミュニケーションを大切にしています。</font></p><p><font size="3">優しい応対でお話しをお聞きして病態を的確に判断<br>わかりやすく必要な検査並びに治療内容の説明をいたします。</font></p><p><font size="3">『 飼主さんが獣医師に怒られる病院なんて あり得ません！ 』</font></p><p><span style="color: rgb(68, 68, 68); font-family: &quot;Lucida Grande&quot;, Verdana, Arial, sans-serif;"><font size="3">ウイン動物病院は<br>たくさんの飼主に支えられている地域密着のホームドクターです。</font></span></p><p><font size="3"><span style="color: rgb(68, 68, 68); font-family: &quot;Lucida Grande&quot;, Verdana, Arial, sans-serif;">また<br>高度医療機関・夜間救急病院・各科専門病院と</span><span style="color: rgb(68, 68, 68); font-family: &quot;Lucida Grande&quot;, Verdana, Arial, sans-serif;">連携しています。<br></span><span style="color: rgb(68, 68, 68); font-family: &quot;Lucida Grande&quot;, Verdana, Arial, sans-serif;">トータル的サポートで飼主様とペットのニーズを理解し<br></span><span style="color: rgb(68, 68, 68); font-family: &quot;Lucida Grande&quot;, Verdana, Arial, sans-serif;">飼主の皆様に『この子を連れていってよかった』</span><span style="color: rgb(68, 68, 68); font-family: &quot;Lucida Grande&quot;, Verdana, Arial, sans-serif;">『相談してよかった』と言ってもらえる動物病院です。</span></font></p>
+    </div>
+  </div>
+</div></div><div class=" span1" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span10" data-module-type="cell"><div data-module-type="html-editable">
+  <div class="tag"><p style="text-align: right;"><a href="#outer"><img src="/library/5a1772cf6162bed771527ccd/607e2aba2a7b78b017cd8f2b.png" unselectable="on" oncontextmenu="return false;" ondragstart="return false;" start="return false;" class="" title="TOPへもどる" alt="TOPへもどる" onselectstart="return false;"></a></p></div>
+</div></div><div class=" span1" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span10" data-module-type="cell"><div data-module-type="heading"><h3 class="design-tmpl h3-C006-pink" data-default-design="simple" data-default-color="pink" data-design-class="h3-C004-pink">個人情報保護方針</h3></div><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-C001-pink">1.適切な個人情報の収集、利用、提供の範囲について</h4></div><div data-module-type="paragraph-editable">
+  <div data-layout="1">
+    <div>
+      <p><font size="3">
+      個人情報は、常に収集目的を明確に定め、その目的の達成に必要な限度において適正な方法で収集し、個人の同意を得た許諾範囲においてのみ利用および提供を行います。
+      </font></p>
+    </div>
+  </div>
+</div><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-C001-pink">2.個人情報の保護管理・セキュリティ対策について</h4></div><div data-module-type="paragraph-editable">
+  <div data-layout="1">
+    <div>
+      <p><font size="3">
+      個人情報の漏洩、紛失、破壊、改ざん等の危険を防止するための適切な安全管理対策を行うとともに、必要な是正措置を講じます。
+      </font></p>
+    </div>
+  </div>
+</div><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-C001-pink">3.個人情報取扱上の法令・規程について</h4></div><div data-module-type="paragraph-editable">
+  <div data-layout="1">
+    <div>
+      <p><font size="3">
+      個人情報を取扱う業務の遂行にあたっては、個人情報の取扱いに関する法令、国が定める指針その他の規範を遵守します。
+      </font></p>
+    </div>
+  </div>
+</div><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-C001-pink">4.コンプライアンス・プログラムの継続的改善について</h4></div><div data-module-type="paragraph-editable">
+  <div data-layout="1">
+    <div>
+      <p><font size="3">
+      個人情報の保護に万全を期すため、個人情報管理の仕組みを適宜見直し、継続的に改善していきます。
+      </font></p>
+    </div>
+  </div>
+</div><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-C001-pink">5.個人情報の開示、訂正、利用停止等について</h4></div><div data-module-type="paragraph-editable">
+  <div data-layout="1">
+    <div>
+      <p><font size="3">情報の開示、訂正、利用停止及び第三者提供停止の求めがあった場合は、請求者が本人であることを確認した上で、特別な理由のない限り、 合理的な範囲及び妥当な期間で対応します。</font></p>
+    </div>
+  </div>
+</div><div data-module-type="heading"><h4 class="design-tmpl h4-C004-pink" data-default-design="simple" data-default-color="pink" data-design-class="h4-C001-pink">6.個人情報に関する苦情・相談・問い合わせについて</h4></div><div data-module-type="paragraph-editable">
+  <div data-layout="1">
+    <div>
+      <p><font size="3">
+      苦情・相談・お問い合わせ等があった場合は、誠実かつ迅速な対応に努めます。
+      </font></p>
+    </div>
+  </div>
+</div></div><div class=" span1" data-module-type="cell"></div></div><div class="row" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span10" data-module-type="cell"><div data-module-type="html-editable">
+  <div class="tag"><p style="text-align: right;"><a href="#outer"><img src="/library/5a1772cf6162bed771527ccd/607e2aba2a7b78b017cd8f2b.png" unselectable="on" oncontextmenu="return false;" ondragstart="return false;" start="return false;" class="" title="TOPへもどる" alt="TOPへもどる" onselectstart="return false;"></a></p></div>
+</div></div><div class=" span1" data-module-type="cell"></div></div></div>
+            </div>
+          </div>
+          <footer>
+            <div data-role="footer"><div class="row-fluid" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span3" data-module-type="cell"><div data-module-type="footer-logo" data-param="ウィン動物病院＿テスト"><div class="footer" style="text-align: left;" data-param="ウィン動物病院＿テスト" data-align="left"><a href="https://www.winah.jp/"><img alt="ウィン動物病院＿テスト" src="/library/5a1772cf6162bed771527ccd/5a60639f05d210000c1544bc.png"></a></div></div><div data-module-type="paragraph-editable">
+  <div data-layout="1">
+    <div>
+      <p><b>フリーダイヤル</b><br><span><font face="Lucida Grande, segoe UI, ヒラギノ丸ゴ ProN W4, Hiragino Maru Gothic Pro, HG丸ゴシックM-PRO, HGMaruGothicMPRO, メイリオ, Meiryo, Verdana, Arial, sans-serif" size="5"><b><span class="tel-link" href="tel:0120771215" data-tel="0120771215"><font color="#f0728c">0120-77-1215</font></span><br></b></font></span><span>〒563-0021 大阪府池田市畑1-5-1</span></p><p><span><font color="#f0728c">●</font>阪急石橋駅 池田駅より<br></span><span>　阪急バス「呉羽の里」バス停下車2分<br></span><span><font color="#f0728c">●</font>駐車場：7台分あり</span></p>
+    </div>
+  </div>
+</div></div><div class=" span3" data-module-type="cell"></div><div class=" span4" data-module-type="cell"><div data-module-type="image-editable"><div data-layout="1"><div><img src="/library/5a1772cf6162bed771527ccd/671ae7520f96b31e454db4cd.png" unselectable="on" oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;" class="" title="診療時間" alt="診療時間"></div> </div> </div></div><div class=" span1" data-module-type="cell"></div></div><div class="row-fluid" data-module-type="container"><div class=" span1" data-module-type="cell"></div><div class=" span11" data-module-type="cell"><div data-module-type="footer-pagelink"><ul class="hidden-phone footer-link-003-pink" id="footer-link-list"><li><a href="https://www.winah.jp/page1">ホーム</a></li><li><a href="https://www.winah.jp/clinic">医院案内</a></li><li><a href="https://www.winah.jp/shinryou">診療案内</a></li><li><a href="https://www.winah.jp/other">その他のサービス</a></li><li><a href="https://www.winah.jp/check">うちの子チェック</a></li><li><a href="https://www.winah.jp/blog">院長ブログ（スタッフ）</a></li></ul></div><div data-module-type="html-editable"><div class="tag"><style>
+
+.block{
+   border:none;
+  }
+
+</style></div></div></div></div></div>
+            <address id="footer-copyright">Copyright (c) 2018 - 2026 有限会社ウィン動物病院 All Rights Reserved.</address>
+          
+</footer>
+        </div>
+      </div>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
