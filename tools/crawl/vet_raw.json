@@ -1,251 +1,278 @@
 {
-"_note": "w-hospital batch58 near cities search",
-"search": [
+"_note": "w-hospital batch59 near cities official sites",
+"search": [],
+"fetch": [
 {
-"pref": "大阪府",
-"q": "北摂ライフサポート動物病院 池田市",
-"id": "G27257"
-},
-{
-"pref": "大阪府",
-"q": "アルプス動物病院 池田市",
+"pref": "",
+"url": "http://www.alpspetclinic.sakura.ne.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G27234"
 },
 {
-"pref": "大阪府",
-"q": "イワモトアニマルクリニック 池田市",
+"pref": "",
+"url": "https://www.iwamoto-animal-clinic.com/access",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G27235"
 },
 {
-"pref": "大阪府",
-"q": "五月山動物病院 池田市",
+"pref": "",
+"url": "https://www.satsukiyama.net/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G27236"
 },
 {
-"pref": "大阪府",
-"q": "しげまつ動物病院 池田市",
+"pref": "",
+"url": "http://animal.jellybean.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G27237"
 },
 {
-"pref": "大阪府",
-"q": "ベーネ動物病院 池田市",
+"pref": "",
+"url": "http://www.bene-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G27239"
 },
 {
-"pref": "大阪府",
-"q": "モコ動物病院 池田市",
+"pref": "",
+"url": "https://moko-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G27241"
 },
 {
-"pref": "石川県",
-"q": "すずき動物病院 小松市 診療時間",
+"pref": "",
+"url": "http://www.suzuki-animal.jp/article/13195482.html",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G17003"
 },
 {
-"pref": "石川県",
-"q": "ワンBOX犬猫動物病院 小松市 診療時間",
-"id": "G17010"
-},
-{
-"pref": "新潟県",
-"q": "寺沢動物病院 長岡市 診療時間",
+"pref": "",
+"url": "https://www.niigatakenju.or.jp/pages/282/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G15044"
 },
 {
-"pref": "新潟県",
-"q": "星野動物病院 長岡市 診療時間",
+"pref": "",
+"url": "https://www.hoshinopetclinic-nagaoka.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G15061"
 },
 {
-"pref": "新潟県",
-"q": "堀井動物病院 長岡市 診療時間",
+"pref": "",
+"url": "https://www.niigatakenju.or.jp/pages/213/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G15062"
 },
 {
-"pref": "長野県",
-"q": "あきよし動物診療所 松本市 診療時間",
+"pref": "",
+"url": "https://www.akiyoshi-animal-clinic.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G20029"
 },
 {
-"pref": "長野県",
-"q": "伊藤動物病院 松本市 診療時間",
+"pref": "",
+"url": "https://ito-ahp.jp/shinryo/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G20032"
 },
 {
-"pref": "長野県",
-"q": "河野動物病院 松本市 診療時間",
-"id": "G20033"
-},
-{
-"pref": "長野県",
-"q": "こばやし動物病院 松本市 診療時間",
+"pref": "",
+"url": "https://www.kobayashi-vet.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G20034"
 },
 {
-"pref": "長野県",
-"q": "ついんず動物病院 松本市 診療時間",
-"id": "G20035"
-},
-{
-"pref": "長野県",
-"q": "土屋犬猫病院清水病院 松本市 診療時間",
-"id": "G20036"
-},
-{
-"pref": "長野県",
-"q": "土屋犬猫病院 松本市 診療時間",
+"pref": "",
+"url": "https://tsuchiya-inuneko-hos.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G20037"
 },
 {
-"pref": "長野県",
-"q": "てらだ動物病院 松本市 診療時間",
+"pref": "",
+"url": "https://terada-anihos.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G20038"
 },
 {
-"pref": "長野県",
-"q": "内藤獣医科医院 松本市 診療時間",
-"id": "G20039"
-},
-{
-"pref": "埼玉県",
-"q": "とや動物病院 久喜市",
-"id": "G50563"
-},
-{
-"pref": "埼玉県",
-"q": "田坂どうぶつ病院 深谷市",
-"id": "G50887"
-},
-{
-"pref": "埼玉県",
-"q": "めい・らいむ動物病院 深谷市",
-"id": "G50890"
-},
-{
-"pref": "埼玉県",
-"q": "久喜動物クリニック 久喜市",
+"pref": "",
+"url": "https://morita-ah.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G50909"
 },
 {
-"pref": "石川県",
-"q": "坂井獣医科動物病院 小松市 診療時間",
+"pref": "",
+"url": "https://www.sakai-ah.info/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G17002"
 },
 {
-"pref": "石川県",
-"q": "松下獣医科医院 小松市 診療時間",
-"id": "G17005"
-},
-{
-"pref": "石川県",
-"q": "山口動物病院 小松市 診療時間",
+"pref": "",
+"url": "https://yamaguchi-vh.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G17007"
 },
 {
-"pref": "石川県",
-"q": "ひろい動物病院 小松市 診療時間",
+"pref": "",
+"url": "https://hiroi-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G17008"
 },
 {
-"pref": "石川県",
-"q": "やわた犬猫クリニック 小松市 診療時間",
-"id": "G17011"
-},
-{
-"pref": "石川県",
-"q": "Pimu小鳥の病院 小松市 診療時間",
+"pref": "",
+"url": "http://pimu-birdclinic.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G51016"
 },
 {
-"pref": "奈良県",
-"q": "いろはどうぶつクリニック 生駒市",
+"pref": "",
+"url": "http://nara-vma.or.jp/vetinfo/detail.php?no=56",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G29001"
 },
 {
-"pref": "奈良県",
-"q": "アサヒペットクリニック本院 生駒市",
+"pref": "",
+"url": "http://nara-vma.or.jp/vetinfo/detail.php?no=57",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G29002"
 },
 {
-"pref": "奈良県",
-"q": "生駒台どうぶつ病院 生駒市",
+"pref": "",
+"url": "http://nara-vma.or.jp/vetinfo/detail.php?no=58",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G29003"
 },
 {
-"pref": "奈良県",
-"q": "西谷獣医科 生駒市",
+"pref": "",
+"url": "https://www.nishitani-animalcl.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G29004"
 },
 {
-"pref": "奈良県",
-"q": "鹿ノ台動物病院 生駒市",
+"pref": "",
+"url": "https://www.eonet.ne.jp/~shikanodai-ah/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G29005"
 },
 {
-"pref": "奈良県",
-"q": "さつき台ペットクリニック 生駒市",
+"pref": "",
+"url": "https://www.satukidai-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G29006"
 },
 {
-"pref": "奈良県",
-"q": "西川愛犬病院 生駒市",
+"pref": "",
+"url": "http://nara-vma.or.jp/vetinfo/detail.php?no=61",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G51046"
 },
 {
-"pref": "石川県",
-"q": "なかがわ動物病院 小松市 診療時間",
+"pref": "",
+"url": "https://www.nakagawajui.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G17004"
 },
 {
-"pref": "奈良県",
-"q": "エトスベットクリニック 生駒市 診療時間",
+"pref": "",
+"url": "https://www.ethos.vet/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G29007"
 },
 {
-"pref": "奈良県",
-"q": "Rootsどうぶつ病院 生駒市 診療時間",
+"pref": "",
+"url": "https://www.roots-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G29010"
 },
 {
-"pref": "新潟県",
-"q": "ステラ動物病院 長岡市 診療時間",
+"pref": "",
+"url": "https://stellav.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G15043"
 },
 {
-"pref": "長野県",
-"q": "あずさ家畜医院 松本市 診療時間",
-"id": "G20030"
-},
-{
-"pref": "新潟県",
-"q": "紺和動物病院 長岡市 診療時間",
-"id": "G50273"
-},
-{
-"pref": "埼玉県",
-"q": "たぐち動物病院 久喜市 診療時間",
+"pref": "",
+"url": "https://musashinokuni-amc.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G50598"
 },
 {
-"pref": "新潟県",
-"q": "たぐち動物病院 長岡市 診療時間",
-"id": "G50599"
-},
-{
-"pref": "奈良県",
-"q": "タガワアニマルホームドクター 生駒市 診療時間",
+"pref": "",
+"url": "http://tagawa-animal.com/forbeginner",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G51045"
 },
 {
-"pref": "埼玉県",
-"q": "おひさま動物病院 深谷市 診療時間",
-"id": "G51546"
-},
-{
-"pref": "大阪府",
-"q": "ウィン動物病院 池田市 診療時間",
+"pref": "",
+"url": "https://www.winah.jp/shinryou",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス)",
+"max": 3,
 "id": "G51605"
 }
-],
-"fetch": []
+]
 }
