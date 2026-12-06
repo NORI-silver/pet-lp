@@ -1,406 +1,550 @@
 {
-"_note": "w-hospital batch29 search",
-"search": [
+"_note": "w-hospital batch30 sites + shimane",
+"search": [],
+"fetch": [
 {
 "pref": "兵庫県",
-"q": "川西池田いぬとねこの病院 川西市",
+"url": "https://kawanishi-ikeda-dch.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G28112"
 },
 {
 "pref": "兵庫県",
-"q": "多田動物病院 川西市",
+"url": "https://www.anicli24.com/petclinic/%E5%85%B5%E5%BA%AB%E7%9C%8C/%E5%B7%9D%E8%A5%BF%E5%B8%82/%E8%A5%BF%E5%A4%9A%E7%94%B0",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G28113"
 },
 {
 "pref": "兵庫県",
-"q": "離山動物病院 川西市",
+"url": "https://hanareyama-ah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G28116"
 },
 {
 "pref": "青森県",
-"q": "アリス動物病院 八戸市",
+"url": "https://aomori-jyuishikai.jp/clinic/sanpachi/512/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G02021"
 },
 {
 "pref": "青森県",
-"q": "あおば動物病院 八戸市",
+"url": "https://www.aoba-ah.co.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G02020"
 },
 {
 "pref": "青森県",
-"q": "ごとう動物病院 八戸市",
+"url": "http://goto-animalhp.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G02024"
 },
 {
 "pref": "青森県",
-"q": "さいがみ動物クリニック 八戸市",
+"url": "https://www.saigami.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G02025"
 },
 {
 "pref": "青森県",
-"q": "シエロ動物病院 八戸市",
+"url": "https://aomori-jyuishikai.jp/clinic/sanpachi/143/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G02026"
 },
 {
 "pref": "青森県",
-"q": "白銀犬と猫の病院 八戸市",
+"url": "https://aomori-jyuishikai.jp/clinic/sanpachi/129/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G02027"
 },
 {
 "pref": "青森県",
-"q": "どうぶつの森クリニック 八戸市",
+"url": "https://dobutsunomori-clinic.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G02028"
 },
 {
 "pref": "青森県",
-"q": "ファインド動物病院 八戸市",
+"url": "https://www.find-animalclinic.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G02029"
 },
 {
 "pref": "青森県",
-"q": "不二動物病院 八戸市",
+"url": "https://www.fuji-ah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G02030"
 },
 {
 "pref": "青森県",
-"q": "めざわ動物病院 八戸市",
+"url": "https://www.mezawa-ah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G02031"
 },
 {
 "pref": "青森県",
-"q": "やすだ動物病院 八戸市",
-"id": "G02032"
-},
-{
-"pref": "青森県",
-"q": "ユーカリ動物病院 八戸市",
+"url": "https://yuukari-ah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G02033"
 },
 {
 "pref": "奈良県",
-"q": "エトスベットクリニック 生駒市",
+"url": "https://www.ethos.vet/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G29007"
 },
 {
 "pref": "奈良県",
-"q": "のびペットクリニック 生駒市",
+"url": "https://nobi-pc.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G29008"
 },
 {
 "pref": "奈良県",
-"q": "わくだ動物病院 生駒市",
+"url": "https://www.wakuda-ah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G29009"
 },
 {
 "pref": "奈良県",
-"q": "Rootsどうぶつ病院 生駒市",
+"url": "https://www.roots-ah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G29010"
 },
 {
 "pref": "奈良県",
-"q": "タガワアニマルホームドクター 生駒市",
+"url": "http://tagawa-animal.com/greeting",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G51045"
 },
 {
 "pref": "神奈川県",
-"q": "アニイ動物病院 小田原市",
+"url": "https://www.anyah.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G14026"
 },
 {
 "pref": "神奈川県",
-"q": "伊藤動物病院 小田原市",
+"url": "https://ito-ahp.jp/schedule/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G14027"
 },
 {
 "pref": "神奈川県",
-"q": "Swingどうぶつ病院 小田原市",
-"id": "G14028"
-},
-{
-"pref": "神奈川県",
-"q": "おだわら動物病院 小田原市",
+"url": "https://oah.co.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G14029"
 },
 {
 "pref": "神奈川県",
-"q": "鴨宮動物病院 小田原市",
+"url": "https://kamonomiya-ah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G14030"
 },
 {
 "pref": "神奈川県",
-"q": "クレオ動物病院 小田原市",
+"url": "https://creoah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G14031"
 },
 {
 "pref": "神奈川県",
-"q": "こころ犬猫病院 小田原市",
-"id": "G14032"
-},
-{
-"pref": "神奈川県",
-"q": "Talk動物病院 小田原市",
+"url": "https://talkanimal-cl.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G14033"
 },
 {
 "pref": "神奈川県",
-"q": "ミユキ動物病院 小田原市",
+"url": "https://www.miyuki-ah.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G14034"
 },
 {
 "pref": "神奈川県",
-"q": "ぷるーと動物病院 小田原市",
+"url": "https://pluto.life.coocan.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G14035"
 },
 {
 "pref": "神奈川県",
-"q": "ほたる動物病院 小田原市",
+"url": "https://www.hotaru-ah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G14036"
 },
 {
-"pref": "神奈川県",
-"q": "村山動物病院 小田原市",
-"id": "G14037"
-},
-{
 "pref": "山口県",
-"q": "佐々木動物病院 下関市",
+"url": "https://www.buffett-code.com/company/8goiwb8mzh/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G35078"
 },
 {
 "pref": "山口県",
-"q": "たくら動物病院 下関市",
+"url": "https://takura-animal.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G35079"
 },
 {
 "pref": "山口県",
-"q": "中島動物病院 下関市",
+"url": "https://www.yelp.com/biz/%E4%B8%AD%E5%B3%B6%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-%E4%B8%8B%E9%96%A2%E5%B8%82",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G35080"
 },
 {
 "pref": "山口県",
-"q": "よしむら動物病院 下関市",
-"id": "G35081"
-},
-{
-"pref": "山口県",
-"q": "viviペットクリニック 下関市",
-"id": "G35082"
-},
-{
-"pref": "山口県",
-"q": "たかはしペットクリニック 下関市",
+"url": "https://pet-db.pet-systems.com/facility/fe2df1d8-c302-5091-bf28-152450401fee",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G35083"
 },
 {
 "pref": "山口県",
-"q": "くどう動物病院 下関市",
+"url": "https://www.kudo-ah.net/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G35084"
 },
 {
 "pref": "山口県",
-"q": "しものせき動物病院 下関市",
-"id": "G35085"
-},
-{
-"pref": "山口県",
-"q": "ラリーペットクリニック 下関市",
+"url": "https://rallypet.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G35086"
 },
 {
 "pref": "山口県",
-"q": "なつ動物病院 下関市",
+"url": "https://natsu-ah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G35087"
 },
 {
 "pref": "山口県",
-"q": "ももまるペットクリニック 下関市",
+"url": "https://www.momomaru-pet-clinic.ci-hp.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G35088"
 },
 {
-"pref": "山口県",
-"q": "とと動物病院 下関市",
-"id": "G35089"
-},
-{
 "pref": "岐阜県",
-"q": "あづペットクリニック 大垣市",
+"url": "https://www.az-pet.com/clinic/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G21020"
 },
 {
 "pref": "岐阜県",
-"q": "いけだ動物病院 大垣市",
+"url": "http://www.ikeda-ah.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G21022"
 },
 {
 "pref": "岐阜県",
-"q": "岩田ペットクリニック 大垣市",
-"id": "G21025"
-},
-{
-"pref": "岐阜県",
-"q": "大垣ミラン動物病院 大垣市",
-"id": "G21027"
-},
-{
-"pref": "岐阜県",
-"q": "おおしお動物病院 大垣市",
+"url": "http://ooshio-ah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G21028"
 },
 {
 "pref": "岐阜県",
-"q": "小川獣医科 大垣市",
+"url": "http://www.ogawa-ah.net/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G21031"
 },
 {
 "pref": "岐阜県",
-"q": "杉田動物病院 大垣市",
+"url": "https://www.lets-gifu.com/spot/19472/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G21033"
 },
 {
 "pref": "岐阜県",
-"q": "たけうち動物病院 大垣市",
+"url": "https://takeuchi-ac.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G21034"
 },
 {
 "pref": "岐阜県",
-"q": "十葉動物病院 大垣市",
+"url": "https://zippa-ac.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G21035"
 },
 {
 "pref": "岐阜県",
-"q": "動物クリニックみどりの屋根 大垣市",
+"url": "https://www.midorinoyane.jp/info.html",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G21036"
 },
 {
 "pref": "岐阜県",
-"q": "波須ペットクリニック 大垣市",
+"url": "https://www.hasu-pet.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G21037"
 },
 {
 "pref": "岐阜県",
-"q": "中村獣医科病院 大垣市",
+"url": "https://www.vet-nakamura.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G51034"
 },
 {
 "pref": "福岡県",
-"q": "あらきまち動物病院 久留米市",
+"url": "https://e-fukujyu.com/animalhosp/%E3%81%82%E3%82%89%E3%81%8D%E3%81%BE%E3%81%A1%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G40114"
 },
 {
 "pref": "福岡県",
-"q": "南町にい動物病院 久留米市",
+"url": "https://nii-ah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G40116"
 },
 {
 "pref": "福岡県",
-"q": "杉本動物病院 久留米市",
+"url": "https://e-fukujyu.com/animalhosp/%E6%9D%89%E6%9C%AC%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G40173"
 },
 {
 "pref": "福岡県",
-"q": "くるめ犬猫クリニック 久留米市",
+"url": "https://krmdcclinic.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G40206"
 },
 {
 "pref": "福岡県",
-"q": "ケントペットクリニック 久留米市",
+"url": "https://kentpet.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G40207"
 },
 {
 "pref": "福岡県",
-"q": "佐藤動物病院 久留米市",
-"id": "G40208"
-},
-{
-"pref": "福岡県",
-"q": "シュガー動物病院 久留米市",
-"id": "G40209"
-},
-{
-"pref": "福岡県",
-"q": "高尾動物病院 久留米市",
+"url": "https://takao-pc.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G40210"
 },
 {
 "pref": "福岡県",
-"q": "どんペットクリニック 久留米市",
+"url": "https://www.don-petclinic.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G40211"
 },
 {
 "pref": "福岡県",
-"q": "宮原動物病院 久留米市",
-"id": "G40212"
-},
-{
-"pref": "福岡県",
-"q": "もり犬猫病院 久留米市",
+"url": "https://moriinunekoah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G40213"
 },
 {
 "pref": "福岡県",
-"q": "森田獣医科医院 久留米市",
+"url": "https://thirteensales.com/ja/company/304085",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G40214"
 },
 {
 "pref": "愛知県",
-"q": "大島獣医科病院 安城市",
+"url": "https://www.oshima-vet.jp/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G50141"
 },
 {
 "pref": "愛知県",
-"q": "りんごの樹動物病院 安城市",
+"url": "https://www.appleah.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G50396"
 },
 {
 "pref": "愛知県",
-"q": "ミドリペットクリニック 安城市",
+"url": "https://www.midori-petclinic.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G50440"
 },
 {
 "pref": "愛知県",
-"q": "さくらい動物病院 安城市",
-"id": "G50640"
-},
-{
-"pref": "愛知県",
-"q": "あいち犬猫医療センター 安城市",
+"url": "https://www.sugiuravet.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G50815"
 },
 {
 "pref": "愛知県",
-"q": "三尾動物病院 安城市",
+"url": "https://aichi-vet.or.jp/clinic/mio-ah.html",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G51141"
 },
 {
 "pref": "愛知県",
-"q": "スペイクリニックトラ 安城市",
+"url": "https://sc-tora.hp.peraichi.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G51223"
 },
 {
 "pref": "愛知県",
-"q": "新安城どうぶつ病院 安城市",
+"url": "http://shinanjyo.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G51224"
 },
 {
 "pref": "愛知県",
-"q": "青山動物病院 安城市",
+"url": "https://aichi-vet.or.jp/clinic/aoyama-ah.html",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G51225"
 },
 {
 "pref": "愛知県",
-"q": "ぐれーぷ動物病院 安城市",
+"url": "https://aichi-vet.or.jp/clinic/grape-ah.html",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G51226"
 },
 {
 "pref": "愛知県",
-"q": "あおみ動物病院 安城市",
+"url": "https://www.aomi-ac.com/",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G51227"
 },
 {
 "pref": "愛知県",
-"q": "桜町動物病院 安城市",
+"url": "https://aichi-vet.or.jp/clinic/sakuramachi-ah.html",
+"noscript": true,
+"follow": "(?i)(access|info|about|clinic|guide|hour|time|outline|map|shinryo|gaiyo|annai|診療|案内|アクセス|概要|病院紹介)",
+"max": 3,
 "id": "G51670"
+},
+{
+"pref": "島根県",
+"url": "https://s-va.or.jp/hospital/",
+"noscript": true,
+"follow": "s-va\\.or\\.jp/(hospital/.+|hospital/page/\\d+)",
+"max": 60,
+"id": "SVA"
+},
+{
+"pref": "島根県",
+"url": "https://www.city.matsue.lg.jp/soshikikarasagasu/kankyoenergybu_kankyoenergyka/gomi_kankyo_pet/3_1/11553.html",
+"noscript": true,
+"follow": "\\.pdf$",
+"max": 3,
+"id": "MATSUE"
 }
-],
-"fetch": []
+]
 }
