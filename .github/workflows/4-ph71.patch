@@ -1,0 +1,163 @@
+diff --git a/tests/pricefmt.test.cjs b/tests/pricefmt.test.cjs
+new file mode 100644
+index 0000000..b9d6b12
+--- /dev/null
++++ b/tests/pricefmt.test.cjs
+@@ -0,0 +1,5 @@
++// 料金の見出し（tools/pricefmt.py）：公式の文にある数字だけを使い、税を決めつけず、読み落としで「最安」を間違えない。
++const { execFileSync } = require("child_process");
++const out = execFileSync("python3", ["tools/pricefmt_selftest.py"], { encoding: "utf-8" });
++if (!/PRICEFMT_OK/.test(out)) { console.error(out); process.exit(1); }
++console.log("pricefmt: " + out.trim());
+diff --git a/tools/cardpolicy.py b/tools/cardpolicy.py
+index 22ec6eb..775438e 100644
+--- a/tools/cardpolicy.py
++++ b/tools/cardpolicy.py
+@@ -474,8 +474,17 @@ def card(blk, h, cat, more=None, compact=False):
+             val = f["sum"]
+         _fl2.append((icn, lab, val, f))
+     fl = _fl2
++    _hl = {}  # 料金の見出し（2026-12-07）：公式の文から「単位 ¥最安〜（税の表記）」。作れない文は公式の文のまま。全文は「詳しく見る」の先頭に残す
++    if cat in ("hotel", "trainer", "sitter"):
++        from pricefmt import headline as _headline
++        for _k, (icn, lab, val, f) in enumerate(fl):
++            if icn == "yen" and isinstance(f, dict) and val and val == f.get("v") and not f.get("sum"):
++                _hv = _headline(val, cat)
++                if _hv:
++                    _hl[_k] = _hv
++                    _full.append(("料金（全文）", val, f.get("src"), f.get("checked")))
+     from cardtext import tidy as _tidy  # 写したままの印・区切り・かっこ・ほかの分野の文を取る（Nori 2026-11-30 のスクショ）
+-    fl = [(i_, l_, _tidy(v_, l_, cat) if isinstance(v_, str) else v_, f_) for i_, l_, v_, f_ in fl]
++    fl = [(i_, l_, _hl[k_] if k_ in _hl else (_tidy(v_, l_, cat) if isinstance(v_, str) else v_), f_) for k_, (i_, l_, v_, f_) in enumerate(fl)]
+     loc = "" if any(v == locv or (cat in ("trainer", "trim") and v and locv in v) for _, _, v, _ in fl) else f'<p class="pc-loc pin"><span>{E(locv)}</span></p>'  # 同じ文を2回出さない
+     cl = h.get("closed")  # いま受け入れを休止（公式サイトの表示）。JSなしでも見える札と、さがす箱(find.js)が読む目印
+     if cl: ot = ot[:-1] + ' data-closed="1">'
+diff --git a/tools/pricefmt.py b/tools/pricefmt.py
+new file mode 100644
+index 0000000..43e05ef
+--- /dev/null
++++ b/tools/pricefmt.py
+@@ -0,0 +1,72 @@
++"""カードの料金の見出し（2026-12-07、Nori の設計方針）。公式サイトの料金の文から、「単位 ¥最安〜（税の表記）」を作る。
++決まり：数字は必ずもとの文にある数字だけ。税は決めつけない（書いてなければ「税の記載なし」）。
++単位と金額が近くに並んでいる所だけ読む。追加・延長・割引・コース総額・相談・例の文は読まない。
++読み落とした文に、同じ単位でもっと安い金額があるときは作らない。自信が持てない文は None を返し、呼ぶ側は公式の文をそのまま出す。推測しない。"""
++import re
++
++_FW = str.maketrans("０１２３４５６７８９，．", "0123456789,.")
++_A = r"(?:[¥￥]\s*([0-9][0-9,]*)(?:\s*円)?|([0-9][0-9,]*)\s*円)"
++_SKIP = re.compile(r"延長|追加|オプション|割増|割引|お得|値上げ|値下げ|以降|超過|超える|超えた|入会|登録料|入学|交通費|出張費|出張料|送迎|キャンセル|上限|最大|無料|別途|深夜|早朝|時間外|保険|ワクチン|予防|合計|総額|月額|月々|年会費|会費|クール|コース|全\s*\d+\s*回|\d+\s*回分|回数券|[+＋]|プラス|会員|メンバー|超え|回目|ポイント|キャンペーン|カウンセリング|相談|体験|見学|初回|お試し|例[）)：:]|km|キロ|地域|距離|お住まい|ブラッシング|オプション")
++_SPLIT = re.compile(r"[。\n／;；]|(?<=円)\s*[、,]|(?<=円\))\s*[、,]|(?<=税込\))\s*[、,]")
++_UN = {
++    "1泊": r"(?:1\s*泊(?:\s*2\s*日)?|一泊|宿泊|お泊まり)",
++    "1日": r"(?:1\s*日(?!\s*[0-9])|日帰り)",
++    "1回": r"(?:1\s*回|1\s*レッスン|1\s*コマ|1\s*訪問)",
++    "60分": r"(?:60\s*分|1\s*時間)", "30分": r"(?:30\s*分)", "45分": r"(?:45\s*分)", "90分": r"(?:90\s*分)",
++}
++_PREF = {"hotel": ("1泊", "1日"), "trainer": ("1回", "60分"), "sitter": ("60分", "1回", "45分", "30分", "90分")}
++_TAXRX = (("税込", re.compile(r"税\s*込|込み|内税")), ("税抜", re.compile(r"税\s*(?:抜|別)|外税")))
++_ALT = re.compile(r"[(（]\s*税\s*(?:込|抜|別)\s*[:：]?\s*[¥￥]?\s*[0-9]|税\s*(?:込|抜|別)\s*[:：]?\s*[¥￥]\s*[0-9]+\s*[)）]")
++_FROMAFTER = re.compile(r"\s*[)）]?\s*(?:から|[〜～~]|以上|より)")
++
++
++def _n(s):
++    return s.translate(_FW)
++
++
++def _tax(seg):
++    hit = [lab for lab, rx in _TAXRX if rx.search(seg)]
++    return hit[0] if len(hit) == 1 else None
++
++
++def _grab(seg, cat, tax_default):
++    out = []
++    for u in _PREF[cat]:
++        r1 = re.compile(_UN[u] + r"[^0-9¥￥円]{0,18}?(?:\(?[0-9]+\s*(?:時間|分|kg|㎏|Kg|KG)[^0-9¥￥円]{0,6}\)?[^0-9¥￥円]{0,6})?" + _A)
++        r2 = re.compile(_A + r"\s*[/／]?\s*(?:" + _UN[u] + ")")
++        for rx in (r1, r2):
++            for m in rx.finditer(seg):
++                a = int((m.group(1) or m.group(2)).replace(",", ""))
++                end = m.end() if rx is r1 else m.end(2 if m.group(2) else 1)
++                out.append((a, u, _tax(seg) or tax_default, bool(_FROMAFTER.match(seg[end:end + 6]))))
++    return out
++
++
++def headline(text, cat):
++    """料金の文 → 「1泊 ¥4,000〜（税込）」の形。作れなければ None。"""
++    if cat not in _PREF or not text: return None
++    t = _n(text)
++    if _ALT.search(t): return None  # 税込と税抜の金額が両方ある文は、どちらが基本か決めない
++    tax_default = _tax(t)
++    got, skipped, allamts = [], [], []
++    for seg in _SPLIT.split(t):
++        if not seg.strip(): continue
++        if _SKIP.search(seg):
++            skipped += _grab(seg, cat, None)
++            continue
++        if len(re.findall(_A, seg)) > 1 and re.search(r"[×✕x]", seg): continue
++        g = _grab(seg, cat, tax_default)
++        got += g
++        allamts += [int((m.group(1) or m.group(2)).replace(",", "")) for m in re.finditer(_A, seg)]
++        if not g: skipped += [(int((m.group(1) or m.group(2)).replace(",", "")), None, None, False) for m in re.finditer(_A, seg)]  # 単位のない金額（別の項目の金額かもしれない）
++    if not got: return None
++    units = [p for p in _PREF[cat] if any(g[1] == p for g in got)]
++    u = units[0]
++    use = sorted([g for g in got if g[1] == u], key=lambda g: g[0])
++    lo = use[0]
++    if any((s[1] == u or s[1] is None) and s[0] < lo[0] for s in skipped): return None
++    if allamts and min(allamts) < lo[0]: return None  # 同じ文に、もっと安い金額（別の項目かもしれない）がある
++    mark = "〜" if len(set(allamts)) > 1 or any(g[3] for g in use) else ""
++    out = f"{u} ¥{lo[0]:,}{mark}（{lo[2] or '税の記載なし'}）"
++    nums = {int(x.replace(",", "")) for x in re.findall(r"[0-9][0-9,]*", t) if x.replace(",", "").isdigit()}
++    return out if lo[0] in nums else None
+diff --git a/tools/pricefmt_selftest.py b/tools/pricefmt_selftest.py
+new file mode 100644
+index 0000000..03a4eaf
+--- /dev/null
++++ b/tools/pricefmt_selftest.py
+@@ -0,0 +1,45 @@
++import json, os, re, sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++from pricefmt import headline
++CASES = [
++    ("hotel", "1泊：小型犬4,000円・中型犬4,500円", "1泊 ¥4,000〜（税の記載なし）"),
++    ("hotel", "1泊5,000円から（税抜）", "1泊 ¥5,000〜（税抜）"),
++    ("hotel", "一泊料金：6kg未満 ¥4,400 (税込)", "1泊 ¥4,400（税込）"),
++    ("hotel", "1泊：小型犬 ¥4,000", "1泊 ¥4,000（税の記載なし）"),
++    ("hotel", "24時間営業：● 60分3000円", None),
++    ("hotel", "ホテル1泊 ¥4,500（税込 ¥4,950）", None),
++    ("trainer", "1回 3,000円(税込)", "1回 ¥3,000（税込）"),
++    ("trainer", "カウンセリング(60分)：4,000円", None),
++    ("trainer", "1回あたり5,500円 1回あたり550円お得", None),
++    ("sitter", "60分 1400円", "60分 ¥1,400（税の記載なし）"),
++    ("sitter", "1日1回：(8kg未満) 2800円／(18kg未満) 3100円／(8kg未満) 1000円", None),
++    ("sitter", "交通費1回300円～500円。30分以上かかる地域1回1,000円", None),
++    ("trim", "1泊5,000円", None),
++]
++bad = 0
++for cat, t, want in CASES:
++    got = headline(t, cat)
++    if got != want:
++        bad += 1; print("NG", cat, t, "->", got, "want", want)
++# 実データ：見出しの金額は、もとの文にある数字だけ。単位は決まった語だけ。
++here = os.path.dirname(os.path.abspath(__file__))
++for cat, fn in (("hotel", "hotels.json"), ("trainer", "trainers.json"), ("sitter", "sitters.json")):
++    d = json.load(open(os.path.join(here, fn), encoding="utf-8"))
++    L = d if isinstance(d, list) else next(v for v in d.values() if isinstance(v, list))
++    n = made = 0
++    for r in L:
++        for f in r.get("facts", []):
++            if f.get("k") != "料金": continue
++            n += 1
++            h = headline(f["v"], cat)
++            if not h: continue
++            made += 1
++            m = re.match(r"^(1泊|1日|1回|30分|45分|60分|90分) ¥([0-9,]+)(〜?)（(税込|税抜|税の記載なし)）$", h)
++            if not m: bad += 1; print("NG form", r["id"], h); continue
++            amt = int(m.group(2).replace(",", ""))
++            nums = {int(x.replace(",", "")) for x in re.findall(r"[0-9][0-9,]*", f["v"].translate(str.maketrans("０１２３４５６７８９，", "0123456789,"))) if x.replace(",", "").isdigit()}
++            if amt not in nums: bad += 1; print("NG number", r["id"], h, f["v"][:60])
++            if m.group(4) != "税の記載なし" and not re.search("税|込|抜|別", f["v"]): bad += 1; print("NG tax", r["id"], h)
++    print(cat, "料金", n, "見出し", made)
++print("PRICEFMT_OK" if not bad else "PRICEFMT_NG %d" % bad)
++sys.exit(1 if bad else 0)
