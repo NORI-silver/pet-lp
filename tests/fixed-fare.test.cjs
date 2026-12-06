@@ -44,4 +44,10 @@ const rb = C('D0ec95b6').fare.roundBack; delete C('D0ec95b6').fare.roundBack;
 const noBack = price('D0ec95b6', rt); C('D0ec95b6').fare.roundBack = rb;
 assert.equal(withBack.amount - noBack.amount, 10 * 165);
 assert.ok(withBack.planNote.includes('目的地からお迎えの場所に戻る回送代'));
+// M'sC 札幌（P073、公式サイトの料金表 2026-12-06）：2,780円で7kmまで・8〜30kmは1kmごとに140円・31km〜120円（税込）、迎車は札幌市などは無料、22〜7時は乗る時刻で2割増し、新千歳空港は片道6,480円
+assert.equal(price('D6e81a18', { pickup: '札幌市中央区', dropoff: '札幌市白石区', at: '2026-12-10 14:00', km: 10, pick: 5 }).amount, 2780 + 3 * 140);
+assert.equal(price('D6e81a18', { pickup: '札幌市北区', dropoff: '江別市', at: '2026-12-10 14:00', km: 40, pick: 8 }).amount, 2780 + 23 * 140 + 10 * 120);
+assert.equal(price('D6e81a18', { pickup: '札幌市中央区', dropoff: '札幌市白石区', at: '2026-12-10 23:00', km: 10, pick: 5 }).amount, Math.floor((2780 + 3 * 140) * 1.2));
+r = price('D6e81a18', { pickup: '札幌市厚別区', dropoff: '新千歳空港', at: '2026-12-10 09:00', km: 45, pick: 10 });
+assert.equal(r.amount, 6480); assert.equal(r.fixed, true);
 console.log('PASS: site fixed fares (airport) and transcribed fare tables');
