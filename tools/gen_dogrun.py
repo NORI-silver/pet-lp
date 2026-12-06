@@ -681,7 +681,7 @@ def render_article(ctx, a):
 """ + ctx["foot_noband"]()
 
 # ── 全国のページ（/dogrun/） ──
-HUB_MAX = 5
+HUB_MAX = 4
 
 
 def render_hub(ctx):
