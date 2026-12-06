@@ -7965,6 +7965,48 @@
     "no": []
    },
    "points": []
+  },
+  {
+   "id": "D33912e1",
+   "name": "和歌山ペットタクシー",
+   "pref": "和歌山県",
+   "areas": [
+    "和歌山",
+    "大阪",
+    "奈良",
+    "京都",
+    "兵庫",
+    "滋賀"
+   ],
+   "area_text": "和歌山県海南市から近畿圏内へお迎え・行き先は全国",
+   "shop": [
+    34.16,
+    135.21
+   ],
+   "fare": null,
+   "pay": "現金・カード・QRコード決済・電子マネー・振込",
+   "url": "https://sites.google.com/view/kazuakimori/home",
+   "long": true,
+   "hours": "",
+   "flex": false,
+   "closed": [],
+   "lead_days": 0,
+   "cut": null,
+   "animals": {
+    "all": true,
+    "only": false,
+    "ok": [],
+    "no": []
+   },
+   "car_type": "軽自動車",
+   "limits": [
+    "同乗は2人まで",
+    "大型犬1頭まで"
+   ],
+   "points": [
+    "当日予約可",
+    "カード払い可"
+   ]
   }
  ],
  "partner_points": {
