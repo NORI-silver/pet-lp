@@ -1,48 +1,36 @@
 {
- "_note": "w-dogrun 12/6 #31 fetch",
- "search": [],
+ "_note": "w-dogrun 12/6 #32 fetch",
+ "search": [
+  {
+   "pref": "N32:北海道",
+   "q": "苫小牧市 北光町未来の森公園 ドッグラン"
+  },
+  {
+   "pref": "N32:茨城県",
+   "q": "日立市 河原子北浜スポーツ広場 ドッグラン 利用規程"
+  }
+ ],
  "fetch": [
   {
-   "pref": "N31:x",
-   "url": "https://www.dalwhinnie-village.com/dog-run",
+   "pref": "N32:x",
+   "url": "https://www.city.tomakomai.hokkaido.jp/kurashi/sonota/pet/corona.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|village|park)",
-   "max": 5
+   "follow": "(?i)(dog|ドッグ|ドック|pet|ペット|access|アクセス|riyou|利用|kitei|規程|規約|annai|案内|kitamirai|mirai|kawarago|sports)",
+   "max": 6
   },
   {
-   "pref": "N31:x",
-   "url": "https://www.dalwhinnie-village.com/",
+   "pref": "N32:x",
+   "url": "https://www.city.hitachi.lg.jp/kurashi_tetsuzuki/pet/1007197/1002335.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|village|park)",
-   "max": 5
+   "follow": "(?i)(dog|ドッグ|ドック|pet|ペット|access|アクセス|riyou|利用|kitei|規程|規約|annai|案内|kitamirai|mirai|kawarago|sports)",
+   "max": 6
   },
   {
-   "pref": "N31:x",
-   "url": "https://www.dogresort-hitachi.com/dayuse/",
+   "pref": "N32:x",
+   "url": "https://www.city.hitachi.lg.jp/shisetsu/sports/1003927/1003929.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|village|park)",
-   "max": 5
-  },
-  {
-   "pref": "N31:x",
-   "url": "https://www.dogresort-hitachi.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|village|park)",
-   "max": 5
-  },
-  {
-   "pref": "N31:x",
-   "url": "https://ishikari-kanri.main.jp/park_tar/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|village|park)",
-   "max": 5
-  },
-  {
-   "pref": "N31:x",
-   "url": "https://www.city.ishikari.hokkaido.jp/soshiki/toshis/2915.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|village|park)",
-   "max": 5
+   "follow": "(?i)(dog|ドッグ|ドック|pet|ペット|access|アクセス|riyou|利用|kitei|規程|規約|annai|案内|kitamirai|mirai|kawarago|sports)",
+   "max": 6
   }
  ]
 }
