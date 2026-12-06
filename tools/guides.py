@@ -817,6 +817,14 @@ GUIDES.extend(TOPIC_GUIDES21)
 from guides_topics22 import TOPIC_GUIDES22
 GUIDES.extend(TOPIC_GUIDES22)
 
+# 第23弾：フェレットの副腎・爬虫類のくる病・うさぎのごはん・インコのごはん・猫の耳が聞こえない（tools/guides_topics23.py、2026-12-06）。
+from guides_topics23 import TOPIC_GUIDES23
+GUIDES.extend(TOPIC_GUIDES23)
+
+# 第24弾：犬の体温と熱・犬の生理・犬の血便・何歳からシニア・避妊去勢の時期（tools/guides_topics24.py、2026-12-06）。
+from guides_topics24 import TOPIC_GUIDES24
+GUIDES.extend(TOPIC_GUIDES24)
+
 for guide in GUIDES:
     if guide["slug"] == "hospital":
         guide["sections"].append(("病院名から行き方と移動の準備を調べる", [("links", [
