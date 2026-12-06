@@ -783,6 +783,9 @@ GUIDES.extend(TOPIC_GUIDES10)
 # 第11弾：猫の糖尿病・ノミ対策・犬の分離不安・子犬の甘噛み・猫の毛玉（tools/guides_topics11.py、2026-12-06）。
 from guides_topics11 import TOPIC_GUIDES11
 GUIDES.extend(TOPIC_GUIDES11)
+# 第12弾：犬の子宮蓄膿症・胃拡張胃捻転・クッシング症候群・猫のぜんそく・犬の白内障（tools/guides_topics12.py、2026-12-06）。
+from guides_topics12 import TOPIC_GUIDES12
+GUIDES.extend(TOPIC_GUIDES12)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
