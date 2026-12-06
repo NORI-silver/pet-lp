@@ -804,6 +804,9 @@ GUIDES.extend(TOPIC_GUIDES17)
 # 第18弾：人にうつるペットの病気・犬猫の海外渡航・飼い犬の咬傷の届出・地域猫・ペットフードの表示（tools/guides_topics18.py、2026-12-06）。
 from guides_topics18 import TOPIC_GUIDES18
 GUIDES.extend(TOPIC_GUIDES18)
+# 第19弾：子犬・子猫を買うときの決まり・子猫を見つけたら・集合住宅の決まり・猫の室内飼い・散歩のマナー（tools/guides_topics19.py、2026-12-06）。
+from guides_topics19 import TOPIC_GUIDES19
+GUIDES.extend(TOPIC_GUIDES19)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
