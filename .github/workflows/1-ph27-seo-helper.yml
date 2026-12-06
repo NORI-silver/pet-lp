@@ -1,0 +1,61 @@
+# 一時の補助。#1155 の枝（NORI-silver-ph25h-out）に最新の main を取り込み、tools/lastmod.json は main のものを取って、リポジトリの生成器で作り直す。手で直さない。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-ph27h']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: main を取り込む
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main NORI-silver-ph25h-out
+          git log -1 --format='base %H' origin/main
+          git log -1 --format='prhead %H' origin/NORI-silver-ph25h-out
+          git checkout -q -B work origin/NORI-silver-ph25h-out
+          rc=0; git merge --no-edit origin/main > /tmp/merge.log 2>&1 || rc=$?
+          cat /tmp/merge.log | tail -8
+          if [ $rc -ne 0 ]; then
+            git diff --name-only --diff-filter=U > /tmp/unmerged.txt; echo "UNMERGED $(tr '\n' ' ' < /tmp/unmerged.txt)"
+            if [ "$(cat /tmp/unmerged.txt)" != "tools/lastmod.json" ]; then echo "UNEXPECTED CONFLICT"; exit 1; fi
+            git checkout --theirs tools/lastmod.json; git add tools/lastmod.json; git commit -q --no-edit
+          fi
+          git log -1 --format='MERGED %H'
+      - name: 作り直し2回（バイト一致の確認）
+        run: |
+          for i in 1 2; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git diff HEAD | md5sum > /tmp/dm$i.txt; echo "pass $i diffmd5 $(cat /tmp/dm$i.txt)"; done; echo "diff-md5 same: $(cmp -s /tmp/dm1.txt /tmp/dm2.txt && echo yes || echo no)"
+          echo "LASTMOD_MD5 $(md5sum tools/lastmod.json)"
+          node -e "const z=require('zlib'),fs=require('fs');console.log('ROJIN_GZ_AFTER',z.gzipSync(fs.readFileSync('rojin-home/index.html','utf8'),{level:9}).length)"
+          git status --short | head -20
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "TEST FAIL exit=$rc $f"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          exit $fail
+      - name: コミットと反映
+        run: |
+          git status --porcelain | awk '{print $2}' | grep -v -E '^(.github/)' > /tmp/commitset.txt; echo "COMMITSET files $(wc -l < /tmp/commitset.txt)"
+          if [ -s /tmp/commitset.txt ]; then xargs git add < /tmp/commitset.txt; git commit -qm "[E] 最新の main を取り込み、生成物を作り直し（lastmod.json は生成器の出力）"; fi
+          git push origin HEAD:refs/heads/NORI-silver-ph25h-out
+          git log -1 --format='HEAD %H'
+          git diff origin/main --stat | tail -1
