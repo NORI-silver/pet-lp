@@ -1,326 +1,630 @@
 {
-"_note": "w-hospital batch32 lists search",
-"search": [
+"_note": "w-hospital batch33 list pages",
+"search": [],
+"fetch": [
 {
 "pref": "秋田県",
-"q": "秋田県獣医師会 会員 動物病院 一覧 診療時間"
+"url": "https://www.akitaken-juishikai.or.jp/hospital",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "秋田"
 },
 {
 "pref": "秋田県",
-"q": "秋田市 狂犬病予防注射 委託動物病院 一覧"
+"url": "https://www.akitaken-juishikai.or.jp/rabies",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "秋田市"
 },
 {
 "pref": "香川県",
-"q": "香川県獣医師会 動物病院 一覧 診療時間 休診日"
+"url": "https://www.kagawaken-vet.jp/dutydoc2.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "香川"
 },
 {
 "pref": "香川県",
-"q": "高松市 狂犬病予防注射 動物病院 一覧"
+"url": "https://www.city.takamatsu.kagawa.jp/link/wannyan_pdf.files/R8syuugoutyuusya.pdf",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "高松市"
 },
 {
 "pref": "愛知県",
-"q": "愛知県獣医師会 支部 動物病院 一覧 診療時間 休診日"
+"url": "https://aichi-vet.or.jp/clinic/municipai-search.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "愛知"
 },
 {
 "pref": "神奈川県",
-"q": "神奈川県獣医師会 支部 動物病院 診療時間 休診日 一覧"
+"url": "https://kvma.jp/",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "神奈川"
 },
 {
 "pref": "北海道",
-"q": "北海道獣医師会 支部 小動物 病院 一覧 診療時間"
+"url": "https://www.hokkaido-juishikai.jp/%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2%E4%B8%80%E8%A6%A7%E8%83%86%E6%8C%AF.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "北海道"
 },
 {
 "pref": "兵庫県",
-"q": "兵庫県獣医師会 支部 動物病院 一覧 診療時間"
+"url": "https://www.hyogo-vet-assoc.jp/branch/",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "兵庫"
 },
 {
 "pref": "山口県",
-"q": "山口県獣医師会 動物病院 一覧 診療時間 休診日"
+"url": "https://www.yamaguchi-vet.or.jp/byouin.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "山口"
 },
 {
 "pref": "群馬県",
-"q": "前橋市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.maebashi.gunma.jp/soshiki/kenko/eiseikensa/gyomu/1/1/2/4124.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "前橋市"
 },
 {
 "pref": "和歌山県",
-"q": "和歌山市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.wakayama.wakayama.jp/kurashi/kenko_iryo/1009125/1035774/1002094.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "和歌山市"
 },
 {
 "pref": "福島県",
-"q": "郡山市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.koriyama.lg.jp/soshiki/74/7188.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "郡山市"
 },
 {
 "pref": "北海道",
-"q": "旭川市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.asahikawa.hokkaido.jp/700/723/724/d073097_d/fil/w2104_28.pdf",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "旭川市"
 },
 {
 "pref": "三重県",
-"q": "津市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.info.city.tsu.mie.jp/kurashi/seikatsu_sumai/1002326/1002329.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "津市"
 },
 {
 "pref": "山口県",
-"q": "山口市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.yamaguchi.lg.jp/soshiki/49/67895.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "山口市"
 },
 {
 "pref": "愛知県",
-"q": "一宮市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.ichinomiya.aichi.jp/hokenjo/hoken-eisei/1044007/1000182/1002006.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "一宮市"
 },
 {
 "pref": "長崎県",
-"q": "長崎市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.nagasaki.lg.jp/site/doubutsuaigo/20183.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "長崎市"
 },
 {
 "pref": "北海道",
-"q": "帯広市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.obihiro.hokkaido.jp/kurashi/doubutsu/pet/1003089.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "帯広市"
 },
 {
 "pref": "富山県",
-"q": "富山市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.toyamavet.or.jp/vet_10_toyamatiku.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "富山市"
 },
 {
 "pref": "福島県",
-"q": "福島市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.fukushima.fukushima.jp/soshiki/9/1046/3/4158.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "福島市"
 },
 {
 "pref": "岩手県",
-"q": "盛岡市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.morioka.iwate.jp/kurashi/pet/pet_kurashi/1001674.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "盛岡市"
 },
 {
 "pref": "愛知県",
-"q": "春日井市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.kasugai.lg.jp/kurashi/1033189/1003754/kyouken.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "春日井市"
 },
 {
 "pref": "愛知県",
-"q": "日進市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.nisshin.lg.jp/department/seikatu/kankyou/6/2/9/inu/5260.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "日進市"
 },
 {
 "pref": "三重県",
-"q": "鈴鹿市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.suzuka.lg.jp/faq/kankyo/1008322/1008327.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "鈴鹿市"
 },
 {
 "pref": "広島県",
-"q": "呉市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.kure.lg.jp/soshiki/127/kyoukenbyousyugoutyusya.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "呉市"
 },
 {
 "pref": "兵庫県",
-"q": "加古川市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.kakogawa.lg.jp/soshikikarasagasu/kankyobu/kankyo_hozen/eisei/inu/1413351048760.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "加古川市"
 },
 {
 "pref": "兵庫県",
-"q": "宝塚市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.takarazuka.hyogo.jp/1060685/1060714/1061610/shiiku/1000741.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "宝塚市"
 },
 {
 "pref": "山梨県",
-"q": "甲府市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.kofu.lg.jp/k053/p001739.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "甲府市"
 },
 {
 "pref": "福井県",
-"q": "福井市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.fukui.lg.jp/kurasi/kaiinu/kyouken/p071142.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "福井市"
 },
 {
 "pref": "神奈川県",
-"q": "横須賀市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.yokosuka.kanagawa.jp/3180/g_info/l100050062.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "横須賀市"
 },
 {
 "pref": "島根県",
-"q": "松江市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.matsue.lg.jp/soshikikarasagasu/kankyoenergybu_kankyoenergyka/gomi_kankyo_pet/3_1/13110.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "松江市"
 },
 {
 "pref": "北海道",
-"q": "苫小牧市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.tomakomai.hokkaido.jp/kurashi/sonota/pet/toroku_yobo.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "苫小牧市"
 },
 {
 "pref": "滋賀県",
-"q": "大津市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.otsu.lg.jp/soshiki/021/1442/g/pet/inu/1387768478507.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "大津市"
 },
 {
 "pref": "神奈川県",
-"q": "秦野市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.hadano.kanagawa.jp/soshiki/7/1047/3/1574.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "秦野市"
 },
 {
 "pref": "愛知県",
-"q": "豊川市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.toyokawa.lg.jp/soshiki/sangyokankyo/kankyo/2/1/2/itakudoubutsuhp.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "豊川市"
 },
 {
 "pref": "滋賀県",
-"q": "草津市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.kusatsu.shiga.jp/kurashi/kankyo/petdobutsu/yobochusha.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "草津市"
 },
 {
 "pref": "広島県",
-"q": "東広島市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.higashihiroshima.lg.jp/soshiki/seikatsukankyo/5/9/3292.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "東広島市"
 },
 {
 "pref": "兵庫県",
-"q": "明石市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.akashi.lg.jp/kankyou/dobutsu/kainushi/itaku.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "明石市"
 },
 {
 "pref": "広島県",
-"q": "廿日市市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.hatsukaichi.hiroshima.jp/soshiki/30/26722.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "廿日市市"
 },
 {
 "pref": "福島県",
-"q": "いわき市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://city.pier.news/article/261025",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "いわき市"
 },
 {
 "pref": "長野県",
-"q": "松本市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.matsumoto.nagano.jp/site/benricho/128548.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "松本市"
 },
 {
 "pref": "東京都",
-"q": "武蔵野市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.musashino.lg.jp/kurashi_tetsuzuki/pet/1005116.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "武蔵野市"
 },
 {
 "pref": "新潟県",
-"q": "長岡市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.nagaoka.niigata.jp/kurashi/cate10/file/nittei-r08.pdf",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "長岡市"
 },
 {
 "pref": "茨城県",
-"q": "土浦市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.tsuchiura.lg.jp/kurashi-tetsuzuki/pet-dobutsu/page000657.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "土浦市"
 },
 {
 "pref": "千葉県",
-"q": "習志野市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.narashino.lg.jp/soshiki/kurin_suishin/gyomu/pet/inu.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "習志野市"
 },
 {
 "pref": "鳥取県",
-"q": "鳥取市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.tottori.lg.jp/page/5070.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "鳥取市"
 },
 {
 "pref": "兵庫県",
-"q": "川西市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.kawanishi.hyogo.jp/kurashi/gomi_kankyo/1024312/1001478.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "川西市"
 },
 {
 "pref": "青森県",
-"q": "八戸市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/eiseika/1/4790.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "八戸市"
 },
 {
 "pref": "奈良県",
-"q": "生駒市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.ikoma.lg.jp/0000001517.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "生駒市"
 },
 {
 "pref": "神奈川県",
-"q": "小田原市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.odawara.kanagawa.jp/field/envi/pet-wildlife/pet/dog-touroku.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "小田原市"
 },
 {
 "pref": "山口県",
-"q": "下関市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.shimonoseki.lg.jp/soshiki/52/1798.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "下関市"
 },
 {
 "pref": "岐阜県",
-"q": "大垣市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.ogaki.lg.jp/0000057378.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "大垣市"
 },
 {
 "pref": "福岡県",
-"q": "久留米市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.kurume.fukuoka.jp/1070kenkou/2040hokeneisei/3115doubutsuaigo/files/51.pdf",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "久留米市"
 },
 {
 "pref": "愛知県",
-"q": "安城市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.anjo.aichi.jp/kurasu/pet/inu/dobutsubyoin.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "安城市"
 },
 {
 "pref": "愛知県",
-"q": "小牧市 狂犬病予防注射 委託動物病院 一覧 診療時間"
-},
-{
-"pref": "千葉県",
-"q": "野田市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.komaki.aichi.jp/admin/soshiki/shiminseikatsu/kankyohozen/1/kankyo/8/2/3840.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "小牧市"
 },
 {
 "pref": "東京都",
-"q": "文京区 狂犬病予防注射 委託動物病院 一覧 診療時間"
-},
-{
-"pref": "神奈川県",
-"q": "厚木市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.bunkyo.lg.jp/b026/p001133.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "文京区"
 },
 {
 "pref": "北海道",
-"q": "函館市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.hakodate.hokkaido.jp/docs/2014010700445/",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "函館市"
 },
 {
 "pref": "愛知県",
-"q": "稲沢市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.inazawa.aichi.jp/0000001018.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "稲沢市"
 },
 {
 "pref": "群馬県",
-"q": "太田市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.ota.gunma.jp/page/1460.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "太田市"
 },
 {
 "pref": "愛媛県",
-"q": "今治市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.imabari.ehime.jp/kankyou/inuneko/kyokenbyo.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "今治市"
 },
 {
 "pref": "北海道",
-"q": "北見市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.hokkaido-juishikai.jp/okhotsk.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "北見市"
 },
 {
 "pref": "三重県",
-"q": "松阪市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.matsusaka.mie.jp/site/kankyo/kyokenbyo2.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "松阪市"
 },
 {
 "pref": "兵庫県",
-"q": "三田市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.sanda.lg.jp/soshiki/41/gyomu/pet_animal/dog/4178.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "三田市"
 },
 {
 "pref": "兵庫県",
-"q": "伊丹市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.itami.lg.jp/SOSIKI/SHIMIN/SEIKATSUKANKYO/DOBUTU_SIIKU/inunituite/index.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "伊丹市"
 },
 {
 "pref": "青森県",
-"q": "青森市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.aomori.aomori.jp/kurashi_kankyo/kankyo/1002067/1002068/1002069.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "青森市"
 },
 {
 "pref": "石川県",
-"q": "小松市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.ishikawa-vma.org/hospital/komatsu.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "小松市"
 },
 {
 "pref": "神奈川県",
-"q": "鎌倉市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.kamakura.kanagawa.jp/kan-hozen/kyoken_byo_shugo.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "鎌倉市"
 },
 {
 "pref": "神奈川県",
-"q": "茅ヶ崎市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.chigasaki.kanagawa.jp/kankyo/pet/1051034.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "茅ヶ崎市"
 },
 {
 "pref": "三重県",
-"q": "四日市市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.yokkaichi.lg.jp/www/contents/1001000000916/index.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "四日市市"
 },
 {
 "pref": "山口県",
-"q": "防府市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.hofu.yamaguchi.jp/soshiki/15/tourokutyusya-syugou.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "防府市"
 },
 {
 "pref": "山口県",
-"q": "宇部市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.ube.yamaguchi.jp/kurashi/sumai/pet/1026428.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "宇部市"
 },
 {
 "pref": "長崎県",
-"q": "佐世保市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.sasebo.lg.jp/hokenhukusi/seikat/toroku-02.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "佐世保市"
 },
 {
 "pref": "北海道",
-"q": "千歳市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.hokkaido-juishikai.jp/wp/animal/%E6%96%B0%E5%8D%83%E6%AD%B3%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-4/",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "千歳市"
 },
 {
 "pref": "滋賀県",
-"q": "守山市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.moriyama.lg.jp/kurashitetsuzuki/eisei_pet/1001850/1001853.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "守山市"
 },
 {
 "pref": "埼玉県",
-"q": "久喜市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.kuki.lg.jp/machizukuri/seikatsu/pet/1004315.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "久喜市"
 },
 {
 "pref": "神奈川県",
-"q": "平塚市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.hiratsuka.kanagawa.jp/kankyo/page-c_01292.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "平塚市"
 },
 {
 "pref": "青森県",
-"q": "弘前市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "http://aomori-jyuishikai.jp/district/hirosaki/",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "弘前市"
 },
 {
 "pref": "静岡県",
-"q": "焼津市 狂犬病予防注射 委託動物病院 一覧 診療時間"
+"url": "https://www.city.yaizu.lg.jp/life/pet-animals/pet/dog/vaccination.html",
+"noscript": true,
+"follow": "(?i)\\.pdf$|ichiran|list|byouin|hospital",
+"max": 4,
+"id": "焼津市"
 }
-],
-"fetch": []
+]
 }
