@@ -1,198 +1,167 @@
 {
- "_note": "w-dogrun 12/6 #29 search",
- "search": [
+ "_note": "w-dogrun 12/6 #30 fetch",
+ "search": [],
+ "fetch": [
   {
-   "pref": "N29:青森県",
-   "q": "青森県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://dog-run.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:岩手県",
-   "q": "岩手県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "http://www.104942.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:宮城県",
-   "q": "宮城県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "http://www.welina-dogpark.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:秋田県",
-   "q": "秋田県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://wanandwan.com/dogrun/price/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:山形県",
-   "q": "山形県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://dogrun-ishihara.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:福島県",
-   "q": "福島県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://www.dag-cafe.jp/dogrun",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:群馬県",
-   "q": "群馬県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://www.ani-terrace.com/dog_run/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:新潟県",
-   "q": "新潟県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://whatawon.co.jp/info_dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:石川県",
-   "q": "石川県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://www.ramber-dog-field.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:長野県",
-   "q": "長野県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://megdog.jp/dogrun.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:岐阜県",
-   "q": "岐阜県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://www.yuenabc.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:三重県",
-   "q": "三重県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://www.joyful-ak.com/petworld/dogrun",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:和歌山県",
-   "q": "和歌山県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://mppf.or.jp/awaki/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:島根県",
-   "q": "島根県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://doggarden.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:山口県",
-   "q": "山口県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://michinoku55dog.com/doglandk/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:徳島県",
-   "q": "徳島県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://www.dogwoodgarden.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:愛媛県",
-   "q": "愛媛県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://cafekuruminoki.com/about",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:高知県",
-   "q": "高知県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://cabotcha.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:熊本県",
-   "q": "熊本県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://rosa-field.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:宮崎県",
-   "q": "宮崎県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://www.liberty2014.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:鹿児島県",
-   "q": "鹿児島県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://fgkomono.com/dog_garden/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:沖縄県",
-   "q": "沖縄県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
+   "pref": "N30:x",
+   "url": "https://hotel-mild.jp/green-tail-cafe/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   },
   {
-   "pref": "N29:富山県",
-   "q": "富山県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
-  },
-  {
-   "pref": "N29:佐賀県",
-   "q": "佐賀県 ドッグラン 入場料 1頭 円 混合ワクチン 証明書 〒 アクセス"
-  },
-  {
-   "pref": "N29:青森県",
-   "q": "青森県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:岩手県",
-   "q": "岩手県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:宮城県",
-   "q": "宮城県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:秋田県",
-   "q": "秋田県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:山形県",
-   "q": "山形県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:福島県",
-   "q": "福島県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:群馬県",
-   "q": "群馬県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:新潟県",
-   "q": "新潟県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:石川県",
-   "q": "石川県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:長野県",
-   "q": "長野県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:岐阜県",
-   "q": "岐阜県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:三重県",
-   "q": "三重県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:和歌山県",
-   "q": "和歌山県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:島根県",
-   "q": "島根県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:山口県",
-   "q": "山口県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:徳島県",
-   "q": "徳島県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:愛媛県",
-   "q": "愛媛県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:高知県",
-   "q": "高知県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:熊本県",
-   "q": "熊本県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:宮崎県",
-   "q": "宮崎県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:鹿児島県",
-   "q": "鹿児島県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:沖縄県",
-   "q": "沖縄県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:富山県",
-   "q": "富山県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
-  },
-  {
-   "pref": "N29:佐賀県",
-   "q": "佐賀県 ドッグカフェ ドッグラン併設 料金 小型犬エリア 住所"
+   "pref": "N30:x",
+   "url": "https://www.dogcafeokiku.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|system|faq|kiyaku|規約|note|注意|info|about|terms|flow|shop|tenpo|店舗|company|会社)",
+   "max": 4
   }
- ],
- "fetch": []
+ ]
 }
