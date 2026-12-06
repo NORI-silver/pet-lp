@@ -1,181 +1,310 @@
 {
- "_note": "w-hospital batch45 association list search",
- "search": [
+ "_note": "w-hospital batch46 association/municipal lists",
+ "search": [],
+ "fetch": [
   {
-   "pref": "岩手県",
-   "q": "岩手県獣医師会 動物病院 一覧 診療時間",
-   "id": "L45_0"
+   "pref": "",
+   "url": "https://www.ivma.jp/hospital/hospital.cgi?area=01",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_0"
   },
   {
-   "pref": "岩手県",
-   "q": "盛岡市 動物病院 一覧 診療時間 休診日 獣医師会",
-   "id": "L45_1"
+   "pref": "",
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E7%9C%8C%E5%8C%97%E6%94%AF%E9%83%A8/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_1"
   },
   {
-   "pref": "福島県",
-   "q": "福島県獣医師会 動物病院 一覧 診療時間",
-   "id": "L45_2"
+   "pref": "",
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E9%83%A1%E5%B1%B1%E6%94%AF%E9%83%A8/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_2"
   },
   {
-   "pref": "福島県",
-   "q": "郡山市 獣医師会 動物病院 診療時間",
-   "id": "L45_3"
+   "pref": "",
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E3%81%84%E3%82%8F%E3%81%8D%E6%94%AF%E9%83%A8/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_3"
   },
   {
-   "pref": "福島県",
-   "q": "いわき市 獣医師会 動物病院 一覧",
-   "id": "L45_4"
+   "pref": "",
+   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E3%81%84%E3%82%8F%E3%81%8D%E6%94%AF%E9%83%A8/%E3%81%AA%E3%81%AA%E3%81%A1%E3%82%83%E3%82%93%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_4"
   },
   {
-   "pref": "和歌山県",
-   "q": "和歌山県獣医師会 動物病院 一覧 診療時間",
-   "id": "L45_5"
+   "pref": "",
+   "url": "https://wakaju.com/hospi.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_5"
   },
   {
-   "pref": "三重県",
-   "q": "三重県獣医師会 動物病院 津市 診療時間",
-   "id": "L45_6"
+   "pref": "",
+   "url": "https://mie-vet.com/%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2%E3%81%AE%E3%81%94%E7%B4%B9%E4%BB%8B/%E6%B4%A5%E6%94%AF%E9%83%A8/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_6"
   },
   {
-   "pref": "三重県",
-   "q": "鈴鹿市 獣医師会 動物病院 一覧",
-   "id": "L45_7"
+   "pref": "",
+   "url": "http://mie-vet.com/%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2%E3%81%AE%E3%81%94%E7%B4%B9%E4%BB%8B/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_7"
   },
   {
-   "pref": "山口県",
-   "q": "山口県獣医師会 動物病院 一覧 診療時間",
-   "id": "L45_8"
+   "pref": "",
+   "url": "http://mie-vet.com/%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2%E3%81%AE%E3%81%94%E7%B4%B9%E4%BB%8B/%E9%88%B4%E9%B9%BF%E6%94%AF%E9%83%A8/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_8"
   },
   {
-   "pref": "長崎県",
-   "q": "長崎県獣医師会 動物病院 長崎市 診療時間",
-   "id": "L45_9"
+   "pref": "",
+   "url": "https://www.yamaguchi-vet.or.jp/byouin.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_9"
   },
   {
-   "pref": "福島県",
-   "q": "福島市 動物病院 一覧 獣医師会",
-   "id": "L45_10"
+   "pref": "",
+   "url": "https://nagasaki-vet.com/hospital/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_10"
   },
   {
-   "pref": "広島県",
-   "q": "呉市 獣医師会 動物病院 一覧",
-   "id": "L45_11"
+   "pref": "",
+   "url": "https://www.f-v-a.org/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_11"
   },
   {
-   "pref": "兵庫県",
-   "q": "加古川 獣医師会 動物病院 一覧 診療時間",
-   "id": "L45_12"
+   "pref": "",
+   "url": "https://www.hiro-vet.or.jp/hospital/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_12"
   },
   {
-   "pref": "兵庫県",
-   "q": "宝塚市 獣医師会 動物病院 一覧",
-   "id": "L45_13"
+   "pref": "",
+   "url": "https://www.city.takarazuka.hyogo.jp/1060685/1060714/1061610/shiiku/1009933.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_13"
   },
   {
-   "pref": "兵庫県",
-   "q": "明石市 獣医師会 動物病院 診療時間",
-   "id": "L45_14"
+   "pref": "",
+   "url": "https://www.hyogo-vet-assoc.jp/branch/images/list_202501.pdf",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_14"
   },
   {
-   "pref": "山梨県",
-   "q": "山梨県獣医師会 動物病院 甲府市 診療時間",
-   "id": "L45_15"
+   "pref": "",
+   "url": "https://yamanashi-vet.or.jp/pages/11/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_15"
   },
   {
-   "pref": "福井県",
-   "q": "福井県獣医師会 動物病院 一覧 診療時間",
-   "id": "L45_16"
+   "pref": "",
+   "url": "https://fukuijuu.com/hospital/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_16"
   },
   {
-   "pref": "神奈川県",
-   "q": "横須賀市 獣医師会 動物病院 一覧 診療時間",
-   "id": "L45_17"
+   "pref": "",
+   "url": "https://fukuijuu.com/hospital/list7.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_17"
   },
   {
-   "pref": "神奈川県",
-   "q": "秦野市 伊勢原 獣医師会 動物病院",
-   "id": "L45_18"
+   "pref": "",
+   "url": "https://www.city.yokosuka.kanagawa.jp/3180/hosei/hojo/jyuuisimeibo.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_18"
   },
   {
-   "pref": "神奈川県",
-   "q": "小田原市 獣医師会 動物病院 一覧",
-   "id": "L45_19"
+   "pref": "",
+   "url": "https://www.kanagawa-vma-cb.com/list/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_19"
   },
   {
-   "pref": "神奈川県",
-   "q": "厚木市 獣医師会 動物病院 一覧",
-   "id": "L45_20"
+   "pref": "",
+   "url": "http://odawara-va.main.jp/index.php?%E4%BC%9A%E5%93%A1%E3%81%AE%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_20"
   },
   {
-   "pref": "滋賀県",
-   "q": "滋賀県獣医師会 動物病院 大津市 草津市",
-   "id": "L45_21"
+   "pref": "",
+   "url": "https://aavma.jp/member/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_21"
   },
   {
-   "pref": "愛知県",
-   "q": "一宮市 獣医師会 動物病院 一覧 診療時間",
-   "id": "L45_22"
+   "pref": "",
+   "url": "https://shigavet.com/hospitals/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_22"
   },
   {
-   "pref": "愛知県",
-   "q": "春日井市 獣医師会 動物病院 一覧",
-   "id": "L45_23"
+   "pref": "",
+   "url": "https://shigavet.com/hospitals/nanbu1/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_23"
   },
   {
-   "pref": "愛知県",
-   "q": "豊川市 獣医師会 動物病院 一覧",
-   "id": "L45_24"
+   "pref": "",
+   "url": "https://aichi-vet.or.jp/clinic/city-list/owari/kasugaishi/kasugaishi-list.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_24"
   },
   {
-   "pref": "愛知県",
-   "q": "安城市 獣医師会 動物病院 一覧",
-   "id": "L45_25"
+   "pref": "",
+   "url": "https://aichi-vet.or.jp/clinic/city-list/higashimikawa/toyokawa/toyokawa-list.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_25"
   },
   {
-   "pref": "青森県",
-   "q": "八戸市 獣医師会 動物病院 一覧",
-   "id": "L45_26"
+   "pref": "",
+   "url": "https://www.city.toyokawa.lg.jp/soshiki/sangyokankyo/kankyo/2/1/2/itakudoubutsuhp.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_26"
   },
   {
-   "pref": "山口県",
-   "q": "下関市 獣医師会 動物病院 一覧",
-   "id": "L45_27"
+   "pref": "",
+   "url": "https://aichi-vet.or.jp/clinic/city-list/nishimikawa/anjyou/anjyou-list.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_27"
   },
   {
-   "pref": "福岡県",
-   "q": "久留米市 獣医師会 動物病院 一覧",
-   "id": "L45_28"
+   "pref": "",
+   "url": "https://www.city.anjo.aichi.jp/kurasu/pet/inu/dobutsubyoin.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_28"
   },
   {
-   "pref": "岐阜県",
-   "q": "大垣市 獣医師会 動物病院 一覧",
-   "id": "L45_29"
+   "pref": "",
+   "url": "https://aomori-jyuishikai.jp/district/sanpachi/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_29"
   },
   {
-   "pref": "鳥取県",
-   "q": "鳥取県獣医師会 動物病院 一覧",
-   "id": "L45_30"
+   "pref": "",
+   "url": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/eiseika/1/4790.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_30"
   },
   {
-   "pref": "群馬県",
-   "q": "前橋市 獣医師会 動物病院 一覧 診療時間",
-   "id": "L45_31"
+   "pref": "",
+   "url": "https://www.city.shimonoseki.lg.jp/uploaded/life/162987_645458_misc.pdf",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_31"
   },
   {
-   "pref": "茨城県",
-   "q": "土浦市 獣医師会 動物病院 一覧",
-   "id": "L45_32"
+   "pref": "",
+   "url": "https://e-fukujyu.com/animalhospitals/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_32"
   },
   {
-   "pref": "北海道",
-   "q": "北見市 動物病院 診療時間",
-   "id": "L45_33"
+   "pref": "",
+   "url": "http://www.gifujyu.jp/syoukai/find/?key=a2",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_33"
   },
   {
-   "pref": "和歌山県",
-   "q": "和歌山市 動物病院 一覧 狂犬病 委託",
-   "id": "L45_34"
+   "pref": "",
+   "url": "http://gunma-vets.org/hospital.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_34"
+  },
+  {
+   "pref": "",
+   "url": "https://www.ibajyuu.com/byoin/03_south.php",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_35"
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.kitami.lg.jp/administration/life/detail.php?content=9368",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_36"
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.wakayama.wakayama.jp/kurashi/kenko_iryo/1009125/1035774/1002094.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
+   "max": 2,
+   "id": "L46_37"
   }
- ],
- "fetch": []
+ ]
 }
