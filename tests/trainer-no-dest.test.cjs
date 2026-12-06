@@ -41,7 +41,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) {
 for (const id of BRANCH.concat(AREA)) assert.ok(seen[id], id + ": find-data にある");
 // 対象以外（住所が1つの教室）は今までと同じ：行き先あり、「／」なし、番地などの数字あり
 const rest = Object.entries(withTo);
-assert.strictEqual(rest.length, 225, "対象以外で行き先のある教室は225件: " + rest.length);
+assert.strictEqual(rest.length, 226, "対象以外で行き先のある教室は226件（2026-12-06：BONZ を足した。ほかに足した教室は services が「しつけ」だけで、通う場所の印がなく行き先を入れない）: " + rest.length);
 for (const [fid, to] of rest) { assert.ok(!/[／;；]/.test(to), fid + ": 住所が2つ以上のものは残っていない: " + to); assert.ok(/[\d０-９]/.test(to), fid + ": 番地などのない行き先は残っていない: " + to); }
 assert.strictEqual(withTo["T054"], "愛知県名古屋市緑区鳴海町北浦72-1");
 assert.ok(withTo["T114"], "T114（京都の事業所の指定）は行き先のまま");
