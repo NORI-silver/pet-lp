@@ -1,136 +1,293 @@
 {
- "_note": "w-dogrun 12/6 #16 shimane deep + thin pref search",
- "search": [
-  {
-   "pref": "N16:高知県",
-   "q": "高知県 ドッグラン 料金 狂犬病"
-  },
-  {
-   "pref": "N16:高知県",
-   "q": "高知県 ドッグラン 利用規約 営業時間"
-  },
-  {
-   "pref": "N16:鹿児島県",
-   "q": "鹿児島県 ドッグラン 料金 狂犬病"
-  },
-  {
-   "pref": "N16:鹿児島県",
-   "q": "鹿児島県 ドッグラン 利用規約 営業時間"
-  },
-  {
-   "pref": "N16:和歌山県",
-   "q": "和歌山県 ドッグラン 料金 狂犬病"
-  },
-  {
-   "pref": "N16:和歌山県",
-   "q": "和歌山県 ドッグラン 利用規約 営業時間"
-  },
-  {
-   "pref": "N16:鳥取県",
-   "q": "鳥取県 ドッグラン 料金 狂犬病"
-  },
-  {
-   "pref": "N16:鳥取県",
-   "q": "鳥取県 ドッグラン 利用規約 営業時間"
-  },
-  {
-   "pref": "N16:香川県",
-   "q": "香川県 ドッグラン 料金 狂犬病"
-  },
-  {
-   "pref": "N16:香川県",
-   "q": "香川県 ドッグラン 利用規約 営業時間"
-  },
-  {
-   "pref": "N16:沖縄県",
-   "q": "沖縄県 ドッグラン 料金 狂犬病"
-  },
-  {
-   "pref": "N16:沖縄県",
-   "q": "沖縄県 ドッグラン 利用規約 営業時間"
-  },
-  {
-   "pref": "N16:青森県",
-   "q": "青森県 ドッグラン 料金 狂犬病"
-  },
-  {
-   "pref": "N16:青森県",
-   "q": "青森県 ドッグラン 利用規約 営業時間"
-  },
-  {
-   "pref": "N16:徳島県",
-   "q": "徳島県 ドッグラン 料金 狂犬病"
-  },
-  {
-   "pref": "N16:徳島県",
-   "q": "徳島県 ドッグラン 利用規約 営業時間"
-  },
-  {
-   "pref": "N16:長崎県",
-   "q": "長崎県 ドッグラン 料金 狂犬病"
-  },
-  {
-   "pref": "N16:長崎県",
-   "q": "長崎県 ドッグラン 利用規約 営業時間"
-  },
-  {
-   "pref": "N16:福井県",
-   "q": "福井県 ドッグラン 料金 狂犬病"
-  },
-  {
-   "pref": "N16:福井県",
-   "q": "福井県 ドッグラン 利用規約 営業時間"
-  }
- ],
+ "_note": "w-dogrun 12/6 #17 thin pref new runs",
+ "search": [],
  "fetch": [
   {
-   "pref": "N16:島根県",
-   "url": "https://www.shinko-ko.jp/dogrun",
+   "pref": "N17:高知県",
+   "url": "https://riscafe.com/terms-of-service/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約)",
-   "max": 6
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
   },
   {
-   "pref": "N16:島根県",
-   "url": "https://dogparkminiaturegarden.com/",
+   "pref": "N17:高知県",
+   "url": "https://ruffruff66.com/policy/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約)",
-   "max": 6
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
   },
   {
-   "pref": "N16:島根県",
-   "url": "https://riku-ocean.crayonsite.net/",
+   "pref": "N17:高知県",
+   "url": "https://toramii.jp/camp-toramii/dogrun/terms.pdf",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約)",
-   "max": 6
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
   },
   {
-   "pref": "N16:島根県",
-   "url": "https://dogrunyuu.jimdofree.com/",
+   "pref": "N17:鹿児島県",
+   "url": "https://www.alf-vet.com/dogrun",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約)",
-   "max": 6
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
   },
   {
-   "pref": "N16:島根県",
-   "url": "https://satoyamatogenkyo-project.com/dogrun",
+   "pref": "N17:鹿児島県",
+   "url": "https://castle-pet.com/dogrun-terms",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約)",
-   "max": 6
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
   },
   {
-   "pref": "N16:島根県",
-   "url": "https://www.sanbesan.jp/stay/2577/",
+   "pref": "N17:鹿児島県",
+   "url": "https://www.afr-web.co.jp/hebel-rooms/pet/tenant/information/dogrun/index.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約)",
-   "max": 6
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
   },
   {
-   "pref": "N16:島根県",
-   "url": "https://inucalife.com/wp-content/uploads/2025/11/tsuwano_dogrun_inucalife_kiyaku_rev2.pdf",
+   "pref": "N17:鹿児島県",
+   "url": "https://www.dogrun-kagoshima.com/tos/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約)",
-   "max": 6
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:和歌山県",
+   "url": "https://yui-ah.com/news/?p=669",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:和歌山県",
+   "url": "https://www.city.iwade.lg.jp/soshiki/12/2182.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:和歌山県",
+   "url": "https://www.wan-story.jp/wp-content/themes/wan_story/images/terms-02.pdf",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:鳥取県",
+   "url": "https://canis-field.com/field.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:鳥取県",
+   "url": "https://www.hapiwan.jp/dogrun/aozora_dogrun",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:鳥取県",
+   "url": "https://inubasari.com/dogrun.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:鳥取県",
+   "url": "https://www.city.yonago.lg.jp/33880.htm",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:香川県",
+   "url": "https://www.onesclub.jp/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:香川県",
+   "url": "https://gawgau.com/run/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:香川県",
+   "url": "https://i-dog.jp/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:香川県",
+   "url": "https://88eightyeight.net/plan/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:香川県",
+   "url": "https://www.pref.kagawa.lg.jp/s-doubutuaigo/sanukidouaicenter/about/dogrun.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:沖縄県",
+   "url": "https://www.kozapa-osi.jp/sports/detail.php?id=49",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:沖縄県",
+   "url": "https://wanbrella.okinawa/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:沖縄県",
+   "url": "https://okinawa-kenso.com/?p=160275",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:青森県",
+   "url": "https://www.aomori-animal.jp/visitor_dogrun.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:青森県",
+   "url": "https://www.town.hiranai.aomori.jp/soshiki/suisan/gyoumu_annai/kanko_jouhou/yogoshiyama_forest_park/2225.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:徳島県",
+   "url": "https://mimanosato.jp/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:徳島県",
+   "url": "https://okinosu-dog.com/service1.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:徳島県",
+   "url": "https://douai-tokushima.com/files/uploads/riyoukiyaku.pdf",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:徳島県",
+   "url": "https://www.tsukimigaoka.com/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:徳島県",
+   "url": "https://www.city.tokushima.tokushima.jp/smph/shisetsu/park/dogrun.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:長崎県",
+   "url": "https://agri-ngs.com/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:長崎県",
+   "url": "https://www.sasebo-eboshi.net/dog_run/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:長崎県",
+   "url": "https://lyns.jp/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:長崎県",
+   "url": "https://www.nagasakistadiumcity.com/dog-run/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:長崎県",
+   "url": "https://inasayama.info/park/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:長崎県",
+   "url": "https://dog-pocket.com/kiyaku",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:長崎県",
+   "url": "https://hyakkadai.jp/%E3%83%89%E3%83%83%E3%82%B0%E3%83%A9%E3%83%B3%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:福井県",
+   "url": "https://arashimanosato.com/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:福井県",
+   "url": "https://wan-land.com/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:福井県",
+   "url": "https://takibi.cafe/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:福井県",
+   "url": "https://yurinosato.com/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
+  },
+  {
+   "pref": "N17:福井県",
+   "url": "https://www.city.katsuyama.fukui.jp/soshiki/10/33300.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map|company|会社|概要|kiyaku|規約|terms)",
+   "max": 4
   }
  ]
 }
