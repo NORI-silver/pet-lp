@@ -165,3 +165,4 @@
 - 2026-12-06 [B] ガイド記事5本を新しく（犬の子宮蓄膿症、犬の胃拡張・胃捻転、犬のクッシング症候群、猫のぜんそく、犬の白内障。コーネル大学・MSD Veterinary Manualから。tools/guides_topics12.py）w-guide
 - 2026-12-06 [B] ガイド記事5本を新しく（犬の甲状腺機能低下症、犬がお尻をこする（肛門腺）、猫エイズ（FIV）、犬の乳腺腫瘍、犬のホットスポット。MSD Veterinary Manual・コーネル大学から。tools/guides_topics13.py）w-guide
 - 2026-12-06 [B] ガイド記事5本を新しく（猫の口内炎、猫の肥大型心筋症、犬の気管虚脱、犬の前十字靭帯断裂、犬の股関節形成不全。コーネル大学・MSD Veterinary Manual・ACVSから。tools/guides_topics14.py）w-guide
+- 2026-12-06 [B] ガイド記事5本を新しく（犬の膀胱結石、犬のアジソン病、猫のリンパ腫、猫の皮膚糸状菌症、猫の高血圧。コーネル大学・MSD Veterinary Manualから。tools/guides_topics15.py）w-guide
