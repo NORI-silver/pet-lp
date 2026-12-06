@@ -1,279 +1,290 @@
 {
- "_note": "w-dogrun 12/6 #22 rich park fetch",
- "search": [],
- "fetch": [
+ "_note": "w-dogrun 12/6 #23 official dogrun search",
+ "search": [
   {
-   "pref": "N22:兵庫県",
-   "url": "https://www.hyogo-park.or.jp/amagasaki/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:北海道",
+   "q": "北海道 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:兵庫県",
-   "url": "https://www.hyogo-park.or.jp/static/amagasaki/contents/faq/voice.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 1
+   "pref": "N23:青森県",
+   "q": "青森県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:兵庫県",
-   "url": "https://namikimichi-park.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:岩手県",
+   "q": "岩手県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:愛知県",
-   "url": "https://www.aichi-koen.com/moricoro/riyouannai/ryokin/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 4
+   "pref": "N23:宮城県",
+   "q": "宮城県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:愛知県",
-   "url": "https://www.aichi-koen.com/moricoro/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:秋田県",
+   "q": "秋田県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:愛知県",
-   "url": "https://www.sobue-park.com/guidance/manners/index.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 5
+   "pref": "N23:山形県",
+   "q": "山形県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:愛知県",
-   "url": "https://www.kisosansenkoen.jp/~wildnature/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 5
+   "pref": "N23:福島県",
+   "q": "福島県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:岐阜県",
-   "url": "https://gifu-family-park.jp/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:茨城県",
+   "q": "茨城県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:滋賀県",
-   "url": "https://www.kiboupark-shiga.or.jp/rules",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 5
+   "pref": "N23:栃木県",
+   "q": "栃木県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:京都府",
-   "url": "https://www.kyoto-park.jp/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:群馬県",
+   "q": "群馬県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:京都府",
-   "url": "https://fmtpark.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:埼玉県",
+   "q": "埼玉県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:奈良県",
-   "url": "https://www.pref.nara.lg.jp/n002/p151386.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 2
+   "pref": "N23:千葉県",
+   "q": "千葉県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:奈良県",
-   "url": "https://www.hanwa-ex.com/wan-park/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 4
+   "pref": "N23:東京都",
+   "q": "東京都 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:山口県",
-   "url": "https://www.kirara-memorial-park.jp/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:神奈川県",
+   "q": "神奈川県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:大分県",
-   "url": "https://www.oita-sportspark.jp/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:新潟県",
+   "q": "新潟県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:北海道",
-   "url": "https://tokachi-ecopark.jp/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:富山県",
+   "q": "富山県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:北海道",
-   "url": "http://panorama.town.yakumo.hokkaido.jp/faq/index.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 3
+   "pref": "N23:石川県",
+   "q": "石川県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:秋田県",
-   "url": "https://www.akisouko.com/chuo/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:福井県",
+   "q": "福井県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:福島県",
-   "url": "https://www.azumapark.or.jp/user-guide/%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E3%81%94%E8%B3%AA%E5%95%8F/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 3
+   "pref": "N23:山梨県",
+   "q": "山梨県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:群馬県",
-   "url": "https://kfp-tomo.org/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:長野県",
+   "q": "長野県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:群馬県",
-   "url": "https://www.flower-park.jp/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:岐阜県",
+   "q": "岐阜県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:栃木県",
-   "url": "https://www.park-tochigi.com/mikamo",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:静岡県",
+   "q": "静岡県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:栃木県",
-   "url": "https://www.city.moka.lg.jp/citypromotion/about/19528.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 2
+   "pref": "N23:愛知県",
+   "q": "愛知県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:茨城県",
-   "url": "https://www.city.kasama.lg.jp/sp/page/page009378.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 2
+   "pref": "N23:三重県",
+   "q": "三重県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:富山県",
-   "url": "https://www.toyamap.or.jp/taikou-land/info_map/file/rule.pdf",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 1
+   "pref": "N23:滋賀県",
+   "q": "滋賀県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:富山県",
-   "url": "https://www.toyamap.or.jp/taikou-land/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:京都府",
+   "q": "京都府 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:長野県",
-   "url": "https://www.azumino-koen.jp/horigane_hotaka/new/topics.php?id=1391",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 2
+   "pref": "N23:大阪府",
+   "q": "大阪府 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:長野県",
-   "url": "https://www.azumino-koen.jp/faq/01/03.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 2
+   "pref": "N23:兵庫県",
+   "q": "兵庫県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:岡山県",
-   "url": "https://www.okayama-momo.jp/info/%E3%83%9A%E3%83%83%E3%83%88%E9%80%A3%E3%82%8C%E3%81%A7%E3%81%AE%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 2
+   "pref": "N23:奈良県",
+   "q": "奈良県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:広島県",
-   "url": "https://ryokka-c.jp/about/dogrun.php",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 4
+   "pref": "N23:和歌山県",
+   "q": "和歌山県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:兵庫県",
-   "url": "https://www.yumebutai.co.jp/pet/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 4
+   "pref": "N23:鳥取県",
+   "q": "鳥取県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:千葉県",
-   "url": "https://dogdeptminamiboso.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 6
+   "pref": "N23:島根県",
+   "q": "島根県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:千葉県",
-   "url": "https://dogdeptminamiboso.com/ocean/index.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 3
+   "pref": "N23:岡山県",
+   "q": "岡山県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:岡山県",
-   "url": "https://grass-grass.jp/shop_kurashiki",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 2
+   "pref": "N23:広島県",
+   "q": "広島県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:大阪府",
-   "url": "https://grass-grass.jp/shop_sakai",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 2
+   "pref": "N23:山口県",
+   "q": "山口県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:三重県",
-   "url": "https://www.grass-grass.jp/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 8
+   "pref": "N23:徳島県",
+   "q": "徳島県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:広島県",
-   "url": "https://the-outlets-hiroshima.com/features/pet",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 2
+   "pref": "N23:香川県",
+   "q": "香川県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:広島県",
-   "url": "https://www.dogdept.com/news/201804/1506.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 1
+   "pref": "N23:愛媛県",
+   "q": "愛媛県 ドッグラン 利用規約 登録 料金 公園"
   },
   {
-   "pref": "N22:静岡県",
-   "url": "https://www.hamanako-gardenpark.jp/parkmap/west/dogrun.php",
-   "noscript": false,
-   "follow": "(?i)(dog|ドッグ|ドック|wan|ワン|pet|ペット|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|faq|kiyaku|規約|note|注意)",
-   "max": 1
+   "pref": "N23:高知県",
+   "q": "高知県 ドッグラン 利用規約 登録 料金 公園"
+  },
+  {
+   "pref": "N23:福岡県",
+   "q": "福岡県 ドッグラン 利用規約 登録 料金 公園"
+  },
+  {
+   "pref": "N23:佐賀県",
+   "q": "佐賀県 ドッグラン 利用規約 登録 料金 公園"
+  },
+  {
+   "pref": "N23:長崎県",
+   "q": "長崎県 ドッグラン 利用規約 登録 料金 公園"
+  },
+  {
+   "pref": "N23:熊本県",
+   "q": "熊本県 ドッグラン 利用規約 登録 料金 公園"
+  },
+  {
+   "pref": "N23:大分県",
+   "q": "大分県 ドッグラン 利用規約 登録 料金 公園"
+  },
+  {
+   "pref": "N23:宮崎県",
+   "q": "宮崎県 ドッグラン 利用規約 登録 料金 公園"
+  },
+  {
+   "pref": "N23:鹿児島県",
+   "q": "鹿児島県 ドッグラン 利用規約 登録 料金 公園"
+  },
+  {
+   "pref": "N23:沖縄県",
+   "q": "沖縄県 ドッグラン 利用規約 登録 料金 公園"
+  },
+  {
+   "pref": "N23:北海道",
+   "q": "北海道 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:岩手県",
+   "q": "岩手県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:秋田県",
+   "q": "秋田県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:福島県",
+   "q": "福島県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:栃木県",
+   "q": "栃木県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:埼玉県",
+   "q": "埼玉県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:東京都",
+   "q": "東京都 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:新潟県",
+   "q": "新潟県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:石川県",
+   "q": "石川県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:山梨県",
+   "q": "山梨県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:岐阜県",
+   "q": "岐阜県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:愛知県",
+   "q": "愛知県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:滋賀県",
+   "q": "滋賀県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:大阪府",
+   "q": "大阪府 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:奈良県",
+   "q": "奈良県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:鳥取県",
+   "q": "鳥取県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:岡山県",
+   "q": "岡山県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:山口県",
+   "q": "山口県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:香川県",
+   "q": "香川県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:高知県",
+   "q": "高知県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:佐賀県",
+   "q": "佐賀県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:熊本県",
+   "q": "熊本県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:宮崎県",
+   "q": "宮崎県 市営 ドッグラン 利用者登録 誓約書"
+  },
+  {
+   "pref": "N23:沖縄県",
+   "q": "沖縄県 市営 ドッグラン 利用者登録 誓約書"
   }
- ]
+ ],
+ "fetch": []
 }
