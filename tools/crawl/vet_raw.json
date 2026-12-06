@@ -1,310 +1,336 @@
 {
- "_note": "w-hospital batch46 association/municipal lists",
+ "_note": "w-hospital batch47 fukushima association clinic pages",
  "search": [],
  "fetch": [
   {
-   "pref": "",
-   "url": "https://www.ivma.jp/hospital/hospital.cgi?area=01",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/柘植小動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_0"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E7%9C%8C%E5%8C%97%E6%94%AF%E9%83%A8/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/藤田動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_1"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E9%83%A1%E5%B1%B1%E6%94%AF%E9%83%A8/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/あら動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_2"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E3%81%84%E3%82%8F%E3%81%8D%E6%94%AF%E9%83%A8/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/いずみ動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_3"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.f-v-a.org/%E7%99%BB%E9%8C%B2%E7%97%85%E9%99%A2%E6%A4%9C%E7%B4%A2/%E3%81%84%E3%82%8F%E3%81%8D%E6%94%AF%E9%83%A8/%E3%81%AA%E3%81%AA%E3%81%A1%E3%82%83%E3%82%93%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/ささや動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_4"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://wakaju.com/hospi.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/かまた動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_5"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://mie-vet.com/%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2%E3%81%AE%E3%81%94%E7%B4%B9%E4%BB%8B/%E6%B4%A5%E6%94%AF%E9%83%A8/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/やのめ動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_6"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "http://mie-vet.com/%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2%E3%81%AE%E3%81%94%E7%B4%B9%E4%BB%8B/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/みどり動物クリニック/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_7"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "http://mie-vet.com/%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2%E3%81%AE%E3%81%94%E7%B4%B9%E4%BB%8B/%E9%88%B4%E9%B9%BF%E6%94%AF%E9%83%A8/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/千葉小動物クリニック/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_8"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.yamaguchi-vet.or.jp/byouin.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/ハタノ犬猫病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_9"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://nagasaki-vet.com/hospital/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/高橋獣医科病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_10"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.f-v-a.org/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/すげの動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_11"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.hiro-vet.or.jp/hospital/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/ひまわり動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_12"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.city.takarazuka.hyogo.jp/1060685/1060714/1061610/shiiku/1009933.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/おひさま動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_13"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.hyogo-vet-assoc.jp/branch/images/list_202501.pdf",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/ペットクリニックわたり/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_14"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://yamanashi-vet.or.jp/pages/11/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/アビイ犬猫病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_15"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://fukuijuu.com/hospital/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/菅藤由美子/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_16"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://fukuijuu.com/hospital/list7.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/福島中央どうぶつクリニック/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_17"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.city.yokosuka.kanagawa.jp/3180/hosei/hojo/jyuuisimeibo.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/県北支部/木村動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_18"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.kanagawa-vma-cb.com/list/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/アミーペットクリニック/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_19"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "http://odawara-va.main.jp/index.php?%E4%BC%9A%E5%93%A1%E3%81%AE%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/桑島動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_20"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://aavma.jp/member/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/たちばな動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_21"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://shigavet.com/hospitals/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/きくざきペットクリニック/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_22"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://shigavet.com/hospitals/nanbu1/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/なかい動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_23"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/city-list/owari/kasugaishi/kasugaishi-list.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/希望ヶ丘ペットクリニック/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_24"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/city-list/higashimikawa/toyokawa/toyokawa-list.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/エスティー動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_25"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.city.toyokawa.lg.jp/soshiki/sangyokankyo/kankyo/2/1/2/itakudoubutsuhp.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/エルダーー動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_26"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/city-list/nishimikawa/anjyou/anjyou-list.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/郡山東たんぽぽ動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_27"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.city.anjo.aichi.jp/kurasu/pet/inu/dobutsubyoin.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/酒井獣医科病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_28"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://aomori-jyuishikai.jp/district/sanpachi/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/安藤動物病院西ノ内/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_29"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/eiseika/1/4790.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/もりさわ動物医院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_30"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.city.shimonoseki.lg.jp/uploaded/life/162987_645458_misc.pdf",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/森の丘動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_31"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://e-fukujyu.com/animalhospitals/",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/郡山ペットクリニック/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_32"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "http://www.gifujyu.jp/syoukai/find/?key=a2",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/中央動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_33"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "http://gunma-vets.org/hospital.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/しま動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_34"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.ibajyuu.com/byoin/03_south.php",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/コスモス通り動物クリニック/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_35"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.city.kitami.lg.jp/administration/life/detail.php?content=9368",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/ながしま動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_36"
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.city.wakayama.wakayama.jp/kurashi/kenko_iryo/1009125/1035774/1002094.html",
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/ふじしま動物病院/",
    "noscript": true,
-   "follow": "(?i)(\\.pdf|list|hospital|byoin|byouin|area|page|支部|一覧|病院)",
-   "max": 2,
-   "id": "L46_37"
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/マハロ動物病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/郡山支部/オリーブ動物病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/わくい動物病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/はる動物病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/郷ヶ丘どうぶつ病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/なかよし動物病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/ななちゃん動物病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/さかい動物病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/あい動物病院かしま/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/小川動物病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/箱﨑動物病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/にしき動物病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/かみなが動物病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/吉田犬猫病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/動物病院健心堂/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/河野どうぶつ動物病院/",
+   "noscript": true,
+   "max": 0
+  },
+  {
+   "pref": "福島県",
+   "url": "https://www.f-v-a.org/登録病院検索/いわき支部/中央台犬と猫の病院/",
+   "noscript": true,
+   "max": 0
   }
  ]
 }
