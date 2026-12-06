@@ -254,7 +254,7 @@ dict(slug="cat-hairball",
 HUBS11 = {
     "cat-diabetes": ("/hospital/cat/", "猫を診る動物病院", "猫を診る病院をさがす"),
     "pet-flea": ("/hospital/", "条件でさがす動物病院", "皮膚科のある動物病院をさがす"),
-    "dog-separation-anxiety": ("/dog-trainer/", "ドッグトレーナー・しつけ教室", "都道府県ごとのドッグトレーナー・しつけ教室を見る"),
-    "puppy-biting": ("/dog-trainer/", "ドッグトレーナー・しつけ教室", "都道府県ごとのドッグトレーナー・しつけ教室を見る"),
+    "dog-separation-anxiety": ("/dog-trainer/", "犬の不安・問題行動の相談先（トレーナー）", "こわがりの犬にくわしいトレーナーを近くでさがす"),
+    "puppy-biting": ("/dog-trainer/", "子犬のしつけ教室・トレーナー", "子犬のしつけ教室を近くでさがす"),
     "cat-hairball": ("/hospital/cat/", "猫を診る動物病院", "猫を診る病院をさがす"),
 }
