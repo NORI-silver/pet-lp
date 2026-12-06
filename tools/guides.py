@@ -780,6 +780,15 @@ GUIDES.extend(TOPIC_GUIDES9)
 # 第10弾：犬の心臓病・犬の椎間板ヘルニア・犬のパテラ・猫の膀胱炎・犬の糖尿病（tools/guides_topics10.py、2026-12-06）。
 from guides_topics10 import TOPIC_GUIDES10
 GUIDES.extend(TOPIC_GUIDES10)
+# 第11弾：猫の糖尿病・ノミ対策・犬の分離不安・子犬の甘噛み・猫の毛玉（tools/guides_topics11.py、2026-12-06）。
+from guides_topics11 import TOPIC_GUIDES11
+GUIDES.extend(TOPIC_GUIDES11)
+# 第12弾：犬の子宮蓄膿症・胃拡張胃捻転・クッシング症候群・猫のぜんそく・犬の白内障（tools/guides_topics12.py、2026-12-06）。
+from guides_topics12 import TOPIC_GUIDES12
+GUIDES.extend(TOPIC_GUIDES12)
+# 第13弾：犬の甲状腺機能低下症・肛門腺・猫エイズ・犬の乳腺腫瘍・ホットスポット（tools/guides_topics13.py、2026-12-06）。
+from guides_topics13 import TOPIC_GUIDES13
+GUIDES.extend(TOPIC_GUIDES13)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":

@@ -1080,12 +1080,26 @@ from guides_topics9 import HUBS9 as _TOPIC_HUBS9
 _TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS9}
 from guides_topics10 import HUBS10 as _TOPIC_HUBS10
 _TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS10}
+from guides_topics11 import HUBS11 as _TOPIC_HUBS11
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS11}
+from guides_topics12 import HUBS12 as _TOPIC_HUBS12
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS12}
+from guides_topics13 import HUBS13 as _TOPIC_HUBS13
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS13}
+from guides_links import REL_FIRST
+def _rel_slug(r):
+    """related は slug か ("名前", "/guide/<slug>/") の形。記事でないリンクは None"""
+    if isinstance(r, str): return r
+    m = re.fullmatch(r"/guide/([^/]+)/", r[1]) if isinstance(r, (tuple, list)) and len(r) > 1 else None
+    return m.group(1) if m else None
 def _related_info(g):
     """タクシー以外の記事の「あわせて読みたい」は、同じ分野の記事から（タクシーの記事を混ぜない）"""
     pool = [x["slug"] for x in GUIDES if not taxi_intent(x) and x["slug"] != g["slug"]]
     hub = guide_hub(g["slug"])[0]
     same = [x for x in pool if guide_hub(x)[0] == hub]
-    out = [x for x in g["related"] if x in pool]
+    out = []
+    for x in REL_FIRST.get(g["slug"], []) + [_rel_slug(r) for r in g["related"]]:
+        if x and x in pool and x not in out: out.append(x)
     for x in same + pool:
         if len(out) >= 3: break
         if x not in out: out.append(x)
