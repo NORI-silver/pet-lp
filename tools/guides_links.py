@@ -1,0 +1,42 @@
+# 記事どうしの「あわせて読みたい」で、先に出す記事（2026-12-06）。
+# 同じ病気の犬と猫の記事・同じ症状の記事・続けて読む記事を先に並べる。
+# ここにない記事は、記事の related（("名前", "/guide/<slug>/") の形も読む）→ 同じ分野の記事の順。
+REL_FIRST = {
+    # 犬と猫の対
+    "dog-diabetes": ["cat-diabetes", "dog-pancreatitis", "dog-obesity"],
+    "cat-diabetes": ["dog-diabetes", "cat-kidney-disease", "cat-hyperthyroid"],
+    "dog-constipation": ["cat-constipation", "dog-diarrhea", "dog-vomiting"],
+    "cat-constipation": ["dog-constipation", "cat-hairball", "cat-diarrhea"],
+    "dog-diarrhea": ["cat-diarrhea", "dog-vomiting", "dog-pancreatitis"],
+    "cat-diarrhea": ["dog-diarrhea", "cat-vomiting", "cat-constipation"],
+    "dog-vomiting": ["cat-vomiting", "dog-diarrhea", "dog-pancreatitis"],
+    "cat-vomiting": ["dog-vomiting", "cat-hairball", "cat-not-eating"],
+    "dog-vaccine": ["cat-vaccine", "dog-heartworm", "pet-tick"],
+    "cat-vaccine": ["dog-vaccine", "cat-cold", "pet-flea"],
+    "dog-blood-urine": ["cat-cystitis", "cat-urine-blocked", "dog-diabetes"],
+    # 同じ症状・続けて読む記事
+    "cat-cystitis": ["cat-urine-blocked", "cat-diabetes", "cat-kidney-disease"],
+    "cat-urine-blocked": ["cat-cystitis", "cat-kidney-disease", "cat-vomiting"],
+    "cat-kidney-disease": ["cat-hyperthyroid", "cat-diabetes", "cat-cystitis"],
+    "cat-hyperthyroid": ["cat-kidney-disease", "cat-diabetes", "cat-not-eating"],
+    "cat-not-eating": ["cat-vomiting", "cat-kidney-disease", "cat-hairball"],
+    "cat-hairball": ["cat-vomiting", "cat-constipation", "cat-not-eating"],
+    "cat-cold": ["cat-vaccine", "dog-eye", "cat-not-eating"],
+    "dog-cough": ["dog-heart-disease", "dog-heartworm", "dog-cold"],
+    "dog-heart-disease": ["dog-cough", "dog-heartworm", "dog-obesity"],
+    "dog-heartworm": ["dog-heart-disease", "dog-cough", "pet-tick"],
+    "dog-limping": ["dog-patella", "dog-disc-herniation", "dog-obesity"],
+    "dog-obesity": ["dog-diabetes", "dog-patella", "dog-pancreatitis"],
+    "dog-pancreatitis": ["dog-diabetes", "pet-new-year", "dog-vomiting"],
+    "pet-new-year": ["dog-pancreatitis", "dog-swallowed", "dog-xylitol"],
+    "pet-tick": ["pet-flea", "dog-heartworm", "dog-itching"],
+    "pet-flea": ["pet-tick", "dog-itching", "dog-pollen-allergy"],
+    "dog-itching": ["pet-flea", "dog-pollen-allergy", "dog-ear"],
+    "dog-pollen-allergy": ["dog-itching", "pet-flea", "dog-eye"],
+    "dog-ear": ["dog-itching", "dog-pollen-allergy", "dog-dental"],
+    "dog-eye": ["dog-pollen-allergy", "cat-cold", "dog-itching"],
+    "dog-swallowed": ["pet-new-year", "dog-xylitol", "dog-chocolate"],
+    "cat-lily": ["cat-not-eating", "cat-kidney-disease", "pet-new-year"],
+    "dog-separation-anxiety": ["puppy-biting", "dog-behavior-help", "sitter-or-hotel"],
+    "puppy-biting": ["dog-separation-anxiety", "puppy-class", "dog-behavior-help"],
+}
