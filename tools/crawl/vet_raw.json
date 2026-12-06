@@ -1,181 +1,134 @@
 {
-"_note": "w-hospital batch52 lists with hours",
-"search": [
+"_note": "w-hospital batch53 association/municipal lists",
+"search": [],
+"fetch": [
 {
 "pref": "栃木県",
-"q": "栃木県獣医師会 動物病院 診療時間 休診日",
+"url": "https://www.tochigi-vet.or.jp/hospital/ichiran.html",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*tochigi-vet\\.or\\.jp/hospital/",
+"max": 40,
 "id": "L0"
 },
 {
 "pref": "福岡県",
-"q": "福岡県獣医師会 会員動物病院 診療時間",
+"url": "https://fukuoka-shiju.jp/memberslist/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*memberslist/.+",
+"max": 40,
 "id": "L1"
 },
 {
-"pref": "岡山県",
-"q": "岡山県獣医師会 会員病院 診療時間 休診日",
+"pref": "青森県",
+"url": "http://aomori-jyuishikai.jp/clinic/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*(clinic|district)/.+",
+"max": 30,
 "id": "L2"
 },
 {
-"pref": "鹿児島県",
-"q": "鹿児島県獣医師会 動物病院 一覧 診療時間",
+"pref": "山形県",
+"url": "https://www.yamagata-vet.or.jp/?page_id=54",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*page_id=",
+"max": 20,
 "id": "L3"
 },
 {
-"pref": "青森県",
-"q": "青森県獣医師会 動物病院 一覧",
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44201",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*hospital_details/\\?code=\\d+$",
+"max": 25,
 "id": "L4"
 },
 {
-"pref": "山形県",
-"q": "山形県獣医師会 動物病院 一覧 診療時間",
+"pref": "岩手県",
+"url": "https://www.ivma.jp/hospital/hospital.cgi?area=01",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*hospital\\.cgi\\?area=\\d+$",
+"max": 12,
 "id": "L5"
 },
 {
-"pref": "大分県",
-"q": "大分県獣医師会 動物病院 診療時間",
+"pref": "福井県",
+"url": "https://fukuijuu.com/hospital/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*fukuijuu\\.com/hospital/.+",
+"max": 40,
 "id": "L6"
 },
 {
-"pref": "愛媛県",
-"q": "愛媛県獣医師会 動物病院 一覧 診療時間",
+"pref": "熊本県",
+"url": "http://www.kumakenjyu.or.jp/list.php",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*list\\.php",
+"max": 15,
 "id": "L7"
 },
 {
-"pref": "長崎県",
-"q": "長崎県獣医師会 動物病院 診療時間 休診日",
+"pref": "青森県",
+"url": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/eiseika/1/4790.html",
+"noscript": true,
+"follow": "",
+"max": 0,
 "id": "L8"
 },
 {
-"pref": "滋賀県",
-"q": "滋賀県獣医師会 動物病院 診療時間",
+"pref": "青森県",
+"url": "http://sanpachi-juishikai.or.jp/kaigyo.html",
+"noscript": true,
+"follow": "",
+"max": 0,
 "id": "L9"
 },
 {
-"pref": "山梨県",
-"q": "山梨県獣医師会 会員病院 診療時間",
+"pref": "福岡県",
+"url": "https://www.city.kurume.fukuoka.jp/1070kenkou/2040hokeneisei/3115doubutsuaigo/2010-0702-16",
+"noscript": true,
+"follow": "\\.pdf$",
+"max": 3,
 "id": "L10"
 },
 {
-"pref": "岩手県",
-"q": "岩手県獣医師会 動物病院 診療時間",
+"pref": "愛知県",
+"url": "https://www.city.anjo.aichi.jp/kurasu/pet/inu/tyuusya.html",
+"noscript": true,
+"follow": "\\.pdf$",
+"max": 3,
 "id": "L11"
 },
 {
-"pref": "福井県",
-"q": "福井県獣医師会 動物病院 一覧",
+"pref": "神奈川県",
+"url": "https://www.city.odawara.kanagawa.jp/field/envi/pet-wildlife/pet/dog-touroku.html",
+"noscript": true,
+"follow": "\\.pdf$",
+"max": 3,
 "id": "L12"
 },
 {
-"pref": "和歌山県",
-"q": "和歌山県獣医師会 動物病院 診療時間",
+"pref": "山口県",
+"url": "https://www.city.shimonoseki.lg.jp/soshiki/52/1798.html",
+"noscript": true,
+"follow": "\\.pdf$",
+"max": 3,
 "id": "L13"
 },
 {
-"pref": "三重県",
-"q": "三重県獣医師会 動物病院 診療時間 休診日",
+"pref": "鹿児島県",
+"url": "https://kagoshima-vet.com/veterinarian/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*kagoshima-vet\\.com/.*(hospital|member|clinic|list).*",
+"max": 20,
 "id": "L14"
 },
 {
-"pref": "広島県",
-"q": "広島県獣医師会 動物病院 診療時間 休診日",
+"pref": "愛媛県",
+"url": "https://ehime-vets.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*ehime-vets\\.jp/.*(hospital|member|clinic|list|byouin).*",
+"max": 20,
 "id": "L15"
-},
-{
-"pref": "山口県",
-"q": "山口県獣医師会 動物病院 診療時間",
-"id": "L16"
-},
-{
-"pref": "岐阜県",
-"q": "岐阜県獣医師会 動物病院 診療時間",
-"id": "L17"
-},
-{
-"pref": "愛知県",
-"q": "岡崎市 動物病院 一覧 診療時間 休診日",
-"id": "L18"
-},
-{
-"pref": "愛知県",
-"q": "安城市 狂犬病予防注射 動物病院 一覧",
-"id": "L19"
-},
-{
-"pref": "福岡県",
-"q": "久留米市 狂犬病予防注射 動物病院 一覧",
-"id": "L20"
-},
-{
-"pref": "青森県",
-"q": "八戸市 狂犬病予防注射 動物病院 一覧",
-"id": "L21"
-},
-{
-"pref": "神奈川県",
-"q": "小田原市 狂犬病予防注射 動物病院 一覧",
-"id": "L22"
-},
-{
-"pref": "山口県",
-"q": "下関市 狂犬病予防注射 動物病院 一覧",
-"id": "L23"
-},
-{
-"pref": "愛知県",
-"q": "春日井市 動物病院 一覧 診療時間",
-"id": "L24"
-},
-{
-"pref": "愛知県",
-"q": "一宮市 動物病院 一覧 狂犬病 診療時間",
-"id": "L25"
-},
-{
-"pref": "岩手県",
-"q": "盛岡市 動物病院 一覧 診療時間",
-"id": "L26"
-},
-{
-"pref": "長崎県",
-"q": "長崎市 動物病院 一覧 診療時間",
-"id": "L27"
-},
-{
-"pref": "和歌山県",
-"q": "和歌山市 動物病院 一覧 診療時間",
-"id": "L28"
-},
-{
-"pref": "三重県",
-"q": "津市 動物病院 一覧 診療時間",
-"id": "L29"
-},
-{
-"pref": "宮城県",
-"q": "宮城県獣医師会 動物病院 診療時間",
-"id": "L30"
-},
-{
-"pref": "新潟県",
-"q": "新潟県獣医師会 動物病院 診療時間",
-"id": "L31"
-},
-{
-"pref": "静岡県",
-"q": "静岡県獣医師会 動物病院 診療時間 休診日",
-"id": "L32"
-},
-{
-"pref": "熊本県",
-"q": "熊本県獣医師会 会員 動物病院 診療時間",
-"id": "L33"
-},
-{
-"pref": "沖縄県",
-"q": "沖縄県獣医師会 動物病院 診療時間",
-"id": "L34"
 }
-],
-"fetch": []
+]
 }
