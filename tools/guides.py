@@ -807,6 +807,9 @@ GUIDES.extend(TOPIC_GUIDES18)
 # 第19弾：子犬・子猫を買うときの決まり・子猫を見つけたら・集合住宅の決まり・猫の室内飼い・散歩のマナー（tools/guides_topics19.py、2026-12-06）。
 from guides_topics19 import TOPIC_GUIDES19
 GUIDES.extend(TOPIC_GUIDES19)
+# 第20弾：うさぎが食べない・うさぎの歯・ハムスターの下痢・モルモットのビタミンC・インコの毛引き（tools/guides_topics20.py、2026-12-06）。
+from guides_topics20 import TOPIC_GUIDES20
+GUIDES.extend(TOPIC_GUIDES20)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
