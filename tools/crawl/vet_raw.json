@@ -1,1403 +1,983 @@
 {
- "_note": "hotel prices deep batch 25 (w-hotel 12/6)",
+ "_note": "hotel prices deep batch 26 (w-hotel 12/6)",
  "search": [],
  "fetch": [
   {
-   "pref": "PHnk075",
-   "url": "https://redocelot5.sakura.ne.jp/",
+   "pref": "PHkbeb2f5",
+   "url": "http://www.kisen-dog.com/price.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk096",
-   "url": "https://inunohoikuen.site/price/",
+   "pref": "PH152",
+   "url": "https://www.kimamana-miiko.jp/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk121",
-   "url": "https://dog-alma.com/",
+   "pref": "PHcd508b7",
+   "url": "https://www.petsalon-birdie.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT242",
-   "url": "https://www.dogshopwans.com/",
+   "pref": "PHcdb891e",
+   "url": "https://ambitionhida.com/service/index.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHkd4b3f6",
-   "url": "https://coco-palfe.com/",
+   "pref": "PHk74e75c",
+   "url": "https://www.eonet.ne.jp/~p-dog/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk046",
-   "url": "https://dogsalon-pooch.com/",
+   "pref": "PHk483721",
+   "url": "https://www.trimmingsalon-bijou.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc76bbb3",
-   "url": "https://wan-time.jp/store/anella-cafe-fukui/",
+   "pref": "PHk1eb170",
+   "url": "https://www.petsalon-wanz.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHcab5281",
-   "url": "http://kunel-house.jp/",
+   "pref": "PHk3014e5",
+   "url": "https://koti-nyankohotel.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc3a4540",
-   "url": "https://dogtrainingh.com/",
+   "pref": "PHk293e6c",
+   "url": "https://www.softplan.jp/hidaka-pet/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc4e75f5",
-   "url": "https://www.dog-training-rupee.com/",
+   "pref": "PHk719547",
+   "url": "https://mitsui-shopping-park.com/mop/shiga/shop/3199770.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH155",
-   "url": "https://pawsome-ehime.jp/",
+   "pref": "PHk4b75fd",
+   "url": "https://dogschoolsugar.jimdofree.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc253964",
-   "url": "https://www.dogschool-hagiwara.com/hotel",
+   "pref": "PHnk020",
+   "url": "https://sweetmetakasaki.wixsite.com/dogsalon-sweetme/blank-1",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHkda18d7",
-   "url": "https://www.biwadog.co.jp/",
+   "pref": "PHnk033",
+   "url": "https://www.usshiy.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHce03425",
-   "url": "https://paddyfield.jp/horse-riding.html",
+   "pref": "PHnk034",
+   "url": "https://petitlapin.jp/baby.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk8f2670",
-   "url": "https://trinity.jp.net/",
+   "pref": "PHnk045",
+   "url": "https://momorabi8235.amebaownd.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk8c2d1f",
-   "url": "https://hanasaku-ah.com/topics/5478/",
+   "pref": "PHnk048",
+   "url": "https://thedog.town/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk27c333",
-   "url": "https://dyna-group.jp/pet/family/suzuka",
+   "pref": "PHnk099",
+   "url": "https://champu.jp/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT315",
-   "url": "https://www.dogsalon-mheart.com/contact/",
+   "pref": "PHnk107",
+   "url": "https://poo-cute-takasaki.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHkdb559e",
-   "url": "https://yagura-ac.com/",
+   "pref": "PHnk111",
+   "url": "https://wanwanshop-oozeki.jp/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHkd6ad7e",
-   "url": "https://sipponoie.com/",
+   "pref": "PHnk146",
+   "url": "http://pet-ribbon.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk015",
-   "url": "http://www.loverydog.sakura.ne.jp/",
+   "pref": "PHnk150",
+   "url": "http://www.toipu-koi.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT200",
-   "url": "http://www.yamagata-dog-school.com/",
+   "pref": "PHnk151",
+   "url": "https://dogsalonmahalo.amebaownd.com/pages/356380/menu",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc2087b8",
-   "url": "https://dogpark-cafeore.net/pet-hotel/",
+   "pref": "PHnk154",
+   "url": "https://salon-torimate.com/shop/kuragano/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk80f801",
-   "url": "https://nekonoie.ysklog.com/",
+   "pref": "PHnk156",
+   "url": "https://dogsalon-ipu.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk128",
-   "url": "https://shed-salon.com/",
+   "pref": "PH-HT225",
+   "url": "https://dogsalon-mint.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT257",
-   "url": "https://kamaishi-ah.com/pet-hotel/",
+   "pref": "PH-HT231",
+   "url": "https://www.dolphin-petclinic.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH154",
-   "url": "https://minimaruzu.com/",
+   "pref": "PH-HT256",
+   "url": "https://mogu-ah.com/pet-hotel/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk116",
-   "url": "https://www.nasu3800.co.jp/",
+   "pref": "PHk421d80",
+   "url": "https://oppoto.com/top",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH119",
-   "url": "https://ah-heartland.jp/service/hotel/",
+   "pref": "PHkb900f8",
+   "url": "https://padma-lotus.com/trimming.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc9d1b6b",
-   "url": "https://s-house526.com/",
+   "pref": "PHcd5b4a4",
+   "url": "https://www.fujitadog-school.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk1d1141",
-   "url": "https://www.zb.ztv.ne.jp/jolie/",
+   "pref": "PHc50bf5e",
+   "url": "https://carufun.crayonsite.net/p/3/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH135",
-   "url": "https://teddyhouse.jp/pet_hotel/",
+   "pref": "PHka4c2c1",
+   "url": "https://dogsalonhughug.japan-k.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH137",
-   "url": "http://www.mycatkofu.com/?page=page16",
+   "pref": "PHnk011",
+   "url": "https://www.amulet-japan.com/shop/?id=1427423075-518634",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk051",
-   "url": "https://conaffetto-mito.com/",
+   "pref": "PHnk101",
+   "url": "https://petshiterhotelpu.wixsite.com/petpu",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk81f971",
-   "url": "https://cute-rabbit.com/",
+   "pref": "PHnk153",
+   "url": "https://petsfirst.salon-de-one.com/booking/hotel/tsuchiura",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc10b34e",
-   "url": "https://www.murakamidog.com/",
+   "pref": "PHnk159",
+   "url": "https://happybell.co.jp/shop/shop-nakanedai/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc86a576",
-   "url": "https://catsalon-manana.com/",
+   "pref": "PH-HT208",
+   "url": "https://www.cosmosdobutsuclinic.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHca08596",
-   "url": "https://www.mizuochidogschool.com/",
+   "pref": "PH-HT247",
+   "url": "http://www.petshop-momotaro.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHcfa9126",
-   "url": "http://www.pet-furue.sakura.ne.jp/hotel.html",
+   "pref": "PH-HT258",
+   "url": "https://kesagoroh.com/service/puppy.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHcbae23b",
-   "url": "https://www.dogsalongift.com/",
+   "pref": "PH-HT270",
+   "url": "https://www.wakamatsujui.net/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHcab2f56",
-   "url": "https://hpdsp.jp/doglandsomeday/",
+   "pref": "PH-HT322",
+   "url": "https://www.charu-ru.club/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc942d38",
-   "url": "http://www.buru-buru.info/pet-hotel.html",
+   "pref": "PHk2b6a55",
+   "url": "https://www.ahb.jpn.com/shops/01631",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH134",
-   "url": "https://yadotoneko.com/service/",
+   "pref": "PHkf32c30",
+   "url": "https://www.ahb.jpn.com/shops/01612",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk89dad2",
-   "url": "https://petshop-aerser.com/",
+   "pref": "PHnk125",
+   "url": "https://petforest.co.jp/shop/246/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH157",
-   "url": "https://www.petstep.jp/trimming_hoterl/hotel.html",
+   "pref": "PH-HT217",
+   "url": "https://izumi-animal.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk067",
-   "url": "https://www.m-aslan.com/",
+   "pref": "PH-HT222",
+   "url": "http://www.tantan.iinaa.net/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk037",
-   "url": "https://maa20080406maa.wixsite.com/chouchou",
+   "pref": "PHc1c1433",
+   "url": "https://groomingharuru.wixsite.com/haruru",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc392dca",
-   "url": "https://mimisalon7716.com/",
+   "pref": "PHkcd45ee",
+   "url": "http://ww7.enjoy.ne.jp/~yahoochan/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk5e0444",
-   "url": "https://peace-pet.com/",
+   "pref": "PHke4c39e",
+   "url": "https://www.poodle-mole.net/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH139",
-   "url": "https://officesasaki.co.jp/about/pethotel/",
+   "pref": "PHc012bc5",
+   "url": "https://petsitter-animaldoor.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk6f59f7",
-   "url": "https://www.hotel-yamamoto.com/",
+   "pref": "PHk77cef5",
+   "url": "https://breeder.asia/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT226",
-   "url": "https://www.sunpet.jp/store_yahaba/",
+   "pref": "PH-HT220",
+   "url": "https://leoandrosso.wixsite.com/leoandrosso",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHcf630b4",
-   "url": "https://www.hashimapd.com/pet-hotel",
+   "pref": "PHkb8c968",
+   "url": "https://www.aws-s.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk009",
-   "url": "https://www.ne.jp/asahi/good-dog/wan/",
+   "pref": "PHnk029",
+   "url": "https://platinum-grooming.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT233",
-   "url": "https://classy-d.com/",
+   "pref": "PHk5c5227",
+   "url": "https://petshop-love.net/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk132",
-   "url": "http://www.toukatu-pet.jp/oyama.html",
+   "pref": "PH120",
+   "url": "https://catathomeplace.wixsite.com/-site",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk043",
-   "url": "https://www.pamof-dogs.com/",
+   "pref": "PH140",
+   "url": "https://ragmee.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHkc60567",
-   "url": "https://www.petsalon-lei.jp/",
+   "pref": "PHcd2834e",
+   "url": "https://www.wanko-monmo.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT253",
-   "url": "https://sunpet-h.com/hotel/",
+   "pref": "PHcec641b",
+   "url": "http://bijo.iinaa.net/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH145",
-   "url": "https://www.dogsalonwanwan.com/hotel",
+   "pref": "PHcd43d48",
+   "url": "http://dog-bus.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHke6c071",
-   "url": "https://hinaryu.com/",
+   "pref": "PHk380892",
+   "url": "http://www.loplopland.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk141",
-   "url": "https://r.goope.jp/triple-dog/",
+   "pref": "PHk9461d5",
+   "url": "https://www.trimming-o2.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH129",
-   "url": "https://catsalonyuki.com/pethotel.html",
+   "pref": "PHkd26cb0",
+   "url": "https://www.eonet.ne.jp/~dogsalon-milky/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk049",
-   "url": "https://kashima-dogclub.com/dogrun/",
+   "pref": "PHk61075e",
+   "url": "https://www.inunobiyoushitsu-wanq.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk089",
-   "url": "https://salon-glacia.com/",
+   "pref": "PHkbc658d",
+   "url": "https://koriyama-dogschool.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHcd71612",
-   "url": "http://dogstylecooee.com/",
+   "pref": "PHnk007",
+   "url": "http://dogsalonnoir.yukigesho.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk4c8af3",
-   "url": "https://e-wanwa.com/matsusaka",
+   "pref": "PHnk041",
+   "url": "https://nekomadoya.shopinfo.jp/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk013",
-   "url": "https://www.newsundog.com/",
+   "pref": "PHnk059",
+   "url": "https://anjin-petcare.jp/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk078",
-   "url": "https://indigo-dogs.com/",
+   "pref": "PHnk065",
+   "url": "http://petsaloncute.web.fc2.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk1544b4",
-   "url": "https://pet-takegawa.jp/",
+   "pref": "PHnk091",
+   "url": "https://lolly.crayonsite.net/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk064",
-   "url": "https://inudot.net/index.html",
+   "pref": "PHnk095",
+   "url": "http://www.dogsalon-lechien.com/html-file/shopinfo/index.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk080",
-   "url": "https://mandi-dogs.com/",
+   "pref": "PHnk104",
+   "url": "https://www.linkm0403.com/post/%E3%80%90pet-honoka%E3%80%91%E6%97%85%E8%A1%8C%E3%82%92%E6%A5%BD%E3%81%97%E3%81%BF%E3%81%9F%E3%81%84%E3%80%81%E4%BB%95%E4%BA%8B%E3%81%AB%E9%9B%86%E4%B8%AD%E3%81%97%E3%81%9F%E3%81%84%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AB",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT254",
-   "url": "https://dogsalon-base.com/",
+   "pref": "PHnk122",
+   "url": "http://pet.jeez.jp/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH111",
-   "url": "https://aamc.aomori.jp/%e6%8f%90%e4%be%9b%e3%82%b5%e3%83%bc%e3%83%93%e3%82%b9/%e3%83%9a%e3%83%83%e3%83%88%e3%83%9b%e3%83%86%e3%83%ab/",
+   "pref": "PHnk123",
+   "url": "https://www.yuzufamily-akifuji.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH159",
-   "url": "https://kalen.pet/hotel",
+   "pref": "PHnk133",
+   "url": "https://occhiblu78.wixsite.com/mysite",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk030",
-   "url": "https://www.caline.jp/",
+   "pref": "PHnk147",
+   "url": "https://koishippo0613.jimdofree.com/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT206",
-   "url": "https://totoya-tsuruoka.com/",
+   "pref": "PH-HT199",
+   "url": "https://fairypaani.grupo.jp/free1959793",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH110",
-   "url": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
+   "pref": "PH-HT248",
+   "url": "https://www.iseda-animal-cl.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc6c6ac4",
-   "url": "http://star2.gmobb.jp/poodlezoo/",
+   "pref": "PHkb19661",
+   "url": "https://www.dogschool-loop.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk4716c0",
-   "url": "https://www.mochizukidogstadium.jp/",
+   "pref": "PHk241cb2",
+   "url": "https://www.cat-christie.jp/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT213",
-   "url": "https://www.yumir4300.com/",
+   "pref": "PHnk062",
+   "url": "https://ohta-petins.jp/ps/space.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk100",
-   "url": "https://totoplum.com/",
+   "pref": "PHnk102",
+   "url": "https://cachette-pc.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk148",
-   "url": "https://www.nosca.jp/trimming",
+   "pref": "PHnk106",
+   "url": "https://petsfirst.salon-de-one.com/booking/hotel/takasaki",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH146",
-   "url": "https://dogsalon-oz.com/pet-hotel",
+   "pref": "PH-HT223",
+   "url": "https://www.dogmom2025.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk38a43d",
-   "url": "https://www.petshop-atomhouse.com/",
+   "pref": "PHkb2cd53",
+   "url": "https://dogsalonren.wixsite.com/dog-salon-ren",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT221",
-   "url": "https://www.wanshippo.com/",
+   "pref": "PHkbaf1f5",
+   "url": "http://petcomcom.com/pet-shop/pet-smile/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc995031",
-   "url": "http://www.paw-dog.com/",
+   "pref": "PHk62797a",
+   "url": "https://iconia.co.jp/hotel-wan-wan-paradise-premier-nanki-shirahama-wakayama",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHcd2c49d",
-   "url": "https://dogschool-joy.com/",
+   "pref": "PHk5bad7a",
+   "url": "https://www.gooddog111.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk052",
-   "url": "https://miru-la0820.crayonsite.info/",
+   "pref": "PHnk010",
+   "url": "https://www.glory-dog.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT276",
-   "url": "https://www.rabbit-house-naia.com/pethotel",
+   "pref": "PHnk066",
+   "url": "https://konomisantinoinu.com/kennel/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk112",
-   "url": "https://love-dog.net/",
+   "pref": "PHnk134",
+   "url": "https://dcdogcollection.com/store/otawara/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc27dd72",
-   "url": "https://white-brick.net/",
+   "pref": "PHnk135",
+   "url": "https://dcdogcollection.com/store/imaichi/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk2b9759",
-   "url": "https://chi-wan.com/",
+   "pref": "PHk8160b0",
+   "url": "https://nekonoshiten.com/petsitter-nekomamire/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT249",
-   "url": "https://www.kimurapetclinic.com/",
+   "pref": "PHk365555",
+   "url": "https://www.rikiofarm.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc9ffa80",
-   "url": "http://ninomiya-pet.com/",
+   "pref": "PH118",
+   "url": "https://www.animavetlife.com/admission-guidance",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHkb70fc7",
-   "url": "http://www.dog-time.jp/",
+   "pref": "PH144",
+   "url": "https://cathotel-nyan.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk9e92b2",
-   "url": "https://pet-akazukin.jp/",
+   "pref": "PHcff2497",
+   "url": "https://mofandful-dognursery.com/%E5%BA%97%E8%88%97%E7%B4%B9%E4%BB%8B%E3%83%BB%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk130",
-   "url": "https://www.wanwan-calm.com/corporate/",
+   "pref": "PHcef2933",
+   "url": "http://wan-happiness.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT274",
-   "url": "http://satotrimming.com/pethotel.html",
+   "pref": "PHc2d11c9",
+   "url": "https://aimee-1203.amebaownd.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT323",
-   "url": "https://www.tachibana-ahp.com/access/",
+   "pref": "PHke9a0d4",
+   "url": "https://dogsalon-h-8989.sakura.ne.jp/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc16e0b4",
-   "url": "https://www.petshop-aplus.com/",
+   "pref": "PHk8558db",
+   "url": "https://www.able.co.jp/mie/area/24201066/list/pet/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHcac0a3a",
-   "url": "https://ramukan.com/",
+   "pref": "PHk4e3f4d",
+   "url": "https://miepita.com/partner/%E3%83%9A%E3%83%83%E3%83%88%E3%83%87%E3%82%A3%E3%83%BC%E3%83%A9%E3%83%BCharu%E3%80%90%E4%B8%89%E9%87%8D%E7%9C%8C%E5%9B%9B%E6%97%A5%E5%B8%82%E5%B8%82%E3%80%91%E3%83%9A%E3%83%83%E3%83%88%E3%82%B7/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHcf078ab",
-   "url": "http://www.milky-pets.com/",
+   "pref": "PHnk004",
+   "url": "http://www.morimotohp.yukihotaru.com/f_ami.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHkfa7a2b",
-   "url": "https://www.loj25.com/",
+   "pref": "PHnk018",
+   "url": "https://pet-azami.com/stores/takasaki/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk036",
-   "url": "https://www.inu-daytime-azukari.com/",
+   "pref": "PHnk047",
+   "url": "http://bonvoyagepethotelnakashimitohitachinaka.shop/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT272",
-   "url": "https://nya-go.p-kit.com/userblog/index.php?action=view&blog_id=2158369",
+   "pref": "PHnk071",
+   "url": "https://pet.alalsya.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHceb5870",
-   "url": "http://trimmingsalon-momo.com/hotel/",
+   "pref": "PHnk088",
+   "url": "https://rowanoie.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk5de830",
-   "url": "https://bambini.petshop-love.net/",
+   "pref": "PHnk127",
+   "url": "https://sorasmile2017.amebaownd.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH128",
-   "url": "https://wankohiroba.com/hotel",
+   "pref": "PHnk158",
+   "url": "https://family-dog-mitosi.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT218",
-   "url": "https://sasaya-animal.com/",
+   "pref": "PH-HT219",
+   "url": "https://www.kamata-vet.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH141",
-   "url": "https://pethotel-mimi.com/plan/",
+   "pref": "PH-HT255",
+   "url": "https://aiken-biyousitsu-moco7.webnode.jp/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT238",
-   "url": "http://fureai-ah.net/service/index.html",
+   "pref": "PH-HT316",
+   "url": "https://dogandcommunicationclub-piccola.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT240",
-   "url": "https://www.blackone.jp/",
+   "pref": "PH151",
+   "url": "https://www.chashirooo.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc6ca595",
-   "url": "https://hinata-pet.com/price.php",
+   "pref": "PHk5b573c",
+   "url": "https://www.kowapets.co.jp/search-store/list/1147/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHce28b0e",
-   "url": "https://www.meipuru.jp/",
+   "pref": "PHk44441c",
+   "url": "https://www.kowapets.co.jp/search-store/list/1372/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc1eefce",
-   "url": "https://www.mcduff.biz/hotel.html",
+   "pref": "PHk241841",
+   "url": "https://www.kowapets.co.jp/search-store/list/1068/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHkdaa8d1",
-   "url": "https://www.ds-for-owners.com/",
+   "pref": "PHke7b214",
+   "url": "https://www.kowapets.co.jp/search-store/list/986/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk006",
-   "url": "https://www.rechercher-tsukuba.com/",
+   "pref": "PHkb28163",
+   "url": "https://www.kowapets.co.jp/search-store/list/1292/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk012",
-   "url": "https://www.angeltail.net/",
+   "pref": "PHkf0c259",
+   "url": "https://www.big-advance.site/c/153/1434",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk028",
-   "url": "https://houseofowl.stars.ne.jp/",
+   "pref": "PHk24fe41",
+   "url": "https://www.kowapets.co.jp/search-store/list/864/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk053",
-   "url": "https://www.net1.jway.ne.jp/anan1/",
+   "pref": "PHke6d40d",
+   "url": "https://nara-chushin.com/enterprise/enterprise-2168",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk054",
-   "url": "https://www.wanwanbarber.com/",
+   "pref": "PHnk002",
+   "url": "http://www.petsalon-pal.jp/about.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk061",
-   "url": "https://www.sheries-golden.jp/access",
+   "pref": "PHnk042",
+   "url": "https://akayamajoy.com/shop/015.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk072",
-   "url": "http://dog-cocoron.com/",
+   "pref": "PHnk144",
+   "url": "https://www.petshop-kanedai.jp/pt_maebashi/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk073",
-   "url": "https://brand-shop.ocnk.net/",
+   "pref": "PHcd445a8",
+   "url": "https://www.dp-rose.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk087",
-   "url": "https://colorys.fun/menu-2023/",
+   "pref": "PHc21a935",
+   "url": "https://petpension-tierheim.studio.site/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk097",
-   "url": "https://dogsalonbirdie.com/",
+   "pref": "PHc75111e",
+   "url": "https://www.puppygarden888.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT269",
-   "url": "https://www.doggarden-ohana.com/",
+   "pref": "PHkbbf1db",
+   "url": "https://www.e-yard.jp/024.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT245",
-   "url": "https://www.kaoru-vet.com/",
+   "pref": "PHkfe314f",
+   "url": "https://hunting-animal.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT241",
-   "url": "https://www.doghug.info/price",
+   "pref": "PHk066459",
+   "url": "https://wanwanshizu.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk140",
-   "url": "http://moncheri-no1.com/aboutus/",
+   "pref": "PHk76e927",
+   "url": "https://hug.i-ll-net.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc5d3330",
-   "url": "https://www.doghousehosaka.com/doghousehotel",
+   "pref": "PHk25d2e1",
+   "url": "https://family-kong.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT216",
-   "url": "https://www.fukushima-dogs.com/",
+   "pref": "PHk489281",
+   "url": "https://later-saiyou.jp/job/-/info/detail/M0002652",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT239",
-   "url": "https://www.topart-dogs.com/",
+   "pref": "PHnk014",
+   "url": "http://www.silver-justice.com/page009.html",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc4ff5d7",
-   "url": "https://www.dogsalon-fun.com/service/pethotel/",
+   "pref": "PHnk022",
+   "url": "https://joyfulhonda.pros-ta.jp/contents/petsclover/open_arakawaoki/index.php",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHnk001",
-   "url": "http://maredog.com/about",
+   "pref": "PHnk035",
+   "url": "https://nekoyadomomo.net/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PH-HT232",
-   "url": "http://choice-salon.com/about",
+   "pref": "PHnk039",
+   "url": "https://map.cainz.com/detail/254/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHk296ee4",
-   "url": "https://www.takaraya-kennel.com/company/",
+   "pref": "PHnk040",
+   "url": "https://dogsalonfresh.crayonsite.info/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHcecbe3e",
-   "url": "https://www.hotaruhouse.com/",
+   "pref": "PHnk090",
+   "url": "https://hotel.paws-and-you.com/",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
   },
   {
-   "pref": "PHc6780bc",
-   "url": "https://www.paws-dog.com/triming",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH-HT209",
-   "url": "https://petsitter-moana.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH130",
-   "url": "https://pettel-k.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk120",
-   "url": "https://r.goope.jp/lumiere-wanwan/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHk01c7d4",
-   "url": "https://wanbu-ke.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk058",
-   "url": "https://www.dogsalonret.jp/access",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH-HT251",
-   "url": "http://www.friends-animal.com/pethotel.php",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHccad6b5",
-   "url": "https://dogtraining-agpon.com/dog-hotel/saku/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk068",
-   "url": "https://petsitter-hoshina.localinfo.jp/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHk05cea6",
-   "url": "https://baron-de-yuya.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHcd10359",
-   "url": "http://www.dogresortwoof.jp/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk115",
-   "url": "https://www.inowave.net/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk139",
-   "url": "https://www.pethotel-gooskazzz.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH-HT228",
-   "url": "http://sweeethome.jp/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH153",
-   "url": "https://shimane-nekonoouchi.crayonsite.info/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHc5115f0",
-   "url": "https://liendogsalon.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHcb0f894",
-   "url": "https://kizuna-labo.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHkdaa81b",
-   "url": "https://www.aikensalon.com/dog-salon-yamatokoriyama.html",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHkcedf90",
-   "url": "https://dogsalon-cuu.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHk9bc235",
-   "url": "https://www.petsalon-lady.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk003",
-   "url": "https://www.i-kennel.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk005",
-   "url": "https://www.petland-as.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk008",
-   "url": "https://universalpetsky.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk023",
-   "url": "https://trimming-nana.jp/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk024",
-   "url": "http://wandry.jp/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk025",
-   "url": "http://naturaldog.info/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk032",
-   "url": "https://www.dogsalon-olive1.com/top/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk044",
-   "url": "https://petsalonpun.jp/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk056",
-   "url": "https://moripe.u-cir.net/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk079",
-   "url": "https://www.t-dogette.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk094",
-   "url": "https://www.dogsalon-rainbow.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk098",
-   "url": "https://www.avisia-dog.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk105",
-   "url": "https://www.dog-villa.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk131",
-   "url": "https://dog-one.jp/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk149",
-   "url": "http://mainebros.server-shared.com/custom3.html",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk160",
-   "url": "https://hinaten.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH-HT193",
-   "url": "https://aoichanchi.net/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH-HT203",
-   "url": "https://www.saitoh-ah.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH-HT224",
-   "url": "https://deco-wolf.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHca54410",
-   "url": "https://www.ps1shop.com/shops/amigo_koshin",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHk97408b",
-   "url": "https://nanairo-grooming.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHkab0039",
-   "url": "https://doghotel-shirahama.jp/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH-HT195",
-   "url": "https://www.dogsalon-cloud9.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHced4dc8",
-   "url": "https://www.pet-aspen.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH-HT194",
-   "url": "https://www.hapiwan.jp/dogrun/%E3%82%AB%E3%82%A4%E3%83%B3%E3%82%BA%E3%83%9B%E3%83%BC%E3%83%A0%E7%99%BD%E6%B2%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%BA%97",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH-HT207",
-   "url": "https://tsuruoka-ginza.com/%E9%8A%80%E5%BA%A7%E9%80%9A%E3%82%8A/paw-tsuruoka/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH-HT210",
-   "url": "https://hapi-suma.jp/company/premier-dog-hotel/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHc4287ae",
-   "url": "https://www.trimroom-tenshinoshippo.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHk746092",
-   "url": "https://www.pittan-animal.com/service/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHka9385b",
-   "url": "https://wonwon-kawage.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk092",
-   "url": "https://happybell.co.jp/shop/shop_ryugasaki/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk093",
-   "url": "https://www.caldog.co.jp/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHc38431b",
-   "url": "https://www.daleanimal.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHk07e499",
-   "url": "http://www.aqua-5511.com/shop",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHcf8ddf5",
-   "url": "https://dogyoga-panse.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHc082ac1",
-   "url": "https://www.doghouse-famille.com/hotel/hotel.html",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHcd3c20a",
-   "url": "https://wan-land.com/pethotel/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHk1dc3ec",
-   "url": "https://gariber.jp/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk119",
-   "url": "https://loverabi.com/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PH-HT250",
-   "url": "https://www.hongo-animal.com/menu/",
-   "noscript": true,
-   "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
-   "max": 8
-  },
-  {
-   "pref": "PHnk027",
-   "url": "http://petsalon-nakatani.com/",
+   "pref": "PHk2d5f5e",
+   "url": "https://www.ekitan.com/local-info/gourmet/spot/spid-05c5a9ed256788b6bdef898c9db9b5b4",
    "noscript": true,
    "follow": "(?i)^(?!.*(/feed|\\.css|\\.js|wp-json|comments|\\.jpe?g|\\.png|\\.pdf|instagram|recruit|blog/|news/|/tag/|/category/))(.*(price|ryoukin|ryokin|fee|charge|hotel|menu|system|riyou|stay|plan|service|course|guide|faq|料金|ホテル|ご利用|お泊|お預|宿泊|サービス|メニュー))",
    "max": 8
