@@ -36,6 +36,7 @@ def city_of(pf, it):
     m = re.match(r"^(.+?市)", c) or re.match(r"^(.+?[区町村])", c)
     if not m: return None
     name = m.group(1)
+    if (pf, name) not in _muni() and (pf, c) in _muni(): name = c  # 四日市市・廿日市市（「市」が2つ）
     return name if (pf, name) in _muni() else None
 def split_pref(cat, pf, rs):
     """（市のページ {市: 施設}, 県のページに残す施設）。件数が SPLIT 以下なら分けない。"""
