@@ -801,6 +801,9 @@ GUIDES.extend(TOPIC_GUIDES16)
 # 第17弾：猫伝染性腹膜炎・猫白血病ウイルス・犬のリンパ腫・犬のパルボ・猫の膵炎（tools/guides_topics17.py、2026-12-06）。
 from guides_topics17 import TOPIC_GUIDES17
 GUIDES.extend(TOPIC_GUIDES17)
+# 第18弾：人にうつるペットの病気・犬猫の海外渡航・飼い犬の咬傷の届出・地域猫・ペットフードの表示（tools/guides_topics18.py、2026-12-06）。
+from guides_topics18 import TOPIC_GUIDES18
+GUIDES.extend(TOPIC_GUIDES18)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
