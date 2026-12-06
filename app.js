@@ -1106,7 +1106,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
   function syncOnly(){
     var on = $("petOnly").checked;
     $("onlyBox").hidden = !on; $("ridersF").hidden = on;
-    $("handFrom").required = on; $("handTo").required = on;
+    $("handFrom").required = false; $("handTo").required = false;
     if (on) $("riders").value = "0人（ペットだけ）";
     else if (/^0/.test($("riders").value)) $("riders").value = "";
   }
