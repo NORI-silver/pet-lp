@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="csrf-token" content="NW4omdC8bfR5QyLxtkcY2JI0u0C51bqdraHSU1fA">
+
+<title>ミーアキャットお迎え適性診断（無料5-7分）｜googoo</title>
+<meta name="description" content="ミーアキャットお迎えの適性を10問で客観確認・所要5-7分・診断後詳細レポート無料メール送付。日本初のミーアキャット専門ふれあいカフェ googoo (累計50頭以上運営) 監修。">
+<link rel="canonical" href="https://meer.cafe/shindan">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meer.cafe/shindan">
+<meta property="og:site_name" content="ミーアキャットカフェ googoo">
+<meta property="og:title" content="ミーアキャットお迎え適性診断（無料5-7分）｜googoo">
+<meta property="og:description" content="ミーアキャットのお迎えが向いているかを10問で確かめられます。所要5-7分。診断後に詳細レポートを無料でお送りします。">
+<meta property="og:image" content="https://meer.cafe/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ミーアキャットお迎え適性診断（無料5-7分）｜googoo">
+<meta name="twitter:description" content="ミーアキャットのお迎えが向いているかを10問で確かめられます。所要5-7分。">
+<meta name="twitter:image" content="https://meer.cafe/img/ogp.jpg">
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Murecho:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff8eb; --cream2:#fdf1dc; --ink:#4a330f; --ink2:#6a4a20;
+  --accent:#a06a35; --accent2:#c98a4b; --line:rgba(160,106,53,.20);
+  --ok:#3f7d52; --warn:#c66b2e; --shadow:0 10px 30px rgba(74,51,15,.16);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Murecho",-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--cream);line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+h1,h2,h3{line-height:1.4;font-weight:700;color:var(--ink)}
+
+.staging-bar{background:#7a2e2e;color:#fff;font-size:.9rem;text-align:center;padding:10px 14px;line-height:1.6}
+.staging-bar b{color:#ffd9d9}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+.hero{background:linear-gradient(180deg,var(--cream2),var(--cream));padding:56px 0 40px;text-align:center}
+.hero .eyebrow{display:inline-block;font-size:.9rem;letter-spacing:.06em;color:var(--accent);font-weight:700;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:6px 18px;margin-bottom:16px}
+.hero h1{font-size:2rem;margin:0 0 14px;line-height:1.45}
+.hero .sub{color:var(--ink2);font-size:1.05rem;margin:0 0 20px;max-width:600px;margin-left:auto;margin-right:auto}
+.hero .meta{color:var(--ink2);font-size:.95rem}
+
+.progress-wrap{padding:14px 22px 0;max-width:760px;margin:0 auto}
+.progress{height:8px;background:var(--cream2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width .35s ease}
+.progress-text{font-size:.9rem;color:var(--ink2);text-align:right}
+
+.section{padding:32px 22px}
+.question{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:28px 26px;margin:16px 0;display:none}
+.question.active{display:block;animation:fadeIn .35s ease}
+@keyframes  fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.question h2{font-size:1.35rem;margin:0 0 8px;color:var(--ink)}
+.question .qhint{color:var(--ink2);font-size:.95rem;margin:0 0 20px}
+.options{list-style:none;padding:0;margin:0}
+.options li{margin:10px 0}
+.options label{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;background:var(--cream);border:2px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .18s,background .18s}
+.options label:hover{border-color:var(--accent2);background:#fff}
+.options input[type=radio]{margin-top:5px;accent-color:var(--accent)}
+.options label:has(input:checked){border-color:var(--accent);background:#fff8ea}
+.options span.opt-text{flex:1;font-size:1rem;line-height:1.7;color:var(--ink)}
+
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.q-nav .prev, .q-nav .next{background:var(--accent);color:#fff;border:none;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;font-size:1rem;transition:transform .12s,box-shadow .12s}
+.q-nav .prev{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.q-nav .next:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(160,106,53,.28)}
+.q-nav .next:disabled{background:#ccc;cursor:not-allowed;transform:none;box-shadow:none}
+
+.result{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:32px 30px;margin:20px 0}
+.result.active{display:block}
+.result h2{font-size:1.75rem;text-align:center;margin:0 0 10px}
+.result .tier-badge{display:inline-block;font-size:1.1rem;font-weight:700;padding:8px 20px;border-radius:999px;margin:12px auto 20px}
+.result .tier-badge.tier-a{background:var(--ok);color:#fff}
+.result .tier-badge.tier-b{background:var(--accent);color:#fff}
+.result .tier-badge.tier-c{background:var(--warn);color:#fff}
+.result .score{text-align:center;font-size:1.1rem;color:var(--ink2);margin:0 0 20px}
+.result .verdict{text-align:center;font-size:1.05rem;line-height:1.9;background:var(--cream2);border-radius:12px;padding:18px 22px;margin:16px 0}
+.result .commentbox{background:#fff8ea;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0;font-size:.98rem}
+.result .commentbox strong{color:var(--accent)}
+
+.capture-form{background:linear-gradient(180deg,var(--cream2),#fff);border:3px solid var(--accent);border-radius:14px;padding:28px 24px;margin:26px 0;display:none;box-shadow:0 8px 24px rgba(160,106,53,.18)}
+.capture-form.active{display:block}
+.capture-form h3{font-size:1.35rem;margin:0 0 8px}
+.capture-form p{margin:0 0 16px;color:var(--ink2);font-size:.98rem}
+.capture-form label{display:block;margin:12px 0 6px;font-weight:600;color:var(--ink)}
+.capture-form input[type=text],
+.capture-form input[type=email]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:1rem;font-family:inherit}
+.capture-form .consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:.92rem;color:var(--ink2);line-height:1.7}
+.capture-form button.submit{background:var(--accent);color:#fff;border:none;padding:14px 28px;border-radius:10px;font-weight:700;font-size:1.05rem;cursor:pointer;margin-top:12px;width:100%;transition:transform .12s}
+.capture-form button.submit:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(160,106,53,.28)}
+
+footer{padding:36px 22px;text-align:center;font-size:.85rem;color:var(--ink2);background:var(--cream2)}
+footer a{color:var(--accent);text-decoration:underline}
+
+@media (max-width:600px){
+  .hero h1{font-size:1.7rem}
+  .question h2{font-size:1.2rem}
+  .result h2{font-size:1.5rem}
+}
+</style>
+
+
+
+
+</head>
+<body>
+<style>
+body .l-header,body .obi-ue{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='12' viewBox='0 0 96 12'%3E%3Cg fill='none' stroke='%23a9c2d8' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M16 2v8M12.5 4l7 4M12.5 8l7-4'/%3E%3Cpath d='M64 3v6M61.4 4.5l5.2 3M61.4 7.5l5.2-3'/%3E%3C/g%3E%3Cg fill='%23d8b45a'%3E%3Ccircle cx='40' cy='6' r='1.2'/%3E%3Ccircle cx='86' cy='5' r='1'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-repeat:repeat-x !important;
+  background-position:center 2px !important;
+  background-size:96px 12px !important;
+}
+html body .l-footer,html body.is-home .l-footer{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26' viewBox='0 0 160 26'%3E%3Cpath d='M0 6 Q40 22 80 6 T160 6' fill='none' stroke='%234f7a52' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='14' r='4' fill='%23b8433a'/%3E%3Ccircle cx='58' cy='15' r='4' fill='%23d8b45a'/%3E%3Ccircle cx='102' cy='15' r='4' fill='%23b8433a'/%3E%3Ccircle cx='138' cy='14' r='4' fill='%23d8b45a'/%3E%3C/svg%3E") !important;
+  background-repeat:repeat-x !important;
+  background-position:center 1px !important;
+  background-size:120px 20px !important;
+}
+.kz-yuki{display:none}
+body section.kabe{z-index:2}
+@media (min-width:1180px) and (prefers-reduced-motion:no-preference){
+  .kz-yuki{display:block;position:fixed;top:0;bottom:0;width:calc((100vw - 1040px) / 2);pointer-events:none;overflow:hidden;z-index:1}
+  .kz-yuki--l{left:0}.kz-yuki--r{right:0}
+  .kz-yuki i{position:absolute;top:-24px;font-style:normal;color:#8fb0cc;opacity:.85;animation:kz-fall linear infinite;line-height:1}
+  @keyframes  kz-fall{to{transform:translateY(calc(100vh + 48px)) rotate(180deg)}}
+}
+</style>
+<div class="kz-yuki kz-yuki--l" aria-hidden="true"><i style="left:8%;font-size:18px;animation-duration:32s;animation-delay:-0s">❄</i><i style="left:30%;font-size:13px;animation-duration:27s;animation-delay:-4s">❄</i><i style="left:52%;font-size:21px;animation-duration:35s;animation-delay:-9s">❄</i><i style="left:74%;font-size:15px;animation-duration:29s;animation-delay:-2s">❄</i><i style="left:90%;font-size:19px;animation-duration:33s;animation-delay:-7s">❄</i><i style="left:18%;font-size:14px;animation-duration:28s;animation-delay:-12s">❄</i><i style="left:64%;font-size:17px;animation-duration:31s;animation-delay:-15s">❄</i><i style="left:42%;font-size:13px;animation-duration:27s;animation-delay:-18s">❄</i><i style="left:84%;font-size:12px;animation-duration:26s;animation-delay:-10s">❄</i><i style="left:24%;font-size:20px;animation-duration:34s;animation-delay:-5s">❄</i></div>
+<div class="kz-yuki kz-yuki--r" aria-hidden="true"><i style="left:92%;font-size:18px;animation-duration:33s;animation-delay:-3s">❄</i><i style="left:70%;font-size:13px;animation-duration:28s;animation-delay:-7s">❄</i><i style="left:48%;font-size:21px;animation-duration:36s;animation-delay:-12s">❄</i><i style="left:26%;font-size:15px;animation-duration:30s;animation-delay:-5s">❄</i><i style="left:10%;font-size:19px;animation-duration:34s;animation-delay:-10s">❄</i><i style="left:82%;font-size:14px;animation-duration:29s;animation-delay:-15s">❄</i><i style="left:36%;font-size:17px;animation-duration:32s;animation-delay:-18s">❄</i><i style="left:58%;font-size:13px;animation-duration:28s;animation-delay:-21s">❄</i><i style="left:16%;font-size:12px;animation-duration:27s;animation-delay:-13s">❄</i><i style="left:76%;font-size:20px;animation-duration:35s;animation-delay:-8s">❄</i></div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">📋 無料診断・5-7分完了</span>
+    <h1>ミーアキャットお迎え適性診断</h1>
+    <p class="sub">「うちで飼えるかな?」— 10問の質問で、あなたのお迎え適性を客観的に確認いただけます。診断後、詳細レポートを無料でメールでお送りします。</p>
+    <p class="meta">© googoo（ミーアキャットカフェ・累計50頭以上運営）</p>
+  </div>
+</section>
+
+<div class="progress-wrap">
+  <div class="progress"><div id="progress-fill" class="progress-fill"></div></div>
+  <div class="progress-text"><span id="progress-count">0</span> / 10問</div>
+</div>
+
+<section class="section">
+  <div class="wrap" id="quiz-container">
+
+    
+    <div class="question active" data-q="1">
+      <h2>Q1. 家族構成を教えてください</h2>
+      <p class="qhint">お世話の分担可能性を確認します。</p>
+      <ul class="options">
+        <li><label><input type="radio" name="q1" value="a" data-weight="2"><span class="opt-text">単身</span></label></li>
+        <li><label><input type="radio" name="q1" value="b" data-weight="3"><span class="opt-text">カップル・夫婦</span></label></li>
+        <li><label><input type="radio" name="q1" value="c" data-weight="2"><span class="opt-text">家族（小さいお子さん無し）</span></label></li>
+        <li><label><input type="radio" name="q1" value="d" data-weight="1"><span class="opt-text">家族（小さいお子さん有）</span></label></li>
+      </ul>
+      <div class="q-nav"><span></span><button class="next" onclick="nextQ()">次へ →</button></div>
+    </div>
+
+    
+    <div class="question" data-q="2">
+      <h2>Q2. お住まいの環境は?</h2>
+      <p class="qhint">ミーアキャットは活動性が高く、木登りや高い場所を好みます。</p>
+      <ul class="options">
+        <li><label><input type="radio" name="q2" value="a" data-weight="3"><span class="opt-text">戸建て（庭あり）</span></label></li>
+        <li><label><input type="radio" name="q2" value="b" data-weight="2"><span class="opt-text">戸建て（庭なし）</span></label></li>
+        <li><label><input type="radio" name="q2" value="c" data-weight="2"><span class="opt-text">マンション（ペット可）</span></label></li>
+        <li><label><input type="radio" name="q2" value="d" data-weight="0" data-redflag="1"><span class="opt-text">マンション（ペット不可）</span></label></li>
+      </ul>
+      <div class="q-nav"><button class="prev" onclick="prevQ()">← 戻る</button><button class="next" onclick="nextQ()">次へ →</button></div>
+    </div>
+
+    
+    <div class="question" data-q="3">
+      <h2>Q3. 動物飼育のご経験は?</h2>
+      <p class="qhint">エキゾチックアニマル特有のケアが必要です。</p>
+      <ul class="options">
+        <li><label><input type="radio" name="q3" value="a" data-weight="3"><span class="opt-text">今エキゾチックアニマル飼育中</span></label></li>
+        <li><label><input type="radio" name="q3" value="b" data-weight="2"><span class="opt-text">今犬猫飼育中</span></label></li>
+        <li><label><input type="radio" name="q3" value="c" data-weight="2"><span class="opt-text">過去に飼育経験あり</span></label></li>
+        <li><label><input type="radio" name="q3" value="d" data-weight="1"><span class="opt-text">飼育経験なし</span></label></li>
+      </ul>
+      <div class="q-nav"><button class="prev" onclick="prevQ()">← 戻る</button><button class="next" onclick="nextQ()">次へ →</button></div>
+    </div>
+
+    
+    <div class="question" data-q="4">
+      <h2>Q4. お家にいる時間の生活イメージは?</h2>
+      <p class="qhint">ミーアキャットは、毎日の関わりや観察が必要です。ご自身の生活と近いものをお選びください。</p>
+      <ul class="options">
+        <li><label><input type="radio" name="q4" value="a" data-weight="3"><span class="opt-text">ほぼ毎日一緒に過ごせる（在宅ワーク・専業など）</span></label></li>
+        <li><label><input type="radio" name="q4" value="b" data-weight="3"><span class="opt-text">朝晩・週末はしっかり一緒に過ごせる</span></label></li>
+        <li><label><input type="radio" name="q4" value="c" data-weight="1"><span class="opt-text">朝晩は短時間、日中は留守番中心</span></label></li>
+        <li><label><input type="radio" name="q4" value="d" data-weight="0"><span class="opt-text">日中も夜も外出が多く、家にいる時間が少ない</span></label></li>
+      </ul>
+      <div class="q-nav"><button class="prev" onclick="prevQ()">← 戻る</button><button class="next" onclick="nextQ()">次へ →</button></div>
+    </div>
+
+    
+    <div class="question" data-q="5">
+      <h2>Q5. ご予算感（生涯ケア含む）は?</h2>
+      <p class="qhint">お迎え後10〜15年の日々のケア費用を見据えた、ご予算のイメージをお聞かせください。</p>
+      <ul class="options">
+        <li><label><input type="radio" name="q5" value="a" data-weight="3"><span class="opt-text">お迎え費用＋日々のケア費用（月5,000〜10,000円ほど）まで見込んでいる</span></label></li>
+        <li><label><input type="radio" name="q5" value="b" data-weight="2"><span class="opt-text">お迎え費用は確保済み・ケア費用はこれから見込む</span></label></li>
+        <li><label><input type="radio" name="q5" value="c" data-weight="1"><span class="opt-text">予算は検討中（相談しながら決めたい）</span></label></li>
+        <li><label><input type="radio" name="q5" value="d" data-weight="1"><span class="opt-text">まずは情報収集の段階</span></label></li>
+      </ul>
+      <div class="q-nav"><button class="prev" onclick="prevQ()">← 戻る</button><button class="next" onclick="nextQ()">次へ →</button></div>
+    </div>
+
+    
+    <div class="question" data-q="6">
+      <h2>Q6. 10-15年の生涯ケアへのお気持ちは?</h2>
+      <p class="qhint">ミーアキャットの寿命は10-15年（最長20年）です。</p>
+      <ul class="options">
+        <li><label><input type="radio" name="q6" value="a" data-weight="3"><span class="opt-text">家族の一員として最期まで責任を持ちたい</span></label></li>
+        <li><label><input type="radio" name="q6" value="b" data-weight="2"><span class="opt-text">覚悟あり（病気時の医療費含めて）</span></label></li>
+        <li><label><input type="radio" name="q6" value="c" data-weight="1"><span class="opt-text">一般的なペットと同等の意識</span></label></li>
+        <li><label><input type="radio" name="q6" value="d" data-weight="0" data-redflag="1"><span class="opt-text">気軽に飼いたい</span></label></li>
+      </ul>
+      <div class="q-nav"><button class="prev" onclick="prevQ()">← 戻る</button><button class="next" onclick="nextQ()">次へ →</button></div>
+    </div>
+
+    
+    <div class="question" data-q="7">
+      <h2>Q7. 医療体制の認識は?</h2>
+      <p class="qhint">ミーアキャットはエキゾチックアニマル特化病院での対応が必要です。</p>
+      <ul class="options">
+        <li><label><input type="radio" name="q7" value="a" data-weight="3"><span class="opt-text">エキゾチックアニマル対応病院にアクセスあり</span></label></li>
+        <li><label><input type="radio" name="q7" value="b" data-weight="2"><span class="opt-text">医療体制は事前確認予定</span></label></li>
+        <li><label><input type="radio" name="q7" value="c" data-weight="0" data-redflag="1"><span class="opt-text">一般動物病院でOKだと考えている</span></label></li>
+        <li><label><input type="radio" name="q7" value="d" data-weight="1"><span class="opt-text">未検討</span></label></li>
+      </ul>
+      <div class="q-nav"><button class="prev" onclick="prevQ()">← 戻る</button><button class="next" onclick="nextQ()">次へ →</button></div>
+    </div>
+
+    
+    <div class="question" data-q="8">
+      <h2>Q8. アレルギー（ご家族含む）はありますか?</h2>
+      <p class="qhint">お迎え後の安全なくらしのための確認です。</p>
+      <ul class="options">
+        <li><label><input type="radio" name="q8" value="a" data-weight="3"><span class="opt-text">家族全員動物アレルギーなし</span></label></li>
+        <li><label><input type="radio" name="q8" value="b" data-weight="2"><span class="opt-text">軽度のアレルギーあり（対策済み）</span></label></li>
+        <li><label><input type="radio" name="q8" value="c" data-weight="0" data-redflag="1"><span class="opt-text">重度のアレルギーあり（家族含む）</span></label></li>
+        <li><label><input type="radio" name="q8" value="d" data-weight="1"><span class="opt-text">未確認</span></label></li>
+      </ul>
+      <div class="q-nav"><button class="prev" onclick="prevQ()">← 戻る</button><button class="next" onclick="nextQ()">次へ →</button></div>
+    </div>
+
+    
+    <div class="question" data-q="9">
+      <h2>Q9. 期待する暮らし方は?</h2>
+      <p class="qhint">ミーアキャットとの関わり方のイメージを教えてください。</p>
+      <ul class="options">
+        <li><label><input type="radio" name="q9" value="a" data-weight="3"><span class="opt-text">触れ合い＋観察＋共生（家族の一員として）</span></label></li>
+        <li><label><input type="radio" name="q9" value="b" data-weight="2"><span class="opt-text">触れ合い中心（かわいがりたい）</span></label></li>
+        <li><label><input type="radio" name="q9" value="c" data-weight="2"><span class="opt-text">観察中心（見て楽しみたい）</span></label></li>
+        <li><label><input type="radio" name="q9" value="d" data-weight="0" data-redflag="1"><span class="opt-text">珍しいペットが欲しい</span></label></li>
+      </ul>
+      <div class="q-nav"><button class="prev" onclick="prevQ()">← 戻る</button><button class="next" onclick="nextQ()">次へ →</button></div>
+    </div>
+
+    
+    <div class="question" data-q="10">
+      <h2>Q10. お迎えのご検討タイミングは?</h2>
+      <p class="qhint">ご案内の粒度に反映します。</p>
+      <ul class="options">
+        <li><label><input type="radio" name="q10" value="a" data-weight="3"><span class="opt-text">即決検討中（〜3ヶ月以内）</span></label></li>
+        <li><label><input type="radio" name="q10" value="b" data-weight="2"><span class="opt-text">6ヶ月以内</span></label></li>
+        <li><label><input type="radio" name="q10" value="c" data-weight="1"><span class="opt-text">1年以内</span></label></li>
+        <li><label><input type="radio" name="q10" value="d" data-weight="1"><span class="opt-text">情報収集の段階</span></label></li>
+      </ul>
+      <div class="q-nav"><button class="prev" onclick="prevQ()">← 戻る</button><button class="next" onclick="submitQuiz()" id="submit-btn">診断する →</button></div>
+    </div>
+
+    
+    <div class="result" id="result-panel">
+      <h2>診断結果</h2>
+      <div style="text-align:center"><span id="tier-badge" class="tier-badge">—</span></div>
+      <p class="score">総合スコア: <strong><span id="total-score">0</span></strong> / 30点</p>
+      <div class="verdict" id="verdict-text">診断中です...</div>
+      <div id="comment-list"></div>
+
+      
+      <div class="capture-form active" id="capture-form">
+        
+        <h3>📩 この先の3つを無料レポートでお送りします</h3>
+        <p>ここまでの結果に加えて、<strong>この画面には出していない</strong>次の3つをお届けします。</p>
+        <ul style="margin:0 0 16px;padding-left:1.2em;color:var(--ink2);font-size:.96rem;line-height:1.9">
+          <li><strong>しつけを誰が担うか</strong> ── 「次の3つのどれかが必要です」の中身（当店からお迎え／ご自身でしつけ／相談先を持つ）</li>
+          <li><strong>ミーアキャット飼育の現実</strong> ── 寿命10-15年・生涯費用・医療体制（トリトン動物病院と連携）・温度25-28℃の日々の管理</li>
+          <li><strong>googooの独自の取り組み</strong> ── お迎え後の生涯ケアサポート（追加費用なし）に何が含まれるか</li>
+        </ul>
+        <label for="cap-name">お名前</label>
+        <input type="text" id="cap-name" name="name" placeholder="山田 花子">
+        <label for="cap-email">メールアドレス</label>
+        <input type="email" id="cap-email" name="email" placeholder="your@example.com">
+        
+        <div class="consent">
+          <input type="checkbox" id="cap-consent">
+          <label for="cap-consent" style="margin:0;font-weight:normal;color:var(--ink2)">プライバシーポリシーに同意します。<span style="color:#c0392b">（必須）</span></label>
+        </div>
+        <div class="consent">
+          <input type="checkbox" id="cap-news">
+          
+          <label for="cap-news" style="margin:0;font-weight:normal;color:var(--ink2)">ミーアキャットのお迎えに関する情報（5回のステップメール・約5週間）も受け取ります。（任意・いつでも配信を止められます）</label>
+        </div>
+        <button class="submit" onclick="submitCapture()">レポートを受け取る</button>
+      </div>
+
+      
+      <div style="background:#fdf4e8;border:1px solid #e6d9bf;border-left:4px solid #c98a4b;border-radius:10px;padding:20px 22px;margin:22px 0;">
+        <h3 style="margin:0 0 12px;font-size:1.08rem;color:#5b4533;">ミーアキャットという動物について</h3>
+        <p style="margin:0 0 10px;line-height:1.9;color:#4a4038;font-size:.96rem;">
+          本来は雑食ですが、<strong>肉食性の強い動物</strong>です。<br>
+          そして<strong>群れの中の序列を重視します</strong>。
+        </p>
+        <p style="margin:0 0 10px;line-height:1.9;color:#4a4038;font-size:.96rem;">
+          ご家庭では<strong>人が群れの一員になります</strong>。上下が伝わっていないと、
+          ミーアキャットは自分が上だと判断します。
+          <strong>しつけができないまま育つと、噛む・威嚇するといった行動が出ます</strong>。
+        </p>
+        <p style="margin:0;line-height:1.9;color:#6b5a48;font-size:.9rem;">
+          私たちは、そうなってしまった方からのご相談を実際にお受けしています。
+          詳しい進め方は、この下でお送りする詳細レポートに書いています。
+        </p>
+      </div>
+
+      
+      <p style="margin:0 0 18px;padding:14px 18px;background:#f7f4ee;border:1px solid #e6ddd0;border-radius:10px;font-size:.92rem;line-height:1.9;color:#5b5148;">
+        この診断は、<strong>累計50頭以上</strong>のミーアキャットさんと向き合い、
+        そのうち<strong>23頭</strong>を新しい家族のもとへ送り出してきた
+        <a href="/about/author" style="color:#a06a35;text-decoration:underline;">googoo の店長と書籍著者</a>が
+        つくりました。<br>
+        書籍『ミーアキャットと幸せに暮らす ─ 専門家が教える飼育のコツ』（2024年）
+      </p>
+
+      
+      
+      <div style="margin:18px 0 0;padding:14px 18px;background:#fff8ea;border:1px solid #e5d8c6;border-radius:10px;text-align:left;font-size:.9rem;line-height:1.9;color:#6b5a48;">
+        <p style="margin:0;">よそでお迎えの方は、<a href="/services/consulting" onclick="ga('shindan_out_consulting',{tier:LAST_TIER})" style="color:#a06a35;text-decoration:underline;">有料飼育相談（30分4,400円税込）</a>でお受けします。<br>
+        当店からお迎えいただいた方は、しつけ・健康・食事のご相談を追加費用なしでお受けします。<br>
+        噛む・引っ掻きについては当店の相談の記録をまとめております。
+        <a href="/blog/meerkat-bite-8-cases?from=gunre_shindan" onclick="ga('shindan_out_bite8',{tier:LAST_TIER})" style="color:#a06a35;text-decoration:underline;font-weight:700;">実際にあった8件を読む</a></p>
+      </div>
+
+      <div style="margin:18px 0 0;padding:16px 18px;background:#fdfaf5;border:1px solid #e5d8c6;border-radius:10px;text-align:left;">
+        <p style="margin:0 0 10px;font-size:.95rem;line-height:1.9;color:#5b4533;">診断の結果について、気になる所をお聞かせいただけます。<br>
+        お名前・ふりがな・メールアドレスの3つだけ伺います。お返事は店長・東海林藍がいたします。</p>
+        <a href="/contact?from=shindan_kekka" onclick="ga('shindan_out_contact',{tier:LAST_TIER})" style="display:inline-block;background:#a06a35;color:#fff;padding:12px 26px;border-radius:6px;text-decoration:none;font-weight:700;font-size:.95rem;">お迎えのご相談（3つだけ）</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>ミーアキャットお迎え適性診断／ミーアキャットカフェ googoo</p>
+  
+  
+  
+  <p style="margin-top:14px"><a href="/contact?from=shindan" class="cta-shop">お迎えのご相談（お名前・ふりがな・メールの3つ）</a></p>
+  <p><a href="/">googoo公式トップ</a> ／ <a href="/welfare-policy">動物福祉ポリシー</a> ／ <a href="/blog/meerkat-adoption-perspectives">お迎え前7つの視点</a></p>
+  
+  <p style="margin-top:18px;line-height:1.9">
+    ミーアキャットカフェ googoo（EST FORT株式会社）<br>
+    〒180-0003 東京都武蔵野市吉祥寺南町1-5-4 大庄吉祥寺ビル3F<br>
+    <a href="tel:07085250587">070-8525-0587</a> ／11:00〜19:00（全曜日・最終入店18:30）
+  </p>
+</footer>
+
+
+
+</body>
+</html>

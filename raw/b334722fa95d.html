@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <title>Petter（ペッター）- ペットと暮らす人のための生活アプリ</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="「Petter」は、犬・猫・うさぎなど、ペットと暮らす人が施設検索・相談・記録・交流をまとめて使える無料サービスです。">
+  <meta name="keywords" content="Petter,ペット,ペッター,ペット生活,イベント,犬,猫,うさぎ,しつけ,獣医">
+  <meta name="theme-color" content="#f58f8f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Petter">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/pwa-icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/pwa-icons/icon-192.png">
+
+  <!-- Open Graph / Facebook / LINE -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://petter.jp/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82&amp;amp;sort=verified">
+  <meta property="og:title" content="Petter（ペッター）- ペットと暮らす人のための生活アプリ">
+  <meta property="og:description" content="「Petter」は、犬・猫・うさぎなど、ペットと暮らす人が施設検索・相談・記録・交流をまとめて使える無料サービスです。">
+  <meta property="og:image" content="https://petter.jp/assets/logo-lg-9f228387198cd4d4ca75c2a9718513f53c2d2c16daa9ff7c84e9e27863fa761f.png">
+  <meta property="og:site_name" content="Petter（ペッター）">
+  <meta property="og:locale" content="ja_JP">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Petter（ペッター）- ペットと暮らす人のための生活アプリ">
+  <meta name="twitter:description" content="「Petter」は、犬・猫・うさぎなど、ペットと暮らす人が施設検索・相談・記録・交流をまとめて使える無料サービスです。">
+  <meta name="twitter:image" content="https://petter.jp/assets/logo-lg-9f228387198cd4d4ca75c2a9718513f53c2d2c16daa9ff7c84e9e27863fa761f.png">
+
+  
+
+  <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="6WnRds_kH4RCRl1huHAogXEjz8xDE-J7i-E1OU5i-KO_y0axrMFKXPbtyBdCR6fdShiIUXug3qnM7z4wfya-gQ" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  
+  
+   
+  <link rel="stylesheet" media="all" href="/packs/css/application-65ae53ffcbb1a509dd8e.css" data-turbolinks-track="reload" />
+  
+  
+    <!-- Microsoft Clarity -->
+    
+  
+  <link rel="stylesheet" media="all" href="/petter-bottom-nav.css?v=2026120103" data-turbolinks-track="reload" />
+  <link rel="stylesheet" media="all" href="/petter-file-input-fit.css?v=20261130" data-turbolinks-track="reload" />
+  <link rel="stylesheet" media="all" href="/petter-layout-chooser.css?v=2026113003" data-turbolinks-track="reload" />
+  <link rel="stylesheet" media="all" href="/petter-pet-form.css?v=2026113003" data-turbolinks-track="reload" />
+  <link rel="stylesheet" media="all" href="/petter-my-page.css?v=2026120104" data-turbolinks-track="reload" />
+  <link rel="stylesheet" media="all" href="/petter-board.css?v=2026120102" data-turbolinks-track="reload" />
+  <link rel="stylesheet" media="all" href="/petter-footer.css?v=584e96b56202" data-turbolinks-track="reload" />
+</head>
+<body id="top" class="has-bottom-nav">
+    <!-- Navbar -->
+<nav class="navbar navbar-expand-lg nav-shadow flex-column p-0 bg-transparent">
+  <div class="bg-main py-1 text-white w-100">
+    <div class="container">
+      <small class="d-none d-md-block font_size_12">うちの子に合う記事・動物病院・Q&amp;Aを、ひとつの場所で。</small>
+      <div class="d-block d-md-none" style="font-size: 10px !important;">うちの子に合う情報を、ひとつの場所で。</div>
+    </div>
+  </div>
+  <div class="container py-2 bg-white d-flex justify-content-center navigation_mobile">
+    <div class="d-flex justify-content-start align-items-center gap-3 me-md-5">
+      <a class="navbar-brand" href="/"><img class="navigation_logo" src="/assets/logo-lg-9f228387198cd4d4ca75c2a9718513f53c2d2c16daa9ff7c84e9e27863fa761f.png" /><div class="text-main-logo d-md-none text-center font_size_mobile_11">ペット生活サポートアプリ</div></a>
+    </div>
+    <div class="navigation_menu_mobile navigation_menu_mobile--guest">
+        <div class="item guest-auth-item guest-auth-item--login">
+          <a class="nav-link guest-auth-link" href="/users/sign_in" aria-label="ログイン">
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <span class="guest-auth-label">ログイン</span>
+          </a>
+        </div>
+        <div class="item guest-auth-item guest-auth-item--signup">
+          <a class="nav-link guest-auth-link" href="/users/new_registration" aria-label="新規登録">
+            <i class="fas fa-user-plus" aria-hidden="true"></i>
+            <span class="guest-auth-label">新規登録</span>
+          </a>
+        </div>
+      <nav class="item">
+        <div class="">
+          <div class="button-menu" type="button" data-mdb-toggle="collapse"
+        data-mdb-target="#navbarToggleExternalContent11"
+        aria-controls="navbarToggleExternalContent11" aria-expanded="false"
+        aria-label="Toggle navigation">
+            <div class="animated-icon"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mb-2 mb-lg-0 gap-2 w-100 justify-content-around">
+        <li class="nav-item nav-link-icon-top">
+          <img class="random-icon" alt="Icon" src="/assets/dog-515bb279ceb0eed7305180fa47ac0c728406bd1bafdc00e8a3e63726c2d4bee6.png" />
+          <a class="nav-link active font_size_14" aria-current="page" href="/">TOP</a>
+        </li>
+        <li class="nav-item nav-link-icon-hospital">
+          <img class="random-icon" alt="Icon" src="/assets/cat-dfbdfb4755d5266ac581ece4dfd97c9de462d94ea2fe51f28b21184e0456706f.png" />
+          <a class="nav-link active font_size_14" aria-current="page" href="/#home-guide-form">うちの子ガイド</a>
+        </li>
+        <li class="nav-item nav-link-icon-question">
+          <img class="random-icon" alt="Icon" src="/assets/rabit-d8d35d1a9aeb1a601e58e4bed102d6fffcb408d07c1c321ed829f644d742a97c.png" />
+          <a class="nav-link active font_size_14" aria-current="page" href="/articles">お役立ち記事</a>
+        </li>
+        <li class="nav-item nav-link-icon-question">
+          <img class="random-icon" alt="Icon" src="/assets/frog-bb5b9ae9a418452acdee414a32134c217636bfa21021010ac1364995be831b9c.png" />
+          <a class="nav-link active font_size_14" aria-current="page" href="/questions">お悩みQ＆A</a>
+        </li>
+        <li class="nav-item nav-link-icon-inquiry" style="margin-top: 13px;">
+          <img class="random-icon" alt="Icon" src="/assets/cat-dfbdfb4755d5266ac581ece4dfd97c9de462d94ea2fe51f28b21184e0456706f.png" />
+          <a class="nav-link active font_size_14" aria-current="page" href="/inquiries/new" data-turbolinks="false">お問い合わせ</a>
+        </li>
+          <div class="navigation_group_icon d-none">
+            <li class="nav-item nav-link-icon-message" style="margin-top: 17px;">
+              <img class="random-icon" alt="Icon" src="/assets/dog-515bb279ceb0eed7305180fa47ac0c728406bd1bafdc00e8a3e63726c2d4bee6.png" />
+              <a class="nav-link active" aria-current="page" href="/users/sign_in">
+                <div class="position-relative">
+                  <i class="far fa-bell fa-lg"></i>
+                </div>
+              </a>
+            </li>
+            <li class="nav-item nav-link-icon-notification">
+              <img class="random-icon" alt="Icon" src="/assets/rabit-d8d35d1a9aeb1a601e58e4bed102d6fffcb408d07c1c321ed829f644d742a97c.png" />
+              <a class="nav-link active" aria-current="page" href="/users/sign_in">
+                <div class="position-relative">
+                  <i class="far fa-envelope fa-lg"></i>
+                </div>
+              </a>
+            </li>
+          </div>
+          <li class="nav-item nav-auth-actions">
+            <div class="nav-link-icon-sign-in">
+              <a class="nav-link active btn text-white bg-light-main d-flex align-items-center px-3 navigation_btn" href="/users/sign_in">
+                <img height="18px" width="13px" alt="Edit Entry" src="/assets/lock-5858fce231c4ddb2f70be084110e3a9aac4b1092ccd0996349a0dc970e313cce.png" />
+                <div class="pb-1" style="font-size: 14px;">ログイン</div>
+</a>            </div>
+            <div class="nav-link-icon-sign-up">
+              <a class="nav-link active btn text-white bg-light-main px-3 d-flex align-items-center navigation_btn" href="/users/new_registration">
+                <img height="16px" width="15px" alt="Edit Entry" src="/assets/my_profile-d34f7cd65be4a61c3acbee94d94e900e7bd7f04309e73190c60e93a2f700a7a7.svg" />
+                <div class="pb-1" style="font-size: 14px">会員登録</div>
+</a>            </div>
+          </li>
+      </ul>
+    </div>
+  </div>
+  <!-- PC Header Advertisements -->
+</nav>
+<!-- Mobile Header Advertisements - 300x50px banner -->
+
+
+<div class="d-none navigation_mobile_panel">
+  <div class="navigation_mobile_item">
+      <div class="guest-mobile-menu">
+        <a class="navbar-brand" href="/"><img class="navigation_logo" src="/assets/logo-lg-9f228387198cd4d4ca75c2a9718513f53c2d2c16daa9ff7c84e9e27863fa761f.png" /><div class="text-main-logo d-md-none text-center font_size_mobile_11">ペット生活サポートアプリ</div></a>
+        <a class="guest-mobile-menu__link" data-turbolinks="false" href="/">TOP</a>
+        <a class="guest-mobile-menu__link" data-turbolinks="false" href="/#home-guide-form">うちの子ガイド</a>
+        <a class="guest-mobile-menu__link" data-turbolinks="false" href="/articles">お役立ち記事</a>
+        <a class="guest-mobile-menu__link" data-turbolinks="false" href="/questions">お悩みQ&amp;A</a>
+        <a class="guest-mobile-menu__link" data-turbolinks="false" href="/inquiries/new">お問い合わせ</a>
+        <div class="guest-mobile-menu__actions">
+          <a class="btn bg-light-main text-white fw-bold" data-turbolinks="false" href="/users/sign_in">ログイン</a>
+          <a class="btn bg-light-cyan text-white fw-bold" data-turbolinks="false" href="/users/new_registration">会員登録</a>
+        </div>
+      </div>
+  </div>
+</div>
+
+  <div id="app_body">
+    <div class="container pt-5">
+  <div class="row">
+    <div class="col-12 col-lg-3">
+      <div class="d-none d-md-block">
+      </div>
+    </div>
+    <div class="col-12 col-lg-12">
+      
+<div class="mb-4 p-4" style="background: #fffaf5; border: 1px solid #ffd0a8; border-radius: 12px;">
+  <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-3">
+    <div>
+      <h1 class="h4 fw-bold mb-2" style="color: #ff7f3f;">目的に合う施設・サービスを探す</h1>
+      <p class="mb-0" style="color: #6c5b4f;">動物病院、ペットホテル、ショップ、トリミングなど、今探したい内容から検索へ進めます。迷った時は選び方の記事やQ&Aも確認できます。</p>
+    </div>
+    <a class="btn btn-sm fw-bold text-white" style="background: #ff7f3f; border-radius: 999px;" href="/owners/new">施設掲載・広告の申請</a>
+  </div>
+    <div class="petter-owner-signup d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 p-3 mb-3 bg-white border" style="border-color: #ffd0a8 !important; border-radius: 10px;">
+      <div>
+        <p class="fw-bold mb-1" style="color: #6c5b4f;">飼い主の方は無料で登録できます</p>
+        <p class="small mb-0" style="color: #6c5b4f;">気になる施設を保存したり、口コミを読んだりできます。</p>
+      </div>
+      <a class="btn btn-success fw-bold text-wrap flex-shrink-0 d-inline-flex align-items-center justify-content-center px-4" style="min-height: 44px; border-radius: 999px;" href="/users/new_registration?utm_campaign=facility_discovery&amp;utm_medium=internal&amp;utm_source=facility_index">無料で会員登録</a>
+    </div>
+  <div class="row row-cols-2 row-cols-lg-5 g-3">
+      <div class="col">
+        <a class="text-decoration-none d-block h-100" data-growth-action="search_kind_change" href="/hospitals?city=%E5%AE%89%E5%9F%8E%E5%B8%82&amp;prefecture=%E6%84%9B%E7%9F%A5%E7%9C%8C">
+          <div class="h-100 p-3 bg-white border" style="border-color: #f0ded0 !important; border-radius: 10px;">
+            <div class="d-flex align-items-center gap-2 mb-2" style="color: #ff7f3f;">
+              <i class="fas fa-stethoscope"></i>
+              <strong>動物病院</strong>
+            </div>
+            <p class="small mb-2" style="color: #6c5b4f;">体調不良、予防、通院先を探す</p>
+              <span class="small fw-bold" style="color: #a08775;">掲載 942 件</span>
+          </div>
+</a>      </div>
+      <div class="col">
+        <a class="text-decoration-none d-block h-100" data-growth-action="search_kind_change" href="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82">
+          <div class="h-100 p-3 bg-white border" style="border-color: #ff7f3f !important; border-radius: 10px;">
+            <div class="d-flex align-items-center gap-2 mb-2" style="color: #ff7f3f;">
+              <i class="fas fa-hotel"></i>
+              <strong>ペットホテル</strong>
+            </div>
+            <p class="small mb-2" style="color: #6c5b4f;">旅行や外出時の預け先を探す</p>
+              <span class="small fw-bold" style="color: #a08775;">掲載 607 件</span>
+          </div>
+</a>      </div>
+      <div class="col">
+        <a class="text-decoration-none d-block h-100" data-growth-action="search_kind_change" href="/other_services?category=%E3%83%9A%E3%83%83%E3%83%88%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;prefecture=%E6%84%9B%E7%9F%A5%E7%9C%8C">
+          <div class="h-100 p-3 bg-white border" style="border-color: #f0ded0 !important; border-radius: 10px;">
+            <div class="d-flex align-items-center gap-2 mb-2" style="color: #ff7f3f;">
+              <i class="fas fa-store"></i>
+              <strong>ペットショップ</strong>
+            </div>
+            <p class="small mb-2" style="color: #6c5b4f;">用品やフードのお店を探す</p>
+              <span class="small fw-bold" style="color: #a08775;">掲載 1839 件</span>
+          </div>
+</a>      </div>
+      <div class="col">
+        <a class="text-decoration-none d-block h-100" data-growth-action="search_kind_change" href="/other_services?category=%E3%83%88%E3%83%AA%E3%83%9F%E3%83%B3%E3%82%B0&amp;prefecture=%E6%84%9B%E7%9F%A5%E7%9C%8C">
+          <div class="h-100 p-3 bg-white border" style="border-color: #f0ded0 !important; border-radius: 10px;">
+            <div class="d-flex align-items-center gap-2 mb-2" style="color: #ff7f3f;">
+              <i class="fas fa-cut"></i>
+              <strong>トリミング</strong>
+            </div>
+            <p class="small mb-2" style="color: #6c5b4f;">サロンやケア先を探す</p>
+              <span class="small fw-bold" style="color: #a08775;">掲載 1839 件</span>
+          </div>
+</a>      </div>
+      <div class="col">
+        <a class="text-decoration-none d-block h-100" data-growth-action="search_kind_change" href="/articles">
+          <div class="h-100 p-3 bg-white border" style="border-color: #f0ded0 !important; border-radius: 10px;">
+            <div class="d-flex align-items-center gap-2 mb-2" style="color: #ff7f3f;">
+              <i class="far fa-question-circle"></i>
+              <strong>選び方を見る</strong>
+            </div>
+            <p class="small mb-2" style="color: #6c5b4f;">記事やQ&amp;Aで確認する</p>
+              <span class="small fw-bold" style="color: #a08775;">記事・Q&Aへ</span>
+          </div>
+</a>      </div>
+  </div>
+  <div class="mt-3 pt-3 border-top" style="border-color: #f0ded0 !important;">
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <span class="small fw-bold" style="color: #6c5b4f;">施設を見る前後に確認：</span>
+      <a class="btn btn-sm fw-bold" style="background: white; color: #ff7f3f; border: 1px solid #ffd0a8; border-radius: 999px;" href="/articles?category=%E6%9A%AE%E3%82%89%E3%81%97%E3%83%BB%E9%81%8A%E3%81%B3">選び方の記事</a>
+      <a class="btn btn-sm fw-bold" style="background: white; color: #ff7f3f; border: 1px solid #ffd0a8; border-radius: 999px;" href="/questions">飼い主の相談</a>
+      <a class="btn btn-sm fw-bold" style="background: white; color: #ff7f3f; border: 1px solid #ffd0a8; border-radius: 999px;" href="/experiences">体験談</a>
+      <a class="btn btn-sm fw-bold text-white" style="background: #ff7f3f; border-radius: 999px;" href="/owners/new">掲載・広告申請</a>
+    </div>
+  </div>
+</div>
+
+      <section class="border rounded p-3 mb-4" data-discovery-tools data-search-path="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82&amp;sort=verified" data-search-label="愛知県のペットホテル">
+  <h2 class="h5 fw-bold">検索条件を調整・保存する</h2>
+    <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="検索条件の個別解除">
+        <a class="btn btn-sm btn-outline-secondary text-break" data-growth-action="filter_remove" href="/hotels?sort=verified">地域：愛知県 安城市 ×</a>
+        <a class="btn btn-sm btn-outline-secondary text-break" data-growth-action="filter_remove" href="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82">並び順：verified ×</a>
+    </nav>
+  <div class="d-flex flex-wrap gap-2">
+    <button type="button" class="btn btn-outline-success" data-search-save>この検索を端末に保存</button>
+    <button type="button" class="btn btn-outline-secondary" data-search-share>検索URLを共有</button>
+  </div>
+  <p class="small mt-2 mb-2">保存はこのブラウザだけで最大5件です。30日を過ぎた検索は次の表示時に削除します。共有端末では保存しないでください。検索URLには入力した条件が含まれます。</p>
+  <div data-saved-searches></div>
+  <button type="button" class="btn btn-sm btn-link" data-search-clear>この端末の保存検索をすべて削除</button>
+  <p class="small" role="status" aria-live="polite" data-search-status></p>
+  <div data-share-fallback hidden>
+    <label class="form-label">共有する前に検索条件を確認してください<input type="text" readonly class="form-control" data-search-url></label>
+  </div>
+</section>
+
+        <div class="hotel-title">
+  <h3 class="gap-2 fw-bold"><i class="fa fa-paw text-light-main"></i> ホテル一覧</h3>
+</div>
+<div class="gap-20 pb-1 number_of_results">
+  <div class="title">すべての検索結果 :</div>
+  <div class="name">0 件</div>
+</div>
+<div class="facility-sort-links">
+  <span>並び替え</span>
+    <a class="facility-sort-link " href="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82">標準</a>
+    <a class="facility-sort-link " href="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82&amp;sort=google_rating">Google評価</a>
+    <a class="facility-sort-link " href="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82&amp;sort=reviews">口コミ多い順</a>
+    <a class="facility-sort-link " href="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82&amp;sort=favorites">保存多い順</a>
+    <a class="facility-sort-link is-active" href="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82&amp;sort=verified">確認済み優先</a>
+</div>
+
+
+  <section class="border rounded p-3 my-3" data-search-recovery>
+    <h2 class="h5 fw-bold">条件に合う施設が見つかりませんでした</h2>
+    <p>条件を減らすと、ほかの掲載施設を確認できます。対応内容は各施設にもご確認ください。</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-success" data-growth-action="search_recover" href="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C">同じ都道府県で条件を広げる</a>
+      <a class="btn btn-outline-secondary" data-growth-action="search_reset" href="/hotels?keyword=">すべての地域から探し直す</a>
+    </div>
+  </section>
+
+  
+<div class="my-4 p-4 search-empty-guide">
+  <div class="search-empty-icon"><i class="fas fa-search"></i></div>
+  <div class="fw-bold mb-2 search-empty-title">条件に一致するホテルは見つかりませんでした</div>
+  <p class="mb-3 search-empty-copy">条件を少し広げると見つかりやすくなります。地域だけ、キーワードだけ、または別の施設カテゴリでもう一度探してみてください。</p>
+  <div class="d-flex justify-content-center gap-2 flex-wrap">
+      <a class="btn fw-bold search-empty-primary" href="/hotels">条件をリセット</a>
+      <a class="btn fw-bold search-empty-secondary" href="/hotels?address=%E6%9D%B1%E4%BA%AC%E9%83%BD">東京都で探す</a>
+      <a class="btn fw-bold search-empty-secondary" href="/hotels?address=%E5%A4%A7%E9%98%AA%E5%BA%9C">大阪府で探す</a>
+      <a class="btn fw-bold search-empty-secondary" href="/hospitals?prefecture=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82">動物病院も見る</a>
+      <a class="btn fw-bold search-empty-secondary" href="/other_services?prefecture=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82">その他サービスも見る</a>
+  </div>
+</div>
+
+<div class="my-5 d-none d-md-block">
+  
+</div>
+
+      <div id="facility-search" class="hotel-title">
+        <h3 class="gap-2 fw-bold"><i class="fa fa-paw text-light-main"></i> 検索サービス</h3>
+      </div>
+      <div class="tab-services-container">
+        <ul class="tabs">
+          <a class="tab-item" data-growth-action="search_kind_change" href="/hospitals?city=%E5%AE%89%E5%9F%8E%E5%B8%82&amp;prefecture=%E6%84%9B%E7%9F%A5%E7%9C%8C">動物病院</a>
+          <a class="tab-item active" data-growth-action="search_kind_change" href="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82">ペットホテル</a>
+          <a class="tab-item" data-growth-action="search_kind_change" href="/other_services?city=%E5%AE%89%E5%9F%8E%E5%B8%82&amp;prefecture=%E6%84%9B%E7%9F%A5%E7%9C%8C">その他（ペット関連）</a>
+        </ul>
+        <div class="d-flex justify-content-end align-items-center">
+          <button type="button" class="btn bg-light-main text-white p-2 fw-medium registration-btn" data-bs-toggle="modal" data-bs-target="#registrationModal">
+            施設を掲載したい方
+          </button>
+        </div>
+      </div>
+      <div class="d-flex justify-content-end gap-20 count-hotels pb-1">
+        <div>掲載中のペットホテル</div>
+        <div class="number">607 件</div>
+      </div>
+      
+<div data-popular-search-links class="mb-4 p-3" style="background: #fffaf5; border: 1px solid #ffd0a8; border-radius: 8px;">
+  <div class="fw-bold mb-2" style="color: #f2873b;">よく探される条件</div>
+  <div class="d-flex flex-wrap gap-2 mb-3">
+      <a class="btn btn-sm fw-bold" style="background: white; color: #f2873b; border: 1px solid #ffd0a8; border-radius: 999px;" href="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82&amp;pet_category%5B0%5D=%E5%B0%8F%E5%9E%8B%E7%8A%AC&amp;sort=verified">小型犬のペットホテル</a>
+      <a class="btn btn-sm fw-bold" style="background: white; color: #f2873b; border: 1px solid #ffd0a8; border-radius: 999px;" href="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82&amp;pet_category%5B3%5D=%E7%8C%AB&amp;sort=verified">猫のペットホテル</a>
+      <a class="btn btn-sm fw-bold" style="background: white; color: #f2873b; border: 1px solid #ffd0a8; border-radius: 999px;" href="/hotels?access%5B0%5D=%E9%80%81%E8%BF%8E&amp;address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82&amp;sort=verified">送迎あり</a>
+      <a class="btn btn-sm fw-bold" style="background: white; color: #f2873b; border: 1px solid #ffd0a8; border-radius: 999px;" href="/hotels?access%5B1%5D=%E9%A7%90%E8%BB%8A%E5%A0%B4&amp;address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82&amp;sort=verified">駐車場あり</a>
+  </div>
+  <div class="fw-bold mb-2" style="color: #6c5b4f;">地域から探す</div>
+  <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-sm" style="background: white; color: #6c5b4f; border: 1px solid #e8d5c4; border-radius: 999px;" href="/hotels?address=%E6%9D%B1%E4%BA%AC%E9%83%BD&amp;sort=verified">東京都</a>
+      <a class="btn btn-sm" style="background: white; color: #6c5b4f; border: 1px solid #e8d5c4; border-radius: 999px;" href="/hotels?address=%E5%A4%A7%E9%98%AA%E5%BA%9C&amp;sort=verified">大阪府</a>
+      <a class="btn btn-sm" style="background: white; color: #6c5b4f; border: 1px solid #e8d5c4; border-radius: 999px;" href="/hotels?address=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C&amp;sort=verified">神奈川県</a>
+      <a class="btn btn-sm" style="background: white; color: #6c5b4f; border: 1px solid #e8d5c4; border-radius: 999px;" href="/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C&amp;sort=verified">愛知県</a>
+      <a class="btn btn-sm" style="background: white; color: #6c5b4f; border: 1px solid #e8d5c4; border-radius: 999px;" href="/hotels?address=%E7%A6%8F%E5%B2%A1%E7%9C%8C&amp;sort=verified">福岡県</a>
+  </div>
+</div>
+
+      <div>
+          <form class="form-question facility-search-form" action="/hotels" accept-charset="UTF-8" method="get">
+  <div class="search-form">
+    <div class="input-group">
+      <input type="text" name="keyword" id="keyword" placeholder="フリーワード検索" aria-label="ペットホテルのキーワード" class="form-control" maxlength="500" style="border: 1px solid #F2873B;" />
+      <div class="input-group-btn fw-bold">
+        <button class="btn bg-light-main text-white" style="border-left-color: transparent; border-top-left-radius: 0; border-bottom-left-radius: 0;" type="submit">
+          <svg width="14.82" height="14.82" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.4192 12.693C15.154 12.4278 14.7242 12.4278 14.459 12.693L13.9205 13.2318L12.6266 11.9375C13.6462 10.7041 14.26 9.12323 14.26 7.4015C14.26 3.4698 11.0614 0.271484 7.13001 0.271484C3.19866 0.271484 0 3.4698 0 7.4015C0 11.3329 3.19866 14.5315 7.13001 14.5315C8.85174 14.5315 10.4329 13.9177 11.6664 12.8981L12.9603 14.192L12.4218 14.7301C12.1567 14.9953 12.1567 15.4255 12.4218 15.6906L18.5333 21.8021C18.666 21.9345 18.8395 22.001 19.0134 22.001C19.1872 22.001 19.3607 21.9345 19.4935 21.8021L21.5306 19.7649C21.7958 19.4998 21.7958 19.0696 21.5306 18.8048L15.4192 12.693ZM1.3581 7.4015C1.3581 4.2188 3.94731 1.62958 7.13001 1.62958C10.3127 1.62958 12.9019 4.2188 12.9019 7.4015C12.9019 10.5842 10.3127 13.1734 7.13001 13.1734C3.94731 13.1734 1.3581 10.5842 1.3581 7.4015ZM19.0134 20.3615L13.8621 15.2106L14.9391 14.1336L20.0903 19.2849L19.0134 20.3615Z" fill="white"/>
+          </svg> 検索
+        </button>
+      </div>
+    </div>
+    <div class="hotel-search-keyword">
+      <div class="search-area-content">
+        <div>
+          <label class="title" for="name_text">店舗・施設名</label>
+          <input type="text" name="name_text" id="name_text" placeholder="入力してください" class="form-control" maxlength="500" style="border: 1px solid #333333;" />
+        </div>
+        <div>
+          <label class="title" for="address">住所</label>
+          <input type="text" name="address" id="address" value="愛知県 安城市" placeholder="複数設定可（例：渋谷　新宿)" class="form-control address" maxlength="500" style="border: 1px solid #333333;" />
+        </div>
+      </div>
+    </div>
+      <div class="hotel-search-condition">
+        <div class="search-condition-title">サービス</div>
+        <div class="search-condition-content d-flex flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="service[0]" id="service_0" value="食事あり（犬・猫）" />
+              <label for="service_0">食事あり（犬・猫）</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="service[1]" id="service_1" value="散歩あり（犬）" />
+              <label for="service_1">散歩あり（犬）</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="service[2]" id="service_2" value="個室あり" />
+              <label for="service_2">個室あり</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="service[3]" id="service_3" value="様子確認" />
+              <label for="service_3">様子確認</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="service[4]" id="service_4" value="スタッフ常駐" />
+              <label for="service_4">スタッフ常駐</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="service[5]" id="service_5" value="ドッグラン付き" />
+              <label for="service_5">ドッグラン付き</label>
+            </div>
+        </div>
+      </div>
+      <div class="hotel-search-condition">
+        <div class="search-condition-title">割引</div>
+        <div class="search-condition-content d-flex flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="discount[0]" id="discount_0" value="新規" />
+              <label for="discount_0">新規</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="discount[1]" id="discount_1" value="長期（連泊）" />
+              <label for="discount_1">長期（連泊）</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="discount[2]" id="discount_2" value="多頭・同室" />
+              <label for="discount_2">多頭・同室</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="discount[3]" id="discount_3" value="予約" />
+              <label for="discount_3">予約</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="discount[4]" id="discount_4" value="トリミング利用" />
+              <label for="discount_4">トリミング利用</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="discount[5]" id="discount_5" value="パピー" />
+              <label for="discount_5">パピー</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="discount[6]" id="discount_6" value="紹介" />
+              <label for="discount_6">紹介</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" name="discount[7]" id="discount_7" value="会員" />
+              <label for="discount_7">会員</label>
+            </div>
+        </div>
+      </div>
+    <div class="hotel-search-condition">
+      <div class="search-condition-title">
+        その他の条件
+      </div>
+      <div class="search-condition-content">
+        <div class="d-flex align-items-center gap-2">
+          <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.09968 6.13596C9.14193 6.51766 10.3935 5.71525 10.8954 4.34418C11.397 2.97297 10.9587 1.55232 9.91645 1.17101C8.87393 0.789837 7.62252 1.59185 7.12076 2.96306C6.61913 4.33426 7.05743 5.75491 8.09968 6.13596Z" stroke="#F2873B" stroke-width="1.25"/>
+            <path d="M4.10632 8.32345C5.1967 8.22892 5.97981 6.98993 5.85579 5.55526C5.73164 4.12099 4.74703 3.03471 3.65665 3.12872C2.56641 3.22365 1.78343 4.46277 1.90745 5.8973C2.0316 7.33157 3.01607 8.41772 4.10632 8.32345Z" stroke="#F2873B" stroke-width="1.25"/>
+            <path d="M12.6723 8.27447C13.6293 8.83691 15.0043 8.27209 15.744 7.0134C16.4835 5.75378 16.3072 4.27786 15.3501 3.71542C14.3931 3.1535 13.0178 3.71859 12.2785 4.97741C11.5389 6.23663 11.7154 7.71255 12.6723 8.27447Z" stroke="#F2873B" stroke-width="1.25"/>
+            <path d="M17.7984 9.8142C17.1779 8.91275 15.7136 8.84308 14.5275 9.65911C13.3411 10.4755 12.8828 11.8678 13.5031 12.7695C14.1233 13.6708 15.5877 13.7406 16.7738 12.9243C17.9598 12.1081 18.4185 10.7159 17.7984 9.8142Z" stroke="#F2873B" stroke-width="1.25"/>
+            <path d="M11.3524 10.0141C11.2341 9.19532 10.7322 8.44858 9.92975 8.06977C9.1276 7.69138 8.23198 7.77863 7.52489 8.20754C6.74323 8.68193 6.24333 9.30149 5.57009 9.5724C4.89711 9.84318 3.01173 9.03667 1.83792 11.1682C1.00893 12.6736 1.76996 14.5769 3.32415 15.3103C4.50536 15.8677 5.44039 15.8056 6.12671 16.1292C6.81304 16.4529 7.35936 17.2143 8.54044 17.7717C10.0946 18.5051 12.0474 17.8828 12.6826 16.2858C13.5818 14.0246 11.7605 13.0821 11.5415 12.3903C11.3228 11.6986 11.4833 10.9187 11.3524 10.0141Z" stroke="#F2873B" stroke-width="1.25"/>
+          </svg>
+          <div class="title">対象動物</div>
+        </div>
+        <div class="pt-2">
+          <div class="hospital-services text-nowrap gap_custom">
+              <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" name="pet_category[0]" id="pet_category_0" value="小型犬" class="form-label fw-bold form-check-input cm_border_black" style="border-radius: 0;" />
+                <label class="ml_7 fs_15 mr_20" for="pet_category_0">小型犬</label>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" name="pet_category[1]" id="pet_category_1" value="中型犬" class="form-label fw-bold form-check-input cm_border_black" style="border-radius: 0;" />
+                <label class="ml_7 fs_15 mr_20" for="pet_category_1">中型犬</label>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" name="pet_category[2]" id="pet_category_2" value="大型犬" class="form-label fw-bold form-check-input cm_border_black" style="border-radius: 0;" />
+                <label class="ml_7 fs_15 mr_20" for="pet_category_2">大型犬</label>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" name="pet_category[3]" id="pet_category_3" value="猫" class="form-label fw-bold form-check-input cm_border_black" style="border-radius: 0;" />
+                <label class="ml_7 fs_15 mr_20" for="pet_category_3">猫</label>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" name="pet_category[4]" id="pet_category_4" value="小動物" class="form-label fw-bold form-check-input cm_border_black" style="border-radius: 0;" />
+                <label class="ml_7 fs_15 mr_20" for="pet_category_4">小動物</label>
+              </div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2 pt-3">
+          <svg width="18" height="24" viewBox="0 0 18 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.282 8.6835C12.282 7.0585 10.9598 5.73633 9.33484 5.73633C7.70984 5.73633 6.3877 7.0585 6.3877 8.6835C6.3877 10.3085 7.70984 11.6307 9.33484 11.6307C10.9598 11.6307 12.282 10.3085 12.282 8.6835ZM7.86133 8.6835C7.86133 7.87082 8.52222 7.20992 9.33484 7.20992C10.1476 7.20992 10.8085 7.87082 10.8085 8.6835C10.8085 9.49617 10.1476 10.1571 9.33484 10.1571C8.52222 10.1571 7.86133 9.49617 7.86133 8.6835Z" fill="#F2873B"/>
+            <path d="M9.32288 23.7882C9.53436 23.7882 9.73547 23.6973 9.87543 23.5388C10.2004 23.1701 17.8347 14.4461 17.8085 8.69324C17.7872 4.0161 13.9864 0.210938 9.33539 0.210938C4.66302 0.210938 0.862305 4.01756 0.862305 8.69656C0.862305 14.4461 8.44574 23.1686 8.7688 23.537C8.90875 23.6965 9.09967 23.7831 9.32288 23.7882ZM9.33539 1.68451C13.1774 1.68451 16.3172 4.83173 16.3349 8.69987C16.3548 13.0558 11.0738 19.7971 9.32477 21.9091C7.58405 19.7952 2.33588 13.0576 2.33588 8.69656C2.33588 4.83025 5.47577 1.68451 9.33539 1.68451Z" fill="#F2873B"/>
+          </svg>
+          <div class="title">アクセス</div>
+        </div>
+        <div class="pt-2">
+          <div class="hospital-services text-nowrap gap_custom">
+              <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" name="access[0]" id="access_0" value="送迎" class="form-label fw-bold form-check-input cm_border_black" style="border-radius: 0;" />
+                <label class="ml_7 fs_15 mr_20" for="access_0">送迎</label>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" name="access[1]" id="access_1" value="駐車場" class="form-label fw-bold form-check-input cm_border_black" style="border-radius: 0;" />
+                <label class="ml_7 fs_15 mr_20" for="access_1">駐車場</label>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex justify-content-center align-items-center" style="padding-top: 40px;">
+    <button type="submit" class="px-5 py-3 text-white fw-bold btn bg-light-main d-flex gap-2 justify-content-center align-items-center">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15.4192 12.693C15.154 12.4278 14.7242 12.4278 14.459 12.693L13.9205 13.2318L12.6266 11.9375C13.6462 10.7041 14.26 9.12323 14.26 7.4015C14.26 3.4698 11.0614 0.271484 7.13001 0.271484C3.19866 0.271484 0 3.4698 0 7.4015C0 11.3329 3.19866 14.5315 7.13001 14.5315C8.85174 14.5315 10.4329 13.9177 11.6664 12.8981L12.9603 14.192L12.4218 14.7301C12.1567 14.9953 12.1567 15.4255 12.4218 15.6906L18.5333 21.8021C18.666 21.9345 18.8395 22.001 19.0134 22.001C19.1872 22.001 19.3607 21.9345 19.4935 21.8021L21.5306 19.7649C21.7958 19.4998 21.7958 19.0696 21.5306 18.8048L15.4192 12.693ZM1.3581 7.4015C1.3581 4.2188 3.94731 1.62958 7.13001 1.62958C10.3127 1.62958 12.9019 4.2188 12.9019 7.4015C12.9019 10.5842 10.3127 13.1734 7.13001 13.1734C3.94731 13.1734 1.3581 10.5842 1.3581 7.4015ZM19.0134 20.3615L13.8621 15.2106L14.9391 14.1336L20.0903 19.2849L19.0134 20.3615Z" fill="white"/>
+      </svg>
+      この条件で検索
+    </button>
+  </div>
+</form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Service Selection Modal -->
+<div class="modal fade service-selection-modal" id="registrationModal" tabindex="-1" aria-labelledby="registrationModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title" id="registrationModalLabel">施設の掲載を申し込む</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description">登録前に、すでにPetterに掲載がないか確認してください。</p>
+        <div class="service-options">
+          <a class="btn-service-option" data-turbolinks="false" href="/user/facility_lookup?facility_kind=hospital">
+              動物病院
+</a>          
+          <a class="btn-service-option" data-turbolinks="false" href="/user/facility_lookup?facility_kind=hotel">
+              ペットホテル
+</a>          
+          <a class="btn-service-option" data-turbolinks="false" href="/user/facility_lookup?facility_kind=other_service">
+              その他（ペット関連）
+</a>        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <nav class="experience-navigation" aria-label="よく使うメニュー">
+  <a class="" data-nav-item="home" data-nav-current="false" href="/">
+    <i class="fas fa-home" aria-hidden="true"></i><span>ホーム</span>
+</a>  <a class="is-current" aria-current="page" data-nav-item="search" data-nav-current="true" href="/home?section=facilities#facility-search">
+    <i class="fas fa-search" aria-hidden="true"></i><span>施設を探す</span>
+</a>    <a class="" data-nav-item="articles" data-nav-current="false" href="/articles">
+      <i class="far fa-newspaper" aria-hidden="true"></i><span>記事を読む</span>
+</a>      <a class="experience-navigation__write" data-nav-item="signup" data-nav-current="false" href="/users/new_registration?utm_campaign=member_signup&amp;utm_medium=site&amp;utm_source=bottom_navigation">
+        <i class="fas fa-user-plus" aria-hidden="true"></i><span>無料登録</span>
+</a></nav>
+
+
+    
+    <!-- PC Footer Top Advertisements -->
+
+    <section id="petter-instagram" class="petter-instagram" aria-label="公式Instagram">
+  <a class="petter-instagram__link" target="_blank" rel="noopener noreferrer" data-growth-action="instagram_profile" href="https://www.instagram.com/petter_community/">
+    <h2 class="petter-instagram__title"><span>Petterの使い方を</span><span>Instagramでも</span></h2>
+    <p class="petter-instagram__description">施設検索の使い方や、ペットとの暮らしの情報を紹介しています。</p>
+    <span class="petter-instagram__handle">
+      <i class="fab fa-instagram" aria-hidden="true"></i>
+      @petter_community
+      <span class="petter-instagram__arrow" aria-hidden="true"></span>
+      <span class="visually-hidden">（公式Instagramを新しいタブで開く）</span>
+    </span>
+    <span class="petter-instagram__mascot" aria-hidden="true">
+      <img alt="" width="68" height="68" loading="lazy" src="/assets/petter_characters/cat_blush-fabb0baef7d2f56cd33aae8917b9f1b45dad20c569b5d9d85647583609debb72.png" />
+    </span>
+</a></section>
+
+<div class="d-none d-md-block">
+  <a id="back-to-top-button" aria-current="page" href="#top">
+    <div class="footer_back_top_mobile position-fixed top-button bg-main text-white fw-bold d-flex flex-column justify-content-center align-items-center">
+      <i class="fas fa-chevron-up fa-lg"></i>
+      <span class="" style="font-size: smaller !important">トップへ</span>
+    </div>
+  </a>
+</div>
+<div class="d-flex d-md-none justify-content-end px-3 py-3">
+  <a id="mobile-back-to-top-link" href="#top" class="btn bg-main text-white fw-bold d-inline-flex align-items-center gap-2" style="min-height: 44px;">
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+    <span>ページ上部へ戻る</span>
+  </a>
+</div>
+<div class="mt-4">
+  <div class="site-footer-main petter-footer bg-light-yellow d-md-flex justify-content-center">
+    <!-- PC Footer Advertisements - two side -->
+    <div class="petter-footer__inner py-5 d-flex justify-content-center align-items-center flex-column gap-2">
+       <!-- Mobile Footer Advertisements - 300x50px banner -->
+      
+
+      <div class="petter-footer__brand">
+        <a class="footer-logo-link" data-turbolinks="false" href="/">
+          <img src="/assets/logo-lg-9f228387198cd4d4ca75c2a9718513f53c2d2c16daa9ff7c84e9e27863fa761f.png" alt="Petter">
+</a>        <div class="petter-footer__tagline">ペット生活サポートアプリ</div>
+      </div>
+      <a data-turbolinks="false" href="/inquiries/new">お問い合わせ・不具合の報告（登録不要）</a>
+      <nav id="petter-footer-directory" class="footer-directory" aria-label="Petterのページ案内">
+  <h2 class="footer-directory__heading">Petterでできること</h2>
+  <div class="footer-directory__features">
+    <a class="footer-directory__card" data-turbolinks="false" href="/">
+      <span class="footer-scene footer-scene--home">
+          <img class="footer-scene__photo" src="/petter-community-720.webp" width="720" height="440" loading="lazy" alt="">
+        <span class="footer-mascot footer-mascot--dog-happy" aria-hidden="true"></span>
+      </span>
+      <span class="footer-directory__title">トップ</span>
+      <span class="footer-directory__excerpt">うちの子のこと、話してみよう。</span>
+</a>    <a class="footer-directory__card" data-turbolinks="false" href="/hospitals">
+      <span class="footer-scene footer-scene--facilities">
+        <span class="footer-mascot footer-mascot--rabbit-white" aria-hidden="true"></span>
+        <span class="footer-scene__signs" aria-hidden="true">
+          <span><img alt="" src="/assets/hospital-5d663890b16a13ce6904852b7ca1b28b8e8403a90703417537a4ce24638f10e0.svg" width="20" height="18" />病院</span>
+          <span><img alt="" src="/assets/hotel-0f4abf8982f91cbdf417675e29bce02cab7863be96d1fcded289bd621fbdc7e5.svg" width="20" height="18" />ホテル</span>
+        </span>
+      </span>
+      <span class="footer-directory__title">施設検索</span>
+      <span class="footer-directory__excerpt">近くの病院やホテルを地域から探す</span>
+</a>    <a class="footer-directory__card" data-turbolinks="false" href="/communities">
+      <span class="footer-scene footer-scene--board">
+        <span class="footer-mascot footer-mascot--dog-star" aria-hidden="true"></span>
+        <span class="footer-mascot footer-mascot--cat-smile" aria-hidden="true"></span>
+      </span>
+      <span class="footer-directory__title">ペット掲示板</span>
+      <span class="footer-directory__excerpt">犬のしつけ相談・猫の健康と暮らしの話題</span>
+</a>    <a class="footer-directory__card" data-turbolinks="false" href="/questions">
+      <span class="footer-scene footer-scene--questions">
+        <span class="footer-mascot footer-mascot--hedgehog-smile" aria-hidden="true"></span>
+        <span class="footer-scene__topics" aria-hidden="true"><span>食事</span><span>飼い方・しつけ</span></span>
+      </span>
+      <span class="footer-directory__title">相談Q&amp;A</span>
+      <span class="footer-directory__excerpt">同じ悩みを持つ飼い主の質問と回答</span>
+</a>  </div>
+
+    <h2 class="footer-directory__heading">Petterをもっと使う</h2>
+    <div class="footer-directory__rows">
+        <a class="footer-directory__row footer-directory__row--mint" href="/download">
+          <span class="footer-directory__portrait">
+            <span class="footer-mascot footer-mascot--lizard-party" aria-hidden="true"></span>
+            <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+          </span>
+          <span class="footer-directory__title">アプリを入れる</span>
+          <span class="footer-directory__excerpt">App Store・Google Play</span>
+</a>        <a class="footer-directory__row footer-directory__row--sky" href="/invite?share=1#petter-share">
+          <span class="footer-directory__portrait">
+            <span class="footer-mascot footer-mascot--bird-wave" aria-hidden="true"></span>
+            <i class="far fa-envelope" aria-hidden="true"></i>
+          </span>
+          <span class="footer-directory__title">共有</span>
+          <span class="footer-directory__excerpt">LINE・Facebook・URLコピー</span>
+</a>        <a class="footer-directory__row footer-directory__row--peach" href="/pet_events">
+          <span class="footer-directory__portrait">
+            <span class="footer-mascot footer-mascot--rabbit-smile" aria-hidden="true"></span>
+            <i class="far fa-calendar-alt" aria-hidden="true"></i>
+          </span>
+          <span class="footer-directory__title">イベント</span>
+          <span class="footer-directory__excerpt">譲渡会・ドッグマルシェを地域で探す</span>
+</a>    </div>
+    <h2 class="footer-directory__heading">運営情報・利用ルール</h2>
+    <div class="footer-directory__rows">
+        <a class="footer-directory__row footer-directory__row--mint" href="/about">
+          <span class="footer-directory__portrait">
+            <span class="footer-mascot footer-mascot--lizard-smile" aria-hidden="true"></span>
+            <i class="fas fa-building" aria-hidden="true"></i>
+          </span>
+          <span class="footer-directory__title">運営者情報</span>
+          <span class="footer-directory__excerpt">株式会社BEECHとPetterのミッション</span>
+</a>        <a class="footer-directory__row footer-directory__row--peach" href="/terms">
+          <span class="footer-directory__portrait">
+            <span class="footer-mascot footer-mascot--cat-blush" aria-hidden="true"></span>
+            <i class="fas fa-book-open" aria-hidden="true"></i>
+          </span>
+          <span class="footer-directory__title">利用規約</span>
+          <span class="footer-directory__excerpt">利用登録・投稿のルール</span>
+</a>        <a class="footer-directory__row footer-directory__row--lilac" href="/privacy">
+          <span class="footer-directory__portrait">
+            <span class="footer-mascot footer-mascot--hedgehog" aria-hidden="true"></span>
+            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+          </span>
+          <span class="footer-directory__title">プライバシー</span>
+          <span class="footer-directory__excerpt">取得する個人情報・利用目的</span>
+</a>        <a class="footer-directory__row footer-directory__row--sky" href="/affiliate-disclosure">
+          <span class="footer-directory__portrait">
+            <span class="footer-mascot footer-mascot--bird-star" aria-hidden="true"></span>
+            <i class="fas fa-bullhorn" aria-hidden="true"></i>
+          </span>
+          <span class="footer-directory__title">広告掲載方針</span>
+          <span class="footer-directory__excerpt">広告・PRの表示と掲載の判断基準</span>
+</a>    </div>
+</nav>
+
+    </div>
+  </div>
+  <div class="petter-footer__copyright bg-main py-1">
+    <div class="container-fluid text-white text-center font_size_12">
+      ©2023 Petter. ALL RIGHTS RESERVED.
+    </div>
+  </div>
+</div>
+
+<!-- Pass advertisement data to JavaScript -->
+
+
+
+  </div>
+<div class="modal fade" id="joinCommunityModal" tabindex="-1" aria-labelledby="joinCommunityModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <h6 class="fw-bold ">書きこむには、この部屋への参加が必要です</h6>
+      </div>
+      <div class="modal-footer justify-content-center flex-nowrap border-0 pb-4">
+        <button type="button" class="w-50 btn bg-light-main text-white fw-bold" data-bs-dismiss="modal">閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
