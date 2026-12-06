@@ -1,191 +1,188 @@
 {
- "_note": "w-hospital batch36 akita/kagawa lists + q4rest",
- "search": [
-  {
-   "pref": "秋田県",
-   "q": "秋田市 狂犬病予防注射 動物病院 一覧",
-   "id": "q36_0"
-  },
-  {
-   "pref": "秋田県",
-   "q": "横手市 狂犬病予防注射 動物病院 一覧",
-   "id": "q36_1"
-  },
-  {
-   "pref": "秋田県",
-   "q": "大仙市 狂犬病予防注射 動物病院",
-   "id": "q36_2"
-  },
-  {
-   "pref": "秋田県",
-   "q": "由利本荘市 狂犬病予防注射 動物病院",
-   "id": "q36_3"
-  },
-  {
-   "pref": "秋田県",
-   "q": "能代市 狂犬病予防注射 動物病院 一覧",
-   "id": "q36_4"
-  },
-  {
-   "pref": "秋田県",
-   "q": "秋田県 動物病院 一覧 診療時間 休診日",
-   "id": "q36_5"
-  },
-  {
-   "pref": "香川県",
-   "q": "香川県獣医師会 動物病院 一覧",
-   "id": "q36_6"
-  },
-  {
-   "pref": "香川県",
-   "q": "高松市 犬の登録 動物病院 一覧",
-   "id": "q36_7"
-  },
-  {
-   "pref": "香川県",
-   "q": "丸亀市 狂犬病予防注射 動物病院 一覧",
-   "id": "q36_8"
-  },
-  {
-   "pref": "香川県",
-   "q": "坂出市 狂犬病予防注射 動物病院",
-   "id": "q36_9"
-  },
-  {
-   "pref": "香川県",
-   "q": "観音寺市 狂犬病予防注射 動物病院",
-   "id": "q36_10"
-  },
-  {
-   "pref": "香川県",
-   "q": "三豊市 狂犬病予防注射 動物病院",
-   "id": "q36_11"
-  },
-  {
-   "pref": "香川県",
-   "q": "香川県 動物病院 一覧 診療時間 休診日",
-   "id": "q36_12"
-  },
-  {
-   "pref": "大阪府",
-   "q": "池田市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_13"
-  },
-  {
-   "pref": "千葉県",
-   "q": "我孫子市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_14"
-  },
-  {
-   "pref": "東京都",
-   "q": "日野市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_15"
-  },
-  {
-   "pref": "埼玉県",
-   "q": "深谷市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_16"
-  },
-  {
-   "pref": "山口県",
-   "q": "岩国市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_17"
-  },
-  {
-   "pref": "長野県",
-   "q": "飯田市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_18"
-  },
-  {
-   "pref": "岐阜県",
-   "q": "各務原市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_19"
-  },
-  {
-   "pref": "岡山県",
-   "q": "津山市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_20"
-  },
-  {
-   "pref": "北海道",
-   "q": "岩見沢市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_21"
-  },
-  {
-   "pref": "滋賀県",
-   "q": "彦根市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_22"
-  },
-  {
-   "pref": "愛知県",
-   "q": "瀬戸市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_23"
-  },
-  {
-   "pref": "千葉県",
-   "q": "市原市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_24"
-  },
-  {
-   "pref": "愛知県",
-   "q": "尾張旭市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_25"
-  },
-  {
-   "pref": "愛知県",
-   "q": "半田市 狂犬病予防注射 委託動物病院 一覧 診療時間",
-   "id": "q36_26"
-  }
- ],
+ "_note": "w-hospital batch37 municipal/association lists",
+ "search": [],
  "fetch": [
   {
    "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/wp-json/wp/v2/types",
+   "url": "https://www.city.akita.lg.jp/kurashi/pet/1005361/1042759/1042760.html",
    "noscript": true,
-   "max": 0
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
   },
   {
    "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/wp-sitemap.xml",
+   "url": "https://www.city.daisen.lg.jp/docs/2013100200063/",
    "noscript": true,
-   "max": 0
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
   },
   {
    "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/sitemap.xml",
+   "url": "https://www.city.noshiro.lg.jp/kurashi/gomi-eisei/inu-neko/803",
    "noscript": true,
-   "max": 0
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
   },
   {
    "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/hospital/?area=2",
+   "url": "https://www.city.yokote.lg.jp/kurashi/1001147/1001303/1002732.html",
    "noscript": true,
-   "max": 0
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
   },
   {
    "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/hospital/?area=0&keyword=",
+   "url": "https://www.city.yurihonjo.lg.jp/1000002/1001866/1008019.html",
    "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/sp/hospital/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/m/hospital/",
-   "noscript": true,
-   "max": 0
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
   },
   {
    "pref": "香川県",
-   "url": "https://www.kagawaken-vet.jp/",
+   "url": "https://www.kagawaken-vet.jp/hospital/member/",
    "noscript": true,
-   "follow": "(?i)(hospital|byoin|byouin|clinic|member|kaiin|病院|会員)",
-   "max": 6
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "香川県",
+   "url": "https://www.city.marugame.lg.jp/page/1680.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "香川県",
+   "url": "https://www.city.sakaide.lg.jp/soshiki/kenkou/inu-kyoukenbyou.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "香川県",
+   "url": "https://www.city.kanonji.kagawa.jp/soshiki/10/13707.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "香川県",
+   "url": "https://www.city.mitoyo.lg.jp/kakuka/shiminkankyou/eisei/2/doubutuaigo/961.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "岩手県",
+   "url": "https://www.city.morioka.iwate.jp/kurashi/pet/pet_kurashi/1001674.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://t-vma.com/hospital/abiko/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://t-vma.com/hospital/noda/",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.city.iwamizawa.hokkaido.jp/soshiki/kankyohozenka/kanei/pet/16882.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://www.city.owariasahi.lg.jp/page/2468.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://www.city.handa.lg.jp/machi/dobutsu/1006883/1005531/1003227.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://www.city.seto.aichi.jp/docs/2024/02/08/00505308033/00505308033.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "岐阜県",
+   "url": "https://www.town.ginan.lg.jp/secure/1154/%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2%E4%B8%80%E8%A6%A7.pdf",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "滋賀県",
+   "url": "https://www.city.hikone.lg.jp/kakuka/shimin_kankyo/5/6/29117.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "埼玉県",
+   "url": "https://www.city.fukaya.saitama.jp/soshiki/kankyosuido/kankyoeisei/tanto/petto/1391342148418.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "東京都",
+   "url": "https://www.city.hino.lg.jp/kurashi/sumai/pet/1007572.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "山口県",
+   "url": "https://www.city.iwakuni.lg.jp/soshiki/22/1618.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "長野県",
+   "url": "https://www.city.iida.lg.jp/soshiki/19/inunokaikata.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "岡山県",
+   "url": "https://www.city.tsuyama.lg.jp/article?articleId=65b395cf319ffe392a8068c8",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://www.city.abiko.chiba.jp/kurashi/pet/pet/kyokenbyou.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
+  },
+  {
+   "pref": "大阪府",
+   "url": "https://www.city.ikeda.osaka.jp/soshiki/siminseikatsu/kankyo/kaiinu/1415934996879.html",
+   "noscript": true,
+   "follow": "(?i)(\\.pdf|\\.xlsx?|ichiran|list|byoin|byouin|hospital|動物病院|一覧)",
+   "max": 4
   }
  ]
 }
