@@ -1,0 +1,84 @@
+# 一時の補助。目で確かめたホテル238施設の公式サイトの写真（外観・室内・設備のみ）だけを入れる。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-ph26h']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/*ph26cand.zip /tmp/ph26cand.zip
+          git fetch origin main
+          git reset -q --hard origin/main
+          git log -1 --format='base %H'
+          mkdir /tmp/cand; (cd /tmp/cand && python3 -m zipfile -e /tmp/ph26cand.zip . ); ls /tmp/cand/img/hotel | wc -l
+          for f in tools/gen_areas.py tools/faccard.py tools/photo_import.py tools/photos.json tools/photo_permits.json; do echo "baseblob $f $(git rev-parse HEAD:$f)"; done
+          node -e "const z=require('zlib'),fs=require('fs');console.log('ROJIN_GZ_BEFORE',z.gzipSync(fs.readFileSync('rojin-home/index.html','utf8'),{level:9}).length)"
+          python3 - <<'PY'
+          import json,subprocess,sys
+          rows=json.load(open('/tmp/cand/index.json',encoding='utf8'))
+          ids={}
+          for r in rows: ids[(r['cat'],r['id'])]=r['name']
+          f='tools/photo_permits.json'; d=json.load(open(f,encoding='utf8'))
+          have={(x['cat'],x['id']) for x in d['permits']}
+          off={(x['cat'],x['id']) for k in ('declined','waiting') for x in d.get(k,[])}
+          n=0
+          for (c,i),nm in ids.items():
+              assert (c,i) not in off,(c,i)
+              if (c,i) in have: continue
+              d['permits'].append({"cat":c,"id":i,"name":nm,"scope":"公式サイトの写真（ユーザー指示）","by":"ユーザー（塩田）の指示","date":"2026-12-06","ref":"2026-12-06 ユーザー（塩田）が「許可は取ってるよ」「全部」と伝達し、写真の再開に「1」と回答（WhatsApp 01:51〜01:52）。事業者ごとの許可書ではない","credit":"写真："+nm}); n+=1
+          json.dump(d,open(f,'w',encoding='utf8'),indent=1,ensure_ascii=False); open(f,'a').write('\n')
+          print('permit rows added',n,'of',len(ids))
+          keep="hotel:PHt3317385_3 hotel:PHt3317385_4 hotel:PHnk070_1 hotel:PH-SK008_2 hotel:PH-SK008_3 hotel:PH-HT211_2 hotel:PH-HT211_3 hotel:PH-HT211_4 hotel:PHt9e25493_1 hotel:PHt9e25493_2 hotel:PHt9e25493_3 hotel:PHt9e25493_4 hotel:PH-HT072_4 hotel:PHta154c6b_2 hotel:PHta154c6b_3 hotel:PHta154c6b_4 hotel:PHtfdd577c_5 hotel:PHca08596_3 hotel:PHt6a20bec_3 hotel:PH-HT317_1 hotel:PH-HT030_1 hotel:PH-HT030_2 hotel:PHtfab0bea_1 hotel:PHtfab0bea_2 hotel:PHtfab0bea_3 hotel:PHtfab0bea_4 hotel:PH-ST0688_1 hotel:PHc2d1ab7_1 hotel:PHc2d1ab7_5 hotel:PHcdba1ea_5 hotel:PHt9d68ca4_1 hotel:PHt9d68ca4_2 hotel:PHt3b3fbed_1 hotel:PHt3b3fbed_2 hotel:PHnk132_2 hotel:PH-HT171_3 hotel:PH-HT171_4 hotel:PH-HT302_1 hotel:PHt295833f_3 hotel:PHnk141_4 hotel:PHnk141_5 hotel:PH-ST1010_1 hotel:PH-ST1010_2 hotel:PH-ST1010_4 hotel:PH-ST1010_5 hotel:PHk7dd7ca_1 hotel:PH-HT300_1 hotel:PH-HT177_1 hotel:PH-HT177_2 hotel:PHnk124_1 hotel:PHnk124_2 hotel:PHnk124_3 hotel:PHnk124_4 hotel:PHt8a19589_1 hotel:PHnk117_2 hotel:PH012_1 hotel:PH012_2 hotel:PH013_3 hotel:PH013_4 hotel:PH013_5 hotel:PHt842cd38_2 hotel:PHt842cd38_3 hotel:PH-HT079_1 hotel:PH-HT079_2 hotel:PHtbc53953_2 hotel:PHc1ccbd9_1 hotel:PHc6c6ac4_1 hotel:PHc6c6ac4_2 hotel:PHc6c6ac4_5 hotel:PHkcb90e7_1 hotel:PHk88ad04_3 hotel:PHccdc82d_5 hotel:PHkf4f09d_5 hotel:PHnk100_1 hotel:PHkf108ef_5 hotel:PHnk085_3 hotel:PH-ST1757_1 hotel:PH-ST1757_2 hotel:PH-ST1757_3 hotel:PH-ST1757_4 hotel:PH-ST1757_5 hotel:PHkcebca0_1 hotel:PHkcebca0_2 hotel:PHkcebca0_5 hotel:PHk6d6d42_2 hotel:PHk6d6d42_3 hotel:PHk3adeda_4 hotel:PHk3adeda_5 hotel:PHnk130_1 hotel:PH-HT191_2 hotel:PH-HT323_1 hotel:PH-HT323_2 hotel:PH-HT323_3 hotel:PH-HT323_4 hotel:PHcbdd379_1 hotel:PHt3829eba_3 hotel:PHt3829eba_4 hotel:PHnk036_2 hotel:PHcaf5f12_3 hotel:PHk7da7f6_5 hotel:PHkb8e6dc_1 hotel:PHkb8e6dc_2 hotel:PHkb8e6dc_3 hotel:PHkb8e6dc_4 hotel:PHkb8e6dc_5 hotel:PH-HT244_1 hotel:PH-HT244_2 hotel:PH-HT244_4 hotel:PH-HT244_5 hotel:PHk04ad96_4 hotel:PHtdaac50e_2 hotel:PHkfaa406_1 hotel:PHkeaec4f_3 hotel:PH-HT240_1 hotel:PHke8a217_1 hotel:PH-ST1680_3 hotel:PH-ST1680_4 hotel:PH-ST1680_5 hotel:PH-ST1241_1 hotel:PH-ST1241_3 hotel:PH-ST1241_5 hotel:PH-ST0475_1 hotel:PH-ST0475_2 hotel:PH-ST1037_2 hotel:PH-ST1037_3 hotel:PH-ST1037_4 hotel:PHk978401_2 hotel:PH-HT186_1 hotel:PH-HT269_5 hotel:PH-ST0851_2 hotel:PHt58f0b8f_2 hotel:PH-HT183_1 hotel:PH-HT183_3 hotel:PH-HT183_5 hotel:PH-HT187_2 hotel:PH-HT187_3 hotel:PHc43c60b_2 hotel:PHc43c60b_3 hotel:PHc43c60b_4 hotel:PH-ST0383_3 hotel:PHC004_1 hotel:PHC004_2 hotel:PHC004_3 hotel:PHC004_4 hotel:PHC004_5 hotel:PHC026_1 hotel:PHC026_2 hotel:PHC026_3 hotel:PHC026_4 hotel:PHC051_1 hotel:PHC051_2 hotel:PHC051_3 hotel:PHnk142_2 hotel:PHnk142_3 hotel:PHnk142_4 hotel:PHk296ee4_1 hotel:PHcab86cf_1 hotel:PHt6fc25ae_1 hotel:PHnk120_2 hotel:PHnk068_4 hotel:PHnk068_5 hotel:PH-HT005_1 hotel:PHnk118_1 hotel:PH078_1 hotel:PH078_2 hotel:PHt5a26575_2 hotel:PHt5a26575_3 hotel:PHt5a26575_5 hotel:PHc5115f0_4 hotel:PHc651809_5 hotel:PH-ST0804_1 hotel:PH-ST0804_2 hotel:PH-ST0804_3 hotel:PH-ST0804_4 hotel:PH-ST0804_5 hotel:PH-ST1130_4 hotel:PH-ST1625_1 hotel:PHkdaa81b_1 hotel:PHkbf79fc_1 hotel:PHkbf79fc_2 hotel:PHk43a662_1 hotel:PHnk005_1 hotel:PHnk008_4 hotel:PHnk008_5 hotel:PHnk032_3 hotel:PHnk032_4 hotel:PHnk044_1 hotel:PHnk044_4 hotel:PHnk044_5 hotel:PHnk105_2 hotel:PHnk105_3 hotel:PHnk149_1 hotel:PHnk160_5 hotel:PH-HT193_2 hotel:PH-HT193_3 hotel:PH-HT203_2 hotel:PHt78f0983_1 hotel:PH-ST0617_5 hotel:PH-HT035_3 hotel:PH-HT035_5 hotel:PH-ST0878_1 hotel:PH-ST0878_2 hotel:PHC028_1 hotel:PHnk050_4 hotel:PHt2ed3d70_2 hotel:PHkf881b0_2 hotel:PHka9385b_1 hotel:PHnk092_1 hotel:PHte56a0c7_4 hotel:PH-ST0300_2 hotel:PH-ST0300_3 hotel:PH031_2 hotel:PHc38431b_2 hotel:PHc38431b_5 hotel:PH152_4 hotel:PHt2da9efb_1 hotel:PHt7cb412d_1 hotel:PHkf42090_3 hotel:PHkf42090_4 hotel:PHkf42090_5 hotel:PHnk108_4 hotel:PH-HT188_4 hotel:PH-HT188_5 hotel:PH-ST0280_1 hotel:PH-ST0287_1 hotel:PH-ST1519_1 hotel:PH-ST0550_1 hotel:PHt96c35d5_4 hotel:PHk15907f_1 hotel:PHkb82e41_1 hotel:PHkee4e98_1 hotel:PHkee4e98_3 hotel:PHk738cf6_5 hotel:PHnk153_1 hotel:PHnk159_1 hotel:PHnk159_2 hotel:PHnk159_3 hotel:PH-HT208_1 hotel:PH-HT270_2 hotel:PH-HT307_1 hotel:PH-HT307_3 hotel:PHtbf30921_1 hotel:PHt088a63d_1 hotel:PHC031_1 hotel:PHC031_2 hotel:PHC031_3 hotel:PHC031_4 hotel:PHC031_5 hotel:PHC188_1 hotel:PHk2b6a55_2 hotel:PHk2b6a55_3 hotel:PHk2b6a55_4 hotel:PHkf32c30_2 hotel:PHkf32c30_3 hotel:PHkf32c30_4 hotel:PHnk125_2 hotel:PHnk125_3 hotel:PHnk125_4 hotel:PH-HT217_2 hotel:PHt39572ab_1 hotel:PHt39572ab_2 hotel:PHC022_4 hotel:PH131_1 hotel:PH131_2 hotel:PH131_3 hotel:PHtd7531ac_1 hotel:PH120_4 hotel:PH147_4 hotel:PH147_5 hotel:PHteb88cb1_1 hotel:PHteb88cb1_2 hotel:PHteb88cb1_3 hotel:PHtc6c0266_1 hotel:PHc15ff7a_4 hotel:PHcd2834e_4 hotel:PHcd2834e_5 hotel:PHc0bb6a6_3 hotel:PH-ST0422_1 hotel:PH-ST0422_3 hotel:PH-ST0422_4 hotel:PH-ST0062_1 hotel:PH-ST0062_3 hotel:PH-ST0062_4 hotel:PH-ST0062_5 hotel:PHt0cd133a_1 hotel:PHt0cd133a_2 hotel:PHt0cd133a_3 hotel:PHt0cd133a_4 hotel:PHt0cd133a_5 hotel:PHtf0e2c54_1 hotel:PHtf0e2c54_2 hotel:PHtf0e2c54_3 hotel:PHtf0e2c54_4 hotel:PHtf0e2c54_5 hotel:PHt2d20b72_1 hotel:PHt2d20b72_2 hotel:PHt2d20b72_3 hotel:PHtaedfc57_1 hotel:PHtaedfc57_2 hotel:PHtaedfc57_3 hotel:PHtaedfc57_4 hotel:PHte0217a3_1 hotel:PHte0217a3_2 hotel:PHte0217a3_3 hotel:PHte0217a3_4 hotel:PHk51e29f_3 hotel:PHnk074_1 hotel:PHnk104_1 hotel:PH-HT090_3 hotel:PH-HT159_1 hotel:PHtf1c1896_1 hotel:PHtf1c1896_2 hotel:PHnk106_1 hotel:PH-HT223_1 hotel:PH-HT223_3 hotel:PHk282542_1 hotel:PHk282542_3 hotel:PHkcaa224_1 hotel:PHkcaa224_3 hotel:PHkcaa224_4 hotel:PHt9d67781_2 hotel:PHt9d67781_3 hotel:PHtd11d8cc_2 hotel:PHtd11d8cc_3 hotel:PHtd11d8cc_4 hotel:PHtda9d452_2 hotel:PHtda9d452_3 hotel:PHtda9d452_4 hotel:PHt301c336_2 hotel:PHt301c336_3 hotel:PHt301c336_4 hotel:PHt3e7472b_2 hotel:PHt3e7472b_3 hotel:PHt3e7472b_4 hotel:PHt3e7472b_5 hotel:PHt77fa8a9_2 hotel:PHt77fa8a9_4 hotel:PHt349e8e8_2 hotel:PHt349e8e8_3 hotel:PHt349e8e8_4 hotel:PHt4652c61_2 hotel:PHt4652c61_3 hotel:PHt4652c61_4 hotel:PHt29867a2_2 hotel:PHt29867a2_3 hotel:PHt29867a2_4 hotel:PHt29748d2_2 hotel:PHt29748d2_3 hotel:PHt29748d2_4 hotel:PHt29748d2_5 hotel:PHC092_2 hotel:PHC092_3 hotel:PHC092_4 hotel:PHkbaf1f5_1 hotel:PHnk134_1 hotel:PHnk135_1 hotel:PHnk135_2 hotel:PHnk135_4 hotel:PHnk135_5 hotel:PH136_1 hotel:PH136_2 hotel:PH133_1 hotel:PHc072810_1 hotel:PHc072810_2 hotel:PHc2d11c9_1 hotel:PHc2d11c9_2 hotel:PH-ST0771_2 hotel:PH-ST0771_3 hotel:PHt309482c_1 hotel:PHt309482c_2 hotel:PHt309482c_3 hotel:PHk751e37_2 hotel:PHk751e37_3 hotel:PHk751e37_5 hotel:PHkbc4c4d_2 hotel:PHkbc4c4d_3 hotel:PHk4e3f4d_1 hotel:PHnk018_1 hotel:PH-HT025_1 hotel:PH-HT078_1 hotel:PH-HT123_1 hotel:PH-HT219_1 hotel:PHk6fadd9_3 hotel:PHtfdcf71b_3 hotel:PHc2b383c_2 hotel:PHc2b383c_3 hotel:PHc2b383c_4 hotel:PHc2b383c_5 hotel:PH-ST1253_2 hotel:PH-ST1253_3 hotel:PH-ST1253_4 hotel:PH-ST1253_5 hotel:PHta9b08e1_2 hotel:PHta9b08e1_3 hotel:PHta9b08e1_4 hotel:PHta9b08e1_5 hotel:PHC001_2 hotel:PHC130_2 hotel:PHC130_3 hotel:PHC130_5 hotel:PHk44441c_2 hotel:PHk44441c_3 hotel:PHke7b214_2 hotel:PHke7b214_3 hotel:PHke7b214_4 hotel:PHke7b214_5 hotel:PHk8a97c0_2 hotel:PHk8a97c0_3 hotel:PHk8a97c0_4 hotel:PHk8a97c0_5 hotel:PHkb28163_2 hotel:PHkb28163_3 hotel:PHkb28163_4 hotel:PHkb28163_5 hotel:PHk4ab5ff_2 hotel:PHk4ab5ff_3 hotel:PHk238a7f_2 hotel:PHk238a7f_3 hotel:PHk238a7f_4 hotel:PHk238a7f_5 hotel:PHk24fe41_2 hotel:PHk24fe41_3 hotel:PHk24fe41_4 hotel:PHke1bd73_2 hotel:PHke1bd73_3 hotel:PHke1bd73_4 hotel:PHke1bd73_5 hotel:PHk45a1aa_1 hotel:PHke6d40d_3 hotel:PHke6d40d_4 hotel:PHke6d40d_5 hotel:PHk04ceca_2 hotel:PHk04ceca_3 hotel:PHk04ceca_4 hotel:PHk9bc069_2 hotel:PHk9bc069_3 hotel:PHk9bc069_4 hotel:PHk9bc069_5 hotel:PHkf6db6e_1 hotel:PHkf6db6e_2 hotel:PHkf6db6e_5 hotel:PHk98d4a6_1 hotel:PHk98d4a6_2 hotel:PHce40734_1 hotel:PH-ST0453_1 hotel:PHk066459_2".split()
+          cmd=['python3','tools/photo_import.py','/tmp/cand','--keep']+keep
+          r=subprocess.run(cmd,capture_output=True,text=True); print(r.stdout[-1500:], r.stderr[-800:])
+          sys.exit(r.returncode)
+          PY
+          node tests/photo-ratio.test.cjs; git status --short | wc -l
+      - name: 作り直し2回（バイト一致の確認）
+        run: |
+          for i in 1 2; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git diff HEAD | md5sum > /tmp/dm$i.txt; echo "pass $i diffmd5 $(cat /tmp/dm$i.txt)"; done; echo "diff-md5 same: $(cmp -s /tmp/dm1.txt /tmp/dm2.txt && echo yes || echo no)"
+          node -e "const z=require('zlib'),fs=require('fs');console.log('ROJIN_GZ_AFTER',z.gzipSync(fs.readFileSync('rojin-home/index.html','utf8'),{level:9}).length)"
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          grep "^NG" /tmp/gate_rules.log | head -8 | cut -c1-300 | sed "s/^/RULESNG /" || true
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "TEST FAIL exit=$rc $f :: $(grep -E 'bytes gzipped|Error|FAIL' /tmp/one.log | head -3 | tr '\n' ' ')"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          exit $fail
+      - name: コミット
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --porcelain | awk '{print $2}' | grep -v -E '^(.github/)' > /tmp/commitset.txt; echo "COMMITSET files $(wc -l < /tmp/commitset.txt)"; xargs git add < /tmp/commitset.txt
+          git rm -q --cached -f .github/workflows/*seo-helper.yml .github/workflows/*ph26cand.zip 2>/dev/null || true
+          git commit -qm "[E] ホテルの公式写真：229施設・446枚（施設の外観・室内・客室・設備の写真だけ。公式サイトの写真を目で確認したもの）"
+          git push -f origin HEAD:refs/heads/NORI-silver-ph26h-out
+          git log -1 --format='HEAD %H'
+      - name: 全国ページの実測
+        if: always()
+        run: |
+          git show origin/main:rojin-home/index.html | grep -o 'data-fid="[^"]*"' | sort -u > /tmp/fb.txt; grep -o 'data-fid="[^"]*"' rojin-home/index.html | sort -u > /tmp/fa.txt; echo "FIDS before $(wc -l < /tmp/fb.txt) after $(wc -l < /tmp/fa.txt) lost $(comm -23 /tmp/fb.txt /tmp/fa.txt | wc -l)"
+          git show origin/main:rojin-home/index.html > /tmp/m.html; node -e "const z=require('zlib'),fs=require('fs');for(const f of ['/tmp/m.html','rojin-home/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
+          git diff origin/main --stat -- rojin-home tools | tail -3
