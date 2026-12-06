@@ -825,6 +825,10 @@ GUIDES.extend(TOPIC_GUIDES23)
 from guides_topics24 import TOPIC_GUIDES24
 GUIDES.extend(TOPIC_GUIDES24)
 
+# 第25弾：猫のトイレの失敗・猫の爪とぎ・猫を迎えたら・車に残さない・猫のごはんの基本（tools/guides_topics25.py、2026-12-06）。
+from guides_topics25 import TOPIC_GUIDES25
+GUIDES.extend(TOPIC_GUIDES25)
+
 for guide in GUIDES:
     if guide["slug"] == "hospital":
         guide["sections"].append(("病院名から行き方と移動の準備を調べる", [("links", [
