@@ -335,14 +335,14 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
       if (!none) { none = document.createElement("p"); none.id = "contactNone"; none.className = "contact-none"; $("contactBox").parentNode.insertBefore(none, $("contactBox")); }
       none.textContent = quoteCards.some(pendingPartner)
         ? "提携店はカードの「このサイトで条件を確認」から進めます。お送り先が決まるまで、ご連絡先の入力はいりません。"
-        : "この条件では、いまこのサイトから問い合わせできる会社がないため、ご連絡先の入力はいりません。料金の目安をくらべて、気になる会社には公式サイトから直接おたずねください。";
+        : "この条件では、いまこのサイトから問い合わせできる会社がないため、ご連絡先の入力はいりません。お迎えの場所や日時を変えると、問い合わせできる会社が見つかることがあります。";
       none.hidden = false;
     } else if (none) none.hidden = true;
   }
   function syncOpenNote(){
     var v = $("pref").value, n = $("openNote");
     n.hidden = prefOpen();
-    if (!n.hidden) n.textContent = v + "では、いまこのサイトから問い合わせできる会社はまだありません。お迎えの場所・日時と、ペットの種類・体重を入れると、会社の候補と料金の目安、公式サイトへのリンクをご覧いただけます（ご連絡先の入力はいりません）。";
+    if (!n.hidden) n.textContent = v + "では、いまこのサイトから問い合わせできる会社はまだありません。お迎えの場所・日時と、ペットの種類・体重を入れると、会社の候補と料金の目安をご覧いただけます（ご連絡先の入力はいりません）。";
     syncContact();
   }
   var lastBookable = false, lastShown = false, lastPetsWide = true;
@@ -388,17 +388,22 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     box.className = "no-cand";
     var h = document.createElement("p"); h.textContent = "こちらもご覧ください"; box.append(h, ul);
     function li(href, text, note, ev){
-      var l = document.createElement("li"), a = document.createElement("a"); a.href = href; a.textContent = text;
-      if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
-      a.addEventListener("click", function(){ track("no_candidates_link", {to: ev, pref: pref}); });
-      l.appendChild(a); if (note) l.appendChild(document.createTextNode(note)); ul.appendChild(l);
+      var l = document.createElement("li");
+      if (!href) l.appendChild(document.createTextNode(text)); // リンクなし（公式サイトへは出さない）
+      else {
+        var a = document.createElement("a"); a.href = href; a.textContent = text;
+        if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
+        a.addEventListener("click", function(){ track("no_candidates_link", {to: ev, pref: pref}); });
+        l.appendChild(a);
+      }
+      if (note) l.appendChild(document.createTextNode(note)); ul.appendChild(l);
     }
     if (i0 >= 0) PREF_NAMES.filter(function(n){ return n !== pref && AREA_PREFS.indexOf(shortPref(n)) >= 0; })
       .sort(function(a, b){ return llDist(PREF_LL[PREF_NAMES.indexOf(a)], PREF_LL[i0]) - llDist(PREF_LL[PREF_NAMES.indexOf(b)], PREF_LL[i0]); })
       .slice(0, 2).forEach(function(n){ li(prefPage(n) + "#cos", "となりの" + n + "のペットタクシー会社", "（お迎えに来てくれるかは、各社におたずねください）", "near_pref"); });
     var addr = $("pickup").value || "";
     TAXIS.taxis.filter(function(t){ return REGULAR_TAXI_ON && t.pref === pref && t.cities.some(function(c){ return addr.indexOf(c) >= 0; }); })
-      .slice(0, 2).forEach(function(t){ li(t.url, "ふつうのタクシー：" + t.name + " ↗", "（キャリーに入る小さな子なら）", "taxi"); });
+      .slice(0, 2).forEach(function(t){ li(null, "ふつうのタクシー：" + t.name, "（キャリーに入る小さな子なら）", "taxi"); });
     li("/emergency/" + (pref ? "#pref=" + encodeURIComponent(pref) : ""), "急いで動物病院へ行くとき：夜間・救急の病院と緊急の搬送", "", "emergency");
     return box;
   }
@@ -523,7 +528,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     $("partnerResults").hidden = false;
     var ready = cards.filter(function(c){ return !c.display_only; }).length, later = cards.length - ready;
     // ここで問い合わせできる会社があれば、先に案内する。
-    if (cards.length) $("partnerStatus").textContent = ready ? "オレンジのチェックの会社には、ここから問い合わせできます。" : cards.some(pendingPartner) ? "料金の目安を表示しています。提携店の受付条件はこのサイトで確認できます。" : cards.length + "社が見つかりました。料金の目安と公式サイトをご覧ください。";
+    if (cards.length) $("partnerStatus").textContent = ready ? "オレンジのチェックの会社には、ここから問い合わせできます。" : cards.some(pendingPartner) ? "料金の目安を表示しています。提携店の受付条件はこのサイトで確認できます。" : cards.length + "社が見つかりました。料金の目安をご覧ください。";
     else { $("partnerStatus").innerHTML = '<span class="partner-empty"><b>条件に合う事業者が見つかりませんでした</b>お迎えの日時やペットの条件を変えると、見つかることがあります。問い合わせは送信されていません。</span>'; $("partnerStatus").appendChild(noCandBox()); track("no_candidates", {pref: $("pref").value}); }
     $("partnerSortBox").hidden = cards.length < 2;
     var hasDist = cards.some(function(c){ return !!c.shop; }); // 予約のしくみが古い版のあいだはお店の位置が来ないので、距離のしぼり込みを出さない
@@ -856,7 +861,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
       DEMO.ok = true; DEMO.name = j.name || ""; syncOpenNote();
       var box = document.createElement("div"); box.className = "demo-banner"; box.setAttribute("role", "note");
       var b = document.createElement("b"); b.textContent = DEMO.name + "さま向けの見本の画面です";
-      box.append(b, document.createTextNode("ご提携いただいたときの見え方をお試しいただけます。" + (j.pref ? j.pref + "の" : "貴社の対応エリアの") + "お迎えの場所と日時を入れると、貴社が社名と口コミつきで、問い合わせできる会社として一番上に出ます（日時が貴社の営業時間の外だと出ません）。ほかの会社は、提携していないため口コミを出さず、当サイトから問い合わせも送れません。この画面から問い合わせを送っても、どこにも届きません。"));
+      box.append(b, document.createTextNode("ご提携いただいたときの見え方をお試しいただけます。" + (j.pref ? j.pref + "の" : "貴社の対応エリアの") + "お迎えの場所と日時を入れると、貴社が社名と口コミつきで、問い合わせできる会社として一番上に出ます（日時が貴社の営業時間の外だと出ません）。ほかの会社は、提携していないため口コミを出しません。この画面から問い合わせを送っても、どこにも届きません。"));
       var f = $("petForm"); f.parentNode.insertBefore(box, f);
       if (j.pref && $("pref") && [].some.call($("pref").options, function(o){ return o.value === j.pref; }) && !$("pref").value) { setSelect($("pref"), j.pref); }
       if (typeof queuePartners === "function") queuePartners();
@@ -1249,8 +1254,6 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
       fare.innerHTML = "運賃の目安 <b></b><small>概算です（確定料金ではありません）</small>";
       fare.querySelector("b").textContent = later ? "行き " + yen(go) + "・帰り " + yen(back) : "片道 " + yen(go);
       el.appendChild(fare);
-      var a = document.createElement("a"); a.className = "taxi-link"; a.href = t.url; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "公式サイトで予約のしかたを見る ↗"; el.appendChild(a);
       $("taxiList").appendChild(el);
     });
     $("taxiNote").textContent = "運賃の目安は、各社の公式サイトの運賃（メーター）で道のりから計算し、呼んだときの迎車料金と時間指定の料金を足して100円単位にまるめたものです（夜22時〜朝5時は2割増）。渋滞や道順で実際の運賃は変わり、有料道路の料金は別です。各社の情報は" + TAXIS.checked.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日") + "時点のものです。";
