@@ -810,6 +810,9 @@ GUIDES.extend(TOPIC_GUIDES19)
 # 第20弾：うさぎが食べない・うさぎの歯・ハムスターの下痢・モルモットのビタミンC・インコの毛引き（tools/guides_topics20.py、2026-12-06）。
 from guides_topics20 import TOPIC_GUIDES20
 GUIDES.extend(TOPIC_GUIDES20)
+# 第21弾：インコの卵詰まり・ミドリガメの決まり・猫の歯の吸収病巣・猫の肥満・動物の虐待と遺棄（tools/guides_topics21.py、2026-12-06）。
+from guides_topics21 import TOPIC_GUIDES21
+GUIDES.extend(TOPIC_GUIDES21)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
