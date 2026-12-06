@@ -78,4 +78,11 @@ REL_FIRST = {
     "cat-indoor": ["cat-escape", "cat-fiv", "cat-felv"],
     "dog-walk-manners": ["dog-bite-report", "pet-tick", "pet-apartment"],
     "cat-escape": ["cat-indoor", "lost-cat", "microchip"],
+    "rabbit-not-eating": ["rabbit-teeth", "guinea-pig-vitamin-c", "hamster-wet-tail"],
+    "rabbit-teeth": ["rabbit-not-eating", "guinea-pig-vitamin-c", "small-animals"],
+    "hamster-wet-tail": ["rabbit-not-eating", "guinea-pig-vitamin-c", "small-animals"],
+    "guinea-pig-vitamin-c": ["rabbit-teeth", "rabbit-not-eating", "hamster-wet-tail"],
+    "bird-feather-plucking": ["birds-reptiles", "pet-zoonosis", "rabbit-not-eating"],
+    "small-animals": ["rabbit-not-eating", "hamster-wet-tail", "guinea-pig-vitamin-c"],
+    "birds-reptiles": ["bird-feather-plucking", "pet-zoonosis", "small-animals"],
 }
