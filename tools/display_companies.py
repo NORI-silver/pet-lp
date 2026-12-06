@@ -519,11 +519,14 @@ PROVIDER = {
                  'ride_ge_pick': True, 'hours': '0-24', 'pay': '現金・カード・QRコード決済・電子マネー・振込',
                  'car_type': '軽バン', 'limits_set': ['同乗は2人まで', '大型犬2頭まで'],
                  'fare_add': {'notes': ['高速料金は乗せている区間だけ実費です。']}},
+    # 和歌山ペットタクシー（書き方サポート合同会社 ペットタクシー部、提携先 P072）：提携の申し込み 2026-12-06 6:14。お迎えは「近畿圏内」（海南市から京都・滋賀まで届くよう200km）、行き先は全国
+    'D33912e1': {'radius_km': 200},
 }
 
 # マスター（事業者マスター master.json）にまだない会社で、提携の申し込みから受付を始めた会社。作り直しでも消えないように、ここから足す。
 MANUAL = [
     {"id": "D26c69f3", "name": "アニタク アニマルタクシー広島", "pref": "広島県", "areas": ["広島"], "area_text": "広島市西区横川町から全国へ", "shop": [34.41, 132.45], "fare": {"base": [3000, 0], "tiers": [[1, None, 200]], "tax": "税込", "src": "https://s26n3.crayonsite.net/p/2/", "pick": {"places": [["広島市", 0]], "per": 100}, "back": {}, "wait": {"free": 0, "unit": 10, "yen": 250}, "night": {"from": 22, "to": 8, "rate": 0.2, "by": "driven"}}, "pay": "現金・カード・QRコード決済・電子マネー・振込", "url": "https://s26n3.crayonsite.net/", "long": True, "hours": "0-24", "flex": False, "closed": [], "lead_days": 0, "cut": None, "animals": {"all": True, "only": False, "ok": [], "no": []}, "car_type": "軽バン", "limits": ["同乗は2人まで", "大型犬2頭まで"], "points": ["当日予約可", "24時間受付", "カード払い可"]},  # アニタク（P068）2026-11-29 申し込み
+    {"id": "D33912e1", "name": "和歌山ペットタクシー", "pref": "和歌山県", "areas": ["和歌山", "大阪", "奈良", "京都", "兵庫", "滋賀"], "area_text": "和歌山県海南市から近畿圏内へお迎え・行き先は全国", "shop": [34.16, 135.21], "fare": None, "pay": "現金・カード・QRコード決済・電子マネー・振込", "url": "https://sites.google.com/view/kazuakimori/home", "long": True, "hours": "", "flex": False, "closed": [], "lead_days": 0, "cut": None, "animals": {"all": True, "only": False, "ok": [], "no": []}, "car_type": "軽自動車", "limits": ["同乗は2人まで", "大型犬1頭まで"], "points": ["当日予約可", "カード払い可"]},  # 書き方サポート合同会社 ペットタクシー部（P072）2026-12-06 申し込み。ホームページに料金表がないので料金はお見積もり。お迎え一律1,000円・待ち15分500円・22時〜5時は走った分だけ2割増し・高速は乗せている区間だけ実費（申し込みの答え）。乗る距離の料金と曜日（土日・応相談）は 12/6 の1通で確かめ中
     {"id": "Dd2aef92", "name": "ゆららペットタクシー", "pref": "千葉県", "areas": ["千葉"], "area_text": "千葉市を中心に", "shop": [35.61, 140.12], "fare": None, "pay": "", "url": "https://yurara-pet-taxi.com/", "hours": "", "flex": False, "closed": [], "lead_days": None, "cut": None, "animals": {"all": False, "only": False, "ok": [], "no": []}, "points": []},  # ゆらら（P070）2026-11-27「ぜひ登録」。申し込みの答えは待たずに受付（Nori 2026-11-29 の決まり）。料金は答えが来たら入れる
 ]
 
