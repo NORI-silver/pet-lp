@@ -1,202 +1,861 @@
 {
- "_note": "w-dogrun 12/6 #13 new runs",
- "search": [],
+ "_note": "w-dogrun 12/6 #14 thin_wait deep2 + thin prefs",
+ "search": [
+  {
+   "pref": "S14:島根県",
+   "q": "松江 ドッグラン"
+  },
+  {
+   "pref": "S14:島根県",
+   "q": "島根 ドッグカフェ ドッグラン"
+  },
+  {
+   "pref": "S14:島根県",
+   "q": "大田市 ドッグラン"
+  },
+  {
+   "pref": "S14:島根県",
+   "q": "雲南 ドッグラン"
+  },
+  {
+   "pref": "S14:島根県",
+   "q": "島根 キャンプ場 ドッグラン"
+  },
+  {
+   "pref": "S14:島根県",
+   "q": "江津 ドッグラン"
+  },
+  {
+   "pref": "S14:和歌山県",
+   "q": "和歌山市 ドッグラン"
+  },
+  {
+   "pref": "S14:和歌山県",
+   "q": "紀の川 ドッグラン"
+  },
+  {
+   "pref": "S14:和歌山県",
+   "q": "有田 ドッグラン"
+  },
+  {
+   "pref": "S14:和歌山県",
+   "q": "新宮 ドッグラン"
+  },
+  {
+   "pref": "S14:鹿児島県",
+   "q": "鹿児島市 ドッグラン 室内"
+  },
+  {
+   "pref": "S14:鹿児島県",
+   "q": "薩摩川内 ドッグラン"
+  },
+  {
+   "pref": "S14:鹿児島県",
+   "q": "姶良 ドッグラン"
+  },
+  {
+   "pref": "S14:秋田県",
+   "q": "大館 ドッグラン"
+  },
+  {
+   "pref": "S14:秋田県",
+   "q": "大仙 ドッグラン"
+  },
+  {
+   "pref": "S14:秋田県",
+   "q": "能代 ドッグラン"
+  },
+  {
+   "pref": "S14:宮崎県",
+   "q": "宮崎市 ドッグラン"
+  },
+  {
+   "pref": "S14:宮崎県",
+   "q": "都城 ドッグラン"
+  },
+  {
+   "pref": "S14:宮崎県",
+   "q": "延岡 ドッグラン"
+  },
+  {
+   "pref": "S14:高知県",
+   "q": "高知市 ドッグラン 室内"
+  },
+  {
+   "pref": "S14:高知県",
+   "q": "南国市 ドッグラン"
+  },
+  {
+   "pref": "S14:高知県",
+   "q": "香南 ドッグラン"
+  },
+  {
+   "pref": "S14:青森県",
+   "q": "青森市 ドッグラン"
+  },
+  {
+   "pref": "S14:青森県",
+   "q": "八戸 ドッグラン"
+  },
+  {
+   "pref": "S14:青森県",
+   "q": "弘前 ドッグラン"
+  },
+  {
+   "pref": "S14:宮城県",
+   "q": "仙台 ドッグラン 料金"
+  },
+  {
+   "pref": "S14:宮城県",
+   "q": "石巻 ドッグラン"
+  },
+  {
+   "pref": "S14:宮城県",
+   "q": "名取 ドッグラン"
+  }
+ ],
  "fetch": [
   {
-   "pref": "N13:佐賀県",
-   "url": "https://www.yoshinoberry.com/facility/14.html",
+   "pref": "N14:D063",
+   "url": "https://www.city.urayasu.lg.jp/shisetsu/sonota/1032392.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:佐賀県",
-   "url": "https://shakunage-sato.com/shop/",
+   "pref": "N14:D063",
+   "url": "https://www.city.urayasu.lg.jp/shisetsu/kouen/1032722.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:佐賀県",
-   "url": "https://www.pets-kennel.com/dog-run/",
+   "pref": "N14:D063",
+   "url": "https://www.city.urayasu.lg.jp/_res/projects/default_project/_page_/001/032/392/dogrun.pdf",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:佐賀県",
-   "url": "https://wansupe.com/feature/dog-run/",
+   "pref": "N14:D063",
+   "url": "https://www.city.urayasu.lg.jp/shisetsu/sonota/1035568.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:佐賀県",
-   "url": "https://100smiles.saga.jp/dogrun/",
+   "pref": "N14:D232",
+   "url": "https://seapark-ohama.net/concept/dogrun/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:佐賀県",
-   "url": "https://retreat-place.jp/",
+   "pref": "N14:D232",
+   "url": "https://seapark-ohama.net/access/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:佐賀県",
-   "url": "https://yobuko-onoue.com/facilities/",
+   "pref": "N14:D183",
+   "url": "https://kurumekoen.org/river/river_riyo/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:島根県",
-   "url": "https://satoyamatogenkyo-project.com/dogrun",
+   "pref": "N14:D183",
+   "url": "https://www.city.kurume.fukuoka.jp/1100keikaku/2030mayor/3010kishakaiken_19/files/2019-0510-kaiken2.pdf",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:島根県",
-   "url": "http://www.r-yamanami.com/index.php?id=271",
+   "pref": "N14:D194",
+   "url": "https://www.dogwith.jp",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:島根県",
-   "url": "https://airrsv.net/tinytot/calendar",
+   "pref": "N14:D194",
+   "url": "https://www.dogwith.jp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:和歌山県",
-   "url": "https://www.arg2002.com/dogrun/",
+   "pref": "N14:D168",
+   "url": "https://www.nissan-stadium.jp/shinyoko-park/dogrun.php",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:和歌山県",
-   "url": "https://doghotel-shirahama.jp/dog-run/",
+   "pref": "N14:D168",
+   "url": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/koen/qa/rule/faqrule-7.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:和歌山県",
-   "url": "https://dpcv.jp/",
+   "pref": "N14:D168",
+   "url": "https://www.nissan-stadium.jp/shinyoko-park/map.php",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:鹿児島県",
-   "url": "http://dogcom.jp/dogrun/profile.shtml",
+   "pref": "N14:D195",
+   "url": "https://www.doggarden-spaniel.jp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:鹿児島県",
-   "url": "http://www.kawanabe.info/dogrun.html",
+   "pref": "N14:D195",
+   "url": "https://www.doggarden-spaniel.jp/%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:鹿児島県",
-   "url": "http://www.kawaharakan.com/tamari_dogrun.php",
+   "pref": "N14:D195",
+   "url": "https://www.doggarden-spaniel.jp/%E3%83%96%E3%83%AD%E3%82%B0/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:香川県",
-   "url": "https://www.onesclub.jp/dogrun/",
+   "pref": "N14:D195",
+   "url": "https://www.doggarden-spaniel.jp/%E6%96%BD%E8%A8%AD%E6%A1%88%E5%86%85/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:香川県",
-   "url": "https://i-dog.jp/dogrun/",
+   "pref": "N14:D243",
+   "url": "https://dogpark-yamaguni.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:香川県",
-   "url": "https://www.sanukidoubutsu.com/dogrun",
+   "pref": "N14:D243",
+   "url": "https://dogpark-yamaguni.com/feed/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:秋田県",
-   "url": "https://akita-pet.com/facility_service/",
+   "pref": "N14:D014",
+   "url": "https://www.kanagawaparks.com/shinsugita/formalities.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:秋田県",
-   "url": "https://www.doggarden-ohana.com/",
+   "pref": "N14:D014",
+   "url": "https://www.kanagawaparks.com/shinsugita/facility.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:沖縄県",
-   "url": "https://www.kozapa-osi.jp/sports/detail.php?id=49",
+   "pref": "N14:D014",
+   "url": "https://www.kanagawaparks.com/shinsugita/files/terms_dogrun.pdf",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:沖縄県",
-   "url": "https://reserva.be/wansore713/about",
+   "pref": "N14:D014",
+   "url": "https://www.kanagawaparks.com/shinsugita/files/regist_dogrun.pdf",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:石川県",
-   "url": "https://www.ponta-pet.com/dogrun/",
+   "pref": "N14:D192",
+   "url": "https://mitsui-shopping-park.com/lalaport/toyosu/shopguide/702749.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:石川県",
-   "url": "http://park18.wakwak.com/~kibagata/dogrun.html",
+   "pref": "N14:D192",
+   "url": "https://mitsui-shopping-park.com/lalaport/toyosu/service/pet_use.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:奈良県",
-   "url": "https://el-carino.info/dogrun/dr-price-list",
+   "pref": "N14:D192",
+   "url": "https://mitsui-shopping-park.com/lalaport/toyosu/access/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:奈良県",
-   "url": "http://www.floriade-hana.com/dogrun/",
+   "pref": "N14:D192",
+   "url": "https://mitsui-shopping-park.com/lalaport/toyosu/shopguide/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   },
   {
-   "pref": "N13:奈良県",
-   "url": "https://sma.star7.jp/dogrando/",
+   "pref": "N14:D206",
+   "url": "https://www.city.beppu.oita.jp/sisetu/kouen_tyuusyajyou/03kouen_03-07dogrun.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|price|料金|info|about|shop|map)",
-   "max": 3
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D198",
+   "url": "https://www.dogrunibaraki.com/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D198",
+   "url": "https://www.dogrunibaraki.com",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D027",
+   "url": "https://www.city.kitakyushu.lg.jp/contents/04700034.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D188",
+   "url": "https://grass-grass.jp/shop_takatsuki",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D299",
+   "url": "https://dogrun.keisei-fk.jp/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D299",
+   "url": "https://dogrun.keisei-fk.jp/feed/",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D202",
+   "url": "https://www.iwate-sk.com/pages/100/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D090",
+   "url": "https://www.city.tochigi-sakura.lg.jp/facility/000077/p004073.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D090",
+   "url": "https://www.city.tochigi-sakura.lg.jp/life/000015/000124/000562/p004073.html",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D090",
+   "url": "https://www.city.tochigi-sakura.lg.jp/facility/000077/p002522.html",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D059",
+   "url": "https://www.city.chiyoda.lg.jp/koho/machizukuri/koen/dogrun.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D074",
+   "url": "https://www.city.hino.lg.jp/shisetsu/kankyo/koene/1001024.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D074",
+   "url": "https://www.city.hino.lg.jp/kurashi/sumai/pet/1003148.html",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D259",
+   "url": "https://mississauga-park.com/dogrun",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D210",
+   "url": "https://saikyo-ah.jp/dog-run/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D163",
+   "url": "https://www.city.minoh.lg.jp/midori/kouennsyoukai/dogrun.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D163",
+   "url": "https://www.city.minoh.lg.jp/midori/kouennsyoukai/saitonanairo.html",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D163",
+   "url": "https://www.city.minoh.lg.jp/faq/kurashi/pet/dog_run.html",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D025",
+   "url": "https://www.pref.fukuoka.lg.jp/contents/dog-run.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D025",
+   "url": "https://nishikouen.jp/map/dogrun/",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D071",
+   "url": "https://www.pref.fukuoka.lg.jp/contents/dog-run.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D071",
+   "url": "https://kasugapark.com/riyou/",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D072",
+   "url": "https://www.pref.fukuoka.lg.jp/contents/dog-run.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D072",
+   "url": "https://www.ajpark.jp/facilities/dogrun",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D147",
+   "url": "https://www.dogdept.com/shoplist/area03_7.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D147",
+   "url": "https://www.dogdept.com/cafe/",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D151",
+   "url": "https://www.dogdept.com/shoplist/area03_16.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D151",
+   "url": "https://www.dogdept.com/cafe/",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D197",
+   "url": "https://tsukuba-wp.com/area_D/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D003",
+   "url": "https://www.tokyo-park.or.jp/park/rokakoshun-en/index.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D003",
+   "url": "https://www.tokyo-park.or.jp/faq/",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D012",
+   "url": "https://www.tokyo-park.or.jp/park/oyamadairi/index.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D012",
+   "url": "https://www.tokyo-park.or.jp/faq/",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D019",
+   "url": "https://www.city.saitama.lg.jp/004/006/003/003/p010758.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D020",
+   "url": "https://www.city.saitama.lg.jp/004/006/003/003/p046544.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D039",
+   "url": "https://www.city.amagasaki.hyogo.jp/manabu/parks/1002037/1041661.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D171",
+   "url": "https://www.hama-midorinokyokai.or.jp/park/uminokouen/sports.php#dogrun",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D171",
+   "url": "https://www.hama-midorinokyokai.or.jp/park/uminokouen/sports.php",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D171",
+   "url": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/koen/koen/daihyoteki/umikouen.html",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D213",
+   "url": "https://makuharishintoshin.aeonmall.jp/shop/b14ac6c2-75fd-4c09-85ea-099563d90b34",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D213",
+   "url": "https://www.aeonpet.com/service/dogrun/",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D213",
+   "url": "https://www.aeonpet.com/shop/p_makuhari/index.html",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D164",
+   "url": "https://gomypark.com/park/tobu/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D164",
+   "url": "https://gomypark.com/park/tobu",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D217",
+   "url": "https://chibanewtown.aeonmall.jp/shop/faf30bb2-b874-4209-80bd-172ca31d1bd3",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D217",
+   "url": "https://www.aeonpet.com/service/dogrun/",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D143",
+   "url": "https://wancott.com/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D143",
+   "url": "https://www.wancott.com/dogpark/",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D162",
+   "url": "https://fukakitaryokuchi.jp/page/about#dog",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D162",
+   "url": "https://fukakitaryokuchi.jp/page/about",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D162",
+   "url": "https://fukakitaryokuchi.jp/",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D237",
+   "url": "https://www.kankomie.or.jp/activity/2737",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D081",
+   "url": "https://www.town.taketoyo.lg.jp/chousei/shisetsu/1001535/1004356.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D081",
+   "url": "https://www.town.taketoyo.lg.jp/chousei/shisetsu/1001535/1002241.html",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D054",
+   "url": "https://www.town.aichi-higashiura.lg.jp/soshiki/toshiseibi/koen/gyomu/koen/sanchou/12965.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D054",
+   "url": "https://www.town.aichi-higashiura.lg.jp/soshiki/toshiseibi/koen/gyomu/koen/sanchou/16734.html",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D348",
+   "url": "https://calme-pet.com/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D302",
+   "url": "https://www.town.hayama.lg.jp/soshiki/shougaigakushuu/2/1/1543.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D266",
+   "url": "https://www.esashi-iwate.gr.jp/seiza/facility/dogrun",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D253",
+   "url": "https://www.city.fujimino.saitama.jp/soshikiichiran/kankyoka/kankyokakari/pet/1161.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D253",
+   "url": "https://www.town.saitama-miyoshi.lg.jp/life/gomi/dogran.html",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D058",
+   "url": "https://www.city.ako.lg.jp/kensetsu/kouen/dogrun.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D058",
+   "url": "https://www.city.ako.lg.jp/kensetsu/kouen/shisetsu/bunka/picnic.html",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D084",
+   "url": "https://www.nvcb.or.jp/feature/with_dog",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D084",
+   "url": "http://www.ikutopia.com/facilities/dogrun/",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D056",
+   "url": "https://www.city.osaka-izumi.lg.jp/kakukano/dezainbu/kouenryokuti/osirase/18315.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D056",
+   "url": "https://www.city.osaka-izumi.lg.jp/kakukano/dezainbu/kouenryokuti/gyoumu/kurodoriyama-park",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D256",
+   "url": "https://www.oeda-park.jp/news/2469/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D345",
+   "url": "https://dogrun.onyado-ogasawara.com/price/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D343",
+   "url": "https://husse-kumamoto.k22005.co.jp/dogrun.php",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D325",
+   "url": "https://www.rikuonecafe.com/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D305",
+   "url": "https://wellness.nojima-k.jp/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D304",
+   "url": "http://dogpark-f.com/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D322",
+   "url": "https://www.town.koryo.nara.jp/0000006258.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D312",
+   "url": "https://www.makibanomori.com/price.html",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D312",
+   "url": "https://www.makibanomori.com/access.html",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D312",
+   "url": "https://www.makibanomori.com/access.css?1793749986344c0100",
+   "noscript": true,
+   "max": 2,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
+  },
+  {
+   "pref": "N14:D341",
+   "url": "https://dogrun-wanrunroom-sora.com/",
+   "noscript": true,
+   "max": 8,
+   "follow": "(?i)(dog|ドッグ|pet|ペット|access|アクセス|kotsu|交通|riyou|利用|規約|kiyaku|rule|guide|annai|案内|faq|よくある|price|料金|ryokin|map|地図|shisetsu|施設|facility|about|info|kiyaku|manner|マナー|\\.pdf)"
   }
  ]
 }
