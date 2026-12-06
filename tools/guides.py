@@ -817,6 +817,10 @@ GUIDES.extend(TOPIC_GUIDES21)
 from guides_topics22 import TOPIC_GUIDES22
 GUIDES.extend(TOPIC_GUIDES22)
 
+# 第23弾：フェレットの副腎・爬虫類のくる病・うさぎのごはん・インコのごはん・猫の耳が聞こえない（tools/guides_topics23.py、2026-12-06）。
+from guides_topics23 import TOPIC_GUIDES23
+GUIDES.extend(TOPIC_GUIDES23)
+
 for guide in GUIDES:
     if guide["slug"] == "hospital":
         guide["sections"].append(("病院名から行き方と移動の準備を調べる", [("links", [
