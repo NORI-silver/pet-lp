@@ -1,454 +1,181 @@
 {
- "_note": "w-hospital batch44 hokkaido sapporo-kinko + kagawa clinic sites",
- "search": [],
- "fetch": [
+ "_note": "w-hospital batch45 association list search",
+ "search": [
   {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e6%b1%9f%e5%88%a5%e3%81%a9%e3%81%86%e3%81%b6%e3%81%a4%e6%95%b4%e5%bd%a2%e7%a5%9e%e7%b5%8c%e3%82%bb%e3%83%b3%e3%82%bf%e3%83%bc/",
-   "noscript": true,
-   "max": 0
+   "pref": "岩手県",
+   "q": "岩手県獣医師会 動物病院 一覧 診療時間",
+   "id": "L45_0"
+  },
+  {
+   "pref": "岩手県",
+   "q": "盛岡市 動物病院 一覧 診療時間 休診日 獣医師会",
+   "id": "L45_1"
+  },
+  {
+   "pref": "福島県",
+   "q": "福島県獣医師会 動物病院 一覧 診療時間",
+   "id": "L45_2"
+  },
+  {
+   "pref": "福島県",
+   "q": "郡山市 獣医師会 動物病院 診療時間",
+   "id": "L45_3"
+  },
+  {
+   "pref": "福島県",
+   "q": "いわき市 獣医師会 動物病院 一覧",
+   "id": "L45_4"
+  },
+  {
+   "pref": "和歌山県",
+   "q": "和歌山県獣医師会 動物病院 一覧 診療時間",
+   "id": "L45_5"
+  },
+  {
+   "pref": "三重県",
+   "q": "三重県獣医師会 動物病院 津市 診療時間",
+   "id": "L45_6"
+  },
+  {
+   "pref": "三重県",
+   "q": "鈴鹿市 獣医師会 動物病院 一覧",
+   "id": "L45_7"
+  },
+  {
+   "pref": "山口県",
+   "q": "山口県獣医師会 動物病院 一覧 診療時間",
+   "id": "L45_8"
+  },
+  {
+   "pref": "長崎県",
+   "q": "長崎県獣医師会 動物病院 長崎市 診療時間",
+   "id": "L45_9"
+  },
+  {
+   "pref": "福島県",
+   "q": "福島市 動物病院 一覧 獣医師会",
+   "id": "L45_10"
+  },
+  {
+   "pref": "広島県",
+   "q": "呉市 獣医師会 動物病院 一覧",
+   "id": "L45_11"
+  },
+  {
+   "pref": "兵庫県",
+   "q": "加古川 獣医師会 動物病院 一覧 診療時間",
+   "id": "L45_12"
+  },
+  {
+   "pref": "兵庫県",
+   "q": "宝塚市 獣医師会 動物病院 一覧",
+   "id": "L45_13"
+  },
+  {
+   "pref": "兵庫県",
+   "q": "明石市 獣医師会 動物病院 診療時間",
+   "id": "L45_14"
+  },
+  {
+   "pref": "山梨県",
+   "q": "山梨県獣医師会 動物病院 甲府市 診療時間",
+   "id": "L45_15"
+  },
+  {
+   "pref": "福井県",
+   "q": "福井県獣医師会 動物病院 一覧 診療時間",
+   "id": "L45_16"
+  },
+  {
+   "pref": "神奈川県",
+   "q": "横須賀市 獣医師会 動物病院 一覧 診療時間",
+   "id": "L45_17"
+  },
+  {
+   "pref": "神奈川県",
+   "q": "秦野市 伊勢原 獣医師会 動物病院",
+   "id": "L45_18"
+  },
+  {
+   "pref": "神奈川県",
+   "q": "小田原市 獣医師会 動物病院 一覧",
+   "id": "L45_19"
+  },
+  {
+   "pref": "神奈川県",
+   "q": "厚木市 獣医師会 動物病院 一覧",
+   "id": "L45_20"
+  },
+  {
+   "pref": "滋賀県",
+   "q": "滋賀県獣医師会 動物病院 大津市 草津市",
+   "id": "L45_21"
+  },
+  {
+   "pref": "愛知県",
+   "q": "一宮市 獣医師会 動物病院 一覧 診療時間",
+   "id": "L45_22"
+  },
+  {
+   "pref": "愛知県",
+   "q": "春日井市 獣医師会 動物病院 一覧",
+   "id": "L45_23"
+  },
+  {
+   "pref": "愛知県",
+   "q": "豊川市 獣医師会 動物病院 一覧",
+   "id": "L45_24"
+  },
+  {
+   "pref": "愛知県",
+   "q": "安城市 獣医師会 動物病院 一覧",
+   "id": "L45_25"
+  },
+  {
+   "pref": "青森県",
+   "q": "八戸市 獣医師会 動物病院 一覧",
+   "id": "L45_26"
+  },
+  {
+   "pref": "山口県",
+   "q": "下関市 獣医師会 動物病院 一覧",
+   "id": "L45_27"
+  },
+  {
+   "pref": "福岡県",
+   "q": "久留米市 獣医師会 動物病院 一覧",
+   "id": "L45_28"
+  },
+  {
+   "pref": "岐阜県",
+   "q": "大垣市 獣医師会 動物病院 一覧",
+   "id": "L45_29"
+  },
+  {
+   "pref": "鳥取県",
+   "q": "鳥取県獣医師会 動物病院 一覧",
+   "id": "L45_30"
+  },
+  {
+   "pref": "群馬県",
+   "q": "前橋市 獣医師会 動物病院 一覧 診療時間",
+   "id": "L45_31"
+  },
+  {
+   "pref": "茨城県",
+   "q": "土浦市 獣医師会 動物病院 一覧",
+   "id": "L45_32"
   },
   {
    "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e6%b3%89%e3%81%ae%e6%a3%ae%e3%83%9a%e3%83%83%e3%83%88%e3%82%af%e3%83%aa%e3%83%8b%e3%83%83%e3%82%af/",
-   "noscript": true,
-   "max": 0
+   "q": "北見市 動物病院 診療時間",
+   "id": "L45_33"
   },
   {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%82%88%e3%81%a4%e3%81%b0%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%93%e3%81%8c%e3%81%ad%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e6%81%b5%e3%81%bf%e9%87%8e%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e8%8f%9c%e3%81%ae%e8%8a%b1%e3%81%a9%e3%81%86%e3%81%b6%e3%81%a4%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e5%8c%97%e9%87%8e%e5%ae%b6%e7%95%9c%e8%a8%ba%e7%99%82%e6%89%80-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%83%a0%e3%83%bc%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%ae%e3%82%80%e3%82%89%e5%8b%95%e7%89%a9%e3%82%af%e3%83%aa%e3%83%8b%e3%83%83%e3%82%af-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%99%e3%81%9a%e3%81%8d%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e9%87%8e%e5%b9%8c%e5%8d%97%e3%81%a9%e3%81%86%e3%81%b6%e3%81%a4%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%82%86%e3%82%81%e3%81%bf%e3%81%ae%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%82%a2%e3%83%8b%e3%83%9e%e3%83%ab%e3%83%a9%e3%83%b3%e3%83%89%e5%8c%97%e5%b3%b6%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%b1%e3%82%93%e3%81%a0%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e4%b8%8a%e6%b1%9f%e5%88%a5%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e5%a4%a7%e9%ba%bb%ef%bc%93%e7%95%aa%e9%80%9a%e3%82%8a%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%b2%e3%81%8b%e3%82%8a%e7%94%ba%e5%8b%95%e7%89%a9%e7%9c%bc%e7%a7%91/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%83%8e%e3%83%93%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%83%aa%e3%83%b3%e3%82%af%e3%82%b9%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%82%b9%e3%82%a6%e3%82%a7%e3%83%bc%e3%83%87%e3%83%b3%e9%80%9a%e3%82%8a%e6%84%9b%e7%8a%ac%e8%a8%ba%e7%99%82%e5%ae%a4-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%bf%e3%81%95%e3%81%a8%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%b1%e3%81%8d%e3%82%89%e6%84%9b%e7%8a%ac%e8%a8%ba%e7%99%82%e5%ae%a4-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e8%8a%b1%e5%b7%9d%e3%83%ab%e3%83%ab%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%95%e3%81%8f%e3%82%89%e3%81%b0%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e8%8a%b1%e7%95%94%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%82%a4%e3%82%b3%e3%83%ad%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%82%ac%e3%82%a4%e3%82%a2%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%83%99%e3%83%86%e3%83%aa%e3%83%8a%e3%83%aa%e3%83%bc%e3%82%b5%e3%83%bc%e3%83%93%e3%82%b9%e6%9d%be%e6%9c%ac-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%a1%e3%81%88%e3%81%b5%e3%81%81%e3%83%bc%e3%82%80%e3%81%95%e3%81%bd%e3%83%bc%e3%81%a8-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e8%87%aa%e7%94%b1%e3%83%b6%e4%b8%98%e3%83%9a%e3%83%83%e3%83%88%e3%82%af%e3%83%aa%e3%83%8b%e3%83%83%e3%82%af-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%83%95%e3%82%b8%e3%83%90%e3%82%a4%e3%82%aa%e3%82%b5%e3%82%a4%e3%82%a8%e3%83%b3%e3%82%b9-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%83%af%e3%83%b3%e3%83%8b%e3%83%a3%e3%83%b3%e7%8d%a3%e5%8c%bb%e7%a7%91%e5%8c%bb%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%84%e3%81%aa%e3%81%b0%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-7/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e6%b8%85%e6%b5%81%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%bf%e3%81%a9%e3%82%8a%e5%8f%b0%e3%83%9a%e3%83%83%e3%83%88%e3%82%af%e3%83%aa%e3%83%8b%e3%83%83%e3%82%af-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%82%bf%e3%82%a4%e3%82%bb%e3%82%a4%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e6%96%b0%e5%8d%83%e6%ad%b3%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%83%95%e3%83%ab%e3%83%a4%e3%83%9e%e3%83%9a%e3%83%83%e3%83%88%e3%82%af%e3%83%aa%e3%83%8b%e3%83%83%e3%82%af-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%ae%e3%81%9e%e3%81%bf%e3%81%ae%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e5%a4%a7%e6%9b%b2%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%82%e3%81%99%e3%81%8b%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%83%8a%e3%82%ac%e3%82%a4%e7%8d%a3%e5%8c%bb%e3%82%b5%e3%83%bc%e3%83%93%e3%82%b9-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%82%84%e3%81%99%e3%81%a0%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e5%8c%97%e6%84%9b%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2%ef%bc%88%e5%8c%97%e5%ba%83%e5%b3%b6%e9%99%a2%ef%bc%89-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e4%b8%ad%e7%95%91%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%8a%e3%81%9f%e3%82%8b%e3%83%9a%e3%83%83%e3%83%88%e3%82%af%e3%83%aa%e3%83%8b%e3%83%83%e3%82%af-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e6%a1%9c%e3%83%9a%e3%83%83%e3%83%88%e3%82%af%e3%83%aa%e3%83%8b%e3%83%83%e3%82%af-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/ao%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e6%96%b0%e5%85%89%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%81%9c%e3%81%ab%e3%81%b0%e3%81%93%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e3%82%a2%e3%82%a4%e3%83%a9%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "北海道",
-   "url": "https://www.hokkaido-juishikai.jp/animal/%e5%8c%97%e5%b0%8f%e6%a8%bd%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2-4/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "香川県",
-   "url": "https://www.tama-dogcat-hospital.jp/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG0"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://suzaki-ah.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG1"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://www.fuseishiah.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG2"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://haretahi.jp/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG3"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://ashil-ah.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG4"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://ota-ah.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG5"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://utazu-petclinic.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG6"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://ameri-ah.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG7"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://yuri-animal.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG8"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://www.ayautahipop.net/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG9"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://minna-no-ah.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG10"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://www.tojo-animalhospital.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG11"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://www.urara-ah.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG12"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://haru-hina.jp/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG13"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://www.sakamoto-animal-cl.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG14"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://takase-ah.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG15"
-  },
-  {
-   "pref": "香川県",
-   "url": "https://vet9138.com/",
-   "noscript": true,
-   "follow": "(?i)(access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|診療|案内|アクセス|byoin|hospital)",
-   "max": 3,
-   "id": "KG16"
+   "pref": "和歌山県",
+   "q": "和歌山市 動物病院 一覧 狂犬病 委託",
+   "id": "L45_34"
   }
- ]
+ ],
+ "fetch": []
 }
