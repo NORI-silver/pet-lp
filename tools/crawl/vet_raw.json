@@ -1,134 +1,140 @@
 {
-"_note": "w-hospital batch53 association/municipal lists",
+"_note": "w-hospital batch54 oita/tochigi/yamagata",
 "search": [],
 "fetch": [
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44202",
+"noscript": true,
+"max": 0,
+"id": "O44202"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44203",
+"noscript": true,
+"max": 0,
+"id": "O44203"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44204",
+"noscript": true,
+"max": 0,
+"id": "O44204"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44205",
+"noscript": true,
+"max": 0,
+"id": "O44205"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44206",
+"noscript": true,
+"max": 0,
+"id": "O44206"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44207",
+"noscript": true,
+"max": 0,
+"id": "O44207"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44208",
+"noscript": true,
+"max": 0,
+"id": "O44208"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44209",
+"noscript": true,
+"max": 0,
+"id": "O44209"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44210",
+"noscript": true,
+"max": 0,
+"id": "O44210"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44211",
+"noscript": true,
+"max": 0,
+"id": "O44211"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44212",
+"noscript": true,
+"max": 0,
+"id": "O44212"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44213",
+"noscript": true,
+"max": 0,
+"id": "O44213"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44214",
+"noscript": true,
+"max": 0,
+"id": "O44214"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44322",
+"noscript": true,
+"max": 0,
+"id": "O44322"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44341",
+"noscript": true,
+"max": 0,
+"id": "O44341"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44461",
+"noscript": true,
+"max": 0,
+"id": "O44461"
+},
+{
+"pref": "大分県",
+"url": "https://oita-vma.jp/hospital_details/?code=44462",
+"noscript": true,
+"max": 0,
+"id": "O44462"
+},
 {
 "pref": "栃木県",
 "url": "https://www.tochigi-vet.or.jp/hospital/ichiran.html",
 "noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*tochigi-vet\\.or\\.jp/hospital/",
+"follow": "^(?!.*(wp-json|/api/|rest_route|feed|\\.css|\\.js)).*tochigi-vet\\.or\\.jp/hospital/.+",
 "max": 40,
-"id": "L0"
-},
-{
-"pref": "福岡県",
-"url": "https://fukuoka-shiju.jp/memberslist/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*memberslist/.+",
-"max": 40,
-"id": "L1"
-},
-{
-"pref": "青森県",
-"url": "http://aomori-jyuishikai.jp/clinic/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*(clinic|district)/.+",
-"max": 30,
-"id": "L2"
+"id": "T1"
 },
 {
 "pref": "山形県",
 "url": "https://www.yamagata-vet.or.jp/?page_id=54",
 "noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*page_id=",
-"max": 20,
-"id": "L3"
-},
-{
-"pref": "大分県",
-"url": "https://oita-vma.jp/hospital_details/?code=44201",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*hospital_details/\\?code=\\d+$",
-"max": 25,
-"id": "L4"
-},
-{
-"pref": "岩手県",
-"url": "https://www.ivma.jp/hospital/hospital.cgi?area=01",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*hospital\\.cgi\\?area=\\d+$",
-"max": 12,
-"id": "L5"
-},
-{
-"pref": "福井県",
-"url": "https://fukuijuu.com/hospital/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*fukuijuu\\.com/hospital/.+",
-"max": 40,
-"id": "L6"
-},
-{
-"pref": "熊本県",
-"url": "http://www.kumakenjyu.or.jp/list.php",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*list\\.php",
-"max": 15,
-"id": "L7"
-},
-{
-"pref": "青森県",
-"url": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/eiseika/1/4790.html",
-"noscript": true,
-"follow": "",
 "max": 0,
-"id": "L8"
-},
-{
-"pref": "青森県",
-"url": "http://sanpachi-juishikai.or.jp/kaigyo.html",
-"noscript": true,
-"follow": "",
-"max": 0,
-"id": "L9"
-},
-{
-"pref": "福岡県",
-"url": "https://www.city.kurume.fukuoka.jp/1070kenkou/2040hokeneisei/3115doubutsuaigo/2010-0702-16",
-"noscript": true,
-"follow": "\\.pdf$",
-"max": 3,
-"id": "L10"
-},
-{
-"pref": "愛知県",
-"url": "https://www.city.anjo.aichi.jp/kurasu/pet/inu/tyuusya.html",
-"noscript": true,
-"follow": "\\.pdf$",
-"max": 3,
-"id": "L11"
-},
-{
-"pref": "神奈川県",
-"url": "https://www.city.odawara.kanagawa.jp/field/envi/pet-wildlife/pet/dog-touroku.html",
-"noscript": true,
-"follow": "\\.pdf$",
-"max": 3,
-"id": "L12"
-},
-{
-"pref": "山口県",
-"url": "https://www.city.shimonoseki.lg.jp/soshiki/52/1798.html",
-"noscript": true,
-"follow": "\\.pdf$",
-"max": 3,
-"id": "L13"
-},
-{
-"pref": "鹿児島県",
-"url": "https://kagoshima-vet.com/veterinarian/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*kagoshima-vet\\.com/.*(hospital|member|clinic|list).*",
-"max": 20,
-"id": "L14"
-},
-{
-"pref": "愛媛県",
-"url": "https://ehime-vets.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png)).*ehime-vets\\.jp/.*(hospital|member|clinic|list|byouin).*",
-"max": 20,
-"id": "L15"
+"id": "Y1"
 }
 ]
 }
