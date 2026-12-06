@@ -813,6 +813,9 @@ GUIDES.extend(TOPIC_GUIDES20)
 # 第21弾：インコの卵詰まり・ミドリガメの決まり・猫の歯の吸収病巣・猫の肥満・動物の虐待と遺棄（tools/guides_topics21.py、2026-12-06）。
 from guides_topics21 import TOPIC_GUIDES21
 GUIDES.extend(TOPIC_GUIDES21)
+# 第22弾：猫のフィラリア・犬のレプトスピラ・犬の皮膚のしこり・猫の耳ダニ・オウム病（tools/guides_topics22.py、2026-12-06）。
+from guides_topics22 import TOPIC_GUIDES22
+GUIDES.extend(TOPIC_GUIDES22)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
