@@ -101291,6 +101291,49 @@
    ]
   },
   {
+   "id": "PHt0c25a09",
+   "name": "Mili",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "荒川区",
+   "url": "http://www.mili2015.jp/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ホテル一泊二日：小型犬3,850円",
+     "src": "http://www.mili2015.jp/service/hotel/",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 3850
+    }
+   ],
+   "checked": "2026-11-22",
+   "cat": true
+  },
+  {
+   "id": "PHk7eb749",
+   "name": "ペットの便利屋さんコスモ",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "伊勢市",
+   "url": "http://pet-cosmo.sakura.ne.jp/",
+   "services": "ペットホテル、トリミング、ペットシッター",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル一泊基本料金：小型犬・中型犬（15kg未満）2,000円・大型犬3,000円・猫2,500円",
+     "src": "http://pet-cosmo.sakura.ne.jp/pet-hotel.html",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 2000
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHk92be65",
    "name": "さくらねこペットシッター",
    "prefs": [
@@ -109774,19 +109817,6 @@
    "checked": "2026-11-22"
   },
   {
-   "id": "PHt0c25a09",
-   "name": "Mili",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "荒川区",
-   "url": "http://www.mili2015.jp/",
-   "services": "ペットホテル",
-   "facts": [],
-   "checked": "2026-11-22",
-   "cat": true
-  },
-  {
    "id": "PHt95214e7",
    "name": "ドッグトレーニング WAN’S",
    "prefs": [
@@ -110250,18 +110280,6 @@
    "city": "生駒郡",
    "url": "https://hunting-animal.com/",
    "services": "ペットホテル、トリミング",
-   "facts": [],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHk7eb749",
-   "name": "ペットの便利屋さんコスモ",
-   "prefs": [
-    "三重県"
-   ],
-   "city": "伊勢市",
-   "url": "http://pet-cosmo.sakura.ne.jp/",
-   "services": "ペットホテル、トリミング、ペットシッター",
    "facts": [],
    "checked": "2026-11-23"
   },

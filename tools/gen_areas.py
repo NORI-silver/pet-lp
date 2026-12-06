@@ -1076,6 +1076,8 @@ from guides_topics7 import HUBS7 as _TOPIC_HUBS7
 _TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS7}
 from guides_topics8 import HUBS8 as _TOPIC_HUBS8
 _TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS8}
+from guides_topics9 import HUBS9 as _TOPIC_HUBS9
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS9}
 def _related_info(g):
     """タクシー以外の記事の「あわせて読みたい」は、同じ分野の記事から（タクシーの記事を混ぜない）"""
     pool = [x["slug"] for x in GUIDES if not taxi_intent(x) and x["slug"] != g["slug"]]
