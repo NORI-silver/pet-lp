@@ -1,867 +1,335 @@
 {
-"_note": "w-hospital batch60 near wards/cities",
+"_note": "w-hospital batch61 wards/cities official sites + rest search",
 "search": [
 {
 "pref": "大阪府",
-"q": "あき動物病院 大阪市城東区",
-"id": "G27327"
+"q": "白鷺犬猫病院 堺市中区",
+"id": "G27281"
 },
 {
 "pref": "大阪府",
-"q": "エンゼル動物病院 堺市西区",
-"id": "G27019"
-},
-{
-"pref": "京都府",
-"q": "さくら動物病院 京都市北区",
-"id": "G26005"
+"q": "じんじん動物病院 堺市中区",
+"id": "G27282"
 },
 {
 "pref": "大阪府",
-"q": "21動物病院 堺市北区",
-"id": "G27303"
-},
-{
-"pref": "兵庫県",
-"q": "つつじが丘動物病院 神戸市垂水区",
-"id": "G50577"
+"q": "ナチュラル動物病院 堺市中区",
+"id": "G27283"
 },
 {
 "pref": "大阪府",
-"q": "ひまわり動物病院 大阪市住吉区",
-"id": "G27359"
-},
-{
-"pref": "茨城県",
-"q": "加藤動物病院 土浦市",
-"id": "G08086"
+"q": "西動物病院 堺市中区",
+"id": "G27284"
 },
 {
 "pref": "大阪府",
-"q": "クッキー動物病院 堺市北区",
-"id": "G27300"
+"q": "ふくだ動物病院 堺市中区",
+"id": "G27285"
 },
 {
 "pref": "大阪府",
-"q": "猫の診療室 堺市北区",
-"id": "G27039"
-},
-{
-"pref": "広島県",
-"q": "たむら動物病院 広島市佐伯区",
-"id": "G34180"
-},
-{
-"pref": "千葉県",
-"q": "小山動物病院 我孫子市",
-"id": "G12081"
-},
-{
-"pref": "埼玉県",
-"q": "七里動物病院 さいたま市見沼区",
-"id": "G11037"
-},
-{
-"pref": "静岡県",
-"q": "静岡市夜間救急動物病院 静岡市駿河区",
-"id": "G22198"
-},
-{
-"pref": "千葉県",
-"q": "山本動物病院 我孫子市",
-"id": "G12082"
-},
-{
-"pref": "北海道",
-"q": "ノルド動物病院 北見市",
-"id": "G01005"
+"q": "こころ鳳ペットクリニック 堺市西区",
+"id": "G27290"
 },
 {
 "pref": "大阪府",
-"q": "あすか動物病院 堺市堺区",
-"id": "G27002"
+"q": "えびす動物クリニック 堺市北区",
+"id": "G27298"
 },
 {
 "pref": "大阪府",
-"q": "アニー動物病院 堺市堺区",
-"id": "G27003"
+"q": "カルミア動物病院 堺市北区",
+"id": "G27299"
 },
 {
 "pref": "大阪府",
-"q": "かすみヶ丘動物病院 堺市堺区",
-"id": "G27004"
+"q": "しもむら動物病院 堺市北区",
+"id": "G27301"
 },
 {
 "pref": "大阪府",
-"q": "小林いぬねこ病院 堺市堺区",
-"id": "G27005"
-},
-{
-"pref": "大阪府",
-"q": "ツルノ獣医科病院 堺市堺区",
-"id": "G27006"
-},
-{
-"pref": "大阪府",
-"q": "いち動物病院 堺市中区",
-"id": "G27007"
-},
-{
-"pref": "大阪府",
-"q": "オアシス動物病院 堺市中区",
-"id": "G27008"
-},
-{
-"pref": "大阪府",
-"q": "キキ動物病院 堺市中区",
-"id": "G27009"
-},
-{
-"pref": "大阪府",
-"q": "泉北動物病院 堺市中区",
-"id": "G27011"
-},
-{
-"pref": "大阪府",
-"q": "谷動物病院 堺市中区",
-"id": "G27012"
-},
-{
-"pref": "大阪府",
-"q": "東山動物病院 堺市中区",
-"id": "G27013"
-},
-{
-"pref": "大阪府",
-"q": "深井動物病院 堺市中区",
-"id": "G27014"
-},
-{
-"pref": "大阪府",
-"q": "会亀動物病院 堺市西区",
-"id": "G27020"
-},
-{
-"pref": "大阪府",
-"q": "マイシャ動物病院 堺市西区",
-"id": "G27022"
-},
-{
-"pref": "大阪府",
-"q": "ラファエル動物病院 堺市西区",
-"id": "G27023"
-},
-{
-"pref": "大阪府",
-"q": "リチャード動物病院 堺市西区",
-"id": "G27025"
-},
-{
-"pref": "大阪府",
-"q": "梅本獣医科 堺市北区",
-"id": "G27034"
-},
-{
-"pref": "大阪府",
-"q": "大下動物病院 堺市北区",
-"id": "G27035"
-},
-{
-"pref": "大阪府",
-"q": "北花田どうぶつ病院 堺市北区",
-"id": "G27036"
-},
-{
-"pref": "大阪府",
-"q": "たろう動物病院 堺市北区",
-"id": "G27037"
-},
-{
-"pref": "大阪府",
-"q": "なかもず動物病院 堺市北区",
-"id": "G27038"
-},
-{
-"pref": "東京都",
-"q": "グリーンパーク動物病院 武蔵野市",
-"id": "G13294"
-},
-{
-"pref": "兵庫県",
-"q": "ももやまだい動物病院 神戸市垂水区",
-"id": "G28072"
-},
-{
-"pref": "長野県",
-"q": "いいだ動物病院 いがら 飯田市",
-"id": "G20052"
-},
-{
-"pref": "長野県",
-"q": "いいだ動物病院 かなえ 飯田市",
-"id": "G20053"
-},
-{
-"pref": "長野県",
-"q": "佐々木動物病院 飯田市",
-"id": "G20055"
-},
-{
-"pref": "長野県",
-"q": "すきがら動物病院 飯田市",
-"id": "G20056"
-},
-{
-"pref": "長野県",
-"q": "鳥居動物病院 飯田市",
-"id": "G20057"
-},
-{
-"pref": "長野県",
-"q": "とろっこ動物病院 飯田市",
-"id": "G20058"
-},
-{
-"pref": "長野県",
-"q": "松村動物病院 飯田市",
-"id": "G20059"
-},
-{
-"pref": "兵庫県",
-"q": "かわた動物病院 神戸市須磨区",
-"id": "G28053"
-},
-{
-"pref": "兵庫県",
-"q": "澤嶋動物病院 神戸市須磨区",
-"id": "G28055"
-},
-{
-"pref": "兵庫県",
-"q": "ぱんだ動物病院 神戸市垂水区",
-"id": "G28065"
-},
-{
-"pref": "兵庫県",
-"q": "モデナ動物病院 神戸市西区",
-"id": "G28083"
-},
-{
-"pref": "兵庫県",
-"q": "山中動物病院 神戸市西区",
-"id": "G28084"
-},
-{
-"pref": "大阪府",
-"q": "アルプス動物病院 大阪市城東区",
-"id": "G27328"
-},
-{
-"pref": "大阪府",
-"q": "クウ動物病院 ＤＯＧ ＆ ＣＡＴ ＣＬＩＮＩＣ 鴫野 大阪市城東区",
-"id": "G27329"
-},
-{
-"pref": "大阪府",
-"q": "動物病院まつおか 大阪市城東区",
-"id": "G27330"
-},
-{
-"pref": "大阪府",
-"q": "ネオ動物病院 大阪市城東区",
-"id": "G27331"
-},
-{
-"pref": "大阪府",
-"q": "ビータ動物クリニック 大阪市城東区",
-"id": "G27332"
-},
-{
-"pref": "大阪府",
-"q": "深江橋動物病院 大阪市城東区",
-"id": "G27333"
-},
-{
-"pref": "大阪府",
-"q": "藤本どうぶつ病院 大阪市城東区",
-"id": "G27334"
-},
-{
-"pref": "大阪府",
-"q": "中田どうぶつ病院 大阪市城東区",
-"id": "G27335"
-},
-{
-"pref": "大阪府",
-"q": "アニウェル動物病院 大阪市住吉区",
-"id": "G27355"
-},
-{
-"pref": "大阪府",
-"q": "石川ペットクリニック 大阪市住吉区",
-"id": "G27356"
-},
-{
-"pref": "大阪府",
-"q": "ペットクリニック住吉大社南 大阪市住吉区",
-"id": "G27357"
-},
-{
-"pref": "大阪府",
-"q": "長居動物病院 大阪市住吉区",
-"id": "G27358"
-},
-{
-"pref": "大阪府",
-"q": "福住動物病院 大阪市住吉区",
-"id": "G27360"
-},
-{
-"pref": "大阪府",
-"q": "山の内どうぶつ病院 大阪市住吉区",
-"id": "G27361"
-},
-{
-"pref": "大阪府",
-"q": "よつば動物病院 大阪市住吉区",
-"id": "G27362"
-},
-{
-"pref": "大阪府",
-"q": "あつた動物病院 大阪市天王寺区",
-"id": "G27380"
-},
-{
-"pref": "大阪府",
-"q": "岩本犬猫病院 大阪市天王寺区",
-"id": "G27381"
-},
-{
-"pref": "大阪府",
-"q": "クレア動物病院 大阪市天王寺区",
-"id": "G27382"
-},
-{
-"pref": "大阪府",
-"q": "清水谷動物病院 大阪市天王寺区",
-"id": "G27383"
-},
-{
-"pref": "大阪府",
-"q": "聖和動物病院 大阪市天王寺区",
-"id": "G27384"
-},
-{
-"pref": "大阪府",
-"q": "はる動物病院 大阪市天王寺区",
-"id": "G27385"
-},
-{
-"pref": "大阪府",
-"q": "桃坂動物クリニック 大阪市天王寺区",
-"id": "G27386"
-},
-{
-"pref": "大阪府",
-"q": "夕陽丘動物病院 大阪市天王寺区",
-"id": "G27387"
-},
-{
-"pref": "大阪府",
-"q": "天王寺どうぶつ病院 大阪市天王寺区",
-"id": "G27388"
-},
-{
-"pref": "千葉県",
-"q": "我孫子動物病院 我孫子市",
-"id": "G50845"
-},
-{
-"pref": "埼玉県",
-"q": "荒井動物病院 さいたま市見沼区",
-"id": "G11028"
+"q": "新金岡動物病院 堺市北区",
+"id": "G27302"
 },
 {
 "pref": "熊本県",
-"q": "熊本動物病院 熊本市中央区",
-"id": "G43046"
+"q": "エルフペットクリニック 熊本市中央区",
+"id": "G43043"
 },
 {
 "pref": "熊本県",
-"q": "みうら動物病院 熊本市中央区",
-"id": "G43056"
+"q": "大江動物病院 熊本市中央区",
+"id": "G43044"
 },
 {
 "pref": "熊本県",
-"q": "宮山動物病院 熊本市中央区",
-"id": "G43057"
+"q": "ごとう動物病院 熊本市中央区",
+"id": "G43048"
 },
 {
 "pref": "熊本県",
-"q": "小坂動物病院 熊本市東区",
-"id": "G43062"
+"q": "水前寺公園ペットクリニック 熊本市中央区",
+"id": "G43051"
 },
 {
 "pref": "熊本県",
-"q": "森動物クリニック 熊本市東区",
-"id": "G43070"
-},
-{
-"pref": "京都府",
-"q": "一ノ橋獣医科病院 京都市北区",
-"id": "G26001"
-},
-{
-"pref": "京都府",
-"q": "植木獣医科病院 京都市北区",
-"id": "G26002"
-},
-{
-"pref": "京都府",
-"q": "牛若通りどうぶつ病院 京都市北区",
-"id": "G26003"
-},
-{
-"pref": "京都府",
-"q": "かもがわ動物クリニック 京都市北区",
-"id": "G26004"
-},
-{
-"pref": "京都府",
-"q": "芝動物病院 京都市北区",
-"id": "G26006"
-},
-{
-"pref": "京都府",
-"q": "動物病院 京都 本院 京都市北区",
-"id": "G26007"
-},
-{
-"pref": "京都府",
-"q": "ベトカム動物病院 京都市北区",
-"id": "G26008"
-},
-{
-"pref": "京都府",
-"q": "みやけ動物病院 京都市北区",
-"id": "G26009"
-},
-{
-"pref": "京都府",
-"q": "杜下動物病院 京都市北区",
-"id": "G26010"
-},
-{
-"pref": "京都府",
-"q": "石堂動物病院 京都市右京区",
-"id": "G26057"
-},
-{
-"pref": "京都府",
-"q": "右京動物病院 SAGANO 京都市右京区",
-"id": "G26059"
-},
-{
-"pref": "京都府",
-"q": "右京動物病院 UZUMASA 京都市右京区",
-"id": "G26060"
-},
-{
-"pref": "京都府",
-"q": "オリーブ動物医療センター うずまさ動物病院 京都市右京区",
-"id": "G26061"
-},
-{
-"pref": "京都府",
-"q": "芝動物病院 西院クリニック 京都市右京区",
-"id": "G26062"
-},
-{
-"pref": "京都府",
-"q": "チカコアニマルクリニック 京都市右京区",
-"id": "G26063"
-},
-{
-"pref": "京都府",
-"q": "天神川どうぶつ病院 京都市右京区",
-"id": "G26064"
-},
-{
-"pref": "京都府",
-"q": "西京極どうぶつ病院 京都市右京区",
-"id": "G26065"
-},
-{
-"pref": "茨城県",
-"q": "Bee動物病院 土浦市",
-"id": "G08090"
-},
-{
-"pref": "京都府",
-"q": "橡村動物病院 京都市北区",
-"id": "G51000"
-},
-{
-"pref": "京都府",
-"q": "右京動物病院 京都市右京区",
-"id": "G51002"
-},
-{
-"pref": "京都府",
-"q": "丸太町通り動物病院 京都市右京区",
-"id": "G51003"
-},
-{
-"pref": "静岡県",
-"q": "浅井動物病院 静岡市駿河区",
-"id": "G22069"
-},
-{
-"pref": "静岡県",
-"q": "あさり動物病院 静岡市駿河区",
-"id": "G22070"
-},
-{
-"pref": "静岡県",
-"q": "あべ川動物病院 静岡市駿河区",
-"id": "G22071"
-},
-{
-"pref": "静岡県",
-"q": "たく動物病院 静岡市駿河区",
-"id": "G22074"
-},
-{
-"pref": "静岡県",
-"q": "富士見台動物病院 静岡市駿河区",
-"id": "G22076"
-},
-{
-"pref": "静岡県",
-"q": "ショウジ動物病院 静岡市清水区",
-"id": "G22080"
-},
-{
-"pref": "大阪府",
-"q": "柴田動物病院 堺市西区",
-"id": "G27291"
-},
-{
-"pref": "大阪府",
-"q": "ラミナ動物病院 堺市西区",
-"id": "G27292"
-},
-{
-"pref": "広島県",
-"q": "ひのき動物病院 広島市佐伯区",
-"id": "G34049"
-},
-{
-"pref": "広島県",
-"q": "こだまどうぶつ病院 広島市佐伯区",
-"id": "G34053"
-},
-{
-"pref": "広島県",
-"q": "わかば動物病院 広島市佐伯区",
-"id": "G34055"
-},
-{
-"pref": "広島県",
-"q": "谷浦動物病院 広島市佐伯区",
-"id": "G34058"
-},
-{
-"pref": "広島県",
-"q": "動物の病院とらすと 広島市佐伯区",
-"id": "G34179"
-},
-{
-"pref": "北海道",
-"q": "のどか動物病院 北見市",
-"id": "G01002"
-},
-{
-"pref": "北海道",
-"q": "カレント動物病院 北見市",
-"id": "G01003"
-},
-{
-"pref": "北海道",
-"q": "若葉動物病院 北見市",
-"id": "G01004"
-},
-{
-"pref": "千葉県",
-"q": "愛動物病院 我孫子市",
-"id": "G12084"
-},
-{
-"pref": "千葉県",
-"q": "関宿動物病院 野田市",
-"id": "G12087"
-},
-{
-"pref": "北海道",
-"q": "猫の病院 北見市",
-"id": "G50079"
-},
-{
-"pref": "千葉県",
-"q": "堤動物病院 野田市",
-"id": "G50115"
-},
-{
-"pref": "千葉県",
-"q": "エルム動物病院 野田市",
-"id": "G50734"
-},
-{
-"pref": "広島県",
-"q": "かわべ犬猫病院 広島市佐伯区",
-"id": "G34052"
-},
-{
-"pref": "広島県",
-"q": "山根動物病院 広島市佐伯区",
-"id": "G34068"
+"q": "ちあき犬と猫のクリニック 熊本市中央区",
+"id": "G43052"
 },
 {
 "pref": "熊本県",
-"q": "タイラ動物病院 熊本市中央区",
-"id": "G43036"
+"q": "なかやま犬猫病院 往診専門 熊本市中央区",
+"id": "G43054"
 },
 {
 "pref": "熊本県",
-"q": "さくらペットサロン皮膚科クリニック 熊本市中央区",
-"id": "G43038"
+"q": "訪問診療 まどかペットクリニック 熊本市中央区",
+"id": "G43055"
 },
 {
-"pref": "兵庫県",
-"q": "たかね動物病院 神戸市垂水区",
-"id": "G28171"
+"pref": "熊本県",
+"q": "竜之介動物病院 熊本市中央区",
+"id": "G43058"
 },
 {
-"pref": "埼玉県",
-"q": "駅前通り動物病院 さいたま市見沼区",
-"id": "G11029"
+"pref": "熊本県",
+"q": "健軍よしい動物病院 熊本市東区",
+"id": "G43060"
 },
 {
-"pref": "埼玉県",
-"q": "さいたま動物病院 さいたま市見沼区",
-"id": "G11033"
+"pref": "熊本県",
+"q": "こがペットクリニック 熊本市東区",
+"id": "G43061"
 },
 {
-"pref": "埼玉県",
-"q": "サカイ動物病院 さいたま市見沼区",
-"id": "G11034"
+"pref": "熊本県",
+"q": "たかた動物病院 熊本市東区",
+"id": "G43064"
 },
 {
-"pref": "埼玉県",
-"q": "ジョイペットクリニック さいたま市見沼区",
-"id": "G11035"
+"pref": "熊本県",
+"q": "どうそペットクリニック 熊本市東区",
+"id": "G43066"
 },
 {
-"pref": "埼玉県",
-"q": "にれい動物病院 さいたま市見沼区",
-"id": "G11038"
+"pref": "静岡県",
+"q": "ヤマ動物病院 静岡市駿河区",
+"id": "G22164"
 },
 {
-"pref": "埼玉県",
-"q": "東大宮どうぶつ病院 さいたま市見沼区",
-"id": "G11039"
+"pref": "静岡県",
+"q": "静岡市立日本平動物園動物病院 静岡市駿河区",
+"id": "G22165"
+},
+{
+"pref": "静岡県",
+"q": "岡島動物病院 静岡市清水区",
+"id": "G22170"
+},
+{
+"pref": "静岡県",
+"q": "ポロ動物病院 静岡市駿河区",
+"id": "G22171"
+},
+{
+"pref": "静岡県",
+"q": "有限会社井手動物病院 静岡市清水区",
+"id": "G22173"
+},
+{
+"pref": "静岡県",
+"q": "狐ヶ﨑動物病院 静岡市清水区",
+"id": "G22174"
+},
+{
+"pref": "静岡県",
+"q": "有限会社こまごえ動物病院 静岡市清水区",
+"id": "G22175"
+},
+{
+"pref": "静岡県",
+"q": "美術館前動物病院 静岡市駿河区",
+"id": "G22177"
+},
+{
+"pref": "静岡県",
+"q": "DCC動物病院 静岡南 静岡市駿河区",
+"id": "G22178"
+},
+{
+"pref": "静岡県",
+"q": "アーチ動物病院 静岡市清水区",
+"id": "G22179"
+},
+{
+"pref": "静岡県",
+"q": "有限会社猫の病院 静岡市駿河区",
+"id": "G22183"
+},
+{
+"pref": "静岡県",
+"q": "ドラ動物病院 静岡市清水区",
+"id": "G22187"
+},
+{
+"pref": "静岡県",
+"q": "DCC動物病院 清水鳥坂 静岡市清水区",
+"id": "G22189"
+},
+{
+"pref": "静岡県",
+"q": "大庭動物病院 清水病院 静岡市清水区",
+"id": "G22191"
+},
+{
+"pref": "静岡県",
+"q": "やまと動物病院駒越病院 静岡市清水区",
+"id": "G22193"
+},
+{
+"pref": "静岡県",
+"q": "株式会社海動物病院 静岡SBS医院 静岡市駿河区",
+"id": "G22194"
+},
+{
+"pref": "静岡県",
+"q": "駿河どうぶつの病院 静岡市駿河区",
+"id": "G22195"
+},
+{
+"pref": "静岡県",
+"q": "ぴよ小鳥の病院 静岡市駿河区",
+"id": "G22196"
+},
+{
+"pref": "静岡県",
+"q": "やまと動物病院 静岡南病院 静岡市駿河区",
+"id": "G22197"
+},
+{
+"pref": "静岡県",
+"q": "みなとまちアニマルクリニック 静岡市清水区",
+"id": "G22200"
+},
+{
+"pref": "静岡県",
+"q": "学校法人鈴木学園 中央動物総合専門学校 静岡市清水区",
+"id": "G22202"
+},
+{
+"pref": "静岡県",
+"q": "有限会社しん動物病院 静岡市清水区",
+"id": "G22203"
+},
+{
+"pref": "静岡県",
+"q": "清泉どうぶつ病院蒲原医院 静岡市清水区",
+"id": "G22205"
 },
 {
 "pref": "大阪府",
-"q": "旭ヶ丘動物病院 堺市堺区",
-"id": "G27275"
+"q": "上本町どうぶつ病院 大阪市天王寺区",
+"id": "G27423"
 },
 {
 "pref": "大阪府",
-"q": "浦野動物病院 堺市堺区",
-"id": "G27276"
+"q": "マハナ動物病院 大阪市住吉区",
+"id": "G27437"
 },
 {
 "pref": "大阪府",
-"q": "おち獣医科医院 堺市堺区",
-"id": "G27277"
+"q": "abiko ゆうざくら動物病院 大阪市住吉区",
+"id": "G27438"
 },
 {
 "pref": "大阪府",
-"q": "さかいペットクリニック 堺市堺区",
-"id": "G27278"
+"q": "あびこ動物病院 大阪市住吉区",
+"id": "G27439"
 },
 {
 "pref": "大阪府",
-"q": "いなくま動物病院 堺市中区",
-"id": "G27279"
+"q": "南住吉どうぶつ病院 大阪市住吉区",
+"id": "G27440"
 },
 {
 "pref": "大阪府",
-"q": "坂口動物病院 堺市中区",
-"id": "G27280"
+"q": "リベ大どうぶつ病院 大阪市住吉区",
+"id": "G27441"
+},
+{
+"pref": "京都府",
+"q": "梅津動物病院 京都市右京区",
+"id": "G50076"
+},
+{
+"pref": "大阪府",
+"q": "中津動物病院 堺市堺区",
+"id": "G50123"
+},
+{
+"pref": "広島県",
+"q": "安芸リトルアニマル診察室 広島市佐伯区",
+"id": "G50379"
+},
+{
+"pref": "広島県",
+"q": "タナベ動物病院 広島市佐伯区",
+"id": "G50594"
+},
+{
+"pref": "大阪府",
+"q": "きど動物病院 城東動物医療センター 大阪市城東区",
+"id": "G50994"
 }
 ],
 "fetch": [
 {
 "pref": "",
-"url": "http://www.lien-ah.jp/",
+"url": "https://aki-pet-clinic.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28087"
+"id": "G27327"
 },
 {
 "pref": "",
-"url": "http://takeda-ah.com/",
+"url": "https://angelah2000.sakura.ne.jp/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28056"
+"id": "G27019"
 },
 {
 "pref": "",
-"url": "https://www.ah-goto.jp",
+"url": "https://www.sakura-vc.jp/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G11032"
+"id": "G26005"
 },
 {
 "pref": "",
-"url": "http://himawari-ah.info/",
+"url": "https://21ah.co.jp/about/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G22085"
+"id": "G27303"
 },
 {
 "pref": "",
-"url": "https://lifesupport-ah.com/",
+"url": "https://m.yelp.com/biz/%E3%81%B2%E3%81%BE%E3%82%8F%E3%82%8A%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-%E5%A4%A7%E9%98%AA%E5%B8%82-%E4%BD%8F%E5%90%89%E5%8C%BA",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G27257"
+"id": "G27359"
 },
 {
 "pref": "",
-"url": "https://peace-shirakawa.com/",
+"url": "https://www.katoh-vet.jp/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28001"
-},
-{
-"pref": "",
-"url": "http://www.alma-kobe.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28051"
-},
-{
-"pref": "",
-"url": "http://jlac.jp",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28079"
-},
-{
-"pref": "",
-"url": "http://tamura-ah.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28057"
-},
-{
-"pref": "",
-"url": "https://mt.james-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28061"
-},
-{
-"pref": "",
-"url": "http://www.himawari-ah.net/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28066"
-},
-{
-"pref": "",
-"url": "http://www.neovets.com/hospital/bell-ah",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28068"
-},
-{
-"pref": "",
-"url": "http://ibukidai-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28073"
-},
-{
-"pref": "",
-"url": "http://www.verde-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28074"
-},
-{
-"pref": "",
-"url": "http://bien-vet-malonpulin.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28078"
-},
-{
-"pref": "",
-"url": "https://1228245101.wixsite.com/kataokaaiken",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G11031"
-},
-{
-"pref": "",
-"url": "https://www.kajihara-animal-hospital.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G43045"
-},
-{
-"pref": "",
-"url": "https://ssah.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G43049"
-},
-{
-"pref": "",
-"url": "http://tomoda-k.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G43053"
-},
-{
-"pref": "",
-"url": "https://www.s-animalhp.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G43063"
+"id": "G08086"
 },
 {
 "pref": "",
@@ -869,391 +337,215 @@
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G27273"
+"id": "G27300"
 },
 {
 "pref": "",
-"url": "http://www.green-pet.info/",
+"url": "https://www.catclinic.jp/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28076"
+"id": "G27039"
 },
 {
 "pref": "",
-"url": "https://asakayama.com/",
+"url": "https://www.tamura-animal-clinic.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G27001"
+"id": "G34180"
 },
 {
 "pref": "",
-"url": "https://sakaionoshiba.com/",
+"url": "https://www.nanasato-ah.jp/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G27010"
+"id": "G11037"
 },
 {
 "pref": "",
-"url": "http://www.eonet.ne.jp/~nakadeah/",
+"url": "https://shizuoka-neah.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G27021"
+"id": "G22198"
 },
 {
 "pref": "",
-"url": "https://lamina-vet.com/",
+"url": "https://t-vma.com/clinic-list/yamamoto/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G27024"
+"id": "G12082"
 },
 {
 "pref": "",
-"url": "http://kitasuma-ah.com/",
+"url": "https://www.hokkaido-juishikai.jp/animal/%E3%83%8E%E3%83%AB%E3%83%89%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-4/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28054"
+"id": "G01005"
 },
 {
 "pref": "",
-"url": "https://site.locaop.jp/9ujaR",
+"url": "https://www.osakafuju.or.jp/search/sakai/details/021.html",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28059"
+"id": "G27002"
 },
 {
 "pref": "",
-"url": "http://www.eonet.ne.jp/~aikoh/",
+"url": "https://www.annie-ah.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28050"
+"id": "G27003"
 },
 {
 "pref": "",
-"url": "https://oshita-ah.com/",
+"url": "https://www.kasumigaoka.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28052"
+"id": "G27004"
 },
 {
 "pref": "",
-"url": "http://matsuoka-ac-liberty.com/",
+"url": "https://kobayashi-inuneko.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28058"
+"id": "G27005"
 },
 {
 "pref": "",
-"url": "https://ackobe.com/",
+"url": "https://tsuruno-vet.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28060"
+"id": "G27006"
 },
 {
 "pref": "",
-"url": "http://www.hataya-ah.com/",
+"url": "https://ichi-ah.net/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28064"
+"id": "G27007"
 },
 {
 "pref": "",
-"url": "http://www.foresters.jp/",
+"url": "https://kiki-petclinic.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28067"
+"id": "G27009"
 },
 {
 "pref": "",
-"url": "http://maiko-pet.com/",
+"url": "https://www.osakafuju.or.jp/search/sakai/details/029.html",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28069"
+"id": "G27011"
 },
 {
 "pref": "",
-"url": "http://maitamon-ah.com/",
+"url": "https://www.tani-ah.jp/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28070"
+"id": "G27012"
 },
 {
 "pref": "",
-"url": "https://manabigaoka.net/",
+"url": "https://www.pet7.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28071"
+"id": "G27013"
 },
 {
 "pref": "",
-"url": "http://kobe-elsa.com/",
+"url": "https://www.fukai-ah.jp/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28075"
+"id": "G27014"
 },
 {
 "pref": "",
-"url": "http://sukoyaka-vet.com/",
+"url": "https://kaikame.info/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28080"
+"id": "G27020"
 },
 {
 "pref": "",
-"url": "http://seishin.medicoop.ne.jp/",
+"url": "http://maisha-ah.sakura.ne.jp/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28081"
+"id": "G27022"
 },
 {
 "pref": "",
-"url": "http://takianimal.net/",
+"url": "https://www.eonet.ne.jp/~raphael/sp/index.html",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28082"
+"id": "G27023"
 },
 {
 "pref": "",
-"url": "https://www.life-ahp.com/",
+"url": "https://www.osakafuju.or.jp/search/sakai/details/052.html",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G28086"
+"id": "G27025"
 },
 {
 "pref": "",
-"url": "https://oowada-a-hsp.com",
+"url": "https://www.umemoto-vet.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G11030"
+"id": "G27034"
 },
 {
 "pref": "",
-"url": "http://www.nagashimaanimalhospital.net",
+"url": "https://oshita-animal.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G11036"
+"id": "G27035"
 },
 {
 "pref": "",
-"url": "https://www.kosumi-ah.com/",
+"url": "https://kitahanada-ah.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G43047"
+"id": "G27036"
 },
 {
 "pref": "",
-"url": "http://sato-animal.com/",
+"url": "https://www.taro-animal.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G43050"
+"id": "G27037"
 },
 {
 "pref": "",
-"url": "http://ezu-ahp.jp/",
+"url": "https://nakamozu-ah.com/",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 3,
-"id": "G43059"
-},
-{
-"pref": "",
-"url": "http://takigawa-petclinic.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G43065"
-},
-{
-"pref": "",
-"url": "https://toshima-fjmt-ah.com",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G43067"
-},
-{
-"pref": "",
-"url": "http://www.nonakaahos.com",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G43068"
-},
-{
-"pref": "",
-"url": "http://www.bigbearvh.com",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G43069"
-},
-{
-"pref": "",
-"url": "http://www.yamamoto-vet.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G43071"
-},
-{
-"pref": "",
-"url": "http://yoshida-vet.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G43072"
-},
-{
-"pref": "",
-"url": "http://www.iruka-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G22072"
-},
-{
-"pref": "",
-"url": "http://www.sukoyaka-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G22073"
-},
-{
-"pref": "",
-"url": "http://fukurou-ahp.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G22075"
-},
-{
-"pref": "",
-"url": "https://まんまる.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G22077"
-},
-{
-"pref": "",
-"url": "http://kazupetclinic.dentalmall.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G22078"
-},
-{
-"pref": "",
-"url": "http://www.komagoe-ah.com",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G22079"
-},
-{
-"pref": "",
-"url": "http://sugiyama-ah.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G22081"
-},
-{
-"pref": "",
-"url": "http://www.seisen.co/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G22082"
-},
-{
-"pref": "",
-"url": "http://www.didi2020.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G22083"
-},
-{
-"pref": "",
-"url": "https://nagisano.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G22084"
-},
-{
-"pref": "",
-"url": "http://website2.infomity.net/8120000089/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G22086"
-},
-{
-"pref": "",
-"url": "http://www.nishiokabashi.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28062"
-},
-{
-"pref": "",
-"url": "http://nijinomori-ah.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28063"
-},
-{
-"pref": "",
-"url": "http://sakuragaokaah.web.fc2.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28077"
-},
-{
-"pref": "",
-"url": "http://yamabiko-vet.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G28085"
-},
-{
-"pref": "",
-"url": "https://kichijoji-pet.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 3,
-"id": "G51578"
+"id": "G27038"
 }
 ]
 }
