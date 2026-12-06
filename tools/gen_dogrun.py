@@ -644,8 +644,14 @@ def render_article(ctx, a):
     items = []
     if a["list"]:
         sel = [d for d in RUNS if a["list"](d)]
-        lst = (f'<h2>{e(a["short"])}の一覧（{len(sel)}か所）</h2><p>都道府県の順で、おすすめ順ではありません。名前を押すと、料金・時間・条件のくわしい情報を見られます。</p>'
-               + art_list_html(e, a["list"], [p for _, ps in ctx["emg_regions"] for p in ps]))
+        _order = [p for _, ps in ctx["emg_regions"] for p in ps]
+        _opts = "".join(f'<option value="{e(pf)}">{e(pf)}（{sum(1 for d in BY[pf] if a["list"](d))}か所）</option>' for pf in _order if pf in BY and any(a["list"](d) for d in BY[pf]))
+        # 12/6 一覧の記事は、さがす欄（都道府県でしぼる）→ 結果 を先に、説明はそのあと（AGENTS.md B-1）
+        lst = (f'<h2>{e(a["short"])}の一覧（{len(sel)}か所）</h2>'
+               f'<p><label for="artPref">都道府県でしぼる</label> <select id="artPref"><option value="">全国（{len(sel)}か所）</option>{_opts}</select></p>'
+               '<p>都道府県の順で、おすすめ順ではありません。名前を押すと、料金・時間・条件のくわしい情報を見られます。</p>'
+               + '<div id="artList">' + art_list_html(e, a["list"], _order) + '</div>'
+               + '<script>(function(){var s=document.getElementById("artPref");if(!s)return;s.addEventListener("change",function(){var v=s.value;document.querySelectorAll("#artList .emg-pref").forEach(function(x){x.hidden=!!v&&x.getAttribute("data-pref")!==v;});});})();</script>')
         # 12/6 構造化データは先頭100か所まで（軽いページの上限。numberOfItems は全部の数）
         items = [{"@type": "ListItem", "position": i + 1, "url": SITE + href(d["pref"]) + "#" + d["id"], "name": d["name"]} for i, d in enumerate(sel[:100])]
     objs = [crumbs(SITE, [("ペットタクシー予約窓口", SITE + "/"), ("全国のドッグラン", f"{SITE}/{SLUG}/"), (a["short"], url)]),
@@ -668,8 +674,8 @@ def render_article(ctx, a):
 </section>
 <section style="padding-top:8px">
   <div class="wrap"><article class="art">
-    {a["body"](e)}
     {lst}
+    {a["body"](e)}
     <p class="emg-note">{e(a.get("checked", CHECKED))}時点の情報です。料金や決まりは変わることがあるので、行く前に必ずそれぞれの公式ページでご確認ください。掲載の内容の誤りや、載せてほしいドッグランは、<a href="/contact/">お問い合わせ</a>からお知らせください。</p>
     <h2>ドッグランの記事</h2>
     {art_links(e, a["slug"])}
