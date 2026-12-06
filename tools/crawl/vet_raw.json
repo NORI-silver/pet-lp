@@ -1,888 +1,916 @@
 {
- "_note": "hotel price pages, link discovery batch 31 (w-hotel 12/7)",
+ "_note": "hotel facility facts, batch 33 (w-hotel 12/7)",
  "search": [],
  "fetch": [
   {
-   "pref": "PHC061",
-   "url": "https://relohotels.com/list_of_hotels/tensuisaryo/",
+   "pref": "PHnk052",
+   "url": "https://miru-la0820.crayonsite.info/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC061",
-   "url": "https://relohotels.com/list_of_hotels/?area%5B%5D=tokai",
+   "pref": "PHC257",
+   "url": "https://sisui-poteto.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC061",
-   "url": "https://relohotels.com/list_of_hotels/?area%5B%5D=koshinetsu",
+   "pref": "PH070",
+   "url": "https://www.atto-dog.com/hotel",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC081",
-   "url": "https://hmihotelgroup.com/ryokan-heiannomori/",
+   "pref": "PH-HT069",
+   "url": "https://www.pet-lovely.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC081",
-   "url": "https://hmihotelgroup.com/ryokan-misasaroyal/",
+   "pref": "PHkcac72d",
+   "url": "https://daisyhill.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC081",
-   "url": "https://hmihotelgroup.com/ryokan-hoseikan/",
+   "pref": "PHc459d97",
+   "url": "https://www.pet-wonderfullife.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHte875cd5",
-   "url": "https://www.love-r.jp/view/item/000000000152?category_page_id=feeder",
+   "pref": "PHk54f445",
+   "url": "https://www.dogsalon-chao.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHte875cd5",
-   "url": "https://www.love-r.jp/view/item/000000000151?category_page_id=feeder",
+   "pref": "PHt5ba66d9",
+   "url": "https://hotamie.com/menu/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHte875cd5",
-   "url": "https://www.love-r.jp/view/item/000000000150?category_page_id=feeder",
+   "pref": "PHC220",
+   "url": "https://katsuma-pc.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC084",
-   "url": "https://www.tokuinfo.com/hotel/12/gfeehmsgg.htm",
+   "pref": "PHtda461fb",
+   "url": "https://dog-hub.shop/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC084",
-   "url": "https://www.tokuinfo.com/hotel/12/gmagggecc.htm",
+   "pref": "PHk3c7a02",
+   "url": "https://www.fluffy-trim.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC084",
-   "url": "https://www.tokuinfo.com/hotel/12/gmaeprgrb.htm",
+   "pref": "PH108",
+   "url": "https://www.pucocnchi.com/hotel",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt4752205",
-   "url": "https://www.seaparadise.co.jp/en/price/passport/doukousha.html",
+   "pref": "PHt617ead5",
+   "url": "https://monoribyreoche.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt4752205",
-   "url": "https://www.seaparadise.co.jp/en/price/passport/index.html",
+   "pref": "PH-ST0959",
+   "url": "https://ts-cute.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt4752205",
-   "url": "https://www.seaparadise.co.jp/en/price/index.html",
+   "pref": "PHte735c28",
+   "url": "https://dog-harbor.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PH-HT075",
-   "url": "http://dogschoolujin.com/?page_id=51",
+   "pref": "PHt9d34753",
+   "url": "https://www.dog-life.info/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PH-HT075",
-   "url": "http://dogschoolujin.com/?feed=rss2",
+   "pref": "PH-HT196",
+   "url": "https://paradoggy.com/start.html",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PH-HT075",
-   "url": "http://dogschoolujin.com/?feed=comments-rss2",
+   "pref": "PH-SK066",
+   "url": "https://vida-ltd.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt822a665",
-   "url": "https://planetskip.co.jp/about/petsitter/",
+   "pref": "PHk6d7568",
+   "url": "https://naity.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt822a665",
-   "url": "https://planetskip.co.jp/planet-skip2024/company/",
+   "pref": "PHk2ff829",
+   "url": "https://www.petsalon-chopper.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt822a665",
-   "url": "https://planetskip.co.jp/planet-skip2024/%e3%83%96%e3%83%ad%e3%82%b0/",
+   "pref": "PH-ST0688",
+   "url": "https://www.dogcaresalon-urara.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk8d79a7",
-   "url": "https://shipponoouchi.com/%e7%8a%ac%e3%81%ae%e3%83%9a%e3%83%83%e3%83%88%e3%83%9b%e3%83%86%e3%83%ab%e9%81%b8%e3%81%b3%e6%96%b9%e3%82%ac%e3%82%a4%e3%83%89%ef%bc%81%e9%87%8d%e8%a6%81%e6%9d%a1%e4%bb%b6%e3%81%a8%e8%a6%9a%e3%81%88/",
+   "pref": "PHC128",
+   "url": "https://www.lilimonahouse.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHkc37f5b",
-   "url": "https://dch-osaka.com/dog-hotel-salon-cocoro/?wpfpaction=add&amp;postid=23536",
+   "pref": "PHt5e04687",
+   "url": "https://www.uptown-dog-club.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHkc37f5b",
-   "url": "https://dch-osaka.com/%e3%83%ac%e3%83%87%e3%82%a3%e3%83%bc%e3%82%b9%e3%83%9b%e3%83%86%e3%83%abfelice%e3%83%95%e3%82%a7%e3%83%aa%e3%83%81%e3%82%a7%e3%82%aa%e3%83%bc%e3%83%97%e3%83%b3%ef%bc%81%ef%bc%81/",
+   "pref": "PHte4ce986",
+   "url": "https://trimmingsalonceleste.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHkc37f5b",
-   "url": "https://dch-osaka.com/genre/service/page/3/",
+   "pref": "PHnk087",
+   "url": "https://colorys.fun/menu-2023/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHtee0c316",
-   "url": "https://www.petsitter-mei.com/2021/05/14/猫のみみチャン-1週間のペットホテルスティ/",
+   "pref": "PH-ST0139",
+   "url": "https://petsitterchacha.wordpress.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHtee0c316",
-   "url": "https://www.petsitter-mei.com/2021/05/14/%E7%8C%AB%E3%81%AE%E3%81%BF%E3%81%BF%E3%83%81%E3%83%A3%E3%83%B3-1%E9%80%B1%E9%96%93%E3%81%AE%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E3%82%B9%E3%83%86%E3%82%A3/",
+   "pref": "PHt945b153",
+   "url": "https://airline-haneda.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHtee0c316",
-   "url": "https://www.petsitter-mei.com/dogs/",
+   "pref": "PHke86456",
+   "url": "https://hamham-trim.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PH141",
-   "url": "https://pethotel-mimi.com/guide/",
+   "pref": "PHc925242",
+   "url": "https://www.dogsalon-jewel.com/kiyaku-hotel.html",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PH141",
-   "url": "https://pethotel-mimi.com/product/dr-1/",
+   "pref": "PHc956026",
+   "url": "https://bowmee0411.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PH141",
-   "url": "https://pethotel-mimi.com/product/dr-2/",
+   "pref": "PHnk160",
+   "url": "https://hinaten.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt3229be6",
-   "url": "https://gontasaka-petservice.com/4%e6%9c%88%e3%81%ae%e3%81%94%e4%ba%88%e7%b4%84%e7%8a%b6%e6%b3%81/",
+   "pref": "PHkc28b62",
+   "url": "https://www.aquamarine.vc/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt3229be6",
-   "url": "https://gontasaka-petservice.com/%e6%98%a5%e4%bc%91%e3%81%bf%e3%82%b7%e3%83%bc%e3%82%ba%e3%83%b3%ef%bc%86gw%e3%81%94%e4%ba%88%e7%b4%84%e5%8f%97%e4%bb%98%e4%b8%ad%f0%9f%90%be/",
+   "pref": "PHkab3288",
+   "url": "https://moon-for-pets.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt3229be6",
-   "url": "https://gontasaka-petservice.com/more/page/2/",
+   "pref": "PHk680694",
+   "url": "https://www.pet-luckyzone.com/pethotel.htm",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC211",
-   "url": "https://www.ferret-world.jp/service/otomari/20250324fwlho/",
+   "pref": "PH012",
+   "url": "https://www.matatabitei.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC211",
-   "url": "https://www.ferret-world.jp/service/otomari/%e5%85%83%e6%b0%97%e3%81%ab%e3%81%8a%e6%b3%8a%e3%81%be%e3%82%8a%e3%81%97%e3%81%a6%e3%81%84%e3%81%be%e3%81%99%e3%82%88%ef%bc%81%e3%80%80%e3%82%89%e3%82%89%e3%81%bd%e3%83%bc%e3%81%a8%e5%ba%97-14/",
+   "pref": "PH-SK060",
+   "url": "https://catsalonmachicoro.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC211",
-   "url": "https://www.ferret-world.jp/service/230730fwm01/",
+   "pref": "PHcd2c49d",
+   "url": "https://dogschool-joy.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHccad6b5",
-   "url": "https://dogtraining-agpon.com/%e3%83%89%e3%83%83%e3%82%b0%e3%83%9b%e3%83%86%e3%83%ab/post-2423/",
+   "pref": "PHk4bf5ba",
+   "url": "https://mo-no-inu.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHccad6b5",
-   "url": "https://dogtraining-agpon.com/%e3%83%89%e3%83%83%e3%82%b0%e3%83%9b%e3%83%86%e3%83%ab/post-2425/",
+   "pref": "PH-HT138",
+   "url": "https://www.lugran.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHccad6b5",
-   "url": "https://dogtraining-agpon.com/%e3%83%89%e3%83%83%e3%82%b0%e3%83%9b%e3%83%86%e3%83%ab/post-2419/",
+   "pref": "PH-HT182",
+   "url": "https://yoshinari-vet.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk48d081",
-   "url": "https://pet-linon.com/2024/07/17/1678/",
+   "pref": "PHke059c2",
+   "url": "https://pet-sitter-gaudi.jimdofree.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk48d081",
-   "url": "https://pet-linon.com/2023/10/22/1421/",
+   "pref": "PHkacd1b8",
+   "url": "http://dogsalon-meruhen.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHc15ff7a",
-   "url": "https://chura-usagi.com/hotel/26262",
+   "pref": "PHt5c9daa2",
+   "url": "https://www.miffyno.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk380892",
-   "url": "http://www.loplopland.com/baby/data/257.html",
+   "pref": "PHnk126",
+   "url": "http://sosmok.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk380892",
-   "url": "http://www.loplopland.com/baby/data/253.html",
+   "pref": "PH-ST0660",
+   "url": "https://innovation-group.info/sweetpups/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk380892",
-   "url": "http://www.loplopland.com/baby/data/252.html",
+   "pref": "PHnk113",
+   "url": "https://utsunomiya-zoo.com/about-zoo/pet-hotel/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk36aa4e",
-   "url": "https://majun-family.com/service/cafe-shop/",
+   "pref": "PHC286",
+   "url": "https://www.bobtail.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk36aa4e",
-   "url": "https://majun-family.com/service/study/",
+   "pref": "PHt95b25c3",
+   "url": "https://www.dog-rhythm.com/%E5%BA%97%E8%88%97%E6%83%85%E5%A0%B1",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk36aa4e",
-   "url": "https://majun-family.com/service/pet-medical-support/",
+   "pref": "PHt4dc2c0a",
+   "url": "https://www.dogsalon-li-s.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHta89beda",
-   "url": "https://www.doginc.jp/menu/album/ha.html",
+   "pref": "PHtc88725f",
+   "url": "https://www.nekorela.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHta89beda",
-   "url": "https://www.doginc.jp/menu/album/ma.html",
+   "pref": "PH-ST0206",
+   "url": "https://animal88.net/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHta89beda",
-   "url": "https://www.doginc.jp/menu/album/ya.html",
+   "pref": "PHtb96ce40",
+   "url": "https://queens-spa.jp/lieto/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHtafbf505",
-   "url": "http://puppylove.jpn.com/column09/",
+   "pref": "PH-ST0789",
+   "url": "https://www.wanstageup.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC273",
-   "url": "https://petsone.cainz.com/shop/779/reserve/hotel/?year=2027&month=2",
+   "pref": "PHt168843c",
+   "url": "https://pets-door.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC273",
-   "url": "https://petsone.cainz.com/shop/779/reserve/minihotel/?year=2026&month=10",
+   "pref": "PHt8567140",
+   "url": "https://furden-pet-salon.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC273",
-   "url": "https://petsone.cainz.com/shop/779/reserve/minihotel/?year=2026&month=12",
+   "pref": "PHcc96c25",
+   "url": "https://wanwancenter.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt159974f",
-   "url": "https://petschool.jp/schooling/list-hotel/3801_hiokishi/",
+   "pref": "PH-ST0508",
+   "url": "https://www.groomdog.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt159974f",
-   "url": "https://petschool.jp/schooling/list-hotel/646kagoshimashi/",
+   "pref": "PHtb2d0715",
+   "url": "https://fure-pet.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt9b3d63e",
-   "url": "https://pet-en.com/dog-stress-11822.html",
+   "pref": "PH-SK018",
+   "url": "https://b-poodle.atelier24pierce.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt9b3d63e",
-   "url": "https://pet-en.com/pet-hotel-long-term-deposit-11802.html",
+   "pref": "PHt93fefc1",
+   "url": "https://leo-ts.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt9b3d63e",
-   "url": "https://pet-en.com/doghotel-7601.html",
+   "pref": "PH-HT302",
+   "url": "http://dogstation-dz.jp/shop/index.html",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHtf8bd83e",
-   "url": "https://rabbit-hotel.com/2026/03/02/%e3%80%90%e9%96%8b%e6%a5%ad%ef%bc%92%ef%bc%95%e5%91%a8%e5%b9%b4%e3%82%92%e8%bf%8e%e3%81%88%e3%81%be%e3%81%97%e3%81%9f%e3%80%91/",
+   "pref": "PH-HT057",
+   "url": "https://arupoka.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHtf8bd83e",
-   "url": "https://rabbit-hotel.com/%e3%81%8a%e5%95%8f%e3%81%84%e5%90%88%e3%82%8f%e3%81%9b%ef%bc%8f%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9/",
+   "pref": "PHt836209c",
+   "url": "https://pethotel-sunshine.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHtf8bd83e",
-   "url": "https://rabbit-hotel.com/%e3%82%aa%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%b3%e3%82%b7%e3%83%a7%e3%83%83%e3%83%97/",
+   "pref": "PHc2d1ab7",
+   "url": "https://www.re-kurasu-family.jp/pet-hotel.html",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt56123ee",
-   "url": "https://care-pets-fujisawa.jp/guide/u-you.co.jp",
+   "pref": "PHtfe4a0ca",
+   "url": "https://fuwasala.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt56123ee",
-   "url": "https://care-pets-fujisawa.jp/qanda/u-you.co.jp",
+   "pref": "PHk3b2ee3",
+   "url": "http://pet-nils.com/index.html",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt8ae2b58",
-   "url": "https://care-pets-kamakura.jp/guide/u-you.co.jp",
+   "pref": "PHk63dbd3",
+   "url": "https://nicopaw.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt8ae2b58",
-   "url": "https://care-pets-kamakura.jp/qanda/u-you.co.jp",
+   "pref": "PHtf7a2532",
+   "url": "http://jam-dog.com/opa.html",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk239306",
-   "url": "http://petsabbey.com/riyouhouhou/",
+   "pref": "PHt38d12ed",
+   "url": "https://anier.net/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHta9c4a01",
-   "url": "http://www.yatonopet.com/index.php?%E3%83%88%E3%83%AA%E3%83%9F%E3%83%B3%E3%82%B0",
+   "pref": "PH-ST1136",
+   "url": "https://goodwanannex-ht.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt83a7eae",
-   "url": "https://l-w-d.com/five_senses/menu/",
+   "pref": "PHtbe8a7d3",
+   "url": "https://www.zippy-dog.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC116",
-   "url": "https://www.padi.co.jp/scuba-diving/about-padi/contact-us/faq3.aspx",
+   "pref": "PHk4eb243",
+   "url": "https://www.petsalon-noncha.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC116",
-   "url": "https://www.padi.co.jp/scuba-diving/about-padi/contact-us/faq4.aspx",
+   "pref": "PHcf630b4",
+   "url": "https://www.hashimapd.com/pet-hotel",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC116",
-   "url": "https://www.padi.co.jp/scuba-diving/about-padi/contact-us/faq6.aspx",
+   "pref": "PHkf9d9f9",
+   "url": "https://osakakita.dyplus-pet.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk4e3f4d",
-   "url": "https://miepita.com/category5/%e4%b8%ad%e5%8f%a4%e8%bb%8a%e8%b2%a9%e5%a3%b2-service/?sort=date_asc",
+   "pref": "PHta4d67a3",
+   "url": "https://www.alopets.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk4e3f4d",
-   "url": "https://miepita.com/category5/%e4%b8%ad%e5%8f%a4%e8%bb%8a%e8%b2%a9%e5%a3%b2-service/?sort=views",
+   "pref": "PHcfa7949",
+   "url": "https://www.spotties-spot.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHk4e3f4d",
-   "url": "https://miepita.com/category5/%e4%b8%ad%e5%8f%a4%e8%bb%8a%e8%b2%a9%e5%a3%b2-service/page/2/",
+   "pref": "PH061",
+   "url": "https://oi-anihos.com/free/hotel",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt758a636",
-   "url": "https://dogschoolsorte.com/pet_hotel/lp12/",
+   "pref": "PHk8d6533",
+   "url": "https://pethouse.co.jp/store/shop-nakamiya",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt514aef1",
-   "url": "https://meer.cafe/services/consulting?from=faq",
+   "pref": "PHk37a819",
+   "url": "https://www.cube-dog.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt514aef1",
-   "url": "https://meer.cafe/shindan?from=faq",
+   "pref": "PH-HT132",
+   "url": "https://www.petsitter-bunbuntail.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt514aef1",
-   "url": "https://meer.cafe/services/private-charter",
+   "pref": "PHce08663",
+   "url": "https://www.biankanaitsu.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt84d0ca8",
-   "url": "https://azabudai.dyplus-pet.com/flow/",
+   "pref": "PH001",
+   "url": "https://www.dogstyle-2008.com/pethotel.html",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt84d0ca8",
-   "url": "https://azabudai.dyplus-pet.com/question/",
+   "pref": "PHkda18d7",
+   "url": "https://www.biwadog.co.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHt84d0ca8",
-   "url": "https://azabudai.dyplus-pet.com/en/service/",
+   "pref": "PHt2569357",
+   "url": "https://andwan.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHtfdd577c",
-   "url": "https://services.cheriee.jp/categories/puppy-nursery/",
+   "pref": "PHC290",
+   "url": "https://juyell.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHtfdd577c",
-   "url": "https://services.cheriee.jp/hospital",
+   "pref": "PHC065",
+   "url": "https://www.onesdearone.com/shop",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHtfdd577c",
-   "url": "https://services.cheriee.jp/categories/dogrun/",
+   "pref": "PH-ST1137",
+   "url": "https://www.hocci-pal.jp/",
    "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHta17a554",
-   "url": "http://pethouse-mimi.jp/menu/429657",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHta17a554",
-   "url": "http://pethouse-mimi.jp/menu/429744",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHta17a554",
-   "url": "http://pethouse-mimi.jp/menu/429761",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt13a7dda",
-   "url": "https://chipmunk-cafe.com/menu/935669",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt13a7dda",
-   "url": "https://chipmunk-cafe.com/menu/760808",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt13a7dda",
-   "url": "https://chipmunk-cafe.com/menu/760804",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHte74ad71",
-   "url": "https://wanwan-stay.com/2022/04/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHte74ad71",
-   "url": "https://wanwan-stay.com/wp-admin/post.php?post=767&amp;action=edit",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt83d41cf",
-   "url": "https://dachs.jp/mobile/newalbum/menu/ke/index.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt83d41cf",
-   "url": "https://dachs.jp/mobile/newalbum/menu/ko/index.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt83d41cf",
-   "url": "https://dachs.jp/mobile/newalbum/menu/sa/index.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt56d51ba",
-   "url": "https://www.wanpo-co.com/pethotel_arakawa.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt56d51ba",
-   "url": "https://www.wanpo-co.com/pethotel_tiyoda.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt56d51ba",
-   "url": "https://www.wanpo-co.com/pethotel_adati.html",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHk1bf9fe",
-   "url": "https://www.welovedog-0525.jp/faq/hotel06/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHk1bf9fe",
-   "url": "https://www.welovedog-0525.jp/faq/hotel07/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHk1bf9fe",
-   "url": "https://www.welovedog-0525.jp/faq/hotel08/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHkdb83c3",
-   "url": "https://bobshu.co.jp/service/brand/toy-bob/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHkdb83c3",
-   "url": "https://bobshu.co.jp/service/trimming/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHkdb83c3",
-   "url": "https://bobshu.co.jp/service/training-school/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHk879124",
-   "url": "https://ph-wauwau.com/guide/%e7%b7%8a%e6%80%a5%e9%96%8b%e5%82%ac%ef%bc%818-26%ef%bd%9e8-31%e9%99%90%e5%ae%9a%e3%80%80%e5%ae%bf%e6%b3%8a%e3%82%ad%e3%83%a3%e3%83%b3%e3%83%9a%e3%83%bc%e3%83%b3%f0%9f%90%b6%f0%9f%92%9e/concept",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHk879124",
-   "url": "https://ph-wauwau.com/guide/%e6%8f%90%e6%90%ba%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2%e3%81%a7%e3%81%ae%e3%83%9a%e3%83%83%e3%83%88%e4%bf%9d%e9%99%ba%e9%81%a9%e7%94%a8%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/enrollment",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHk879124",
-   "url": "https://ph-wauwau.com/guide/%e6%8f%90%e6%90%ba%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2%e3%81%a7%e3%81%ae%e3%83%9a%e3%83%83%e3%83%88%e4%bf%9d%e9%99%ba%e9%81%a9%e7%94%a8%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/admission",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHk7be996",
-   "url": "https://animal-planning.com/aniblo/6376/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHk7be996",
-   "url": "http://animal-planning.com/animal-production/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHk7be996",
-   "url": "https://animal-planning.com/message/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHk367a29",
-   "url": "https://www.pethotel-promenade.com/customers/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHk367a29",
-   "url": "https://www.pethotel-promenade.com/info/14829/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHk367a29",
-   "url": "https://www.pethotel-promenade.com/info/14773/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt356fdcb",
-   "url": "https://doghotel-ru.com/author/staff/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt9d58fbf",
-   "url": "https://playbow.jp/voice/cv-doghotel/16401/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt9d58fbf",
-   "url": "https://playbow.jp/service/cv-doghotel/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt9d58fbf",
-   "url": "https://playbow.jp",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt70cf5c2",
-   "url": "https://care-pets-chigasaki.jp/guide/u-you.co.jp",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHt70cf5c2",
-   "url": "https://care-pets-chigasaki.jp/qanda/u-you.co.jp",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHc39a4cb",
-   "url": "https://www.m-inuyama-h.co.jp/mei-komakihotel/sightseeing/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHc39a4cb",
-   "url": "https://www.m-inuyama-h.co.jp/mei-komakihotel/group/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHc39a4cb",
-   "url": "https://www.m-inuyama-h.co.jp/mei-komakihotel/card/",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHcc61296",
-   "url": "https://petter.jp/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82&amp;sort=favorites",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHcc61296",
-   "url": "https://petter.jp/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C+%E5%AE%89%E5%9F%8E%E5%B8%82&amp;sort=verified",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PHcc61296",
-   "url": "https://petter.jp/hotels?address=%E6%84%9B%E7%9F%A5%E7%9C%8C",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PH-ST0434",
-   "url": "https://pdcsarlin.com/menu/456744",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PH-ST0434",
-   "url": "https://pdcsarlin.com/menu/459004",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PH-ST0434",
-   "url": "https://pdcsarlin.com/menu/608416",
-   "noscript": true,
-   "max": 0
-  },
-  {
-   "pref": "PH-ST1435",
-   "url": "https://www.dans-house.com/uncategorized/2026/08/30/%e3%80%90%e3%81%94%e4%ba%88%e7%b4%84%e5%8f%97%e4%bb%98%e4%b8%ad%e3%80%91%e7%a7%8b%e3%81%ae%e3%81%86%e3%81%95%e3%81%8e%e3%83%9b%e3%83%86%e3%83%ab%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85%e3%81%a7%e3%81%99/",
-   "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
    "pref": "PHC124",
-   "url": "https://www.shinnarashino-ah.jp/qa_cat/treatment/",
+   "url": "https://www.shinnarashino-ah.jp/2021/07/04/1485/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC124",
-   "url": "https://www.shinnarashino-ah.jp/qa/%e5%8b%95%e7%89%a9%e4%bf%9d%e9%99%ba%e3%81%ab%e5%af%be%e5%bf%9c%e3%81%97%e3%81%a6%e3%81%84%e3%81%be%e3%81%99%e3%81%8b%ef%bc%9f/",
+   "pref": "PH092",
+   "url": "https://family-ac.com/pet-hotel/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC124",
-   "url": "https://www.shinnarashino-ah.jp/qa/%e3%83%9a%e3%83%83%e3%83%88%e3%83%9b%e3%83%86%e3%83%ab%e3%81%af%e3%81%82%e3%82%8a%e3%81%be%e3%81%99%e3%81%8b%ef%bc%9f/",
+   "pref": "PH-HT240",
+   "url": "https://www.blackone.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC190",
-   "url": "https://www.minamibosocity-iju.jp/guide/childcare/raise/",
+   "pref": "PHnk012",
+   "url": "https://www.angeltail.net/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC190",
-   "url": "https://www.minamibosocity-iju.jp/guide/house/aboutvacant/",
+   "pref": "PHc5b01c0",
+   "url": "http://www.petshop-maruko.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC190",
-   "url": "https://www.minamibosocity-iju.jp/guide/house/guidevacant/",
+   "pref": "PHkb42f51",
+   "url": "https://www.candycoco.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC179",
-   "url": "https://www.nrtk.jp/stay/enjoying-narita/syukuhaku.html",
+   "pref": "PHC215",
+   "url": "https://trimmingmontblanc.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC179",
-   "url": "https://www.nrtk.jp/plan/questions/15.html",
+   "pref": "PHtf1b676b",
+   "url": "https://www.pethoteldelta.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHC179",
-   "url": "https://www.nrtk.jp/plan/brochure.html",
+   "pref": "PHka8f34a",
+   "url": "https://dogsalon-denny-oosaka.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHkab0039",
-   "url": "https://doghotel-shirahama.jp/photo-dog-2026-10/",
+   "pref": "PHk949fc4",
+   "url": "https://www.ani-terrace.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHkab0039",
-   "url": "https://doghotel-shirahama.jp/photo-stay-autumn/",
+   "pref": "PHC064",
+   "url": "https://lamiuelle.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHkab0039",
-   "url": "https://doghotel-shirahama.jp/contact/",
+   "pref": "PHnk077",
+   "url": "https://www.mint-pet.jp/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHkb8c968",
-   "url": "https://www.aws-s.com/guide/schedule?t=7",
+   "pref": "PH156",
+   "url": "https://necocyaru.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHkb8c968",
-   "url": "https://www.aws-s.com/guide/schedule?t=14",
+   "pref": "PH014",
+   "url": "https://www.minasen-ah.net/hotel",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   },
   {
-   "pref": "PHkb8c968",
-   "url": "https://www.aws-s.com/guide/schedule?t=13",
+   "pref": "PHnk137",
+   "url": "https://hidamarinekosabou.jimdofree.com/",
    "noscript": true,
-   "max": 0
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHnk030",
+   "url": "https://www.caline.jp/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHC170",
+   "url": "https://sunks.jp/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHtac7e28e",
+   "url": "https://dogsalonaroma.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHk72ba1f",
+   "url": "https://www.inushitsuji.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHc2087b8",
+   "url": "https://dogpark-cafeore.net/pet-hotel/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PH-ST1407",
+   "url": "https://dogsalonfamille.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PH-HT091",
+   "url": "https://www.fuwalomu.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PH081",
+   "url": "https://www.umedaeast-ah.com/hotel/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PH-HT118",
+   "url": "https://dogsalonkyunkyun.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PH-ST0479",
+   "url": "https://www.fukaya-dogschool.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHk26cf3d",
+   "url": "https://www.dog-salon-nagomi.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHccad6b5",
+   "url": "https://dogtraining-agpon.com/dog-hotel/saku/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHtba8087f",
+   "url": "https://groomingshopwonwon.jimdofree.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHtfdfe9d4",
+   "url": "https://www.dog-picasso.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHt01cb779",
+   "url": "https://www.wonderfulhouse2024.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHk88a04f",
+   "url": "https://hounds-paradise.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHC292",
+   "url": "https://nbp-co.jp/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHnk070",
+   "url": "https://www.trimming-salon-pono.com/salon",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHkfdb3aa",
+   "url": "https://www.mag-20415.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHC216",
+   "url": "https://snoop-petsalon.com/access/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PH-HT135",
+   "url": "https://potitama.info/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHt1f357ce",
+   "url": "https://www.petsalon-toutou.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHt522556c",
+   "url": "https://www.petsalon-leaf.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHkfa698e",
+   "url": "https://www.dogsalon-qoo.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHnk110",
+   "url": "https://chamken.jp/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHcd0bfe2",
+   "url": "https://marumaruhouse.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHcff8e4a",
+   "url": "https://panjam.crayonsite.net/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
+  },
+  {
+   "pref": "PHkf95005",
+   "url": "https://dogsalon-mer.com/",
+   "noscript": true,
+   "max": 4,
+   "follow": "(?i)(hotel|ホテル|faq|qa|q-a|question|guide|access|about|shop|store|price|fee|料金|ご利用|利用案内|よくある|info|menu|system|stay|宿泊|お預)"
   }
  ]
 }
