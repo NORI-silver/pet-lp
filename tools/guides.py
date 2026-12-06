@@ -839,6 +839,9 @@ GUIDES.extend(TOPIC_GUIDES27)
 # 第28弾：猫の熱・猫が水をたくさん飲む・猫が食べてはいけないもの・猫のけいれん・猫がひもを飲みこんだら（tools/guides_topics28.py、2026-12-06）。
 from guides_topics28 import TOPIC_GUIDES28
 GUIDES.extend(TOPIC_GUIDES28)
+# 第29弾：犬の皮膚糸状菌症・犬の膀胱炎・犬の高血圧・犬の難聴・犬の脱水（tools/guides_topics29.py、2026-12-06）。
+from guides_topics29 import TOPIC_GUIDES29
+GUIDES.extend(TOPIC_GUIDES29)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
