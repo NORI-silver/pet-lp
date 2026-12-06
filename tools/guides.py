@@ -842,6 +842,9 @@ GUIDES.extend(TOPIC_GUIDES28)
 # 第29弾：犬の皮膚糸状菌症・犬の膀胱炎・犬の高血圧・犬の難聴・犬の脱水（tools/guides_topics29.py、2026-12-06）。
 from guides_topics29 import TOPIC_GUIDES29
 GUIDES.extend(TOPIC_GUIDES29)
+# 第30弾：犬の逆くしゃみ・犬の回虫・猫のおなかの虫・猫とトキソプラズマ・犬の食糞（tools/guides_topics30.py、2026-12-06）。
+from guides_topics30 import TOPIC_GUIDES30
+GUIDES.extend(TOPIC_GUIDES30)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
