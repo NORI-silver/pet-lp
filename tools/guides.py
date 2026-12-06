@@ -845,6 +845,9 @@ GUIDES.extend(TOPIC_GUIDES29)
 # 第30弾：犬の逆くしゃみ・犬の回虫・猫のおなかの虫・猫とトキソプラズマ・犬の食糞（tools/guides_topics30.py、2026-12-06）。
 from guides_topics30 import TOPIC_GUIDES30
 GUIDES.extend(TOPIC_GUIDES30)
+# 第31弾：犬・猫が草を食べる・犬・猫の呼吸数・犬のシャンプーの頻度（tools/guides_topics31.py、2026-12-06）。
+from guides_topics31 import TOPIC_GUIDES31
+GUIDES.extend(TOPIC_GUIDES31)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
