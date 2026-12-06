@@ -1,157 +1,61 @@
 {
- "_note": "w-dogrun 12/6 #33",
- "search": [
-  {
-   "pref": "N33:青森県",
-   "q": "青森県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:岩手県",
-   "q": "岩手県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:秋田県",
-   "q": "秋田県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:山形県",
-   "q": "山形県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:富山県",
-   "q": "富山県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:石川県",
-   "q": "石川県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:福井県",
-   "q": "福井県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:岐阜県",
-   "q": "岐阜県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:滋賀県",
-   "q": "滋賀県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:奈良県",
-   "q": "奈良県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:和歌山県",
-   "q": "和歌山県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:鳥取県",
-   "q": "鳥取県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:島根県",
-   "q": "島根県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:山口県",
-   "q": "山口県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:徳島県",
-   "q": "徳島県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:香川県",
-   "q": "香川県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:高知県",
-   "q": "高知県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:佐賀県",
-   "q": "佐賀県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:長崎県",
-   "q": "長崎県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:大分県",
-   "q": "大分県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:宮崎県",
-   "q": "宮崎県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  },
-  {
-   "pref": "N33:鹿児島県",
-   "q": "鹿児島県 ドッグラン 公式 料金 1頭 円 営業時間 定休日 ワクチン 証明書"
-  }
- ],
+ "_note": "w-dogrun 12/6 #34",
+ "search": [],
  "fetch": [
   {
-   "pref": "N33:x",
-   "url": "https://whatawon.co.jp/",
+   "pref": "N34:x",
+   "url": "https://coco-dogpark.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|about|company|shop|info|map)",
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|oneday)",
    "max": 5
   },
   {
-   "pref": "N33:x",
-   "url": "https://dog-run.jp/",
+   "pref": "N34:x",
+   "url": "https://www.kashikiri-dogrun-lei.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|about|company|shop|info|map)",
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|oneday)",
    "max": 5
   },
   {
-   "pref": "N33:x",
-   "url": "https://www.ani-terrace.com/access/",
+   "pref": "N34:x",
+   "url": "https://mcp-dogrun.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|about|company|shop|info|map)",
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|oneday)",
    "max": 5
   },
   {
-   "pref": "N33:x",
-   "url": "https://www.yuenabc.com/",
+   "pref": "N34:x",
+   "url": "https://www.biwadog.co.jp/dogrun/oneday",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|about|company|shop|info|map)",
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|oneday)",
    "max": 5
   },
   {
-   "pref": "N33:x",
-   "url": "https://www.dag-cafe.jp/dogrun",
+   "pref": "N34:x",
+   "url": "https://minori-farm.jp/service02/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|about|company|shop|info|map)",
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|oneday)",
    "max": 5
   },
   {
-   "pref": "N33:x",
-   "url": "https://www.joyful-ak.com/petworld/dogrun",
+   "pref": "N34:x",
+   "url": "https://with-wan.net/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|about|company|shop|info|map)",
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|oneday)",
    "max": 5
   },
   {
-   "pref": "N33:x",
-   "url": "https://megdog.jp/",
+   "pref": "N34:x",
+   "url": "https://www.haac.or.jp/amitie_dogrun.aspx",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|about|company|shop|info|map)",
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|oneday)",
    "max": 5
   },
   {
-   "pref": "N33:x",
-   "url": "https://www.welina-dogpark.com/",
+   "pref": "N34:x",
+   "url": "https://dg-glamping.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|about|company|shop|info|map)",
-   "max": 5
-  },
-  {
-   "pref": "N33:x",
-   "url": "https://cafekuruminoki.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|about|company|shop|info|map)",
+   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|oneday)",
    "max": 5
   }
  ]
