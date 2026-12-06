@@ -36,7 +36,7 @@ CONDS = [
  dict(slug="exotic", short="エキゾチックアニマル", h1="エキゾチックアニマルの専門の動物病院（うさぎ・鳥・爬虫類など）", src="exotic",
       title="エキゾチックアニマル専門の動物病院｜うさぎ・鳥・ハムスター・爬虫類を診てくれる病院を全国から探せる一覧｜ペットタクシー予約窓口",
       desc="うさぎ・鳥・ハムスター・フェレット・爬虫類などのエキゾチックアニマルを専門に診ている動物病院を、全国から探せます。診てもらえる動物・所在地・診療時間と公式サイトへのリンクをまとめた無料の一覧です。",
-      lede="犬や猫の病院では診てもらえないことがある、うさぎ・鳥・ハムスター・フェレット・爬虫類。公式サイトにエキゾチックアニマルを専門に、あるいは中心に診ていると書いている病院だけをまとめました。診てもらえる動物の種類は病院ごとに違うので、行く前に確かめてください。",
+      lede="犬や猫の病院では診てもらえないことがある、うさぎ・鳥・ハムスター・フェレット・爬虫類。公式サイトにエキゾチックアニマルを専門に、あるいは中心に診ていると書いている病院と、獣医師会の一覧や公式サイトにうさぎ・鳥・フェレット・爬虫類なども診ると書いてある病院をまとめました。診てもらえる動物の種類は病院ごとに違うので、行く前に確かめてください。",
       tips=[("連れて行く前に確かめること", "診てもらえる動物の種類（うさぎだけ、鳥と小動物だけ、など）と、予約が必要かどうか。多くの病院が予約制です。"),
             ("移動のとき", "小さな動物は温度の変化に弱いので、キャリーをタオルで包み、夏は保冷剤、冬はカイロを布ごしに。鳥はかごごと布でおおうと落ち着きます。"),
             ("遠くの病院に行くとき", "専門の病院は数が少なく、遠くまで行くことがあります。電車やバスに乗せられるかは、動物の種類と交通機関の決まりで変わるので、前もって確かめてください。")]),
@@ -81,6 +81,40 @@ def item_html(e, cond, h):
             f'<small>{e(h["city"])}・{e(h["hours"])}</small>{spec}{extra}'
             + __import__("gmap_reviews").box(e, h.get("id"))
             + (_taxi(h) if cond["src"] != "visit" else '') + _fac(e, cond, h) + '</div>')
+
+# 2026-12-06 エキゾチックの一覧に、獣医師会の一覧・公式サイトで「うさぎ・鳥・フェレット・爬虫類なども診る」と書いてある病院も出す
+EXO_RE = re.compile(r"うさぎ|ウサギ|小鳥|鳥|トリ|フェレット|爬虫類|両生類|ハムスター|モルモット|デグー|チンチラ|ハリネズミ|カメ")
+EXO_PER_PREF = 5
+def _nf(s):
+    import unicodedata
+    return unicodedata.normalize("NFKC", s or "")
+_KANA = (("イヌ", "犬"), ("ネコ", "猫"), ("トリ", "鳥"), ("ウサギ", "うさぎ"))
+
+def exotic_vets(rows=None):
+    """都道府県 → うさぎ・鳥なども診ると書いてある、公式サイトのある、ふつうの動物病院（tools/vet_clinics.json の animals）。専門の病院と同じ名前は除く。"""
+    import gen_vetclinics
+    spec = {re.sub(r"\s", "", h["name"]) for v in (rows or {}).values() for h in v}
+    out = {}
+    for pf, cs in gen_vetclinics.by_pref().items():
+        xs = [c for c in cs if c.get("url") and EXO_RE.search(_nf(c.get("animals"))) and re.sub(r"\s", "", c["name"]) not in spec]
+        xs.sort(key=lambda c: (-len(set(EXO_RE.findall(_nf(c["animals"])))), not c.get("hours"), c["city"], c["name"]))
+        if xs: out[pf] = xs[:EXO_PER_PREF]
+    return out
+
+def exotic_vet_count():
+    import gen_vetclinics
+    return sum(1 for cs in gen_vetclinics.by_pref().values() for c in cs if EXO_RE.search(_nf(c.get("animals"))))
+
+def vet_item(e, c):
+    """ふつうの動物病院のカード（エキゾチックの一覧用）。電話番号は出さない。"""
+    an = _nf(c["animals"])
+    for a, b in _KANA: an = an.replace(a, b)
+    nm = f'<a href="{e(c["url"])}" target="_blank" rel="noopener"><b>{e(c["name"])}</b></a>'  # 公式サイトのある病院だけ（共通のカードの形にするため）
+    x = f'<small>{e(c["city"])}' + (f'・{e(c["hours"])}' if c.get("hours") else '') + '</small>'
+    x += f'<small>診てもらえる動物：{e(an)}</small>'
+    if c.get("closed"): x += f'<small>休診日：{e(c["closed"])}</small>'
+    if c.get("addr"): x += f'<small>所在地：{e(c["addr"])}</small>'
+    return (f'<div class="emg-item emg-co">{nm}{x}' + __import__("gmap_reviews").box(e, c.get("id")) + _taxi(c) + '</div>')
 
 def _fac(e, cond, h):
     # 施設ページ（試しの30院、tools/gen_facpages.py）がある病院は、カードからつなぐ
@@ -190,7 +224,8 @@ def _exotic_answer(e, rows):
     ct = sum(1 for h in fx if "CT" in fv(h, "設備"))
     rep = sum(1 for h in fx if re.search("爬虫類|トカゲ|ヘビ|カメ", fv(h, "診る動物")))
     prefs = len([p for p, v in rows.items() if v])
-    kv = [("うさぎ・鳥・爬虫類を診てくれる病院は？", f"全国{len(hs)}院を{prefs}都道府県に分けて載せています。どの動物を診るかは病院ごとに違うので、カードの「診る動物」で、うちの子の種類が入っているかを確かめてください。"),
+    nv = exotic_vet_count(); pv = len(exotic_vets())
+    kv = [("うさぎ・鳥・爬虫類を診てくれる病院は？", f"エキゾチックアニマルを専門・中心に診る病院が全国{len(hs)}院あります。ほかに、獣医師会の一覧や公式サイトに、うさぎ・鳥なども診ると書いてある病院が{pv}都道府県で{nv}院あり、県ごとに載せています。どの動物を診るかは病院ごとに違うので、カードの「診てもらえる動物」で、うちの子の種類が入っているかを確かめてください。"),
           ("予約はいる？", f"載せている{len(fx)}院のうち{rsv}院が予約制か予約優先です。小さな動物は待ち時間も負担になるので、先に予約してから行くのがおすすめです。"),
           ("犬・猫と一緒の病院？", f"犬・猫は診ないと書いている病院が{nodc}院、犬・猫も診る病院が{dc}院です。犬や猫の声やにおいが苦手な子は、犬・猫を診ない病院を選ぶと落ち着きやすいです。")]
     tiles = [(f"{len(hs)}院", "載せているエキゾチック専門の動物病院"), (f"{rep}院", "爬虫類（カメ・トカゲ・ヘビなど）も診ると書いている病院"),
@@ -198,6 +233,34 @@ def _exotic_answer(e, rows):
     tx = [h for h in fx if sum(1 for k in ("診る動物", "予約のしかた", "休診日", "設備", "支払い方法", "駐車場") if fv(h, k)) >= 3]
     return _spec_box(e, "エキゾチック専門の動物病院のポイント", kv, tiles, "診る動物・予約・設備をくらべる",
                      [("診る動物", "診る動物"), ("予約", "予約のしかた"), ("休診日", "休診日"), ("設備", "設備"), ("お支払い", "支払い方法")], tx)
+
+# 2026-12-06 エキゾチックの一覧の後ろに、専門の病院の「はじめての方へ」のページに書いてあることだけで2つの節（出どころは病院の名前と日付）
+EXO_SRC = {"kasai": ("葛西エキゾチック動物病院", "https://kasai-exotic-ah.com/first/"),
+           "yokohama": ("横浜エキゾチック動物病院", "https://yokohama-exotic-ah.com/first/"),
+           "ben": ("BEN犬猫エキゾの病院", "https://www.ben-ah.com/first/"),
+           "usagi": ("うさぎの病院（水前寺公園ペットクリニック内）", "https://www.usagihospital.com/first")}
+EXO_CHECKED = "2026年12月6日"
+
+def _exotic_guide(e):
+    import visual as _V
+    def src(*ks): return "（" + "・".join(EXO_SRC[k][0] for k in ks) + "の公式サイトより）"
+    chk = _V.checks("エキゾチックアニマルを病院に連れて行く前に", [
+        ("doc", "予約が要るか", "横浜エキゾチック動物病院は予約診療制、葛西エキゾチック動物病院とBEN犬猫エキゾの病院は予約優先で、予約なしでも診てもらえますが待つことがあります。" + src("yokohama", "kasai", "ben")),
+        ("heart", "いつものフードを持っていく", "そのまま入院になることもあるので、ペレットや牧草など、いま食べているフードを持っていくよう書いている病院があります。" + src("usagi")),
+        ("camera", "便・尿や様子の動画", "シーツやティッシュに残った便や尿、いつもと違う様子のメモや動画が、診察の手がかりになると書いています。" + src("ben", "usagi")),
+        ("cross", "飲んでいる薬・ほかの病院の結果", "飲んでいる薬や、ほかの病院での検査の結果・薬の記録を持っていくと、診察がスムーズになります。" + src("kasai", "yokohama", "ben")),
+        ("chat", "家族以外が連れて行くとき", "飼い主や家族ではない人が連れて行くときは、前もって飼い主から病院に連絡するよう求めている病院があります。" + src("kasai")),
+    ])
+    rows = [("うさぎ・小動物", "ふたの閉まるキャリーに入れ、待合室では出さない。怖がりな子は上が開くキャリーだと出し入れが楽", "温度の変化に弱いので、湯たんぽや保冷剤でキャリーの中の温度に気をつける", src("yokohama", "kasai")),
+            ("小鳥・小さな動物", "キャリー・かご・洗濯ネットなどに入れ、逃げられないようにして待つ", "夏は暑さ、冬は寒さに気をつける", src("ben")),
+            ("爬虫類", "プラケースなどに入れる", "寒さに弱いので、冬はケースの外側にカイロを貼る。夏は暑くなりすぎないように", src("yokohama")),
+            ("両生類", "気温の差が出にくいケースに入れる", "暑さにも寒さにも弱い", src("yokohama")),
+            ("2匹以上", "1匹ずつ別のケースに入れる（同じケースだと興奮やけが、取り違えのもとになる）", "—", src("kasai"))]
+    tb = ('<div class="tbl"><table><thead><tr><th>動物</th><th>入れもの・待合室で</th><th>移動中の温度</th><th>出どころ</th></tr></thead><tbody>'
+          + "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td><td>{e(d.strip('（）'))}</td></tr>" for a, b, c, d in rows) + "</tbody></table></div>")
+    links = "・".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in EXO_SRC.values())
+    return (chk + '<div class="sh"><h2>動物ごとの連れて行き方</h2><p>専門の病院の「はじめての方へ」のページに書いてあることをまとめました。</p></div>' + tb
+            + f'<p class="emg-tips-note">{EXO_CHECKED}時点の各病院の公式サイト（{links}）をもとにしています。病院ごとに決まりが違うので、行く病院の案内にしたがってください。</p>')
 
 def _large_answer(e, rows):
     """[C] 2026-11-14 大型犬の設備の一覧の上に答えの箱とくらべる表。"""
@@ -234,12 +297,24 @@ def render_cond(cond, ctx):
     url = f'{SITE}/hospital/{cond["slug"]}/'
     rows = _rows(cond, ctx["EMG"])
     total = len({h["id"] for v in rows.values() for h in v})
+    import hosp_find
+    near = hosp_find.near_prefs()
+    exv = exotic_vets(rows) if cond["slug"] == "exotic" else {}
     body = ''
     for lab, prefs in ctx["emg_regions"]:
         body += f'<h3 class="emg-region">{e(lab)}</h3>\n'
         for pf in prefs:
             hs = rows.get(pf, [])
-            inner = ''.join(item_html(e, cond, h) for h in hs) or f'<p class="emg-none">{e(pf)}の{e(cond["short"])}の動物病院は、まだ載せていません。見つけしだい足します。</p>'
+            inner = ''.join(item_html(e, cond, h) for h in hs)
+            if cond["slug"] == "exotic" and exv.get(pf):
+                inner += f'<p class="emg-sub">獣医師会の一覧や公式サイトに、うさぎ・鳥なども診ると書いてある病院</p>' + ''.join(vet_item(e, c) for c in exv[pf])
+            if not inner:
+                # 2026-12-06 「まだ載せていません」の穴をなくす：近くの県（県庁所在地が近い3県）の病院を出す。なければ県ごと出さない
+                nb = [q for q in near.get(pf, []) if rows.get(q) or exv.get(q)]
+                if not nb: continue
+                cards = [item_html(e, cond, h) for q in nb for h in rows.get(q, [])][:3]
+                cards += [vet_item(e, c) for q in nb for c in exv.get(q, [])][:max(0, 3 - len(cards))]
+                inner = f'<p class="emg-sub">近くの{e("・".join(nb))}の病院</p>' + ''.join(cards)
             body += f'<section class="emg-pref" data-pref="{e(pf)}"><h4>{e(pf)}</h4>{inner}</section>\n'
     tips = ''.join(f'<dt>{e(t)}</dt><dd>{d}</dd>' for t, d in cond["tips"])
     others = ''.join(f'<li><a href="/hospital/{c["slug"]}/">{e(c["short"])}の動物病院</a></li>' for c in CONDS if c["slug"] != cond["slug"])
@@ -261,7 +336,7 @@ def render_cond(cond, ctx):
     {finder(ctx, cond["slug"])}
     <div class="hf-static">{body}</div>
     <p class="lede" style="margin-top:22px">{e(cond["lede"])}</p>
-    {_night_answer(e, rows) if cond["slug"] == "night" else _visit_answer(e, rows) if cond["slug"] == "visit" else _cat_answer(e, rows) if cond["slug"] == "cat" else _exotic_answer(e, rows) if cond["slug"] == "exotic" else _large_answer(e, rows) if cond["slug"] == "large" else ""}
+    {_night_answer(e, rows) if cond["slug"] == "night" else _visit_answer(e, rows) if cond["slug"] == "visit" else _cat_answer(e, rows) if cond["slug"] == "cat" else _exotic_answer(e, rows) + _exotic_guide(e) if cond["slug"] == "exotic" else _large_answer(e, rows) if cond["slug"] == "large" else ""}
     <div class="emg">
       <p class="emg-free">この一覧は無料の情報です。病院からお金をもらっていません。順番は都道府県ごとで、おすすめ順や点数順ではありません。料金や受け入れは、それぞれの病院に直接おたずねください。</p>
       <div class="emg-tips"><h4>{e(cond["short"])}の病院にかかるときに</h4><dl>{tips}</dl>
