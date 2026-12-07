@@ -866,6 +866,9 @@ GUIDES.extend(TOPIC_GUIDES36)
 # 第37弾：犬・猫の1日のカロリー・生涯費用・殺処分の数・犬の登録頭数と猫の数（tools/guides_topics37.py、2026-12-07）。
 from guides_topics37 import TOPIC_GUIDES37
 GUIDES.extend(TOPIC_GUIDES37)
+# 第38弾：猫の脂肪肝・猫の貧血・犬の雷と花火・猫の攻撃・犬の攻撃行動（2026-12-07）
+from guides_topics38 import TOPIC_GUIDES38
+GUIDES.extend(TOPIC_GUIDES38)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
