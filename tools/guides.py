@@ -854,6 +854,9 @@ GUIDES.extend(TOPIC_GUIDES32)
 # 第33弾：犬の寿命・猫の寿命・犬の肝臓の病気・犬のワクチンの副反応・犬の耳血腫（tools/guides_topics33.py、2026-12-06）。
 from guides_topics33 import TOPIC_GUIDES33
 GUIDES.extend(TOPIC_GUIDES33)
+# 第34弾：犬の認知症・猫の認知症・犬の関節炎・猫の関節炎・犬の貧血（tools/guides_topics34.py、2026-12-06）。
+from guides_topics34 import TOPIC_GUIDES34
+GUIDES.extend(TOPIC_GUIDES34)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
