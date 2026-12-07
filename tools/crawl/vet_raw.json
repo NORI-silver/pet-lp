@@ -1,759 +1,758 @@
 {
-"_note": "w-hospital batch69 政令市の区：公式サイトさがしと病院の公式サイト",
-"search": [
+"_note": "w-hospital batch70 政令市の区：見つけた公式サイト",
+"search": [],
+"fetch": [
 {
 "pref": "広島県",
-"q": "あべ動物病院 福山市",
+"url": "https://avet.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34142"
 },
 {
 "pref": "神奈川県",
-"q": "桑原動物病院 川崎市多摩区",
+"url": "https://kuwabara-ah.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14508"
 },
 {
 "pref": "広島県",
-"q": "ゆう動物病院 福山市",
+"url": "https://yuu-animal.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34159"
 },
 {
 "pref": "福岡県",
-"q": "みどりが丘動物病院 福岡市東区",
+"url": "https://midorigaoka.vet/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40009"
 },
 {
 "pref": "福岡県",
-"q": "福岡夜間救急動物病院 福岡市博多区",
+"url": "https://pet99.net/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40003"
 },
 {
 "pref": "神奈川県",
-"q": "坂戸動物病院 川崎市高津区",
+"url": "https://www.sakadoanimalh.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14485"
 },
 {
 "pref": "埼玉県",
-"q": "よこやまペットクリニック さいたま市浦和区",
+"url": "https://yokoyama-pc.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11063"
 },
 {
 "pref": "広島県",
-"q": "つむぎ動物病院 福山市",
+"url": "https://tsumugi-ah-clossgarden.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34154"
 },
 {
 "pref": "兵庫県",
-"q": "あいわ動物病院 神戸市東灘区",
+"url": "https://www.teamhope.jp/approval/detail/8437",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G28003"
 },
 {
 "pref": "兵庫県",
-"q": "おおじ動物病院 神戸市東灘区",
+"url": "https://www.ooji-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G28005"
 },
 {
 "pref": "兵庫県",
-"q": "きしもと動物病院 神戸市東灘区",
-"id": "G28006"
-},
-{
-"pref": "兵庫県",
-"q": "なかむら動物病院 神戸市東灘区",
+"url": "http://www.nakamura-vet.com/category05/index.html",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G28008"
 },
 {
 "pref": "兵庫県",
-"q": "井本動物病院 神戸市北区",
+"url": "https://www.kitasuma-ah.com/staff/archives/4763/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G28037"
 },
 {
 "pref": "兵庫県",
-"q": "オンタリオペットクリニック 神戸市北区",
+"url": "https://ontario-pet.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G28039"
 },
 {
 "pref": "埼玉県",
-"q": "さかい犬猫病院 さいたま市南区",
+"url": "http://sakai-inuneko.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11067"
 },
 {
-"pref": "埼玉県",
-"q": "ねこの病院フェリス さいたま市南区",
-"id": "G50988"
-},
-{
 "pref": "広島県",
-"q": "下江動物病院 福山市",
+"url": "https://www.shimoe-sah.com/%E9%A0%86%E7%95%AA%E4%BA%88%E7%B4%84%E3%81%AF%E3%81%93%E3%81%A1%E3%82%89/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34140"
 },
 {
 "pref": "広島県",
-"q": "あそう動物病院 福山市",
-"id": "G34141"
-},
-{
-"pref": "広島県",
-"q": "池田獣医科医院 福山市",
+"url": "https://m.yelp.com/biz/%E6%B1%A0%E7%94%B0%E7%8D%A3%E5%8C%BB%E7%A7%91%E5%8C%BB%E9%99%A2-%E7%A6%8F%E5%B1%B1%E5%B8%82",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34143"
 },
 {
 "pref": "広島県",
-"q": "りっか動物病院 福山市",
+"url": "https://www.rikka-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34144"
 },
 {
 "pref": "広島県",
-"q": "おだ動物病院 福山市",
+"url": "https://oda-animalsupport.com/wp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34145"
 },
 {
 "pref": "広島県",
-"q": "あい動物病院 福山市",
-"id": "G34146"
-},
-{
-"pref": "広島県",
-"q": "かんなべ動物病院 福山市",
+"url": "https://www.kannabe-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34147"
 },
 {
 "pref": "広島県",
-"q": "ハーツアニマルクリニック 福山市",
+"url": "https://hearts-ac.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34148"
 },
 {
 "pref": "広島県",
-"q": "坂本獣医科病院 福山市",
+"url": "https://www.sakamoto-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34149"
 },
 {
 "pref": "広島県",
-"q": "高橋動物病院 福山市",
+"url": "https://www.vet-takahashi.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34150"
 },
 {
 "pref": "広島県",
-"q": "竹中動物病院 福山市",
-"id": "G34151"
-},
-{
-"pref": "広島県",
-"q": "タバサ動物病院 福山市",
+"url": "http://tabitha-ah.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34152"
 },
 {
 "pref": "広島県",
-"q": "橋本動物病院 福山市",
-"id": "G34153"
-},
-{
-"pref": "広島県",
-"q": "FNP動物病院 福山市",
+"url": "https://www.fnp-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34155"
 },
 {
 "pref": "広島県",
-"q": "原田犬猫病院 福山市",
-"id": "G34156"
-},
-{
-"pref": "広島県",
-"q": "あかね動物病院 福山市",
+"url": "https://akaneahp.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34157"
 },
 {
 "pref": "広島県",
-"q": "ふじい動物病院 福山市",
+"url": "https://www.fujii-animalclinic.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34158"
 },
 {
 "pref": "広島県",
-"q": "山口動物病院 福山市",
-"id": "G34160"
-},
-{
-"pref": "広島県",
-"q": "備後ペットクリニック 福山市",
-"id": "G34161"
-},
-{
-"pref": "広島県",
-"q": "ふくやま動物病院 福山市",
+"url": "https://www.fukuyama-animalclinic.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34162"
 },
 {
 "pref": "広島県",
-"q": "吉田動物クリニック 福山市",
-"id": "G34163"
-},
-{
-"pref": "広島県",
-"q": "だっこ動物クリニック 福山市",
+"url": "https://dakko-ac.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34164"
 },
 {
 "pref": "広島県",
-"q": "西谷獣医科病院 福山市",
+"url": "http://animatechpro.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G34165"
 },
 {
 "pref": "福岡県",
-"q": "青葉動物病院 福岡市東区",
+"url": "https://fukaoba.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40002"
 },
 {
 "pref": "福岡県",
-"q": "海の中道動物病院 福岡市東区",
+"url": "https://fukuoka-shiju.jp/memberslist/member_higashi_08/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40004"
 },
 {
 "pref": "福岡県",
-"q": "加藤獣医科医院 福岡市東区",
+"url": "https://fukuoka-shiju.jp/memberslist/member_higashi_01/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40005"
 },
 {
 "pref": "福岡県",
-"q": "かわかみ動物病院 福岡市東区",
+"url": "https://kawakami-ah.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40006"
 },
 {
 "pref": "福岡県",
-"q": "冨永ペットクリニック 福岡市東区",
+"url": "https://e-fukujyu.com/animalhosp/%E5%86%A8%E6%B0%B8%E3%83%9A%E3%83%83%E3%83%88%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40008"
 },
 {
 "pref": "福岡県",
-"q": "治どうぶつ病院 福岡市東区",
+"url": "https://e-fukujyu.com/animalhosp/%E6%B2%BB%E3%81%A9%E3%81%86%E3%81%B6%E3%81%A4%E7%97%85%E9%99%A2/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40011"
 },
 {
 "pref": "福岡県",
-"q": "のぞえ動物病院 福岡市東区",
+"url": "https://nozoe-animal.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40012"
 },
 {
 "pref": "福岡県",
-"q": "エフ・筑紫通りペットクリニック 福岡市博多区",
+"url": "https://www.fpet-clinic.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40013"
 },
 {
 "pref": "福岡県",
-"q": "バーツ動物病院 福岡市博多区",
+"url": "https://www.verts.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40016"
 },
 {
 "pref": "福岡県",
-"q": "安永動物病院 福岡市博多区",
+"url": "https://e-fukujyu.com/animalhosp/%E5%AE%89%E6%B0%B8%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40018"
 },
 {
 "pref": "福岡県",
-"q": "博多住吉動物病院 福岡市博多区",
+"url": "https://www.hsah.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40020"
 },
 {
 "pref": "福岡県",
-"q": "稲員犬猫香椎病院 福岡市東区",
+"url": "https://www.inakazu-vet.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40030"
 },
 {
 "pref": "福岡県",
-"q": "ととろ動物病院 福岡市東区",
+"url": "https://totoro-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40031"
 },
 {
 "pref": "福岡県",
-"q": "わじろ動物病院 福岡市東区",
+"url": "https://e-fukujyu.com/animalhosp/%E3%82%8F%E3%81%98%E3%82%8D%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40062"
 },
 {
 "pref": "福岡県",
-"q": "めとき動物病院 福岡市博多区",
+"url": "https://metoki-cl.info/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40101"
 },
 {
 "pref": "福岡県",
-"q": "福岡東動物病院 福岡市東区",
+"url": "https://fukuokahigashi-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40135"
 },
 {
 "pref": "福岡県",
-"q": "とみながペットクリニック 福岡市東区",
+"url": "https://vet-tommy.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40136"
 },
 {
 "pref": "福岡県",
-"q": "博多の森どうぶつ病院 福岡市博多区",
+"url": "https://www.doubutsumura.net/ah_hakatanomori.html",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G40137"
 },
 {
-"pref": "兵庫県",
-"q": "パコ動物病院 神戸市東灘区",
-"id": "G28009"
-},
-{
 "pref": "神奈川県",
-"q": "鹿島田ペットクリニック 川崎市幸区",
+"url": "https://pochica.jp/spots/16182",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14453"
 },
 {
 "pref": "神奈川県",
-"q": "河原田犬猫医院 川崎市幸区",
-"id": "G14454"
-},
-{
-"pref": "神奈川県",
-"q": "あいあいペットクリニック 川崎市幸区",
-"id": "G14456"
-},
-{
-"pref": "神奈川県",
-"q": "中山動物病院 川崎市幸区",
+"url": "https://goodbreeder.jp/biz_14-9e7e2785/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14457"
 },
 {
 "pref": "神奈川県",
-"q": "みしま動物病院 川崎市幸区",
-"id": "G14458"
-},
-{
-"pref": "神奈川県",
-"q": "矢口獣医科医院 川崎市幸区",
+"url": "https://peraichi.com/landing_pages/view/yaguchi/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14459"
 },
 {
 "pref": "神奈川県",
-"q": "ワンネス動物病院 川崎市幸区",
+"url": "http://www.oneness-1.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14462"
 },
 {
 "pref": "神奈川県",
-"q": "獣医科市岡医院 川崎市高津区",
-"id": "G14480"
-},
-{
-"pref": "神奈川県",
-"q": "くどう動物病院 川崎市高津区",
-"id": "G14481"
-},
-{
-"pref": "神奈川県",
-"q": "つだやま動物病院 川崎市高津区",
+"url": "https://goodbreeder.jp/biz_14-b549d1d3/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14484"
 },
 {
 "pref": "神奈川県",
-"q": "ワタナベ獣医科医院 川崎市高津区",
+"url": "https://goodbreeder.jp/biz_14-f92d9af7/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14487"
 },
 {
 "pref": "神奈川県",
-"q": "溝の口犬猫病院 川崎市高津区",
+"url": "https://www.mizonokuchi-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14488"
 },
 {
 "pref": "神奈川県",
-"q": "岩間動物病院 川崎市宮前区",
+"url": "https://pet-miru.jp/listing/%E5%B2%A9%E9%96%93%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14490"
 },
 {
 "pref": "神奈川県",
-"q": "内田動物病院 川崎市宮前区",
-"id": "G14491"
-},
-{
-"pref": "神奈川県",
-"q": "有馬動物病院 川崎市宮前区",
+"url": "https://www.arima-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14492"
 },
 {
 "pref": "神奈川県",
-"q": "ヒナギク動物病院 川崎市宮前区",
+"url": "https://hinagiku-tnr.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14495"
 },
 {
 "pref": "神奈川県",
-"q": "タカダ動物病院 川崎市宮前区",
-"id": "G14497"
-},
-{
-"pref": "神奈川県",
-"q": "森安動物病院 川崎市宮前区",
+"url": "https://www.moriyasu-animaru.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14498"
 },
 {
 "pref": "神奈川県",
-"q": "グラン動物病院 川崎市宮前区",
+"url": "https://granvet.net/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14499"
 },
 {
 "pref": "神奈川県",
-"q": "ゆいまーる動物病院 川崎市宮前区",
+"url": "http://www.yuimaruah.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14500"
 },
 {
 "pref": "神奈川県",
-"q": "たじま動物病院 川崎市宮前区",
+"url": "http://tajima-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14501"
 },
 {
 "pref": "神奈川県",
-"q": "有限会社ポー・リー動物病院 川崎市宮前区",
-"id": "G14502"
-},
-{
-"pref": "神奈川県",
-"q": "荒川動物病院 川崎市多摩区",
+"url": "http://www.arakawa-pet-clinic.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14503"
 },
 {
 "pref": "神奈川県",
-"q": "ぬまた動物病院 川崎市多摩区",
-"id": "G14504"
-},
-{
-"pref": "神奈川県",
-"q": "ＮＩＮＯ動物病院 川崎市多摩区",
-"id": "G14505"
-},
-{
-"pref": "神奈川県",
-"q": "ファミリー動物病院 川崎市多摩区",
+"url": "http://www.family-ah.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14506"
 },
 {
 "pref": "神奈川県",
-"q": "獣医科工藤医院 川崎市多摩区",
-"id": "G14507"
-},
-{
-"pref": "神奈川県",
-"q": "中野島動物病院 川崎市多摩区",
+"url": "https://www.nakanoshima-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14509"
 },
 {
 "pref": "神奈川県",
-"q": "ルポ動物病院 川崎市多摩区",
+"url": "https://www.repos-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14510"
 },
 {
 "pref": "神奈川県",
-"q": "嶋田獣医科医院 川崎市多摩区",
+"url": "https://tekuteku.pet/spot-23223.html",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14511"
 },
 {
 "pref": "神奈川県",
-"q": "稲田堤動物病院 川崎市多摩区",
+"url": "https://tama-amc.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14512"
 },
 {
 "pref": "神奈川県",
-"q": "みやの動物病院 川崎市多摩区",
+"url": "http://www.green.dti.ne.jp/miyano/i/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14513"
 },
 {
 "pref": "神奈川県",
-"q": "吉村動物病院 川崎市多摩区",
-"id": "G14515"
-},
-{
-"pref": "神奈川県",
-"q": "ノワール動物病院 川崎市多摩区",
+"url": "https://noir-ahp.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14517"
 },
 {
 "pref": "神奈川県",
-"q": "トレア動物病院 川崎市多摩区",
+"url": "https://torea-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14518"
 },
 {
 "pref": "神奈川県",
-"q": "リプル動物病院 川崎市麻生区",
-"id": "G14521"
-},
-{
-"pref": "神奈川県",
-"q": "本間動物病院百合丘病院 川崎市麻生区",
-"id": "G14527"
-},
-{
-"pref": "神奈川県",
-"q": "さつき台動物病院 川崎市麻生区",
+"url": "https://www.satsuki-amc.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G14529"
 },
 {
 "pref": "埼玉県",
-"q": "アマヌマ動物病院 さいたま市大宮区",
+"url": "https://www.amanuma-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11017"
 },
 {
 "pref": "埼玉県",
-"q": "おおた動物病院 さいたま市大宮区",
+"url": "http://www.ohta-ah.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11018"
 },
 {
 "pref": "埼玉県",
-"q": "大宮りゅうぐう動物病院 さいたま市大宮区",
+"url": "https://ryugu-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11019"
 },
 {
 "pref": "埼玉県",
-"q": "桜どうぶつ病院 さいたま市大宮区",
+"url": "https://www.sakura-animal.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11020"
 },
 {
 "pref": "埼玉県",
-"q": "大宮 ダクタリ動物病院大宮病院 さいたま市大宮区",
-"id": "G11021"
-},
-{
-"pref": "埼玉県",
-"q": "氷川の杜動物病院 さいたま市大宮区",
+"url": "https://www.hikawa.net/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11024"
 },
 {
 "pref": "埼玉県",
-"q": "ブルーム大宮動物病院 さいたま市大宮区",
+"url": "https://www.bloom-oah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11025"
 },
 {
 "pref": "埼玉県",
-"q": "ミオどうぶつ病院大宮 さいたま市大宮区",
-"id": "G11026"
-},
-{
-"pref": "埼玉県",
-"q": "大宮 山崎どうぶつ病院 さいたま市大宮区",
-"id": "G11027"
-},
-{
-"pref": "埼玉県",
-"q": "いちも動物病院 さいたま市中央区",
-"id": "G11041"
-},
-{
-"pref": "埼玉県",
-"q": "そよかぜ動物病院 さいたま市中央区",
+"url": "https://www.soyokazesogo.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11044"
 },
 {
 "pref": "埼玉県",
-"q": "そよかぜ動物病院    北与野 さいたま市中央区",
+"url": "https://www.soyokazesogo.com/kitayono.html",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11045"
 },
 {
 "pref": "埼玉県",
-"q": "ピッコリーノ動物病院 さいたま市中央区",
+"url": "https://piccorino-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11046"
 },
 {
 "pref": "埼玉県",
-"q": "ペテモ動物病院    与野 さいたま市中央区",
-"id": "G11047"
-},
-{
-"pref": "埼玉県",
-"q": "和ごころ動物病院 さいたま市中央区",
+"url": "https://wagokoro-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11049"
 },
 {
 "pref": "埼玉県",
-"q": "浦和動物医療センター さいたま市浦和区",
+"url": "https://urawa-amc.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11054"
 },
 {
 "pref": "埼玉県",
-"q": "新都心どうぶつ病院 さいたま市浦和区",
+"url": "https://shintoshin-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11056"
 },
 {
 "pref": "埼玉県",
-"q": "瀬島獣医科病院 さいたま市浦和区",
-"id": "G11057"
-},
-{
-"pref": "埼玉県",
-"q": "常盤どうぶつ病院 さいたま市浦和区",
+"url": "https://www.tokiwa-ah.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11058"
 },
 {
 "pref": "埼玉県",
-"q": "浦和 直井動物病院 さいたま市浦和区",
-"id": "G11059"
-},
-{
-"pref": "埼玉県",
-"q": "みんなの動物病院 さいたま市浦和区",
+"url": "https://www.minnano-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11061"
 },
 {
 "pref": "埼玉県",
-"q": "結城チロロ動物病院 さいたま市浦和区",
+"url": "https://www.yuki-chiroro.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11062"
 },
 {
 "pref": "埼玉県",
-"q": "与野駅前動物病院 さいたま市浦和区",
-"id": "G11064"
-},
-{
-"pref": "埼玉県",
-"q": "クッキーペットクリニック さいたま市南区",
+"url": "https://cookie-petclinic.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11065"
 },
 {
 "pref": "埼玉県",
-"q": "ジンベイ動物病院 さいたま市南区",
+"url": "https://jinbei-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11068"
 },
 {
 "pref": "埼玉県",
-"q": "ダクタリ動物病院     浦和病院 さいたま市南区",
-"id": "G11069"
-},
-{
-"pref": "埼玉県",
-"q": "チャムどうぶつ病院 さいたま市南区",
+"url": "https://www.cham-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11071"
 },
 {
 "pref": "埼玉県",
-"q": "ふくろう動物病院 さいたま市南区",
+"url": "https://www7b.biglobe.ne.jp/~fukurou-ahp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11072"
 },
 {
 "pref": "埼玉県",
-"q": "別所沼どうぶつ病院 さいたま市南区",
+"url": "https://besshonuma.jp/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11073"
 },
 {
 "pref": "埼玉県",
-"q": "武蔵浦和どうぶつ病院 さいたま市南区",
+"url": "https://www.musashiurawa-ah.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11074"
 },
 {
 "pref": "埼玉県",
-"q": "やすだ動物病院 さいたま市南区",
+"url": "https://www.yasuda-ah.info/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G11075"
 },
 {
 "pref": "神奈川県",
-"q": "王禅寺ペットクリニック新百合ケ丘病院 川崎市麻生区",
+"url": "https://ozenji.com/",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2,
 "id": "G50351"
-}
-],
-"fetch": [
-{
-"pref": "埼玉県",
-"url": "https://www.iris-pc.net",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G11040"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.friend-ah.net/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G11060"
-},
-{
-"pref": "埼玉県",
-"url": "http://8340880.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G11048"
-},
-{
-"pref": "埼玉県",
-"url": "http://www.tac-ac.com",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G11070"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.ai-pet.com",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G11016"
-},
-{
-"pref": "埼玉県",
-"url": "https://ah-takeuchi.com",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G11022"
-},
-{
-"pref": "埼玉県",
-"url": "https://pascal-omiya.com",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G11023"
-},
-{
-"pref": "埼玉県",
-"url": "http://saito-juuika.ci-hp.jp",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G11043"
-},
-{
-"pref": "埼玉県",
-"url": "https://urawa-ah.com",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G11055"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.watanabe-ah.jp",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G11076"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.y-ah.jp",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G50989"
-},
-{
-"pref": "埼玉県",
-"url": "https://kanon-ah.com",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G11042"
-},
-{
-"pref": "埼玉県",
-"url": "https://koto-ah.com",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G11066"
-},
-{
-"pref": "広島県",
-"url": "https://pet-db.pet-systems.com/facility/ff8f9822-3a80-54d6-800a-a927e481ef29",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 2,
-"id": "G34014"
 }
 ]
 }
