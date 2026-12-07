@@ -1,0 +1,78 @@
+diff --git a/tests/pet-serp-brand.test.cjs b/tests/pet-serp-brand.test.cjs
+index b5e562ad..8c2e9c84 100644
+--- a/tests/pet-serp-brand.test.cjs
++++ b/tests/pet-serp-brand.test.cjs
+@@ -11,7 +11,9 @@ test('検索のページ題は内容を残し、末尾で旧サイト名を使
+   for (const p of types) {
+     const h=markup(p+'/index.html');
+     const t=h.match(/<title>([^<]*)<\/title>/i)?.[1];
+-    assert.ok(t && t.includes(brand), p);
++    assert.ok(t, p);
++    // 題にサイト名を入れるのはホームと「guide」だけ。分野ページは「{地域}の{分野}｜補足」で、サイト名は og:site_name に持たせる（2026-12-07 依頼）
++    if (p === 'guide' || p.startsWith('guide/')) assert.ok(t.includes(brand), p);
+     assert.doesNotMatch(t, /(?:[｜|]| - )\s*(?:ペットタクシー(?:の?予約窓口)?|SHIOKONBU)\s*$/i, p);
+     assert.match(h, /<meta property="og:site_name" content="ペットのくらし窓口">/, p);
+   }
+diff --git a/tools/brand.py b/tools/brand.py
+index 0618e6fc..bd434d29 100644
+--- a/tools/brand.py
++++ b/tools/brand.py
+@@ -17,6 +17,23 @@ INFO_NAV = ('<nav><a href="/hospital/">動物病院</a><a href="/sougi/">亡く
+             '<a href="/pet-hotel/">預け先</a><a href="/dogrun/">ドッグラン</a></nav>\n    <a class="mini" href="/emergency/">緊急のとき</a>')
+ _TAXI_NAV = re.compile(r'<nav><a href="/#how">使い方</a>.*?</nav>\s*<a class="mini" href="/#form">問い合わせる<span class="lg">（無料）</span></a>', re.S)
+ 
++_BRAND_TAIL = re.compile(r'｜(?:ペットのくらし窓口|ペットタクシー予約窓口)(</title>|")(?=[^<>]*)')
++_TBL_NS = re.compile(r'<div class="tbl"(?![^>]*data-nosnippet)(?=[^>]*>\s*<table class="pp-tbl)')
++
++def nosnippet(root):
++    """比べる表の「—」が検索結果の説明文に出ないように、表の箱に data-nosnippet を付ける（2026-12-07）。
++    ほかの後処理（nosrc・compact・cardskin）が箱の形を決めたあと、いちばん最後に属性だけ足す。"""
++    n = 0
++    for dp, dn, fn in os.walk(root):
++        dn[:] = [d for d in dn if d not in (".git", "node_modules", "img", "tools", "tests", ".github")]
++        if "index.html" not in fn: continue
++        p = os.path.join(dp, "index.html")
++        s = open(p, encoding="utf-8").read()
++        t = _TBL_NS.sub('<div class="tbl" data-nosnippet', s)
++        if t != s:
++            open(p, "w", encoding="utf-8").write(t); n += 1
++    return n
++
+ def to_info(s):
+     s = s.replace(TAXI_NAME, INFO_NAME)
+     s = _TAXI_NAV.sub(INFO_NAV, s, count=1)
+@@ -33,6 +50,8 @@ def build(root, guide_slugs=()):
+         import search_meta
+         route = os.path.relpath(os.path.dirname(p), root).replace(os.sep, "/")
+         t = search_meta.rewrite_hub(to_info(s), route) if os.path.basename(p) == "index.html" else to_info(s)
++        if not route.startswith("guide/"):
++            t = _BRAND_TAIL.sub(r"\1", t)  # 分野のページのタイトル・og:title からサイト名を外す。サイト名は og:site_name に残る（2026-12-07）
+         if t != s:
+             open(p, "w", encoding="utf-8").write(t); n += 1
+     return n
+diff --git a/tools/gen_areas.py b/tools/gen_areas.py
+index c39efb90..cc435c94 100644
+--- a/tools/gen_areas.py
++++ b/tools/gen_areas.py
+@@ -3034,6 +3034,8 @@ gen_rojin.apply_public_snippets(ROOT)
+ # [B] 分野の入口に料金の目安・h2の見出し・よくある質問の料金の答え（tools/hub_rich.py、Nori 2026-12-04）
+ import hub_rich
+ print("hub_rich", hub_rich.apply(ROOT), "pages")
++# [E] 比べる表の箱に data-nosnippet（最後に属性だけ足す。nosrc などが表の形を見るので、それより前には入れない）
++print("nosnippet", brand.nosnippet(ROOT), "pages")
+ print("ok", len(AREAS), "areas,", len(PREFS), "prefs")
+ # [B] 後処理（カードの形・tidy など）で本文が短くなり、薄くなったページも検索に出さない（上で数えたのは後処理の前。
+ # 2026-11-23 近畿：三重のシッターのページが後処理のあと 796 字になり、seo_check で止まった）。サイトマップからも外す。
+diff --git a/tools/search_meta.py b/tools/search_meta.py
+index 0bfd2424..0f46fcc4 100644
+--- a/tools/search_meta.py
++++ b/tools/search_meta.py
+@@ -2,7 +2,7 @@
+ import html
+ import re
+ 
+-BRAND_SUFFIX = "｜ペットのくらし窓口"
++BRAND_SUFFIX = ""  # 2026-12-07 一覧ページのタイトルは「{地域}の{分野}｜{補足}」。サイト名は og:site_name だけに残す（検索結果でタイトルが切れないように）
+ 
+ # Keys correspond to still-published listing categories, not individual articles.
+ LISTINGS = {
