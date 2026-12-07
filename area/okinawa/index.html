@@ -1747,7 +1747,9 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     $("contactBox").hidden = !shown;
     if (shown && !prefOpen()) $("openNote").hidden = true; // ほかの県の会社が、お迎えか行き先の近くにいるとき
     var none = $("contactNone");
-    if (!bookable && quotesLoaded) {
+    var extAsk = quoteCards.some(function(c){ return c.display_only && extOk("taxi", c.id); }); // 提携していない会社にもカードのボタンから送れる（2026-12-07 本番で「問い合わせできる会社がない」と矛盾）
+    if (extAsk) $("openNote").hidden = true;
+    if (!bookable && !extAsk && quotesLoaded) {
       if (!none) { none = document.createElement("p"); none.id = "contactNone"; none.className = "contact-none"; $("contactBox").parentNode.insertBefore(none, $("contactBox")); }
       none.textContent = quoteCards.some(pendingPartner)
         ? "提携店はカードの「このサイトで条件を確認」から進めます。お送り先が決まるまで、ご連絡先の入力はいりません。"
@@ -1757,7 +1759,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
   }
   function syncOpenNote(){
     var v = $("pref").value, n = $("openNote");
-    n.hidden = prefOpen();
+    n.hidden = prefOpen() || !!(EXT && EXT.on && (EXT.ids.taxi || []).length); // 提携していない会社にも送れるので「まだありません」は出さない
     if (!n.hidden) n.textContent = v + "では、いまこのサイトから問い合わせできる会社はまだありません。お迎えの場所・日時と、ペットの種類・体重を入れると、会社の候補と料金の目安をご覧いただけます（ご連絡先の入力はいりません）。";
     syncContact();
   }
@@ -1841,7 +1843,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
   }
   // ── 提携していない会社への問い合わせ（/ext-ids.json に、送り先のメールがある会社のIDだけ。メールは公開しない） ──
   var EXT = {on: false, ids: {}};
-  try { fetch("/ext-ids.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ids) { EXT = j; if (typeof quoteCards !== "undefined" && quoteCards.length) drawCards(); } }).catch(function(){}); } catch (e) {}
+  try { fetch("/ext-ids.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ids) { EXT = j; if (typeof quoteCards !== "undefined" && quoteCards.length) drawCards(); syncOpenNote(); } }).catch(function(){}); } catch (e) {}
   function extOk(cat, id){ var staff = false; try { staff = localStorage.getItem("petStaff") === "1"; } catch (e) {} return (EXT.on || staff) && (EXT.ids[cat] || []).indexOf(id) >= 0; }
   function extTown(a){ return String(a || "").replace(/〒?\s*\d{3}[-‐ー−]?\d{4}\s*/, "").replace(/[0-9０-９].*$/, "").replace(/[一二三四五六七八九十〇]+(丁目|番地?|号).*$/, "").trim(); }
   function extFields(){
@@ -1877,10 +1879,11 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
       sd.disabled = true; ms.textContent = "送っています…";
       var body = new URLSearchParams({kind: "ext_ask", cat: "taxi", fid: card.id, name: nm.value.trim(), email: em.value.trim(), page: location.pathname, fields: JSON.stringify(x.f), pickup_at: String(x.ts), alts: alts.join(","),
         text: x.f.filter(function(r){ return r[1]; }).map(function(r){ return r[0] + "：" + r[1]; }).join("\n")});
+      track("inquiry_submit", {cat: "taxi", id: card.id, from: "ext"});
       fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
         if (j && j.ok) { ms.textContent = (j.queued ? j.send_at + "にお送りします。" : "お送りしました。") + j.due + "ごろまでにお返事がなければ、ほかの会社をメールでご案内します。"; track("generate_lead", {cat: "taxi", id: card.id, from: "ext"}); }
         else { sd.disabled = false; track("ext_fail", {why: String(j && j.error || "x").slice(0, 30)}); ms.textContent = j && j.error === "too_late" ? "お迎えの時刻までにお返事が間に合わないため、この会社には送れません。ほかの会社をお選びください。" : "送れませんでした。時間をおいて、もう一度お試しください。"; }
-      }).catch(function(){ sd.disabled = false; ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
+      }).catch(function(){ sd.disabled = false; track("ext_fail", {why: "network"}); ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
     });
     article.append(b, box);
   }
