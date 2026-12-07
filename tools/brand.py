@@ -17,7 +17,11 @@ INFO_NAV = ('<nav><a href="/hospital/">動物病院</a><a href="/sougi/">亡く�
             '<a href="/pet-hotel/">預け先</a><a href="/dogrun/">ドッグラン</a></nav>\n    <a class="mini" href="/emergency/">緊急のとき</a>')
 _TAXI_NAV = re.compile(r'<nav><a href="/#how">使い方</a>.*?</nav>\s*<a class="mini" href="/#form">問い合わせる<span class="lg">（無料）</span></a>', re.S)
 
+_BRAND_TAIL = re.compile(r'｜(?:ペットのくらし窓口|ペットタクシー予約窓口)(</title>|")(?=[^<>]*)')
+_TBL_NS = re.compile(r'<div class="tbl"(?![^>]*data-nosnippet)(?=[^>]*>\s*<table class="pp-tbl)')
+
 def to_info(s):
+    s = _TBL_NS.sub('<div class="tbl" data-nosnippet', s)  # 比べる表の「—」が検索結果の説明文に出ないように（2026-12-07）
     s = s.replace(TAXI_NAME, INFO_NAME)
     s = _TAXI_NAV.sub(INFO_NAV, s, count=1)
     s = re.sub(r'<aside class="partner-band">.*?</aside>\n?', "", s, count=1, flags=re.S)  # ペットタクシー会社さま向けの帯
@@ -33,6 +37,8 @@ def build(root, guide_slugs=()):
         import search_meta
         route = os.path.relpath(os.path.dirname(p), root).replace(os.sep, "/")
         t = search_meta.rewrite_hub(to_info(s), route) if os.path.basename(p) == "index.html" else to_info(s)
+        if not route.startswith("guide/"):
+            t = _BRAND_TAIL.sub(r"\1", t)  # 分野のページのタイトル・og:title からサイト名を外す。サイト名は og:site_name に残る（2026-12-07）
         if t != s:
             open(p, "w", encoding="utf-8").write(t); n += 1
     return n
