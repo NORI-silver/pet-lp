@@ -1,0 +1,32 @@
+diff --git a/tools/pricefmt.py b/tools/pricefmt.py
+index 43e05efc..f82dbde4 100644
+--- a/tools/pricefmt.py
++++ b/tools/pricefmt.py
+@@ -20,6 +20,11 @@ _ALT = re.compile(r"[(（]\s*税\s*(?:込|抜|別)\s*[:：]?\s*[¥￥]?\s*[0-9]|
+ _FROMAFTER = re.compile(r"\s*[)）]?\s*(?:から|[〜～~]|以上|より)")
+ 
+ 
++_NB = r"(?<![0-9,.])"  # 「11日」「21回」の中の「1日」「1回」を単位として読まない
++_UN = {k: _NB + v for k, v in _UN.items()}
++_ALT = re.compile(_ALT.pattern + r"|[(（]\s*税\s*[¥￥]\s*[0-9]")  # 「¥3,500 (税¥3,850)」のように税の金額が別に書いてある文は、基本がどちらか決めない
++
++
+ def _n(s):
+     return s.translate(_FW)
+ 
+diff --git a/tools/pricefmt_selftest.py b/tools/pricefmt_selftest.py
+index 03a4eafd..ba9770f9 100644
+--- a/tools/pricefmt_selftest.py
++++ b/tools/pricefmt_selftest.py
+@@ -15,6 +15,11 @@ CASES = [
+     ("sitter", "1日1回：(8kg未満) 2800円／(18kg未満) 3100円／(8kg未満) 1000円", None),
+     ("sitter", "交通費1回300円～500円。30分以上かかる地域1回1,000円", None),
+     ("trim", "1泊5,000円", None),
++    ("hotel", "11日以上：小型犬 3,150円〜／中型犬 3,500円", None),
++    ("hotel", "21日以上 3,000円", None),
++    ("trainer", "11回 30,000円", None),
++    ("hotel", "1泊2日: 小型犬 ¥3,500 (税¥3,850)", None),
++    ("hotel", "1日：小型犬 3,150円", "1日 ¥3,150（税の記載なし）"),
+ ]
+ bad = 0
+ for cat, t, want in CASES:
