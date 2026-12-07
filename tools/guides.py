@@ -860,6 +860,9 @@ GUIDES.extend(TOPIC_GUIDES34)
 # 第35弾：犬の膿皮症・犬のマラセチア皮膚炎・犬のドライアイ・犬のジステンパー・猫の汎白血球減少症（tools/guides_topics35.py、2026-12-06）。
 from guides_topics35 import TOPIC_GUIDES35
 GUIDES.extend(TOPIC_GUIDES35)
+# 第36弾：小動物の寿命・うさぎの熱中症・うさぎの斜頸・うさぎの避妊・ハムスターの病気（tools/guides_topics36.py、2026-12-07）。
+from guides_topics36 import TOPIC_GUIDES36
+GUIDES.extend(TOPIC_GUIDES36)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
