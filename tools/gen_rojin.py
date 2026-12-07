@@ -13,8 +13,8 @@ J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "roj
 
 SLUG = "rojin-home"
 H1 = "全国の老犬ホーム・老猫ホーム・デイケア"
-TITLE = "老犬ホーム・老猫ホーム・老犬デイケアを探す｜日帰り・短期・長期・訪問介護と費用｜ペットのくらし窓口"
-DESC = "老犬ホームは、シニア犬を預かり、食事や排せつの介助、見守りなどを行う施設です。日帰りのデイケア、数日だけのショートステイ、長期・生涯預かり、家に来てくれる訪問介護から、うちの子に合う預け方で地域別に探せます。老猫ホームも探せます。"
+TITLE = "全国の老犬ホーム・老猫ホーム一覧｜費用・受け入れ条件｜ペットのくらし窓口"
+DESC = "全国の老犬ホーム・老猫ホームを都道府県別に探せます。日帰り・短期・長期・生涯預かり・訪問介護の違いと、大型犬の受け入れや見学の条件を確認。公式サイトで公表されている施設の費用も掲載しています。"
 CHIBA_DESC = "千葉県でシニア犬や猫を預けられる老犬ホーム・老猫ホームを比較。短期・長期・生涯預かり、大型犬や寝たきりの子の受け入れ、入所金・月額、見学の条件を確認できます。料金は公開されている施設のみ掲載しています。"
 
 BEFORE = [
@@ -128,7 +128,7 @@ def render(ctx):
   <div class="wrap">
     <nav class="crumb" aria-label="パンくずリスト"><a href="/">ペットのくらし窓口</a> › {e(H1)}</nav>
     <h1>{e(H1)}</h1>
-    <p class="lede">自分で世話ができなくなったとき、介護が夜も続くとき、最後まで安心して暮らせる場所をさがしている方へ。シニアの犬や猫を預かったり介護したりする老犬ホーム・老猫ホーム・デイケアを、公式サイトの情報をもとに都道府県ごとにまとめました。日帰り・数日・長く・家に来てくれる、の預け方で探せます。</p>
+    <p class="lede">シニアの犬や猫の預け先を、都道府県から探せます。日帰り・短期・長期・生涯預かりや訪問介護から、うちの子に合う施設を見つけましょう。<a href="/guide/rojin-home-cost/">費用の目安と初月の支払い例</a>も確認できます。</p>
   </div>
 </section>
 <section style="padding-top:8px">
@@ -147,7 +147,7 @@ def render(ctx):
         <p class="emg-tips-note">一覧で見つからない条件は、受け入れ不可とは限りません。絞り込みの結果は候補として、空きと実際のお世話の内容を施設に確認してください。</p>
       </details>
       {body}
-      <div class="emg-tips" id="rojin-overview"><h2>老犬ホームとは</h2><p>{e(DESC)}</p></div>
+      <div class="emg-tips" id="rojin-overview"><h2>老犬ホームとは</h2><p>シニア犬を預かり、日々の見守りや食事・排せつの介助などを行う施設です。預けられる期間や、投薬・夜間の介助など、頼めるお世話は施設によって違います。</p></div>
       {stats_html}
       {criteria_html(e)}
       <div class="emg-tips"><h4>老犬ホームをえらぶときに確かめること</h4><dl>{before}</dl>
@@ -178,6 +178,13 @@ def apply_public_snippets(root):
         source = f.read()
     result = re.sub(r'(<section class="emg-pref"[^>]*?)(?<!data-nosnippet)>', r'\1 data-nosnippet>', source)
     result = re.sub(r'(<h3 class="emg-region"[^>]*>)([^<]+)(</h3>)', r'\1<span data-nosnippet>\2</span>\3', result)
+    # keyvisual replaces the hero lede. Keep the same cost link right after the finder.
+    if 'id="rojin-cost-link"' not in result:
+        marker = '<details class="emg-tips" id="fit-senior-care">'
+        if result.count(marker) != 1:
+            raise ValueError("Missing or duplicate senior-care choice block")
+        link = '<p class="emg-tips-note" id="rojin-cost-link"><a href="/guide/rojin-home-cost/">費用の目安と初月の支払い例</a></p>'
+        result = result.replace(marker, link + "\n      " + marker, 1)
     if result != source:
         with open(p, "w", encoding="utf-8") as f:
             f.write(result)
@@ -220,12 +227,20 @@ def _has_fee_examples(rs):
 
 def _pref_title(pf, rs, n):
     if pf == "千葉県": return "千葉県の老犬ホーム・老猫ホーム｜費用・介護・見学｜ペットのくらし窓口"
-    tail = "費用の例・介護・見学" if pf in _TITLE_TEST_PREFS and _has_fee_examples(rs) else "受け入れる動物・見学・登録番号つき"
-    return f"{pf}の老犬ホーム・老猫ホーム・デイケア｜{n}施設の一覧（{tail}）｜ペットのくらし窓口"
+    if pf in _TITLE_TEST_PREFS and _has_fee_examples(rs):
+        return f"{pf}の老犬ホーム・老猫ホーム一覧｜費用・見学｜ペットのくらし窓口"
+    return f"{pf}の老犬ホーム・老猫ホーム・デイケア｜{n}施設の一覧（受け入れる動物・見学・登録番号つき）｜ペットのくらし窓口"
 
 def _pref_desc(pf, rs, n):
     if pf == "千葉県":
         return CHIBA_DESC
+    if pf in _TITLE_TEST_PREFS and _has_fee_examples(rs):
+        from collections import Counter
+        from gen_prefpages import city_of
+        by_city = Counter(city for h in rs if (city := city_of(pf, h)))
+        cities = "・".join(city for city, _ in by_city.most_common(3))
+        area = f"{cities}などの" if cities else f"{pf}の"
+        return f"{area}老犬ホーム・老猫ホームを紹介。公表料金の例、見学、犬の体重や介護の受け入れ条件を確認できます。日帰り・短期・長期の預け先探しに。"
     return f"{pf}でシニア犬や猫を預けられる老犬ホーム・老猫ホーム・デイケアを探せます。日帰り・短期・長期のお預かりや訪問介護、介護や大型犬の受け入れ、見学の条件を比較できます。費用は公開されている施設のみ掲載しています。"
 
 CAT = dict(slug=SLUG, name="老犬ホーム・老猫ホーム", unit="施設", h1=H1, items=J["homes"], card=_card, checked=J["checked"], reviews=True,
