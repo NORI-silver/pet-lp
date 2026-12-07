@@ -170,8 +170,8 @@
     if (!sel || !(own || document.querySelector(".emg-score[data-id]"))) return;
     var MODE = {ratingDesc: 1, ratingAsc: 1}, note = el("p", "ff-note", "口コミの並べ替えは、星を読み込んだ施設だけが対象です。未取得の施設は最後に、もとの順で並びます。");
     note.style.cssText = "margin:4px 0 0;font-size:.8rem;color:#6b625b";
-    [["ratingAsc", "口コミが低い順"], ["ratingDesc", "口コミが高い順"]].forEach(function(o){ var op = el("option", "", o[1]); op.value = o[0]; sel.insertBefore(op, sel.firstChild); });
-    sel.value = "ratingDesc";
+    [["ratingDesc", "口コミが高い順（星を読み込んだ施設のみ）"], ["ratingAsc", "口コミが低い順（星を読み込んだ施設のみ）"]].forEach(function(o){ var op = el("option", "", o[1]); op.value = o[0]; sel.appendChild(op); });
+    sel.value = "";  // 標準の並び（口コミの星は押したときだけ取り寄せるので、初期から口コミ順にはしない。2026-12-08）
     if (own) own.appendChild(note); else if (sel.parentNode) sel.parentNode.appendChild(note);
     function cid(c){ var b = c.querySelector(".emg-score[data-id]"); return b ? b.dataset.id : ""; }
     function rate(c){ var m = memo[cid(c)]; return m && m.rating > 0 ? m.rating : 0; }

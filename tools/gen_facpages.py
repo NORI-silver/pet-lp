@@ -63,6 +63,21 @@ def _hotel_rec(h):
 
 
 HOTELS = [_hotel_rec(h) for h in HOTELJ.get("hotels", []) if _ok(h)]
+
+
+_CMP_RANK = None
+
+
+def _cmp_rank():
+    """比較表に出す近くのホテルの順（tools/hotel_cmp_order.json。標準の並びが変わっても顔ぶれを変えない）"""
+    global _CMP_RANK
+    if _CMP_RANK is None:
+        try:
+            _o = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hotel_cmp_order.json"), encoding="utf-8"))["order"]
+        except Exception:
+            _o = []
+        _CMP_RANK = {i: n for n, i in enumerate(_o)}
+    return _CMP_RANK
 HOTEL_IDS = {x["id"] for x in HOTELS}
 HOTEL_PAGE_IDS = None  # write_all が薄さの判定を終えたら、実際にページがある施設の id が入る
 HOTEL_MIN_CHARS = 1050  # サイト全体で数えると県・市のページの表と重なって減る（実測で最大160字ほど）ので、宿の INN_MIN_CHARS(1000) より少し余裕をもたせる
@@ -459,7 +474,7 @@ def render_hotel(ctx, x):
     pts = pts[:6]
     # 同じ県のホテルとくらべる（個別ページがあるホテルだけ。列は全国の一覧と同じ gen_hotels.CAT["table"]）
     import gen_hotels as GH
-    same = [x] + [y for y in HOTELS if y["pref"] == pf and y["page"] and y is not x][:9]
+    same = [x] + sorted([y for y in HOTELS if y["pref"] == pf and y["page"] and y is not x], key=lambda y: (_cmp_rank().get(y["id"], 10**9), y["id"]))[:9]
     cols = GH.CAT["table"]
     head = "".join(f"<th>{e(h)}</th>" for h, _ in cols)
     body = ""
