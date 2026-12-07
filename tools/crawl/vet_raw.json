@@ -1,713 +1,1042 @@
 {
- "_note": "hotel near-line fresh crawl, batch 37",
- "search": [],
- "fetch": [
-  {
-   "pref": "PHt617ead5",
-   "url": "https://monoribyreoche.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHC257",
-   "url": "https://sisui-poteto.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-HT036",
-   "url": "https://www.garden-a-h.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHkcac72d",
-   "url": "https://daisyhill.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt842cd38",
-   "url": "https://minnadeohirune.com/%E3%81%8A%E5%BA%97%E6%A1%88%E5%86%85/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHk8d6533",
-   "url": "https://pethouse.co.jp/store/shop-nakamiya",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHnk012",
-   "url": "https://www.angeltail.net/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHnk030",
-   "url": "https://www.caline.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-SK066",
-   "url": "https://vida-ltd.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHke059c2",
-   "url": "https://pet-sitter-gaudi.jimdofree.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHk63dbd3",
-   "url": "https://nicopaw.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHk2ff829",
-   "url": "https://www.petsalon-chopper.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH021",
-   "url": "https://nekobeya.pechika.jp/houses/koshigaya.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHtb2d0715",
-   "url": "https://fure-pet.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHC244",
-   "url": "https://inunooazukari-tubaki.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-ST0099",
-   "url": "https://www.aeonpet.com/shop/fujimino/index.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHnk087",
-   "url": "https://colorys.fun/menu-2023/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHtf7a2532",
-   "url": "http://jam-dog.com/opa.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-HT076",
-   "url": "https://www.dogcaremiumiu.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt522556c",
-   "url": "https://www.petsalon-leaf.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHtac7e28e",
-   "url": "https://dogsalonaroma.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH115",
-   "url": "https://otake-m.com/hotel/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-ST1037",
-   "url": "https://salon-torimate.com/shop/irima/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHnk155",
-   "url": "https://www.trimmingsalonyakumo.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHnk085",
-   "url": "https://www.hidamari.email/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH012",
-   "url": "https://www.matatabitei.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-SK060",
-   "url": "https://catsalonmachicoro.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHkb42f51",
-   "url": "https://www.candycoco.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-HT303",
-   "url": "https://www.wanderland-sendai.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-ST0660",
-   "url": "https://innovation-group.info/sweetpups/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHk4eb243",
-   "url": "https://www.petsalon-noncha.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt5c9daa2",
-   "url": "https://www.miffyno.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-HT073",
-   "url": "https://dogschoollab.wixsite.com/dogschoollab",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHnk113",
-   "url": "https://utsunomiya-zoo.com/about-zoo/pet-hotel/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHC286",
-   "url": "https://www.bobtail.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHC252",
-   "url": "https://petsalon-dogyear.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH039",
-   "url": "https://nekobeya.pechika.jp/houses/suginami.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt93fefc1",
-   "url": "https://leo-ts.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHC124",
-   "url": "https://www.shinnarashino-ah.jp/2021/07/04/1485/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHta0b1aae",
-   "url": "https://puppykitty-nakagawa.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt4dc2c0a",
-   "url": "https://www.dogsalon-li-s.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt1f357ce",
-   "url": "https://www.petsalon-toutou.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH013",
-   "url": "https://nekonoyakata-htl.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHtf1b676b",
-   "url": "https://www.pethoteldelta.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHcc96c25",
-   "url": "https://wanwancenter.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHtfdfe9d4",
-   "url": "https://www.dog-picasso.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-HT312",
-   "url": "https://petsalon-ange.jp/sitemap/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt20bb75b",
-   "url": "https://merry-poo.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt168843c",
-   "url": "https://pets-door.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHcf630b4",
-   "url": "https://www.hashimapd.com/pet-hotel",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHC216",
-   "url": "https://snoop-petsalon.com/access/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-HT132",
-   "url": "https://www.petsitter-bunbuntail.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHkcb191c",
-   "url": "https://dogsalon-moomin.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt7fbd228",
-   "url": "https://violetbat7.sakura.ne.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHnk076",
-   "url": "https://doghomedog.web.fc2.com/doghome/tizu.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHkda18d7",
-   "url": "https://www.biwadog.co.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH027",
-   "url": "https://nekobeya.pechika.jp/houses/matsudo.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHk640d83",
-   "url": "https://dbh.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHC290",
-   "url": "https://juyell.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH020",
-   "url": "https://nekobeya.pechika.jp/houses/omiya.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-HT240",
-   "url": "https://www.blackone.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHte77e6ca",
-   "url": "https://www.petplace.yokohama/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt2263df3",
-   "url": "https://alodog.com/hotel.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-ST1153",
-   "url": "https://myns.jp/cathotel/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt01cb779",
-   "url": "https://www.wonderfulhouse2024.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHC215",
-   "url": "https://trimmingmontblanc.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-HT015",
-   "url": "https://pet-aine.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH156",
-   "url": "https://necocyaru.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHC170",
-   "url": "https://sunks.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHnk137",
-   "url": "https://hidamarinekosabou.jimdofree.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHk82fa5d",
-   "url": "https://situke-inuya.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-ST1387",
-   "url": "https://www.aeonpet.com/shop/yono/index.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHkfa698e",
-   "url": "https://www.dogsalon-qoo.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-HT091",
-   "url": "https://www.fuwalomu.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHte604095",
-   "url": "https://seijo-pocci.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt0380e9f",
-   "url": "https://dog-salon-zero.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHk26cf3d",
-   "url": "https://www.dog-salon-nagomi.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHccad6b5",
-   "url": "https://dogtraining-agpon.com/dog-hotel/saku/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHk1f2da2",
-   "url": "https://www.inuneko-kawahara.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-ST0672",
-   "url": "https://oppo-dog.info/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt15ff3d4",
-   "url": "https://oakmont.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH091",
-   "url": "http://www.kuschel-groomers.com/hotel-cat.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHC292",
-   "url": "https://nbp-co.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH107",
-   "url": "https://b-spa.co.jp/nekohotel.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHkd6ad7e",
-   "url": "https://sipponoie.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt9ba1b3a",
-   "url": "http://saezar-house.com/about",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt71e1442",
-   "url": "https://www.ofuna-caniche.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHkfdb3aa",
-   "url": "https://www.mag-20415.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt8f39db5",
-   "url": "https://koasalon.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt13fe137",
-   "url": "https://ca-merci.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH079",
-   "url": "http://nyankonchi.jp/hotel/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-HT262",
-   "url": "https://petstation-humming.com/hotel.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHk5d87c4",
-   "url": "https://plandorl.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt87187fa",
-   "url": "https://godog-waseda.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHkf5c8ee",
-   "url": "https://www.aeonpet.com/shop/naratomigaoka/index.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH053",
-   "url": "https://www.hama-wan.com/pethotel.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHkf95005",
-   "url": "https://dogsalon-mer.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHt95533b1",
-   "url": "https://wankoto-wa.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PHc1eefce",
-   "url": "https://www.mcduff.biz/hotel.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-HT082",
-   "url": "https://skydogservice.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  },
-  {
-   "pref": "PH-HT009",
-   "url": "https://www.petsitter-hanahana.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|comments|\\.css|\\.js(\\?|$)|/tag/|/category/|/author/|/page/\\d|blog|news|recruit|\\?p=|#)).*(price|ryokin|ryoukin|fee|charge|料金|hotel|ホテル|宿泊|お泊|お預|stay|faq|qa|q-a|question|よくある|質問|access|アクセス|map|shop|store|店舗|about|guide|ご利用|利用案内|menu|メニュー|system)"
-  }
- ]
+"_note": "hinan score-4 city official pages, batch h1",
+"search": [],
+"fetch": [
+{
+"pref": "新潟県|新潟市",
+"url": "https://www.city.niigata.lg.jp/kurashi/animal/animal_aigo/pettonosaigaitaisaku.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "新潟県|新潟市",
+"url": "https://www.city.niigata.lg.jp/kurashi/bosai/hodo.files/240115_1500_pet.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "北海道|函館市",
+"url": "https://www.city.hakodate.hokkaido.jp/docs/2024030400188/",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "青森県|八戸市",
+"url": "https://www.city.hachinohe.aomori.jp/soshikikarasagasu/saigaitaisakuka/bosai/hinan/23913.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "兵庫県|尼崎市",
+"url": "https://www.city.amagasaki.hyogo.jp/kurashi/iryou/pet/1003421.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "兵庫県|尼崎市",
+"url": "https://www.city.amagasaki.hyogo.jp/kurashi/bosai_syobo/hinan/1033839/index.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "和歌山県|和歌山市",
+"url": "https://www.city.wakayama.wakayama.jp/kurashi/kenko_iryo/1009125/1035776/1002098.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "東京都|文京区",
+"url": "https://www.city.bunkyo.lg.jp/b009/p000036.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "東京都|杉並区",
+"url": "https://www.city.suginami.tokyo.jp/s046/855.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "東京都|杉並区",
+"url": "https://www.city.suginami.tokyo.jp/documents/863/r6_kyuenjyotebiki.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "東京都|小平市",
+"url": "https://www.city.kodaira.tokyo.jp/kurashi/080/080967.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "東京都|日野市",
+"url": "https://www.city.hino.lg.jp/kurashi/sumai/pet/1011573.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "東京都|日野市",
+"url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/011/573/20260824.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "東京都|狛江市",
+"url": "https://www.city.komae.tokyo.jp/index.cfm/42,85995,328,2043,html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "神奈川県|横須賀市",
+"url": "https://www.city.yokosuka.kanagawa.jp/0525/petdoukouhinan.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "神奈川県|横須賀市",
+"url": "https://www.city.yokosuka.kanagawa.jp/0525/documents/pethinanguidelines.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "愛知県|尾張旭市",
+"url": "https://www.city.owariasahi.lg.jp/site/bousai/40033.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "愛知県|尾張旭市",
+"url": "https://www.city.owariasahi.lg.jp/uploaded/attachment/1192.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "愛知県|弥富市",
+"url": "https://www.city.yatomi.lg.jp/kurashi/1003869/1000441/1002596.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "埼玉県|本庄市",
+"url": "https://www.city.honjo.lg.jp/moshimonotokini/bosai_shobo/11694.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "埼玉県|鴻巣市",
+"url": "https://www.city.kounosu.saitama.jp/site/saigaitaiou/18345.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "埼玉県|草加市",
+"url": "https://www.city.soka.saitama.jp/cont/s1004/010/020/020/PAGE000000000000070567.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "埼玉県|北本市",
+"url": "https://www.city.kitamoto.lg.jp/soshiki/shiminkeizai/kankyou/gyomu/g10/1512693425704.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "埼玉県|富士見市",
+"url": "https://www.city.fujimi.saitama.jp/anzen_anshin/08bousai/index.files/manyuaru8.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "埼玉県|富士見市",
+"url": "https://www.city.fujimi.saitama.jp/anzen_anshin/08bousai/plan_manual/2018-1107-1152-50.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|野田市",
+"url": "https://www.city.noda.chiba.jp/kurashi/anzen/bousai/1035151.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|野田市",
+"url": "https://www.city.noda.chiba.jp/_res/projects/default_project/_page_/001/000/308/20250610siteihinanitiran.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|船橋市",
+"url": "https://www.city.funabashi.lg.jp/kurashi/doubutsu/001/p087864.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|船橋市",
+"url": "https://www.city.funabashi.lg.jp/bousai/taisaku/p124694.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|旭市",
+"url": "https://www.city.asahi.lg.jp/soshiki/3/36171.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|流山市",
+"url": "https://www.city.nagareyama.chiba.jp/life/1003604/1003730/1027413.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|鴨川市",
+"url": "https://www.city.kamogawa.lg.jp/site/bousai/7463.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|鎌ケ谷市",
+"url": "https://www.city.kamagaya.chiba.jp/kurashi-tetsuzuki/pet/pet/pet_saigaitaisaku.files/H4.2jishinhen.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|君津市",
+"url": "https://www.city.kimitsu.lg.jp/soshiki/6/1167.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|印西市",
+"url": "https://www.city.inzai.lg.jp/0000011437.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|印西市",
+"url": "https://www.city.inzai.lg.jp/cmsfiles/contents/0000011/11437/siikuitiran.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|香取市",
+"url": "https://www.city.katori.lg.jp/living/anzen_anshin/saigai/pettodoukou.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "兵庫県|西宮市",
+"url": "https://www.nishi.or.jp/kenko/hokenjojoho/pet/kainushinokata/pet-bosai.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "兵庫県|西宮市",
+"url": "https://www.nishi.or.jp/kenko/hokenjojoho/pet/kainushinokata/pet-bosai.files/R7petspace.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "兵庫県|相生市",
+"url": "https://www.city.aioi.lg.jp/soshiki/kikikanri/bosai-pet.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "兵庫県|加古川市",
+"url": "https://www.city.kakogawa.lg.jp/soshikikarasagasu/bousai/kikikanrisitsu/sizensaigai/hinansho_hinanshien/43449.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "兵庫県|赤穂市",
+"url": "https://www.city.ako.lg.jp/koushitsu/kikikanri/pettohinan.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "兵庫県|赤穂市",
+"url": "https://www.city.ako.lg.jp/koushitsu/kikikanri/documents/doukouhinann.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "兵庫県|宝塚市",
+"url": "https://www.city.takarazuka.hyogo.jp/1013056/1013223/1025917/1016570.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "兵庫県|宝塚市",
+"url": "https://www.city.takarazuka.hyogo.jp/1013056/1013225/1011522/1015852/1025764.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "兵庫県|三田市",
+"url": "https://www.city.sanda.lg.jp/soshiki/8/gyomu/anzen_anshin/bousai/saigai_sonae/hinasyo_zyoho/3766.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "兵庫県|三田市",
+"url": "https://www.city.sanda.lg.jp/material/files/group/9/pettohinan.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "北海道|釧路市",
+"url": "https://www.city.kushiro.lg.jp/kurashi/bousai/1003718/1003739/1014180.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "北海道|根室市",
+"url": "https://www.city.nemuro.hokkaido.jp/lifeinfo/kakuka/soumubu/kikikanri/kiki_HINAN/9079.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "北海道|富良野市",
+"url": "https://www.city.furano.hokkaido.jp/fs/6/9/2/3/6/_/_______________R7.10__.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "北海道|富良野市",
+"url": "https://www.city.furano.hokkaido.jp/life/docs/1617647.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "福岡県|筑後市",
+"url": "https://www.city.chikugo.lg.jp/kurashi/_6059/_30662/_27473.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "福岡県|筑後市",
+"url": "https://www.city.chikugo.lg.jp/var/rev0/0054/5822/doukouhinannchirashi.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "静岡県|富士宮市",
+"url": "https://www.city.fujinomiya.lg.jp/sp/citizen/visuf8000002cf5w.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "静岡県|富士宮市",
+"url": "https://www.city.fujinomiya.lg.jp/documents/540/visuf8000002clo2.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "静岡県|伊豆の国市",
+"url": "https://www.city.izunokuni.shizuoka.jp/kiki/kurashi/shobo/bosai/petdoukouhinan.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "茨城県|古河市",
+"url": "https://www.city.ibaraki-koga.lg.jp/soshiki/shobou/sonaeru/15232.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "茨城県|龍ケ崎市",
+"url": "https://www.city.ryugasaki.ibaraki.jp/anzen/bousai/sonaete/petbousai.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "茨城県|龍ケ崎市",
+"url": "https://www.city.ryugasaki.ibaraki.jp/anzen/bousai/sonaete/petbousai.files/petbousaihandbook.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "茨城県|取手市",
+"url": "https://www.city.toride.ibaraki.jp/kankyo/kurashi/kankyo/pet/pettohinan.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "茨城県|取手市",
+"url": "https://www.city.toride.ibaraki.jp/kankyo/kurashi/kankyo/pet/documents/pettodokohinanmanyuaru.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "茨城県|稲敷市",
+"url": "https://www.city.inashiki.lg.jp/page/page009510.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "広島県|呉市",
+"url": "https://www.city.kure.lg.jp/soshiki/127/doukou.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "広島県|呉市",
+"url": "https://www.city.kure.lg.jp/uploaded/attachment/105122.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "広島県|尾道市",
+"url": "https://www.city.onomichi.hiroshima.jp/site/bosai/27121.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "広島県|大竹市",
+"url": "https://www.city.otake.hiroshima.jp/topics/1598848621775.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "京都府|京田辺市",
+"url": "https://www.city.kyotanabe.lg.jp/0000022842.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "京都府|京田辺市",
+"url": "https://www.city.kyotanabe.lg.jp/cmsfiles/contents/0000022/22842/kyoutanabeshibousaitaisaku.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "宮城県|大崎市",
+"url": "https://www.city.osaki.miyagi.jp/material/files/group/9/20240903.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "新潟県|三条市",
+"url": "https://www.city.sanjo.niigata.jp/soshiki/shimimbu/kankyoka/kankyoeisei/petto/2485.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "新潟県|三条市",
+"url": "https://www.city.sanjo.niigata.jp/material/files/group/16/pettodououkouhinann.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "新潟県|柏崎市",
+"url": "https://www.city.kashiwazaki.lg.jp/bosai_bohan_shobo/bosai/saigaihenosonae/48256.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "新潟県|柏崎市",
+"url": "https://www.city.kashiwazaki.lg.jp/material/files/group/19/kannriru-ru.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "新潟県|新発田市",
+"url": "https://www.city.shibata.lg.jp/kurashi/iza/sonae/1024251.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "新潟県|上越市",
+"url": "https://www.city.joetsu.niigata.jp/uploaded/attachment/263885.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "長野県|須坂市",
+"url": "https://www.city.suzaka.nagano.jp/soshiki/3030/644.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "長野県|須坂市",
+"url": "https://www.city.suzaka.nagano.jp/material/files/group/12/saigai_kankyosyo.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "岐阜県|関市",
+"url": "https://www.city.seki.lg.jp/bousai/0000021641.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "岐阜県|土岐市",
+"url": "https://www.city.toki.lg.jp/kurashi/sumai/1004721/1003972.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "岐阜県|土岐市",
+"url": "https://www.city.toki.lg.jp/_res/projects/default_project/_page_/001/003/972/hisaidoubutu.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "岐阜県|瑞穂市",
+"url": "https://www.city.mizuho.lg.jp/secure/14509/R8hinanzyounei.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "長野県|安曇野市",
+"url": "https://www.city.azumino.nagano.jp/uploaded/attachment/57453.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "栃木県|栃木市",
+"url": "https://www.city.tochigi.lg.jp/soshiki/22/28429.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "栃木県|栃木市",
+"url": "https://www.city.tochigi.lg.jp/uploaded/attachment/26654.docx",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "栃木県|佐野市",
+"url": "https://www.city.sano.lg.jp/soshikiichiran/shimin/kankyoseisakuka/gyomuannai/3/18826.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "栃木県|さくら市",
+"url": "https://www.city.tochigi-sakura.lg.jp/life/000014/000121/000403/p001972.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "栃木県|さくら市",
+"url": "https://www.city.tochigi-sakura.lg.jp/manage/contents/upload/61bb4ac39c6b4.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "群馬県|太田市",
+"url": "https://www.city.ota.gunma.jp/page/1672.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "群馬県|太田市",
+"url": "https://www.city.ota.gunma.jp/page/1455.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "群馬県|桐生市",
+"url": "https://www.city.kiryu.lg.jp/anzen/bousai/1017514.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "群馬県|桐生市",
+"url": "https://www.city.kiryu.lg.jp/anzen/bousai/1010650/1019443.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "群馬県|安中市",
+"url": "https://www.city.annaka.lg.jp/page/1436.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "三重県|四日市市",
+"url": "https://www.city.yokkaichi.lg.jp/www/contents/1543309748023/index.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "三重県|四日市市",
+"url": "https://www.city.yokkaichi.lg.jp/www/contents/1543309748023/simple/saigaijipettodouhannhinanjomanual.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "三重県|四日市市",
+"url": "https://www.city.yokkaichi.lg.jp/www/contents/1543309748023/simple/siteihinannjopetukeiremanual.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "三重県|松阪市",
+"url": "https://www.city.matsusaka.mie.jp/site/bousai/pethinan.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "岡山県|真庭市",
+"url": "https://www.city.maniwa.lg.jp/uploaded/attachment/36677.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "鹿児島県|鹿児島市",
+"url": "https://www.city.kagoshima.lg.jp/kenkofukushi/hokenjo/seiei-jueki/kurashi/dobutsu/shiiku/saigai.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "鹿児島県|鹿児島市",
+"url": "https://www.city.kagoshima.lg.jp/kenkofukushi/hokenjo/seiei-jueki/kurashi/dobutsu/shiiku/documents/poster09_2.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "鹿児島県|鹿児島市",
+"url": "https://www.city.kagoshima.lg.jp/faq-saigai/seiei-jueki/q2.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "沖縄県|那覇市",
+"url": "https://www.city.naha.okinawa.jp/kurasitetuduki/animal/1002271/1002289.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "沖縄県|沖縄市",
+"url": "https://www.city.okinawa.okinawa.jp/k017-003/kurashi/pettodoubutsu/kaikata/p00003.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "沖縄県|沖縄市",
+"url": "https://www.city.okinawa.okinawa.jp/documents/16783/sonae.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "山口県|防府市",
+"url": "https://www.city.hofu.yamaguchi.jp/soshiki/15/pettosaigaistaisaku.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "愛媛県|西条市",
+"url": "https://www.city.saijo.ehime.jp/soshiki/eisei/petbousai.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "長崎県|長崎市",
+"url": "https://www.city.nagasaki.lg.jp/page/4647.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "長崎県|五島市",
+"url": "https://www.city.goto.nagasaki.jp/s003/010/020/040/010/20210611104152.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "長崎県|五島市",
+"url": "https://www.city.goto.nagasaki.jp/s003/010/020/040/010/011.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "滋賀県|栗東市",
+"url": "http://www.city.ritto.lg.jp/material/files/group/20/6hinansyomanual.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "岩手県|釜石市",
+"url": "https://www.city.kamaishi.iwate.jp/docs/2025041600031",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "大分県|大分市",
+"url": "https://www.city.oita.oita.jp/o245/petdoukouhinan.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "大分県|佐伯市",
+"url": "https://www.city.saiki.oita.jp/bousai/kiji00311048/3_11048_up_ucwlnk12.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "宮崎県|都城市",
+"url": "https://www.city.miyakonojo.miyazaki.jp/soshiki/1/85467.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "宮崎県|串間市",
+"url": "https://www.city.kushima.lg.jp/main/safety/upload/583572a5ba0c5180fdd037e4b9f5ee354b4c7471.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "富山県|黒部市",
+"url": "https://www.city.kurobe.toyama.jp/attach/EDIT/025/025567.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "秋田県|由利本荘市",
+"url": "https://www.city.yurihonjo.lg.jp/1000005/1001972/1001979/1004131.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "香川県|坂出市",
+"url": "https://www.city.sakaide.lg.jp/site/bousaicolumn/bousaimemo088.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "佐賀県|唐津市",
+"url": "https://www.city.karatsu.lg.jp/uploaded/attachment/6246.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "福井県|勝山市",
+"url": "https://www.city.katsuyama.fukui.jp/uploaded/attachment/32527.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "徳島県|徳島市",
+"url": "https://www.city.tokushima.tokushima.jp/anzen/shoubo_bousai/disaster_prevention/hinanjo/pettowomamoru.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "徳島県|徳島市",
+"url": "https://www.city.tokushima.tokushima.jp/anzen/shoubo_bousai/disaster_prevention/hinanjo/pettowomamoru.files/pettowomamoru.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "島根県|出雲市",
+"url": "https://www.city.izumo.shimane.jp/www/contents/1574731398196/index.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "神奈川県|大磯町",
+"url": "https://www.town.oiso.kanagawa.jp/soshiki/seisaku/kikikanri/kikikanrika/tanto/saigaitaisaku/saigainisonaete/19502.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "神奈川県|箱根町",
+"url": "https://www.town.hakone.kanagawa.jp/www/contents/1100000001470/index.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "愛知県|東郷町",
+"url": "https://www.town.aichi-togo.lg.jp/soshikikarasagasu/anzenanshinka/gyomuannai/3/4/1/4805.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "愛知県|大治町",
+"url": "https://www.town.oharu.aichi.jp/5523.htm",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "愛知県|阿久比町",
+"url": "https://www.town.agui.lg.jp/0000004513.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "埼玉県|伊奈町",
+"url": "https://www.town.saitama-ina.lg.jp/0000002961.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "千葉県|一宮町",
+"url": "https://www.town.ichinomiya.chiba.jp/kinkyu/bohanbosai/510.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "北海道|江差町",
+"url": "https://www.hokkaido-esashi.jp/files/lifeinfo/anshin_anzen/bousai/uid000027_Hinannjyounneimanualhonpen.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "北海道|美瑛町",
+"url": "https://town.biei.hokkaido.jp/files/00000000/00000048/hinanjounnemanyuaru.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "北海道|白老町",
+"url": "https://www.town.shiraoi.hokkaido.jp/fs/3/1/5/2/8/_/02.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "北海道|足寄町",
+"url": "https://www.town.ashoro.hokkaido.jp/kurashi/assets/hinan_katudou.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "北海道|厚岸町",
+"url": "https://www.akkeshi-town.jp/file/contents/2381/24849/manual_R8.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "広島県|北広島町",
+"url": "https://www.town.kitahiroshima.lg.jp/site/bousai/50646.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "宮城県|亘理町",
+"url": "https://www.town.watari.miyagi.jp/common/img/content/content_20220819_113903.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "群馬県|明和町",
+"url": "https://www.town.meiwa.gunma.jp/material/files/group/2/hinanjomanualr5.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "群馬県|邑楽町",
+"url": "https://www.town.ora.gunma.jp/s019/010/050/pettodoukouhinan.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "鹿児島県|さつま町",
+"url": "https://www.satsuma-net.jp/material/files/group/7/nekoguideline.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "奈良県|斑鳩町",
+"url": "https://www.town.ikaruga.nara.jp/cmsfiles/contents/0000003/3156/hinanzyounei.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "長崎県|新上五島町",
+"url": "https://official.shinkamigoto.net/goto_kurashi_full.php?eid=04826&r=1&wcid=i00001x3",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "青森県|深浦町",
+"url": "https://www.town.fukaura.lg.jp/doc/2019071200187/file_contents/2019071200187_fixed_docs_2019071200187_file_contents_4874download.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "青森県|深浦町",
+"url": "https://www.town.fukaura.lg.jp/doc/2019071200187/",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "長野県|豊丘村",
+"url": "https://www.vill.nagano-toyooka.lg.jp/09sumai/04pet/2026-0715-1000-7.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "三重県|伊勢市",
+"url": "https://www.city.ise.mie.jp/bousai_kyukyu/bousai/sonae/1001559.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "三重県|伊勢市",
+"url": "https://www.city.ise.mie.jp/_res/projects/default_project/_page_/001/001/559/pettaisaku.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "茨城県|牛久市",
+"url": "https://www.city.ushiku.lg.jp/data/doc/1726214098_doc_306_0.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+},
+{
+"pref": "長野県|飯綱町",
+"url": "https://www.town.iizuna.nagano.jp/fs/4/8/3/3/_/hinannzyomanyuaru.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害)"
+}
+]
 }
