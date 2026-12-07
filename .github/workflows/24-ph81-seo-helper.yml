@@ -1,0 +1,64 @@
+# 一時の補助。しつけ教室の追加（第1回）。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-ph81h']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/*ph81.patch /tmp/ph81.patch
+          git fetch origin main
+          git checkout -q -B work origin/main
+          git log -1 --format='MAIN %H'
+          git apply --check /tmp/ph81.patch && git apply /tmp/ph81.patch && echo PATCH_APPLIED
+          git status --short | head
+          python3 tools/pricefmt_selftest.py
+      - name: 作り直し2回（バイト一致の確認）
+        run: |
+          for i in 1 2 3; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git add -A -- . ':!.github'; git diff --cached | md5sum > /tmp/dm$i.txt; echo "pass $i diffmd5 $(cat /tmp/dm$i.txt)"; done; echo "diff-md5 pass2==pass3: $(cmp -s /tmp/dm2.txt /tmp/dm3.txt && echo yes || echo no)"
+          node -e "const z=require('zlib'),fs=require('fs');console.log('ROJIN_GZ_AFTER',z.gzipSync(fs.readFileSync('rojin-home/index.html','utf8'),{level:9}).length)"
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          grep "^NG" /tmp/gate_rules.log | head -8 | cut -c1-300 | sed "s/^/RULESNG /" || true
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "TEST FAIL exit=$rc $f :: $(grep -E 'bytes gzipped|Error|FAIL' /tmp/one.log | head -3 | tr '\n' ' ')"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          exit $fail
+      - name: コミット
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!.github'
+          git status --short | wc -l
+          git commit -qm "[E] 分野ページのタイトルからサイト名を外す・比べる表を検索の説明文に出さない"
+          git log -1 --format='PARENTS %P'
+          git push -f origin HEAD:refs/heads/NORI-silver-ph81h-out
+          git log -1 --format='HEAD %H'
+      - name: 全国ページの実測
+        if: always()
+        run: |
+          git show origin/main:rojin-home/index.html | grep -o 'data-fid="[^"]*"' | sort -u > /tmp/fb.txt; grep -o 'data-fid="[^"]*"' rojin-home/index.html | sort -u > /tmp/fa.txt; echo "FIDS before $(wc -l < /tmp/fb.txt) after $(wc -l < /tmp/fa.txt) lost $(comm -23 /tmp/fb.txt /tmp/fa.txt | wc -l)"
+          git show origin/main:rojin-home/index.html > /tmp/m.html; node -e "const z=require('zlib'),fs=require('fs');for(const f of ['/tmp/m.html','rojin-home/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
+          git diff origin/main --stat -- rojin-home tools | tail -3
