@@ -1,206 +1,346 @@
 {
- "_note": "w-dogrun 12/7 #46",
- "search": [
-  {
-   "pref": "N46:沖縄県",
-   "q": "沖縄県 ドッグラン おすすめ ワンコnowa"
-  },
-  {
-   "pref": "N46:高知県",
-   "q": "高知県 ドッグラン おすすめ ワンコnowa"
-  },
-  {
-   "pref": "N46:青森県",
-   "q": "青森県 ドッグラン おすすめ ワンコnowa"
-  },
-  {
-   "pref": "N46:鹿児島県",
-   "q": "鹿児島県 ドッグラン おすすめ ワンコnowa"
-  },
-  {
-   "pref": "N46:秋田県",
-   "q": "秋田県 ドッグラン おすすめ ワンコnowa"
-  },
-  {
-   "pref": "N46:大分県",
-   "q": "大分県 ドッグラン おすすめ ワンコnowa"
-  },
-  {
-   "pref": "N46:和歌山県",
-   "q": "和歌山県 ドッグラン おすすめ ワンコnowa"
-  },
-  {
-   "pref": "N46:石川県",
-   "q": "石川県 ドッグラン おすすめ ワンコnowa"
-  },
-  {
-   "pref": "N46:富山県",
-   "q": "富山県 ドッグラン おすすめ ワンコnowa"
-  },
-  {
-   "pref": "N46:島根県",
-   "q": "島根県 ドッグラン おすすめ ワンコnowa"
-  },
-  {
-   "pref": "N46:徳島県",
-   "q": "徳島県 ドッグラン おすすめ ワンコnowa"
-  },
-  {
-   "pref": "N46:長崎県",
-   "q": "長崎県 ドッグラン おすすめ ワンコnowa"
-  }
- ],
+ "_note": "w-dogrun 12/7 #47",
+ "search": [],
  "fetch": [
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/okinawa/",
+   "pref": "N47:o",
+   "url": "http://oki-park.jp/kaiyohaku/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.ginowankaihinkouen.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://k-kouenkousya.jp/kenkou/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "https://mitinoeki-tarumizu.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.sakurajima.gr.jp/tourism/000354.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.city.odate.akita.jp/dcity/sitemanager.nsf/98aeab5db7ae34a949256b0000279dea/f7f04dde8b638034492572f300229f4f.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "https://www.city.akita.lg.jp/kurashi/doro-koen/1003685/1007159/index.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "https://9638farm.com/2016/08/03/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.marinacity.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "https://city-hakusan.com/shopping/road_station_sena/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://tak-rest.com/satoumi/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.kenminkouen.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.kgs-hokubupark.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://ohata.jp/manyou/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.uchinoumipark.jp/map/terrace.htm",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.mizubenomori.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "https://www.yumeminatotower.gr.jp/access/area/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.yonago-navi.jp/yonago/shitamachi/sightseeing/minatoyama-park/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "https://www.city.tendo.yamagata.jp/tourism/kanko/maizuruyama.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.city.shinjo.yamagata.jp/k001/020/010/020/2571.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "https://www.daktari-bruschetta.info/pages/1765779/page_201803211553",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://aibei_.web.fc2.com/new-dogrun.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://bentenkan.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://petland-mikuni.com/dogrun",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://ajim.info/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.city.kurashiki.okayama.jp/dd.aspx?menuid=4714",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "https://www.miyazaki-city.tourism.or.jp/spot/10159",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "https://www.city.miyakonojo.miyazaki.jp/soshiki/4/3397.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://h.park-miyazaki.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "https://sasayama-base.com",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.dellamore.biz/index.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://www.shiawasenomura.org/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "http://kabutoyama-park.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "https://kouen-kashi-sports.net/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:o",
+   "url": "https://www.kanko-koriyama.gr.jp/tourism/detail2-1-349.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
+   "max": 2
+  },
+  {
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/dogrun/1194/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/kochi/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/3168/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/aomori/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/3798/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/kagoshima/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/communication/953/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/akita/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/3290/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/oita/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/communication/1022/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/wakayama/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/3803/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/ishikawa/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/dogrun/1280/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/toyama/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/dogrun/1212/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/shimane/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/2442/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/tokushima/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/2678/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/nagasaki/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/2541/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/tottori/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/2645/",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/yamagata/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/kyoto/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/okayama/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/miyazaki/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/hyogo/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/nara/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/kumamoto/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/fukushima/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N46:o",
-   "url": "https://inu-play.com/miyagi/",
+   "pref": "N47:m",
+   "url": "https://wankonowa.com/column/2402/",
    "noscript": true,
    "follow": "",
    "max": 1
