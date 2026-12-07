@@ -8106,6 +8106,35 @@
     "前日までキャンセル無料",
     "ケージを無料で使える"
    ]
+  },
+  {
+   "id": "D7b1113f",
+   "name": "ペットタクシー わんニャンMOB（Heiwa Taxi）",
+   "pref": "岡山県",
+   "areas": [
+    "岡山"
+   ],
+   "area_text": "岡山市を中心に（ペットだけの送迎は倉敷地区を除く）",
+   "shop": [
+    34.67,
+    133.91
+   ],
+   "fare": null,
+   "pay": "",
+   "url": "https://www.heiwa-taxi.co.jp/service10/",
+   "long": false,
+   "hours": "",
+   "flex": true,
+   "closed": [],
+   "lead_days": null,
+   "cut": null,
+   "animals": {
+    "all": false,
+    "only": false,
+    "ok": [],
+    "no": []
+   },
+   "car_type": "タクシー・軽自動車（ケージつき）"
   }
  ],
  "partner_points": {
