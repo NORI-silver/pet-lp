@@ -857,6 +857,9 @@ GUIDES.extend(TOPIC_GUIDES33)
 # 第34弾：犬の認知症・猫の認知症・犬の関節炎・猫の関節炎・犬の貧血（tools/guides_topics34.py、2026-12-06）。
 from guides_topics34 import TOPIC_GUIDES34
 GUIDES.extend(TOPIC_GUIDES34)
+# 第35弾：犬の膿皮症・犬のマラセチア皮膚炎・犬のドライアイ・犬のジステンパー・猫の汎白血球減少症（tools/guides_topics35.py、2026-12-06）。
+from guides_topics35 import TOPIC_GUIDES35
+GUIDES.extend(TOPIC_GUIDES35)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
