@@ -869,6 +869,9 @@ GUIDES.extend(TOPIC_GUIDES37)
 # 第38弾：猫の脂肪肝・猫の貧血・犬の雷と花火・猫の攻撃・犬の攻撃行動（2026-12-07）
 from guides_topics38 import TOPIC_GUIDES38
 GUIDES.extend(TOPIC_GUIDES38)
+# 第39弾：鳥の寿命・鳥の病気のサイン・ハリネズミ・レオパ・カメの冬眠（2026-12-07）
+from guides_topics39 import TOPIC_GUIDES39
+GUIDES.extend(TOPIC_GUIDES39)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
