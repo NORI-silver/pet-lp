@@ -1,46 +1,207 @@
 {
- "_note": "w-dogrun 12/7 #39",
+ "_note": "w-dogrun 12/7 #40",
  "search": [
   {
-   "pref": "N39:q",
-   "q": "北九州ドッグランクラブ 日明 ドッグラン 利用規約"
+   "pref": "N40:q",
+   "q": "上越市 たにはま公園 所在地 西戸野"
   }
  ],
  "fetch": [
   {
-   "pref": "N39:x",
-   "url": "https://www.cue-net.or.jp/kouen/kasiwa/dogrun/index.html",
+   "pref": "N40:o",
+   "url": "https://www.acw2211.com/%E5%B8%82%E5%96%B6%E6%97%A5%E6%98%8E%E8%87%A8%E6%B5%B7%E5%85%AC%E5%9C%92%E3%83%89%E3%83%83%E3%82%B0%E3%83%A9%E3%83%B3",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|guidance|rule|kiyaku|規約|access|アクセス|riyou|利用)",
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
    "max": 4
   },
   {
-   "pref": "N39:x",
-   "url": "https://www.cue-net.or.jp/kouen/kasiwa/dogrun/guidance.html",
+   "pref": "N40:o",
+   "url": "https://aozora-d.jp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|guidance|rule|kiyaku|規約|access|アクセス|riyou|利用)",
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
    "max": 4
   },
   {
-   "pref": "N39:x",
-   "url": "https://www.dogdept.com/cafe/",
+   "pref": "N40:o",
+   "url": "https://www.drc-area.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|guidance|rule|kiyaku|規約|access|アクセス|riyou|利用)",
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
    "max": 4
   },
   {
-   "pref": "N39:x",
-   "url": "https://www.dogdept.com/",
+   "pref": "N40:o",
+   "url": "https://www.city.joetsu.niigata.jp/site/kouen/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|guidance|rule|kiyaku|規約|access|アクセス|riyou|利用)",
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
    "max": 4
   },
   {
-   "pref": "N39:x",
-   "url": "https://www.cue-net.or.jp/kouen/kasiwa/access/index.html",
+   "pref": "N40:o",
+   "url": "http://mppf.or.jp/awaki/dogrun/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|guidance|rule|kiyaku|規約|access|アクセス|riyou|利用)",
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
    "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "https://www.odorokinomori.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "http://sunnyspot.pupu.jp/about.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "http://www.taisetsuzan-flowerpark.co.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "https://www.hana.sichiyo.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "http://michi-ehon.jp/dogrun/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "https://tazawako-autocamp.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "http://naraha-tenjin.net/enjoy/park",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "http://www.michinoekibandai.com/facility.aspx",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "https://www.onikoube.com/contents/49",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "https://zaodogland.jimdo.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "http://www.aiai-kennel.com/index.php",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "http://www.doubutsumura.net/dogrun_hakatanomori/index.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "https://www.yufuinterrace.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "https://dogcafe-bebe.net/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:o",
+   "url": "https://hokuopark.wixsite.com/hokuonomori",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用)",
+   "max": 4
+  },
+  {
+   "pref": "N40:agg",
+   "url": "https://inu-play.com/dogrun/kanto/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N40:agg",
+   "url": "https://inu-play.com/dogrun/chubu/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N40:agg",
+   "url": "https://inu-play.com/dogrun/kinki/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N40:agg",
+   "url": "https://inu-play.com/dogrun/chugoku/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N40:agg",
+   "url": "https://inu-play.com/dogrun/shikoku/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N40:agg",
+   "url": "https://inu-play.com/dogrun/tokai/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N40:agg",
+   "url": "https://inu-play.com/dogrun/hokuriku/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N40:agg",
+   "url": "https://inu-play.com/dogrun/chugoku-shikoku/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
   }
  ]
 }
