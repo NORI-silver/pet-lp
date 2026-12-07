@@ -335,8 +335,7 @@ def pages(ctx):
                      + f'<p class="emg-note"><a href="/hospital/{ps}/">{e(pf)}のほかの市区町村の動物病院</a>・<a href="/hospital/night/{ps}/">{e(pf)}の夜間・救急の動物病院</a></p>')
             wd = wards(pf, ct, v)
             if wd:
-                inner += (f'<div class="sh"><h2>区でえらぶ</h2></div><ul class="other" style="justify-content:flex-start">'
-                          + "".join(f'<li><a href="/hospital/{ps}/{cslug(pf, ct)}/{WARD_SLUG[w]}/">{e(ct)}{e(w)}<small>{len(x)}院</small></a></li>' for w, x in wd.items()) + '</ul>')
+                inner += _fold("区でえらぶ", [f'<li><a href="/hospital/{ps}/{cslug(pf, ct)}/{WARD_SLUG[w]}/">{e(ct)}{e(w)}<small>{len(x)}院</small></a></li>' for w, x in wd.items()], "区の一覧を開く")
             for w, x in wd.items():
                 x = _sort(x); place = f"{ct}{w}"
                 wurl = f"{SITE}/hospital/{ps}/{cslug(pf, ct)}/{WARD_SLUG[w]}/"
@@ -366,7 +365,7 @@ def pages(ctx):
         crumbs = [("ペットタクシー予約窓口", "/"), ("条件でさがす動物病院", "/hospital/"), (f"{pf}の動物病院", f"/hospital/{ps}/")]
         crumb = ' › '.join(f'<a href="{u}">{e(n)}</a>' for n, u in crumbs[:-1]) + f' › {e(pf)}'
         order = sorted(cities, key=lambda ct: (MUNI.get((pf, ct), {}).get("code", "999999"), ct))
-        links = "".join(f'<li><a href="/hospital/{ps}/{cslug(pf, ct)}/">{e(ct)}<small>{len(cities[ct])}院</small></a></li>' for ct in order if ct in big)
+        links = [f'<li><a href="/hospital/{ps}/{cslug(pf, ct)}/">{e(ct)}<small>{len(cities[ct])}院</small></a></li>' for ct in order if ct in big]
         small_secs = ""
         for ct in order:
             if ct in big: continue
@@ -386,7 +385,7 @@ def pages(ctx):
                  + (f'<div class="emg hf-static">{small_secs}</div>' if small_secs else '')
                  + f'<p class="lede" style="margin-top:22px">近くのかかりつけの病院をさがすときに。{e(pf)}の動物病院を、市区町村ごとに診療時間・休診日・診てもらえる動物と一緒にまとめました。</p>'
                  + _answer(e, pf, cs, srcname, True, pf, ps) + _taxi_box(e, pf, ps)
-                 + (f'<div class="sh"><h2>市区町村でえらぶ</h2></div><ul class="other" style="justify-content:flex-start">{links}</ul>' if links else '')
+                 + (_fold("市区町村でえらぶ", links, "市区町村の一覧を開く") if links else '')
                  + f'<div class="emg-tips"><h4>市区町村ごとの病院の数</h4><table><thead><tr><th>市区町村</th><th>病院</th><th>19時以降も</th><th>小動物も</th></tr></thead><tbody>{rows_t}</tbody></table>'
                  + '<p>まだ全部の市区町村を載せられていません。しらべたところから順に足しています。</p></div>'
                  + (f'<div class="emg-tips"><h4>市区町村ごとの病院の名前・休診日・診る動物</h4><p>診療時間・駐車場などは、それぞれの市区町村のページのカードにあります。「—」は休診日を書いていない病院です。</p>{big_lists}</div>' if big_lists else '')
@@ -401,14 +400,25 @@ def pages(ctx):
     return out, urls
 
 
+def _fold(title, items, summary):
+    """20個以上のリンクは折りたたむ（品質の決まり B5）。"""
+    ul = f'<ul class="other" style="justify-content:flex-start">{"".join(items)}</ul>'
+    if len(items) < 20:
+        return f'<div class="sh"><h2>{title}</h2></div>{ul}'
+    return (f'<div class="sh"><h2>{title}</h2></div><details class="pp-fold"><summary style="cursor:pointer;font-weight:700;color:#a8410a;padding:6px 0">'
+            f'{summary}</summary>{ul}</details>')
+
+
 def hub_links(e):
     """/hospital/ のいちばん上に出す「地域でさがす」。"""
     PS = _pslug()
     bp = {pf: cs for pf, cs in by_pref().items() if _page_ok(cs, PREF_MIN)}
     if not bp: return ""
-    li = "".join(f'<li><a href="/hospital/{PS[pf]}/">{e(pf)}の動物病院<small>{len(cs)}院</small></a></li>' for pf, cs in bp.items())
-    return (f'<div class="sh" style="margin-top:8px"><h2>地域でさがす（ふつうの動物病院）</h2><p>診療時間・休診日・診てもらえる動物を、市区町村ごとにまとめています。順に地域を足しています。</p></div>'
-            f'<ul class="other" style="justify-content:flex-start">{li}</ul>')
+    li = [f'<li><a href="/hospital/{PS[pf]}/">{e(pf)}の動物病院<small>{len(cs)}院</small></a></li>' for pf, cs in bp.items()]
+    ul = f'<ul class="other" style="justify-content:flex-start">{"".join(li)}</ul>'
+    if len(li) >= 20:
+        ul = f'<details class="pp-fold"><summary style="cursor:pointer;font-weight:700;color:#a8410a;padding:6px 0">都道府県の一覧を開く</summary>{ul}</details>'
+    return (f'<div class="sh" style="margin-top:8px"><h2>地域でさがす（ふつうの動物病院）</h2><p>診療時間・休診日・診てもらえる動物を、市区町村ごとにまとめています。順に地域を足しています。</p></div>' + ul)
 
 
 def urls(SITE):
