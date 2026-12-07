@@ -1,76 +1,125 @@
 {
- "_note": "w-dogrun 12/7 #36",
+ "_note": "w-dogrun 12/7 #37",
  "search": [],
  "fetch": [
   {
-   "pref": "N36:x",
-   "url": "https://www.ramber-dog-field.com/",
+   "pref": "N37:o",
+   "url": "https://doggys-island.jp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|company|shop|tenpo|店舗|profile)",
-   "max": 6
+   "follow": "(?i)(access|アクセス|company|会社|about|info|price|fee|料金|ryokin|guide|annai|flow|rule|kiyaku|規約)",
+   "max": 4
   },
   {
-   "pref": "N36:x",
-   "url": "https://www.onesclub.jp/",
+   "pref": "N37:o",
+   "url": "http://www.welina-dogpark.com/access/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|company|shop|tenpo|店舗|profile)",
-   "max": 6
+   "follow": "(?i)(access|アクセス|company|会社|about|info|price|fee|料金|ryokin|guide|annai|flow|rule|kiyaku|規約)",
+   "max": 4
   },
   {
-   "pref": "N36:x",
-   "url": "http://dogcom.jp/dogrun/profile.shtml",
+   "pref": "N37:o",
+   "url": "http://www.welina-dogpark.com/flow/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|company|shop|tenpo|店舗|profile)",
-   "max": 6
+   "follow": "(?i)(access|アクセス|company|会社|about|info|price|fee|料金|ryokin|guide|annai|flow|rule|kiyaku|規約)",
+   "max": 4
   },
   {
-   "pref": "N36:x",
-   "url": "http://www.welina-dogpark.com/",
+   "pref": "N37:o",
+   "url": "http://www.welina-dogpark.com/rule/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|company|shop|tenpo|店舗|profile)",
-   "max": 6
+   "follow": "(?i)(access|アクセス|company|会社|about|info|price|fee|料金|ryokin|guide|annai|flow|rule|kiyaku|規約)",
+   "max": 4
   },
   {
-   "pref": "N36:x",
-   "url": "http://www.edf.jp/",
+   "pref": "N37:o",
+   "url": "https://www.ramber-dog-field.com/複製-dog-field",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|company|shop|tenpo|店舗|profile)",
-   "max": 6
+   "follow": "(?i)(access|アクセス|company|会社|about|info|price|fee|料金|ryokin|guide|annai|flow|rule|kiyaku|規約)",
+   "max": 4
   },
   {
-   "pref": "N36:x",
-   "url": "https://www.shipponomori.com/",
+   "pref": "N37:o",
+   "url": "https://www.onesclub.jp/dogrun/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|company|shop|tenpo|店舗|profile)",
-   "max": 6
+   "follow": "(?i)(access|アクセス|company|会社|about|info|price|fee|料金|ryokin|guide|annai|flow|rule|kiyaku|規約)",
+   "max": 4
   },
   {
-   "pref": "N36:x",
-   "url": "https://www.jb-honshi.co.jp/customer_index/sapa/dogrun/dogrun-awaji.html/",
+   "pref": "N37:o",
+   "url": "https://www.yuenabc.com/%E3%83%89%E3%83%83%E3%82%B0%E3%83%A9%E3%83%B3",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|company|shop|tenpo|店舗|profile)",
-   "max": 6
+   "follow": "(?i)(access|アクセス|company|会社|about|info|price|fee|料金|ryokin|guide|annai|flow|rule|kiyaku|規約)",
+   "max": 4
   },
   {
-   "pref": "N36:x",
-   "url": "https://doggys-island.jp/facility/dogrun/",
+   "pref": "N37:o",
+   "url": "http://www.edf.jp/kiyaku.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|company|shop|tenpo|店舗|profile)",
-   "max": 6
+   "follow": "(?i)(access|アクセス|company|会社|about|info|price|fee|料金|ryokin|guide|annai|flow|rule|kiyaku|規約)",
+   "max": 4
   },
   {
-   "pref": "N36:x",
-   "url": "https://www.yuenabc.com/",
+   "pref": "N37:o",
+   "url": "https://wanandwan.com/dogrun/price/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|company|shop|tenpo|店舗|profile)",
-   "max": 6
+   "follow": "(?i)(access|アクセス|company|会社|about|info|price|fee|料金|ryokin|guide|annai|flow|rule|kiyaku|規約)",
+   "max": 4
   },
   {
-   "pref": "N36:x",
-   "url": "https://www.jb-honshi.co.jp/customer_index/sapa/dogrun/",
+   "pref": "N37:agg",
+   "url": "https://wankonowa.com/column/4082/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|access|アクセス|riyou|利用|rule|guide|annai|案内|ryokin|料金|price|faq|kiyaku|規約|terms|about|info|map|company|shop|tenpo|店舗|profile)",
-   "max": 6
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N37:agg",
+   "url": "https://wankonowa.com/column/3926/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N37:agg",
+   "url": "https://wankonowa.com/column/4115/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N37:agg",
+   "url": "https://wankonowa.com/column/3906/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N37:agg",
+   "url": "https://wankonowa.com/column/2769/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N37:agg",
+   "url": "https://inu-play.com/dogrun/kyusyu/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N37:agg",
+   "url": "https://inu-play.com/dogrun/hokkaido-tohoku/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
+  },
+  {
+   "pref": "N37:agg",
+   "url": "https://kyuzitsu-inubu.com/features/41172/",
+   "noscript": true,
+   "follow": "(?!)",
+   "max": 1
   }
  ]
 }
