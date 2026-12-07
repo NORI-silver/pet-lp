@@ -32,3 +32,31 @@ r = r[:i] + '''def _score(r, ph):
 ''' + r[j:]
 open(p2, "w", encoding="utf-8").write(r)
 print("RV1 patched")
+
+# 比較表に出す近くのホテルの顔ぶれは、標準の並び（情報量順）が変わっても変えない（main の並びを tools/hotel_cmp_order.json に固定）。
+# 理由：richsort で上位に来たホテルの行が同じ県の全ページの比較表に出て、そのホテル自身のページの「そのページだけの字数」が減り、
+# 薄さの基準（HOTEL_MIN_CHARS 1050）に近いページ（DOG HARBOR TOYOSU phte735c28：1065→1047）が外れたため。基準は変えない。
+p3 = "tools/gen_facpages.py"
+f = open(p3, encoding="utf-8").read()
+a3 = 'same = [x] + [y for y in HOTELS if y["pref"] == pf and y["page"] and y is not x][:9]'
+k3 = 'HOTELS = [_hotel_rec(h) for h in HOTELJ.get("hotels", []) if _ok(h)]\n'
+assert f.count(a3) == 1 and f.count(k3) == 1
+f = f.replace(a3, 'same = [x] + sorted([y for y in HOTELS if y["pref"] == pf and y["page"] and y is not x], key=lambda y: (_cmp_rank().get(y["id"], 10**9), y["id"]))[:9]')
+f = f.replace(k3, k3 + '''
+
+_CMP_RANK = None
+
+
+def _cmp_rank():
+    """比較表に出す近くのホテルの順（tools/hotel_cmp_order.json。標準の並びが変わっても顔ぶれを変えない）"""
+    global _CMP_RANK
+    if _CMP_RANK is None:
+        try:
+            _o = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hotel_cmp_order.json"), encoding="utf-8"))["order"]
+        except Exception:
+            _o = []
+        _CMP_RANK = {i: n for n, i in enumerate(_o)}
+    return _CMP_RANK
+''')
+open(p3, "w", encoding="utf-8").write(f)
+print("CMP patched")

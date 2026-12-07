@@ -24,6 +24,7 @@ jobs:
           git fetch origin main
           git checkout -q -B work origin/main
           git log -1 --format='MAIN %H'
+          cp .github/workflows/*hotel_cmp_order.json tools/hotel_cmp_order.json
           python3 /tmp/rv1-patch.py
           git status --short | wc -l
           du -sm img/fac | tail -1
