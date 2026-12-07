@@ -1,202 +1,153 @@
 {
- "_note": "w-dogrun 12/7 #41",
+ "_note": "w-dogrun 12/7 #42",
  "search": [],
  "fetch": [
   {
-   "pref": "N41:o",
-   "url": "https://joetsukankonavi.jp/spot/detail.php?id=357",
+   "pref": "N42:o",
+   "url": "http://www.inunomori.com/dogrun.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "https://dog-run.jp/%E5%88%9D%E3%82%81%E3%81%A6%E3%81%AE%E6%96%B9%E3%81%B8/",
+   "pref": "N42:o",
+   "url": "http://www.inunomori.com/dogpool.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "https://dog-run.jp/access/",
+   "pref": "N42:o",
+   "url": "http://www.inunomori.com/dogmori.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "https://www.drc-area.com/dogrun/",
+   "pref": "N42:o",
+   "url": "https://www.senbonmatsu.com/about/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "https://www.drc-area.com/access/",
+   "pref": "N42:o",
+   "url": "https://www.senbonmatsu.com/faq/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "http://www.senbonmatsu.com/dogpark/",
+   "pref": "N42:o",
+   "url": "https://www.senbonmatsu.com/sitemap/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "http://agatsumakyo.jp/dogrun.html",
+   "pref": "N42:o",
+   "url": "https://www.doggypark-bellhouse.com/ご利用料金/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "http://www.tmo-satte.org/dogrun/fee.html",
+   "pref": "N42:o",
+   "url": "https://www.doggypark-bellhouse.com/ご利用規約/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "https://www.doggypark-bellhouse.com/",
+   "pref": "N42:o",
+   "url": "https://www.doggypark-bellhouse.com/アクセス/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "https://www.andwan-hotel.jp/kujukuri/dogpark/",
+   "pref": "N42:o",
+   "url": "https://www.doggypark-bellhouse.com/施設概要/グルーミングルーム/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "http://www.tsunayoshi.jp/shop/fee.html",
+   "pref": "N42:o",
+   "url": "https://www.green-field.net/access/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "http://shinkeisei-frontier.co.jp/dogrun/",
+   "pref": "N42:o",
+   "url": "https://www.green-field.net/fee/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "https://wankuru.net/",
+   "pref": "N42:o",
+   "url": "https://www.green-field.net/rule/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "http://www.nature-sanbe.jp/camp/dogrun.html",
+   "pref": "N42:o",
+   "url": "https://www.green-field.net/time/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "https://hiroshima-dogrun.com/",
+   "pref": "N42:o",
+   "url": "https://www.green-field.net/info/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "https://www.shinseifarm.com/",
+   "pref": "N42:o",
+   "url": "https://www.drc-area.com/wp-json/wp/v2/pages?per_page=50&_fields=link,title,content",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "http://www.green-field.net/",
+   "pref": "N42:o",
+   "url": "https://dog-run.jp/wp-json/wp/v2/pages?per_page=50&_fields=link,title,content",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "https://chikusan-center.com/dogrun",
+   "pref": "N42:o",
+   "url": "https://www.city.joetsu.niigata.jp/soshiki/toshiseibi/tanihama-park.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "https://valtnomori.jimdofree.com/",
+   "pref": "N42:o",
+   "url": "http://shinporyokuchi-dogrun.org/riyou.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "https://goldendogfarm.jimdo.com",
+   "pref": "N42:o",
+   "url": "http://shinporyokuchi-dogrun.org/access.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   },
   {
-   "pref": "N41:o",
-   "url": "http://www.dogrun-ms.com/",
+   "pref": "N42:o",
+   "url": "https://www.nature-sanbe.jp/camp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
-  },
-  {
-   "pref": "N41:o",
-   "url": "http://www.dogrun-greenleaf.net/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
-  },
-  {
-   "pref": "N41:o",
-   "url": "http://www.perro-h.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
-  },
-  {
-   "pref": "N41:o",
-   "url": "http://www.inunomori.com/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
-  },
-  {
-   "pref": "N41:o",
-   "url": "http://riverside-yorita.com/dogrun/index.htm",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
-  },
-  {
-   "pref": "N41:o",
-   "url": "http://shinporyokuchi-dogrun.org/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
-  },
-  {
-   "pref": "N41:o",
-   "url": "http://dogguraninahime.hp.gogo.jp/pc/",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
-  },
-  {
-   "pref": "N41:o",
-   "url": "https://www.city.uwajima.ehime.jp/soshiki/22/yasuragi-saiseibi-summary.html",
-   "noscript": true,
-   "follow": "(?i)(dog|ドッグ|price|ryokin|料金|fee|access|アクセス|company|about|会社|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて)",
-   "max": 3
+   "follow": "",
+   "max": 1
   }
  ]
 }
