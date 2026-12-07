@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>いしかわ動物園｜ホームページの一部情報の掲載について</title>
+<style>
+  :root {
+    --accent: #e8836b;
+    --accent-dark: #cf5e43;
+    --accent-bg: #fff5f2;
+    --text-color: #333333;
+    --text-sub: #666666;
+    --border-color: #f0e4e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background: #ffffff;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  /* ============================================================
+     メインコンテナ：全体の横幅（740px）を一元管理し、
+     上部ビジュアル・草地ライン・イベントリストの
+     左右の縦ラインを完全に一致（グリッド揃え）させる
+  ============================================================ */
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.4rem, 4.5vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: #222;
+  }
+
+  /* ============================================================
+     ビジュアル領域（幅100%・左右端をカードと完全一致）
+     上部: 左[オランウータン] + 中央[案内文] + 右[オオハシ]
+     下部: 動物たちの整列イラスト (illust_bottom_prairie.png)
+  ============================================================ */
+  .visual-wrapper {
+    width: 100%;
+    margin: 0 0 20px;
+  }
+
+  /* 上部Flexboxコンテナ */
+  .visual-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 8px;
+    gap: 4px;
+  }
+
+  /* 左右の動物（端寄せ配置） */
+  .side-animal {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .animal-left {
+    width: clamp(48px, 11vw, 88px);
+    justify-content: flex-start;
+  }
+  .animal-right {
+    width: clamp(44px, 9.5vw, 76px);
+    justify-content: flex-end;
+  }
+  .side-animal img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* 中央メッセージ（文節インラインブロックによる適宜改行） */
+  .visual-message {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    padding: 0 8px;
+  }
+  .msg-lead {
+    margin: 0;
+    font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.65;
+    color: #2b2b2b;
+  }
+  .msg-lead strong {
+    color: var(--accent);
+    font-size: 1.25em;
+    letter-spacing: 0.04em;
+  }
+  .phrase-block {
+    display: inline-block;
+  }
+  .phrase {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  /* 下部: 動物たちの整列画像（幅100%で草地の端が左右枠線とピタッと揃う） */
+  .visual-bottom {
+    width: 100%;
+  }
+  .visual-bottom img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ============================================================
+     最新情報・イベント（幅100%でカードと完全に一致）
+  ============================================================ */
+  .info-section {
+    width: 100%;
+  }
+  .info-section + .info-section {
+    margin-top: 24px;
+  }
+
+  .section-title {
+    font-size: 1.12rem;
+    color: var(--accent-dark);
+    font-weight: 700;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .info-list {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid #ebebeb;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .info-list li {
+    border-bottom: 1px solid #ebebeb;
+  }
+  .info-list li:last-child {
+    border-bottom: none;
+  }
+
+  .info-link {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 1.0rem;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+    gap: 12px;
+  }
+
+  .info-link:hover {
+    background: #fafafa;
+    color: var(--accent);
+  }
+
+  .info-link .badge-insta {
+    background: #e1306c;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .info-link .badge-x {
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .info-link-text {
+    flex: 1;
+    min-width: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    line-height: 1.5;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .arrow-icon {
+    color: #bbb;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  /* ============================================================
+     スマートフォン・極小画面対応 (SP: 640px以下)
+  ============================================================ */
+  @media (max-width: 640px) {
+    main {
+      display: flex;
+      flex-direction: column;
+      padding: 8px 12px 24px;
+    }
+    header {
+      order: 0;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+    .info-section {
+      order: 2;
+    }
+    .visual-wrapper {
+      order: 1;
+    }
+    .visual-wrapper {
+      margin-bottom: 12px;
+    }
+    .visual-top {
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .animal-left {
+      width: clamp(44px, 12vw, 68px);
+    }
+    .animal-right {
+      width: clamp(40px, 10.5vw, 60px);
+    }
+
+    .msg-lead {
+      font-size: clamp(0.95rem, 3.8vw, 1.15rem);
+      line-height: 1.6;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      margin: 0 0 6px;
+    }
+    .info-link {
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      line-height: 1.3;
+      gap: 6px;
+    }
+    .info-link .badge-insta,
+    .info-link .badge-x {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+    }
+  }
+
+  /* 極小スリム幅 (360px以下) */
+  @media (max-width: 360px) {
+    main {
+      padding: 6px 10px 20px;
+    }
+    .animal-left { width: 40px; }
+    .animal-right { width: 36px; }
+    .msg-lead {
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .info-link {
+      padding: 7px 8px;
+      font-size: 0.84rem;
+    }
+    .visual-wrapper {
+      margin-bottom: 8px;
+    }
+    .info-link .badge-insta,
+    .info-link .badge-x {
+      font-size: 0.74rem;
+      padding: 2px 6px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>いしかわ動物園</h1>
+  </header>
+
+  <!-- ビジュアル領域（幅100%） -->
+  <div class="visual-wrapper">
+    <div class="visual-top">
+      <div class="side-animal animal-left">
+        <img src="/asset/illust_orangutan.png" alt="オランウータン" width="245" height="370">
+      </div>
+
+      <div class="visual-message">
+        <p class="msg-lead">
+          <span class="phrase-block">
+            <span class="phrase">ホームページ、</span><span class="phrase">ただいま</span><span class="phrase"><strong>メンテナンス中</strong>のため、</span>
+          </span>
+          <span class="phrase-block">
+            <span class="phrase">一部の情報のみ</span><span class="phrase">掲載させていただいております。</span>
+          </span>
+        </p>
+      </div>
+
+      <div class="side-animal animal-right">
+        <img src="/asset/illust_toucan.png" alt="オオハシ" width="196" height="175">
+      </div>
+    </div>
+
+    <div class="visual-bottom">
+      <img src="/asset/illust_bottom_prairie.png" alt="いしかわ動物園の動物たちがホームページを整備しているイラスト" width="1956" height="804">
+    </div>
+  </div>
+
+  <!-- 最新情報（幅100%・イラスト・カードと完全に横幅一致） -->
+  <div class="info-section">
+    <h2 class="section-title">いしかわ動物園の最新情報はこちら</h2>
+    <ul class="info-list">
+      <li>
+        <a class="info-link" href="https://www.instagram.com/ishikawazoo_insta/" target="_blank" rel="noopener">
+          <span class="badge-insta">Instagram</span>
+          <span class="info-link-text">いしかわ動物園　公式Instagram</span>
+          <span class="arrow-icon">▶</span>
+        </a>
+      </li>
+      <li>
+        <a class="info-link" href="https://x.com/ishikawazoo_jp" target="_blank" rel="noopener">
+          <span class="badge-x">X</span>
+          <span class="info-link-text">いしかわ動物園　公式X</span>
+          <span class="arrow-icon">▶</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 公式オンラインチケット -->
+  <div class="info-section">
+    <h2 class="section-title">公式オンラインチケットはこちら</h2>
+    <ul class="info-list">
+      <li>
+        <a class="info-link" href="https://www.asoview.com/base/164250/" target="_blank" rel="noopener">
+          <span class="info-link-text">入場券を購入するなら　アソビュー！</span>
+          <span class="arrow-icon">▶</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</main>
+</body>
+</html>
