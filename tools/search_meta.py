@@ -2,7 +2,7 @@
 import html
 import re
 
-BRAND_SUFFIX = "｜ペットのくらし窓口"
+BRAND_SUFFIX = ""  # 2026-12-07 一覧ページのタイトルは「{地域}の{分野}｜{補足}」。サイト名は og:site_name だけに残す（検索結果でタイトルが切れないように）
 
 # Keys correspond to still-published listing categories, not individual articles.
 LISTINGS = {

@@ -11,7 +11,9 @@ test('検索のページ題は内容を残し、末尾で旧サイト名を使�
   for (const p of types) {
     const h=markup(p+'/index.html');
     const t=h.match(/<title>([^<]*)<\/title>/i)?.[1];
-    assert.ok(t && t.includes(brand), p);
+    assert.ok(t, p);
+    // 題にサイト名を入れるのはホームと「guide」だけ。分野ページは「{地域}の{分野}｜補足」で、サイト名は og:site_name に持たせる（2026-12-07 依頼）
+    if (p === 'guide' || p.startsWith('guide/')) assert.ok(t.includes(brand), p);
     assert.doesNotMatch(t, /(?:[｜|]| - )\s*(?:ペットタクシー(?:の?予約窓口)?|SHIOKONBU)\s*$/i, p);
     assert.match(h, /<meta property="og:site_name" content="ペットのくらし窓口">/, p);
   }
