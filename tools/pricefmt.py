@@ -20,6 +20,11 @@ _ALT = re.compile(r"[(（]\s*税\s*(?:込|抜|別)\s*[:：]?\s*[¥￥]?\s*[0-9]|
 _FROMAFTER = re.compile(r"\s*[)）]?\s*(?:から|[〜～~]|以上|より)")
 
 
+_NB = r"(?<![0-9,.])"  # 「11日」「21回」の中の「1日」「1回」を単位として読まない
+_UN = {k: _NB + v for k, v in _UN.items()}
+_ALT = re.compile(_ALT.pattern + r"|[(（]\s*税\s*[¥￥]\s*[0-9]")  # 「¥3,500 (税¥3,850)」のように税の金額が別に書いてある文は、基本がどちらか決めない
+
+
 def _n(s):
     return s.translate(_FW)
 
