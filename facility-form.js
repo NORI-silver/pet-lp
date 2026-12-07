@@ -274,10 +274,12 @@ sd.disabled = true; ms.textContent = "送っています…";
 var mine = card.closest(".fr,.emg-pref,section") || document, alts = [];
 [mine, document].forEach(function(root){ Array.prototype.forEach.call(root.querySelectorAll("[data-cat=" + cat + "][data-fid]"), function(x){ var id = x.getAttribute("data-fid"); if (x !== card && alts.length < 6 && alts.indexOf(id) < 0 && canSend(x)) alts.push(id); }); });
 var b = new URLSearchParams({kind: partner ? "fac_ask" : "ext_ask", alts: alts.join(","), cat: cat, fid: card.getAttribute("data-fid") || "", fname: name, name: nm.value.trim(), email: em.value.trim(), text: ta.value, page: location.pathname, fields: JSON.stringify(c.fields.map(function(x){ return [x[0], fieldValue(cat, x[0])]; }))});
+var tp = {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"};
+track("inquiry_submit", tp);
 fetch(GAS, {method: "POST", body: b}).then(function(r){ return r.json(); }).then(function(j){
 if (j && j.ok) { ms.textContent = (j.queued ? j.send_at + "にお送りします。" : "お送りしました。") + "お返事が届いたらメールでお知らせします。" + (j.due ? j.due + "ごろまでにお返事がなければ、ほかの施設をご案内します。" : "その内容で申し込むまで、確定しません。"); track("generate_lead", {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"}); }
-else { sd.disabled = false; ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; }
-}).catch(function(){ sd.disabled = false; ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
+else { track("inquiry_fail", {cat: cat, id: tp.id, from: "facility", reason: String(j && j.error || "unknown").slice(0, 40)}); sd.disabled = false; ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; }
+}).catch(function(){ track("inquiry_fail", {cat: cat, id: tp.id, from: "facility", reason: "network"}); sd.disabled = false; ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
 });
 output.appendChild(sb);
 }
