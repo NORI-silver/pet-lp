@@ -863,6 +863,9 @@ GUIDES.extend(TOPIC_GUIDES35)
 # 第36弾：小動物の寿命・うさぎの熱中症・うさぎの斜頸・うさぎの避妊・ハムスターの病気（tools/guides_topics36.py、2026-12-07）。
 from guides_topics36 import TOPIC_GUIDES36
 GUIDES.extend(TOPIC_GUIDES36)
+# 第37弾：犬・猫の1日のカロリー・生涯費用・殺処分の数・犬の登録頭数と猫の数（tools/guides_topics37.py、2026-12-07）。
+from guides_topics37 import TOPIC_GUIDES37
+GUIDES.extend(TOPIC_GUIDES37)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
