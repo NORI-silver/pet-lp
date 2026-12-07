@@ -1,62 +1,237 @@
 {
- "_note": "w-dogrun 12/7 #43",
+ "_note": "w-dogrun 12/7 #44",
  "search": [],
  "fetch": [
   {
-   "pref": "N43:o",
-   "url": "https://www.city.joetsu.niigata.jp/uploaded/attachment/82165.pdf",
+   "pref": "N44:o",
+   "url": "https://www.shinomiya-zoen.co.jp/atubetu/park.html",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
   },
   {
-   "pref": "N43:o",
-   "url": "http://shinporyokuchi-dogrun.org/terms.html",
+   "pref": "N44:o",
+   "url": "https://www.sapporo-toyopet.jp/dog",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
   },
   {
-   "pref": "N43:o",
-   "url": "https://www.senbonmatsu.com/info/",
+   "pref": "N44:o",
+   "url": "https://www.pet-pipi.com/",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
   },
   {
-   "pref": "N43:o",
-   "url": "https://www.senbonmatsu.com/pet/",
+   "pref": "N44:o",
+   "url": "http://www.marchen-hill.com/michinoeki.html",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
   },
   {
-   "pref": "N43:o",
-   "url": "https://www.doggypark-bellhouse.com/利用規約/",
+   "pref": "N44:o",
+   "url": "https://www.rokuzaemon-tsg.com/",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
   },
   {
-   "pref": "N43:o",
-   "url": "https://www.doggypark-bellhouse.com/利用料金/",
+   "pref": "N44:o",
+   "url": "http://www.oarai-outlet.com/static.php?mode=service2",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
   },
   {
-   "pref": "N43:o",
-   "url": "http://www.inunomori.com/kiyaku2.html",
+   "pref": "N44:o",
+   "url": "http://www.nasu-lallure.com/",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
   },
   {
-   "pref": "N43:o",
-   "url": "http://www.inunomori.com/contact.html",
+   "pref": "N44:o",
+   "url": "https://nasu-oukoku.com/information/",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://www.tambara.co.jp/lavenderpark/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "https://www.michinoeki-ueno.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "https://inahoyama.com/%e3%82%8f%e3%82%93%e3%81%a1%e3%82%83%e3%82%93%e9%80%a3%e3%82%8c%e3%81%ae%e3%81%8a%e5%ae%a2%e6%a7%98/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "https://lifepia.jp/%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%91%E3%83%BC%E3%82%AF%E5%AE%AE%E6%B2%A2%E6%B9%96%EF%BC%88%E9%A3%AF%E8%83%BD%E5%B8%82%EF%BC%89/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "https://t-doitsumura.co.jp/experience/wanchan-land/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://www.lwgarden.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://www.tef.or.jp/kopgp/dogrun.jsp",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://aozorun.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://dapplebackcafe.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://www.sagamihara.kanagawa-park.or.jp/dogrun.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://ao-wan.pecori.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://peace-wanko.jp/facility/jinseki.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://koimonji.moto-nari.com/sisetu.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "https://www.wanpara.jp/takayama/faciliteslist/%E3%83%89%E3%83%83%E3%82%B0%E3%83%A9%E3%83%B3-2/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://www.miyama-gujo.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://hamashoden.com/index.php",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://www.izuhakone.co.jp/jukkoku-cable/dogrun/index.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "https://www.makaino.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://granpal.com/dog/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://www.subashiri.jp/index.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://rinku-beach.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://www.lacoda.jp/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://wowpark.net/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://www.nga.or.jp/park/syonai1.html",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
+  },
+  {
+   "pref": "N44:o",
+   "url": "http://misawa-ryokuka.jimdo.com/",
+   "noscript": true,
+   "follow": "(?i)(dog|ドッグ|ラン|price|ryokin|料金|fee|access|アクセス|about|概要|info|rule|kiyaku|規約|guide|annai|案内|riyou|利用|初めて|pet|ペット|wan)",
+   "max": 3
   }
  ]
 }
