@@ -1,0 +1,33 @@
+# 一時の試し。ペットホテル写真の見本一覧（目で見る確認）。終わったら消す。
+name: seo-helper
+on:
+  push:
+    branches: ['NORI-silver-ph78h']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          pip install -q pillow "opencv-python-headless<5"
+          cp .github/workflows/*ph78more.py tools/ph70more.py
+          cp .github/workflows/*sheet.py tools/ph78sheet.py
+      - name: 試し（読むだけ）
+        run: |
+          python3 tools/ph70more.py 300 2>&1 | tail -16
+          python3 tools/ph78sheet.py
+      - name: 見本を別の枝に置く
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/pub && mkdir /tmp/pub && cp -r sheet78 out78/img out78/index.json /tmp/pub/
+          git checkout -q --orphan sheet78; git rm -rf -q . ; cp -r /tmp/pub/* .; git add -A
+          git commit -qm "ph78 sheet"; git push -f origin HEAD:refs/heads/NORI-silver-ph78h-out
+          git log -1 --format='HEAD %H'
