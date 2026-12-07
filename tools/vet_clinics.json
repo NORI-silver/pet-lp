@@ -216,7 +216,10 @@
    "src": "https://tvma.or.jp/clinic/森下小鳥病院/",
    "checked": "2026-11-15",
    "tel": "03-3862-6535",
-   "tel_src": "https://tvma.or.jp/clinic/森下小鳥病院/"
+   "tel_src": "https://tvma.or.jp/clinic/森下小鳥病院/",
+   "src_name": "台東区内の動物病院の一覧",
+   "hours_src": "https://www.bird-clinic.com/",
+   "hours_checked": "2026-12-06"
   },
   {
    "id": "G13266",
@@ -409,30 +412,10 @@
     "健康診断"
    ],
    "depts_src": "http://www.cocoonpetclinic.com/",
-   "depts_checked": "2026-11-15"
-  },
-  {
-   "id": "G13051",
-   "name": "ポラン動物病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区大泉町5-15-1",
-   "hours": "9:00〜12:00・16:00〜18:30（金曜は午後休診）",
-   "closed": "火曜日",
-   "animals": "イヌ・ネコ",
-   "services": "駐車場3台・ペットホテル・トリミング",
-   "pay": "",
-   "url": "https://www.polan-ah.com/",
-   "src": "https://tvma.or.jp/clinic/ポラン動物病院/",
-   "checked": "2026-11-15",
-   "depts": [
-    "一般診療",
-    "行動治療科",
-    "歯科",
-    "動物ドック"
-   ],
-   "depts_src": "https://www.polan-ah.com/",
-   "depts_checked": "2026-11-15"
+   "depts_checked": "2026-11-15",
+   "tel": "03-6915-9767",
+   "tel_src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
+   "src_name": "東京都獣医師会の動物病院検索"
   },
   {
    "id": "G13061",
@@ -561,22 +544,10 @@
    "pay": "",
    "url": "http://www.krinkai-vet.com/",
    "src": "https://tvma.or.jp/clinic/葛西りんかい動物病院/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13124",
-   "name": "宍戸動物病院",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区中央4-21-17",
-   "hours": "9:00〜12:00・16:00〜19:00（予約診療）",
-   "closed": "木曜日・日曜日・祝日",
-   "animals": "イヌ・ネコ・トリ・ウサギ・ハムスター・モルモット・フェレット",
-   "services": "駐車場10台",
-   "pay": "",
-   "url": "http://www.shishido-ah.com/",
-   "src": "https://tvma.or.jp/clinic/宍戸動物病院/",
-   "checked": "2026-11-15"
+   "checked": "2026-11-15",
+   "tel": "03-6808-6712",
+   "tel_src": "https://www.city.edogawa.tokyo.jp/e055/kurashi/animal/inu/kyoukenbyou.html",
+   "src_name": "東京都獣医師会の動物病院検索"
   },
   {
    "id": "G13145",
@@ -854,42 +825,6 @@
    "checked": "2026-11-15",
    "tel": "03-5438-5670",
    "tel_src": "https://tvma.or.jp/clinic/フルヤペットクリニック/"
-  },
-  {
-   "id": "G13464",
-   "name": "コクーンペットクリニック",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区石神井町4丁目27番31号",
-   "tel": "03-6915-9767",
-   "tel_src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
-   "checked": "2026-12-01",
-   "url": "http://www.cocoonpetclinic.com/",
-   "src": "https://tvma.or.jp/clinic/%e3%82%b3%e3%82%af%e3%83%bc%e3%83%b3%e3%83%9a%e3%83%83%e3%83%88%e3%82%af%e3%83%aa%e3%83%8b%e3%83%83%e3%82%af/",
-   "src_name": "東京都獣医師会の動物病院検索",
-   "hours": "午前：9:00~12:00／午後：16:00~19:00 変則：日曜は9:00~11:00",
-   "closed": "月曜日／祝日",
-   "animals": "犬・猫・ウサギ・ハムスター・モルモット",
-   "services": "パーキング1台・ペットホテル・トリミング",
-   "pay": ""
-  },
-  {
-   "id": "G13560",
-   "name": "葛西りんかい動物病院",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区中葛西6丁目2番3号",
-   "tel": "03-6808-6712",
-   "tel_src": "https://www.city.edogawa.tokyo.jp/e055/kurashi/animal/inu/kyoukenbyou.html",
-   "checked": "2026-12-01",
-   "url": "http://www.krinkai-vet.com/",
-   "src": "https://tvma.or.jp/clinic/%e8%91%9b%e8%a5%bf%e3%82%8a%e3%82%93%e3%81%8b%e3%81%84%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
-   "src_name": "東京都獣医師会の動物病院検索",
-   "hours": "午前：9:00~12:00／午後：16:00~19:00 変則：水曜・祝日は午後休診",
-   "closed": "日曜日",
-   "animals": "犬・猫",
-   "services": "パーキング1台・ペットホテル・トリミング",
-   "pay": ""
   },
   {
    "id": "G36036",
@@ -1862,26 +1797,6 @@
    "pay": ""
   },
   {
-   "id": "G13599",
-   "name": "森下小鳥病院",
-   "pref": "東京都",
-   "city": "台東区",
-   "addr": "東京都台東区浅草橋1丁目32番6号(5階)",
-   "tel": "03-5603-2950",
-   "tel_src": "https://www.city.taito.lg.jp/kurashi/pet/pet/byoin.files/R8doubutubyouinn.xlsx",
-   "checked": "2026-11-30",
-   "url": "https://www.bird-clinic.com/",
-   "src": "https://www.city.taito.lg.jp/kurashi/pet/pet/byoin.files/R8doubutubyouinn.xlsx",
-   "src_name": "台東区内の動物病院の一覧",
-   "hours": "9:00〜12:00・15:00〜18:00",
-   "closed": "祝日",
-   "animals": "",
-   "services": "",
-   "pay": "",
-   "hours_src": "https://www.bird-clinic.com/",
-   "hours_checked": "2026-12-06"
-  },
-  {
    "id": "G51538",
    "name": "井上動物病院",
    "pref": "埼玉県",
@@ -2806,32 +2721,6 @@
    "url": "https://www.kaminoge-ahp.com/",
    "src": "https://tvma.or.jp/clinic/かみのげ動物病院/",
    "checked": "2026-11-15"
-  },
-  {
-   "id": "G13041",
-   "name": "タム動物病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区田柄1-12-1",
-   "hours": "9:00〜13:00・16:00〜19:00",
-   "closed": "火曜日・祝日",
-   "animals": "イヌ・ネコ",
-   "services": "駐車場3台・ペットホテル・トリミング",
-   "pay": "カード利用不可",
-   "url": "http://www.tamu-ah.com/",
-   "src": "https://tvma.or.jp/clinic/タム動物病院/",
-   "checked": "2026-11-15",
-   "depts": [
-    "内科",
-    "外科",
-    "皮膚科",
-    "消化器科",
-    "眼科",
-    "呼吸器科",
-    "健康診断"
-   ],
-   "depts_src": "http://www.tamu-ah.com/",
-   "depts_checked": "2026-11-15"
   },
   {
    "id": "G27044",
@@ -3921,26 +3810,6 @@
    "checked": "2026-11-15"
   },
   {
-   "id": "G13050",
-   "name": "ひまわり動物病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区大泉学園町4-21-8",
-   "hours": "9:00〜12:00・16:00〜19:00（日曜・祝日は午後休診）",
-   "closed": "",
-   "animals": "イヌ・ネコ・ウサギ・ハムスター・モルモット",
-   "services": "",
-   "pay": "",
-   "url": "http://www7a.biglobe.ne.jp/~himawari-AH/",
-   "src": "https://tvma.or.jp/clinic/ひまわり動物病院/",
-   "checked": "2026-11-15",
-   "depts": [
-    "わんにゃんドック"
-   ],
-   "depts_src": "http://www7a.biglobe.ne.jp/~himawari-AH/",
-   "depts_checked": "2026-11-15"
-  },
-  {
    "id": "G13088",
    "name": "荻窪ツイン動物病院",
    "pref": "東京都",
@@ -4112,7 +3981,12 @@
    "closed": "",
    "animals": "犬・猫・ウサギ・ハムスター・モルモット",
    "services": "",
-   "pay": ""
+   "pay": "",
+   "depts": [
+    "わんにゃんドック"
+   ],
+   "depts_src": "http://www7a.biglobe.ne.jp/~himawari-AH/",
+   "depts_checked": "2026-11-15"
   },
   {
    "id": "G13648",
@@ -6184,21 +6058,6 @@
    "pay": ""
   },
   {
-   "id": "G13001",
-   "name": "世田谷動物医療センター",
-   "pref": "東京都",
-   "city": "世田谷区",
-   "addr": "東京都世田谷区世田谷1-24-11",
-   "hours": "9:00〜12:00・14:00〜19:00（日祝は午後休診）",
-   "closed": "",
-   "animals": "イヌ・ネコ・トリ・ウサギ・ハムスター・モルモット・フェレット・爬虫類・両生類・観賞魚",
-   "services": "ペットホテル・トリミング",
-   "pay": "カード利用不可",
-   "url": "https://setagaya-ah.jp/",
-   "src": "https://tvma.or.jp/clinic/世田谷動物医療センター/",
-   "checked": "2026-11-15"
-  },
-  {
    "id": "G13270",
    "name": "くろだ動物病院",
    "pref": "東京都",
@@ -6887,6 +6746,53 @@
    "pay_checked": "2026-12-07"
   },
   {
+   "id": "G13456",
+   "name": "タム動物病院",
+   "pref": "東京都",
+   "city": "練馬区",
+   "addr": "東京都練馬区田柄1丁目12番1号",
+   "tel": "03-3975-8514",
+   "tel_src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
+   "checked": "2026-12-01",
+   "url": "http://www.tamu-ah.com/",
+   "src": "https://tvma.or.jp/clinic/%e3%82%bf%e3%83%a0%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
+   "src_name": "東京都獣医師会の動物病院検索",
+   "hours": "午前：9:00~13:00／午後：16:00~19:00 変則：",
+   "closed": "火曜日／祝日",
+   "animals": "犬・猫",
+   "services": "パーキング3台・ペットホテル・トリミング",
+   "pay": "カード利用不可",
+   "depts": [
+    "内科",
+    "外科",
+    "皮膚科",
+    "消化器科",
+    "眼科",
+    "呼吸器科",
+    "健康診断"
+   ],
+   "depts_src": "http://www.tamu-ah.com/",
+   "depts_checked": "2026-11-15"
+  },
+  {
+   "id": "G13362",
+   "name": "世田谷動物医療センター",
+   "pref": "東京都",
+   "city": "世田谷区",
+   "addr": "東京都世田谷区世田谷1-24-11",
+   "tel": "03-3428-0365",
+   "tel_src": "https://www.city.setagaya.lg.jp/documents/711/20261028juuishikai.pdf",
+   "checked": "2026-12-01",
+   "url": "https://setagaya-ah.jp/",
+   "src": "https://tvma.or.jp/clinic/%e4%b8%96%e7%94%b0%e8%b0%b7%e5%8b%95%e7%89%a9%e5%8c%bb%e7%99%82%e3%82%bb%e3%83%b3%e3%82%bf%e3%83%bc/",
+   "src_name": "東京都獣医師会の動物病院検索",
+   "hours": "午前：9:00~12:00／午後：14:00~19:00 変則：日曜・祝日は午後休診",
+   "closed": "",
+   "animals": "犬・猫・鳥・ウサギ・ハムスター・モルモット・フェレット・爬虫類・両生類・観賞魚",
+   "services": "ペットホテル・トリミング",
+   "pay": "カード利用不可"
+  },
+  {
    "id": "G13483",
    "name": "ポラン動物病院",
    "pref": "東京都",
@@ -6902,7 +6808,15 @@
    "closed": "火曜日／金曜日",
    "animals": "犬・猫",
    "services": "パーキング3台・ペットホテル・トリミング",
-   "pay": ""
+   "pay": "",
+   "depts": [
+    "一般診療",
+    "行動治療科",
+    "歯科",
+    "動物ドック"
+   ],
+   "depts_src": "https://www.polan-ah.com/",
+   "depts_checked": "2026-11-15"
   },
   {
    "id": "G50804",
@@ -6956,24 +6870,6 @@
    "closed": "水",
    "animals": "",
    "services": "",
-   "pay": ""
-  },
-  {
-   "id": "G13456",
-   "name": "タム動物病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区田柄1丁目12番1号",
-   "tel": "03-3975-8514",
-   "tel_src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
-   "checked": "2026-12-01",
-   "url": "http://www.tamu-ah.com/",
-   "src": "https://tvma.or.jp/clinic/%e3%82%bf%e3%83%a0%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
-   "src_name": "東京都獣医師会の動物病院検索",
-   "hours": "午前：9:00~13:00／午後：16:00~19:00 変則：",
-   "closed": "火曜日／祝日",
-   "animals": "犬・猫",
-   "services": "パーキング3台・ペットホテル・トリミング",
    "pay": ""
   },
   {
@@ -7049,7 +6945,10 @@
    "pay": "",
    "url": "http://luna-pet.com",
    "src": "https://tvma.or.jp/clinic/LUNAペットクリニック潮見/",
-   "checked": "2026-11-15"
+   "checked": "2026-11-15",
+   "tel": "03-5632-6566",
+   "tel_src": "https://www.city.koto.lg.jp/260401/kurashi/dobutsu/petto/documents/8doubutubyouin.pdf",
+   "src_name": "江東区の契約動物病院の一覧"
   },
   {
    "id": "G13204",
@@ -7384,24 +7283,6 @@
    "pay": ""
   },
   {
-   "id": "G13362",
-   "name": "世田谷動物医療センター",
-   "pref": "東京都",
-   "city": "世田谷区",
-   "addr": "東京都世田谷区世田谷1-24-11",
-   "tel": "03-3428-0365",
-   "tel_src": "https://www.city.setagaya.lg.jp/documents/711/20261028juuishikai.pdf",
-   "checked": "2026-12-01",
-   "url": "https://setagaya-ah.jp/",
-   "src": "https://tvma.or.jp/clinic/%e4%b8%96%e7%94%b0%e8%b0%b7%e5%8b%95%e7%89%a9%e5%8c%bb%e7%99%82%e3%82%bb%e3%83%b3%e3%82%bf%e3%83%bc/",
-   "src_name": "東京都獣医師会の動物病院検索",
-   "hours": "午前：9:00~12:00／午後：14:00~19:00 変則：日曜・祝日は午後休診",
-   "closed": "",
-   "animals": "犬・猫・鳥・ウサギ・ハムスター・モルモット・フェレット・爬虫類・両生類・観賞魚",
-   "services": "ペットホテル・トリミング",
-   "pay": ""
-  },
-  {
    "id": "G50441",
    "name": "みどりが丘動物病院",
    "pref": "千葉県",
@@ -7436,21 +7317,6 @@
    "animals": "イヌ・ネコ・トリ・ウサギ・ハムスター・モルモット・フェレット",
    "services": "",
    "pay": ""
-  },
-  {
-   "id": "G13004",
-   "name": "クローバー動物病院",
-   "pref": "東京都",
-   "city": "世田谷区",
-   "addr": "東京都世田谷区玉川1-17-22",
-   "hours": "10:00〜12:30・16:00〜19:00",
-   "closed": "",
-   "animals": "イヌ・ネコ",
-   "services": "駐車場1台",
-   "pay": "",
-   "url": "https://www.cloverah.com/",
-   "src": "https://tvma.or.jp/clinic/クローバー動物病院/",
-   "checked": "2026-11-15"
   },
   {
    "id": "G13012",
@@ -7515,7 +7381,10 @@
     "健康診断"
    ],
    "depts_src": "https://akasaka.sakura.ne.jp/",
-   "depts_checked": "2026-11-15"
+   "depts_checked": "2026-11-15",
+   "tel": "03-3999-4555",
+   "tel_src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
+   "src_name": "練馬区の狂犬病予防注射済票の交付ができる動物病院の一覧"
   },
   {
    "id": "G13140",
@@ -10471,8 +10340,8 @@
    "city": "堺市",
    "addr": "大阪府堺市北区東雲東町2-5",
    "hours": "9:00〜11:30・16:00〜18:00",
-   "closed": "",
-   "animals": "",
+   "closed": "木曜日",
+   "animals": "犬・ネコ",
    "services": "駐車場11台",
    "pay": "",
    "url": "https://www.cookie-ah.com/",
@@ -10480,7 +10349,11 @@
    "checked": "2026-11-26",
    "src_name": "病院の公式サイト",
    "hours_src": "https://www.cookie-ah.com/",
-   "hours_checked": "2026-12-06"
+   "hours_checked": "2026-12-06",
+   "tel": "072-251-1616",
+   "tel_src": "https://www.city.sakai.lg.jp/kurashi/dobutsu/dogcat/inutoroku/ichiran.html",
+   "park_src": "https://www.cookie-ah.com/",
+   "park_checked": "2026-12-06"
   },
   {
    "id": "G28076",
@@ -10725,14 +10598,16 @@
    "hours": "9:00〜11:45・16:00〜18:45",
    "closed": "木曜日",
    "animals": "犬・猫のみ",
-   "services": "公式サイトに「2022年10月12日以降犬猫のみの診療」と書いてある",
+   "services": "駐車場あり・ペットホテル",
    "pay": "",
    "url": "https://minamiah.crayonsite.net/",
    "src": "https://minamiah.crayonsite.net/",
    "checked": "2026-11-26",
    "src_name": "病院の公式サイト",
    "hours_src": "https://minamiah.crayonsite.net/",
-   "hours_checked": "2026-12-07"
+   "hours_checked": "2026-12-07",
+   "svc_src": "https://minamiah.crayonsite.net/",
+   "svc_checked": "2026-12-07"
   },
   {
    "id": "G34180",
@@ -11137,7 +11012,9 @@
    "url": "http://fureai-ah.net/hospital_guide/index.html",
    "src": "http://fureai-ah.net/hospital_guide/index.html",
    "checked": "2026-11-26",
-   "src_name": "病院の公式サイト"
+   "src_name": "病院の公式サイト",
+   "tel": "0176-51-0911",
+   "tel_src": "https://aomori-jyuishikai.jp/district/kamitousan/"
   },
   {
    "id": "G02003",
@@ -11153,7 +11030,9 @@
    "url": "https://gorivet.com/",
    "src": "https://gorivet.com/",
    "checked": "2026-11-26",
-   "src_name": "病院の公式サイト"
+   "src_name": "病院の公式サイト",
+   "tel": "0172-32-3808",
+   "tel_src": "https://aomori-jyuishikai.jp/district/hirosaki/"
   },
   {
    "id": "G12050",
@@ -11688,22 +11567,10 @@
     "健康診断"
    ],
    "depts_src": "http://www.minamigaoka12-ah.com/",
-   "depts_checked": "2026-11-15"
-  },
-  {
-   "id": "G13056",
-   "name": "ひびの動物病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区中村北4-5-1",
-   "hours": "9:00〜12:00・16:00〜19:30（水曜・日曜は午後休診）",
-   "closed": "祝日",
-   "animals": "イヌ・ネコ・ウサギ・ハムスター・モルモット",
-   "services": "駐車場1台・ペットホテル・トリミング",
-   "pay": "カード利用不可",
-   "url": "http://www.hibino-dogcat.com",
-   "src": "https://tvma.or.jp/clinic/ひびの動物病院/",
-   "checked": "2026-11-15"
+   "depts_checked": "2026-11-15",
+   "tel": "03-3904-2812",
+   "tel_src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
+   "src_name": "東京都獣医師会の動物病院検索"
   },
   {
    "id": "G13066",
@@ -11793,22 +11660,10 @@
    "pay": "カード利用不可",
    "url": "http://www.poplar-vet.com/",
    "src": "https://tvma.or.jp/clinic/ポプラ動物病院/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13129",
-   "name": "北小岩動物病院",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区北小岩4-39-1",
-   "hours": "10:00〜13:00・17:00〜20:00",
-   "closed": "木曜日",
-   "animals": "イヌ・ネコ・トリ・ウサギ・ハムスター・モルモット",
-   "services": "駐車場2台・ペットホテル",
-   "pay": "カード利用不可",
-   "url": "http://kitakoiwa-vet.com/",
-   "src": "https://tvma.or.jp/clinic/北小岩動物病院/",
-   "checked": "2026-11-15"
+   "checked": "2026-11-15",
+   "tel": "03-3616-8630",
+   "tel_src": "https://www.city.edogawa.tokyo.jp/e055/kurashi/animal/inu/kyoukenbyou.html",
+   "src_name": "東京都獣医師会の動物病院検索"
   },
   {
    "id": "G13143",
@@ -12679,26 +12534,6 @@
    "animals": "",
    "services": "",
    "pay": ""
-  },
-  {
-   "id": "G27300",
-   "name": "クッキー動物病院",
-   "pref": "大阪府",
-   "city": "堺市",
-   "addr": "大阪府堺市北区東雲東町2丁5-25",
-   "tel": "072-251-1616",
-   "tel_src": "https://www.city.sakai.lg.jp/kurashi/dobutsu/dogcat/inutoroku/ichiran.html",
-   "checked": "2026-12-05",
-   "url": "",
-   "src": "https://sakaishijuuishikai.info/search-ah/kita/",
-   "src_name": " 堺市獣医師会の動物病院検索",
-   "hours": "9:00〜12:00・17:00〜19:30",
-   "closed": "木曜日",
-   "animals": "犬・ネコ",
-   "services": "駐車場11台",
-   "pay": "",
-   "park_src": "https://www.cookie-ah.com/",
-   "park_checked": "2026-12-06"
   },
   {
    "id": "G51405",
@@ -14051,6 +13886,42 @@
    "pay_checked": "2026-12-07"
   },
   {
+   "id": "G13438",
+   "name": "ひびの動物病院",
+   "pref": "東京都",
+   "city": "練馬区",
+   "addr": "東京都練馬区中村北4丁目5番1号",
+   "tel": "03-5987-0660",
+   "tel_src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
+   "checked": "2026-12-01",
+   "url": "http://www.hibino-dogcat.com",
+   "src": "https://tvma.or.jp/clinic/%e3%81%b2%e3%81%b3%e3%81%ae%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
+   "src_name": "東京都獣医師会の動物病院検索",
+   "hours": "午前：9:00~12:00／午後：16:00~19:30 変則：水曜・日曜は午後休診",
+   "closed": "祝日",
+   "animals": "犬・猫・ウサギ・ハムスター・モルモット",
+   "services": "パーキング1台・ペットホテル・トリミング",
+   "pay": "カード利用不可"
+  },
+  {
+   "id": "G13537",
+   "name": "北小岩動物病院",
+   "pref": "東京都",
+   "city": "江戸川区",
+   "addr": "東京都江戸川区北小岩4丁目39番1号",
+   "tel": "03-5668-5665",
+   "tel_src": "https://www.city.edogawa.tokyo.jp/e055/kurashi/animal/inu/kyoukenbyou.html",
+   "checked": "2026-12-01",
+   "url": "http://kitakoiwa-vet.com/",
+   "src": "https://tvma.or.jp/clinic/%e5%8c%97%e5%b0%8f%e5%b2%a9%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
+   "src_name": "東京都獣医師会の動物病院検索",
+   "hours": "午前：10:00~13:00／午後：17:00~20:00 変則：",
+   "closed": "木曜日",
+   "animals": "犬・猫・鳥・ウサギ・ハムスター・モルモット",
+   "services": "パーキング2台・ペットホテル",
+   "pay": "カード利用不可"
+  },
+  {
    "id": "G13005",
    "name": "下北沢動物病院",
    "pref": "東京都",
@@ -14321,92 +14192,6 @@
    "checked": "2026-11-15"
   },
   {
-   "id": "G13043",
-   "name": "田柄動物病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区春日町2-4-17",
-   "hours": "9:00〜12:00・16:00〜19:00",
-   "closed": "木曜日・祝日",
-   "animals": "イヌ・ネコ",
-   "services": "駐車場1台・トリミング",
-   "pay": "",
-   "url": "https://www.tagaraah.com/",
-   "src": "https://tvma.or.jp/clinic/田柄動物病院/",
-   "checked": "2026-11-15",
-   "depts": [
-    "内科",
-    "外科"
-   ],
-   "depts_src": "https://www.tagaraah.com/",
-   "depts_checked": "2026-11-15"
-  },
-  {
-   "id": "G13044",
-   "name": "ラフィキペットホスピタル",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区石神井町7-1-5 ムナカタビル1F",
-   "hours": "9:00〜12:00・14:00〜18:30（土曜午後は14:00〜17:30）",
-   "closed": "",
-   "animals": "イヌ・ネコ・ウサギ・ハムスター・モルモット",
-   "services": "駐車場2台・ペットホテル・トリミング",
-   "pay": "",
-   "url": "https://www.rafiki-ph.com/",
-   "src": "https://tvma.or.jp/clinic/ラフィキペットホスピタル/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13046",
-   "name": "イーズ動物病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区平和台3-18-1-1F",
-   "hours": "9:00〜12:00・16:00〜19:30（手術・検査は12:00〜16:00）",
-   "closed": "水曜日",
-   "animals": "イヌ・ネコ・ウサギ・ハムスター・モルモット・フェレット",
-   "services": "駐車場2台・ペットホテル・トリミング",
-   "pay": "",
-   "url": "http://ease-ah.com/",
-   "src": "https://tvma.or.jp/clinic/イーズ動物病院/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13047",
-   "name": "東京ラブリー動物病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区下石神井1-18-18",
-   "hours": "9:00〜12:00・13:00〜18:30",
-   "closed": "月曜日",
-   "animals": "イヌ・ネコ・トリ・ウサギ・ハムスター・モルモット",
-   "services": "駐車場1台・ペットホテル・トリミング",
-   "pay": "",
-   "url": "https://www.tokyolovely.com/",
-   "src": "https://tvma.or.jp/clinic/東京ラブリー動物病院/",
-   "checked": "2026-11-15",
-   "depts": [
-    "健康診断（動物ドック）"
-   ],
-   "depts_src": "https://www.tokyolovely.com/",
-   "depts_checked": "2026-11-15"
-  },
-  {
-   "id": "G13055",
-   "name": "ビアード動物病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区東大泉1-12-6",
-   "hours": "9:00〜12:00・15:30〜19:00",
-   "closed": "木曜日・祝日",
-   "animals": "イヌ・ネコ",
-   "services": "駐車場3台",
-   "pay": "",
-   "url": "https://beard222.jimdo.com/",
-   "src": "https://tvma.or.jp/clinic/ビアード動物病院/",
-   "checked": "2026-11-15"
-  },
-  {
    "id": "G13062",
    "name": "もりかわ動物病院",
    "pref": "東京都",
@@ -14464,21 +14249,6 @@
    "pay": "",
    "url": "http://www.ymt-vetcare.com",
    "src": "https://tvma.or.jp/clinic/山手動物病院/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13072",
-   "name": "市川動物病院",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区瑞江4-1-10",
-   "hours": "10:00〜12:00・16:00〜19:00（水曜は午前休診）",
-   "closed": "日曜日・祝日",
-   "animals": "イヌ・ネコ・トリ・ハムスター・モルモット・フェレット",
-   "services": "駐車場2台",
-   "pay": "",
-   "url": "http://www.ichikawa-animalhospital.com/index.html",
-   "src": "https://tvma.or.jp/clinic/市川動物病院/",
    "checked": "2026-11-15"
   },
   {
@@ -14572,36 +14342,6 @@
    "checked": "2026-11-15"
   },
   {
-   "id": "G13089",
-   "name": "米川動物病院",
-   "pref": "東京都",
-   "city": "杉並区",
-   "addr": "東京都杉並区荻窪3-12-5",
-   "hours": "9:00〜12:00・16:00〜19:00（日曜の午前は予約診療、水曜の午後は休診）",
-   "closed": "祝日",
-   "animals": "イヌ・ネコ",
-   "services": "駐車場2台・ペットホテル・トリミング",
-   "pay": "",
-   "url": "http://www.s-vet.com/map/44_yonekawa.html",
-   "src": "https://tvma.or.jp/clinic/米川動物病院/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13090",
-   "name": "もりぞう動物病院",
-   "pref": "東京都",
-   "city": "杉並区",
-   "addr": "東京都杉並区上荻2-21-25 アズマビル1F",
-   "hours": "9:00〜12:00・16:00〜20:00（日曜・祝日は午後休診）",
-   "closed": "",
-   "animals": "イヌ・ネコ",
-   "services": "駐車場1台・ペットホテル",
-   "pay": "",
-   "url": "http://www.morizo-ah.com/",
-   "src": "https://tvma.or.jp/clinic/もりぞう動物病院/",
-   "checked": "2026-11-15"
-  },
-  {
    "id": "G13093",
    "name": "オハナ動物病院",
    "pref": "東京都",
@@ -14659,21 +14399,6 @@
    "pay": "",
    "url": "http://shiotadoubutu.com/",
    "src": "https://tvma.or.jp/clinic/塩田動物病院/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13100",
-   "name": "ブルーミントン動物病院",
-   "pref": "東京都",
-   "city": "杉並区",
-   "addr": "東京都杉並区西荻南2-22-11",
-   "hours": "10:00〜12:30・16:00〜19:30（日曜は16:00〜18:00）",
-   "closed": "月曜日・木曜日",
-   "animals": "イヌ・ネコ・ウサギ・ハムスター・モルモット",
-   "services": "ペットホテル・トリミング",
-   "pay": "",
-   "url": "http://bloomington-vet.com/",
-   "src": "https://tvma.or.jp/clinic/ブルーミントン動物病院/",
    "checked": "2026-11-15"
   },
   {
@@ -14752,81 +14477,6 @@
    "depts_checked": "2026-11-15"
   },
   {
-   "id": "G13115",
-   "name": "赤塚ペットクリニック",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区北小岩6-1-11",
-   "hours": "10:00〜13:00・15:00〜18:00（日曜・祝日は予約診療）",
-   "closed": "火曜日",
-   "animals": "イヌ・ネコ・トリ・ハムスター・モルモット",
-   "services": "駐車場2台・ペットホテル・トリミング",
-   "pay": "",
-   "url": "http://www.a-p-c.com/",
-   "src": "https://tvma.or.jp/clinic/赤塚ペットクリニック/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13116",
-   "name": "ながしまペットクリニック",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区東小岩2-4-12",
-   "hours": "9:00〜12:00・15:00〜19:00（金曜の午後は16:00〜19:00）",
-   "closed": "日曜日・祝日",
-   "animals": "イヌ・ネコ・トリ・ウサギ・ハムスター・モルモット・フェレット",
-   "services": "駐車場2台・ペットホテル・トリミング",
-   "pay": "",
-   "url": "http://nagashimapet-c.com",
-   "src": "https://tvma.or.jp/clinic/ながしまペットクリニック/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13118",
-   "name": "二條動物病院",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区春江町2-48-14 田沢ビル1F",
-   "hours": "9:00〜12:00・16:00〜19:00（土曜の午後は15:00〜18:00、日曜・祝日は午後休診）",
-   "closed": "水曜日",
-   "animals": "イヌ・ネコ・ウサギ・ハムスター・モルモット・フェレット",
-   "services": "駐車場2台・ペットホテル",
-   "pay": "",
-   "url": "https://nijo-ah.com/",
-   "src": "https://tvma.or.jp/clinic/二條動物病院/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13119",
-   "name": "西葛西ペットクリニック",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区北葛西3-1-22",
-   "hours": "9:00〜12:00・16:00〜20:00（日曜・祝日は10:00〜12:30・14:00〜17:00）",
-   "closed": "",
-   "animals": "イヌ・ネコ・トリ・ウサギ・ハムスター・モルモット・フェレット",
-   "services": "駐車場6台・ペットホテル・トリミング",
-   "pay": "",
-   "url": "http://www.nishikasai-pc.com/",
-   "src": "https://tvma.or.jp/clinic/西葛西ペットクリニック/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13120",
-   "name": "大福犬猫病院",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区東葛西6-9-12 第2グランドコーワ1F",
-   "hours": "10:00〜12:30・16:00〜20:00（水曜は午後休診）",
-   "closed": "木曜日",
-   "animals": "イヌ・ネコ",
-   "services": "",
-   "pay": "",
-   "url": "http://kasaidaifuku.com/",
-   "src": "https://tvma.or.jp/clinic/大福犬猫病院/",
-   "checked": "2026-11-15"
-  },
-  {
    "id": "G13121",
    "name": "南小岩ペットクリニック医療サポートセンター",
    "pref": "東京都",
@@ -14839,36 +14489,6 @@
    "pay": "",
    "url": "http://www.minamikoiwapetclinic.jp",
    "src": "https://tvma.or.jp/clinic/南小岩ペットクリニック医療サポートセンター/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13125",
-   "name": "桜井動物病院",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区松江3-11-17",
-   "hours": "9:30〜13:00・16:00〜19:00（日曜・祝日は10:00〜13:00の予約診療）",
-   "closed": "",
-   "animals": "イヌ・ネコ・トリ・ウサギ・ハムスター・モルモット・フェレット",
-   "services": "駐車場2台",
-   "pay": "",
-   "url": "http://sakurai-vets.jp/",
-   "src": "https://tvma.or.jp/clinic/桜井動物病院/",
-   "checked": "2026-11-15"
-  },
-  {
-   "id": "G13126",
-   "name": "えじりペットクリニック",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区松島4-46-18 ANYビル1F",
-   "hours": "9:30〜12:00・16:00〜19:00（日曜は午後休診）",
-   "closed": "水曜日・祝日",
-   "animals": "イヌ・ネコ・トリ・ウサギ・ハムスター・モルモット・フェレット",
-   "services": "",
-   "pay": "",
-   "url": "http://ejiri-pc.com/",
-   "src": "https://tvma.or.jp/clinic/えじりペットクリニック/",
    "checked": "2026-11-15"
   },
   {
@@ -15463,7 +15083,7 @@
    "city": "堺市",
    "addr": "大阪府堺市西区浜寺諏訪森西4丁379",
    "hours": "9:00〜12:00・16:00〜19:00（日曜は9:00〜13:00）",
-   "closed": "",
+   "closed": "日曜午後 水曜完全予約制",
    "animals": "犬・猫",
    "services": "駐車場15台・WEB予約・トリミング・ペットホテル・健康診断・歯科・セカンドオピニオン",
    "pay": "",
@@ -15471,7 +15091,10 @@
    "src": "https://www.osakafuju.or.jp/search/sakai/details/066.html",
    "checked": "2026-11-15",
    "svc_src": "https://lamina-vet.com/",
-   "svc_checked": "2026-12-06"
+   "svc_checked": "2026-12-06",
+   "tel": "072-264-1212",
+   "tel_src": "https://www.city.sakai.lg.jp/kurashi/dobutsu/dogcat/inutoroku/ichiran.html",
+   "src_name": " 堺市獣医師会の動物病院検索"
   },
   {
    "id": "G27128",
@@ -18198,24 +17821,6 @@
    "pay": ""
   },
   {
-   "id": "G13438",
-   "name": "ひびの動物病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区中村北4丁目5番1号",
-   "tel": "03-5987-0660",
-   "tel_src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
-   "checked": "2026-12-01",
-   "url": "http://www.hibino-dogcat.com",
-   "src": "https://tvma.or.jp/clinic/%e3%81%b2%e3%81%b3%e3%81%ae%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
-   "src_name": "東京都獣医師会の動物病院検索",
-   "hours": "午前：9:00~12:00／午後：16:00~19:30 変則：水曜・日曜は午後休診",
-   "closed": "祝日",
-   "animals": "犬・猫・ウサギ・ハムスター・モルモット",
-   "services": "パーキング1台・ペットホテル・トリミング",
-   "pay": ""
-  },
-  {
    "id": "G13440",
    "name": "風祭動物病院",
    "pref": "東京都",
@@ -18267,25 +17872,13 @@
    "closed": "木曜日／祝日",
    "animals": "犬・猫",
    "services": "パーキング1台・トリミング",
-   "pay": ""
-  },
-  {
-   "id": "G13460",
-   "name": "南ヶ丘獣医科病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区南田中2丁目6番3号",
-   "tel": "03-3904-2812",
-   "tel_src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
-   "checked": "2026-12-01",
-   "url": "http://www.minamigaoka12-ah.com/",
-   "src": "https://tvma.or.jp/clinic/%e5%8d%97%e3%83%b6%e4%b8%98%e7%8d%a3%e5%8c%bb%e7%a7%91%e7%97%85%e9%99%a2/",
-   "src_name": "東京都獣医師会の動物病院検索",
-   "hours": "午前：9:00~13:00／午後：15:00~19:00 変則：日曜･祝日は10：00~14:00",
-   "closed": "木曜日",
-   "animals": "犬・猫・鳥・ウサギ・ハムスター・モルモット",
-   "services": "パーキング1台・ペットホテル・トリミング",
-   "pay": ""
+   "pay": "",
+   "depts": [
+    "内科",
+    "外科"
+   ],
+   "depts_src": "https://www.tagaraah.com/",
+   "depts_checked": "2026-11-15"
   },
   {
    "id": "G13465",
@@ -18339,7 +17932,12 @@
    "closed": "月曜日",
    "animals": "犬・猫・鳥・ウサギ・ハムスター・モルモット",
    "services": "パーキング1台・ペットホテル・トリミング",
-   "pay": ""
+   "pay": "",
+   "depts": [
+    "健康診断（動物ドック）"
+   ],
+   "depts_src": "https://www.tokyolovely.com/",
+   "depts_checked": "2026-11-15"
   },
   {
    "id": "G13473",
@@ -18411,24 +18009,6 @@
    "closed": "水曜日／祝日",
    "animals": "犬・猫",
    "services": "パーキング6台",
-   "pay": ""
-  },
-  {
-   "id": "G13524",
-   "name": "ポプラ動物病院",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区平井5丁目22番9号",
-   "tel": "03-3616-8630",
-   "tel_src": "https://www.city.edogawa.tokyo.jp/e055/kurashi/animal/inu/kyoukenbyou.html",
-   "checked": "2026-12-01",
-   "url": "http://www.poplar-vet.com/",
-   "src": "https://tvma.or.jp/clinic/%e3%83%9d%e3%83%97%e3%83%a9%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
-   "src_name": "東京都獣医師会の動物病院検索",
-   "hours": "午前：9:00~13:00／午後：16:00~19:00 変則：日曜祝日は午後は15:00~17:00",
-   "closed": "月曜日",
-   "animals": "犬・猫・鳥・ウサギ・ハムスター・モルモット",
-   "services": "パーキング1台",
    "pay": ""
   },
   {
@@ -18519,24 +18099,6 @@
    "closed": "日曜日／祝日",
    "animals": "犬・猫・鳥・ウサギ・ハムスター・モルモット・フェレット",
    "services": "パーキング2台・ペットホテル・トリミング",
-   "pay": ""
-  },
-  {
-   "id": "G13537",
-   "name": "北小岩動物病院",
-   "pref": "東京都",
-   "city": "江戸川区",
-   "addr": "東京都江戸川区北小岩4丁目39番1号",
-   "tel": "03-5668-5665",
-   "tel_src": "https://www.city.edogawa.tokyo.jp/e055/kurashi/animal/inu/kyoukenbyou.html",
-   "checked": "2026-12-01",
-   "url": "http://kitakoiwa-vet.com/",
-   "src": "https://tvma.or.jp/clinic/%e5%8c%97%e5%b0%8f%e5%b2%a9%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2/",
-   "src_name": "東京都獣医師会の動物病院検索",
-   "hours": "午前：10:00~13:00／午後：17:00~20:00 変則：",
-   "closed": "木曜日",
-   "animals": "犬・猫・鳥・ウサギ・ハムスター・モルモット",
-   "services": "パーキング2台・ペットホテル",
    "pay": ""
   },
   {
@@ -26232,24 +25794,6 @@
    "pay": ""
   },
   {
-   "id": "G02015",
-   "name": "ふれあい動物病院",
-   "pref": "青森県",
-   "city": "十和田市",
-   "addr": "青森県十和田市西二十二番町5-1",
-   "tel": "0176-51-0911",
-   "tel_src": "https://aomori-jyuishikai.jp/district/kamitousan/",
-   "checked": "2026-11-30",
-   "url": "",
-   "src": "https://aomori-jyuishikai.jp/district/kamitousan/",
-   "src_name": "青森県獣医師会の会員動物病院紹介",
-   "hours": "",
-   "closed": "",
-   "animals": "",
-   "services": "",
-   "pay": ""
-  },
-  {
    "id": "G02021",
    "name": "アリス動物病院",
    "pref": "青森県",
@@ -26260,24 +25804,6 @@
    "checked": "2026-11-30",
    "url": "",
    "src": "https://aomori-jyuishikai.jp/district/sanpachi/",
-   "src_name": "青森県獣医師会の会員動物病院紹介",
-   "hours": "",
-   "closed": "",
-   "animals": "",
-   "services": "",
-   "pay": ""
-  },
-  {
-   "id": "G02048",
-   "name": "ごり動物病院",
-   "pref": "青森県",
-   "city": "弘前市",
-   "addr": "青森県弘前市安原１丁目1-8",
-   "tel": "0172-32-3808",
-   "tel_src": "https://aomori-jyuishikai.jp/district/hirosaki/",
-   "checked": "2026-11-30",
-   "url": "",
-   "src": "https://aomori-jyuishikai.jp/district/hirosaki/",
    "src_name": "青森県獣医師会の会員動物病院紹介",
    "hours": "",
    "closed": "",
@@ -26369,24 +25895,6 @@
    "url": "",
    "src": "https://www.city.minoh.lg.jp/animal/inu_folder/documents/ukeiredoubutubyouin_r6.pdf",
    "src_name": "箕面市の動物病院の一覧",
-   "hours": "",
-   "closed": "",
-   "animals": "",
-   "services": "",
-   "pay": ""
-  },
-  {
-   "id": "G13436",
-   "name": "上田動物病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区中村南3丁目16番2号",
-   "tel": "03-3999-4555",
-   "tel_src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
-   "checked": "2026-11-30",
-   "url": "",
-   "src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
-   "src_name": "練馬区の狂犬病予防注射済票の交付ができる動物病院の一覧",
    "hours": "",
    "closed": "",
    "animals": "",
@@ -37750,7 +37258,9 @@
    "hours_src": "https://shippo-animal.com/",
    "hours_checked": "2026-12-07",
    "svc_src": null,
-   "svc_checked": null
+   "svc_checked": null,
+   "tel": "045-741-3304",
+   "tel_src": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/pet-dobutsu/aigo/hiyojosei/castration.files/0142_20261019.pdf"
   },
   {
    "id": "G14247",
@@ -40212,7 +39722,8 @@
    "src": "https://tvma.or.jp/clinic/KAZU動物病院/",
    "checked": "2026-11-15",
    "tel": "03-3993-9789",
-   "tel_src": "https://tvma.or.jp/clinic/KAZU動物病院/"
+   "tel_src": "https://tvma.or.jp/clinic/KAZU動物病院/",
+   "src_name": "練馬区の狂犬病予防注射済票の交付ができる動物病院の一覧"
   },
   {
    "id": "G13095",
@@ -41175,13 +40686,15 @@
    "addr": "神奈川県横浜市港南区大久保1丁目19-10",
    "hours": "",
    "closed": "",
-   "animals": "犬・猫・うさぎ・ハムスター・フェレット・その他は要確認",
-   "services": "公式サイトに「その他小動物」の記載あり（診る種類は要確認）",
+   "animals": "犬・猫・うさぎ・ハムスター・フェレット・その他小動物",
+   "services": "提携駐車場あり・トリミング",
    "pay": "",
    "url": "https://www.endou-animal.com/",
    "src": "https://www.endou-animal.com/",
    "checked": "2026-11-26",
-   "src_name": "病院の公式サイト"
+   "src_name": "病院の公式サイト",
+   "svc_src": "https://www.endou-animal.com/",
+   "svc_checked": "2026-12-07"
   },
   {
    "id": "G14191",
@@ -41731,7 +41244,9 @@
    "url": "http://www.yokota-ah.com/",
    "src": "http://www.yokota-ah.com/",
    "checked": "2026-11-26",
-   "src_name": "病院の公式サイト"
+   "src_name": "病院の公式サイト",
+   "tel": "017-742-6515",
+   "tel_src": "https://aomori-jyuishikai.jp/district/aomori/"
   },
   {
    "id": "G06041",
@@ -41891,7 +41406,9 @@
    "url": "https://yell-pet-clinic.com/",
    "src": "https://yell-pet-clinic.com/",
    "checked": "2026-11-26",
-   "src_name": "病院の公式サイト"
+   "src_name": "病院の公式サイト",
+   "tel": "042-513-3467",
+   "tel_src": "https://www.city.hachioji.tokyo.jp/kurashi/hoken/007/001/002/p002908_d/fil/R8itakubyouinn2.pdf"
   },
   {
    "id": "G14231",
@@ -45295,24 +44812,6 @@
    "tel_src": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/pet-dobutsu/aigo/hiyojosei/castration.files/0142_20261019.pdf",
    "checked": "2026-11-30",
    "url": "https://www.tsurubayashi-ah.com",
-   "src": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/pet-dobutsu/aigo/hiyojosei/castration.files/0142_20261019.pdf",
-   "src_name": "横浜市の猫の不妊去勢手術・マイクロチップ装着の登録動物病院の一覧",
-   "hours": "",
-   "closed": "",
-   "animals": "",
-   "services": "",
-   "pay": ""
-  },
-  {
-   "id": "G14284",
-   "name": "井土ケ谷しっぽ動物病院",
-   "pref": "神奈川県",
-   "city": "横浜市",
-   "addr": "神奈川県横浜市南区井土ケ谷下町16-3ﾘﾌﾞｾﾞ横浜ﾌﾞﾗｯｻﾑｺｰﾄ101",
-   "tel": "045-741-3304",
-   "tel_src": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/pet-dobutsu/aigo/hiyojosei/castration.files/0142_20261019.pdf",
-   "checked": "2026-11-30",
-   "url": "https://www.shippo-animal.com",
    "src": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/pet-dobutsu/aigo/hiyojosei/castration.files/0142_20261019.pdf",
    "src_name": "横浜市の猫の不妊去勢手術・マイクロチップ装着の登録動物病院の一覧",
    "hours": "",
@@ -65956,24 +65455,6 @@
    "hours": "9:00〜12:00・16:00〜19:00",
    "closed": "水曜・日曜予約診療・土曜午後手術",
    "animals": "",
-   "services": "",
-   "pay": ""
-  },
-  {
-   "id": "G27292",
-   "name": "ラミナ動物病院",
-   "pref": "大阪府",
-   "city": "堺市",
-   "addr": "大阪府堺市西区浜寺諏訪森町西4丁379",
-   "tel": "072-264-1212",
-   "tel_src": "https://www.city.sakai.lg.jp/kurashi/dobutsu/dogcat/inutoroku/ichiran.html",
-   "checked": "2026-12-05",
-   "url": "",
-   "src": "https://sakaishijuuishikai.info/search-ah/nishi/",
-   "src_name": " 堺市獣医師会の動物病院検索",
-   "hours": "9:00〜12:00(日曜のみ〜13:00)16:30〜19:30",
-   "closed": "日曜午後 水曜完全予約制",
-   "animals": "犬・ネコ",
    "services": "",
    "pay": ""
   },
@@ -98842,24 +98323,6 @@
    "pay": ""
   },
   {
-   "id": "G02043",
-   "name": "横田動物病院",
-   "pref": "青森県",
-   "city": "青森市",
-   "addr": "青森県青森市浜館2-13-12",
-   "tel": "017-742-6515",
-   "tel_src": "https://aomori-jyuishikai.jp/district/aomori/",
-   "checked": "2026-11-30",
-   "url": "",
-   "src": "https://aomori-jyuishikai.jp/district/aomori/",
-   "src_name": "青森県獣医師会の会員動物病院紹介",
-   "hours": "",
-   "closed": "",
-   "animals": "",
-   "services": "",
-   "pay": ""
-  },
-  {
    "id": "G02044",
    "name": "石澤動物病院",
    "pref": "青森県",
@@ -105794,24 +105257,6 @@
    "pay": ""
   },
   {
-   "id": "G13439",
-   "name": "KAZU動物病院",
-   "pref": "東京都",
-   "city": "練馬区",
-   "addr": "東京都練馬区桜台1丁目15番3号",
-   "tel": "03-3993-9787",
-   "tel_src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
-   "checked": "2026-11-30",
-   "url": "",
-   "src": "https://www.city.nerima.tokyo.jp/hokenfukushi/eisei/seikatsueisei/pet/inu/r3shuugouchuusha.html",
-   "src_name": "練馬区の狂犬病予防注射済票の交付ができる動物病院の一覧",
-   "hours": "",
-   "closed": "",
-   "animals": "",
-   "services": "",
-   "pay": ""
-  },
-  {
    "id": "G13441",
    "name": "桜台ペットクリニック",
    "pref": "東京都",
@@ -107156,24 +106601,6 @@
    "city": "八王子市",
    "addr": "東京都八王子市東浅川町528-28",
    "tel": "042-683-2788",
-   "tel_src": "https://www.city.hachioji.tokyo.jp/kurashi/hoken/007/001/002/p002908_d/fil/R8itakubyouinn2.pdf",
-   "checked": "2026-11-30",
-   "url": "",
-   "src": "https://www.city.hachioji.tokyo.jp/kurashi/hoken/007/001/002/p002908_d/fil/R8itakubyouinn2.pdf",
-   "src_name": "八王子市の犬の登録・注射済票の交付を委託している動物病院の一覧",
-   "hours": "",
-   "closed": "",
-   "animals": "",
-   "services": "",
-   "pay": ""
-  },
-  {
-   "id": "G13492",
-   "name": "エールペットクリニック",
-   "pref": "東京都",
-   "city": "福生市",
-   "addr": "東京都福生市南田園2-4-6",
-   "tel": "042-513-3467",
    "tel_src": "https://www.city.hachioji.tokyo.jp/kurashi/hoken/007/001/002/p002908_d/fil/R8itakubyouinn2.pdf",
    "checked": "2026-11-30",
    "url": "",
@@ -109586,24 +109013,6 @@
    "city": "江東区",
    "addr": "東京都江東区辰巳2-1-56",
    "tel": "03-5534-0306",
-   "tel_src": "https://www.city.koto.lg.jp/260401/kurashi/dobutsu/petto/documents/8doubutubyouin.pdf",
-   "checked": "2026-11-30",
-   "url": "",
-   "src": "https://www.city.koto.lg.jp/260401/kurashi/dobutsu/petto/documents/8doubutubyouin.pdf",
-   "src_name": "江東区の契約動物病院の一覧",
-   "hours": "",
-   "closed": "",
-   "animals": "",
-   "services": "",
-   "pay": ""
-  },
-  {
-   "id": "G13572",
-   "name": "ＬＵＮＡペットクリニック潮見",
-   "pref": "東京都",
-   "city": "江東区",
-   "addr": "東京都江東区潮見2-6-1",
-   "tel": "03-5632-6566",
    "tel_src": "https://www.city.koto.lg.jp/260401/kurashi/dobutsu/petto/documents/8doubutubyouin.pdf",
    "checked": "2026-11-30",
    "url": "",
