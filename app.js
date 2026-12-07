@@ -463,10 +463,11 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
       sd.disabled = true; ms.textContent = "送っています…";
       var body = new URLSearchParams({kind: "ext_ask", cat: "taxi", fid: card.id, name: nm.value.trim(), email: em.value.trim(), page: location.pathname, fields: JSON.stringify(x.f), pickup_at: String(x.ts), alts: alts.join(","),
         text: x.f.filter(function(r){ return r[1]; }).map(function(r){ return r[0] + "：" + r[1]; }).join("\n")});
+      track("inquiry_submit", {cat: "taxi", id: card.id, from: "ext"});
       fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
         if (j && j.ok) { ms.textContent = (j.queued ? j.send_at + "にお送りします。" : "お送りしました。") + j.due + "ごろまでにお返事がなければ、ほかの会社をメールでご案内します。"; track("generate_lead", {cat: "taxi", id: card.id, from: "ext"}); }
         else { sd.disabled = false; track("ext_fail", {why: String(j && j.error || "x").slice(0, 30)}); ms.textContent = j && j.error === "too_late" ? "お迎えの時刻までにお返事が間に合わないため、この会社には送れません。ほかの会社をお選びください。" : "送れませんでした。時間をおいて、もう一度お試しください。"; }
-      }).catch(function(){ sd.disabled = false; ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
+      }).catch(function(){ sd.disabled = false; track("ext_fail", {why: "network"}); ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
     });
     article.append(b, box);
   }
