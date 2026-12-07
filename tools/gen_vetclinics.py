@@ -55,7 +55,13 @@ WARD_SLUG = {
     "江南区": "konan-ku", "秋葉区": "akiha-ku", "西蒲区": "nishikan-ku",
     "青葉区": "aoba-ku", "港南区": "konan-ku", "都筑区": "tsuzuki-ku", "神奈川区": "kanagawa-ku", "港北区": "kohoku-ku",
     "金沢区": "kanazawa-ku", "戸塚区": "totsuka-ku", "磯子区": "isogo-ku", "鶴見区": "tsurumi-ku", "旭区": "asahi-ku",
-    "名東区": "meito-ku", "中川区": "nakagawa-ku", "千種区": "chikusa-ku",
+    "中川区": "nakagawa-ku", "千種区": "chikusa-ku",
+    "清田区": "kiyota-ku", "豊平区": "toyohira-ku", "手稲区": "teine-ku", "厚別区": "atsubetsu-ku", "白石区": "shiroishi-ku",
+    "早良区": "sawara-ku", "博多区": "hakata-ku", "城南区": "jonan-ku",
+    "宮城野区": "miyagino-ku", "若林区": "wakabayashi-ku", "太白区": "taihaku-ku", "泉区": "izumi-ku",
+    "多摩区": "tama-ku", "高津区": "takatsu-ku", "麻生区": "asao-ku", "川崎区": "kawasaki-ku", "幸区": "saiwai-ku", "中原区": "nakahara-ku", "宮前区": "miyamae-ku",
+    "小倉南区": "kokuraminami-ku", "小倉北区": "kokurakita-ku", "八幡西区": "yahatanishi-ku",
+    "稲毛区": "inage-ku", "名東区": "meito-ku",
 }
 
 def ward_of(c):
