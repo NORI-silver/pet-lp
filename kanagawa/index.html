@@ -1846,7 +1846,9 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     $("contactBox").hidden = !shown;
     if (shown && !prefOpen()) $("openNote").hidden = true; // ほかの県の会社が、お迎えか行き先の近くにいるとき
     var none = $("contactNone");
-    if (!bookable && quotesLoaded) {
+    var extAsk = quoteCards.some(function(c){ return c.display_only && extOk("taxi", c.id); }); // 提携していない会社にもカードのボタンから送れる（2026-12-07 本番で「問い合わせできる会社がない」と矛盾）
+    if (extAsk) $("openNote").hidden = true;
+    if (!bookable && !extAsk && quotesLoaded) {
       if (!none) { none = document.createElement("p"); none.id = "contactNone"; none.className = "contact-none"; $("contactBox").parentNode.insertBefore(none, $("contactBox")); }
       none.textContent = quoteCards.some(pendingPartner)
         ? "提携店はカードの「このサイトで条件を確認」から進めます。お送り先が決まるまで、ご連絡先の入力はいりません。"
@@ -1856,7 +1858,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
   }
   function syncOpenNote(){
     var v = $("pref").value, n = $("openNote");
-    n.hidden = prefOpen();
+    n.hidden = prefOpen() || !!(EXT && EXT.on && (EXT.ids.taxi || []).length); // 提携していない会社にも送れるので「まだありません」は出さない
     if (!n.hidden) n.textContent = v + "では、いまこのサイトから問い合わせできる会社はまだありません。お迎えの場所・日時と、ペットの種類・体重を入れると、会社の候補と料金の目安をご覧いただけます（ご連絡先の入力はいりません）。";
     syncContact();
   }
@@ -1940,7 +1942,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
   }
   // ── 提携していない会社への問い合わせ（/ext-ids.json に、送り先のメールがある会社のIDだけ。メールは公開しない） ──
   var EXT = {on: false, ids: {}};
-  try { fetch("/ext-ids.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ids) { EXT = j; if (typeof quoteCards !== "undefined" && quoteCards.length) drawCards(); } }).catch(function(){}); } catch (e) {}
+  try { fetch("/ext-ids.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ids) { EXT = j; if (typeof quoteCards !== "undefined" && quoteCards.length) drawCards(); syncOpenNote(); } }).catch(function(){}); } catch (e) {}
   function extOk(cat, id){ var staff = false; try { staff = localStorage.getItem("petStaff") === "1"; } catch (e) {} return (EXT.on || staff) && (EXT.ids[cat] || []).indexOf(id) >= 0; }
   function extTown(a){ return String(a || "").replace(/〒?\s*\d{3}[-‐ー−]?\d{4}\s*/, "").replace(/[0-9０-９].*$/, "").replace(/[一二三四五六七八九十〇]+(丁目|番地?|号).*$/, "").trim(); }
   function extFields(){
