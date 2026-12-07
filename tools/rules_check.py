@@ -33,6 +33,7 @@ PREF_SLUGS = {"hokkaido", "aomori", "iwate", "miyagi", "akita", "yamagata", "fuk
               "tokushima", "kagawa", "ehime", "kochi", "fukuoka", "saga", "nagasaki", "kumamoto", "oita", "miyazaki", "kagoshima", "okinawa",
               }  # 県のページ
 HOSP_SUB = {"night", "cat", "exotic", "large-dog", "visit"}  # 動物病院の条件のページ
+AREA_RE = re.compile(r"^[^\s]{1,14}?(市|区|町|村|郡)[^\s]{0,6}?\s*[（(]?\d+\s*(件|軒|か所|院|社|施設|団体|店)[)）]?$")  # 市区町村＋件数のリンク
 PREF_RE = re.compile(r"^(%s)(都|道|府|県)?(・[^\d（(]{1,8})?\s*([（(]?\d+\s*(件|軒|か所|院|社|施設|団体|店|頭)?[)）]?|[（(]?(0件|しらべ中|まだ)[)）]?)?$" % "|".join(PREFS))
 
 # 使わない言葉（seo_check.py の BAN・VERIFY_CLAIM のほか）。(正規表現, 理由)
@@ -80,6 +81,7 @@ REASONS = {
     "cardlink": "カードのリンクがその施設のことでない先（一覧・行き先なしの料金ページ）へ行く（Nori 11/29）",
     "matchform": "タクシー候補の判定に使う入力欄が初期表示されていない（Nori 11/26）",
     "words": "使わない言葉", "hole": "下書きの穴（◯◯など）", "removed": "消した部品がもどった", "tally": "運営側の集計を見せている", "kv": "キービジュアルがない", "trust": "運営者と掲載の基準への表示がない",
+    "areagrid": f"市区町村のリンクを{PREFGRID_MAX + 1}個以上たたまずに並べている（<details> でたたむ。12/7 /hospital/tokyo/ で22個・893px）",
     "prefgrid": f"都道府県のボタンを{PREFGRID_MAX + 1}個以上たたまずに並べている", "intro": f"さがす欄・見出しの前の文が{INTRO_MAX}字を超える",
     "search": "施設の分野で、さがす欄より前に記事・目次がある",
     "rival": "ほかのペット情報サイト・まとめサイト（競合）へリンクしている（Nori 11/22「老犬ケアのサイトにとばすとか強豪にリンクしてどうすんの？やめて」。施設の公式サイトに替えるか、公式サイトがなければ載せない。競合の一覧は rules_check.py の RIVALS）",
@@ -104,6 +106,7 @@ class Page(HTMLParser):
         s.stack, s.in_main, s.skip = [], False, 0
         s.text = []                 # (文, 外側にある details/select/footer/nav があるか)
         s.prefs = []                # たたんでいない都道府県のリンク・ボタン
+        s.areas = []                # たたんでいない市区町村のリンク
         s._a = None                 # いま開いている a・button の文
         s.intro, s.intro_done = 0, False
         s.wall, s.walls = 0, []
@@ -146,6 +149,7 @@ class Page(HTMLParser):
         if s.skip: return
         if tag in ("a", "button") and s._a is not None:
             if PREF_RE.match(s._a.strip()) and not s.folded(): s.prefs.append(s._a.strip())
+            elif AREA_RE.match(s._a.strip()) and not s.folded() and any(t == "li" for t, _ in s.stack): s.areas.append(s._a.strip())
             s._a = None
         while s.stack:
             t, _ = s.stack.pop()
@@ -203,6 +207,7 @@ def check_page(root, path):
     m = TALLY.search(body)
     if m: found.append(("tally", f"「{body[max(0, m.start() - 10):m.end() + 10].strip()}」"))
     if len(p.prefs) > PREFGRID_MAX: found.append(("prefgrid", f"{len(p.prefs)}個（<details> でたたむか、選択欄にする）"))
+    if len(p.areas) > PREFGRID_MAX: found.append(("areagrid", f"{len(p.areas)}個（「{p.areas[0]}」…）"))
     parts = [x for x in path.split("/") if x]
     info = bool(parts) and (parts[0] in FAC_CATS or parts[0] == "guide")
     # タクシーのページ（トップの写し）はフォームが先にあり、形が決まっているので入口の文は数えない。記事はリード文が少し長くてよい

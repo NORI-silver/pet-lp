@@ -474,8 +474,17 @@ def card(blk, h, cat, more=None, compact=False):
             val = f["sum"]
         _fl2.append((icn, lab, val, f))
     fl = _fl2
+    _hl = {}  # 料金の見出し（2026-12-07）：公式の文から「単位 ¥最安〜（税の表記）」。作れない文は公式の文のまま。全文は「詳しく見る」の先頭に残す
+    if cat in ("hotel", "trainer", "sitter"):
+        from pricefmt import headline as _headline
+        for _k, (icn, lab, val, f) in enumerate(fl):
+            if icn == "yen" and isinstance(f, dict) and val and val == f.get("v") and not f.get("sum"):
+                _hv = _headline(val, cat)
+                if _hv:
+                    _hl[_k] = _hv
+                    _full.append(("料金（全文）", val, f.get("src"), f.get("checked")))
     from cardtext import tidy as _tidy  # 写したままの印・区切り・かっこ・ほかの分野の文を取る（Nori 2026-11-30 のスクショ）
-    fl = [(i_, l_, _tidy(v_, l_, cat) if isinstance(v_, str) else v_, f_) for i_, l_, v_, f_ in fl]
+    fl = [(i_, l_, _hl[k_] if k_ in _hl else (_tidy(v_, l_, cat) if isinstance(v_, str) else v_), f_) for k_, (i_, l_, v_, f_) in enumerate(fl)]
     loc = "" if any(v == locv or (cat in ("trainer", "trim") and v and locv in v) for _, _, v, _ in fl) else f'<p class="pc-loc pin"><span>{E(locv)}</span></p>'  # 同じ文を2回出さない
     cl = h.get("closed")  # いま受け入れを休止（公式サイトの表示）。JSなしでも見える札と、さがす箱(find.js)が読む目印
     if cl: ot = ot[:-1] + ' data-closed="1">'
