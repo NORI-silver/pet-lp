@@ -1,346 +1,276 @@
 {
- "_note": "w-dogrun 12/7 #47",
+ "_note": "w-dogrun 12/7 #48",
  "search": [],
  "fetch": [
   {
-   "pref": "N47:o",
-   "url": "http://oki-park.jp/kaiyohaku/",
+   "pref": "N48:o",
+   "url": "https://www.pet-coo.com/shop/shop-detail/?sid=30",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.ginowankaihinkouen.jp/",
+   "pref": "N48:o",
+   "url": "https://www.petbox.co.jp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://k-kouenkousya.jp/kenkou/",
+   "pref": "N48:o",
+   "url": "https://azamasunsunbeach.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "https://mitinoeki-tarumizu.com/",
+   "pref": "N48:o",
+   "url": "https://cafe.mori-syouten.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.sakurajima.gr.jp/tourism/000354.html",
+   "pref": "N48:o",
+   "url": "https://npo-manpower.jimdofree.com/%E5%B8%82%E6%B0%91%E3%81%AE%E6%A3%AE-%E6%96%BD%E8%A8%AD-%E6%96%99%E9%87%91/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.city.odate.akita.jp/dcity/sitemanager.nsf/98aeab5db7ae34a949256b0000279dea/f7f04dde8b638034492572f300229f4f.html",
+   "pref": "N48:o",
+   "url": "https://sendai-green-association.jp/green/mizunomori/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "https://www.city.akita.lg.jp/kurashi/doro-koen/1003685/1007159/index.html",
+   "pref": "N48:o",
+   "url": "https://www.h-crescent.co.jp/sportspark/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "https://9638farm.com/2016/08/03/dogrun/",
+   "pref": "N48:o",
+   "url": "https://sagae-park.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.marinacity.com/",
+   "pref": "N48:o",
+   "url": "https://airportpark-fukushima.jp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "https://city-hakusan.com/shopping/road_station_sena/",
+   "pref": "N48:o",
+   "url": "https://www.shinobuyama.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://tak-rest.com/satoumi/",
+   "pref": "N48:o",
+   "url": "https://www.kaiseizan-park.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.kenminkouen.com/",
+   "pref": "N48:o",
+   "url": "https://tazawako-lakeresort.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.kgs-hokubupark.com/",
+   "pref": "N48:o",
+   "url": "https://wannyankai.com/aboutus/dogrunrin.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://ohata.jp/manyou/",
+   "pref": "N48:o",
+   "url": "https://donsoleil.asia/cafe.html",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.uchinoumipark.jp/map/terrace.htm",
+   "pref": "N48:o",
+   "url": "https://www.thepublic-park.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.mizubenomori.jp/",
+   "pref": "N48:o",
+   "url": "https://kgs-fureai.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "https://www.yumeminatotower.gr.jp/access/area/",
+   "pref": "N48:o",
+   "url": "https://yunokuninomori.jp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.yonago-navi.jp/yonago/shitamachi/sightseeing/minatoyama-park/",
+   "pref": "N48:o",
+   "url": "https://ishikawazoo.jp/tatsu_park/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "https://www.city.tendo.yamagata.jp/tourism/kanko/maizuruyama.html",
+   "pref": "N48:o",
+   "url": "https://dogelements.jp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.city.shinjo.yamagata.jp/k001/020/010/020/2571.html",
+   "pref": "N48:o",
+   "url": "https://www.dogruncafe-momo-notojima.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "https://www.daktari-bruschetta.info/pages/1765779/page_201803211553",
+   "pref": "N48:o",
+   "url": "https://hl-hills.jp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://aibei_.web.fc2.com/new-dogrun.html",
+   "pref": "N48:o",
+   "url": "https://asagroup.jp/nine/dog_run/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://bentenkan.jp/",
+   "pref": "N48:o",
+   "url": "https://www.mewship50.com/dogrun",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://petland-mikuni.com/dogrun",
+   "pref": "N48:o",
+   "url": "https://michinoeki-oyabe.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://ajim.info/",
+   "pref": "N48:o",
+   "url": "https://march-group.jp/kurobe/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.city.kurashiki.okayama.jp/dd.aspx?menuid=4714",
+   "pref": "N48:o",
+   "url": "https://dog-suiya.com/dogpark_cafe-2/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "https://www.miyazaki-city.tourism.or.jp/spot/10159",
+   "pref": "N48:o",
+   "url": "https://www.petcare-every.com/%E3%83%89%E3%83%83%E3%82%B0%E3%83%A9%E3%83%B3%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "https://www.city.miyakonojo.miyazaki.jp/soshiki/4/3397.html",
+   "pref": "N48:o",
+   "url": "https://soloiospace.com/dogrun/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://h.park-miyazaki.jp/",
+   "pref": "N48:o",
+   "url": "http://www.kantakunosato.co.jp/topic/doguran/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "https://sasayama-base.com",
+   "pref": "N48:o",
+   "url": "https://greenheart.jp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.dellamore.biz/index.html",
+   "pref": "N48:o",
+   "url": "https://www.momosecretgarden.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://www.shiawasenomura.org/",
+   "pref": "N48:o",
+   "url": "https://upnow.jp/niyodo-dogrun",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "http://kabutoyama-park.com/",
+   "pref": "N48:o",
+   "url": "https://sakura-village.jp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "https://kouen-kashi-sports.net/",
+   "pref": "N48:o",
+   "url": "https://rocky-kochi.com/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:o",
-   "url": "https://www.kanko-koriyama.gr.jp/tourism/detail2-1-349.html",
+   "pref": "N48:o",
+   "url": "https://www.michinoeki-itano.jp/",
    "noscript": true,
-   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide)",
-   "max": 2
+   "follow": "(?i)(dog|ドッグ|ラン|料金|fee|price|access|アクセス|利用|規約|rule|pet|ペット|wan|案内|guide|about|info)",
+   "max": 3
   },
   {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/dogrun/1194/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/3168/",
+   "pref": "N48:x",
+   "url": "https://dellamore.biz/faqs.html",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/3798/",
+   "pref": "N48:x",
+   "url": "https://dellamore.biz/access.html",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/communication/953/",
+   "pref": "N48:x",
+   "url": "https://dellamore.biz/dogrun.html",
    "noscript": true,
    "follow": "",
    "max": 1
   },
   {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/3290/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/communication/1022/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/3803/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/dogrun/1280/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/dogrun/1212/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/2442/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/2678/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/2541/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/2645/",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "N47:m",
-   "url": "https://wankonowa.com/column/2402/",
+   "pref": "N48:x",
+   "url": "https://sasayama-base.com/wp-json/wp/v2/pages?per_page=50&_fields=link,title,content",
    "noscript": true,
    "follow": "",
    "max": 1
