@@ -324,6 +324,11 @@ def main():
         done = {c: photographed(c) for c in cats}
         its = [it for it in its if it["id"] not in done.get(it["cat"], set())]
     t0 = time.time()
+    print('START items', len(its), time.strftime('%H:%M:%S'), flush=True)
+    def _hb():
+        while True:
+            time.sleep(60); print('HB', int(time.time()-t0), 's', flush=True)
+    threading.Thread(target=_hb, daemon=True).start()
     from concurrent.futures import as_completed
     ex = ThreadPoolExecutor(16)
     futs = {ex.submit(safe_one, it, out): it for it in its}
@@ -334,11 +339,14 @@ def main():
             print(f'done {len(rows)}/{len(its)} {r["id"]} {r["status"]} photos={len(r.get("photos", []))} t={int(time.time() - t0)}s', flush=True)
     except Exception as e:
         print("DEADLINE", type(e).__name__, len(rows), "of", len(its), flush=True)
+    print('COLLECT END', len(rows), int(time.time()-t0), flush=True)
     for it in its:
         if it["id"] not in done_ids: rows.append(dict(it, status="fail", note="時間切れ（収集の上限25分）"))
     ex.shutdown(wait=False, cancel_futures=True)
     json.dump(rows, open(os.path.join(out, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print('SHEETS start', flush=True)
     sheets(out, rows)
+    print('SHEETS end', flush=True)
     L = ["# 事業者カードの写真の候補（公式サイトの利用許諾）", "",
          f"{time.strftime('%Y-%m-%d')}・{len(rows)}件・{int(time.time() - t0)}秒", "",
          "| 分野 | 件数 | permit（事業者の許可） | ok（使ってよい） | check（人が読む） | no（転載禁止と明記） | none（書いていない） | fail（開けない） | 写真 |", "|---|---|---|---|---|---|---|---|---|"]
