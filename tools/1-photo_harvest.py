@@ -249,6 +249,7 @@ PERMITS = {}
 
 
 def one(it, out):
+    _t0 = time.time()
     try:
         t, real = get(it["url"])
     except Exception as e:
@@ -274,6 +275,8 @@ def one(it, out):
     no_people = bool(pm and pm.get("no_people"))
     seen_h = []
     for u in cand[:40 if pm else 16]:
+        if time.time() - _t0 > 80:
+            r["skipped"].append([u, "時間切れ（1施設80秒まで）"]); break
         if len(r["photos"]) >= (5 if pm else 3): break
         try:
             raw, ct = get(u, binary=True)
