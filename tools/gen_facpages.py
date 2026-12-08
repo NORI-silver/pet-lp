@@ -554,6 +554,17 @@ def _write_hotels(ROOT, ctx, w):
             os.remove(f)
             try: os.rmdir(os.path.dirname(f))
             except OSError: pass
+    # 過去に作ったあと、いまは施設ページの対象でなくなった施設のページ（ph…/index.html だけのフォルダ）を消す（404にする）
+    valid = {os.path.normpath(hthref(x).strip("/")) for x in HOTELS if x["page"]}
+    top = os.path.join(ROOT, "pet-hotel")
+    for pref in (sorted(os.listdir(top)) if os.path.isdir(top) else []):
+        if not os.path.isdir(os.path.join(top, pref)): continue
+        for d in sorted(os.listdir(os.path.join(top, pref))):
+            if not os.path.isdir(os.path.join(top, pref, d)): continue
+            rel = os.path.normpath(os.path.join("pet-hotel", pref, d))
+            full = os.path.join(ROOT, rel)
+            if re.match(r"^ph[-0-9a-z]*$", d) and rel not in valid and os.listdir(full) == ["index.html"]:
+                os.remove(os.path.join(full, "index.html")); os.rmdir(full)
 
 
 def render_cafe_hub(ctx):
