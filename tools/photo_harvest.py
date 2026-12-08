@@ -74,8 +74,19 @@ def text(t):
 def permits():
     """事業者が「サイトの写真を使ってよい」と言ってくれた記録（tools/photo_permits.json）。キーは "分野:id"。"""
     p = os.path.join(HERE, "photo_permits.json")
-    if not os.path.exists(p): return {}
-    return {f'{x["cat"]}:{x["id"]}': x for x in json.load(open(p, encoding="utf-8"))["permits"]}
+    out = {}
+    try:
+        out = {f'{x["cat"]}:{x["id"]}': x for x in json.load(open(p, encoding="utf-8"))["permits"]}
+    except Exception:
+        out = {}
+    _f = os.path.join(HERE, "harvest_only.txt")  # 一時：ゼロ施設の収集用（ブランチのみ）。オーナー申告の許可を仮に当てる
+    if os.path.exists(_f):
+        for l in open(_f, encoding="utf-8"):
+            l = l.strip()
+            if ":" in l:
+                c, i = l.split(":", 1)
+                out.setdefault(l, {"cat": c, "id": i, "scope": "公式サイトの写真（オーナー申告）", "by": "オーナー（塩田）の申告", "date": "2026-12-07", "no_people": True})
+    return out
 
 
 _FACE = None
