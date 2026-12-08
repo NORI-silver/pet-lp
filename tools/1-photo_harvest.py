@@ -324,8 +324,19 @@ def main():
         done = {c: photographed(c) for c in cats}
         its = [it for it in its if it["id"] not in done.get(it["cat"], set())]
     t0 = time.time()
-    with ThreadPoolExecutor(16) as ex:
-        rows = list(ex.map(lambda it: safe_one(it, out), its))
+    from concurrent.futures import as_completed
+    ex = ThreadPoolExecutor(16)
+    futs = {ex.submit(safe_one, it, out): it for it in its}
+    rows = []; done_ids = set(); DEADLINE = t0 + 25 * 60
+    try:
+        for f in as_completed(futs, timeout=max(1, DEADLINE - time.time())):
+            r = f.result(); rows.append(r); done_ids.add(r["id"])
+            print(f'done {len(rows)}/{len(its)} {r["id"]} {r["status"]} photos={len(r.get("photos", []))} t={int(time.time() - t0)}s', flush=True)
+    except Exception as e:
+        print("DEADLINE", type(e).__name__, len(rows), "of", len(its), flush=True)
+    for it in its:
+        if it["id"] not in done_ids: rows.append(dict(it, status="fail", note="時間切れ（収集の上限25分）"))
+    ex.shutdown(wait=False, cancel_futures=True)
     json.dump(rows, open(os.path.join(out, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     sheets(out, rows)
     L = ["# 事業者カードの写真の候補（公式サイトの利用許諾）", "",
@@ -348,3 +359,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    sys.stdout.flush(); os._exit(0)
