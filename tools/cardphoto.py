@@ -41,6 +41,14 @@ CSS = ('<style id="cp-css">'
        '</style>')
 
 
+CUTS = (("e", "外観"), ("i", "室内"), ("r", "部屋"), ("p", "遊び場"))  # 写真の種類（tools/photos.json の "cut"。空・なしは未分類で、チップにも出さない。推測で入れない）
+CUT_MAX = 12
+CK_CSS = ('<style id="ck-css">.cs-ck{display:none;flex-wrap:wrap;gap:6px;padding:0 12px;margin:8px 0 6px}.cs-ck.on{display:flex}'
+          '.cs-ck button{font:inherit;font-size:12px;line-height:1.2;padding:4px 10px;border:1px solid #d9c7b6;border-radius:999px;background:#fff;color:#6b5a4c;cursor:pointer}'
+          '.cs-ck button[aria-pressed="true"]{background:#6b5a4c;border-color:#6b5a4c;color:#fff}</style>')
+CK_JS = '<script src="/cut.js" defer></script>'
+
+
 _KINDS = None
 def kind_label(path):
     """写真1枚の種類の言葉（外観・室内…）。tools/photo_kinds.json にあるものだけ。なければ空（Nori 2026-12-06：外観・室内・居室などを見て選びたい）。"""
@@ -74,15 +82,19 @@ def load():
     return by_id, by_url
 
 
-def strip(x, name, gph="", compact=False):
+def strip(x, name, gph="", compact=False, nocut=False):
     """写真の並び（横スワイプ）。x が None なら共通の枠。"""
     g = f' data-gph="{html.escape(gph)}"' if gph else ""
     if not x:
         return f'<div class="cs-ph cs-ph0"{g} aria-hidden="true"></div>' if PLACEHOLDER_ON else ""
-    ps = x["photos"][:5]
+    cut = x.get("cut") or []
+    if nocut or x.get("cat") != "hotel" or len(cut) != len(x["photos"]) or not any(cut): cut = []
+    ps = x["photos"][:CUT_MAX] if cut else x["photos"][:5]
+    cn = {c: l for c, l in CUTS}
+    def cl(i, p): return kind_label(p) or cn.get(cut[i] if cut else "", "")
     alt = html.escape(re.sub(r"<[^>]+>", "", name))
     rs = x.get("ratio") or []
-    imgs = "".join(f'<i class="cs-ph-i"><img class="b" src="{html.escape(p)}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="{html.escape(p)}" alt="{alt}の写真{i + 1}{"（" + kind_label(p) + "）" if kind_label(p) else ""}" loading="lazy" decoding="async"></i>' for i, p in enumerate(ps))
+    imgs = "".join(f'<i class="cs-ph-i"{(" data-c=" + chr(34) + cut[i] + chr(34)) if cut and cut[i] else ""}><img class="b" src="{html.escape(p)}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="{html.escape(p)}" alt="{alt}の写真{i + 1}{"（" + cl(i, p) + "）" if cl(i, p) else ""}" loading="lazy" decoding="async"></i>' for i, p in enumerate(ps))
     n = f'<span class="cs-ph-n" aria-hidden="true">📷 {len(ps)}</span>' if len(ps) > 1 else ""
     cr = ""
     if x.get("by") != "owner" and x.get("credit"):  # サイトの決まり（CC BY など）や事業者の許可の条件で出どころの表示が要る
@@ -92,7 +104,12 @@ def strip(x, name, gph="", compact=False):
     # （_1 〜 _N の並びの写真に限る。枚数・ドット・矢印・全体表示・出どころの表示は同じ）。県のページは今まで通り全部書く。
     if compact and ps[0].endswith("_1.webp") and all(p == ps[0][:-6] + "%d.webp" % (i + 1) for i, p in enumerate(ps)):
         return (f'<div class="cs-ph"{g} data-n="{len(ps)}"><div class="cs-ph-s"><i class="cs-ph-i"><img src="{html.escape(ps[0])}" alt="{alt}の写真1{"（" + kind_label(ps[0]) + "）" if kind_label(ps[0]) else ""}" loading="lazy" decoding="async"></i></div>{cr}</div>')
-    return f'<div class="cs-ph"{g}><div class="cs-ph-s">{imgs}</div>{n}{cr}</div>'
+    ck = ""
+    if cut:
+        cs = [(c, l, sum(1 for k in cut[:len(ps)] if k == c)) for c, l in CUTS]
+        cs = [z for z in cs if z[2]]
+        if cs: ck = '<div class="cs-ck" role="group" aria-label="写真の種類">' + f'<button type="button" data-c="" aria-pressed="true">全部 {len(ps)}</button>' + "".join(f'<button type="button" data-c="{c}" aria-pressed="false">{l} {k}</button>' for c, l, k in cs) + "</div>"
+    return f'<div class="cs-ph"{g}><div class="cs-ph-s">{imgs}</div>{n}{cr}</div>{ck}'
 
 
 _OPEN = re.compile(r'<div class="(emg-item emg-co fc[^"]*\bcs\b[^"]*|emg-item emg-co cs[^"]*|emg-item yd-card[^"]*\bcs\b[^"]*|ux-c dr-card[^"]*)"([^>]*)>')
@@ -132,13 +149,16 @@ def page(h, by_id, by_url, top="", compact=False):
                 if x: break
         nm = re.search(r'class="ux-c-n"[^>]*>(.*?)</(?:a|h3)>', blk, re.S)
         gph = next((i for i in re.findall(r'class="emg-score" data-id="([^"]+)"', blk)), "")
-        s = strip(x, nm.group(1) if nm else "", gph, compact)
+        s = strip(x, nm.group(1) if nm else "", gph, compact, top == "rojin-home")  # 老犬ホームのページは種類のチップを出さない（今は対象外）
         if not s: continue
         ot = m.group(0)
         out += [h[pos:m.start()], ot, s, blk[len(ot):]]
         pos = j; n += 1
     out.append(h[pos:])
     h2 = front("".join(out))
+    if 'class="cs-ck"' in h2 and 'id="ck-css"' not in h2:
+        h2 = h2.replace("</head>", CK_CSS + "</head>", 1)
+        h2 = h2.replace("</body>", CK_JS + "</body>", 1) if "</body>" in h2 else h2 + CK_JS
     if n or "/hosp.js" in h2:
         photo_css = CSS
         h2 = h2.replace("</head>", photo_css + "</head>", 1)
