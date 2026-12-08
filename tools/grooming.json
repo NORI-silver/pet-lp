@@ -818,6 +818,34 @@
    "shop": true
   },
   {
+   "id": "Gsta8633ea",
+   "name": "ワンニャンハウス株式会社 ペットクラブ葛西店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "江戸川区",
+   "url": "https://www.wan-nyan-house.com/shop/detail/11",
+   "services": "トリミングサロン",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "原則、伝染病ワクチン接種済みのペットをお預かり致します。",
+     "src": "https://www.wan-nyan-house.com/trimming-hotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00 〜 20:00",
+     "src": "https://www.wan-nyan-house.com/shop/detail/11",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-23",
+   "shop": true
+  },
+  {
    "id": "GSkb53242",
    "name": "ENVERT",
    "prefs": [
@@ -1683,6 +1711,56 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "Gst26a60b7",
+   "name": "ペットサロン のら",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "豊島区",
+   "url": "https://www.petsalon-nora.com/",
+   "services": "トリミングサロン",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "【営業時間】10:00～20:00",
+     "src": "https://www.petsalon-nora.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "【定休日】水曜日",
+     "src": "https://www.petsalon-nora.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "皆様に安心してご利用いただけるよう、ワクチンおよび狂犬病予防接種済み確認できる証明書の提示をお願いしております。",
+     "src": "https://www.petsalon-nora.com/pethotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎サービスを行っております。お住まいにより¥550~承っております。",
+     "src": "https://www.petsalon-nora.com/pethotel",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "スムース チワワ：¥4,200~",
+     "src": "https://www.petsalon-nora.com/trimming",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 4200
+    }
+   ],
+   "checked": "2026-11-23",
+   "shop": true
   },
   {
    "id": "G-ST1054",
@@ -4477,56 +4555,6 @@
    "checked": "2026-11-23",
    "shop": true,
    "cat": true
-  },
-  {
-   "id": "Gst26a60b7",
-   "name": "ペットサロン のら",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "豊島区",
-   "url": "https://www.petsalon-nora.com/",
-   "services": "トリミングサロン",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "【営業時間】10:00～20:00",
-     "src": "https://www.petsalon-nora.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "【定休日】水曜日",
-     "src": "https://www.petsalon-nora.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "皆様に安心してご利用いただけるよう、ワクチンおよび狂犬病予防接種済み確認できる証明書の提示をお願いしております。",
-     "src": "https://www.petsalon-nora.com/pethotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎サービスを行っております。お住まいにより¥550~承っております。",
-     "src": "https://www.petsalon-nora.com/pethotel",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "スムース チワワ：¥4,200~",
-     "src": "https://www.petsalon-nora.com/trimming",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 4200
-    }
-   ],
-   "checked": "2026-11-23",
-   "shop": true
   },
   {
    "id": "Gt47ad379",
@@ -12572,26 +12600,111 @@
    ]
   },
   {
-   "id": "Gsta8633ea",
-   "name": "ワンニャンハウス株式会社 ペットクラブ葛西店",
+   "id": "Gst7ea269c",
+   "name": "道玄坂 LuLu PET CLINIC",
    "prefs": [
     "東京都"
    ],
-   "city": "江戸川区",
-   "url": "https://www.wan-nyan-house.com/shop/detail/11",
+   "city": "渋谷区",
+   "url": "https://lulu-shibuya.com/",
+   "services": "トリミングサロン",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "・当院以外での混合ワクチンの3年以内の接種証明書",
+     "src": "https://lulu-shibuya.com/menu.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "・電子マネー/QRコード（メルペイ / PayPay）",
+     "src": "https://lulu-shibuya.com/access.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "猫3種混合ワクチン ¥5,200／猫去勢手術 ¥38,170",
+     "src": "https://lulu-shibuya.com/menu.html",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 5200
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00-13:00/15:00-19:00",
+     "src": "https://lulu-shibuya.com/access.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-23",
+   "shop": true
+  },
+  {
+   "id": "G-HT058",
+   "name": "Dog Care Salon わんスペース",
+   "prefs": [
+    "北海道"
+   ],
+   "city": "札幌市",
+   "url": "https://wanspace-dog.com/trimming/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "large": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "※前回のご来店から15日以内のご利用で、通常のシャンプーコース料金から1,500円引き。",
+     "src": "https://wanspace-dog.com/trimming/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "Q： 駐車場はありますか？",
+     "src": "https://wanspace-dog.com/pethotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "お預かり当日、わんちゃんの性格や健康状態、食事の回数、アレルギーの有無などを詳しくお伺いします。お持ち物（フード、ワクチン証明書など）も確認させていただきます。",
+     "src": "https://wanspace-dog.com/pethotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 9:00〜18:00",
+     "src": "https://wanspace-dog.com/pethotel/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "Gsta2e4dc5",
+   "name": "ワンニャンハウス ビバホーム赤羽店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "北区",
+   "url": "http://www.wan-nyan-house.com/shop/detail/9",
    "services": "トリミングサロン",
    "facts": [
     {
      "k": "用意するもの",
      "v": "原則、伝染病ワクチン接種済みのペットをお預かり致します。",
-     "src": "https://www.wan-nyan-house.com/trimming-hotel",
+     "src": "http://www.wan-nyan-house.com/trimming-hotel",
      "by": "site",
      "checked": "2026-11-23"
     },
     {
      "k": "営業・受付時間",
      "v": "営業時間：10:00 〜 20:00",
-     "src": "https://www.wan-nyan-house.com/shop/detail/11",
+     "src": "http://www.wan-nyan-house.com/shop/detail/9",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -19027,49 +19140,6 @@
    "checked": "2026-11-23",
    "shop": true,
    "cat": true
-  },
-  {
-   "id": "Gst7ea269c",
-   "name": "道玄坂 LuLu PET CLINIC",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "渋谷区",
-   "url": "https://lulu-shibuya.com/",
-   "services": "トリミングサロン",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "・当院以外での混合ワクチンの3年以内の接種証明書",
-     "src": "https://lulu-shibuya.com/menu.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "・電子マネー/QRコード（メルペイ / PayPay）",
-     "src": "https://lulu-shibuya.com/access.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "猫3種混合ワクチン ¥5,200／猫去勢手術 ¥38,170",
-     "src": "https://lulu-shibuya.com/menu.html",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 5200
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00-13:00/15:00-19:00",
-     "src": "https://lulu-shibuya.com/access.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23",
-   "shop": true
   },
   {
    "id": "Gst19ddc3c",
@@ -25779,48 +25849,6 @@
    "pickup": true
   },
   {
-   "id": "G-HT058",
-   "name": "Dog Care Salon わんスペース",
-   "prefs": [
-    "北海道"
-   ],
-   "city": "札幌市",
-   "url": "https://wanspace-dog.com/trimming/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "large": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "※前回のご来店から15日以内のご利用で、通常のシャンプーコース料金から1,500円引き。",
-     "src": "https://wanspace-dog.com/trimming/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "Q： 駐車場はありますか？",
-     "src": "https://wanspace-dog.com/pethotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "お預かり当日、わんちゃんの性格や健康状態、食事の回数、アレルギーの有無などを詳しくお伺いします。お持ち物（フード、ワクチン証明書など）も確認させていただきます。",
-     "src": "https://wanspace-dog.com/pethotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 9:00〜18:00",
-     "src": "https://wanspace-dog.com/pethotel/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
    "id": "Gt94d2dd2",
    "name": "OCEAN DOG",
    "prefs": [
@@ -32297,6 +32325,33 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "GSc9d1b6b",
+   "name": "セカンドハウス",
+   "prefs": [
+    "岐阜県"
+   ],
+   "city": "関市",
+   "url": "https://s-house526.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "羽島店/受付時間:9:00~18:00(火・水 9:00~13:00/15:00~17:00) 出逢いの森店/受付時間:日・火・水 10:00~17:00",
+     "src": "https://s-house526.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "・クレジットカード",
+     "src": "https://s-house526.com/shop/hashima/",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ]
   },
   {
    "id": "G077",
@@ -43533,33 +43588,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "GSc9d1b6b",
-   "name": "セカンドハウス",
-   "prefs": [
-    "岐阜県"
-   ],
-   "city": "関市",
-   "url": "https://s-house526.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "羽島店/受付時間:9:00~18:00(火・水 9:00~13:00/15:00~17:00) 出逢いの森店/受付時間:日・火・水 10:00~17:00",
-     "src": "https://s-house526.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "・クレジットカード",
-     "src": "https://s-house526.com/shop/hashima/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
    "id": "G-ST1771",
    "name": "dog laughy",
    "prefs": [
@@ -51519,6 +51547,35 @@
    ],
    "checked": "2026-11-30",
    "area": "練馬区とその周り"
+  },
+  {
+   "id": "Gtd11d8cc",
+   "name": "ペットプラスむさし村山店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "武蔵村",
+   "url": "https://www.ahb.jpn.com/shops/01303",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00 〜 20:00",
+     "src": "https://www.ahb.jpn.com/shops/01303",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "駐車場",
+     "v": "あり",
+     "src": "https://www.ahb.jpn.com/shops/01303",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-23",
+   "cat": true
   },
   {
    "id": "GSc39a53e",
@@ -60483,35 +60540,6 @@
    "shop": true
   },
   {
-   "id": "Gtd11d8cc",
-   "name": "ペットプラスむさし村山店",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "武蔵村",
-   "url": "https://www.ahb.jpn.com/shops/01303",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00 〜 20:00",
-     "src": "https://www.ahb.jpn.com/shops/01303",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "駐車場",
-     "v": "あり",
-     "src": "https://www.ahb.jpn.com/shops/01303",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23",
-   "cat": true
-  },
-  {
    "id": "Gtda9d452",
    "name": "ペットプラスイオンモール東久留米店",
    "prefs": [
@@ -64431,34 +64459,6 @@
    ],
    "checked": "2026-11-30",
    "area": "清須市・あま市・津島市・蟹江町・大治町など"
-  },
-  {
-   "id": "Gsta2e4dc5",
-   "name": "ワンニャンハウス ビバホーム赤羽店",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "北区",
-   "url": "http://www.wan-nyan-house.com/shop/detail/9",
-   "services": "トリミングサロン",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "原則、伝染病ワクチン接種済みのペットをお預かり致します。",
-     "src": "http://www.wan-nyan-house.com/trimming-hotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00 〜 20:00",
-     "src": "http://www.wan-nyan-house.com/shop/detail/9",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23",
-   "shop": true
   },
   {
    "id": "G-HT092",
