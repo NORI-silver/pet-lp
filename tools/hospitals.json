@@ -3524,6 +3524,41 @@
    ]
   },
   {
+   "id": "X004",
+   "name": "small animal clinic",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "千葉市中央区",
+   "url": "https://www.small-animal.net/",
+   "addr": "千葉県千葉市中央区登戸1-22-25",
+   "hours": "受付 9時〜12時・14時〜18時（予約制）",
+   "animals": "エキゾチックアニマル（犬・猫は診ない）",
+   "spec": "エキゾチックアニマル専門（公式サイト。犬・猫は診療対象外）",
+   "review_query": "small animal clinic 千葉市中央区登戸",
+   "review_name": "small animal clinic",
+   "facts": [
+    {
+     "k": "受付時間",
+     "v": "9時〜12時・14時〜18時（予約制）",
+     "src": "https://www.small-animal.net/",
+     "checked": "2026-11-14"
+    },
+    {
+     "k": "予約のしかた",
+     "v": "電話で予約",
+     "src": "https://www.small-animal.net/",
+     "checked": "2026-11-14"
+    },
+    {
+     "k": "診る動物",
+     "v": "うさぎ・小鳥・インコ・オウム・ハムスター・モルモット・リクガメ・トカゲ・カエルなど。犬・猫は診ない",
+     "src": "https://www.small-animal.net/",
+     "checked": "2026-11-14"
+    }
+   ]
+  },
+  {
    "id": "X005",
    "name": "BEN犬猫エキゾの病院",
    "prefs": [
@@ -3787,41 +3822,6 @@
      "k": "支払い方法",
      "v": "現金・クレジットカード・電子マネー・QR・ペット保険の窓口精算",
      "src": "https://www.daktari.info/about/dept/exot/",
-     "checked": "2026-11-14"
-    }
-   ]
-  },
-  {
-   "id": "X004",
-   "name": "small animal clinic",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "千葉市中央区",
-   "url": "https://www.small-animal.net/",
-   "addr": "千葉県千葉市中央区登戸1-22-25",
-   "hours": "受付 9時〜12時・14時〜18時（予約制）",
-   "animals": "エキゾチックアニマル（犬・猫は診ない）",
-   "spec": "エキゾチックアニマル専門（公式サイト。犬・猫は診療対象外）",
-   "review_query": "small animal clinic 千葉市中央区登戸",
-   "review_name": "small animal clinic",
-   "facts": [
-    {
-     "k": "受付時間",
-     "v": "9時〜12時・14時〜18時（予約制）",
-     "src": "https://www.small-animal.net/",
-     "checked": "2026-11-14"
-    },
-    {
-     "k": "予約のしかた",
-     "v": "電話で予約",
-     "src": "https://www.small-animal.net/",
-     "checked": "2026-11-14"
-    },
-    {
-     "k": "診る動物",
-     "v": "うさぎ・小鳥・インコ・オウム・ハムスター・モルモット・リクガメ・トカゲ・カエルなど。犬・猫は診ない",
-     "src": "https://www.small-animal.net/",
      "checked": "2026-11-14"
     }
    ]
