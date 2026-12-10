@@ -7310,6 +7310,70 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHt1c7007c",
+   "name": "ドッグステーション小平店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "小平市",
+   "url": "https://dogcatstation.jp/",
+   "services": "ペットホテル、ペットシッター",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "青梅街道「仲町」交差点より南へ300m（駐車場あり）",
+     "src": "https://dogcatstation.jp/shop-kodaira/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "料金はすべて税込です。 料金のお支払いは現金のみとなります。掲載内容は2024年10月版PDFをもとに作成しています。最新の料金・利用条件は各店舗へお問い合わせください。",
+     "src": "https://dogcatstation.jp/price/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00〜18:30",
+     "src": "https://dogcatstation.jp/shop-kodaira/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日なし",
+     "src": "https://dogcatstation.jp/shop-kodaira/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "用意するもの",
+     "v": "混合ワクチン証明書／狂犬病ワクチン証明書",
+     "src": "https://dogcatstation.jp/service/members/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "小平店・国分寺店で、犬と猫の宿泊をお預かりします。冷暖房完備のお部屋をご用意し、お部屋のタイプや日中の過ごし方は店舗によって異なります。",
+     "src": "https://dogcatstation.jp/service/dog-hotel/",
+     "by": "site",
+     "checked": "2026-12-09"
+    },
+    {
+     "k": "料金",
+     "v": "DOG NURSERY 宿泊料金(1泊2日・税込・レギュラーシーズン・1頭目・2024.10現在)：ワン タイプL(小平店) 7,100円／ネコ タイプM(小平店/国分寺店) 4,600円。宿泊は、過去にDOG SALONもしくはDOG NURSERYのご利用がある場合のみとさせていただきます。",
+     "src": "https://dogcatstation.jp/storage/2026/09/dogcatstation-pricelist202410.pdf",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 7100
+    }
+   ],
+   "checked": "2026-11-23",
+   "cat": true
+  },
+  {
    "id": "PH-SK057",
    "name": "Dog and Cat Grooming Salon JJ",
    "prefs": [
@@ -11096,6 +11160,43 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PH-HT080",
+   "name": "ウィッシュロード",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://wishroad.com/",
+   "city": "江別市",
+   "services": "ペットホテル",
+   "addr": "北海道江別市野幌代々木町63番地16",
+   "cat": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "(受付時間 9:00~19:00)",
+     "src": "https://wishroad.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "用意するもの",
+     "v": "1年以内のワクチン接種証明書",
+     "src": "https://wishroad.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "一泊料金(24時間)：小型犬 2,800円(税込)／中型犬 4,000円(税込)／大型犬 4,900円(税込)／超大型犬 6,400円(税込)",
+     "src": "https://wishroad.com/wp/wp-content/themes/wishroad/img/hotel-price-sp.png",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 2800
+    }
+   ]
   },
   {
    "id": "PH091",
@@ -29179,10 +29280,10 @@
     },
     {
      "k": "料金",
-     "v": "宿泊...1泊 ¥3,850~／宿泊...1泊 ¥4,950~",
+     "v": "宿泊(1泊・税込)：小型犬 ¥3,850～／中型犬 ¥4,950～／大型犬(要相談) ¥5,500～",
      "src": "https://dogtender-cambio.com/menu/",
      "by": "site",
-     "checked": "2026-11-29",
+     "checked": "2026-12-10",
      "yen": 3850
     }
    ]
@@ -34618,6 +34719,105 @@
    ],
    "checked": "2026-11-23",
    "pickup": true
+  },
+  {
+   "id": "PHt63c1dc3",
+   "name": "かねだい伊勢原店",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "伊勢原市",
+   "url": "https://kanedai-isehara.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 11:00～19:30",
+     "src": "https://kanedai-isehara.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "無料駐車場あり（60台）",
+     "src": "https://kanedai-isehara.com/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "1年以内の狂犬病・混合ワクチン接種証明書",
+     "src": "https://kanedai-isehara.com/pet/hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "2か月以内割引はQR・クレジットカード決済対象外です。",
+     "src": "https://kanedai-isehara.com/pet/trimming/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "犬の宿泊(1泊2日)：小型犬 3,000円(税込3,300円)／中型犬 4,000円(税込4,400円)／大型犬 6,000円(税込6,600円)",
+     "src": "https://kanedai-isehara.com/wp-content/uploads/2026/11/pethotel_price_n1.jpg",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 3000
+    }
+   ],
+   "checked": "2026-11-23",
+   "cat": true
+  },
+  {
+   "id": "PHc392dca",
+   "name": "DogSalon&Hotel MiMi",
+   "prefs": [
+    "福井県"
+   ],
+   "city": "坂井市",
+   "url": "https://mimisalon7716.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 9:00-18:00",
+     "src": "https://mimisalon7716.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場あり",
+     "src": "https://mimisalon7716.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎オプションもあります",
+     "src": "https://mimisalon7716.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "お支払い方法",
+     "src": "https://mimisalon7716.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "お泊まり 1泊：〜8kg ¥5,000／8kg〜 ¥5,800",
+     "src": "https://mimisalon7716.com/img/fee.jpg",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 5000
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PHta0b1aae",
@@ -40426,10 +40626,10 @@
     },
     {
      "k": "料金",
-     "v": "小型・・・1泊¥5500／中型・・・1泊¥6000／大型・・・1泊¥7000",
+     "v": "ペットホテル 1泊：小型 ¥5,500／中型 ¥6,000／大型 ¥7,000",
      "src": "https://mahalo-dog.net/menu/",
      "by": "site",
-     "checked": "2026-11-29",
+     "checked": "2026-12-10",
      "yen": 5500
     }
    ],
@@ -40784,62 +40984,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PHt1c7007c",
-   "name": "ドッグステーション小平店",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "小平市",
-   "url": "https://dogcatstation.jp/",
-   "services": "ペットホテル、ペットシッター",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "青梅街道「仲町」交差点より南へ300m（駐車場あり）",
-     "src": "https://dogcatstation.jp/shop-kodaira/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "料金はすべて税込です。 料金のお支払いは現金のみとなります。掲載内容は2024年10月版PDFをもとに作成しています。最新の料金・利用条件は各店舗へお問い合わせください。",
-     "src": "https://dogcatstation.jp/price/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00〜18:30",
-     "src": "https://dogcatstation.jp/shop-kodaira/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "定休日",
-     "v": "定休日なし",
-     "src": "https://dogcatstation.jp/shop-kodaira/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "用意するもの",
-     "v": "混合ワクチン証明書／狂犬病ワクチン証明書",
-     "src": "https://dogcatstation.jp/service/members/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "対象の動物",
-     "v": "小平店・国分寺店で、犬と猫の宿泊をお預かりします。冷暖房完備のお部屋をご用意し、お部屋のタイプや日中の過ごし方は店舗によって異なります。",
-     "src": "https://dogcatstation.jp/service/dog-hotel/",
-     "by": "site",
-     "checked": "2026-12-09"
-    }
-   ],
-   "checked": "2026-11-23",
-   "cat": true
-  },
-  {
    "id": "PH-HT192",
    "name": "仙台ライフ動物病院",
    "prefs": [
@@ -40938,6 +41082,62 @@
      "checked": "2026-12-09"
     }
    ]
+  },
+  {
+   "id": "PHte179e2e",
+   "name": "ワンPeace",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "荒川区",
+   "url": "https://wanpeace111.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "受付時間 : 8：00〜20：00(不定休)",
+     "src": "https://wanpeace111.com/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休(お問い合わせ下さい)",
+     "src": "https://wanpeace111.com/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "駐車場",
+     "v": "登園に駐車場の設備がありませんのでお近くのパーキングのご利用をお願い致します。お気軽にお問合せ下さい。",
+     "src": "https://wanpeace111.com/%e5%88%a9%e7%94%a8%e8%a6%8f%e7%b4%84/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "用意するもの",
+     "v": "・混合ワクチン接種証明書",
+     "src": "https://wanpeace111.com/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "様子の報告",
+     "v": "ラインで動画や写真をお送りいたします。",
+     "src": "https://wanpeace111.com/%e5%88%a9%e7%94%a8%e8%a6%8f%e7%b4%84/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "【ホテル】1日(24時間)：小型犬(〜7kg) 7,500円／中型犬(7〜15kg) 8,500円／大型犬(15kg〜) 12,500円(すべて税込表示)",
+     "src": "https://wanpeace111.com/wp-content/uploads/2025/12/price2-487x1024.jpg",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 7500
+    }
+   ],
+   "checked": "2026-11-22"
   },
   {
    "id": "PHt04f3ecb",
@@ -41582,35 +41782,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PH-HT080",
-   "name": "ウィッシュロード",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://wishroad.com/",
-   "city": "江別市",
-   "services": "ペットホテル",
-   "addr": "北海道江別市野幌代々木町63番地16",
-   "cat": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "(受付時間 9:00~19:00)",
-     "src": "https://wishroad.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "用意するもの",
-     "v": "1年以内のワクチン接種証明書",
-     "src": "https://wishroad.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
   },
   {
    "id": "PH-ST1311",
@@ -44557,11 +44728,11 @@
     },
     {
      "k": "料金",
-     "v": "1泊目 ¥3500／2泊目〜¥3000／1泊目 ¥4000／2泊目〜¥3500",
+     "v": "宿泊料金(1泊目／2泊目〜)：小タイプ(2kg未満の犬限定) ¥3,500／¥3,000、中タイプ(猫・小型犬・中型犬基本) ¥4,000／¥3,500、大型犬 ¥5,000／¥4,500、超大型犬 ¥6,000／¥5,500、デラックスルーム(小型犬・中型犬のみ) 1泊 ¥5,000",
      "src": "https://pokkehouse.crayonsite.net/p/3/",
      "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3000
+     "checked": "2026-12-10",
+     "yen": 4000
     },
     {
      "k": "対象の動物",
@@ -46518,10 +46689,10 @@
     },
     {
      "k": "料金",
-     "v": "1泊2日(朝~翌日夕方まで)：~4kg ¥4,300~¥5,800-",
+     "v": "1泊2日(朝～翌日夕方まで・仕様サイズ別・時間制)：小型犬 ～4kg ￥4,300～￥5,800／～7kg ￥4,600～￥6,100、小～中型犬 8kg以上 ￥4,800～￥6,300／14kg以上 ￥5,300～￥6,800、中～大型犬 20kg以上 ￥5,800～￥7,300、30kg以上 要相談。例(小型犬～4kg)：1泊2日チェックアウト9時 ￥4,300／12時 ￥4,800／15時 ￥5,300／18時 ￥5,800",
      "src": "https://dog-bond.com/free/hotel",
      "by": "site",
-     "checked": "2026-11-29",
+     "checked": "2026-12-10",
      "yen": 4300
     },
     {
@@ -49655,10 +49826,10 @@
     },
     {
      "k": "料金",
-     "v": "ホテル ¥7,500/泊(8kgまで)",
+     "v": "ホテル ￥7,500／泊(8kgまで)",
      "src": "https://dogsalon-silverline.crayonsite.com/p/3/",
      "by": "site",
-     "checked": "2026-11-29",
+     "checked": "2026-12-10",
      "yen": 7500
     }
    ],
@@ -50026,10 +50197,10 @@
     },
     {
      "k": "料金",
-     "v": "小型犬 1泊2日 ¥5500／中型犬 1泊2日 ¥6600",
+     "v": "ドッグホテル(税込・予約制) 1泊2日：小型犬 ¥5500／中型犬 ¥6600。当店で美容をご利用されているお客様に向けてのサービスとなっております。ご新規のワンちゃんは普段の様子が把握出来ないためお断りしております",
      "src": "https://uniondogfujidera.crayonsite.net/",
      "by": "site",
-     "checked": "2026-11-29",
+     "checked": "2026-12-10",
      "yen": 5500
     },
     {
@@ -52530,10 +52701,10 @@
     },
     {
      "k": "料金",
-     "v": "ドッグホテル料金(1泊,税込)：小型犬¥5,500",
+     "v": "ドッグホテル料金(1泊,税込)：小型犬 ￥5,500／中型犬 ￥6,600／大型犬 ￥7,700",
      "src": "https://www.denis-store.com/pg180.html",
      "by": "site",
-     "checked": "2026-11-29",
+     "checked": "2026-12-10",
      "yen": 5500
     },
     {
@@ -56238,6 +56409,78 @@
    ]
   },
   {
+   "id": "PHt4796e8f",
+   "name": "トリミングサロン とっぷどっぐ",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "横浜市鶴見区",
+   "url": "https://www.topdog-turumi.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "定休日月曜日(営業時間 9:30〜18:00 )",
+     "src": "https://www.topdog-turumi.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "(*毎週月曜日 定休日）",
+     "src": "https://www.topdog-turumi.com/company",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "※こちらに書かれているメニューはすべて税込み表示です。 ※1年以内に打った混合ワクチン・狂犬病予防接種の証明書をご提示ください。",
+     "src": "https://www.topdog-turumi.com/trimming",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "お泊りプラン 料金表(税込み・1泊)：小型犬 ￥4,400～／中型犬 ￥5,500～／猫 ￥5,500～",
+     "src": "https://www.topdog-turumi.com/hotel",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 4400
+    }
+   ],
+   "checked": "2026-11-23",
+   "cat": true,
+   "pickup": true
+  },
+  {
+   "id": "PHte56a0c7",
+   "name": "ペットシッター&ホテル のほほん",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "墨田区",
+   "url": "https://12-nohohon.com/",
+   "services": "ペットホテル、ペットシッター",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "使用規約にも記載されていますが、ペットシッター&ホテル のほほんは自宅でお預かりするホテルではありますが、営業時間は【9時〜17時】となっております。",
+     "src": "https://12-nohohon.com/info",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル(1泊2日)：猫 ¥4,400／小型犬(5kgまで) ¥4,400／中型犬(10kgまで) ¥5,500(2026.6.1改定)。吠え癖、噛み癖のあるワンちゃんは別途料金あり",
+     "src": "https://cdn.goope.jp/210707/260427113834-69eecc2af255b.jpg",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 4400
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHk8c1f80",
    "name": "Dog Support B.B",
    "prefs": [
@@ -57478,10 +57721,10 @@
     },
     {
      "k": "料金",
-     "v": "​料金(1泊)：10kgまで ¥4300 (税込 )／15kgまで ¥4800 (税込)",
+     "v": "ペットホテル 料金(1泊・税込)：10kgまで ￥4,300／15kgまで ￥4,800／20kgまで ￥5,500／20kg以上 ￥6,500。12/23~31まで1泊+2000円",
      "src": "https://www.rumu-ta.com/blank-2",
      "by": "site",
-     "checked": "2026-11-29",
+     "checked": "2026-12-10",
      "yen": 4300
     }
    ],
@@ -63472,6 +63715,56 @@
      "yen": 3000
     }
    ]
+  },
+  {
+   "id": "PHt7463b52",
+   "name": "TiTi House",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "調布市",
+   "url": "http://www.titi-house.jp/access.html",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "＊チェックイン・アウト 9：00～19：00(不定休)",
+     "src": "http://www.titi-house.jp/access.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "④各種予防ワクチン接種の証明書",
+     "src": "http://www.titi-house.jp/hotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "ホテルご利用のみご自宅までの送迎を ￥440 / 片道でお受けします。",
+     "src": "http://www.titi-house.jp/hotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "チェックイン・チェックアウト時間は 9:00~19:00です。",
+     "src": "http://www.titi-house.jp/hotel.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "ご利用料金(1泊または24時間・朝夕のお散歩付き)：~3Kg未満 ¥4,400／3~6Kg未満 ¥5,500／6~10Kg未満 ¥6,050／10~15Kg未満 ¥6,600／15~24Kg未満 ¥7,150／24~33Kg未満 ¥7,700／33Kg~未満 ¥8,360",
+     "src": "http://www.titi-house.jp/images/newprice_hotel.png",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 4400
+    }
+   ],
+   "checked": "2026-11-23",
+   "pickup": true
   },
   {
    "id": "PHC189",
@@ -73161,6 +73454,78 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHcb0f894",
+   "name": "絆Labo",
+   "prefs": [
+    "石川県"
+   ],
+   "city": "金沢市",
+   "url": "https://kizuna-labo.com/",
+   "services": "しつけ・トレーニング、ペットホテル",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル 1泊(税抜き)：小型犬(体重10kg未満) ￥3,500／中型犬(体重25kg未満) ￥4,500／大型犬(体重25kg以上) ￥7,000",
+     "src": "https://kizuna-labo.com/menu/",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 3500
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間は19:00まで、しかも土曜日、日曜日も営業しています。",
+     "src": "https://kizuna-labo.com/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "10:00~19:00(定休日:火曜,第二・第四 日曜日)",
+     "src": "https://kizuna-labo.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "狂犬病予防注射および混合ワクチン接種済の確認をさせていただきますので証明書と飼い主様の身分証明書(免許証など)もご持参ください。",
+     "src": "https://kizuna-labo.com/menu/",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ],
+   "checked": "2026-11-23",
+   "large": true
+  },
+  {
+   "id": "PHnk018",
+   "name": "ディスワン高崎店",
+   "prefs": [
+    "群馬県"
+   ],
+   "city": "高崎市",
+   "url": "https://pet-azami.com/stores/takasaki/",
+   "services": "ペットショップ。トリミング・ペットホテル（24時間体制、犬・猫）",
+   "cat": true,
+   "senior": true,
+   "facts": [
+    {
+     "k": "受け入れ条件",
+     "v": "犬・猫。シニア犬もやさしく",
+     "src": "https://pet-azami.com/services/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "ペットホテル料金(1泊2日)：猫 2,890円／小型犬(8kg未満) 3,530円／中型犬(8kg以上15kg未満) 5,780円",
+     "src": "https://pet-azami.com/wp-content/uploads/2026/10/takasaki-hotel-202506.pdf",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 3530
+    }
+   ]
+  },
+  {
    "id": "PH-HT088",
    "name": "トリミングサロンWagTail",
    "prefs": [
@@ -75742,10 +76107,10 @@
     },
     {
      "k": "料金",
-     "v": "1頭1泊¥4500",
+     "v": "ペットホテル 1頭1泊 ¥4,500(サークルお泊まり)",
      "src": "https://r.goope.jp/nankuru-naisa/menu",
      "by": "site",
-     "checked": "2026-11-29",
+     "checked": "2026-12-10",
      "yen": 4500
     }
    ],
@@ -76240,10 +76605,10 @@
     },
     {
      "k": "料金",
-     "v": "1泊2日:¥3,300(税込)／1泊2日:¥3,850(税込)",
+     "v": "HOTEL 1泊2日(税込)：小型犬(〜5kg) ¥3,300／中型犬(5〜15kg) ¥3,850／大型犬(15kg〜) ¥4,400",
      "src": "https://cocowan.jimdofree.com/menu/",
      "by": "site",
-     "checked": "2026-11-29",
+     "checked": "2026-12-10",
      "yen": 3300
     }
    ],
@@ -76911,10 +77276,10 @@
    "facts": [
     {
      "k": "料金",
-     "v": "小型犬 ¥4,400〜【1泊24時間】／中型犬 ¥5,500〜【1泊24時間】",
+     "v": "ペットホテル料金(税込み)：小型犬 ¥4,400〜【1泊24時間】／中型犬 ¥5,500〜【1泊24時間】",
      "src": "https://www.doggardenyukari.com/",
      "by": "site",
-     "checked": "2026-11-29",
+     "checked": "2026-12-10",
      "yen": 4400
     },
     {
@@ -82139,48 +82504,6 @@
    "checked": "2026-11-22"
   },
   {
-   "id": "PHt63c1dc3",
-   "name": "かねだい伊勢原店",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "伊勢原市",
-   "url": "https://kanedai-isehara.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 11:00～19:30",
-     "src": "https://kanedai-isehara.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "無料駐車場あり（60台）",
-     "src": "https://kanedai-isehara.com/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "1年以内の狂犬病・混合ワクチン接種証明書",
-     "src": "https://kanedai-isehara.com/pet/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "2か月以内割引はQR・クレジットカード決済対象外です。",
-     "src": "https://kanedai-isehara.com/pet/trimming/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23",
-   "cat": true
-  },
-  {
    "id": "PHk879124",
    "name": "いぬの幼稚園バウバウ",
    "prefs": [
@@ -82337,47 +82660,6 @@
      "src": "https://www.royal-hc.co.jp/shops/01027",
      "by": "site",
      "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHc392dca",
-   "name": "DogSalon&Hotel MiMi",
-   "prefs": [
-    "福井県"
-   ],
-   "city": "坂井市",
-   "url": "https://mimisalon7716.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 9:00-18:00",
-     "src": "https://mimisalon7716.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場あり",
-     "src": "https://mimisalon7716.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎オプションもあります",
-     "src": "https://mimisalon7716.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "お支払い方法",
-     "src": "https://mimisalon7716.com/",
-     "by": "site",
-     "checked": "2026-11-23"
     }
    ],
    "checked": "2026-11-23"
@@ -83528,10 +83810,10 @@
    "facts": [
     {
      "k": "料金",
-     "v": "小型犬(チワワ、ダックス、シーズー等) ¥3,800(1泊(24時間))",
+     "v": "宿泊料(1泊(24時間))：小型犬 ￥3,800／中型犬 ￥4,400／大型犬 ￥5,000",
      "src": "https://www.boweyes.com/hotel.html",
      "by": "site",
-     "checked": "2026-11-29",
+     "checked": "2026-12-10",
      "yen": 3800
     }
    ]
@@ -83570,10 +83852,10 @@
    "facts": [
     {
      "k": "料金",
-     "v": "1泊2日 ∼5kg/¥5,000／2泊3日 ∼5kg/¥10,000",
+     "v": "1泊2日(09:00～翌日18:00)：～5kg ￥5,000／～15kg ￥6,100／～30kg ￥7,250／～40kg ￥8,600／40kg～ ￥10,000",
      "src": "https://thistle-kamakura.com/course/",
      "by": "site",
-     "checked": "2026-11-29",
+     "checked": "2026-12-10",
      "yen": 5000
     },
     {
@@ -85188,6 +85470,34 @@
      "checked": "2026-12-09"
     }
    ]
+  },
+  {
+   "id": "PHkf0c259",
+   "name": "あおくんのしっぽ",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "いなべ市",
+   "url": "https://www.big-advance.site/c/153/1434",
+   "services": "ペットホテル、しつけ",
+   "facts": [
+    {
+     "k": "お支払い",
+     "v": "現金とその他の決済方法のご案内",
+     "src": "https://www.big-advance.site/c/153/1434/service",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル宿泊料金(チェックインから24時間を1泊)：小型犬 3,500円／中型犬 4,500円／大型犬 5,500円／超大型犬 6,500円(すべて税込)",
+     "src": "https://photo.big-advance.site/files/1583/1434/tmp/5b10bd56-be71-40dc-9520-e35e7d7c6d29",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 3500
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PH086",
@@ -87129,54 +87439,6 @@
    ],
    "checked": "2026-11-23",
    "pickup": true
-  },
-  {
-   "id": "PHte179e2e",
-   "name": "ワンPeace",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "荒川区",
-   "url": "https://wanpeace111.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "受付時間 : 8：00〜20：00(不定休)",
-     "src": "https://wanpeace111.com/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "定休日",
-     "v": "不定休(お問い合わせ下さい)",
-     "src": "https://wanpeace111.com/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "駐車場",
-     "v": "登園に駐車場の設備がありませんのでお近くのパーキングのご利用をお願い致します。お気軽にお問合せ下さい。",
-     "src": "https://wanpeace111.com/%e5%88%a9%e7%94%a8%e8%a6%8f%e7%b4%84/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "用意するもの",
-     "v": "・混合ワクチン接種証明書",
-     "src": "https://wanpeace111.com/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "様子の報告",
-     "v": "ラインで動画や写真をお送りいたします。",
-     "src": "https://wanpeace111.com/%e5%88%a9%e7%94%a8%e8%a6%8f%e7%b4%84/",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ],
-   "checked": "2026-11-22"
   },
   {
    "id": "PHt8605509",
@@ -90146,49 +90408,6 @@
     }
    ],
    "checked": "2026-11-23",
-   "pickup": true
-  },
-  {
-   "id": "PHt4796e8f",
-   "name": "トリミングサロン とっぷどっぐ",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "横浜市鶴見区",
-   "url": "https://www.topdog-turumi.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "定休日月曜日(営業時間 9:30〜18:00 )",
-     "src": "https://www.topdog-turumi.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "(*毎週月曜日 定休日）",
-     "src": "https://www.topdog-turumi.com/company",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "※こちらに書かれているメニューはすべて税込み表示です。 ※1年以内に打った混合ワクチン・狂犬病予防接種の証明書をご提示ください。",
-     "src": "https://www.topdog-turumi.com/trimming",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "小型犬¥4,400からご利用できるプランです。",
-     "src": "https://www.topdog-turumi.com/hotel",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23",
-   "cat": true,
    "pickup": true
   },
   {
@@ -94307,26 +94526,6 @@
      "src": "https://ap-daigo.com/shopnews.html",
      "by": "site",
      "checked": "2026-11-30"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHte56a0c7",
-   "name": "ペットシッター&ホテル のほほん",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "墨田区",
-   "url": "https://12-nohohon.com/",
-   "services": "ペットホテル、ペットシッター",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "使用規約にも記載されていますが、ペットシッター&ホテル のほほんは自宅でお預かりするホテルではありますが、営業時間は【9時〜17時】となっております。",
-     "src": "https://12-nohohon.com/info",
-     "by": "site",
-     "checked": "2026-11-23"
     }
    ],
    "checked": "2026-11-23"
@@ -100975,48 +101174,6 @@
    "large": true
   },
   {
-   "id": "PHcb0f894",
-   "name": "絆Labo",
-   "prefs": [
-    "石川県"
-   ],
-   "city": "金沢市",
-   "url": "https://kizuna-labo.com/",
-   "services": "しつけ・トレーニング、ペットホテル",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "◆小型犬(体重10kg未満) ¥3,500(税抜き)/1泊／◆中型犬(体重25kg未満) ¥4,500(税抜き)/1泊／◆大型犬(体重25kg以上) ¥7,000(税抜き)/1泊",
-     "src": "https://kizuna-labo.com/menu/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間は19:00まで、しかも土曜日、日曜日も営業しています。",
-     "src": "https://kizuna-labo.com/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "10:00~19:00(定休日:火曜,第二・第四 日曜日)",
-     "src": "https://kizuna-labo.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "狂犬病予防注射および混合ワクチン接種済の確認をさせていただきますので証明書と飼い主様の身分証明書(免許証など)もご持参ください。",
-     "src": "https://kizuna-labo.com/menu/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23",
-   "large": true
-  },
-  {
    "id": "PH-ST1628",
    "name": "ペットシッター HANA",
    "prefs": [
@@ -102148,48 +102305,6 @@
      "k": "送迎",
      "v": "送迎対応エリア",
      "src": "https://www.pet-carrot.com/service/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23",
-   "pickup": true
-  },
-  {
-   "id": "PHt7463b52",
-   "name": "TiTi House",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "調布市",
-   "url": "http://www.titi-house.jp/access.html",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "定休日",
-     "v": "＊チェックイン・アウト 9：00～19：00(不定休)",
-     "src": "http://www.titi-house.jp/access.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "④各種予防ワクチン接種の証明書",
-     "src": "http://www.titi-house.jp/hotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "ホテルご利用のみご自宅までの送迎を ￥440 / 片道でお受けします。",
-     "src": "http://www.titi-house.jp/hotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "チェックイン・チェックアウト時間は 9:00~19:00です。",
-     "src": "http://www.titi-house.jp/hotel.html",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -104514,27 +104629,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PHnk018",
-   "name": "ディスワン高崎店",
-   "prefs": [
-    "群馬県"
-   ],
-   "city": "高崎市",
-   "url": "https://pet-azami.com/stores/takasaki/",
-   "services": "ペットショップ。トリミング・ペットホテル（24時間体制、犬・猫）",
-   "cat": true,
-   "senior": true,
-   "facts": [
-    {
-     "k": "受け入れ条件",
-     "v": "犬・猫。シニア犬もやさしく",
-     "src": "https://pet-azami.com/services/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
   },
   {
    "id": "PH-HT025",
@@ -115349,26 +115443,6 @@
      "k": "用意するもの",
      "v": "新規お申し込みの際、1年以内に接種した狂犬病ワクチン及び混合ワクチン接種証明書をご用意くだ",
      "src": "https://www.petplaza.shop/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHkf0c259",
-   "name": "あおくんのしっぽ",
-   "prefs": [
-    "三重県"
-   ],
-   "city": "いなべ市",
-   "url": "https://www.big-advance.site/c/153/1434",
-   "services": "ペットホテル、しつけ",
-   "facts": [
-    {
-     "k": "お支払い",
-     "v": "現金とその他の決済方法のご案内",
-     "src": "https://www.big-advance.site/c/153/1434/service",
      "by": "site",
      "checked": "2026-11-29"
     }
