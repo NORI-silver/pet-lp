@@ -17,7 +17,11 @@ _UN = {
 _PREF = {"hotel": ("1泊", "1日"), "trainer": ("1回", "60分"), "sitter": ("60分", "1回", "45分", "30分", "90分")}
 _TAXRX = (("税込", re.compile(r"税\s*込|込み|内税")), ("税抜", re.compile(r"税\s*(?:抜|別)|外税")))
 _ALT = re.compile(r"[(（]\s*税\s*(?:込|抜|別)\s*[:：]?\s*[¥￥]?\s*[0-9]|税\s*(?:込|抜|別)\s*[:：]?\s*[¥￥]\s*[0-9]+\s*[)）]")
-_FROMAFTER = re.compile(r"\s*[)）]?\s*(?:から|[〜～~]|以上|より)")
+# 金額と下限記号の間に税込・税抜の括弧が入る場合も、下限のまま表示する。
+_FROMAFTER = re.compile(r"\s*(?:[（(]\s*(?:税\s*(?:込(?:み)?|抜(?:き)?|別)|内税|外税)\s*[）)]\s*)?[)）]?\s*(?:から|[〜～~]|以上|より)")
+# 連泊・長期の条件付き単価を通常1泊の見出しに縮めない。どの金額に掛かるかを推測せず全文に戻す。
+_SUPPLEMENT = re.compile(r"高い|上乗せ|加算|(?i:OFF)(?![a-zA-Z])")
+_STAY_CONDITION = re.compile(r"連泊|長期|(?:一|1)\s*泊\s*のみ|続けて泊|続けて宿泊|(?<![0-9])(?:[2-9]|[1-9][0-9]+|二|三|四|五|六|七|八|九|十|数)\s*(?:泊|日)(?:\s*(?:目|から|以上|以降|超|を超|〜|～|~|より|ごと|まで))")
 
 
 _NB = r"(?<![0-9,.])"  # 「11日」「21回」の中の「1日」「1回」を単位として読まない
@@ -43,7 +47,7 @@ def _grab(seg, cat, tax_default):
             for m in rx.finditer(seg):
                 a = int((m.group(1) or m.group(2)).replace(",", ""))
                 end = m.end() if rx is r1 else m.end(2 if m.group(2) else 1)
-                out.append((a, u, _tax(seg) or tax_default, bool(_FROMAFTER.match(seg[end:end + 6]))))
+                out.append((a, u, _tax(seg) or tax_default, bool(_FROMAFTER.match(seg,end))))
     return out
 
 
@@ -51,6 +55,10 @@ def headline(text, cat):
     """料金の文 → 「1泊 ¥4,000〜（税込）」の形。作れなければ None。"""
     if cat not in _PREF or not text: return None
     t = _n(text)
+    if cat == "hotel" and any(_STAY_CONDITION.search(line) and re.search(_A, line) for line in re.split(r"[。\n]", t)):
+        return None  # 通常単価と連泊等の条件を、元の文のまま読めるようにする
+    if any(_SUPPLEMENT.search(line) and re.search(_A, line) for line in re.split(r"[。\n／]", t)):
+        return None  # 差額や割引額を基本料金にしない。元の文を出す
     if _ALT.search(t): return None  # 税込と税抜の金額が両方ある文は、どちらが基本か決めない
     tax_default = _tax(t)
     got, skipped, allamts = [], [], []
