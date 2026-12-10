@@ -75,6 +75,9 @@ def page(ctx):
         if raw.get("near_note"): details.append('<p>'+e(raw["near_note"])+'</p>')
         if d["methods"]: details.append('<p><b>捜索の方法：</b>'+e(d["methods"])+'</p>')
         if comp.get("reception"): details.append('<p>'+e(comp["reception"])+'</p>')
+        career = raw.get("career")
+        if career and career.get("v") and career.get("src") and career.get("checked"):
+            details.append('<p><b>経歴：</b>' + e(career["v"]) + '</p>')
         more = f'<details><summary>詳しく見る</summary>{"".join(details)}</details>' if details else ""
         # Nori 2026-11-30「最低限の項目をそろえて」：料金・来てくれる地域・追加の費用・さがし方・キャンセル料の5行（同じ順。書いていない行は出さない）。対象・現地入りは「詳しく見る」へ
         _ok = lambda v: v if v and not re.search(r"記載なし|未確認", v) else ""
