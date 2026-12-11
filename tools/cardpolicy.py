@@ -604,6 +604,19 @@ def card(blk, h, cat, more=None, compact=False):
     return ot + ph + '<div class="fc-body">' + chip + body + "</div></div>"
 
 
+def _hotel_detail_record(tag, records):
+    # gmap/cardskin identify detail-page cards with a prefixed city and stable ID.
+    # The caller has already selected records by exact official URL.
+    def attr(key):
+        return html.unescape((re.search(r' ' + key + r'="([^"]+)"', tag) or [None, ""])[1])
+    fid, nm, city, pref = map(attr, ("data-fid", "data-name", "data-city", "data-pref"))
+    if not (fid and nm and city and pref):
+        return None
+    matches = [x for x in records if x["id"] == fid and x["name"] == nm
+               and pref in x.get("prefs", []) and city == pref + (x.get("city") or "")]
+    return matches[0] if len(matches) == 1 else None
+
+
 def _convert(h, cat, D, lite, compact=False):
     out, pos, n = [], 0, 0
     if cat == "hotel":
@@ -618,11 +631,12 @@ def _convert(h, cat, D, lite, compact=False):
             # 同じ公式URLを使う別の店・別の支店の事実を借りない：市区町村がカードと同じ1件に決まるときだけ
             cy = re.search(r' data-city="([^"]*)"', m.group(0))
             cy = html.unescape(cy.group(1)) if cy else ""
-            c2 = [x for x in hit if x.get("city") == cy] if cy else (hit if len(hit) == 1 else [])
+            exact = _hotel_detail_record(m.group(0), hit)
+            c2 = [exact] if exact is not None else ([x for x in hit if x.get("city") == cy] if cy else (hit if len(hit) == 1 else []))
             nm0 = re.search(r'class="ux-c-n"[^>]*><b>(.*?)</b>', h[m.start():m.start() + 6000], re.S)
             cname = _norm(html.unescape(re.sub(r"<[^>]+>", "", nm0.group(1)))) if nm0 else ""
             # 市区町村が同じ1件でも、カードの名前と記録の名前が合わないときは（同じ公式URLの別の支店など）事実を借りない
-            if len(c2) == 1 and cname and not (_norm(c2[0]["name"]) in cname or cname in _norm(c2[0]["name"])): c2 = []
+            if exact is None and len(c2) == 1 and cname and not (_norm(c2[0]["name"]) in cname or cname in _norm(c2[0]["name"])): c2 = []
             if len(c2) != 1:
                 nm = re.search(r'class="ux-c-n"[^>]*><b>(.*?)</b>', h[m.start():m.start() + 6000], re.S)
                 c2 = [{"name": html.unescape(re.sub(r"<[^>]+>", "", nm.group(1))) if nm else hit[0]["name"], "url": hit[0]["url"], "prefs": [], "city": cy, "facts": []}]
