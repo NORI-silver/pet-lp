@@ -42,7 +42,7 @@ CSS = ('/* 事業者カードの共通の形（tools/cardpolicy.py が /pc.css �
        + "".join('.pc .pc-f li.%s::before,.pc .pc-loc.%s::before{--i:url("data:image/svg+xml,%%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%%23000\' stroke-width=\'1.9\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%%3E%s%%3C/svg%%3E")}' % (k, k, v.replace('"', "'").replace('<', '%3C').replace('>', '%3E')) for k, v in ICONS.items()) +
        '.pc .pc-f{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}'
        '.pc .pc-f li{display:grid;grid-template-columns:18px 6.2em 1fr;gap:6px;align-items:start;font-size:.85rem;line-height:1.5;color:#4a3f37;margin:0}'
-       '.pc .pc-f b{font-weight:700;color:#7a6a5e;font-size:.78rem;line-height:1.7}'
+       '.pc .pc-f li.uc em{font-style:normal;display:inline-block;background:#eee9e4;color:#8f8378;border-radius:999px;padding:0 9px;font-size:.74rem;font-weight:700;line-height:1.6}.pc .pc-f b{font-weight:700;color:#7a6a5e;font-size:.78rem;line-height:1.7}'
        '.pc .pc-f i{font-style:normal;color:#8f8378}'
        '.pc .pc-m{margin:10px 0 0;font-size:.85rem}.pc .pc-m a{color:#a8410a;font-weight:700;text-decoration:none}.pc .pc-dt{margin:10px 0 0;font-size:.85rem}.pc .pc-dt a{color:#a8410a;font-weight:700;text-decoration:none}'
        '.pc .pc-d{margin:10px 0 0;border-top:1px solid #f5ebe2;padding-top:2px}'
@@ -491,8 +491,8 @@ def card(blk, h, cat, more=None, compact=False):
     top = f'<div class="pc-top"><a class="pc-n" href="{E(url)}" target="_blank" rel="noopener"><b>{E(name)}</b></a>' + (f'<span class="pc-cl">{E(cl)}中</span>' if cl else "") + f'{loc}</div>'
     li = []
     for icn, lab, val, f in fl:
-        if not val:  # 公式サイトに書いていない項目：「未確認」「不明」とは出さない（Nori 2026-11-29）。料金と受け入れだけは、行を消さず中立の「事業者に問い合わせ」を出す（Nori 2026-12-06「1」：料金の行がないと壊れて見える）
-            if lab in ("料金", "受け入れ") and icn in ("yen", "paw"): li.append(f'<li class="{icn}"><b>{lab}</b><span>事業者に問い合わせ</span></li>')
+        if not val:  # 公式サイトに書いていない項目：行は消さず、灰色の「未確認」の札を出す（固定の行・施設どうしを見比べやすくする。Nori 2026-12-10 の方針案）。「不可」「×」「非対応」と読める出し方はしない。「事業者に問い合わせ」の文は出さない
+            li.append(f'<li class="{icn} uc"><b>{lab}</b><span><em>未確認</em></span></li>')
             continue
         v = E(val)
         li.append(f'<li class="{icn}"><b>{lab}</b><span>{v}</span></li>')  # 項目の絵はCSS（::before）。1枚ずつSVGを置かない（重いページの容量のため。ラベルの文字が意味を持つ）
