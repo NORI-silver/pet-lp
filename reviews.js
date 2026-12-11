@@ -191,7 +191,7 @@
       seen.forEach(function(p){ var run = []; [].forEach.call(p.children, function(ch){ if (cards.indexOf(ch) >= 0) run.push(ch); else { if (run.length) groups.push([p, run, ch]); run = []; } }); if (run.length) groups.push([p, run, null]); });
       groups.forEach(function(g){
         var arr = g[1].map(function(c, i){ if (c._idx == null && c._o == null) c._o = i; return {c: c, r: rate(c), i: c._idx != null ? c._idx : c._o}; });
-        arr.sort(function(a, b){ if (!MODE[mode]) return a.i - b.i; if ((a.r > 0) !== (b.r > 0)) return a.r > 0 ? -1 : 1; if (a.r !== b.r) return mode === "ratingDesc" ? b.r - a.r : a.r - b.r; return a.i - b.i; });
+        arr.sort(function(a, b){ var missing = a.c.hasAttribute("data-pc-unknown") - b.c.hasAttribute("data-pc-unknown"); if (missing) return missing; if (!MODE[mode]) return a.i - b.i; if ((a.r > 0) !== (b.r > 0)) return a.r > 0 ? -1 : 1; if (a.r !== b.r) return mode === "ratingDesc" ? b.r - a.r : a.r - b.r; return a.i - b.i; });
         var same = arr.every(function(x, i){ return x.c === g[1][i]; });
         if (!same) arr.forEach(function(x){ g[0].insertBefore(x.c, g[2]); });
         if (MODE[mode]) arr.forEach(function(x){ var u = x.c.querySelector(".rs-unk"); if (x.r > 0) { if (u) u.remove(); } });  // 口コミが取れない施設に「口コミ未取得」とは出さない（Nori 2026-11-29）
