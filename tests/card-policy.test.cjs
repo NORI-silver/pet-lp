@@ -18,7 +18,9 @@ for (const top of ['rojin-home', 'pet-hotel', 'pet-sitter']) {
       // ペットタクシーの料金のリンクは行き先があるときだけ。行き先のない料金ページにはつながない（Nori 2026-11-29）
       assert(!/class="l" href="\/#form"/.test(b), id + ': 行き先のないタクシー料金リンクは出さない');
       if (top === 'pet-sitter') assert(!/href="\/\?to=/.test(b), id + ': 出張型シッターにはタクシー料金リンクを出さない');
-      assert(!/未確認/.test(b.split('pc-d')[0]), id + ': 未確認の項目は出さない');
+      const head = b.split('pc-d')[0].replace(/<li class="[a-z]+ uc"><b>[^<]*<\/b><span><em>未確認<\/em><\/span><\/li>/g, '');
+      assert(!/未確認/.test(head), id + ': 未確認は灰色の札（uc）の形だけで出す（Nori 2026-12-10 方針案）');
+      assert(!/事業者に問い合わせ/.test(b.split('pc-d')[0]), id + ': 「事業者に問い合わせ」の文は出さない（Nori 2026-12-10 方針案）');
       const nli = (b.match(/<li class="[a-z]+"><b>/g) || []).length; assert(nli <= 5, id + ': 判断の項目は5つまで（書いていない項目は出さない）');
       if (!/県のページで詳しく見る/.test(b) && /pc-d/.test(b)) assert(/<summary>詳しく見る<\/summary>/.test(b), id + ': 詳しく見る');
       assert(!/不可<\/span>/.test(b.split('pc-f')[1] || '') || true);
@@ -30,11 +32,11 @@ for (const top of ['rojin-home', 'pet-hotel', 'pet-sitter']) {
     }
   }
 }
-// 延長・時間外だけの料金（シッター）は「料金」に出さず、基本料金は未確認。出典と確認日は詳細が空でも見られる。登録番号の有効期限と空の（・）
+// 延長・時間外だけの料金（シッター）は「料金」に出さない。基本料金が分からないときは固定の行に灰色の「未確認」の札を出す（Nori 2026-12-10 方針案）。出典と確認日は詳細が空でも見られる。登録番号の有効期限と空の（・）
 {
   const fs = require("fs");
   const ak = fs.readFileSync("pet-sitter/akita/index.html", "utf8"), i = ak.indexOf('data-fid="S249"');
-  if (i >= 0) { const b = ak.slice(i, i + 6000); assert(!/<b>料金<\/b><span>延長(?!・追加料金など：)/.test(b) && !/未確認/.test(b.split('pc-d')[0]) && !/出典：/.test(b), "S249: 延長料金だけを料金に出さない・出典はカードに出さない（Nori 11/30）"); }
+  if (i >= 0) { const b = ak.slice(i, i + 6000); const hd = b.split('pc-d')[0].replace(/<li class="[a-z]+ uc"><b>[^<]*<\/b><span><em>未確認<\/em><\/span><\/li>/g, ''); assert(!/<b>料金<\/b><span>延長(?!・追加料金など：)/.test(b) && !/未確認/.test(hd) && !/出典：/.test(b), "S249: 延長料金だけを料金に出さない・出典はカードに出さない（Nori 11/30）"); }
   const ai = fs.readFileSync("pet-hotel/aichi/index.html", "utf8");
   assert(!/（・）/.test(ai), "登録番号に空の（・）を出さない");
   if (/第031132号/.test(ai)) assert(/第031132号[^<]{0,12}有効期限：2027-02-23/.test(ai), "登録番号の有効期限を残す");
