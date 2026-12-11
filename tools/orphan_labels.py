@@ -19,8 +19,10 @@ def normalize(root):
         for a, b in SWAPS: g = g.replace(a, b)
         # 行き先の入っていないタクシー料金のリンクは消す（Nori 2026-11-29「意味ないよね？」。tools/cardskin.py・cardpolicy.py と同じ決まり。何度かけても同じ）
         g = re.sub(r'<a [^>]*href="/#form"[^>]*>(?:タクシー料金|ペットタクシーの料金)</a>', "", g)
-        # 「未確認」の行・札は出さない（Nori 2026-11-29。tools/cardpolicy.py と同じ決まり）
+        # 「未確認」の行・札は古い形（<i>）では出さない（Nori 2026-11-29。tools/cardpolicy.py と同じ決まり）
         g = re.sub(r'<li class="[^"]*"><b>[^<]*</b><span><i>未確認</i></span></li>', "", g)
+        # 「事業者に問い合わせ」は灰色の「未確認」の札にする（Nori 2026-12-10 方針案。tools/cardpolicy.py と同じ決まり）
+        g = re.sub(r'<li class="([a-z]+)"><b>([^<]*)</b><span>事業者に問い合わせ</span></li>', r'<li class="\1 uc"><b>\2</b><span><em>未確認</em></span></li>', g)
         g = g.replace('<small class="rv-unk">口コミ：未確認</small>', "").replace("出典：未確認（登録時の分類）。公式サイトでご確認ください", "出典：登録時の分類")
         g = g.replace("1泊の基本料金：未確認／追加料金（公式の記載）：", "追加料金など：")
         if g != h:
