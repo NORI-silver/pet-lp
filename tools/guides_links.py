@@ -187,4 +187,9 @@ REL_FIRST = {
     "pet-anesthesia": ["pet-blood-test", "spay-neuter-timing", "dog-dental"],
     "pet-health-check": ["pet-blood-test", "pet-urine-test", "pet-senior-age"],
     "pet-medicine-giving": ["pet-health-check", "dog-heartworm", "second-opinion-vet"],
+    "pet-pain-medicine": ["dog-arthritis", "cat-toxic-foods", "pet-medicine-giving"],
+    "dog-hair-loss": ["dog-itching", "dog-mange", "cat-hair-loss"],
+    "cat-hair-loss": ["cat-itching", "pet-flea", "dog-hair-loss"],
+    "pet-giardia": ["dog-coccidia", "dog-diarrhea", "cat-diarrhea"],
+    "dog-coccidia": ["pet-giardia", "dog-diarrhea", "dog-roundworm"],
 }
