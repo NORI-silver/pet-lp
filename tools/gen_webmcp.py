@@ -78,7 +78,9 @@ def build(root):
     data["dog_trainer"] = _multi(_j(root, "trainers.json")["trainers"], ("services",))
     # 終了したホテル（"ended": true）は一覧に入れない（記録とお知らせはページに残す）
     data["pet_hotel"] = _multi([h for h in _j(root, "hotels.json")["hotels"] if not h.get("ended")], ("services",))
-    data["mobile_grooming"] = _multi(_j(root, "grooming.json")["groomers"], ("services",))
+    grooming = _j(root, "grooming.json")["groomers"]
+    data["mobile_grooming"] = [dict(r, service_paused=True) if x.get("closed") else r
+                               for x in grooming for r in _multi([x], ("services",))]
     sf = _j(root, "sougi_facilities.json")["facilities"]
     data["pet_funeral"] = [_row(x["pref"], x, "・".join(x.get("kinds", [])) + (("／" + x["price"]) if x.get("price") else "")) for x in sf]
     import gen_sougi_fac  # 施設ページがある施設は page を足す（docs/facility-page.md）

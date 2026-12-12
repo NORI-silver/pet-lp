@@ -372,7 +372,7 @@ def trim_fields(h):
         ("yen", "料金", _guard(_txt(price)), price),
         ("clock", "受付時間", _txt(hrs), hrs),
         ("cal", "休み", _txt(off), off),
-        ("pin", "お店・出張", kind, area),
+        ("pin", "お店・出張", _txt(_fact(h, "営業状況")) if h.get("closed") else kind, area),
         ("car", "駐車場・送迎", pk, park or pick),
     ]
 
