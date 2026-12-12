@@ -1,0 +1,295 @@
+diff --git a/tests/listing-identity-and-pause.test.cjs b/tests/listing-identity-and-pause.test.cjs
+new file mode 100644
+index 00000000..1fd074ab
+--- /dev/null
++++ b/tests/listing-identity-and-pause.test.cjs
+@@ -0,0 +1,40 @@
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const read = p => fs.readFileSync(p, 'utf8');
++const json = p => JSON.parse(read(p));
++const cards = p => json(p).groups.flatMap(([, group]) => group);
++const find = (items, id) => {
++  const card = items.find(x => x.includes(`data-fid="${id}"`));
++  assert.ok(card, `missing ${id}`);
++  return card;
++};
++{
++  const c = find(cards('find-data/pet-sitter/saitama.json'), 'S-ST0798');
++  assert.match(c, /74-0332/);
++  assert.doesNotMatch(c, /petsitter-nonnon|合鍵|現金にて|data-k="sen"|href=""/);
++  const page = read('pet-sitter/saitama/index.html');
++  assert.match(page, /data-fid="S-ST0798"/);
++  assert.doesNotMatch(page, /petsitter-nonnon\.com/);
++  const api = json('webmcp/data.json').items.pet_sitter.find(r => r.name === 'ペットシッターのんのん' && r.city === '越生町');
++  assert.equal(api.site_unverified, true);
++  assert.ok(!('url' in api));
++}
++{
++  const items = cards('find-data/trimming/hokkaido.json');
++  const popo = find(items, 'G-HT181');
++  assert.match(popo, /data-no="[^"]*\bbig\b/);
++  assert.match(popo, /大型犬のトリミングは不可/);
++  assert.doesNotMatch(popo, /大型犬もOK|大型犬に対応|data-k="[^"]*\bbig\b/);
++  const paused = find(items, 'G-HT196');
++  assert.match(paused, /data-closed="1"/);
++  assert.match(paused, /2025年9月末から当面休止/);
++  assert.doesNotMatch(paused, /data-flags="[^"]*\bshop\b/);
++  const api = json('webmcp/data.json').items.mobile_grooming.find(r => r.name === 'ドッグサロンPU-PU-PU-');
++  assert.equal(api.service_paused, true);
++  assert.match(api.note, /2025年9月末から当面休止/);
++}
++for (const p of ['ext-ids.json', 'tools/ext_ids.json']) {
++  const x = json(p);
++  assert.equal(x.no.filter(i => i === 'S-ST0798').length, 1);
++  assert.equal(x.no.filter(i => i === 'G-HT196').length, 1);
++}
+diff --git a/tools/cardpolicy.py b/tools/cardpolicy.py
+index 3507b4eb..4d3f0f89 100644
+--- a/tools/cardpolicy.py
++++ b/tools/cardpolicy.py
+@@ -308,7 +308,7 @@ def sitter_fields(h):
+ def sitter_overlay(h):
+     out = []
+     _reg = _fact(h, "動物取扱業")
+-    if _reg and "登録証" not in _txt(_reg): out.append("動物取扱業：登録ありと公式に記載")  # 登録証の画像だけの記載は、画像を見て確かめるまで出さない
++    if _reg and not h.get("site_unverified") and "登録証" not in _txt(_reg): out.append("動物取扱業：登録ありと公式に記載")  # 登録証の画像だけの記載は、画像を見て確かめるまで出さない
+     _ins = _fact(h, "保険")
+     if _ins:
+         _t = _txt(_ins)
+@@ -372,7 +372,7 @@ def trim_fields(h):
+         ("yen", "料金", _guard(_txt(price)), price),
+         ("clock", "受付時間", _txt(hrs), hrs),
+         ("cal", "休み", _txt(off), off),
+-        ("pin", "お店・出張", kind, area),
++        ("pin", "お店・出張", _txt(_fact(h, "営業状況")) if h.get("closed") else kind, area),
+         ("car", "駐車場・送迎", pk, park or pick),
+     ]
+ 
+@@ -488,7 +488,8 @@ def card(blk, h, cat, more=None, compact=False):
+     loc = "" if any(v == locv or (cat in ("trainer", "trim") and v and locv in v) for _, _, v, _ in fl) else f'<p class="pc-loc pin"><span>{E(locv)}</span></p>'  # 同じ文を2回出さない
+     cl = h.get("closed")  # いま受け入れを休止（公式サイトの表示）。JSなしでも見える札と、さがす箱(find.js)が読む目印
+     if cl: ot = ot[:-1] + ' data-closed="1">'
+-    top = f'<div class="pc-top"><a class="pc-n" href="{E(url)}" target="_blank" rel="noopener"><b>{E(name)}</b></a>' + (f'<span class="pc-cl">{E(cl)}中</span>' if cl else "") + f'{loc}</div>'
++    nm = f'<span class="pc-n"><b>{E(name)}</b></span>' if h.get("site_unverified") else f'<a class="pc-n" href="{E(url)}" target="_blank" rel="noopener"><b>{E(name)}</b></a>'
++    top = f'<div class="pc-top">{nm}' + (f'<span class="pc-cl">{E(cl)}中</span>' if cl else "") + f'{loc}</div>'
+     li = []
+     for icn, lab, val, f in fl:
+         if not val:  # 公式サイトに書いていない項目：行は消さず、灰色の「未確認」の札を出す（固定の行・施設どうしを見比べやすくする。Nori 2026-12-10 の方針案）。「不可」「×」「非対応」と読める出し方はしない。「事業者に問い合わせ」の文は出さない
+@@ -569,7 +570,7 @@ def card(blk, h, cat, more=None, compact=False):
+         det = f'<p class="pc-m"><a href="{E(more)}">県のページで詳しく見る（料金・条件の全文）→</a></p>' + (f'<details class="pc-d"><summary>経路</summary>{_rt}</details>' if _rt else "")
+     else:
+         det = f'<details class="pc-d"><summary>詳しく見る</summary><div class="pc-dl">{dl}</div></details>' if dl else ""  # 追加の項目がなくても、出典と確認日（元のデータにあるものだけ）は必ず見られるようにする
+-    btn = [f'<a href="{E(url)}" target="_blank" rel="noopener">公式サイト ↗</a>']
++    btn = [] if h.get("site_unverified") else [f'<a href="{E(url)}" target="_blank" rel="noopener">公式サイト ↗</a>']
+     from urllib.parse import quote
+     # ペットタクシーの料金：行き先が公開されているときは行き先を入れて開く。公開されていない（個別案内など）ときは、行き先なしの通常の料金ページ
+     # Nori 2026-11-29「意味ないよね？」：行き先の入っていない料金ページへのリンクは出さない。
+diff --git a/tools/cardskin.py b/tools/cardskin.py
+index 06534960..67ccaf0a 100644
+--- a/tools/cardskin.py
++++ b/tools/cardskin.py
+@@ -212,7 +212,10 @@ def fc(blk):
+     b = b.replace('<ul class="fc-tags">', '<ul class="dr-tags">')
+     # 大きいボタン2つ：公式サイト・経路（行き先が分かるときだけ）
+     acts = re.search(r'<div class="fc-acts">', b)
+-    if not acts: return None
++    if not acts:
++        # An unverified website leaves a name-only listing and no action row.
++        if a0.get("data-site-unverified") == "1": return _add_cls(b[:len(ot)]) + b[len(ot):]
++        return None
+     off_btn = re.search(r'<a class="ux-btn" href="([^"]*)"[^>]*>[^<]*</a>', b)
+     if off_btn:
+         href = off_btn.group(1); b = b.replace(off_btn.group(0), "", 1)
+diff --git a/tools/ext_ids.json b/tools/ext_ids.json
+index 53b9af7a..21a7bb57 100644
+--- a/tools/ext_ids.json
++++ b/tools/ext_ids.json
+@@ -5,7 +5,9 @@
+  "no": [
+   "Df997a81",
+   "T138",
+-  "TC070"
++  "TC070",
++  "S-ST0798",
++  "G-HT196"
+  ],
+  "ids": {
+   "detective": [
+diff --git a/tools/faccard.py b/tools/faccard.py
+index 4d21f9be..db1fd5a2 100644
+--- a/tools/faccard.py
++++ b/tools/faccard.py
+@@ -248,7 +248,7 @@ def _fit_table():
+     for g in gr.get("groomers", []):
+         _meta_put("trimming", "grooming.json", g)
+         a = ["dog"] + (["cat"] if g.get("cat") else [])
+-        T["trimming"][g["name"]] = fit_attr(a, False, ["s", "m", "l"] if g.get("large") else None, g.get("max_kg"), g.get("senior"), fee=_fee_of(g))
++        T["trimming"][g["name"]] = fit_attr(a, False, ["s", "m", "l"] if g.get("large") else None, g.get("max_kg"), g.get("senior"), fee=_fee_of(g), closed=bool(g.get("closed")))
+     ho = _load("hotels.json") or {}
+     for h in ho.get("hotels", []):
+         _meta_put("hotel", "hotels.json", h)
+diff --git a/tools/gen_prefpages.py b/tools/gen_prefpages.py
+index 96ae729d..0876bfb5 100644
+--- a/tools/gen_prefpages.py
++++ b/tools/gen_prefpages.py
+@@ -134,7 +134,7 @@ def fact_table_html(e, cat, pf, rs):
+                                  for it, f in pr],
+                         "note": "店ごとにコースの時間・税の表示がちがうので、そのまま並べています。交通費・初回の費用は別です。"})
+     dates = sorted({f.get("checked", "") for it in hs for f in it["facts"]})
+-    srcs = "".join(f'<li><a href="{e(it["url"])}" target="_blank" rel="noopener">{e(it["name"])}の公式サイト</a></li>' for it in hs)
++    srcs = "".join(f'<li><a href="{e(it["url"])}" target="_blank" rel="noopener">{e(it["name"])}の公式サイト</a></li>' for it in hs if it.get("url"))
+     out += ('<div class="tbl"><table class="pp-tbl"><thead><tr><th>名前</th>' + "".join(f"<th>{e(lab)}</th>" for lab, _ in cols) +
+             f'</tr></thead><tbody>{rows}</tbody></table></div>'
+             f'<p class="emg-tips-note">「—」は分からなかった項目です（「しない」という意味ではありません）。{_jd(dates[-1] if dates else "")}時点の情報です。料金は変わることがあるので、頼む前に必ず公式サイトでご確認ください。</p>'
+@@ -267,7 +267,7 @@ def render_pref(ctx, cat, pf, rows, city=None):
+         {"@type": "ListItem", "position": 2, "name": seo.get("crumb_h1", cat["h1"]), "item": f'{SITE}/{cat["slug"]}/'},
+         {"@type": "ListItem", "position": 3, "name": f"{pf}の{name}", "item": SITE + href(cat, pf)}] + ([{"@type": "ListItem", "position": 4, "name": f"{place}の{name}", "item": url}] if city else [])},
+       {"@context": "https://schema.org", "@type": "ItemList", "name": f"{place}の{name}", "numberOfItems": len(show),
+-       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": it["name"], "url": it["url"]} for i, it in enumerate(show[:100])]},  # 100件まで（構造化データのスクリプトが24KBを超えないように）
++       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": it["name"], **({"url": it["url"]} if it.get("url") else {})} for i, it in enumerate(show[:100])]},  # 100件まで（構造化データのスクリプトが24KBを超えないように）
+       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}],
+       ensure_ascii=False, separators=(",", ":")) + "\n</script>"
+diff --git a/tools/gen_sitters.py b/tools/gen_sitters.py
+index 1d79f89c..a2fb30a4 100644
+--- a/tools/gen_sitters.py
++++ b/tools/gen_sitters.py
+@@ -35,6 +35,11 @@ def _card(e, s):
+     for label, value in decisionfit.rows("pet-sitter", s):
+         extra += f'<small>{e(label)}：{e(value)}</small>'
+     extra += (f'<small>{e(ch["name"])}の店舗一覧より</small>' if s["chain"] != "indie" else '<small>公式サイトより</small>')
++    if s.get("site_unverified"):
++        # A same-name operator's site is not a homepage for this listing. Keep the card in the fixed list.
++        fid = e(s["id"])
++        facts = "".join(f'<small>{e(f["k"])}：{e(f["v"])}</small>' for f in s.get("facts", []))
++        return f'<div class="emg-item emg-co" data-cat="sitter" data-fid="{fid}" data-name="{e(s["name"])}" data-site-unverified="1"><a href="#c-{fid}"><b>{e(s["name"])}</b></a><small>{e(s["city"])}</small>{facts}</div>'
+     if not s.get("url"):
+         return f'<div class="emg-item emg-co"><b>{e(s["name"])}</b>{extra}</div>'
+     return (f'<div class="emg-item emg-co"{decisionfit.attrs("pet-sitter", s)}{FC.attrs(e, "sitter", s, FC.sitter_tags(s, J["chains"]), s["name"])}><a href="{e(s["url"])}" target="_blank" rel="noopener"><b>{e(s["name"])}</b></a>{extra}{review_link("sitter", s)}{__import__("gmap_reviews").box(e, s.get("id"))}</div>')  # 口コミ（tools/gmap_reviews.py）
+diff --git a/tools/gen_webmcp.py b/tools/gen_webmcp.py
+index 2ca2ed92..b3ba3b92 100644
+--- a/tools/gen_webmcp.py
++++ b/tools/gen_webmcp.py
+@@ -36,7 +36,11 @@ def _row(pref, x, note=""):
+     if x.get("city"): r["city"] = x["city"]
+     if x.get("area"): r["area"] = x["area"]
+     if note: r["note"] = note
+-    r["url"] = x.get("url") or x.get("u")
++    if x.get("site_unverified"):
++        assert not x.get("url") and not x.get("u"), x["id"]
++        r["site_unverified"] = True
++    else:
++        r["url"] = x.get("url") or x.get("u")
+     return r
+ 
+ def _multi(items, note_keys=()):
+@@ -78,7 +82,9 @@ def build(root):
+     data["dog_trainer"] = _multi(_j(root, "trainers.json")["trainers"], ("services",))
+     # 終了したホテル（"ended": true）は一覧に入れない（記録とお知らせはページに残す）
+     data["pet_hotel"] = _multi([h for h in _j(root, "hotels.json")["hotels"] if not h.get("ended")], ("services",))
+-    data["mobile_grooming"] = _multi(_j(root, "grooming.json")["groomers"], ("services",))
++    grooming = _j(root, "grooming.json")["groomers"]
++    data["mobile_grooming"] = [dict(r, service_paused=True) if x.get("closed") else r
++                               for x in grooming for r in _multi([x], ("services",))]
+     sf = _j(root, "sougi_facilities.json")["facilities"]
+     data["pet_funeral"] = [_row(x["pref"], x, "・".join(x.get("kinds", [])) + (("／" + x["price"]) if x.get("price") else "")) for x in sf]
+     import gen_sougi_fac  # 施設ページがある施設は page を足す（docs/facility-page.md）
+@@ -91,6 +97,8 @@ def build(root):
+         if paused.is_paused(page): data.pop(k, None)
+     for k, v in data.items():
+         for r in v:
++            if k == "pet_sitter" and r.get("site_unverified"):
++                continue  # explicitly unverified operator homepage
+             assert r["url"], (k, r)
+     out = {
+         "site": "ペットのくらし窓口",
+diff --git a/tools/grooming.json b/tools/grooming.json
+index 8f4ce9b5..808452ce 100644
+--- a/tools/grooming.json
++++ b/tools/grooming.json
+@@ -82293,7 +82293,6 @@
+    "url": "https://p3k179.wixsite.com/trimmingsalonpopo-1",
+    "services": "トリミングサロン",
+    "shop": true,
+-   "large": true,
+    "facts": [
+     {
+      "k": "用意するもの",
+@@ -82301,8 +82300,18 @@
+      "src": "https://p3k179.wixsite.com/trimmingsalonpopo-1",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "大型犬のトリミングは受け付けていません。中型犬の雑種でも体の大きい犬はお断りする場合があります。",
++     "src": "https://p3k179.wixsite.com/trimmingsalonpopo-1",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+-   ]
++   ],
++   "fit_status": {
++    "big": 2
++   }
+   },
+   {
+    "id": "Gt3ad984d",
+@@ -96141,9 +96150,17 @@
+    ],
+    "city": "函館市",
+    "url": "https://dogsalonpupupu.jimdofree.com/",
+-   "services": "トリミングサロン",
+-   "shop": true,
+-   "facts": []
++   "services": "トリミングは2025年9月末から当面休止",
++   "facts": [
++    {
++     "k": "営業状況",
++     "v": "トリミングは2025年9月末から当面休止しています。",
++     "src": "https://dogsalonpupupu.jimdofree.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
++   "closed": "トリミング休止"
+   },
+   {
+    "id": "Gt23cef45",
+diff --git a/tools/sitters.json b/tools/sitters.json
+index 8db815a3..c874c4e5 100644
+--- a/tools/sitters.json
++++ b/tools/sitters.json
+@@ -51185,23 +51185,19 @@
+     "埼玉県"
+    ],
+    "city": "越生町",
+-   "url": "https://www.petsitter-nonnon.com/",
+    "chain": "indie",
+    "facts": [
+     {
+-     "k": "お支払い",
+-     "v": "シッティング日時より1〜2週間前に事前のお打合せをさせていただき、その際に現金にてお支払いいただき、合鍵をお預かりさせていただきます。",
+-     "src": "https://www.petsitter-nonnon.com/",
+-     "by": "site",
+-     "checked": "2026-11-23"
++     "k": "動物取扱業",
++     "v": "第一種動物取扱業（保管）：坂戸保健所 74-0332。",
++     "src": "https://www.pref.saitama.lg.jp/documents/58027/list_20261016.xlsx",
++     "srclabel": "埼玉県 第一種動物取扱業登録簿",
++     "by": "registry",
++     "checked": "2026-12-12"
+     }
+    ],
+-   "checked": "2026-11-23",
+-   "web": {
+-    "src": "https://www.petsitter-nonnon.com/",
+-    "checked": "2026-11-25",
+-    "text": "そのなかでペットシッターがお客様のお宅にお邪魔させていただき、お食事やおトイレのお世話、お散歩などいつもと変わらない環境でお留守番できるようにお手伝いいたします。2024年7月に動物介護士の資格も取得しております。"
+-   }
++   "url": "",
++   "site_unverified": true
+   },
+   {
+    "id": "St84859fa",
