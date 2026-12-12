@@ -1,0 +1,362 @@
+diff --git a/tools/hotels.json b/tools/hotels.json
+index c1832ffb..2172bde3 100644
+--- a/tools/hotels.json
++++ b/tools/hotels.json
+@@ -3745,6 +3745,13 @@
+      "src": "http://nyankonchi.jp/hotel/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "対象の動物",
++     "src": "https://nyankonchi.jp/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "猫専門"
+     }
+    ]
+   },
+@@ -11462,6 +11469,13 @@
+      "src": "http://www.kuschel-groomers.com/hotel-cat.html",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "対象の動物",
++     "src": "http://www.kuschel-groomers.com/hotel-cat.html",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "猫専用"
+     }
+    ]
+   },
+@@ -15608,6 +15622,13 @@
+      "by": "site",
+      "checked": "2026-11-29",
+      "yen": 2500
++    },
++    {
++     "k": "受け入れ条件",
++     "src": "https://www.dog-hero.com/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "犬（トレーニング・スクール利用のワンちゃんに限る）"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -17072,6 +17093,13 @@
+      "by": "site",
+      "checked": "2026-12-04",
+      "yen": 4800
++    },
++    {
++     "k": "送迎",
++     "src": "https://baobab-buhobab.com/pethotel.html",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "あり（時間は道路状況・件数により前後する場合あり）"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -17835,6 +17863,13 @@
+      "src": "https://necocyaru.com/free/cat-hotel",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "対象の動物",
++     "src": "https://necocyaru.com/free/cat-hotel",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "猫"
+     }
+    ],
+    "checked": "2026-11-22",
+@@ -19620,6 +19655,13 @@
+      "src": "https://dogcatcoco.net/hotel/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "定休日",
++     "src": "https://dogcatcoco.net/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "年中無休"
+     }
+    ]
+   },
+@@ -20472,6 +20514,13 @@
+      "src": "https://www.birdmore.com/hotel.html",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "対象の動物",
++     "src": "https://www.birdmore.com/hotel.html",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "鳥類（猛禽類・野鳥を除くコンパニオンバード）"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -21570,6 +21619,13 @@
+      "src": "https://www.dogcaresalon-urara.com/pethotel",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "対象の動物",
++     "src": "https://www.dogcaresalon-urara.com/pethotel",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "全犬種"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -23036,6 +23092,13 @@
+      "src": "https://premiercathoteltokyo.com/info",
+      "by": "site",
+      "checked": "2026-12-09"
++    },
++    {
++     "k": "定休日",
++     "src": "https://premiercathoteltokyo.com/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "完全予約制（預かりがない場合は不定休）"
+     }
+    ]
+   },
+@@ -26413,6 +26476,13 @@
+      "checked": "2026-12-05",
+      "yen": 5500,
+      "tax": "込"
++    },
++    {
++     "k": "対象の動物",
++     "src": "https://11house.org/consult/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "犬（超大型犬40kg以上は要相談）"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -32176,6 +32246,13 @@
+      "src": "https://news-dog.jp/dog_hotel/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "定休日",
++     "src": "https://news-dog.jp/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "不定休"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -33009,6 +33086,13 @@
+      "src": "https://petsitterchacha.wordpress.com/%E3%83%89%E3%83%83%E3%82%B0%E3%83%9B%E3%83%86%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "定休日",
++     "src": "https://petsitterchacha.wordpress.com/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "不定休（月ごとの休業日をサイトで告知）"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -36682,6 +36766,13 @@
+      "by": "site",
+      "checked": "2026-12-04",
+      "yen": 4000
++    },
++    {
++     "k": "対象の動物",
++     "src": "http://rankin-dog.com/fuk_info.html",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "小型犬〜大型犬（福岡店の可能犬種リストあり）"
+     }
+    ]
+   },
+@@ -37713,6 +37804,13 @@
+      "by": "site",
+      "checked": "2026-12-04",
+      "yen": 5500
++    },
++    {
++     "k": "受け入れ条件",
++     "src": "https://trimmingmontblanc.com/price/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "小型犬のみ（中・大型犬はホテル受付不可）"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -39196,6 +39294,13 @@
+      "src": "https://petshop-hanapet.com/access.html",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "対象の動物",
++     "src": "https://petshop-hanapet.com/hotel.html",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "犬・猫・小動物（魚類は不可）"
+     }
+    ]
+   },
+@@ -46010,6 +46115,13 @@
+      "src": "https://www.fukaya-dogschool.com/pethotel/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "定休日",
++     "src": "https://www.fukaya-dogschool.com/facility/index.html",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "水曜（年末年始を除く）"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -51136,6 +51248,13 @@
+      "by": "site",
+      "checked": "2026-12-04",
+      "yen": 7000
++    },
++    {
++     "k": "受け入れ条件",
++     "src": "https://putti-pet.com/hotel/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "小型犬〜大型犬（トリミング定期利用客限定）"
+     }
+    ]
+   },
+@@ -52492,6 +52611,13 @@
+      "by": "site",
+      "checked": "2026-11-29",
+      "yen": 3000
++    },
++    {
++     "k": "受け入れ条件",
++     "src": "https://gentledog.shopinfo.jp/pages/2960285/page_201906071941",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "小型犬限定（中・大型犬の預かりなし）"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -52880,6 +53006,13 @@
+      "src": "https://www.denis-store.com/pg180.html",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "対象の動物",
++     "src": "https://www.denis-store.com/pg180.html",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "小型犬〜大型犬"
+     }
+    ]
+   },
+@@ -52936,6 +53069,13 @@
+      "src": "https://www.caroll.jp/tenpo/index.html",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "対象の動物",
++     "src": "https://www.caroll.jp/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "小型〜中型犬・猫（猫は噛みつき等で断る場合あり）"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -55133,6 +55273,13 @@
+      "src": "https://raplus.konjiki.jp/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "src": "https://raplus.konjiki.jp/hotel.html",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "小型犬のみ。トリミングを定期的に（ここ1年の間に3回以上）利用の客に限り、1日1件限定で受付"
+     }
+    ]
+   },
+@@ -55839,6 +55986,13 @@
+      "src": "https://dogsalonkyunkyun.com/hotel",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "対象の動物",
++     "src": "https://dogsalonkyunkyun.com/hotel",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "小型犬のみ"
+     }
+    ]
+   },
+@@ -68485,6 +68639,13 @@
+      "src": "https://www.dogandlife.com/shop/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "送迎",
++     "src": "https://www.dogandlife.com/hotel/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "片道10分以内660円〜（10分以上は要相談）"
+     }
+    ]
+   },
+@@ -73512,6 +73673,13 @@
+      "src": "https://l-island.com/questions/",
+      "by": "site",
+      "checked": "2026-12-09"
++    },
++    {
++     "k": "定休日",
++     "src": "https://l-island.com/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "不定休（休業日はホームページでお知らせ）"
+     }
+    ]
+   },
+@@ -80264,6 +80432,14 @@
+      "src": "https://inunoaberu.com/about",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "料金",
++     "src": "https://inunoaberu.com/free/hotel",
++     "by": "site",
++     "checked": "2026-12-12",
++     "v": "1泊：小型犬4,000円・中型犬5,000円・大型犬6,000円（税表記なし）",
++     "yen": 4000
+     }
+    ]
+   },
+@@ -116990,4 +117166,4 @@
+    "checked": "2026-11-29"
+   }
+  ]
+-}
+\ No newline at end of file
++}
