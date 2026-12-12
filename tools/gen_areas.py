@@ -1173,7 +1173,7 @@ def guide_hub(slug):
         return "/pet-sitter/", "ペットシッター", "都道府県ごとのペットシッターを見る"
     if slug == "trimming-cost":
         return "/trimming/", "トリミングサロン・出張トリミング", "都道府県ごとのトリミングサロン・出張トリミングを見る"
-    if slug == "pet-detective-cost":
+    if slug in ("pet-detective-cost", "cat-detective"):
         return "/pet-detective/", "ペット探偵", "対応地域と料金でペット探偵をくらべる"
     if slug in ("large-dog-hotel", "cat-hotel"):
         return "/pet-hotel/", "ペットホテル", "ペットホテル（大型犬OK・猫専用もしぼれる）を見る"
