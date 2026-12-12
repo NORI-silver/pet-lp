@@ -8331,6 +8331,15 @@
      "v": "中型犬・大型犬もご利用できます（お預り可能かは電話でお問合せ下さい）",
      "src": "https://pethome-ehime.jimdofree.com/",
      "checked": "2026-11-17"
+    },
+    {
+     "k": "料金",
+     "guide_stats_exclude": true,
+     "v": "長期ホテル（1か月以上、税込・前払い）：猫39,000円／月、小型犬52,500円／月。途中引取りの返金なし。急な病院治療の予備費10,000円を預け、未使用分は返金。終生預かりは年齢・持病・介護度により相談。",
+     "yen": null,
+     "src": "https://pethome-ehime.jimdofree.com/",
+     "by": "site",
+     "checked": "2026-12-12"
     }
    ],
    "web": {
@@ -12388,6 +12397,41 @@
    "stay_src": "https://www.shippo21.com/"
   },
   {
+   "id": "RD005",
+   "name": "One care（ワンケア）デイケア",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "港区",
+   "url": "https://onecare.jp/service/daycare/",
+   "addr": "東京都港区南麻布5丁目2-9",
+   "animals": "犬",
+   "spec": "軽介護が必要な犬も日中お預かり。南麻布・文京春日・池袋西。8:00〜20:00 年中無休、送迎あり",
+   "review_query": "One careデイケア 港区",
+   "review_name": "One careデイケア",
+   "facts": [
+    {
+     "k": "お世話",
+     "v": "軽介護が必要な犬も日中お預かり。南麻布・文京春日・池袋西。8:00〜20:00 年中無休、送迎あり",
+     "src": "https://onecare.jp/service/daycare/",
+     "by": "site",
+     "checked": "2026-11-30",
+     "show": true
+    },
+    {
+     "k": "体制",
+     "v": "デイケアは動物病院で勤務経験のあるスタッフなどが、その日の体調に応じてケア。お預かり中の様子をLINEで報告する無料サービスあり。",
+     "src": "https://onecare.jp/service/daycare/",
+     "by": "site",
+     "checked": "2026-12-12"
+    }
+   ],
+   "stay": {
+    "day": "デイケア料金はこちら"
+   },
+   "stay_src": "https://onecare.jp/service/daycare/"
+  },
+  {
    "id": "R146",
    "name": "京丹波老犬ホーム（Nexus）",
    "prefs": [
@@ -12485,34 +12529,6 @@
     "short": "ペットホテル・老犬ホーム・ドッグデイケア"
    },
    "stay_src": "https://www.willdogcarehouse.com/"
-  },
-  {
-   "id": "RD005",
-   "name": "One care（ワンケア）デイケア",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "港区",
-   "url": "https://onecare.jp/service/daycare/",
-   "addr": "東京都港区南麻布5丁目2-9",
-   "animals": "犬",
-   "spec": "軽介護が必要な犬も日中お預かり。南麻布・文京春日・池袋西。8:00〜20:00 年中無休、送迎あり",
-   "review_query": "One careデイケア 港区",
-   "review_name": "One careデイケア",
-   "facts": [
-    {
-     "k": "お世話",
-     "v": "軽介護が必要な犬も日中お預かり。南麻布・文京春日・池袋西。8:00〜20:00 年中無休、送迎あり",
-     "src": "https://onecare.jp/service/daycare/",
-     "by": "site",
-     "checked": "2026-11-30",
-     "show": true
-    }
-   ],
-   "stay": {
-    "day": "デイケア料金はこちら"
-   },
-   "stay_src": "https://onecare.jp/service/daycare/"
   },
   {
    "id": "RD006",

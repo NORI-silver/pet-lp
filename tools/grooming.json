@@ -91804,6 +91804,33 @@
    "shop": true
   },
   {
+   "id": "G-HT185",
+   "name": "ドッグサロン nicco",
+   "prefs": [
+    "宮城県"
+   ],
+   "city": "仙台市",
+   "url": "https://www.nicco.biz/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "予約・問い合わせ：9:30〜16:00（完全予約制）。",
+     "src": "https://www.nicco.biz/",
+     "by": "site",
+     "checked": "2026-12-12"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休。",
+     "src": "https://www.nicco.biz/",
+     "by": "site",
+     "checked": "2026-12-12"
+    }
+   ]
+  },
+  {
    "id": "G066",
    "name": "自宅出張トリミング ホームトリマー（大阪のトリマー）",
    "prefs": [
@@ -96102,18 +96129,6 @@
    ],
    "city": "苫小牧市",
    "url": "https://loulou1.jp/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": []
-  },
-  {
-   "id": "G-HT185",
-   "name": "ドッグサロン nicco",
-   "prefs": [
-    "宮城県"
-   ],
-   "city": "仙台市",
-   "url": "https://www.nicco.biz/",
    "services": "トリミングサロン",
    "shop": true,
    "facts": []
