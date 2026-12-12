@@ -1,0 +1,129 @@
+diff --git a/tools/hotels.json b/tools/hotels.json
+index b6cf33d1..bfb964ec 100644
+--- a/tools/hotels.json
++++ b/tools/hotels.json
+@@ -3999,10 +3999,10 @@
+    "facts": [
+     {
+      "k": "駐車場",
+-     "v": "Q： 駐車場はありますか？",
++     "v": "駐車場あり。お預け・お迎えの際に利用できます。",
+      "src": "https://wanspace-dog.com/pethotel/",
+      "by": "site",
+-     "checked": "2026-11-23"
++     "checked": "2026-12-13"
+     },
+     {
+      "k": "用意するもの",
+@@ -4025,6 +4025,13 @@
+      "src": "https://wanspace-dog.com/pethotel/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "定休日",
++     "v": "不定休。",
++     "src": "https://wanspace-dog.com/pethotel/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -9958,6 +9965,13 @@
+      "checked": "2026-12-05",
+      "yen": 4580,
+      "tax": "込"
++    },
++    {
++     "k": "定休日",
++     "v": "1月1日（ほか、コメリパワー四街道店の休館日に準じます）。",
++     "src": "https://petshop-mew.com/yotsukaido/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -14138,6 +14152,13 @@
+      "src": "https://www.doglovequa.jp/hotel/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "定休日",
++     "v": "年中無休。",
++     "src": "https://www.doglovequa.jp/hotel/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -15936,6 +15957,13 @@
+      "src": "https://petshop-mew.com/kawagoematoba/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "定休日",
++     "v": "1月1日（ほかに施設の休館日あり）。",
++     "src": "https://petshop-mew.com/kawagoematoba/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -16452,6 +16480,13 @@
+      "src": "https://pet-aine.com/hotel.html",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "駐車場",
++     "v": "店舗前に3台分あり。",
++     "src": "https://pet-aine.com/access.html",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -34793,6 +34828,13 @@
+      "src": "https://happywith.pet/cathotel/",
+      "by": "site",
+      "checked": "2026-12-09"
++    },
++    {
++     "k": "送迎",
++     "v": "ペットホテルの送迎あり（別料金）。",
++     "src": "https://happywith.pet/cathotel/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -65352,6 +65394,13 @@
+      "src": "https://goodwanannex-ht.jp/hotel-price.html",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "駐車場",
++     "v": "店舗裏に1台分あり。",
++     "src": "https://goodwanannex-ht.jp/question.html",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -105510,6 +105559,13 @@
+      "src": "https://www.pet-wannnyan-hidaka.com/%E3%83%9B%E3%83%86%E3%83%AB-%E9%A0%90%E3%81%8B%E3%82%8A/",
+      "by": "site",
+      "checked": "2026-12-09"
++    },
++    {
++     "k": "駐車場",
++     "v": "駐車場完備。",
++     "src": "https://www.pet-wannnyan-hidaka.com/%E3%83%9B%E3%83%86%E3%83%AB-%E9%A0%90%E3%81%8B%E3%82%8A/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
