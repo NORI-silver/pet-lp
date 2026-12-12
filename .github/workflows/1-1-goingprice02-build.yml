@@ -1,0 +1,120 @@
+# Temporary isolated build for reviewed fixed-row harvest. No deploy.
+name: goingprice02-build
+on:
+  push:
+    branches: ['NORI-silver-goingprice02']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/*goingprice02.diff /tmp/goingprice02.diff
+          git fetch origin main
+          git checkout -q -B work origin/main
+          git log -1 --format='MAIN %H'
+          test "$(git rev-parse HEAD)" = 49ea59cc4329eb9f93df04924413d5d820fc9617
+          test "$(git rev-parse 'HEAD^{tree}')" = 9af8e0b6aa9a8e907c7d2d809d275d831262a33f
+          git apply --check /tmp/goingprice02.diff
+          git apply /tmp/goingprice02.diff
+          git status --short | wc -l
+      - name: 作り直し2回（バイト一致の確認）
+        run: |
+          for i in 1 2 3; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git add -A -- . ':!.github'; git diff --cached | md5sum > /tmp/dm$i.txt; echo "pass $i diffmd5 $(cat /tmp/dm$i.txt)"; done; cmp /tmp/dm2.txt /tmp/dm3.txt; echo "diff-md5 pass2==pass3: yes"
+          node -e "const z=require('zlib'),fs=require('fs');console.log('ROJIN_GZ_AFTER',z.gzipSync(fs.readFileSync('rojin-home/index.html','utf8'),{level:9}).length)"
+      - name: 予約ファイルがすべて基準と一致することを確認
+        run: |
+          git diff origin/main --stat -- booking
+          git diff -U0 origin/main -- booking | grep -E '^[-+][^-+]' | cut -c1-300
+          git diff origin/main --shortstat
+          git diff --name-only origin/main | grep -v '^\.github' | sort > /tmp/files.txt; wc -l /tmp/files.txt; head -12 /tmp/files.txt
+          git show origin/main:booking/Code.gs > /tmp/bm.gs; cp booking/Code.gs /tmp/ba.gs
+          python3 - <<'PY'
+          import json,re,sys
+          a=open('/tmp/bm.gs',encoding='utf8').read().split('\n'); b=open('/tmp/ba.gs',encoding='utf8').read().split('\n')
+          print('LINES',len(a),len(b))
+          d=[i for i in range(min(len(a),len(b))) if a[i]!=b[i]]
+          print('DIFFLINES',d)
+          ok=len(a)==len(b) and len(d)<=1
+          if ok and len(d)==0:
+              print('BOOKING_IDENTICAL_TO_MAIN True')
+          elif ok:
+              i=d[0]
+              dec=json.JSONDecoder()
+              def sp(t):
+                  k=t.index('{'); o,e=dec.raw_decode(t[k:]); return t[:k],o,t[k+e:]
+              pa,oa,sa=sp(a[i]); pb,ob,sb=sp(b[i])
+              print('PREFIX',pa[:80],'| SUFFIX_LEN',len(sa),len(sb),'| KEYS',len(oa),len(ob))
+              print('ADDED',sorted(set(ob)-set(oa))[:20],'REMOVED',sorted(set(oa)-set(ob))[:20],'CHANGED',[k for k in oa if k in ob and oa[k]!=ob[k]][:20])
+              ok=(pa==pb and sa==sb and oa==ob)
+              print('ORDER_CHANGED',list(oa)!=list(ob))
+              print('SAME_KEYS_VALUES',ok)
+          print('BOOKING reorder-only (same key/value set, same text outside the line): ', 'yes' if ok else 'NO')
+          sys.exit(0 if ok else 1)
+          PY
+      - name: 公開対象URLの差分を確認
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, pathlib, xml.etree.ElementTree as ET
+          def base(path):
+              return subprocess.check_output(['git','show','origin/main:'+path]).decode()
+          def locs(text):
+              return {x.text for x in ET.fromstring(text).iter() if x.tag.split('}')[-1]=='loc'}
+          for path in ('sitemap.xml','sitemaps/pet-hotel.xml'):
+              added=locs(pathlib.Path(path).read_text())-locs(base(path))
+              assert not added, (path, sorted(added))
+          paths=subprocess.check_output(['git','diff','--cached','--name-only','origin/main','--','pet-hotel']).decode().splitlines()
+          for name in paths:
+              p=pathlib.Path(name)
+              if p.suffix!='.html' or not p.is_file(): continue
+              assert subprocess.run(['git','cat-file','-e','origin/main:'+name],capture_output=True).returncode==0, name
+              if re.search(r'<meta[^>]+robots[^>]+noindex', base(name), re.I):
+                  assert re.search(r'<meta[^>]+robots[^>]+noindex', p.read_text(), re.I), name
+          print('NO_NEW_INDEXABLE_URLS')
+          PY
+      - name: 料金ガイドは変更しない
+        run: git diff --exit-code origin/main -- guide
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          grep "^NG" /tmp/gate_rules.log | head -8 | cut -c1-300 | sed "s/^/RULESNG /" || true
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "TEST FAIL exit=$rc $f :: $(grep -E 'bytes gzipped|Error|FAIL' /tmp/one.log | head -3 | tr '\n' ' ')"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          exit $fail
+      - name: コミット
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!.github'
+          git status --short | wc -l
+          git commit -qm "Going Merryの宿泊料金表示と比較基準を訂正"
+          git log -1 --format='PARENTS %P'
+          git push origin HEAD:refs/heads/NORI-silver-goingprice02-out
+          git log -1 --format='HEAD %H'
+      - name: 全国ページの実測
+        if: always()
+        run: |
+          git show origin/main:rojin-home/index.html | grep -o 'data-fid="[^"]*"' | sort -u > /tmp/fb.txt; grep -o 'data-fid="[^"]*"' rojin-home/index.html | sort -u > /tmp/fa.txt; echo "FIDS before $(wc -l < /tmp/fb.txt) after $(wc -l < /tmp/fa.txt) lost $(comm -23 /tmp/fb.txt /tmp/fa.txt | wc -l)"
+          git show origin/main:pet-hotel/index.html | grep -o 'data-fid="[^"]*"' | sort -u > /tmp/pb.txt; grep -o 'data-fid="[^"]*"' pet-hotel/index.html | sort -u > /tmp/pa.txt; hlost=$(comm -23 /tmp/pb.txt /tmp/pa.txt | wc -l); echo "HFIDS before $(wc -l < /tmp/pb.txt) after $(wc -l < /tmp/pa.txt) lost $hlost"; comm -23 /tmp/pb.txt /tmp/pa.txt | head -5; test "$hlost" -eq 0
+          hempty=$(grep -c '<div class="fr-s"></div>' pet-hotel/index.html || true); echo "HEMPTYROWS $hempty"; test "$hempty" -eq 0
+          node -e "const z=require('zlib'),fs=require('fs');for(const f of ['pet-hotel/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
+          git show origin/main:rojin-home/index.html > /tmp/m.html; node -e "const z=require('zlib'),fs=require('fs');for(const f of ['/tmp/m.html','rojin-home/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
+          git diff origin/main --stat -- rojin-home tools | tail -3
