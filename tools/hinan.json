@@ -5256,10 +5256,10 @@
    "name": "羽曳野市",
    "kind": "city",
    "policy": "避難所へはペットと同行避難が基本。ただし避難所の中で人とペットは同じ場所で暮らせない。災害の大きさや避難者の状況によっては受け入れられないこともある。",
-   "animals": null,
-   "no": null,
+   "animals": "犬や猫そのほかの小動物。",
+   "no": "人に危害を加えるおそれのある動物や、特別な管理が必要な動物は受け入れできない。",
    "size": null,
-   "cage": null,
+   "cage": "首輪がゆるんでいないか確かめてからリードをつけるか、ハードタイプのキャリーやケージに入れて同行避難する。",
    "rules": [
     "フードと食器、飲み水は5日分以上",
     "ケージ・リード・キャリー・予備の首輪を持っていく",
@@ -5267,9 +5267,9 @@
    ],
    "place": null,
    "flags": {
-    "dog": null,
-    "cat": null,
-    "small": null,
+    "dog": "yes",
+    "cat": "yes",
+    "small": "yes",
     "bird": null,
     "reptile": null,
     "large": null
@@ -5278,6 +5278,10 @@
     [
      "羽曳野市「ペットのための災害への備え」",
      "https://www.city.habikino.lg.jp/soshiki/kikikanri/kikikanrika/saigaisonae/13002.html"
+    ],
+    [
+     "羽曳野市「避難所ペット受け入れマニュアル」（PDF）",
+     "https://www.city.habikino.lg.jp/material/files/group/39/A4ver.pdf"
     ]
    ],
    "map": [
@@ -7684,28 +7688,32 @@
    "name": "幸手市",
    "kind": "city",
    "policy": "災害のときは、飼い主がペットを連れて避難所まで安全に避難する「同行避難」を案内している。避難所で人とペットが同じ場所で暮らせるという意味ではない。ペットの防災は飼い主の責任。",
-   "animals": null,
+   "animals": "ケージに入れることができる犬や猫、そのほかの小動物（小鳥・うさぎ・ハムスターなど）。",
    "no": null,
-   "size": null,
+   "size": "ケージに入れることが同行避難の条件。ケージに入らない場合や、動物の種類によっては受け入れできないことがある（一時預け先を確保しておく）。",
    "cage": "すぐ避難できるよう、ケージに入る練習をしておく。",
    "rules": [
     "フード・水・いつもの薬・トイレ用品・首輪とリード・健康手帳・ペットの写真を用意する",
     "犬は鑑札と注射済票を付ける（狂犬病予防法の義務）",
     "マイクロチップ・迷子札・耳標・足環など、動物に合った方法で飼い主がわかるようにする"
    ],
-   "place": null,
+   "place": "ペットは原則、避難者の居住スペースには入れない。一時飼育場所は原則として屋外の指定された場所で、避難場所によっては室内に専用スペースを設けることもある。",
    "flags": {
-    "dog": null,
-    "cat": null,
-    "small": null,
-    "bird": null,
+    "dog": "yes",
+    "cat": "yes",
+    "small": "yes",
+    "bird": "yes",
     "reptile": null,
-    "large": null
+    "large": "cond"
    },
    "links": [
     [
      "幸手市「ペット防災【同行避難】について」",
      "https://www.city.satte.lg.jp/soshiki/kankyou/1/3/8414.html"
+    ],
+    [
+     "幸手市「避難のポイント」",
+     "https://www.city.satte.lg.jp/soshiki/shiminkyoudou/saigai/7680.html"
     ]
    ],
    "map": null,
@@ -8168,31 +8176,45 @@
    "name": "岸和田市",
    "kind": "city",
    "policy": "市の「ペット防災手帳」で、まず飼い主自身の安全を守り、それからペットの安全を確かめるよう案内している。避難所は大勢の人やほかのペットとの共同生活で、アレルギーの人や動物が苦手な人もいる。",
-   "animals": null,
-   "no": null,
-   "size": null,
+   "animals": "家庭で飼われている犬や猫、げっ歯類、鳥類など比較的小型（うさぎ・小鳥・ハムスターなど）で、ケージで管理できる動物。",
+   "no": "環境省が定める特定動物（危険な動物）、爬虫類・魚類などヒーターやエアーポンプなどの設備が必要な動物、ペットショップなどで販売・保管されている犬猫、人に危害を加えるおそれのある動物は受け入れできない。",
+   "size": "飼い主がケージやキャリーバッグを用意していることが条件。大型犬は、避難所の屋外にリードでつなぐこともある。",
    "cage": "犬は外れにくい首輪とリードを付け、猫などの小さなペットはケージに入れて避難する。ふだんからケージで食事をさせるなどして慣らしておく。",
    "rules": [
     "防災用品は最低3日分、できれば7日分を目安に備える",
     "ペットフードと水は5日分以上",
-    "キャリーやケージ（猫は洗濯ネットも）、予備の伸びないリードと首輪、トイレ用品、療法食や薬を用意する"
+    "キャリーやケージ（猫は洗濯ネットも）、予備の伸びないリードと首輪、トイレ用品、療法食や薬を用意する",
+    "えさ・水・トイレ用品を用意し、えさやりやふん尿の始末を飼い主が行う",
+    "基本的なしつけ（むだぼえしない・飼い主の指示に従う）ができていること",
+    "犬は畜犬登録と1年以内の狂犬病予防注射を済ませていること"
    ],
-   "place": null,
+   "place": "原則として、人の居住スペースとペットの飼育スペースは分ける。一部の指定避難所では、指定された部屋で飼い主とペットが同じ部屋で過ごせる（同室避難）。",
    "flags": {
-    "dog": null,
-    "cat": null,
-    "small": null,
-    "bird": null,
-    "reptile": null,
-    "large": null
+    "dog": "yes",
+    "cat": "yes",
+    "small": "yes",
+    "bird": "yes",
+    "reptile": "no",
+    "large": "yes"
    },
    "links": [
     [
      "岸和田市「ペット防災手帳」（2025年4月、PDF）",
      "https://www.city.kishiwada.lg.jp/uploaded/attachment/150340.pdf"
+    ],
+    [
+     "岸和田市「ペットの防災」",
+     "https://www.city.kishiwada.lg.jp/page/27-petbousai.html"
+    ],
+    [
+     "岸和田市「ペット同行避難マニュアル」（PDF）",
+     "https://www.city.kishiwada.lg.jp/uploaded/attachment/166680.pdf"
     ]
    ],
-   "map": null,
+   "map": [
+    "岸和田市「ペットの防災」（ペット同伴避難・同室避難が可能な指定避難所一覧）",
+    "https://www.city.kishiwada.lg.jp/page/27-petbousai.html"
+   ],
    "cage_req": false,
    "details": [
     "「おすわり」「まて」「おいで」などの基本のしつけで、ほかの人の迷惑にならないようにする。",
@@ -10987,19 +11009,21 @@
    "name": "三島市",
    "kind": "city",
    "policy": "避難所のレイアウトで、飼い主がペットを飼う「ペット飼育スペース」を設けると決めている。",
-   "animals": null,
-   "no": null,
-   "size": null,
-   "cage": null,
+   "animals": "犬・猫・小鳥そのほかの小動物（危険を及ぼさない動物など）。",
+   "no": "狂犬病予防注射を受けていない犬は受け入れできない（犬は狂犬病予防注射済票を持っていく）。",
+   "size": "飼い主がケージなどを用意していることが条件。",
+   "cage": "同行避難のときは必ずペットをケージに入れる。避難所ではケージの中か、つないで飼う。",
    "rules": [
-    "ペットは飼い主が飼育スペースで世話をする"
+    "ペットは飼い主が飼育スペースで世話をする",
+    "えさや水を用意し、えさやりやふん尿の始末は飼い主が行う",
+    "フードなどは少なくとも5日分（できれば7日分）"
    ],
    "place": "衛生や騒音のため、体育館からある程度はなれた場所。できれば仮設テントを置く。",
    "flags": {
-    "dog": null,
-    "cat": null,
-    "small": null,
-    "bird": null,
+    "dog": "yes",
+    "cat": "yes",
+    "small": "yes",
+    "bird": "yes",
     "reptile": null,
     "large": null
    },
@@ -11007,6 +11031,14 @@
     [
      "三島市「各避難所のレイアウト」",
      "https://www.city.mishima.shizuoka.jp/site/bousai/4381.html"
+    ],
+    [
+     "三島市「避難所でのペットの受入れ」",
+     "https://www.city.mishima.shizuoka.jp/site/bousai/4430.html"
+    ],
+    [
+     "三島市「ペットとの同行避難」",
+     "https://www.city.mishima.shizuoka.jp/page/1844.html"
     ]
    ],
    "map": [
@@ -29242,16 +29274,20 @@
    "name": "東浦町",
    "kind": "city",
    "policy": "町の避難所運営マニュアル資料集（2019年3月）では、飼い主と一緒に避難したペットのための場所を、避難者の生活場所とは別に設けるとしている。",
-   "animals": null,
-   "no": null,
+   "animals": "犬・猫そのほかの小動物（危険を及ぼさない動物など）。",
+   "no": "狂犬病の予防接種を受けていない犬は、避難所で受け入れできない。",
    "size": null,
    "cage": "必要に応じてケージに入れ、犬・猫など種類ごとに分けて飼えるとよい（避難所の用意としてペット用ケージ・テント・ペットシーツ）。",
-   "rules": [],
+   "rules": [
+    "ケージ・ペットフード・水などは原則として飼い主が用意する",
+    "えさやりやふん尿の始末など、飼うことにかかわることはすべて飼い主の責任で行う",
+    "基本的なしつけ（むだぼえをしない・飼い主の指示に従う）ができていること"
+   ],
    "place": "避難者の生活場所とは別の場所。敷地内の屋根のある場所（テントも可）。余裕があれば、ペットと飼い主が一緒に過ごせる部屋を別に設けてもよい。",
    "flags": {
-    "dog": null,
-    "cat": null,
-    "small": null,
+    "dog": "yes",
+    "cat": "yes",
+    "small": "yes",
     "bird": null,
     "reptile": null,
     "large": null
@@ -29260,6 +29296,10 @@
     [
      "東浦町「東浦町避難所運営マニュアル 資料集」（2019年3月、PDF）",
      "https://www.town.aichi-higashiura.lg.jp/material/files/group/18/shiryousyuu.pdf"
+    ],
+    [
+     "東浦町「災害時のペット対策」",
+     "https://www.town.aichi-higashiura.lg.jp/soshiki/kankyo/junkangata/gyomu/inuneko/1507625579837.html"
     ]
    ],
    "map": null,
@@ -30648,24 +30688,30 @@
    "name": "上島町",
    "kind": "city",
    "policy": "町は「上島町ペット同行避難計画」をつくり、避難所でのペットの受け入れはこの計画に沿って行う。",
-   "animals": null,
-   "no": null,
+   "animals": "原則として、犬・猫・鳥類・小動物（うさぎ・ハムスター）・小型の爬虫類など。",
+   "no": "特定動物（トラ・クマ・ワニ・ワニガメ・ニシキヘビ・マムシ・鷹など）と、人に危害を与えるおそれがあり特別な設備が必要なペットは受け入れない。",
    "size": null,
-   "cage": null,
-   "rules": [],
-   "place": null,
+   "cage": "ペットは原則としてケージやクレートの中で飼う。ケージやえさは飼い主が用意し、飼い主とペットの名前を掲示する。",
+   "rules": [
+    "ペットの世話とスペースの掃除は飼い主が責任をもって行う"
+   ],
+   "place": "ペットスペースは原則、人の居住スペースと分けて設ける。設置前の開設初期は屋外でペットを管理する。",
    "flags": {
-    "dog": null,
-    "cat": null,
-    "small": null,
-    "bird": null,
-    "reptile": null,
+    "dog": "yes",
+    "cat": "yes",
+    "small": "yes",
+    "bird": "yes",
+    "reptile": "cond",
     "large": null
    },
    "links": [
     [
      "上島町「上島町ペット同行避難計画について」",
      "https://www.town.kamijima.lg.jp/soshiki/14/27286.html"
+    ],
+    [
+     "上島町「避難所でのペット受入計画」（PDF）",
+     "https://www.town.kamijima.lg.jp/uploaded/life/27286_107798_misc.pdf"
     ]
    ],
    "map": null,
@@ -32585,18 +32631,21 @@
    "name": "瑞浪市",
    "kind": "city",
    "policy": "避難所では、ペットの飼育スペースを設けて受け入れる（市の防災の資料）。",
-   "animals": null,
+   "animals": "犬・猫と、クレート（キャリー）などで移動できる小動物。",
    "no": null,
    "size": null,
    "cage": "指定された場所でつなぐか、ケージ（オリ）に入れて飼う。",
    "rules": [
-    "世話と飼育場所の掃除は飼い主が責任をもって行う"
+    "世話と飼育場所の掃除は飼い主が責任をもって行う",
+    "犬は鑑札と狂犬病注射済票を必ず着ける",
+    "ペットフードと水は5日分以上",
+    "ペットの世話は飼い主が自分で行う"
    ],
    "place": "避難所にはペットの飼育スペースを設ける。",
    "flags": {
-    "dog": null,
-    "cat": null,
-    "small": null,
+    "dog": "yes",
+    "cat": "yes",
+    "small": "yes",
     "bird": null,
     "reptile": null,
     "large": null
@@ -32609,9 +32658,16 @@
     [
      "瑞浪市「防災の資料」（PDF）",
      "https://www.city.mizunami.lg.jp/_res/projects/default_project/_page_/001/004/252/r5guidebook.pdf"
+    ],
+    [
+     "瑞浪市「瑞浪市被災動物救援マニュアル」",
+     "https://www.city.mizunami.lg.jp/kurashi/sumai/1001141/1011421.html"
     ]
    ],
-   "map": null,
+   "map": [
+    "瑞浪市「瑞浪市被災動物救援マニュアル」（ペットの同行避難ができる避難所）",
+    "https://www.city.mizunami.lg.jp/kurashi/sumai/1001141/1011421.html"
+   ],
    "cage_req": false,
    "details": []
   },
@@ -33416,19 +33472,22 @@
    "name": "安芸高田市",
    "kind": "city",
    "policy": "市は、ペットと同行避難してきた人を避難所で受け入れることにしている（市の防災の資料）。",
-   "animals": null,
+   "animals": "犬・猫・小鳥そのほかの小動物（危険を及ぼさない動物）。",
    "no": null,
    "size": null,
-   "cage": null,
+   "cage": "飼い主がケージやリードを用意していることが受け入れの条件。",
    "rules": [
-    "世話と飼育場所の掃除は飼い主が責任をもって行う"
+    "世話と飼育場所の掃除は飼い主が責任をもって行う",
+    "えさや水を用意し、えさやりやふん尿の始末を飼い主が行う",
+    "基本的なしつけ（むだぼえしない・飼い主の指示に従う）ができていること",
+    "犬は狂犬病予防注射済票を確認できること"
    ],
-   "place": null,
+   "place": "人とペットの居住区を分け、避難所ごとに飼育場所を決める。",
    "flags": {
-    "dog": null,
-    "cat": null,
-    "small": null,
-    "bird": null,
+    "dog": "yes",
+    "cat": "yes",
+    "small": "yes",
+    "bird": "yes",
     "reptile": null,
     "large": null
    },
@@ -33442,7 +33501,10 @@
      "https://www.akitakata.jp/akitakata-media/filer_public/da/8c/da8cc0ae-9283-456d-a3a8-ac40010d7910/1_chiiki-bousai-keikaku-2025.pdf"
     ]
    ],
-   "map": null,
+   "map": [
+    "安芸高田市「ペットの同行避難について」（ペット受入可能な避難所一覧、PDF）",
+    "https://www.akitakata.jp/akitakata-media/filer_public/3a/e6/3ae62a4d-cd53-4830-a36c-6b15f880dfe2/pettono-doukou-hinan-nitsuite.pdf"
+   ],
    "cage_req": false,
    "details": []
   },
