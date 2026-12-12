@@ -1,0 +1,340 @@
+diff --git a/tools/hotels.json b/tools/hotels.json
+index c1832ffb..5706deba 100644
+--- a/tools/hotels.json
++++ b/tools/hotels.json
+@@ -1140,6 +1140,13 @@
+      "src": "https://pethotel-sunshine.com/price/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "高齢犬・ハンディキャップ犬優先（15kg超は要相談）",
++     "src": "https://pethotel-sunshine.com/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -3011,6 +3018,13 @@
+      "src": "https://www.pet-spa.co.jp/shop/tokyo/sengawa/hotel/",
+      "by": "site",
+      "checked": "2026-11-26"
++    },
++    {
++     "k": "定休日",
++     "v": "なし（年末年始の営業は店舗に要問合せ）",
++     "src": "https://www.pet-spa.co.jp/shop/tokyo/sengawa/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-26",
+@@ -4759,6 +4773,13 @@
+      "src": "https://dog-hub.shop/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・体重15kgまで（15kg超は要相談）",
++     "src": "https://dog-hub.shop/hotels",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -4972,6 +4993,13 @@
+      "src": "https://mo-no-inu.com/hotelroom/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "定休日",
++     "v": "年中無休",
++     "src": "https://mo-no-inu.com/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -5043,6 +5071,13 @@
+      "src": "https://dogsalon-bullshome.net/doghotel/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（30kg未満までの体重区分の料金を公表）",
++     "src": "https://dogsalon-bullshome.net/doghotel/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -5617,6 +5652,13 @@
+      "by": "site",
+      "checked": "2026-11-29",
+      "yen": 8800
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "幼稚園に入園した犬のみ利用可（一般の犬は利用不可）。小型犬（10kg未満）・中型犬（25kg未満）まで。大型犬（25kg以上）はスペースの関係上預かり不可",
++     "src": "https://www.ensembledog.com/others.html",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -7778,6 +7820,13 @@
+      "src": "https://www.petsalon-leaf.com/faq",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "対象の動物",
++     "v": "犬のみ（20kg以上の区分あり）",
++     "src": "https://www.petsalon-leaf.com/pethotel",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -8175,6 +8224,13 @@
+      "src": "https://nekonoyakata-htl.com/about",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "8:00〜20:00",
++     "src": "https://nekonoyakata-htl.com/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ]
+   },
+@@ -12114,6 +12170,13 @@
+      "src": "https://skydogservice.com/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬種問わず（老犬は相談の上）",
++     "src": "https://skydogservice.com/pethotel/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ]
+   },
+@@ -15551,6 +15614,13 @@
+      "src": "https://be-haro.com/pets/price/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "対象の動物",
++     "v": "犬・猫",
++     "src": "https://be-haro.com/pets/takasakieki/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ]
+   },
+@@ -16091,6 +16161,13 @@
+      "src": "https://caramel-land.com/price/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "定休日",
++     "v": "年中無休",
++     "src": "https://caramel-land.com/terms/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ]
+   },
+@@ -19095,6 +19172,13 @@
+      "by": "site",
+      "checked": "2026-12-04",
+      "yen": 7000
++    },
++    {
++     "k": "対象の動物",
++     "v": "小型犬〜大型犬",
++     "src": "https://minto-no-mori.com/pet-hotel/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ]
+   },
+@@ -19841,13 +19925,6 @@
+      "by": "site",
+      "checked": "2026-11-23"
+     },
+-    {
+-     "k": "定休日",
+-     "v": "●定休日●",
+-     "src": "https://dogpark-cafeore.net/pet-hotel/",
+-     "by": "site",
+-     "checked": "2026-11-23"
+-    },
+     {
+      "k": "駐車場",
+      "v": "(建物南側に駐車場有)",
+@@ -19868,6 +19945,13 @@
+      "src": "https://dogpark-cafeore.net/pet-hotel/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "定休日",
++     "v": "年中無休（不定休）",
++     "src": "https://dogpark-cafeore.net/pet-hotel/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -20151,6 +20235,20 @@
+      "src": "https://teddyhouse.jp/pet_hotel/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "対象の動物",
++     "v": "犬・猫",
++     "src": "https://teddyhouse.jp/pet_hotel/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "猫は普段使用しているトイレ持参",
++     "src": "https://teddyhouse.jp/pet_hotel/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -28417,13 +28515,6 @@
+      "by": "site",
+      "checked": "2026-11-23"
+     },
+-    {
+-     "k": "営業・受付時間",
+-     "v": "【受付時間】 平日10:00〜19:00",
+-     "src": "https://ke-aloha2018.com/aboutus/",
+-     "by": "site",
+-     "checked": "2026-11-23"
+-    },
+     {
+      "k": "定休日",
+      "v": "不定休(店休日は当サイトのお知らせにて掲示します)",
+@@ -28472,6 +28563,13 @@
+      "src": "https://ke-aloha2018.com/pethotel/",
+      "by": "site",
+      "checked": "2026-12-09"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "10:00〜19:00（受付は平日10:00〜19:00）",
++     "src": "https://ke-aloha2018.com/aboutus/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -30026,6 +30124,13 @@
+      "src": "http://www.yoshidaya-pet.jp/about",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型犬・中型犬の料金を公表）",
++     "src": "http://www.yoshidaya-pet.jp/hotel",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -35173,13 +35278,6 @@
+      "by": "site",
+      "checked": "2026-11-23"
+     },
+-    {
+-     "k": "営業・受付時間",
+-     "v": "チェックイン時間 ・・・10:00〜17:00",
+-     "src": "https://animal88.net/pet-sitter-hotel/",
+-     "by": "site",
+-     "checked": "2026-11-23"
+-    },
+     {
+      "k": "駐車場",
+      "v": "〒362-0064 埼玉県上尾市小敷谷720-6(駐車場有り)",
+@@ -35221,6 +35319,13 @@
+      "src": "https://animal88.net/pet-sitter-hotel/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "チェックイン／チェックアウト 10:00〜17:00",
++     "src": "https://animal88.net/pet-sitter-hotel/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -41575,6 +41680,13 @@
+      "src": "https://tiara-dogsalon.jp/hotel/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "大型犬も可（要問合せ）",
++     "src": "https://tiara-dogsalon.jp/hotel/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -55359,6 +55471,13 @@
+      "by": "site",
+      "checked": "2026-12-05",
+      "yen": 3000
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型犬〜大型犬の料金区分あり）",
++     "src": "https://www.meipuru.jp/category03/index.html",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -56484,6 +56603,13 @@
+      "src": "https://shimane-nekonoouchi.crayonsite.info/",
+      "by": "site",
+      "checked": "2026-12-09"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "8:00〜20:00",
++     "src": "https://shimane-nekonoouchi.crayonsite.info/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -116990,4 +117116,4 @@
+    "checked": "2026-11-29"
+   }
+  ]
+-}
+\ No newline at end of file
++}
