@@ -11,7 +11,7 @@ const cases = [
  ['trainer','/dog-trainer/chiba/','T021',['worry','style'],'style','オンライン','公園で個別に相談',['dog','worry','style','city','when','memo']],
  ['rojin','/rojin-home/','R166',['stay','when','state'],'stay','見学したい','週末だけ預かりの相談',['dog','state','stay','when','city','memo']],
  ['trim','/trimming/','G003',['menu','dog','when'],'menu','シャンプー','シャンプーと足先だけ整えたい',['dog','menu','when','memo']],
- ['sitter','/pet-sitter/','S320',['days','city','care'],'care','ごはん','朝のごはんとトイレ',['animal','days','times','care','city','meet','memo']],
+ ['sitter','/pet-sitter/','S320',['days','animal','city','care'],'care','ごはん','朝のごはんとトイレ',['animal','days','times','care','city','meet','memo']],
  ['hotel','/pet-hotel/','PH110',['days','animal','memo'],'days','日程は未定','金曜18時から土曜の午後まで',['animal','days','memo']],
  ['detective','/pet-detective/','PDbcfce1',['date','city','animal'],'animal','猫','茶トラのオス・5歳',['animal','feature','city','date','state','memo']],
 ];
@@ -87,6 +87,8 @@ try {
     await box('when').fill('土曜の午前');
    }
    if(cat==='trainer')assert.deepEqual(await names(),first);
+   const more={trainer:{worry:'しつけ'},trim:{dog:'トイプードル・4kg'},sitter:{days:'来週末',animal:'犬'},hotel:{animal:'犬・5kg'},detective:{date:'昨日の夕方'}}[cat]||{};
+   for(const [k,v] of Object.entries(more))await box(k).fill(v);  // 必須欄（事業者が答えるのに要る欄）
    assert.equal(posts.length,0);
    await next.click();await bounds(send);
    assert.equal(await next.count(),0);assert.equal(await d.getByRole('heading',{name:'連絡先と送信'}).isVisible(),true);

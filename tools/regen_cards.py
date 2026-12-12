@@ -10,6 +10,7 @@ def strip(h):
         m = re.search(r'<div class="cs-ph[ "]', h)
         if not m: break
         h = h[:m.start()] + h[C._end(h, m.start()):]
+    h = re.sub(r'<div class="cs-ck"[^>]*>.*?</div>', "", h, flags=re.S)
     return h
 
 n = 0

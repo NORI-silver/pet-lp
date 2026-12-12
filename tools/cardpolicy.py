@@ -42,7 +42,7 @@ CSS = ('/* 事業者カードの共通の形（tools/cardpolicy.py が /pc.css �
        + "".join('.pc .pc-f li.%s::before,.pc .pc-loc.%s::before{--i:url("data:image/svg+xml,%%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%%23000\' stroke-width=\'1.9\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%%3E%s%%3C/svg%%3E")}' % (k, k, v.replace('"', "'").replace('<', '%3C').replace('>', '%3E')) for k, v in ICONS.items()) +
        '.pc .pc-f{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}'
        '.pc .pc-f li{display:grid;grid-template-columns:18px 6.2em 1fr;gap:6px;align-items:start;font-size:.85rem;line-height:1.5;color:#4a3f37;margin:0}'
-       '.pc .pc-f b{font-weight:700;color:#7a6a5e;font-size:.78rem;line-height:1.7}'
+       '.pc .pc-f li.uc em{font-style:normal;display:inline-block;background:#eee9e4;color:#8f8378;border-radius:999px;padding:0 9px;font-size:.74rem;font-weight:700;line-height:1.6}.pc .pc-f b{font-weight:700;color:#7a6a5e;font-size:.78rem;line-height:1.7}'
        '.pc .pc-f i{font-style:normal;color:#8f8378}'
        '.pc .pc-m{margin:10px 0 0;font-size:.85rem}.pc .pc-m a{color:#a8410a;font-weight:700;text-decoration:none}.pc .pc-dt{margin:10px 0 0;font-size:.85rem}.pc .pc-dt a{color:#a8410a;font-weight:700;text-decoration:none}'
        '.pc .pc-d{margin:10px 0 0;border-top:1px solid #f5ebe2;padding-top:2px}'
@@ -372,7 +372,7 @@ def trim_fields(h):
         ("yen", "料金", _guard(_txt(price)), price),
         ("clock", "受付時間", _txt(hrs), hrs),
         ("cal", "休み", _txt(off), off),
-        ("pin", "お店・出張", kind, area),
+        ("pin", "お店・出張", _txt(_fact(h, "営業状況")) if h.get("closed") else kind, area),
         ("car", "駐車場・送迎", pk, park or pick),
     ]
 
@@ -491,8 +491,8 @@ def card(blk, h, cat, more=None, compact=False):
     top = f'<div class="pc-top"><a class="pc-n" href="{E(url)}" target="_blank" rel="noopener"><b>{E(name)}</b></a>' + (f'<span class="pc-cl">{E(cl)}中</span>' if cl else "") + f'{loc}</div>'
     li = []
     for icn, lab, val, f in fl:
-        if not val:  # 公式サイトに書いていない項目：「未確認」「不明」とは出さない（Nori 2026-11-29）。料金と受け入れだけは、行を消さず中立の「事業者に問い合わせ」を出す（Nori 2026-12-06「1」：料金の行がないと壊れて見える）
-            if lab in ("料金", "受け入れ") and icn in ("yen", "paw"): li.append(f'<li class="{icn}"><b>{lab}</b><span>事業者に問い合わせ</span></li>')
+        if not val:  # 公式サイトに書いていない項目：行は消さず、灰色の「未確認」の札を出す（固定の行・施設どうしを見比べやすくする。Nori 2026-12-10 の方針案）。「不可」「×」「非対応」と読める出し方はしない。「事業者に問い合わせ」の文は出さない
+            li.append(f'<li class="{icn} uc"><b>{lab}</b><span><em>未確認</em></span></li>')
             continue
         v = E(val)
         li.append(f'<li class="{icn}"><b>{lab}</b><span>{v}</span></li>')  # 項目の絵はCSS（::before）。1枚ずつSVGを置かない（重いページの容量のため。ラベルの文字が意味を持つ）
@@ -604,6 +604,19 @@ def card(blk, h, cat, more=None, compact=False):
     return ot + ph + '<div class="fc-body">' + chip + body + "</div></div>"
 
 
+def _hotel_detail_record(tag, records):
+    # gmap/cardskin identify detail-page cards with a prefixed city and stable ID.
+    # The caller has already selected records by exact official URL.
+    def attr(key):
+        return html.unescape((re.search(r' ' + key + r'="([^"]+)"', tag) or [None, ""])[1])
+    fid, nm, city, pref = map(attr, ("data-fid", "data-name", "data-city", "data-pref"))
+    if not (fid and nm and city and pref):
+        return None
+    matches = [x for x in records if x["id"] == fid and x["name"] == nm
+               and pref in x.get("prefs", []) and city == pref + (x.get("city") or "")]
+    return matches[0] if len(matches) == 1 else None
+
+
 def _convert(h, cat, D, lite, compact=False):
     out, pos, n = [], 0, 0
     if cat == "hotel":
@@ -618,11 +631,12 @@ def _convert(h, cat, D, lite, compact=False):
             # 同じ公式URLを使う別の店・別の支店の事実を借りない：市区町村がカードと同じ1件に決まるときだけ
             cy = re.search(r' data-city="([^"]*)"', m.group(0))
             cy = html.unescape(cy.group(1)) if cy else ""
-            c2 = [x for x in hit if x.get("city") == cy] if cy else (hit if len(hit) == 1 else [])
+            exact = _hotel_detail_record(m.group(0), hit)
+            c2 = [exact] if exact is not None else ([x for x in hit if x.get("city") == cy] if cy else (hit if len(hit) == 1 else []))
             nm0 = re.search(r'class="ux-c-n"[^>]*><b>(.*?)</b>', h[m.start():m.start() + 6000], re.S)
             cname = _norm(html.unescape(re.sub(r"<[^>]+>", "", nm0.group(1)))) if nm0 else ""
             # 市区町村が同じ1件でも、カードの名前と記録の名前が合わないときは（同じ公式URLの別の支店など）事実を借りない
-            if len(c2) == 1 and cname and not (_norm(c2[0]["name"]) in cname or cname in _norm(c2[0]["name"])): c2 = []
+            if exact is None and len(c2) == 1 and cname and not (_norm(c2[0]["name"]) in cname or cname in _norm(c2[0]["name"])): c2 = []
             if len(c2) != 1:
                 nm = re.search(r'class="ux-c-n"[^>]*><b>(.*?)</b>', h[m.start():m.start() + 6000], re.S)
                 c2 = [{"name": html.unescape(re.sub(r"<[^>]+>", "", nm.group(1))) if nm else hit[0]["name"], "url": hit[0]["url"], "prefs": [], "city": cy, "facts": []}]
@@ -701,11 +715,15 @@ def page(h, cat, D):
         if _gz(_fin(h2)) > LIMIT: h2, n = _convert(h, cat, D, True, True)
         if _gz(_fin(h2)) > LIMIT:
             import faccard
-            ret = (faccard._ROJIN_NATIONAL_KEEP + _ROJIN_BASE()) if cat == "rojin" else ()  # 2026-11-30 老犬ホームの全国のページ：前から出ていた施設（tests/rojin-national-baseline.test.cjs）をここでも押し出さない
-            for keep in (8, 6, 4, 3, 2):
-                h3 = faccard._trim(h2, keep, ret)
-                if _gz(_fin(h3)) <= LIMIT: h2 = h3; break
-            else: h2 = faccard._trim(h2, 2, ret)
+            if cat == "hotel":
+                # 2026-12-11 ペットホテルの全国のページは faccard で固定の施設（_HOTEL_NATIONAL_KEEP）に絞り込み済み。ここで件数を絞ると固定の施設が落ち、市の行が見出しだけの空になる（#1280）。固定の施設は1枚も落とさないので、ここでは絞り込まない（出来上がりの重さは tests/info-light.test.cjs の上限 61,440 と tests/pet-hotel-national-baseline.test.cjs が見る）
+                pass
+            else:
+                ret = (faccard._ROJIN_NATIONAL_KEEP + _ROJIN_BASE()) if cat == "rojin" else ()  # 2026-11-30 老犬ホームの全国のページ：前から出ていた施設（tests/rojin-national-baseline.test.cjs）をここでも押し出さない
+                for keep in (8, 6, 4, 3, 2):
+                    h3 = faccard._trim(h2, keep, ret)
+                    if _gz(_fin(h3)) <= LIMIT: h2 = h3; break
+                else: h2 = faccard._trim(h2, 2, ret)
     return _fin(h2)
 
 

@@ -51,6 +51,18 @@ for (const [pref, name, answer, condition, place] of cms) {
     assert.equal(row[5].charAt(6), '0', name + ': finder specific cage wording supersedes generic label');
   }
 }
+const sakae = finder['千葉県'].find((m) => m[0] === '栄町');
+assert.ok(sakae && sakae[1] === 'page');
+assert.match(sakae[7][4], /大型犬の受け入れ.*要確認/);
+assert.match(sakae[7][2], /原則として室内には入れず.*車中のみ/);
+const sakaeHtml = read('hinan/chiba/sakae-machi/index.html');
+const sakaeTop = sakaeHtml.split('id="uchinoko"')[1].split('id="detail"')[0];
+assert.match(sakaeTop, /中・大型犬：受け入れを確認/);
+assert.match(sakaeTop, /ケージに入らない大型犬をリードだけで受け入れるかは、町の案内にはありません/);
+assert.match(sakaeTop, /原則としてペットは室内に入れません/);
+assert.match(sakaeTop, /県立栄特別支援学校は車中でのペット同行避難のみ/);
+assert.doesNotMatch(sakaeTop, /大きさで分けていません|別の、屋内の場所/);
+assert.match(sakaeHtml, /https:\/\/www\.town\.sakae\.chiba\.jp\/kurashi\/seikatsukankyo\/page006425\.html/);
 const izumoPath = 'joto/shimane/izumo-shi/index.html';
 if (fs.existsSync(izumoPath)) {
   const izumo = read(izumoPath);

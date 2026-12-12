@@ -114,7 +114,7 @@ mainFields = el("div", "fac-main-fields"); secondBody = el("div");
 details = el("details", "fac-extra");
 optionalFields = el("div", "fac-extra-fields");
 details.append(el("summary", "", "ペットの詳細・補足を入力（任意）"), optionalFields);
-main.append(steps, firstTitle, el("p", "fac-recipient", "宛先：" + name), el("p", "fac-step-help", "わかるところだけ。候補を選んでも、直接入力してもかまいません。"), mainFields);
+main.append(steps, firstTitle, el("p", "fac-recipient", "宛先：" + name), el("p", "fac-step-help", "ひとことだけ入れれば送れます。ほかは、わかるところだけで大丈夫です。"), mainFields);
 var preview = el("details", "fac-extra");
 review = el("ul", "fac-review-list");
 preview.append(el("summary", "", "施設に送る内容を確認"), review);
@@ -134,7 +134,7 @@ var stateFirst = cat === "rojin" && !isVisit();
 var mode = String(cityFirst) + String(stateFirst);
 if (conditionKey === mode) return;
 conditionKey = mode;
-var order = FIRST[cat].filter(k => (cat !== "trainer" || k !== "city" || cityFirst) && (cat !== "rojin" || k !== "state" || stateFirst));
+var order = (cat === "sitter" ? ["days","animal","city","care"] : FIRST[cat]).filter(k => (cat !== "trainer" || k !== "city" || cityFirst) && (cat !== "rojin" || k !== "state" || stateFirst));
 order.forEach(k => { if (blocks[k].parentNode !== mainFields) mainFields.appendChild(blocks[k]); });
 c.fields.forEach(fd => {
 if (order.includes(fd[0])) return;
@@ -243,6 +243,10 @@ addField(["weight", "体重（kg）", "text", "例：50"], right);
 row.append(left, right); parent.appendChild(row);
 });
 var need = split && REQUIRED[cat] || {};
+if (split) {  // 必須は、事業者が答えるのに要る欄だけ
+var AN = "種類と体重を入れてください（わからなければ「不明」）", ONE = "ひとこと入れてください（わからなければ「相談したい」）";
+need = {hotel:{days:DATE_ERR, animal:AN}, trim:{menu:ONE, dog:AN}, sitter:{days:DATE_ERR, animal:"ペットの種類を入れてください"}, detective:REQUIRED.detective}[cat] || (function(o){ o[FIRST[cat][0]] = ONE; return o; })({});
+}
 Object.keys(need).forEach(function(k){ var lb = blocks[k] && blocks[k].querySelector("label"); if (lb) lb.appendChild(el("span", "", "（必須）")); });
 var output = split ? secondBody : body;
 var lab2 = el("label", "", "できあがった文（直してもかまいません）"); if (!ns) { output.appendChild(lab2); output.appendChild(ta); } sync();

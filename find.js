@@ -82,19 +82,31 @@ if (!it._area && it.getAttribute("data-ar")) it._area = it.getAttribute("data-ar
 items.forEach(initItem);
 var sortSel = id("ffSort");
 function doSort(){
-var mode = sortSel ? sortSel.value : "", seen = [], groups = [];
-items.forEach(function(it){ var p = it.parentNode; if (!p) return; var gi = seen.indexOf(p); if (gi < 0) { seen.push(p); groups.push([p, []]); gi = groups.length - 1; } groups[gi][1].push(it); });
-groups.forEach(function(g){
-var arr = g[1].slice();
+var mode = sortSel?.value || "", active = new Set(items);
+for (const p of new Set(items.map(it=>it.parentNode).filter(Boolean))) {
+let arr = [];
+for (const boundary of [...p.children,null]) {
+if (active.has(boundary)) { arr.push(boundary); continue; }
+if (arr.length < 2) { arr=[]; continue; }
+const before=arr.slice();
 arr.sort(function(a, b){
-if (mode === "photo") { var pa = a.querySelector('img[src*="/img/fac/"]') ? 0 : 1, pb = b.querySelector('img[src*="/img/fac/"]') ? 0 : 1; if (pa !== pb) return pa - pb; }
-else if (mode === "name") { var na = at(a,"data-name") || "", nb = at(b,"data-name") || ""; if (na !== nb) return na < nb ? -1 : 1; }
-else if (mode === "priceAsc") { var ya = a._yen || 1e12, yb = b._yen || 1e12; if (ya !== yb) return ya - yb; }
-else if (mode === "priceDesc") { var za = a._yen || -1, zb = b._yen || -1; if (za !== zb) return zb - za; }
+var missing=a.hasAttribute("data-pc-unknown")-b.hasAttribute("data-pc-unknown");
+if (missing) return missing;
+if(mode==="photo"){
+const photo=x=>!!x.querySelector('img[src*="/img/fac/"]');
+missing=photo(b)-photo(a);
+}else if(mode==="name"){
+const x=a.dataset.name||"",y=b.dataset.name||"";
+missing=(x>y)-(x<y);
+}else if(mode==="priceAsc")missing=(a._yen||1e12)-(b._yen||1e12);
+else if(mode==="priceDesc")missing=(b._yen||-1)-(a._yen||-1);
+if(missing)return missing;
 return (!a.querySelector(".fac-ask")-!b.querySelector(".fac-ask"))||a._idx-b._idx;
 });
-arr.forEach(function(it){ g[0].appendChild(it); });
-});
+if(arr.some((it,i)=>it!==before[i])) arr.forEach(it=>p.insertBefore(it,boundary));
+arr=[];
+}
+}
 }
 if (sortSel) sortSel.addEventListener("change", doSort);
 var nearSel = id("ffNear");

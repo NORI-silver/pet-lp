@@ -2650,8 +2650,8 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
     if (!sel || !(own || document.querySelector(".emg-score[data-id]"))) return;
     var MODE = {ratingDesc: 1, ratingAsc: 1}, note = el("p", "ff-note", "口コミの並べ替えは、星を読み込んだ施設だけが対象です。未取得の施設は最後に、もとの順で並びます。");
     note.style.cssText = "margin:4px 0 0;font-size:.8rem;color:#6b625b";
-    [["ratingAsc", "口コミが低い順"], ["ratingDesc", "口コミが高い順"]].forEach(function(o){ var op = el("option", "", o[1]); op.value = o[0]; sel.insertBefore(op, sel.firstChild); });
-    sel.value = "ratingDesc";
+    [["ratingDesc", "口コミが高い順（星を読み込んだ施設のみ）"], ["ratingAsc", "口コミが低い順（星を読み込んだ施設のみ）"]].forEach(function(o){ var op = el("option", "", o[1]); op.value = o[0]; sel.appendChild(op); });
+    sel.value = "";  // 標準の並び（口コミの星は押したときだけ取り寄せるので、初期から口コミ順にはしない。2026-12-08）
     if (own) own.appendChild(note); else if (sel.parentNode) sel.parentNode.appendChild(note);
     function cid(c){ var b = c.querySelector(".emg-score[data-id]"); return b ? b.dataset.id : ""; }
     function rate(c){ var m = memo[cid(c)]; return m && m.rating > 0 ? m.rating : 0; }
@@ -2671,7 +2671,7 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
       seen.forEach(function(p){ var run = []; [].forEach.call(p.children, function(ch){ if (cards.indexOf(ch) >= 0) run.push(ch); else { if (run.length) groups.push([p, run, ch]); run = []; } }); if (run.length) groups.push([p, run, null]); });
       groups.forEach(function(g){
         var arr = g[1].map(function(c, i){ if (c._idx == null && c._o == null) c._o = i; return {c: c, r: rate(c), i: c._idx != null ? c._idx : c._o}; });
-        arr.sort(function(a, b){ if (!MODE[mode]) return a.i - b.i; if ((a.r > 0) !== (b.r > 0)) return a.r > 0 ? -1 : 1; if (a.r !== b.r) return mode === "ratingDesc" ? b.r - a.r : a.r - b.r; return a.i - b.i; });
+        arr.sort(function(a, b){ var missing = a.c.hasAttribute("data-pc-unknown") - b.c.hasAttribute("data-pc-unknown"); if (missing) return missing; if (!MODE[mode]) return a.i - b.i; if ((a.r > 0) !== (b.r > 0)) return a.r > 0 ? -1 : 1; if (a.r !== b.r) return mode === "ratingDesc" ? b.r - a.r : a.r - b.r; return a.i - b.i; });
         var same = arr.every(function(x, i){ return x.c === g[1][i]; });
         if (!same) arr.forEach(function(x){ g[0].insertBefore(x.c, g[2]); });
         if (MODE[mode]) arr.forEach(function(x){ var u = x.c.querySelector(".rs-unk"); if (x.r > 0) { if (u) u.remove(); } });  // 口コミが取れない施設に「口コミ未取得」とは出さない（Nori 2026-11-29）
@@ -3032,12 +3032,16 @@ print("keyvisual", keyvisual.build(ROOT), "pages")
 # 全部の分野の施設カードの口コミ：照合データ /rv/ と、口コミの枠があるページの /reviews.js（tools/gmap_reviews.py、Nori 2026-11-29）
 import gmap_reviews
 print("gmap_reviews", gmap_reviews.write(ROOT), "records,", gmap_reviews.ensure_scripts(ROOT), "pages got reviews.js,", gmap_reviews.slim(ROOT), "pages slimmed")
+import card_unknown
+print("card_unknown", card_unknown.build(ROOT), "pages")
 import find_data
 print("find_data", find_data.build(ROOT))
 gen_rojin.apply_public_snippets(ROOT)
 # [B] 分野の入口に料金の目安・h2の見出し・よくある質問の料金の答え（tools/hub_rich.py、Nori 2026-12-04）
 import hub_rich
 print("hub_rich", hub_rich.apply(ROOT), "pages")
+# [E] 比べる表の箱に data-nosnippet（最後に属性だけ足す。nosrc などが表の形を見るので、それより前には入れない）
+print("nosnippet", brand.nosnippet(ROOT), "pages")
 print("ok", len(AREAS), "areas,", len(PREFS), "prefs")
 # [B] 後処理（カードの形・tidy など）で本文が短くなり、薄くなったページも検索に出さない（上で数えたのは後処理の前。
 # 2026-11-23 近畿：三重のシッターのページが後処理のあと 796 字になり、seo_check で止まった）。サイトマップからも外す。

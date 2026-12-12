@@ -20,7 +20,7 @@ def _segs(t):
 
 def _texts(it, keys=("料金",)):
     for f in it.get("facts", []) or []:
-        if isinstance(f, dict) and (f.get("k") or "").startswith(keys) and f.get("v"): yield f["v"]
+        if isinstance(f, dict) and (f.get("k") or "").startswith(keys) and f.get("v") and not f.get("guide_stats_exclude"): yield f["v"]
 
 def _pick(items, want, bad, lo, hi, keys=("料金",), extra=None):
     """施設ごとに、want に当たり bad に当たらない区切りの金額のうち、いちばん小さいもの（基本の料金）"""

@@ -52,21 +52,19 @@ def _txt(v):
 
 
 def _score(r, ph):
-    s = 0
-    s += min(ph.get(r.get("id"), 0) or ph.get(r.get("name"), 0), 3) * 3
+    """点数＝ 写真の枚数（10枚まで）×10 ＋ 料金が円の金額で分かれば 30 ＋ 事実（facts）の数（10件まで）×5
+    ＋ 埋まっている項目（営業時間・支払い・住所・料金・駐車場・行き方・登録・制限）の数×5 ＋ 公式サイトの links・conds の数（各3まで）×5。
+    同点は今の順番のまま（安定ソート）。お金・提携の有無は使わない。"""
+    s = min(ph.get(r.get("id"), 0) or ph.get(r.get("name"), 0), 10) * 10
     facts = [f for f in (r.get("facts") or []) if isinstance(f, dict)]
-    s += min(len(facts), 10)
+    s += min(len(facts), 10) * 5
     if any(f.get("k") == "料金" and f.get("yen") for f in facts):
-        s += 2
-    if r.get("url"):
-        s += 2
-    txt = _txt(r.get("services")) + _txt(r.get("animals")) + _txt(r.get("area"))
-    s += min(len(txt) // 60, 3)
-    s += sum(1 for k in _PRESENCE if r.get(k))
+        s += 30
+    s += sum(1 for k in _PRESENCE if r.get(k)) * 5
     if r.get("links"):
-        s += min(len(r["links"]), 3)
+        s += min(len(r["links"]), 3) * 5
     if r.get("conds"):
-        s += min(len(r["conds"]), 3)
+        s += min(len(r["conds"]), 3) * 5
     return s
 
 

@@ -63,7 +63,7 @@ var formModule;
 function openAsk(card, button){
 if (button.disabled) return;
 button.disabled = true;
-if (!formModule) formModule = import("/facility-form.js?v=2");
+if (!formModule) formModule = import("/facility-form.js?v=3");
 formModule.then(function(m){
 m.openAsk(card, {CONF: CONF, NOSITE: NOSITE, extOk: extOk, canSend: canSend,
   track: track, siteUrl: siteUrl, hostOf: hostOf, prefOf: prefOf, el: el});
@@ -86,7 +86,7 @@ function askBtns(){
 cards.forEach(function(card){
 var cat = card.getAttribute("data-cat");
 if (!NOSITE[cat] || !CONF[cat] || card.querySelector(".fac-ask") || !canSend(card)) return;
-var slot = card.querySelector(".ux-c-a"), q = el("button", "fac-ask", "このサイトから問い合わせる"); q.type = "button";
+var slot = card.querySelector(".ux-c-a"), q = el("button", "fac-ask", "このサイトから問い合わせる"); q.type = "button"; { var sm = el("small", "", "1分・無料・電話不要"); sm.style.cssText = "display:block;font-weight:600;font-size:.74rem;opacity:.95;margin-top:2px"; q.appendChild(sm); }
 q.style.cssText = "border:0;border-radius:999px;background:var(--o,#e67e22);color:#fff;font-weight:800;padding:10px 8px;font-size:.88rem;font-family:inherit;cursor:pointer;width:100%";
 q.addEventListener("click", function(){ openAsk(card, this); });
 if (slot) { slot.insertBefore(q, slot.firstChild); if (slot.children.length === 1) slot.style.gridTemplateColumns = "1fr"; }
