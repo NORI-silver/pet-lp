@@ -248,7 +248,7 @@ def _fit_table():
     for g in gr.get("groomers", []):
         _meta_put("trimming", "grooming.json", g)
         a = ["dog"] + (["cat"] if g.get("cat") else [])
-        T["trimming"][g["name"]] = fit_attr(a, False, ["s", "m", "l"] if g.get("large") else None, g.get("max_kg"), g.get("senior"), fee=_fee_of(g))
+        T["trimming"][g["name"]] = fit_attr(a, False, ["s", "m", "l"] if g.get("large") else None, g.get("max_kg"), g.get("senior"), fee=_fee_of(g), closed=bool(g.get("closed")))
     ho = _load("hotels.json") or {}
     for h in ho.get("hotels", []):
         _meta_put("hotel", "hotels.json", h)
