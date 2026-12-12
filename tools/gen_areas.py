@@ -1150,6 +1150,8 @@ from guides_topics40 import HUBS40 as _TOPIC_HUBS40
 _TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS40}
 from guides_topics41 import HUBS41 as _TOPIC_HUBS41
 _TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS41}
+from guides_topics42 import HUBS42 as _TOPIC_HUBS42
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS42}
 from guides_links import REL_FIRST
 def _rel_slug(r):
     """related は slug か ("名前", "/guide/<slug>/") の形。記事でないリンクは None"""

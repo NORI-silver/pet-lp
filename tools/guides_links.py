@@ -192,4 +192,9 @@ REL_FIRST = {
     "cat-hair-loss": ["cat-itching", "pet-flea", "dog-hair-loss"],
     "pet-giardia": ["dog-coccidia", "dog-diarrhea", "cat-diarrhea"],
     "dog-coccidia": ["pet-giardia", "dog-diarrhea", "dog-roundworm"],
+    "dog-drooling": ["dog-swallowed", "dog-car-sickness", "dog-dental"],
+    "pet-snake-bite": ["pet-bee-sting", "dog-emergency-hospital", "pet-tick"],
+    "pet-bee-sting": ["pet-snake-bite", "dog-emergency-hospital", "dog-anemia"],
+    "dog-nail-trim": ["trimming-cost", "puppy-first-week", "dog-walk-manners"],
+    "dog-pregnancy": ["dog-emergency-hospital", "puppy-first-week", "dog-vaccine"],
 }
