@@ -1,0 +1,174 @@
+diff --git a/tools/rojin.json b/tools/rojin.json
+index 0bc378bd..d1d1dd87 100644
+--- a/tools/rojin.json
++++ b/tools/rojin.json
+@@ -9960,6 +9960,13 @@
+      "v": "高齢の犬。年齢の上限なし",
+      "src": "https://annes-lodge.com/",
+      "checked": "2026-11-17"
++    },
++    {
++     "k": "見学・面会",
++     "v": "利用前の見学・カウンセリング可。電話で事前連絡が必要です。満室の場合はカウンセリングのみになる場合があります。",
++     "src": "https://annes-lodge.com/2024/06/11/%e3%81%94%e8%a6%8b%e5%ad%a6%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "review_query": "Anne's Lodge 那須町",
+@@ -11659,6 +11666,13 @@
+      "v": "病気や飼育困難な愛犬や愛猫を手厚くお世話します",
+      "src": "https://miyazaki-mitori.com/",
+      "checked": "2026-11-17"
++    },
++    {
++     "k": "体制",
++     "v": "こまめに健康状態を確認し、個別にケア。おむつの定期確認、寝たきりの子の体位調整、看取りにも対応します。",
++     "src": "https://miyazaki-mitori.com/access/mofumofunokimochi/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "stay": {
+@@ -11689,6 +11703,13 @@
+      "v": "昼はスタッフと一緒にプレールームやウッドデッキで過ごす。老犬のお世話・介護の相談",
+      "src": "https://www.fancy-free.jp/senior/",
+      "checked": "2026-11-17"
++    },
++    {
++     "k": "体制",
++     "v": "老犬ホテル・老犬ホームの犬は日中、スタッフとプレールームやウッドデッキで過ごします。",
++     "src": "https://www.fancy-free.jp/senior/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "review_query": "ふぁんしぃふりぃ 高岡市伏木",
+@@ -13057,7 +13078,29 @@
+    "spec": "老犬＆老猫ホームと長期預かりのペットホテル",
+    "review_query": "らんずケア さぬき市志度",
+    "review_name": "らんずケア",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "見守りカメラ",
++     "v": "各部屋に24時間稼働のWebカメラ（スタッフ用）。",
++     "src": "https://www.runz-care.com/about",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "病院",
++     "v": "診療が必要な場合は施設所定の診療施設で獣医師が診療し、費用は利用者が負担します。",
++     "src": "https://www.runz-care.com/price",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "見学・面会",
++     "v": "入居前に施設見学ができます。訪問が難しい場合はLINEのビデオ通話などで見学できます。入居後の面会は事前に連絡してください。",
++     "src": "https://www.runz-care.com/flow",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "stay": {
+     "short": "老犬＆老猫ホームと長期預かりのペットホテル",
+     "long": "老犬＆老猫ホームと長期預かりのペットホテル"
+diff --git a/tools/sitters.json b/tools/sitters.json
+index 8db815a3..1a9bba1d 100644
+--- a/tools/sitters.json
++++ b/tools/sitters.json
+@@ -30662,7 +30662,15 @@
+     "checked": "2026-11-25",
+     "text": "平日は、午前中のみ当日予約を承ります。午後からの当日予約は別途費用がかかります。日・祝日の当日予約も同様に別途費用がかかります。"
+    },
+-   "facts": []
++   "facts": [
++    {
++     "k": "動物取扱業",
++     "v": "第一種動物取扱業（保管・訓練）に登録済み。",
++     "src": "https://note.com/shipponowa/n/n1d3c43fb2d83",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ]
+   },
+   {
+    "id": "Stee0c316",
+@@ -39812,6 +39820,20 @@
+      "src": "https://www.pet-titi.com/page-3",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "動物取扱業",
++     "v": "第一種動物取扱業（保管）：北海道第0125200548号。有効期限2030年12月22日。",
++     "src": "https://www.pet-titi.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "対応する動物",
++     "v": "訪問シッターは猫、小・中・大型犬、小動物。シニア犬・猫の介護は相談できます。",
++     "src": "https://static.wixstatic.com/media/da484a_becedc985d604fe394feb8e14f58e0af~mv2.jpg/v1/fill/w_782,h_2092,al_c,q_85,enc_auto/IMG_3998.jpg",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ]
+   },
+@@ -52332,7 +52354,29 @@
+     "checked": "2026-11-25",
+     "text": "長期お預かりの場合は鍵の預かり証を発行し、責任をもってお預かりいたします。"
+    },
+-   "facts": []
++   "facts": [
++    {
++     "k": "動物取扱業",
++     "v": "第一種動物取扱業（保管）：第091828220号。有効期限2028年9月10日。",
++     "src": "https://petpokke.crayonsite.net/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "保険",
++     "v": "賠償責任保険に加入。掲載されている加入表示の有効期限は2027年8月31日。",
++     "src": "https://crayonimg.e-shops.jp/cms-dimg/1156919/3115340/828_826.jpg",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "対応する動物",
++     "v": "犬・猫・小動物の訪問シッター。投薬・インスリン投与のサポートは、かかりつけ獣医師の指示と事前の同意書が必要です。性格や当日の状態により投薬を見送る場合があり、内容によって追加料金がかかります。",
++     "src": "https://petpokke.crayonsite.net/p/3/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ]
+   },
+   {
+    "id": "S-HT048",
+@@ -52348,7 +52392,22 @@
+     "checked": "2026-11-25",
+     "text": "お散歩代行、旅行や出張時のお留守番サポート、。シニアの仔、多頭飼いサポートなど行っています。"
+    },
+-   "facts": []
++   "facts": [
++    {
++     "k": "動物取扱業",
++     "v": "第一種動物取扱業（保管）：山保8第1号。有効期限2031年4月6日。",
++     "src": "https://aniport-yamagata.com/wp-content/uploads/2026/04/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81-1-1024x576.png",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "対応する動物",
++     "v": "訪問のお世話は猫、小・中・大型犬。",
++     "src": "https://aniport-yamagata.com/wp-content/uploads/2026/04/%E6%96%99%E9%87%91%E8%A1%A8-1-724x1024.png",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ]
+   },
+   {
+    "id": "S-HT057",
