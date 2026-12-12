@@ -1,0 +1,169 @@
+diff --git a/tools/grooming.json b/tools/grooming.json
+index 859a839c..60d17970 100644
+--- a/tools/grooming.json
++++ b/tools/grooming.json
+@@ -43715,7 +43715,22 @@
+    "services": "トリミングサロン",
+    "shop": true,
+    "senior": true,
+-   "facts": [],
++   "facts": [
++    {
++     "k": "定休日",
++     "v": "土曜・日曜・祝日休み（ほか不定休あり）",
++     "src": "https://dear-rose.net/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "駐車場",
++     "v": "駐車場あり",
++     "src": "https://dear-rose.net/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
+@@ -43729,7 +43744,15 @@
+    "services": "トリミングサロン",
+    "shop": true,
+    "senior": true,
+-   "facts": [],
++   "facts": [
++    {
++     "k": "定休日",
++     "v": "日曜休み",
++     "src": "https://dog-happiness.net/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
+@@ -61324,7 +61347,15 @@
+    "url": "https://dogsalon-hasunto1.webnode.jp/",
+    "services": "トリミングサロン",
+    "shop": true,
+-   "facts": [],
++   "facts": [
++    {
++     "k": "定休日",
++     "v": "日曜・月曜休み（ほか不定休あり）",
++     "src": "https://dogsalon-hasunto1.webnode.jp/%e3%81%8a%e5%95%8f%e3%81%84%e5%90%88%e3%82%8f%e3%81%9b/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
+@@ -81867,6 +81898,13 @@
+      "src": "https://minae6.wixsite.com/dingo",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "定休日",
++     "v": "水曜休み",
++     "src": "https://minae6.wixsite.com/dingo/untitled-ccbt",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -87349,7 +87387,22 @@
+    "url": "https://dogsalonsunny.com/",
+    "services": "トリミングサロン",
+    "shop": true,
+-   "facts": [],
++   "facts": [
++    {
++     "k": "定休日",
++     "v": "不定休",
++     "src": "https://dogsalonsunny.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "駐車場",
++     "v": "駐車場1台",
++     "src": "https://dogsalonsunny.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
+@@ -93218,6 +93271,20 @@
+      "src": "https://raku-dogsalon.com/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "定休日",
++     "v": "不定休",
++     "src": "https://raku-dogsalon.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "駐車場",
++     "v": "駐車場2台分",
++     "src": "https://raku-dogsalon.com/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ]
+   },
+@@ -94987,7 +95054,15 @@
+    "url": "https://toriming-happy.crayonsite.com/",
+    "services": "トリミングサロン",
+    "shop": true,
+-   "facts": [],
++   "facts": [
++    {
++     "k": "定休日",
++     "v": "金曜・土曜休み（臨時休業あり）",
++     "src": "https://toriming-happy.crayonsite.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
+@@ -95013,7 +95088,29 @@
+    "url": "https://nagi-trimming.com/",
+    "services": "トリミングサロン",
+    "shop": true,
+-   "facts": [],
++   "facts": [
++    {
++     "k": "定休日",
++     "v": "不定休",
++     "src": "https://nagi-trimming.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "駐車場",
++     "v": "駐車場：店舗前に1台",
++     "src": "https://nagi-trimming.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "電話受付 10:00〜18:00（不定休）",
++     "src": "https://nagi-trimming.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
