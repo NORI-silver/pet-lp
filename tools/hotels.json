@@ -18983,6 +18983,79 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH-HT291",
+   "name": "ドッグコミュニティ Going Merry",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://going-merry.jp/",
+   "city": "旭川市",
+   "services": "ペットホテル、トリミング",
+   "addr": "北海道旭川市西神楽1線5号67-46",
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊あたり（税込・1〜3泊の場合）：小型犬2,950円・中型犬4,150円・大型犬5,800円。4泊以上には宿泊日数による割引あり。",
+     "src": "https://going-merry.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-12",
+     "yen": 2950,
+     "tax": "込",
+     "guide_stats_exclude": true
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 10:00～18:00",
+     "src": "https://going-merry.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場 5台",
+     "src": "https://going-merry.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "旭川空港までの送迎サービスあり",
+     "src": "https://going-merry.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "ペットホテルは年中無休。併設カフェは木曜・金曜休み。",
+     "src": "https://going-merry.jp/",
+     "by": "site",
+     "checked": "2026-12-12"
+    },
+    {
+     "k": "連泊割引",
+     "v": "税込・1泊あたり。4〜6泊：小型犬2,655円、中型犬3,735円、大型犬5,220円。7泊以上：小型犬2,360円、中型犬3,320円、大型犬4,640円。",
+     "src": "https://going-merry.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-12",
+     "extra": true,
+     "yen": null,
+     "guide_stats_exclude": true
+    },
+    {
+     "k": "旭川空港での受け渡し料金",
+     "v": "旭川空港でのお預かり・お渡しは各580円。中型犬1頭で4泊と空港での預け・迎えを利用する例は16,100円。",
+     "src": "https://going-merry.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-12",
+     "extra": true,
+     "yen": null,
+     "guide_stats_exclude": true
+    }
+   ]
+  },
+  {
    "id": "PHte8e48eb",
    "name": "Trimming & Care Mane (トリミングアンドケアー マーヌ)",
    "prefs": [
@@ -28811,57 +28884,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PH-HT291",
-   "name": "ドッグコミュニティ Going Merry",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://going-merry.jp/",
-   "city": "旭川市",
-   "services": "ペットホテル、トリミング",
-   "addr": "北海道旭川市西神楽1線5号67-46",
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "3,735円(宿泊料金) x 4日 + 580円(送迎料) x 2回 = 16,100円",
-     "src": "https://going-merry.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-23",
-     "yen": 3735
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 10:00～18:00",
-     "src": "https://going-merry.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場 5台",
-     "src": "https://going-merry.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "旭川空港までの送迎サービスあり",
-     "src": "https://going-merry.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "ペットホテルは年中無休。併設カフェは木曜・金曜休み。",
-     "src": "https://going-merry.jp/",
-     "by": "site",
-     "checked": "2026-12-12"
-    }
-   ]
   },
   {
    "id": "PH-HT113",
