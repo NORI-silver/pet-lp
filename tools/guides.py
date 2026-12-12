@@ -875,6 +875,9 @@ GUIDES.extend(TOPIC_GUIDES39)
 # 第40弾：血液検査・尿検査・麻酔のリスク・健康診断・薬の飲ませ方（2026-12-07）
 from guides_topics40 import TOPIC_GUIDES40
 GUIDES.extend(TOPIC_GUIDES40)
+# 第41弾：痛み止め・犬と猫の脱毛・ジアルジア・コクシジウム（2026-12-12）
+from guides_topics41 import TOPIC_GUIDES41
+GUIDES.extend(TOPIC_GUIDES41)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
