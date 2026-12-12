@@ -1,0 +1,88 @@
+diff --git a/tools/hotels.json b/tools/hotels.json
+index d7747fb6..6d8d004a 100644
+--- a/tools/hotels.json
++++ b/tools/hotels.json
+@@ -19595,6 +19595,13 @@
+      "by": "site",
+      "checked": "2026-12-05",
+      "yen": 5500
++    },
++    {
++     "k": "駐車場",
++     "v": "店舗裏の8番・9番（Wan Clanの表札あり）。",
++     "src": "https://www.wanclan-dogsalon.com/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -30006,6 +30013,13 @@
+      "src": "https://going-merry.jp/hotel/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "定休日",
++     "v": "ペットホテルは年中無休。併設カフェは木曜・金曜休み。",
++     "src": "https://going-merry.jp/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ]
+   },
+@@ -30240,6 +30254,13 @@
+      "checked": "2026-12-04",
+      "yen": 2100,
+      "tax": "抜"
++    },
++    {
++     "k": "定休日",
++     "v": "ペットホテルのお預かりは年中無休。",
++     "src": "https://otsu-animalhp.com/faq/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ]
+   },
+@@ -66176,6 +66197,13 @@
+      "src": "https://tokyo-dogs.com/service/pet-hotel/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "定休日",
++     "v": "お預かり・ペットホテルは年中無休。",
++     "src": "https://tokyo-dogs.com/store/tokorozawa/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -75184,6 +75212,13 @@
+      "src": "https://www.d-c-room.com/blank-8",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "定休日",
++     "v": "定休日なし。ただし1月・9月に一週間の休みあり。",
++     "src": "https://www.d-c-room.com/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -111954,6 +111989,13 @@
+      "by": "site",
+      "checked": "2026-12-12",
+      "v": "あり（交差点の自販機の裏）。"
++    },
++    {
++     "k": "定休日",
++     "v": "毎週木曜休み。緊急の場合は時間外も相談できます。",
++     "src": "https://ahirunoyado.com/ahirunoyado/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
