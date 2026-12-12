@@ -1,0 +1,48 @@
+diff --git a/tools/hotels.json b/tools/hotels.json
+index 4eccf66f..9c5dd54c 100644
+--- a/tools/hotels.json
++++ b/tools/hotels.json
+@@ -28827,11 +28827,13 @@
+    "facts": [
+     {
+      "k": "料金",
+-     "v": "3,735円(宿泊料金) x 4日 + 580円(送迎料) x 2回 = 16,100円",
++     "v": "1泊あたり（税込・1〜3泊の場合）：小型犬2,950円、中型犬4,150円、大型犬5,800円。4泊以上には宿泊日数による割引あり。",
+      "src": "https://going-merry.jp/hotel/",
+      "by": "site",
+-     "checked": "2026-11-23",
+-     "yen": 3735
++     "checked": "2026-12-12",
++     "yen": 2950,
++     "tax": "込",
++     "guide_stats_exclude": true
+     },
+     {
+      "k": "営業・受付時間",
+@@ -28860,6 +28862,26 @@
+      "src": "https://going-merry.jp/",
+      "by": "site",
+      "checked": "2026-12-12"
++    },
++    {
++     "k": "連泊割引",
++     "v": "税込・1泊あたり。4〜6泊：小型犬2,655円、中型犬3,735円、大型犬5,220円。7泊以上：小型犬2,360円、中型犬3,320円、大型犬4,640円。",
++     "src": "https://going-merry.jp/hotel/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "extra": true,
++     "yen": null,
++     "guide_stats_exclude": true
++    },
++    {
++     "k": "旭川空港での受け渡し料金",
++     "v": "旭川空港でのお預かり・お渡しは各580円。中型犬1頭で4泊と空港での預け・迎えを利用する例は16,100円。",
++     "src": "https://going-merry.jp/hotel/",
++     "by": "site",
++     "checked": "2026-12-12",
++     "extra": true,
++     "yen": null,
++     "guide_stats_exclude": true
+     }
+    ]
+   },
