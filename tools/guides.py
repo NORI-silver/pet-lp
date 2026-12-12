@@ -878,6 +878,9 @@ GUIDES.extend(TOPIC_GUIDES40)
 # 第41弾：痛み止め・犬と猫の脱毛・ジアルジア・コクシジウム（2026-12-12）
 from guides_topics41 import TOPIC_GUIDES41
 GUIDES.extend(TOPIC_GUIDES41)
+# 第42弾：犬のよだれ・ヘビ・ハチ・爪切り・犬の妊娠と出産（2026-12-12）
+from guides_topics42 import TOPIC_GUIDES42
+GUIDES.extend(TOPIC_GUIDES42)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
