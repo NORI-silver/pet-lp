@@ -94,3 +94,5 @@ jobs:
           node -e "const z=require('zlib'),fs=require('fs');for(const f of ['pet-hotel/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
           git show origin/main:rojin-home/index.html > /tmp/m.html; node -e "const z=require('zlib'),fs=require('fs');for(const f of ['/tmp/m.html','rojin-home/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
           git diff origin/main --stat -- rojin-home tools | tail -3
+
+# trigger nudge: initial branch-creation push did not fire paths-filtered workflow
