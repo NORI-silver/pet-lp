@@ -38,7 +38,7 @@ try {
    await open.click({force:true});
    const d=page.locator('dialog[open]'),body=d.locator('.fac-scroll'),next=d.getByRole('button',{name:'次へ：連絡先'});
    const close=d.getByRole('button',{name:'閉じる',exact:true});
-   const send=d.getByRole('button',{name:'空き状況を問い合わせる',exact:true});
+   const send=d.getByRole('button',{name:'同意して問い合わせる（無料）',exact:true});
    const names=()=>d.locator('.fac-main-fields > [data-question]').evaluateAll(es=>es.map(e=>e.dataset.question));
    const box=k=>d.locator('#fac_'+k);
    const chapter=k=>d.locator('[data-question="'+k+'"]');
@@ -107,8 +107,6 @@ try {
    }
    await send.click();assert.equal(posts.length,0);assert.equal(await page.evaluate(()=>document.activeElement.id),'fac-contact-name');
    await d.getByLabel('お名前（必須）').fill('テスト表示');await d.getByLabel('メールアドレス（必須）').fill('test@example.invalid');
-   await send.click();assert.equal(posts.length,0);assert.equal(await page.evaluate(()=>document.activeElement.id),'facAg');
-   await d.locator('#facAg').check();
    await bounds(send);await send.click();
    await d.getByRole('status').filter({hasText:'お送りしました'}).waitFor();
    assert.equal(posts.length,1);assert.equal(posts[0].get('kind'),'ext_ask');assert.equal(posts[0].get('fid'),fid);
