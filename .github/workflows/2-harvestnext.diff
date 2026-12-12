@@ -1,0 +1,373 @@
+diff --git a/tools/grooming.json b/tools/grooming.json
+index 299e1784..6a13dbfa 100644
+--- a/tools/grooming.json
++++ b/tools/grooming.json
+@@ -96116,7 +96116,22 @@
+    "url": "https://www.nicco.biz/",
+    "services": "トリミングサロン",
+    "shop": true,
+-   "facts": []
++   "facts": [
++    {
++     "k": "営業・受付時間",
++     "v": "予約・問い合わせ：9:30〜16:00（完全予約制）。",
++     "src": "https://www.nicco.biz/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "定休日",
++     "v": "不定休。",
++     "src": "https://www.nicco.biz/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ]
+   },
+   {
+    "id": "G-HT196",
+diff --git a/tools/hotels.json b/tools/hotels.json
+index bab146e4..659f3e60 100644
+--- a/tools/hotels.json
++++ b/tools/hotels.json
+@@ -80808,7 +80808,7 @@
+     },
+     {
+      "k": "送迎",
+-     "v": "5Km圏内は無料送迎も可能です。ご利用の際はご予約時にお申し付けください。移動時のキャリーバックは飼い主様にご用意いただきます。",
++     "v": "5km圏内は無料送迎可（予約時に申込）。移動用のキャリーバッグは飼い主が用意。",
+      "src": "https://hotel.paws-and-you.com/",
+      "by": "site",
+      "checked": "2026-12-12"
+@@ -89653,7 +89653,23 @@
+    "city": "船井郡",
+    "url": "http://www.kyotanba-dog.com/",
+    "services": "ペットホテル、しつけ",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "料金",
++     "v": "1泊3,000円〜（エサ代込み・税込）。",
++     "yen": 3000,
++     "src": "http://www.kyotanba-dog.com/price.html",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "対象の動物",
++     "v": "犬。1日から長期のお預かり。",
++     "src": "http://www.kyotanba-dog.com/price.html",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
+@@ -116085,7 +116101,23 @@
+    "city": "秦野市",
+    "url": "https://petcare-marin.com/",
+    "services": "ペットホテル、ペットシッター、出張トリミング",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "受け入れ条件",
++     "v": "1室のみ、1泊1組限定で1〜3頭。普段食べているフードやおやつを回数分持参。",
++     "src": "https://petcare-marin.com/free/hotel",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "料金",
++     "v": "1泊（24時間）：小型犬・猫（5kgまで）3,500円、中型犬・猫（15kgまで）4,000円、大型犬（表では15kg以上）5,000円。2頭目から500円引き。延長4時間まで700円／800円／1,000円、8時間まで1,400円／1,600円／2,000円（同順）。介護預かりは状態により要相談、宿泊料＋介護料1時間1,000円〜。税込・税別の記載なし。",
++     "yen": 3500,
++     "src": "https://petcare-marin.com/free/hotel",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
+@@ -116109,7 +116141,15 @@
+    "city": "横浜市都筑区",
+    "url": "https://univaleo.co.jp/service/",
+    "services": "ペットホテル",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "対象の動物",
++     "v": "大型犬・超大型犬専用。",
++     "src": "https://univaleo.co.jp/service/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
+@@ -116693,7 +116733,30 @@
+    "city": "箕面市",
+    "url": "http://www.training-hatch.com/hotel/index.html",
+    "services": "ペットホテル、しつけ",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "料金",
++     "v": "1泊（10時チェックイン〜翌12時チェックアウト、税抜）：小型犬（5kg未満）4,500円、中型犬（5kg〜15kg未満）5,500円、大型犬（15kg〜35kg未満）6,500円、35kg以上は応相談。時間外は1時間500円加算。",
++     "yen": 4500,
++     "src": "http://www.training-hatch.com/hotel/index.html",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "チェックイン10時、チェックアウト翌12時。時間外は1時間ごとに追加料金。",
++     "src": "http://www.training-hatch.com/hotel/index.html",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "対象の動物",
++     "v": "犬。35kg以上は応相談。",
++     "src": "http://www.training-hatch.com/hotel/index.html",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
+@@ -116765,7 +116828,15 @@
+    "city": "岸和田市",
+    "url": "https://www.ippachi-dog-s.com/",
+    "services": "ペットホテル、しつけ",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "対象の動物",
++     "v": "犬。訓練士の自宅で24時間管理し、ケージ内で管理。",
++     "src": "https://www.ippachi-dog-s.com/service/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
+@@ -116826,7 +116897,37 @@
+    "city": "向日市",
+    "url": "https://www.ykt-ah.jp/",
+    "services": "ペットホテル、トリミング",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "料金",
++     "v": "1泊（税込）：犬・猫4,620円、大型犬5,610円。2泊は9,240円・11,220円、3泊はどちらも13,860円、4泊目から1泊3,300円・4,400円（同順）。2025年9月表記。",
++     "yen": 4620,
++     "src": "https://www.ykt-ah.jp/hotel/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "当院に通院している子。混合ワクチン1年以内、犬は狂犬病ワクチン1年以内、ノミダニ予防1か月以内、10才以上は血液検査1年以内。投薬・高齢の子も可。予防ができていない場合は予約時に相談。",
++     "src": "https://www.ykt-ah.jp/hotel/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "預け・迎え：月火金土8:30〜18:00、水日8:30〜11:30。予約は電話または受付。",
++     "src": "https://www.ykt-ah.jp/hotel/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "定休日",
++     "v": "預け・迎えは木曜・祝日休み。GW・お盆・年末年始は休み。",
++     "src": "https://www.ykt-ah.jp/hotel/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
+diff --git a/tools/rojin.json b/tools/rojin.json
+index c9fff2bd..10166d6f 100644
+--- a/tools/rojin.json
++++ b/tools/rojin.json
+@@ -8331,6 +8331,14 @@
+      "v": "中型犬・大型犬もご利用できます（お預り可能かは電話でお問合せ下さい）",
+      "src": "https://pethome-ehime.jimdofree.com/",
+      "checked": "2026-11-17"
++    },
++    {
++     "k": "料金",
++     "v": "長期ホテル（1か月以上、税込・前払い）：猫39,000円／月、小型犬52,500円／月。途中引取りの返金なし。急な病院治療の予備費10,000円を預け、未使用分は返金。終生預かりは年齢・持病・介護度により相談。",
++     "yen": null,
++     "src": "https://pethome-ehime.jimdofree.com/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "web": {
+@@ -12507,6 +12515,13 @@
+      "by": "site",
+      "checked": "2026-11-30",
+      "show": true
++    },
++    {
++     "k": "体制",
++     "v": "デイケアは動物病院で勤務経験のあるスタッフなどが、その日の体調に応じてケア。お預かり中の様子をLINEで報告する無料サービスあり。",
++     "src": "https://onecare.jp/service/daycare/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "stay": {
+diff --git a/tools/sitters.json b/tools/sitters.json
+index d31958d4..c7f25e3f 100644
+--- a/tools/sitters.json
++++ b/tools/sitters.json
+@@ -49721,7 +49721,15 @@
+     "checked": "2026-11-25",
+     "text": "シニア犬\u0000や愛犬の日々のケア向け〜競技犬のメンテナンス 。​ドッグシッター、介護サービス 。"
+    },
+-   "facts": []
++   "facts": [
++    {
++     "k": "対応する動物",
++     "v": "ドッグシッター・介護サービス（犬）。",
++     "src": "https://prana50.wixsite.com/dogcareprana",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ]
+   },
+   {
+    "id": "St4294cff",
+@@ -51991,7 +51999,22 @@
+    "url": "https://kawagoemeow.com/",
+    "chain": "indie",
+    "animals": "猫",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "動物取扱業",
++     "v": "保管 第0150号。有効期限：2031年7月24日。",
++     "src": "https://kawagoemeow.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "対応する動物",
++     "v": "留守番中の猫。2026年9月21日のお知らせ：当面、初回の引き受けは締切。既存のお客様の依頼は受付。",
++     "src": "https://kawagoemeow.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23",
+    "web": {
+     "src": "https://kawagoemeow.com/",
+@@ -52022,7 +52045,15 @@
+    "url": "http://amorepetservice.com/",
+    "chain": "indie",
+    "animals": "犬",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "対応エリア",
++     "v": "主にさいたま市内。市外は相談。",
++     "src": "http://amorepetservice.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "checked": "2026-11-23",
+    "web": {
+     "src": "http://amorepetservice.com/",
+@@ -52246,7 +52277,44 @@
+     "checked": "2026-11-25",
+     "text": "会社概要 | ペットシッター・いぬの訪問介護 COCO トップページ 。いぬの訪問介護 COCO。・シニアペット介護＆ケアコース修了。名称 ペットシッター・いぬの訪問介護 COCO 。ペットシッター・いぬの訪問介護 COCO 。"
+    },
+-   "facts": []
++   "facts": [
++    {
++     "k": "対応する動物",
++     "v": "シッターコースは犬と猫。猫の基本料金は2頭まで。",
++     "src": "https://crayonimg.e-shops.jp/cms-dimg/1249108/2857707/667_1000.jpg",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "料金",
++     "v": "シッター1日1回（税込）：小型犬（10kg未満）・猫（2頭まで）2,500円、中型犬（10〜20kg未満）3,000円、大型犬（20kg以上）3,500円。1日2回：小型犬・猫4,000円、中型犬5,000円、大型犬6,000円。犬2匹目・猫3匹目は各1,000円加算。別途交通費。",
++     "yen": null,
++     "src": "https://crayonimg.e-shops.jp/cms-dimg/1249108/2857707/667_1000.jpg",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "交通費・出張費",
++     "v": "5km未満無料、5〜10km未満300円、10〜15km未満500円、15〜20km未満1,000円、20km以上1,500円（1kmごと50円加算）。有料道路・駐車料金は利用者負担。",
++     "src": "https://crayonimg.e-shops.jp/cms-dimg/1249108/2857708/667_1000.jpg",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "LINE受付時間：9時〜18時。",
++     "src": "https://sitter-kaigo-coco.crayonsite.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "動物取扱業",
++     "v": "保管：札保動セ登録第2309号。有効期限：2030年10月21日。",
++     "src": "https://sitter-kaigo-coco.crayonsite.com/p/2/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ]
+   },
+   {
+    "id": "S-HT038",
+diff --git a/tools/trainers.json b/tools/trainers.json
+index 9128b644..e279c3cc 100644
+--- a/tools/trainers.json
++++ b/tools/trainers.json
+@@ -28892,7 +28892,30 @@
+    "checked": "2026-11-23",
+    "review_query": "浦和第一警察犬訓練所 浦和校 さいたま市浦和区",
+    "review_name": "浦和第一警察犬訓練所 浦和校",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "料金",
++     "v": "お試しレッスン3回：15,000円〜（地域・相談内容によって異なる）。税込・税別の表示なし。",
++     "yen": null,
++     "src": "https://k-9police.com/training/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "しつけの方法",
++     "v": "出張訓練（週1〜5日）、預かり訓練、修了者向けの回数制復習訓練。",
++     "src": "https://k-9police.com/training/",
++     "by": "site",
++     "checked": "2026-12-12"
++    },
++    {
++     "k": "資格",
++     "v": "所長：日本警察犬協会 公認1等訓練士長・ジャパンケネルクラブ 公認訓練師範。次席：日本警察犬協会 公認1等訓練士・ジャパンケネルクラブ 公認訓練範士。",
++     "src": "https://k-9police.com/introduction/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
+    "web": {
+     "src": "https://k-9police.com/",
+     "checked": "2026-11-25",
