@@ -1,0 +1,142 @@
+diff --git a/tests/grooming-accuracy.test.cjs b/tests/grooming-accuracy.test.cjs
+new file mode 100644
+index 00000000..79ca2bd9
+--- /dev/null
++++ b/tests/grooming-accuracy.test.cjs
+@@ -0,0 +1,28 @@
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const read = p => fs.readFileSync(p, 'utf8');
++const json = p => JSON.parse(read(p));
++const cards = p => json(p).groups.flatMap(([, group]) => group);
++const find = (items, id) => {
++  const card = items.find(x => x.includes(`data-fid="${id}"`));
++  assert.ok(card, `missing ${id}`);
++  return card;
++};
++{
++  const items = cards('find-data/trimming/hokkaido.json');
++  const popo = find(items, 'G-HT181');
++  assert.match(popo, /data-no="[^"]*\bbig\b/);
++  assert.match(popo, /大型犬のトリミングは不可/);
++  assert.doesNotMatch(popo, /大型犬もOK|大型犬に対応|data-k="[^"]*\bbig\b/);
++  const paused = find(items, 'G-HT196');
++  assert.match(paused, /data-closed="1"/);
++  assert.match(paused, /2025年9月末から当面休止/);
++  assert.doesNotMatch(paused, /data-flags="[^"]*\bshop\b/);
++  const api = json('webmcp/data.json').items.mobile_grooming.find(r => r.name === 'ドッグサロンPU-PU-PU-');
++  assert.equal(api.service_paused, true);
++  assert.match(api.note, /2025年9月末から当面休止/);
++}
++for (const p of ['ext-ids.json', 'tools/ext_ids.json']) {
++  const x = json(p);
++  assert.equal(x.no.filter(i => i === 'G-HT196').length, 1);
++}
+diff --git a/tools/cardpolicy.py b/tools/cardpolicy.py
+index 3507b4eb..1c2cab9f 100644
+--- a/tools/cardpolicy.py
++++ b/tools/cardpolicy.py
+@@ -372,7 +372,7 @@ def trim_fields(h):
+         ("yen", "料金", _guard(_txt(price)), price),
+         ("clock", "受付時間", _txt(hrs), hrs),
+         ("cal", "休み", _txt(off), off),
+-        ("pin", "お店・出張", kind, area),
++        ("pin", "お店・出張", _txt(_fact(h, "営業状況")) if h.get("closed") else kind, area),
+         ("car", "駐車場・送迎", pk, park or pick),
+     ]
+ 
+diff --git a/tools/ext_ids.json b/tools/ext_ids.json
+index 53b9af7a..edfb7f0e 100644
+--- a/tools/ext_ids.json
++++ b/tools/ext_ids.json
+@@ -5,7 +5,8 @@
+  "no": [
+   "Df997a81",
+   "T138",
+-  "TC070"
++  "TC070",
++  "G-HT196"
+  ],
+  "ids": {
+   "detective": [
+diff --git a/tools/faccard.py b/tools/faccard.py
+index 4d21f9be..db1fd5a2 100644
+--- a/tools/faccard.py
++++ b/tools/faccard.py
+@@ -248,7 +248,7 @@ def _fit_table():
+     for g in gr.get("groomers", []):
+         _meta_put("trimming", "grooming.json", g)
+         a = ["dog"] + (["cat"] if g.get("cat") else [])
+-        T["trimming"][g["name"]] = fit_attr(a, False, ["s", "m", "l"] if g.get("large") else None, g.get("max_kg"), g.get("senior"), fee=_fee_of(g))
++        T["trimming"][g["name"]] = fit_attr(a, False, ["s", "m", "l"] if g.get("large") else None, g.get("max_kg"), g.get("senior"), fee=_fee_of(g), closed=bool(g.get("closed")))
+     ho = _load("hotels.json") or {}
+     for h in ho.get("hotels", []):
+         _meta_put("hotel", "hotels.json", h)
+diff --git a/tools/gen_webmcp.py b/tools/gen_webmcp.py
+index 2ca2ed92..425d56a2 100644
+--- a/tools/gen_webmcp.py
++++ b/tools/gen_webmcp.py
+@@ -78,7 +78,9 @@ def build(root):
+     data["dog_trainer"] = _multi(_j(root, "trainers.json")["trainers"], ("services",))
+     # 終了したホテル（"ended": true）は一覧に入れない（記録とお知らせはページに残す）
+     data["pet_hotel"] = _multi([h for h in _j(root, "hotels.json")["hotels"] if not h.get("ended")], ("services",))
+-    data["mobile_grooming"] = _multi(_j(root, "grooming.json")["groomers"], ("services",))
++    grooming = _j(root, "grooming.json")["groomers"]
++    data["mobile_grooming"] = [dict(r, service_paused=True) if x.get("closed") else r
++                               for x in grooming for r in _multi([x], ("services",))]
+     sf = _j(root, "sougi_facilities.json")["facilities"]
+     data["pet_funeral"] = [_row(x["pref"], x, "・".join(x.get("kinds", [])) + (("／" + x["price"]) if x.get("price") else "")) for x in sf]
+     import gen_sougi_fac  # 施設ページがある施設は page を足す（docs/facility-page.md）
+diff --git a/tools/grooming.json b/tools/grooming.json
+index 8f4ce9b5..808452ce 100644
+--- a/tools/grooming.json
++++ b/tools/grooming.json
+@@ -82293,7 +82293,6 @@
+    "url": "https://p3k179.wixsite.com/trimmingsalonpopo-1",
+    "services": "トリミングサロン",
+    "shop": true,
+-   "large": true,
+    "facts": [
+     {
+      "k": "用意するもの",
+@@ -82301,8 +82300,18 @@
+      "src": "https://p3k179.wixsite.com/trimmingsalonpopo-1",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "大型犬のトリミングは受け付けていません。中型犬の雑種でも体の大きい犬はお断りする場合があります。",
++     "src": "https://p3k179.wixsite.com/trimmingsalonpopo-1",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+-   ]
++   ],
++   "fit_status": {
++    "big": 2
++   }
+   },
+   {
+    "id": "Gt3ad984d",
+@@ -96141,9 +96150,17 @@
+    ],
+    "city": "函館市",
+    "url": "https://dogsalonpupupu.jimdofree.com/",
+-   "services": "トリミングサロン",
+-   "shop": true,
+-   "facts": []
++   "services": "トリミングは2025年9月末から当面休止",
++   "facts": [
++    {
++     "k": "営業状況",
++     "v": "トリミングは2025年9月末から当面休止しています。",
++     "src": "https://dogsalonpupupu.jimdofree.com/",
++     "by": "site",
++     "checked": "2026-12-12"
++    }
++   ],
++   "closed": "トリミング休止"
+   },
+   {
+    "id": "Gt23cef45",
