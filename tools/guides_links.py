@@ -182,4 +182,9 @@ REL_FIRST = {
     "hedgehog-care": ["small-pet-lifespan", "pet-winter-dangers", "leopard-gecko-care"],
     "leopard-gecko-care": ["reptile-bone-disease", "turtle-hibernation", "birds-reptiles"],
     "turtle-hibernation": ["red-eared-slider", "reptile-bone-disease", "leopard-gecko-care"],
+    "pet-blood-test": ["pet-urine-test", "pet-health-check", "cat-kidney-disease"],
+    "pet-urine-test": ["pet-blood-test", "dog-uti", "cat-cystitis"],
+    "pet-anesthesia": ["pet-blood-test", "spay-neuter-timing", "dog-dental"],
+    "pet-health-check": ["pet-blood-test", "pet-urine-test", "pet-senior-age"],
+    "pet-medicine-giving": ["pet-health-check", "dog-heartworm", "second-opinion-vet"],
 }
