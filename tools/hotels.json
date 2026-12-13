@@ -29193,6 +29193,79 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH160",
+   "name": "ねこたび",
+   "prefs": [
+    "沖縄県"
+   ],
+   "city": "浦添市",
+   "url": "https://nekotabi.okinawa/",
+   "services": "猫専用の個室ホテル",
+   "cat_only": true,
+   "cat": true,
+   "private_room": true,
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "1年以内のワクチン接種証明書（コピー可）",
+     "src": "https://nekotabi.okinawa/guidance/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "通常チェックイン/チェックアウト時間: 10:00〜16:00",
+     "src": "https://nekotabi.okinawa/service/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "1泊2日 / 1匹 ¥4,000〜",
+     "src": "https://nekotabi.okinawa/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 4000
+    },
+    {
+     "k": "対象の動物",
+     "v": "同居猫であれば1室最大4匹までお預かり可能です。",
+     "src": "https://nekotabi.okinawa/faq/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "様子の報告",
+     "v": "1日2回を目安に、LINEで写真つきのレポート をお送りいたします。",
+     "src": "https://nekotabi.okinawa/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "日帰りや1日程度ならストレスの方が大きい場合があります。自動給餌器や見守りカメラを",
+     "src": "https://nekotabi.okinawa/faq/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "部屋",
+     "v": "ケージに入れない完全個室のフリースペース（同居猫は最大4匹まで）。夜間スタッフ常駐",
+     "src": "https://nekotabi.okinawa/",
+     "by": "site",
+     "checked": "2026-12-06"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎あり（有料・事前相談。往復計算、高速料金は利用時に別途）",
+     "src": "https://nekotabi.okinawa/service/",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-22"
+  },
+  {
    "id": "PH-ST0903",
    "name": "COCO COULEUR",
    "prefs": [
@@ -34884,72 +34957,6 @@
    ],
    "checked": "2026-11-23",
    "large": true
-  },
-  {
-   "id": "PH160",
-   "name": "ねこたび",
-   "prefs": [
-    "沖縄県"
-   ],
-   "city": "浦添市",
-   "url": "https://nekotabi.okinawa/",
-   "services": "猫専用の個室ホテル",
-   "cat_only": true,
-   "cat": true,
-   "private_room": true,
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "1年以内のワクチン接種証明書（コピー可）",
-     "src": "https://nekotabi.okinawa/guidance/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "通常チェックイン/チェックアウト時間: 10:00〜16:00",
-     "src": "https://nekotabi.okinawa/service/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "1泊2日 / 1匹 ¥4,000〜",
-     "src": "https://nekotabi.okinawa/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 4000
-    },
-    {
-     "k": "対象の動物",
-     "v": "同居猫であれば1室最大4匹までお預かり可能です。",
-     "src": "https://nekotabi.okinawa/faq/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "様子の報告",
-     "v": "1日2回を目安に、LINEで写真つきのレポート をお送りいたします。",
-     "src": "https://nekotabi.okinawa/",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "日帰りや1日程度ならストレスの方が大きい場合があります。自動給餌器や見守りカメラを",
-     "src": "https://nekotabi.okinawa/faq/",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "部屋",
-     "v": "ケージに入れない完全個室のフリースペース（同居猫は最大4匹まで）。夜間スタッフ常駐",
-     "src": "https://nekotabi.okinawa/",
-     "by": "site",
-     "checked": "2026-12-06"
-    }
-   ],
-   "checked": "2026-11-22"
   },
   {
    "id": "PHnk114",
@@ -42391,6 +42398,124 @@
    "large": true
   },
   {
+   "id": "PH-HT038",
+   "name": "Dear Dog",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "http://deardog.ciao.jp/access",
+   "city": "札幌市",
+   "services": "ペットホテル、トリミング",
+   "addr": "北海道札幌市東区北25条東7丁目3-15",
+   "cat": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間.9：00~18：00",
+     "src": "http://deardog.ciao.jp/access",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日 木曜日（祝日営業）ペットホテル年中無休",
+     "src": "http://deardog.ciao.jp/access",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "ご利用はワクチン接種・狂犬病予防接種済の健康なわんちゃんに限らせていただきます。",
+     "src": "http://deardog.ciao.jp/trimming",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル料金(1泊2日)：¥3,300(スタンダードルーム)",
+     "src": "http://deardog.ciao.jp/pethotel",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3300
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "犬・猫（ねこちゃん専用のお部屋あり）",
+     "src": "https://deardog.ciao.jp/pethotel",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "PH134",
+   "name": "猫ホテル 宿と猫",
+   "prefs": [
+    "福井県"
+   ],
+   "city": "福井市",
+   "url": "https://yadotoneko.com/service/",
+   "services": "猫専用のホテル",
+   "cat_only": true,
+   "cat": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "10:00〜18:00",
+     "src": "https://yadotoneko.com/service/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休",
+     "src": "https://yadotoneko.com/service/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "料金",
+     "v": "キャットシッターはご自宅までお伺いし、1日1回(4,000円)猫さんのお世話をするサービス",
+     "src": "https://yadotoneko.com/faq/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 4000
+    },
+    {
+     "k": "用意するもの",
+     "v": "★自己申告のワクチン接種年月日では、判断できないので必ずワクチン接種証明が必要です。",
+     "src": "https://yadotoneko.com/faq/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "[見守りカメラ]",
+     "src": "https://yadotoneko.com/service/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "猫限定",
+     "src": "https://yadotoneko.com/service/",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-22",
+   "trust": {
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "必ずワクチン接種証明が必要",
+     "src": "https://yadotoneko.com/service/",
+     "by": "site",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
    "id": "PH-SK066",
    "name": "Kina and・・・",
    "prefs": [
@@ -44115,50 +44240,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PH-HT038",
-   "name": "Dear Dog",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "http://deardog.ciao.jp/access",
-   "city": "札幌市",
-   "services": "ペットホテル、トリミング",
-   "addr": "北海道札幌市東区北25条東7丁目3-15",
-   "cat": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間.9：00~18：00",
-     "src": "http://deardog.ciao.jp/access",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "定休日 木曜日（祝日営業）ペットホテル年中無休",
-     "src": "http://deardog.ciao.jp/access",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "ご利用はワクチン接種・狂犬病予防接種済の健康なわんちゃんに限らせていただきます。",
-     "src": "http://deardog.ciao.jp/trimming",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "ホテル料金(1泊2日)：¥3,300(スタンダードルーム)",
-     "src": "http://deardog.ciao.jp/pethotel",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3300
-    }
-   ]
-  },
-  {
    "id": "PH-HT050",
    "name": "petsalonMINT",
    "prefs": [
@@ -44444,66 +44525,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PH134",
-   "name": "猫ホテル 宿と猫",
-   "prefs": [
-    "福井県"
-   ],
-   "city": "福井市",
-   "url": "https://yadotoneko.com/service/",
-   "services": "猫専用のホテル",
-   "cat_only": true,
-   "cat": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "10:00〜18:00",
-     "src": "https://yadotoneko.com/service/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "定休日",
-     "v": "不定休",
-     "src": "https://yadotoneko.com/service/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "料金",
-     "v": "キャットシッターはご自宅までお伺いし、1日1回(4,000円)猫さんのお世話をするサービス",
-     "src": "https://yadotoneko.com/faq/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 4000
-    },
-    {
-     "k": "用意するもの",
-     "v": "★自己申告のワクチン接種年月日では、判断できないので必ずワクチン接種証明が必要です。",
-     "src": "https://yadotoneko.com/faq/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "[見守りカメラ]",
-     "src": "https://yadotoneko.com/service/",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ],
-   "checked": "2026-11-22",
-   "trust": {
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "必ずワクチン接種証明が必要",
-     "src": "https://yadotoneko.com/service/",
-     "by": "site",
-     "checked": "2026-11-22"
-    }
-   }
   },
   {
    "id": "PHC257",
@@ -57629,6 +57650,96 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH003",
+   "name": "ONLY WAN（オンリーワン）",
+   "prefs": [
+    "北海道"
+   ],
+   "city": "札幌市白石区",
+   "url": "https://www.only-wan.net/pethotel.html",
+   "large": true,
+   "services": "ペットホテル（犬・猫）、送迎",
+   "cat": true,
+   "pickup": true,
+   "night_staff": true,
+   "large_basis": "料金表",
+   "large_from_kg": 18,
+   "trust": {
+    "night": {
+     "v": "夜もスタッフがいる",
+     "quote": "夜間もスタッフ常駐",
+     "src": "https://www.only-wan.net/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "1年以内に接種した5種以上の混合ワクチン、狂犬病予防接種の証明書",
+     "src": "https://www.only-wan.net/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "第302号",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "札幌市",
+     "by": "registry",
+     "src": "https://www.city.sapporo.jp/inuneko/main/toriatsukai.html",
+     "registry": {
+      "name": "札幌市",
+      "asof": "2026-11-04",
+      "page": "https://www.city.sapporo.jp/inuneko/main/toriatsukai.html"
+     }
+    }
+   },
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル1泊（24時間まで）：ケージ・M 4,000円",
+     "src": "https://www.only-wan.net/pethotel.html",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 4000
+    },
+    {
+     "k": "料金",
+     "v": "宿泊中にシャンプー・トリミングを希望の場合は、別紙の 料金 より「 ￥1,000-OFF 」にて承ります",
+     "src": "https://www.only-wan.net/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 9：30〜18：30",
+     "src": "https://www.only-wan.net/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日 不定休",
+     "src": "https://www.only-wan.net/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "5種以上の混合ワクチン、狂犬病予防接種を過去1年以内に受けてない場合【ワクチンの1年以上経過の場合は抗体検査の結果表の提出が必要です】",
+     "src": "https://www.only-wan.net/pethotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎あり（有料・片道制。札幌市外は要問合せ）",
+     "src": "https://www.only-wan.net/pethotel.html",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ]
+  },
+  {
    "id": "PHk8c1f80",
    "name": "Dog Support B.B",
    "prefs": [
@@ -63043,89 +63154,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PH003",
-   "name": "ONLY WAN（オンリーワン）",
-   "prefs": [
-    "北海道"
-   ],
-   "city": "札幌市白石区",
-   "url": "https://www.only-wan.net/pethotel.html",
-   "large": true,
-   "services": "ペットホテル（犬・猫）、送迎",
-   "cat": true,
-   "pickup": true,
-   "night_staff": true,
-   "large_basis": "料金表",
-   "large_from_kg": 18,
-   "trust": {
-    "night": {
-     "v": "夜もスタッフがいる",
-     "quote": "夜間もスタッフ常駐",
-     "src": "https://www.only-wan.net/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "1年以内に接種した5種以上の混合ワクチン、狂犬病予防接種の証明書",
-     "src": "https://www.only-wan.net/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "第302号",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "札幌市",
-     "by": "registry",
-     "src": "https://www.city.sapporo.jp/inuneko/main/toriatsukai.html",
-     "registry": {
-      "name": "札幌市",
-      "asof": "2026-11-04",
-      "page": "https://www.city.sapporo.jp/inuneko/main/toriatsukai.html"
-     }
-    }
-   },
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ペットホテル1泊（24時間まで）：ケージ・M 4,000円",
-     "src": "https://www.only-wan.net/pethotel.html",
-     "by": "site",
-     "checked": "2026-12-05",
-     "yen": 4000
-    },
-    {
-     "k": "料金",
-     "v": "宿泊中にシャンプー・トリミングを希望の場合は、別紙の 料金 より「 ￥1,000-OFF 」にて承ります",
-     "src": "https://www.only-wan.net/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 9：30〜18：30",
-     "src": "https://www.only-wan.net/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "定休日 不定休",
-     "src": "https://www.only-wan.net/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "5種以上の混合ワクチン、狂犬病予防接種を過去1年以内に受けてない場合【ワクチンの1年以上経過の場合は抗体検査の結果表の提出が必要です】",
-     "src": "https://www.only-wan.net/pethotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
    "id": "PH-ST1062",
    "name": "39dog",
    "prefs": [
@@ -64891,6 +64919,57 @@
    ],
    "checked": "2026-11-23",
    "large": true
+  },
+  {
+   "id": "PHC014",
+   "name": "ペットサロン プルート",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "松戸市",
+   "url": "https://petsalon-pluto.com/",
+   "services": "ペットホテル",
+   "large": true,
+   "large_basis": "文",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "■1年に1度「狂犬病ワクチンの証明書」をご提示頂きます。",
+     "src": "https://petsalon-pluto.com/trimming.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "一泊料金：中型犬(~15kg迄) ¥4,400／大型犬(~35kg迄) ¥5,500",
+     "src": "https://petsalon-pluto.com/hotel.html",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 4400
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00 - 19:00",
+     "src": "https://petsalon-pluto.com/hotel.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "定休日",
+     "v": "水曜日",
+     "src": "https://petsalon-pluto.com/hotel.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎あり（有料・距離により変動）",
+     "src": "https://petsalon-pluto.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PHC189",
@@ -69383,50 +69462,6 @@
      "k": "定休日",
      "v": "不定休",
      "src": "https://onewill1827.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHC014",
-   "name": "ペットサロン プルート",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "松戸市",
-   "url": "https://petsalon-pluto.com/",
-   "services": "ペットホテル",
-   "large": true,
-   "large_basis": "文",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "■1年に1度「狂犬病ワクチンの証明書」をご提示頂きます。",
-     "src": "https://petsalon-pluto.com/trimming.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "一泊料金：中型犬(~15kg迄) ¥4,400／大型犬(~35kg迄) ¥5,500",
-     "src": "https://petsalon-pluto.com/hotel.html",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 4400
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00 - 19:00",
-     "src": "https://petsalon-pluto.com/hotel.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "定休日",
-     "v": "水曜日",
-     "src": "https://petsalon-pluto.com/hotel.html",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -90877,6 +90912,69 @@
    "large": true
   },
   {
+   "id": "PH-ST1435",
+   "name": "ダンズハウス株式会社",
+   "prefs": [
+    "埼玉県"
+   ],
+   "city": "さいたま市見沼区",
+   "url": "https://www.dans-house.com/",
+   "services": "ペットホテル",
+   "pickup": true,
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "平日 11:00-19:00/土日祝 10:00-19:00 毎週火曜定休",
+     "src": "https://www.dans-house.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場あり| 詳細案内はこちら",
+     "src": "https://www.dans-house.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "ご決済は原則お連れ帰り日にお願いしております(現金またはクレジット一括)。",
+     "src": "https://www.dans-house.com/aboutbabies/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "お車がない方には送迎も可能地域がございます。",
+     "src": "https://www.dans-house.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "予約のしかた",
+     "v": "お電話やLINEでのご予約の他、下記でも承っております。",
+     "src": "https://www.dans-house.com/aboutbabies/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "様子の報告",
+     "v": "★ ２泊３日以上ご利用 の方は、ご希望あれば携帯メアド、公式LINEトーク画面から 宿泊うさちゃんの写真送信サービスを1日おきで実施 致します。",
+     "src": "https://www.dans-house.com/hotel/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "うさぎ",
+     "src": "https://www.dans-house.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHt7350764",
    "name": "ペットサロン ふぁみりあ",
    "prefs": [
@@ -94131,62 +94229,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PH-ST1435",
-   "name": "ダンズハウス株式会社",
-   "prefs": [
-    "埼玉県"
-   ],
-   "city": "さいたま市見沼区",
-   "url": "https://www.dans-house.com/",
-   "services": "ペットホテル",
-   "pickup": true,
-   "facts": [
-    {
-     "k": "定休日",
-     "v": "平日 11:00-19:00/土日祝 10:00-19:00 毎週火曜定休",
-     "src": "https://www.dans-house.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場あり| 詳細案内はこちら",
-     "src": "https://www.dans-house.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "ご決済は原則お連れ帰り日にお願いしております(現金またはクレジット一括)。",
-     "src": "https://www.dans-house.com/aboutbabies/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "お車がない方には送迎も可能地域がございます。",
-     "src": "https://www.dans-house.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "予約のしかた",
-     "v": "お電話やLINEでのご予約の他、下記でも承っております。",
-     "src": "https://www.dans-house.com/aboutbabies/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "様子の報告",
-     "v": "★ ２泊３日以上ご利用 の方は、ご希望あれば携帯メアド、公式LINEトーク画面から 宿泊うさちゃんの写真送信サービスを1日おきで実施 致します。",
-     "src": "https://www.dans-house.com/hotel/",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PH-HT037",
    "name": "DOG BOND",
    "prefs": [
@@ -95532,6 +95574,141 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PH130",
+   "name": "ペッテルかなざわ",
+   "prefs": [
+    "石川県"
+   ],
+   "city": "金沢市",
+   "url": "https://pettel-k.com/",
+   "services": "犬猫のトリミングサロン・ホテル。猫・大型犬・シニア犬もOK",
+   "large": true,
+   "large_basis": "文",
+   "senior": true,
+   "pickup": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "9:00〜18:00（受付は営業時間内だけ）",
+     "src": "https://pettel-k.com/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "定休日",
+     "v": "年中無休",
+     "src": "https://pettel-k.com/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "送迎",
+     "v": "自宅からの送迎あり（有料）",
+     "src": "https://pettel-k.com/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "用意するもの",
+     "v": "必ず、伝染病ワクチンの接種をお願いします。",
+     "src": "https://pettel-k.com/trimming/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "webカメラを設置したお部屋もあるので、リアルタイムで我が子の様子が確認でき、お出かけ中も安心です。",
+     "src": "https://pettel-k.com/hotel/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "犬・猫",
+     "src": "https://pettel-k.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-22"
+  },
+  {
+   "id": "PH066",
+   "name": "猫ホテル bell",
+   "prefs": [
+    "愛知県"
+   ],
+   "city": "名古屋市守山区",
+   "url": "https://www.nekohotel.jp/",
+   "cat_only": true,
+   "services": "3〜5.8畳の個室。有資格スタッフが24時間常駐。天井カメラをスマホで見られる。送迎サービスあり",
+   "pickup": true,
+   "camera": true,
+   "night_staff": true,
+   "private_room": true,
+   "cat": true,
+   "trust": {
+    "night": {
+     "v": "夜もスタッフがいる",
+     "quote": "資格を有するスタッフが２４時間常駐",
+     "src": "https://www.nekohotel.jp/",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "ワクチン接種証明書等",
+     "src": "https://www.nekohotel.jp/howto.html",
+     "by": "site",
+     "checked": "2026-11-16"
+    }
+   },
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "年中無休を基本とした上でオフシーズンに休業日を設定させていただきます",
+     "src": "https://www.nekohotel.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "敷地内駐車場5台分完備",
+     "src": "https://www.nekohotel.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "(＊2) 24h料金（￥2,980）×1日×1頭＝￥2,980。(＊1) 207号室の24h利用料（￥2,790）×1日＝￥2,790 と 超過1時間利用料（￥279）×2h＝￥558 の合計額",
+     "src": "https://www.nekohotel.jp/priceandservice.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "３年以内に混合ワクチンを接種していることを証明できること、または抗体価証明で十分な抗体があることを証明できること",
+     "src": "https://www.nekohotel.jp/rules.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "お越しいただいた場合は猫ちゃんが実際に泊まるお部屋で必要書類の受領・聴き取り・カメラをスマホで見るための設定など一連の手続きを行います。",
+     "src": "https://www.nekohotel.jp/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "猫専用",
+     "src": "https://www.nekohotel.jp/",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ]
   },
   {
    "id": "PHtcb64a0c",
@@ -99881,58 +100058,6 @@
    ]
   },
   {
-   "id": "PH130",
-   "name": "ペッテルかなざわ",
-   "prefs": [
-    "石川県"
-   ],
-   "city": "金沢市",
-   "url": "https://pettel-k.com/",
-   "services": "犬猫のトリミングサロン・ホテル。猫・大型犬・シニア犬もOK",
-   "large": true,
-   "large_basis": "文",
-   "senior": true,
-   "pickup": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "9:00〜18:00（受付は営業時間内だけ）",
-     "src": "https://pettel-k.com/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "定休日",
-     "v": "年中無休",
-     "src": "https://pettel-k.com/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "送迎",
-     "v": "自宅からの送迎あり（有料）",
-     "src": "https://pettel-k.com/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "用意するもの",
-     "v": "必ず、伝染病ワクチンの接種をお願いします。",
-     "src": "https://pettel-k.com/trimming/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "webカメラを設置したお部屋もあるので、リアルタイムで我が子の様子が確認でき、お出かけ中も安心です。",
-     "src": "https://pettel-k.com/hotel/",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ],
-   "checked": "2026-11-22"
-  },
-  {
    "id": "PHk6a1169",
    "name": "Puppy Boo",
    "prefs": [
@@ -100027,75 +100152,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PH066",
-   "name": "猫ホテル bell",
-   "prefs": [
-    "愛知県"
-   ],
-   "city": "名古屋市守山区",
-   "url": "https://www.nekohotel.jp/",
-   "cat_only": true,
-   "services": "3〜5.8畳の個室。有資格スタッフが24時間常駐。天井カメラをスマホで見られる。送迎サービスあり",
-   "pickup": true,
-   "camera": true,
-   "night_staff": true,
-   "private_room": true,
-   "cat": true,
-   "trust": {
-    "night": {
-     "v": "夜もスタッフがいる",
-     "quote": "資格を有するスタッフが２４時間常駐",
-     "src": "https://www.nekohotel.jp/",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "ワクチン接種証明書等",
-     "src": "https://www.nekohotel.jp/howto.html",
-     "by": "site",
-     "checked": "2026-11-16"
-    }
-   },
-   "facts": [
-    {
-     "k": "定休日",
-     "v": "年中無休を基本とした上でオフシーズンに休業日を設定させていただきます",
-     "src": "https://www.nekohotel.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "敷地内駐車場5台分完備",
-     "src": "https://www.nekohotel.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "(＊2) 24h料金（￥2,980）×1日×1頭＝￥2,980。(＊1) 207号室の24h利用料（￥2,790）×1日＝￥2,790 と 超過1時間利用料（￥279）×2h＝￥558 の合計額",
-     "src": "https://www.nekohotel.jp/priceandservice.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "３年以内に混合ワクチンを接種していることを証明できること、または抗体価証明で十分な抗体があることを証明できること",
-     "src": "https://www.nekohotel.jp/rules.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "お越しいただいた場合は猫ちゃんが実際に泊まるお部屋で必要書類の受領・聴き取り・カメラをスマホで見るための設定など一連の手続きを行います。",
-     "src": "https://www.nekohotel.jp/",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ]
   },
   {
    "id": "PHC273",
