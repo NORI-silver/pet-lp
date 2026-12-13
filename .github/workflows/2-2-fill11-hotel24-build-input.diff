@@ -1,0 +1,338 @@
+--- a/tools/hotels.json
++++ b/tools/hotels.json
+@@ -28748,6 +28748,13 @@
+      "src": "https://premiercathoteltokyoiidabashi.com/",
+      "by": "site",
+      "checked": "2026-12-09"
++    },
++    {
++     "k": "送迎",
++     "v": "送迎手配サポートあり",
++     "src": "https://premiercathoteltokyoiidabashi.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -31239,6 +31246,13 @@
+      "src": "https://inubare2025.wixsite.com/my-site-2",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小型犬のみ（6kgまで。生後4ヶ月以上10歳までの健康で人慣れした犬）",
++     "src": "https://inubare2025.wixsite.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -32018,6 +32032,13 @@
+      "src": "https://www.dogsalon.org/blank-2",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小型犬専門（10kg程度までの犬）",
++     "src": "https://www.dogsalon.org/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -34947,6 +34968,13 @@
+      "src": "https://nekotabi.okinawa/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "送迎",
++     "v": "送迎あり（事前相談・往復計算）",
++     "src": "https://nekotabi.okinawa/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -37878,6 +37906,13 @@
+      "src": "https://aikenhonpo.com/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "老犬・シニア専門（介護が必要な犬も可）",
++     "src": "https://aikenhonpo.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -41268,6 +41303,13 @@
+      "src": "https://leonsdoggy.net/charge/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（6kg未満）",
++     "src": "https://leonsdoggy.net/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -42316,6 +42358,13 @@
+      "src": "https://scatworks.com/hotel/",
+      "by": "site",
+      "checked": "2026-12-13"
++    },
++    {
++     "k": "送迎",
++     "v": "送迎なし",
++     "src": "https://scatworks.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -44155,6 +44204,13 @@
+      "by": "site",
+      "checked": "2026-11-29",
+      "yen": 3300
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・猫（ねこちゃん専用のお部屋あり）",
++     "src": "https://deardog.ciao.jp/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -44492,6 +44548,13 @@
+      "src": "https://yadotoneko.com/service/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "猫限定",
++     "src": "https://yadotoneko.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22",
+@@ -56146,6 +56209,13 @@
+      "src": "https://www.umedaeast-ah.com/hotel/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・猫（当院患者様専用）",
++     "src": "https://www.umedaeast-ah.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -63122,6 +63192,13 @@
+      "src": "https://www.only-wan.net/pethotel.html",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "送迎",
++     "v": "送迎あり（有料・片道制。札幌市外は要問合せ）",
++     "src": "https://www.only-wan.net/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -67611,6 +67688,13 @@
+      "by": "site",
+      "checked": "2026-11-29",
+      "yen": 4400
++    },
++    {
++     "k": "送迎",
++     "v": "送迎あり（自宅まで）",
++     "src": "https://curea-dog.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -69429,6 +69513,13 @@
+      "src": "https://petsalon-pluto.com/hotel.html",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "送迎",
++     "v": "送迎あり（有料・距離により変動）",
++     "src": "https://petsalon-pluto.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -70140,6 +70231,13 @@
+      "by": "site",
+      "checked": "2026-12-01",
+      "yen": 2000
++    },
++    {
++     "k": "定休日",
++     "v": "不定休（完全予約制）",
++     "src": "https://trico-kawaguchi.jp/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -74653,6 +74751,13 @@
+      "src": "https://utsunomiya-ah.com/pet_hotel/",
+      "by": "site",
+      "checked": "2026-12-13"
++    },
++    {
++     "k": "定休日",
++     "v": "不定休",
++     "src": "https://utsunomiya-ah.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -86441,6 +86546,13 @@
+      "src": "https://www.cafeneko8.com/%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E3%81%94%E8%B3%AA%E5%95%8F",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "猫専用",
++     "src": "https://www.cafeneko8.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22",
+@@ -92063,6 +92175,13 @@
+      "src": "https://kaedenchi.fun/?page_id=118",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "うさぎ専用",
++     "src": "https://kaedenchi.fun/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -93604,6 +93723,13 @@
+      "src": "https://ruiray.sakuratan.com/sitteroverview/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "13歳以上のシニア猫のみ",
++     "src": "https://ruiray.sakuratan.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -94182,6 +94308,13 @@
+      "src": "https://www.dans-house.com/hotel/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "うさぎ",
++     "src": "https://www.dans-house.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -94234,6 +94367,13 @@
+      "src": "https://www.dogbond.jp/service2",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬専用",
++     "src": "https://www.dogbond.jp/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -97511,6 +97651,13 @@
+      "src": "https://wankohiroba.com/shop",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（大型犬・超大型犬も可）",
++     "src": "https://wankohiroba.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -99928,6 +100075,13 @@
+      "src": "https://pettel-k.com/hotel/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・猫",
++     "src": "https://pettel-k.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -100094,6 +100248,13 @@
+      "src": "https://www.nekohotel.jp/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "猫専用",
++     "src": "https://www.nekohotel.jp/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -104250,6 +104411,13 @@
+      "src": "https://www.tonton.ne.jp/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小型犬・中型犬のみ",
++     "src": "https://www.tonton.ne.jp/hotel.html",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
