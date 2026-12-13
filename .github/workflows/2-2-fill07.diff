@@ -1,0 +1,94 @@
+diff --git a/tools/trainers.json b/tools/trainers.json
+index 2e075870..9d42f70d 100644
+--- a/tools/trainers.json
++++ b/tools/trainers.json
+@@ -23038,7 +23038,22 @@
+     "checked": "2026-11-25",
+     "text": "パピークラス（全4回）。参加条件 子犬。パピークラス修了、カウンセリング、オリエンテーションの参加のいずれかを満たしている。"
+    },
+-   "facts": []
++   "facts": [
++    {
++     "k": "資格",
++     "v": "第一種動物取扱業（訓練）：第2304841002号。",
++     "src": "https://www.iabe-ah.com/training-classes/",
++     "by": "site",
++     "checked": "2026-12-13"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "教室の開催時間：パピーは土曜15:30〜16:30（変更あり）、初級は土曜14:00〜15:00。",
++     "src": "https://www.iabe-ah.com/training-classes/",
++     "by": "site",
++     "checked": "2026-12-13"
++    }
++   ]
+   },
+   {
+    "id": "TC019",
+@@ -43058,6 +43073,13 @@
+      "src": "https://www.wanchoice.net/hotel",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "資格",
++     "v": "第一種動物取扱業（訓練）：熊市訓第R7-1号。",
++     "src": "https://www.wanchoice.net/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "web": {
+@@ -43271,6 +43293,20 @@
+      "src": "https://inugoe.wixsite.com/inugoe/area",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "資格",
++     "v": "ジャパンケネルクラブ（JKC）公認訓練士、日本警察犬協会（NPDA）公認訓練士。",
++     "src": "https://inugoe.com/profile/",
++     "by": "site",
++     "checked": "2026-12-13"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "受付9:00〜18:00。",
++     "src": "https://inugoe.com/profile/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "web": {
+@@ -43497,6 +43533,13 @@
+      "src": "https://dogschool-101.com/service.html",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "7:00〜22:00（年中無休）。",
++     "src": "https://dogschool-101.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "web": {
+@@ -46684,7 +46727,15 @@
+    "services": "犬のしつけ",
+    "src": "https://www.happy-happy-training.com/",
+    "checked": "2026-11-23",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "資格",
++     "v": "第一種動物取扱業（訓練）：25-市原市健福99-2。",
++     "src": "https://www.happy-happy-training.com/%E5%8B%95%E7%89%A9%E5%8F%96%E6%89%B1%E6%A5%AD%E3%81%AB%E9%96%A2%E3%81%97%E3%81%A6",
++     "by": "site",
++     "checked": "2026-12-13"
++    }
++   ],
+    "web": {
+     "src": "https://www.happy-happy-training.com/",
+     "checked": "2026-11-25",
