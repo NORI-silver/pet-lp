@@ -7678,6 +7678,55 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHC077",
+   "name": "龍宮城スパホテル三日月",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "木更津市",
+   "url": "https://www.mikazuki.co.jp/ryugujo/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "受付時間 / 10:00-18:00",
+     "src": "https://www.mikazuki.co.jp/ryugujo/group/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊(1頭毎)：個室 中(10kgまで) 4,400円",
+     "src": "https://www.mikazuki.co.jp/ryugujo/about/pethotel/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 4400
+    },
+    {
+     "k": "用意するもの",
+     "v": "狂犬病予防注射接種証明書(1年以内に接種したもの。",
+     "src": "https://www.mikazuki.co.jp/ryugujo/about/pethotel/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "木更津金田バスターミナルからは無料送迎バスをご利用ください。／無料送迎バス時刻表",
+     "src": "https://www.mikazuki.co.jp/ryugujo/about/access/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "犬専用（体格・体高・犬種・性格により部屋・料金が変わる場合あり）",
+     "src": "https://www.mikazuki.co.jp/ryugujo/about/pethotel/",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PH-SK057",
    "name": "Dog and Cat Grooming Salon JJ",
    "prefs": [
@@ -10155,48 +10204,6 @@
      "checked": "2026-11-22"
     }
    }
-  },
-  {
-   "id": "PHC077",
-   "name": "龍宮城スパホテル三日月",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "木更津市",
-   "url": "https://www.mikazuki.co.jp/ryugujo/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "受付時間 / 10:00-18:00",
-     "src": "https://www.mikazuki.co.jp/ryugujo/group/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "1泊(1頭毎)：個室 中(10kgまで) 4,400円",
-     "src": "https://www.mikazuki.co.jp/ryugujo/about/pethotel/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 4400
-    },
-    {
-     "k": "用意するもの",
-     "v": "狂犬病予防注射接種証明書(1年以内に接種したもの。",
-     "src": "https://www.mikazuki.co.jp/ryugujo/about/pethotel/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "送迎",
-     "v": "木更津金田バスターミナルからは無料送迎バスをご利用ください。／無料送迎バス時刻表",
-     "src": "https://www.mikazuki.co.jp/ryugujo/about/access/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
   },
   {
    "id": "PHc3bd14e",
@@ -19191,6 +19198,48 @@
    ]
   },
   {
+   "id": "PHC261",
+   "name": "ドッグサロン アスティ",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "千葉市中央区",
+   "url": "https://astei-dog.com/trimming/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 10:00~19:00(火曜定休日)",
+     "src": "https://astei-dog.com/trimming/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊料金：4kg未満 ¥4,500／4kg以上~8kg未満 ¥5,000",
+     "src": "https://astei-dog.com/hotel/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 4500
+    },
+    {
+     "k": "定休日",
+     "v": "営業時間 10:00~19:00(火曜定休日)",
+     "src": "https://astei-dog.com/hotel/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "犬（大型犬専用の部屋あり）",
+     "src": "https://astei-dog.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHte8e48eb",
    "name": "Trimming & Care Mane (トリミングアンドケアー マーヌ)",
    "prefs": [
@@ -22905,41 +22954,6 @@
    "checked": "2026-11-22"
   },
   {
-   "id": "PHC261",
-   "name": "ドッグサロン アスティ",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "千葉市中央区",
-   "url": "https://astei-dog.com/trimming/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 10:00~19:00(火曜定休日)",
-     "src": "https://astei-dog.com/trimming/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "1泊料金：4kg未満 ¥4,500／4kg以上~8kg未満 ¥5,000",
-     "src": "https://astei-dog.com/hotel/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 4500
-    },
-    {
-     "k": "定休日",
-     "v": "営業時間 10:00~19:00(火曜定休日)",
-     "src": "https://astei-dog.com/hotel/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PHke8b042",
    "name": "つむぎDOGSCHOOL",
    "prefs": [
@@ -23528,6 +23542,119 @@
      "checked": "2026-12-13"
     }
    ]
+  },
+  {
+   "id": "PHc3a4540",
+   "name": "ドッグトレーニングH",
+   "prefs": [
+    "長野県"
+   ],
+   "city": "上田市",
+   "url": "https://dogtrainingh.com/",
+   "services": "しつけ・トレーニング、ペットホテル、ペットシッター",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "宿泊預かり：1日4,000円〜",
+     "src": "https://dogtrainingh.com/pet_hotel/index.html",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 4000
+    },
+    {
+     "k": "料金",
+     "v": "4,000円〜/1日",
+     "src": "https://dogtrainingh.com/pet_hotel/index.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間:午前7時〜午後8時",
+     "src": "https://dogtrainingh.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "当社にて送迎いたします。",
+     "src": "https://dogtrainingh.com/pet_hotel/index.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "短期宿泊は小・中・大型犬可",
+     "src": "https://dogtrainingh.com/pet_hotel/index.html",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23",
+   "large": true
+  },
+  {
+   "id": "PHc392dca",
+   "name": "DogSalon&Hotel MiMi",
+   "prefs": [
+    "福井県"
+   ],
+   "city": "坂井市",
+   "url": "https://mimisalon7716.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 9:00-18:00",
+     "src": "https://mimisalon7716.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場あり",
+     "src": "https://mimisalon7716.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎オプションもあります",
+     "src": "https://mimisalon7716.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "お支払い方法",
+     "src": "https://mimisalon7716.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "お泊まり 1泊：〜8kg ¥5,000／8kg〜 ¥5,800",
+     "src": "https://mimisalon7716.com/img/fee.jpg",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 5000
+    },
+    {
+     "k": "定休日",
+     "v": "不定休",
+     "src": "https://mimisalon7716.com/",
+     "by": "site",
+     "checked": "2026-12-13"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "1日2頭限定",
+     "src": "https://mimisalon7716.com/",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PHt002868c",
@@ -25133,49 +25260,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PHc3a4540",
-   "name": "ドッグトレーニングH",
-   "prefs": [
-    "長野県"
-   ],
-   "city": "上田市",
-   "url": "https://dogtrainingh.com/",
-   "services": "しつけ・トレーニング、ペットホテル、ペットシッター",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "宿泊預かり：1日4,000円〜",
-     "src": "https://dogtrainingh.com/pet_hotel/index.html",
-     "by": "site",
-     "checked": "2026-12-05",
-     "yen": 4000
-    },
-    {
-     "k": "料金",
-     "v": "4,000円〜/1日",
-     "src": "https://dogtrainingh.com/pet_hotel/index.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間:午前7時〜午後8時",
-     "src": "https://dogtrainingh.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "当社にて送迎いたします。",
-     "src": "https://dogtrainingh.com/pet_hotel/index.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23",
-   "large": true
   },
   {
    "id": "PHca93842",
@@ -35259,55 +35343,6 @@
    "cat": true
   },
   {
-   "id": "PHc392dca",
-   "name": "DogSalon&Hotel MiMi",
-   "prefs": [
-    "福井県"
-   ],
-   "city": "坂井市",
-   "url": "https://mimisalon7716.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 9:00-18:00",
-     "src": "https://mimisalon7716.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場あり",
-     "src": "https://mimisalon7716.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎オプションもあります",
-     "src": "https://mimisalon7716.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "お支払い方法",
-     "src": "https://mimisalon7716.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "お泊まり 1泊：〜8kg ¥5,000／8kg〜 ¥5,800",
-     "src": "https://mimisalon7716.com/img/fee.jpg",
-     "by": "site",
-     "checked": "2026-12-10",
-     "yen": 5000
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PHt343263a",
    "name": "とげいちご",
    "prefs": [
@@ -42283,6 +42318,77 @@
      "checked": "2026-12-13"
     }
    ]
+  },
+  {
+   "id": "PHc23339e",
+   "name": "アヌビス イヴ",
+   "prefs": [
+    "岐阜県"
+   ],
+   "city": "岐阜市",
+   "url": "https://anubis-ivu.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル一泊：1頭3,000円（2頭目からは1頭1,000円）",
+     "src": "https://anubis-ivu.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 3000
+    },
+    {
+     "k": "料金",
+     "v": "1日 3,600円~／同室でお預かりさせていただく場合は、2頭目から2,000円引きとさせていただき大変お得です。／例えば・・・お預かり時間が8:30の希望の場合は、1時間なので300円。お迎え時間が20:00の希望の場合は、2.5時間なので750円を時間外料金としてホテルの料金にプラスして頂きます。",
+     "src": "https://anubis-ivu.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 9:30~17:30 不定休",
+     "src": "https://anubis-ivu.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場:1台完備",
+     "src": "https://anubis-ivu.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "1年以内に接種した狂犬病と混合ワクチンの証明書",
+     "src": "https://anubis-ivu.com/pethotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "【お支払い方法】",
+     "src": "https://anubis-ivu.com/pethotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休",
+     "src": "https://anubis-ivu.com/shop",
+     "by": "site",
+     "checked": "2026-12-13"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "犬・猫（大型犬・多頭は事前確認）",
+     "src": "https://anubis-ivu.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23",
+   "large": true
   },
   {
    "id": "PH-SK066",
@@ -55407,63 +55513,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PHc23339e",
-   "name": "アヌビス イヴ",
-   "prefs": [
-    "岐阜県"
-   ],
-   "city": "岐阜市",
-   "url": "https://anubis-ivu.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ペットホテル一泊：1頭3,000円（2頭目からは1頭1,000円）",
-     "src": "https://anubis-ivu.com/pethotel/",
-     "by": "site",
-     "checked": "2026-12-05",
-     "yen": 3000
-    },
-    {
-     "k": "料金",
-     "v": "1日 3,600円~／同室でお預かりさせていただく場合は、2頭目から2,000円引きとさせていただき大変お得です。／例えば・・・お預かり時間が8:30の希望の場合は、1時間なので300円。お迎え時間が20:00の希望の場合は、2.5時間なので750円を時間外料金としてホテルの料金にプラスして頂きます。",
-     "src": "https://anubis-ivu.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 9:30~17:30 不定休",
-     "src": "https://anubis-ivu.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場:1台完備",
-     "src": "https://anubis-ivu.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "1年以内に接種した狂犬病と混合ワクチンの証明書",
-     "src": "https://anubis-ivu.com/pethotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "【お支払い方法】",
-     "src": "https://anubis-ivu.com/pethotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23",
-   "large": true
-  },
-  {
    "id": "PH-SK049",
    "name": "WELFARE OF DOGS",
    "prefs": [
@@ -57379,6 +57428,207 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHC162",
+   "name": "ドッグスクール KEZ",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "流山市",
+   "url": "http://shinoharadogschool.jp/",
+   "services": "ペットホテル",
+   "large": true,
+   "large_basis": "文",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間:6:00~18:00",
+     "src": "http://shinoharadogschool.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "ペットホテル(24時間)：小型犬(~4kg) 3,200円(税込み)",
+     "src": "http://shinoharadogschool.jp/price",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3200
+    },
+    {
+     "k": "定休日",
+     "v": "年中無休",
+     "src": "http://shinoharadogschool.jp/shop",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "宿泊後の送りあり",
+     "src": "http://shinoharadogschool.jp/flow",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "PHC181",
+   "name": "Chiba K-9 House",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "いすみ市",
+   "url": "https://chibak9.com/",
+   "services": "ペットホテル",
+   "pickup": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "🕐 営業時間: 年中無休24時間対応可能",
+     "src": "https://chibak9.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "例えば、10時間のお預かりは2,400円、24時間のお預かりの場合は4,800円となります",
+     "src": "https://chibak9.com/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 2400
+    },
+    {
+     "k": "送迎",
+     "v": "送迎料金:走行距離1キロ60円+運転手代1,000円(片道)お見積もり、ご質問など、お気軽",
+     "src": "https://chibak9.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "犬（大型犬から小型犬まで全犬種）",
+     "src": "https://chibak9.com/",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "PHc14d52c",
+   "name": "ラブリーワイン",
+   "prefs": [
+    "長野県"
+   ],
+   "city": "大町市",
+   "url": "https://lovelywhine.jp/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "定休日などのお迎えなどは、別途頂きますのでご了承下さい。",
+     "src": "https://lovelywhine.jp/reviews/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎サービスの廃止について",
+     "src": "https://lovelywhine.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "各種ワクチン(5種以上)・狂犬病予防を未接種の場合",
+     "src": "https://lovelywhine.jp/reviews/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：3,800円×日数",
+     "src": "https://lovelywhine.jp/reviews/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3800
+    },
+    {
+     "k": "お支払い",
+     "v": "ペットホテル料金は全額現金払いでお願いいたします。",
+     "src": "https://lovelywhine.jp/reviews/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "預け入れ：9:00開店（8:00からは要相談）。お迎え：9:00〜16:30",
+     "src": "https://lovelywhine.jp/reviews/",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23",
+   "large": true
+  },
+  {
+   "id": "PHC262",
+   "name": "ペットサロン ボンボン",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "千葉市中央区",
+   "url": "https://pet-bonbon.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ホテル1泊2日：5,445円（税込）",
+     "src": "https://pet-bonbon.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 5445,
+     "tax": "込"
+    },
+    {
+     "k": "料金",
+     "v": "一時お預かり(1時間)・・・・・550 円(税込605円)",
+     "src": "https://pet-bonbon.com/hotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間:9:00 ~ 18:00 ※営業時間の変更は、随時ホームページに掲載いたします。",
+     "src": "https://pet-bonbon.com/about.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "当店に駐車場はございませんので、近隣のコインパーキングをご利用ください。",
+     "src": "https://pet-bonbon.com/about.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "● ワンちゃんたちを感染症から守るため、ワクチンの接種をお願いしております。混合ワクチンの証明書、狂犬病の証明書をご持参ください。",
+     "src": "https://pet-bonbon.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休（休業日はHPに随時掲載）",
+     "src": "https://pet-bonbon.com/about.html",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHk8c1f80",
    "name": "Dog Support B.B",
    "prefs": [
@@ -59267,79 +59517,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PHC162",
-   "name": "ドッグスクール KEZ",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "流山市",
-   "url": "http://shinoharadogschool.jp/",
-   "services": "ペットホテル",
-   "large": true,
-   "large_basis": "文",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間:6:00~18:00",
-     "src": "http://shinoharadogschool.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "ペットホテル(24時間)：小型犬(~4kg) 3,200円(税込み)",
-     "src": "http://shinoharadogschool.jp/price",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3200
-    },
-    {
-     "k": "定休日",
-     "v": "年中無休",
-     "src": "http://shinoharadogschool.jp/shop",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHC181",
-   "name": "Chiba K-9 House",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "いすみ市",
-   "url": "https://chibak9.com/",
-   "services": "ペットホテル",
-   "pickup": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "🕐 営業時間: 年中無休24時間対応可能",
-     "src": "https://chibak9.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "例えば、10時間のお預かりは2,400円、24時間のお預かりの場合は4,800円となります",
-     "src": "https://chibak9.com/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 2400
-    },
-    {
-     "k": "送迎",
-     "v": "送迎料金:走行距離1キロ60円+運転手代1,000円(片道)お見積もり、ご質問など、お気軽",
-     "src": "https://chibak9.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PHk9f7ffa",
    "name": "Ruルー",
    "prefs": [
@@ -61076,56 +61253,6 @@
      "yen": 2750
     }
    ]
-  },
-  {
-   "id": "PHc14d52c",
-   "name": "ラブリーワイン",
-   "prefs": [
-    "長野県"
-   ],
-   "city": "大町市",
-   "url": "https://lovelywhine.jp/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "定休日",
-     "v": "定休日などのお迎えなどは、別途頂きますのでご了承下さい。",
-     "src": "https://lovelywhine.jp/reviews/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎サービスの廃止について",
-     "src": "https://lovelywhine.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "各種ワクチン(5種以上)・狂犬病予防を未接種の場合",
-     "src": "https://lovelywhine.jp/reviews/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "1泊：3,800円×日数",
-     "src": "https://lovelywhine.jp/reviews/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3800
-    },
-    {
-     "k": "お支払い",
-     "v": "ペットホテル料金は全額現金払いでお願いいたします。",
-     "src": "https://lovelywhine.jp/reviews/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23",
-   "large": true
   },
   {
    "id": "PH-HT049",
@@ -63101,56 +63228,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PHC262",
-   "name": "ペットサロン ボンボン",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "千葉市中央区",
-   "url": "https://pet-bonbon.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ホテル1泊2日：5,445円（税込）",
-     "src": "https://pet-bonbon.com/hotel.html",
-     "by": "site",
-     "checked": "2026-12-05",
-     "yen": 5445,
-     "tax": "込"
-    },
-    {
-     "k": "料金",
-     "v": "一時お預かり(1時間)・・・・・550 円(税込605円)",
-     "src": "https://pet-bonbon.com/hotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間:9:00 ~ 18:00 ※営業時間の変更は、随時ホームページに掲載いたします。",
-     "src": "https://pet-bonbon.com/about.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "当店に駐車場はございませんので、近隣のコインパーキングをご利用ください。",
-     "src": "https://pet-bonbon.com/about.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "● ワンちゃんたちを感染症から守るため、ワクチンの接種をお願いしております。混合ワクチンの証明書、狂犬病の証明書をご持参ください。",
-     "src": "https://pet-bonbon.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PHnk031",
    "name": "Dog School LUCE",
    "prefs": [
@@ -64715,6 +64792,105 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PHC268",
+   "name": "ワンワンショップ パルコ",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "鎌ケ谷市",
+   "url": "https://parco-kamagaya.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 9:00–19:00",
+     "src": "https://parco-kamagaya.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日 月曜・金曜",
+     "src": "https://parco-kamagaya.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "お支払い:現金 PayPay d払い 楽天ペイ",
+     "src": "https://parco-kamagaya.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "ペットホテル1泊：小型犬4,400円・中型犬5,500円（朝・夕のお散歩付き）",
+     "src": "https://parco-kamagaya.com/",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 4400
+    },
+    {
+     "k": "送迎",
+     "v": "送迎あり（朝・夕2回）",
+     "src": "https://parco-kamagaya.com/",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "PHc112182",
+   "name": "ドッグスクール ひらき",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "藤枝市",
+   "url": "https://www.ds-hiraki.com/",
+   "services": "しつけ・トレーニング、ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 9:00~19:00(完全予約制)",
+     "src": "https://www.ds-hiraki.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "ワクチン接種が完了した生後6ヵ月までの健康なわんちゃん。",
+     "src": "https://www.ds-hiraki.com/puppy",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "対象の動物",
+     "v": "小型犬から大型犬まで大型犬まで対応可能",
+     "src": "https://www.ds-hiraki.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル1泊：小型犬（チワワ・ダックス・シーズーなど）3,200円",
+     "src": "https://www.ds-hiraki.com/hotel",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 3200
+    },
+    {
+     "k": "定休日",
+     "v": "不定休",
+     "src": "https://www.ds-hiraki.com/info/",
+     "by": "site",
+     "checked": "2026-12-13"
+    }
+   ],
+   "checked": "2026-11-23",
+   "large": true
   },
   {
    "id": "PHC189",
@@ -70362,48 +70538,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PHC268",
-   "name": "ワンワンショップ パルコ",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "鎌ケ谷市",
-   "url": "https://parco-kamagaya.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 9:00–19:00",
-     "src": "https://parco-kamagaya.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "定休日 月曜・金曜",
-     "src": "https://parco-kamagaya.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "お支払い:現金 PayPay d払い 楽天ペイ",
-     "src": "https://parco-kamagaya.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "ペットホテル1泊：小型犬4,400円・中型犬5,500円（朝・夕のお散歩付き）",
-     "src": "https://parco-kamagaya.com/",
-     "by": "site",
-     "checked": "2026-12-05",
-     "yen": 4400
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PHked1389",
    "name": "ドッグサロン Noel",
    "prefs": [
@@ -70532,49 +70666,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PHc112182",
-   "name": "ドッグスクール ひらき",
-   "prefs": [
-    "静岡県"
-   ],
-   "city": "藤枝市",
-   "url": "https://www.ds-hiraki.com/",
-   "services": "しつけ・トレーニング、ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 9:00~19:00(完全予約制)",
-     "src": "https://www.ds-hiraki.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "ワクチン接種が完了した生後6ヵ月までの健康なわんちゃん。",
-     "src": "https://www.ds-hiraki.com/puppy",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "対象の動物",
-     "v": "小型犬から大型犬まで大型犬まで対応可能",
-     "src": "https://www.ds-hiraki.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "ホテル1泊：小型犬（チワワ・ダックス・シーズーなど）3,200円",
-     "src": "https://www.ds-hiraki.com/hotel",
-     "by": "site",
-     "checked": "2026-12-05",
-     "yen": 3200
-    }
-   ],
-   "checked": "2026-11-23",
-   "large": true
   },
   {
    "id": "PHcbcc5d5",
