@@ -1,0 +1,128 @@
+--- a/tools/hotels.json
++++ b/tools/hotels.json
+@@ -28748,6 +28748,13 @@
+      "src": "https://premiercathoteltokyoiidabashi.com/",
+      "by": "site",
+      "checked": "2026-12-09"
++    },
++    {
++     "k": "送迎",
++     "v": "送迎手配サポートあり",
++     "src": "https://premiercathoteltokyoiidabashi.com/faq",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -34947,6 +34954,13 @@
+      "src": "https://nekotabi.okinawa/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "送迎",
++     "v": "送迎あり（有料・事前相談。往復計算、高速料金は利用時に別途）",
++     "src": "https://nekotabi.okinawa/service/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -44155,6 +44169,13 @@
+      "by": "site",
+      "checked": "2026-11-29",
+      "yen": 3300
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・猫（ねこちゃん専用のお部屋あり）",
++     "src": "https://deardog.ciao.jp/pethotel",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -44492,6 +44513,13 @@
+      "src": "https://yadotoneko.com/service/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "猫限定",
++     "src": "https://yadotoneko.com/service/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22",
+@@ -63122,6 +63150,13 @@
+      "src": "https://www.only-wan.net/pethotel.html",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "送迎",
++     "v": "送迎あり（有料・片道制。札幌市外は要問合せ）",
++     "src": "https://www.only-wan.net/pethotel.html",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -69429,6 +69464,13 @@
+      "src": "https://petsalon-pluto.com/hotel.html",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "送迎",
++     "v": "送迎あり（有料・距離により変動）",
++     "src": "https://petsalon-pluto.com/hotel.html",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -94182,6 +94224,13 @@
+      "src": "https://www.dans-house.com/hotel/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "うさぎ",
++     "src": "https://www.dans-house.com/hotel/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -99928,6 +99977,13 @@
+      "src": "https://pettel-k.com/hotel/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・猫",
++     "src": "https://pettel-k.com/hotel/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -100094,6 +100150,13 @@
+      "src": "https://www.nekohotel.jp/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "猫専用",
++     "src": "https://www.nekohotel.jp/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
