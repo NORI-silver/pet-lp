@@ -1,302 +1,86 @@
 {
-"_note": "w-hospital batch75 区の手前：見つけた公式サイト",
-"search": [],
-"fetch": [
-{
-"pref": "大阪府",
-"url": "https://www.osakafuju.or.jp/search/sakai/details/021.html",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 1,
-"id": "G27002"
-},
-{
-"pref": "大阪府",
-"url": "https://www.annie-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27003"
-},
-{
-"pref": "大阪府",
-"url": "https://www.kasumigaoka.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27004"
-},
-{
-"pref": "大阪府",
-"url": "https://kobayashi-inuneko.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27005"
-},
-{
-"pref": "大阪府",
-"url": "https://www.tsuruno-vet.net/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27006"
-},
-{
-"pref": "大阪府",
-"url": "https://kitahanada-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27036"
-},
-{
-"pref": "大阪府",
-"url": "https://www.taro-animal.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27037"
-},
-{
-"pref": "大阪府",
-"url": "https://nakamozu-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27038"
-},
-{
-"pref": "兵庫県",
-"url": "https://ontario-pet.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G28039"
-},
-{
-"pref": "大阪府",
-"url": "https://www.ishikawapetclinic.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27356"
-},
-{
-"pref": "熊本県",
-"url": "http://nyawan.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G43070"
-},
-{
-"pref": "北海道",
-"url": "http://www.nangou.info/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G01134"
-},
-{
-"pref": "北海道",
-"url": "https://heiwadouri-ah.localinfo.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G01135"
-},
-{
-"pref": "北海道",
-"url": "https://shiraishi-vet.com/staff.html",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G01136"
-},
-{
-"pref": "北海道",
-"url": "https://makotoah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G01138"
-},
-{
-"pref": "北海道",
-"url": "https://hirotaah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G01139"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.amanuma-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11017"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.ohta-ah.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11018"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.hikawa.net/shinryou.htm",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11024"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.saidaidori-ah.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11027"
-},
-{
-"pref": "埼玉県",
-"url": "http://www.saitama-pet.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11033"
-},
-{
-"pref": "埼玉県",
-"url": "http://sakai-vet.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11034"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.higashiomiya-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11039"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.soyokazesogo.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11045"
-},
-{
-"pref": "埼玉県",
-"url": "https://jinbei-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11068"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.cham-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11071"
-},
-{
-"pref": "埼玉県",
-"url": "https://www7b.biglobe.ne.jp/~fukurou-ahp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11072"
-},
-{
-"pref": "埼玉県",
-"url": "https://besshonuma.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11073"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.musashiurawa-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11074"
-},
-{
-"pref": "埼玉県",
-"url": "https://www.yasuda-ah.info/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G11075"
-},
-{
-"pref": "大阪府",
-"url": "http://www.uranoahp.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27276"
-},
-{
-"pref": "大阪府",
-"url": "http://www.ebisu-ac.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27298"
-},
-{
-"pref": "大阪府",
-"url": "https://www.karumia-animaru.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27299"
-},
-{
-"pref": "熊本県",
-"url": "https://koga-vet.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G43061"
-},
-{
-"pref": "熊本県",
-"url": "https://www.tah-jp.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G43064"
-},
-{
-"pref": "大阪府",
-"url": "https://yuzakura-ah.com/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27438"
-},
-{
-"pref": "大阪府",
-"url": "http://abikoah.o.oo7.jp/",
-"noscript": true,
-"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
-"max": 6,
-"id": "G27439"
-}
-]
+ "_note": "w-hospital batch76 大宮区・堺区：公式サイト",
+ "search": [],
+ "fetch": [
+  {
+   "pref": "埼玉県",
+   "url": "https://www.ai-pet.com/",
+   "id": "G11016",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 1
+  },
+  {
+   "pref": "埼玉県",
+   "url": "https://daktari-group.jp/group-hospital/%E3%83%80%E3%82%AF%E3%82%BF%E3%83%AA%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-%E5%A4%A7%E5%AE%AE%E7%97%85%E9%99%A2/",
+   "id": "G11021",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 1
+  },
+  {
+   "pref": "埼玉県",
+   "url": "https://mio-ah.com/",
+   "id": "G11026",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 1
+  },
+  {
+   "pref": "埼玉県",
+   "url": "https://www.yamazakipetclinic.com/",
+   "id": "G11027",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 1
+  },
+  {
+   "pref": "大阪府",
+   "url": "https://asahigaoka-doubutsu.jimdosite.com/",
+   "id": "G27275",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 1
+  },
+  {
+   "pref": "大阪府",
+   "url": "https://sakaipet-c.com/",
+   "id": "G27278",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 1
+  },
+  {
+   "pref": "大阪府",
+   "url": "https://nakatsu61.wixsite.com/website",
+   "id": "G50123",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 1
+  },
+  {
+   "pref": "大阪府",
+   "url": "https://nakatsuvet.com/",
+   "id": "G50123",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 1
+  },
+  {
+   "pref": "大阪府",
+   "url": "https://asakayama.com/",
+   "id": "G27001",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 1
+  },
+  {
+   "pref": "大阪府",
+   "url": "https://www.kasumigaoka.com/",
+   "id": "G27004",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 1
+  }
+ ]
 }
