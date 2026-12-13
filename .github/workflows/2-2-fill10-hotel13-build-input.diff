@@ -1,0 +1,170 @@
+--- a/tools/hotels.json
++++ b/tools/hotels.json
+@@ -10194,6 +10194,13 @@
+      "src": "https://www.mikazuki.co.jp/ryugujo/about/access/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬専用（体格・体高・犬種・性格により部屋・料金が変わる場合あり）",
++     "src": "https://www.mikazuki.co.jp/ryugujo/about/pethotel/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -22935,6 +22942,13 @@
+      "src": "https://astei-dog.com/hotel/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（大型犬専用の部屋あり）",
++     "src": "https://astei-dog.com/hotel/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -25172,6 +25186,13 @@
+      "src": "https://dogtrainingh.com/pet_hotel/index.html",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "短期宿泊は小・中・大型犬可",
++     "src": "https://dogtrainingh.com/pet_hotel/index.html",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -35303,6 +35324,20 @@
+      "by": "site",
+      "checked": "2026-12-10",
+      "yen": 5000
++    },
++    {
++     "k": "定休日",
++     "v": "不定休",
++     "src": "https://mimisalon7716.com/",
++     "by": "site",
++     "checked": "2026-12-13"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "1日2頭限定",
++     "src": "https://mimisalon7716.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -55458,6 +55493,20 @@
+      "src": "https://anubis-ivu.com/pethotel/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "定休日",
++     "v": "不定休",
++     "src": "https://anubis-ivu.com/shop",
++     "by": "site",
++     "checked": "2026-12-13"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・猫（大型犬・多頭は事前確認）",
++     "src": "https://anubis-ivu.com/pethotel",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -59299,6 +59348,13 @@
+      "src": "http://shinoharadogschool.jp/shop",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "送迎",
++     "v": "宿泊後の送りあり",
++     "src": "http://shinoharadogschool.jp/flow",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -59335,6 +59391,13 @@
+      "src": "https://chibak9.com/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（大型犬から小型犬まで全犬種）",
++     "src": "https://chibak9.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -61122,6 +61185,13 @@
+      "src": "https://lovelywhine.jp/reviews/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "預け入れ：9:00開店（8:00からは要相談）。お迎え：9:00〜16:30",
++     "src": "https://lovelywhine.jp/reviews/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -63146,6 +63216,13 @@
+      "src": "https://pet-bonbon.com/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "定休日",
++     "v": "不定休（休業日はHPに随時掲載）",
++     "src": "https://pet-bonbon.com/about.html",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -70399,6 +70476,13 @@
+      "by": "site",
+      "checked": "2026-12-05",
+      "yen": 4400
++    },
++    {
++     "k": "送迎",
++     "v": "送迎あり（朝・夕2回）",
++     "src": "https://parco-kamagaya.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -70571,6 +70655,13 @@
+      "by": "site",
+      "checked": "2026-12-05",
+      "yen": 3200
++    },
++    {
++     "k": "定休日",
++     "v": "不定休",
++     "src": "https://www.ds-hiraki.com/info/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23",
