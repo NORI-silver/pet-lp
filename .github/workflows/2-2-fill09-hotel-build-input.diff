@@ -1,0 +1,473 @@
+diff --git a/tools/hotels.json b/tools/hotels.json
+index 657774ae..5056a5e1 100644
+--- a/tools/hotels.json
++++ b/tools/hotels.json
+@@ -1394,6 +1394,13 @@
+      "src": "https://natu-room.com/?page_id=37",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小型〜大型犬・猫。犬用と猫用の部屋は別。猫のケージレス個室は施設側が決め、指定予約は不可。",
++     "src": "https://natu-room.com/?page_id=41",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -1841,6 +1848,13 @@
+      "checked": "2026-12-04",
+      "yen": 6600,
+      "tax": "込"
++    },
++    {
++     "k": "送迎",
++     "v": "自宅送迎あり（有料・要相談）。",
++     "src": "https://nekobeya.pechika.jp/houses/nagoya.html",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ]
+   },
+@@ -9664,6 +9678,13 @@
+      "src": "https://www.ts-alamode.com/salon-list/misato/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "定休日",
++     "v": "三郷店は定休日なし。",
++     "src": "https://www.ts-alamode.com/salon-list/misato/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -15666,6 +15687,13 @@
+      "src": "https://pet-aine.com/access.html",
+      "by": "site",
+      "checked": "2026-12-13"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小型犬のみ。トリミング利用客に限定。",
++     "src": "https://pet-aine.com/hotel.html",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -19661,6 +19689,13 @@
+      "src": "https://www.hotelnekoto.jp/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "猫専門。主な条件：完全室内飼い、生後2か月以上、1歳以上は去勢・避妊手術済み。感染症・キャリアは事前連絡。",
++     "src": "https://www.hotelnekoto.jp/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -23963,6 +23998,13 @@
+      "by": "site",
+      "checked": "2026-12-01",
+      "yen": 7040
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "店舗で飼い主名義に登録された犬・猫のみ",
++     "src": "https://www.sheraton-kobe.co.jp/images/sheratondog/pethotel_convention.pdf",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -26941,6 +26983,13 @@
+      "src": "https://www.dogstyle-2008.com/faq.html",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "定休日",
++     "v": "本店は年中無休",
++     "src": "https://www.dogstyle-2008.com/introduction.html",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -28970,6 +29019,13 @@
+      "src": "https://otsu-animalhp.com/faq/",
+      "by": "site",
+      "checked": "2026-12-12"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・猫。",
++     "src": "https://otsu-animalhp.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -30524,6 +30580,13 @@
+      "src": "https://waffle-iwatsuki.vercel.app/price",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "わっふるのトレーニングを受け、無理なく預かれるようになった犬が対象。",
++     "src": "https://waffle-iwatsuki.vercel.app/hotel",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -30778,6 +30841,13 @@
+      "checked": "2026-12-05",
+      "yen": 3300,
+      "tax": "込"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小〜中型犬まで。初回は最長2泊3日。1年以内のワクチン証明書が必要。夜中に吠える犬、未接種・高齢・療養中・妊娠中の犬は宿泊不可。店休日をまたぐ宿泊は不可。",
++     "src": "https://www.amitie-maeda.com/hotel",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -31127,6 +31197,13 @@
+      "src": "https://inubare2025.wixsite.com/my-site-2",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "6kgまでの小型犬のみ。生後4か月以上10歳までで、健康で人慣れしている犬。",
++     "src": "https://inubare2025.wixsite.com/my-site-2",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -34835,6 +34912,13 @@
+      "src": "https://nekotabi.okinawa/",
+      "by": "site",
+      "checked": "2026-12-06"
++    },
++    {
++     "k": "送迎",
++     "v": "送迎あり（有料・要事前相談、往復で計算）。沖縄自動車道を利用する場合は通行料金も利用者負担。",
++     "src": "https://nekotabi.okinawa/service/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -37767,6 +37851,13 @@
+      "src": "https://aikenhonpo.com/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "シニア犬専門。介護が必要な犬も預かり。",
++     "src": "https://aikenhonpo.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -40928,6 +41019,13 @@
+      "src": "https://togeichigo.wixsite.com/toge15/map",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "フトアゴヒゲトカゲ専門",
++     "src": "https://togeichigo.wixsite.com/toge15/blank-1",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -42170,6 +42268,13 @@
+      "src": "https://pdcsarlin.com/menu",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・猫。",
++     "src": "https://pdcsarlin.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -42811,6 +42916,13 @@
+      "by": "site",
+      "checked": "2026-11-29",
+      "yen": 2200
++    },
++    {
++     "k": "送迎",
++     "v": "ホテルの送迎は要相談。",
++     "src": "http://dogschoolkt.com/publics/index/16/",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -44232,6 +44344,13 @@
+      "src": "https://yadotoneko.com/service/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "猫限定。",
++     "src": "https://yadotoneko.com/service/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22",
+@@ -45946,6 +46065,13 @@
+      "src": "https://scatworks.com/hotel/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "猫専用。主な条件：完全室内飼育、生後6か月以上、避妊・去勢済み。2回目のワクチン接種から2週間以上で予約可。利用日から3年以内の3種混合ワクチン接種と証明書が必要。",
++     "src": "https://scatworks.com/hotel/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -61060,6 +61186,13 @@
+      "src": "http://chouchoucane.net/content2.html",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬は生後10か月以上10歳未満（10歳以上は要相談）",
++     "src": "http://chouchoucane.net/content2.html",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -61194,6 +61327,13 @@
+      "src": "https://www.t-bell.jp/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬専用。適切なワクチン未接種、病気、不衛生、強い分離不安、噛み癖のある犬は預かり不可。",
++     "src": "https://www.t-bell.jp/hotel",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -71594,6 +71734,13 @@
+      "by": "site",
+      "checked": "2026-12-05",
+      "yen": 3500
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小型犬のみ。原則は環境に慣れたトリミング利用犬。事前にトリミングまたは一時預かりの利用を案内。",
++     "src": "http://fuwafuwatto.com/menu",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ]
+   },
+@@ -73940,6 +74087,20 @@
+      "src": "https://cat-oasis.jp/hotel",
+      "by": "site",
+      "checked": "2026-12-09"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "ホテルの受け渡しは10:00〜18:00。水曜は12:00または17:00のみ、木曜は受け渡しなし。",
++     "src": "https://cat-oasis.jp/hotel",
++     "by": "site",
++     "checked": "2026-12-13"
++    },
++    {
++     "k": "駐車場",
++     "v": "店舗前に駐車場あり。",
++     "src": "https://cat-oasis.jp/shop",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -74342,6 +74503,13 @@
+      "src": "https://www.ykt-ah.jp/hotel/",
+      "by": "site",
+      "checked": "2026-12-12"
++    },
++    {
++     "k": "駐車場",
++     "v": "医院に駐車場あり",
++     "src": "https://www.ykt-ah.jp/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -78548,6 +78716,13 @@
+      "by": "site",
+      "checked": "2026-12-02",
+      "yen": 3500
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・猫・小型哺乳類・鳥類・爬虫類。大型の鳥・猛禽類は不可。爬虫類は飼育設備持参。初回は獣医師の診察が必要。犬・猫は事前のノミ・ダニ予防と混合ワクチン接種が必要。",
++     "src": "https://utsunomiya-ah.com/pet_hotel/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -83397,6 +83572,13 @@
+      "src": "https://www.nonby-house.com/",
+      "by": "site",
+      "checked": "2026-11-22"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・猫（見沼店）。",
++     "src": "https://www.nonby-house.com/hotel/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22"
+@@ -86273,6 +86455,13 @@
+      "src": "https://www.cafeneko8.com/%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E3%81%94%E8%B3%AA%E5%95%8F",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "猫専用。健康な猫が対象。老猫や投薬治療中の猫は要相談。",
++     "src": "https://en.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-22",
+@@ -91825,6 +92014,13 @@
+      "src": "https://www.withdog11.com/store",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "駐車場",
++     "v": "専用駐車場なし。近隣のコインパーキングを利用。",
++     "src": "https://www.withdog11.com/store",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -93668,6 +93864,13 @@
+      "src": "http://www.paw-dog.com/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小型犬・中型犬・大型犬。1年以内に接種した伝染病ワクチンの証明書が必要",
++     "src": "http://www.paw-dog.com/service/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -97657,6 +97860,13 @@
+      "src": "https://pet-sawada.amebaownd.com/pages/2311941/page_201603171106",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小型犬専門。",
++     "src": "https://pet-sawada.amebaownd.com/pages/2311940/profile",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -98571,6 +98781,13 @@
+      "src": "https://www.sheries-golden.jp/service2",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小型犬・中型犬・大型犬を預かり（超大型犬は要相談）",
++     "src": "https://www.sheries-golden.jp/service2",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -99415,6 +99632,13 @@
+      "src": "https://www.topart-dogs.com/content1.html",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小型犬専用。",
++     "src": "https://www.topart-dogs.com/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -99905,6 +100129,13 @@
+      "src": "https://www.nekohotel.jp/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "猫専用。",
++     "src": "https://www.nekohotel.jp/",
++     "by": "site",
++     "checked": "2026-12-13"
+     }
+    ]
+   },
+@@ -106368,6 +106599,13 @@
+      "src": "https://dogschool-neo.com/price.html",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "定休日",
++     "v": "ペットホテルは年中無休。",
++     "src": "https://dogschool-neo.com/price.html",
++     "by": "site",
++     "checked": "2026-12-12"
+     }
+    ],
+    "checked": "2026-11-23"
