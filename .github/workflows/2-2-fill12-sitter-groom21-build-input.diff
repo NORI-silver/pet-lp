@@ -1,0 +1,274 @@
+--- a/tools/grooming.json
++++ b/tools/grooming.json
+@@ -95032,7 +95032,22 @@
+    "area": "前橋市",
+    "services": "トリミングサロン。送迎・出張トリミングあり",
+    "city": "前橋市",
+-   "facts": []
++   "facts": [
++    {
++     "k": "定休日",
++     "v": "不定休",
++     "src": "https://ricoco-trimming.com/",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "電話での予約・問い合わせ 9:00〜17:00（施術中は出られない場合あり）",
++     "src": "https://ricoco-trimming.com/3",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ]
+   },
+   {
+    "id": "G098",
+@@ -95137,7 +95152,22 @@
+    "url": "https://dogsalonfav.com/",
+    "services": "トリミングサロン",
+    "shop": true,
+-   "facts": [],
++   "facts": [
++    {
++     "k": "定休日",
++     "v": "毎週火曜休み（ほか不定休あり）",
++     "src": "https://dogsalonfav.com/",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "シャンプーは16:00、カットは15:00まで",
++     "src": "https://dogsalonfav.com/",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
+@@ -96233,7 +96263,15 @@
+    "url": "https://dogsalon-blutopy.studio.site/",
+    "services": "トリミングサロン",
+    "shop": true,
+-   "facts": []
++   "facts": [
++    {
++     "k": "定休日",
++     "v": "日曜・祝日休み",
++     "src": "https://dogsalon-blutopy.studio.site/#access",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ]
+   },
+   {
+    "id": "G-HT163",
+@@ -96257,7 +96295,15 @@
+    "url": "https://loulou1.jp/",
+    "services": "トリミングサロン",
+    "shop": true,
+-   "facts": []
++   "facts": [
++    {
++     "k": "営業・受付時間",
++     "v": "シャンプーは18:00、カットは16:30まで（犬種・カット内容により要相談）",
++     "src": "https://loulou1.jp/#faq",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ]
+   },
+   {
+    "id": "Gt23cef45",
+--- a/tools/sitters.json
++++ b/tools/sitters.json
+@@ -7671,6 +7671,13 @@
+      "src": "https://www.petsitter-komasan.com/%E3%81%94%E5%88%A9%E7%94%A8%E6%96%99%E9%87%91/",
+      "by": "site",
+      "checked": "2026-12-03"
++    },
++    {
++     "k": "動物取扱業",
++     "v": "動物取扱業（保管）：第76-0382号。ペットシッター士総合保障制度加入。",
++     "src": "https://www.petsitter-komasan.com/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -39853,6 +39860,13 @@
+      "src": "https://soarup.crayonsite.com/",
+      "by": "site",
+      "checked": "2026-12-03"
++    },
++    {
++     "k": "動物取扱業",
++     "v": "動物取扱業（保管）：埼玉県 第61-0329号",
++     "src": "https://soarup.crayonsite.com/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -49614,6 +49628,13 @@
+      "src": "https://animal-rock.com/rate.html",
+      "by": "site",
+      "checked": "2026-12-03"
++    },
++    {
++     "k": "動物取扱業",
++     "v": "第一種動物取扱業（保管）：仙台市 第25102010号",
++     "src": "https://animal-rock.com/sitter.html",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "web": {
+@@ -50507,6 +50528,13 @@
+      "src": "https://bomnal-petsitter.com/menu/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "動物取扱業",
++     "v": "第一種動物取扱業：川越市 保管0373・訓練0374。",
++     "src": "https://www.city.kawagoe.saitama.jp/_res/projects/default_project/_page_/001/007/187/r81019tourokubo.pdf",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -50573,6 +50601,13 @@
+      "src": "https://www.petsitterhappiness.com/flow",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "動物取扱業",
++     "v": "第一種動物取扱業（保管）：14-習健福460-10（千葉県公開登録簿・2026年6月末時点）",
++     "src": "https://www.pref.chiba.lg.jp/eishi/pet/doubutsu/documents/260630-01narashino.pdf",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -50995,6 +51030,13 @@
+      "src": "https://www.healing-pet.com/%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AE%E5%89%8D%E3%81%AB/",
+      "by": "site",
+      "checked": "2026-12-03"
++    },
++    {
++     "k": "動物取扱業",
++     "v": "第一種動物取扱業（保管）：埼玉県 第71-0306号",
++     "src": "https://www.healing-pet.com/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -51237,6 +51279,13 @@
+      "src": "https://conocono-ono.amebaownd.com/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "動物取扱業",
++     "v": "動物取扱業（保管）：福井県 O17K005（県公開登録簿）。",
++     "src": "https://www.pref.fukui.lg.jp/doc/okuetu-hwc/gyoumu-kankoueiseika_d/fil/001.pdf",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "web": {
+@@ -51458,6 +51507,13 @@
+      "src": "https://onenyan-buddy.jimdofree.com/%E3%81%9D%E3%81%AE%E4%BB%96%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "店舗営業時間 8:30〜17:30（年末年始は短縮）",
++     "src": "https://wannyanland-buddy.jp/about",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "web": {
+@@ -51658,6 +51714,20 @@
+      "src": "https://pets-amenochihare.jimdofree.com/%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AE%E6%B5%81%E3%82%8C-1/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "動物取扱業",
++     "v": "動物取扱業（保管）：埼玉県 第71-0232号",
++     "src": "https://www.pref.saitama.lg.jp/documents/58027/list_20261016.xlsx",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "対応エリア",
++     "v": "久喜市近郊（公式案内の主な活動エリア）。",
++     "src": "https://pets-amenochihare.jimdofree.com/料金案内-地域/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -51683,6 +51753,20 @@
+      "src": "https://pet-rplus.com/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "動物取扱業",
++     "v": "動物取扱業：保管15-松健福184-6、訓練15-松健福793-1。",
++     "src": "https://pet-rplus.com/",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "対応する動物",
++     "v": "猫専門の訪問シッター。",
++     "src": "https://pet-rplus.com/petsitter/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -52162,7 +52246,15 @@
+    "area": "浜松市",
+    "url": "https://www.mokocute.com/",
+    "chain": "indie",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "動物取扱業",
++     "v": "動物取扱業（保管）：浜松市 223323017。",
++     "src": "https://www.hama-aikyou.jp/media/20261211-154039-703.pdf",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ],
+    "web": {
+     "src": "https://www.mokocute.com/",
+     "checked": "2026-11-25",
+@@ -52179,7 +52271,15 @@
+    "url": "https://dian-anidin.studio.site/",
+    "chain": "indie",
+    "animals": "猫",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "動物取扱業",
++     "v": "第一種動物取扱業（保管）：川口市 503-23。",
++     "src": "https://www.city.kawaguchi.lg.jp/material/files/group/89/20261014.pdf",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ],
+    "checked": "2026-11-23"
+   },
+   {
