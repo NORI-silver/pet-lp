@@ -1,0 +1,357 @@
+--- a/tools/cardpolicy.py
++++ b/tools/cardpolicy.py
+@@ -488,7 +488,9 @@
+     loc = "" if any(v == locv or (cat in ("trainer", "trim") and v and locv in v) for _, _, v, _ in fl) else f'<p class="pc-loc pin"><span>{E(locv)}</span></p>'  # 同じ文を2回出さない
+     cl = h.get("closed")  # いま受け入れを休止（公式サイトの表示）。JSなしでも見える札と、さがす箱(find.js)が読む目印
+     if cl: ot = ot[:-1] + ' data-closed="1">'
+-    top = f'<div class="pc-top"><a class="pc-n" href="{E(url)}" target="_blank" rel="noopener"><b>{E(name)}</b></a>' + (f'<span class="pc-cl">{E(cl)}中</span>' if cl else "") + f'{loc}</div>'
++    linked = cat != "trim" or bool(url)
++    heading = f'<a class="pc-n" href="{E(url)}" target="_blank" rel="noopener"><b>{E(name)}</b></a>' if linked else f'<span class="pc-n"><b>{E(name)}</b></span>'
++    top = '<div class="pc-top">' + heading + (f'<span class="pc-cl">{E(cl)}中</span>' if cl else "") + f'{loc}</div>'
+     li = []
+     for icn, lab, val, f in fl:
+         if not val:  # 公式サイトに書いていない項目：行は消さず、灰色の「未確認」の札を出す（固定の行・施設どうしを見比べやすくする。Nori 2026-12-10 の方針案）。「不可」「×」「非対応」と読める出し方はしない。「事業者に問い合わせ」の文は出さない
+@@ -569,7 +571,7 @@
+         det = f'<p class="pc-m"><a href="{E(more)}">県のページで詳しく見る（料金・条件の全文）→</a></p>' + (f'<details class="pc-d"><summary>経路</summary>{_rt}</details>' if _rt else "")
+     else:
+         det = f'<details class="pc-d"><summary>詳しく見る</summary><div class="pc-dl">{dl}</div></details>' if dl else ""  # 追加の項目がなくても、出典と確認日（元のデータにあるものだけ）は必ず見られるようにする
+-    btn = [f'<a href="{E(url)}" target="_blank" rel="noopener">公式サイト ↗</a>']
++    btn = [f'<a href="{E(url)}" target="_blank" rel="noopener">公式サイト ↗</a>'] if linked else []
+     from urllib.parse import quote
+     # ペットタクシーの料金：行き先が公開されているときは行き先を入れて開く。公開されていない（個別案内など）ときは、行き先なしの通常の料金ページ
+     # Nori 2026-11-29「意味ないよね？」：行き先の入っていない料金ページへのリンクは出さない。
+--- a/tools/grooming.json
++++ b/tools/grooming.json
+@@ -93962,34 +93962,13 @@
+    "shop": true
+   },
+   {
+-   "id": "GC028",
+-   "name": "mofu mofu",
+-   "prefs": [
+-    "千葉県"
+-   ],
+-   "city": "浦安市",
+-   "url": "https://www.mofumofu.love/contact/",
+-   "services": "トリミングサロン",
+-   "shop": true,
+-   "facts": [
+-    {
+-     "k": "お支払い",
+-     "v": "クレジットカード決済可能",
+-     "src": "https://www.mofumofu.love/price/",
+-     "by": "site",
+-     "checked": "2026-11-29"
+-    }
+-   ],
+-   "checked": "2026-11-23"
+-  },
+-  {
+    "id": "GC046",
+    "name": "DOGdesign reMore+",
+    "prefs": [
+     "千葉県"
+    ],
+    "city": "流山市",
+-   "url": "https://dogdonut.jp/shops/shop_a0d4034c82b67b449e92e6d5/",
++   "url": "https://www.instagram.com/dogdesign_remore_plus/",
+    "services": "トリミングサロン",
+    "shop": true,
+    "facts": [
+@@ -95653,7 +95632,7 @@
+     "千葉県"
+    ],
+    "city": "我孫子市",
+-   "url": "https://tobe-life.com/sudo-shun-face/",
++   "url": "",
+    "services": "トリミングサロン",
+    "shop": true,
+    "facts": [],
+@@ -95692,20 +95671,7 @@
+     "千葉県"
+    ],
+    "city": "白井市",
+-   "url": "https://www.luana-salon-style.com/c-shiroi.html",
+-   "services": "トリミングサロン",
+-   "shop": true,
+-   "facts": [],
+-   "checked": "2026-11-23"
+-  },
+-  {
+-   "id": "GC084",
+-   "name": "LiLico’s",
+-   "prefs": [
+-    "千葉県"
+-   ],
+-   "city": "印旛郡酒々井町",
+-   "url": "https://lilicos.jp/",
++   "url": "",
+    "services": "トリミングサロン",
+    "shop": true,
+    "facts": [],
+@@ -96791,5 +96757,41 @@
+    "facts": [],
+    "checked": "2026-11-29"
+   }
++ ],
++ "unpublished_grooming": [
++  {
++   "id": "GC028",
++   "name": "mofu mofu",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "浦安市",
++   "url": "https://www.mofumofu.love/contact/",
++   "services": "トリミングサロン",
++   "shop": true,
++   "facts": [
++    {
++     "k": "お支払い",
++     "v": "クレジットカード決済可能",
++     "src": "https://www.mofumofu.love/price/",
++     "by": "site",
++     "checked": "2026-11-29"
++    }
++   ],
++   "checked": "2026-11-23"
++  },
++  {
++   "id": "GC084",
++   "name": "LiLico’s",
++   "prefs": [
++    "千葉県"
++   ],
++   "city": "印旛郡酒々井町",
++   "url": "https://lilicos.jp/",
++   "services": "トリミングサロン",
++   "shop": true,
++   "facts": [],
++   "checked": "2026-11-23"
++  }
+  ]
+ }
+\ No newline at end of file
+--- a/tools/hotels.json
++++ b/tools/hotels.json
+@@ -65095,47 +65095,6 @@
+    "large": true
+   },
+   {
+-   "id": "PHce74b04",
+-   "name": "DogSalon kova",
+-   "prefs": [
+-    "愛知県"
+-   ],
+-   "city": "豊田市",
+-   "url": "https://dogsalon-kova.crayonsite.com/",
+-   "services": "ペットホテル",
+-   "facts": [
+-    {
+-     "k": "営業・受付時間",
+-     "v": "受付時間9:00-18:00",
+-     "src": "https://dogsalon-kova.crayonsite.com/",
+-     "by": "site",
+-     "checked": "2026-11-23"
+-    },
+-    {
+-     "k": "駐車場",
+-     "v": "完全予約制・駐車場3台あり",
+-     "src": "https://dogsalon-kova.crayonsite.com/",
+-     "by": "site",
+-     "checked": "2026-11-23"
+-    },
+-    {
+-     "k": "用意するもの",
+-     "v": "※パピーはワクチン接種済であること。(3回)",
+-     "src": "https://dogsalon-kova.crayonsite.com/",
+-     "by": "site",
+-     "checked": "2026-11-23"
+-    },
+-    {
+-     "k": "定休日",
+-     "v": "連休あり、不定休",
+-     "src": "https://dogsalon-kova.crayonsite.com/",
+-     "by": "site",
+-     "checked": "2026-11-29"
+-    }
+-   ],
+-   "checked": "2026-11-23"
+-  },
+-  {
+    "id": "PHtfb6431c",
+    "name": "DogAmigo 平井店",
+    "prefs": [
+@@ -74392,10 +74351,19 @@
+      "src": "https://kizuna-labo.com/menu/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れの注意",
++     "v": "2022年11月28日の公式告知でペットホテルの終了を発表（2022年12月31日までの預かりは従来通り）",
++     "src": "https://kizuna-labo.com/news/20221128-831/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+-   "checked": "2026-11-23",
+-   "large": true
++   "checked": "2026-12-14",
++   "large": true,
++   "ended": true,
++   "ok": false
+   },
+   {
+    "id": "PHnk018",
+@@ -118325,5 +118293,48 @@
+    "facts": [],
+    "checked": "2026-11-29"
+   }
++ ],
++ "unpublished_hotels": [
++  {
++   "id": "PHce74b04",
++   "name": "DogSalon kova",
++   "prefs": [
++    "愛知県"
++   ],
++   "city": "豊田市",
++   "url": "https://dogsalon-kova.crayonsite.com/",
++   "services": "ペットホテル",
++   "facts": [
++    {
++     "k": "営業・受付時間",
++     "v": "受付時間9:00-18:00",
++     "src": "https://dogsalon-kova.crayonsite.com/",
++     "by": "site",
++     "checked": "2026-11-23"
++    },
++    {
++     "k": "駐車場",
++     "v": "完全予約制・駐車場3台あり",
++     "src": "https://dogsalon-kova.crayonsite.com/",
++     "by": "site",
++     "checked": "2026-11-23"
++    },
++    {
++     "k": "用意するもの",
++     "v": "※パピーはワクチン接種済であること。(3回)",
++     "src": "https://dogsalon-kova.crayonsite.com/",
++     "by": "site",
++     "checked": "2026-11-23"
++    },
++    {
++     "k": "定休日",
++     "v": "連休あり、不定休",
++     "src": "https://dogsalon-kova.crayonsite.com/",
++     "by": "site",
++     "checked": "2026-11-29"
++    }
++   ],
++   "checked": "2026-11-23"
++  }
+  ]
+ }
+\ No newline at end of file
+--- a/tools/sitters.json
++++ b/tools/sitters.json
+@@ -7356,7 +7356,7 @@
+     },
+     {
+      "k": "動物取扱業",
+-     "v": "動物取扱業（保管）：第76-0382号。ペットシッター士総合保障制度加入。",
++     "v": "（保管） 第76-0382号。ペットシッター士総合保障制度加入。",
+      "src": "https://www.petsitter-komasan.com/",
+      "by": "site",
+      "checked": "2026-12-14"
+@@ -39815,7 +39815,7 @@
+     },
+     {
+      "k": "動物取扱業",
+-     "v": "動物取扱業（保管）：埼玉県 第61-0329号",
++     "v": "（保管） 埼玉県 第61-0329号",
+      "src": "https://soarup.crayonsite.com/",
+      "by": "site",
+      "checked": "2026-12-14"
+@@ -47117,7 +47117,7 @@
+     },
+     {
+      "k": "動物取扱業",
+-     "v": "第一種動物取扱業（保管）：仙台市 第25102010号",
++     "v": "（第一種・保管） 仙台市 第25102010号",
+      "src": "https://animal-rock.com/sitter.html",
+      "by": "site",
+      "checked": "2026-12-14"
+@@ -49765,7 +49765,7 @@
+     },
+     {
+      "k": "動物取扱業",
+-     "v": "第一種動物取扱業：川越市 保管0373・訓練0374。",
++     "v": "（第一種） 川越市 保管0373・訓練0374。",
+      "src": "https://www.city.kawagoe.saitama.jp/_res/projects/default_project/_page_/001/007/187/r81019tourokubo.pdf",
+      "by": "site",
+      "checked": "2026-12-14"
+@@ -49804,7 +49804,7 @@
+     },
+     {
+      "k": "動物取扱業",
+-     "v": "第一種動物取扱業（保管）：14-習健福460-10（千葉県公開登録簿・2026年6月末時点）",
++     "v": "（第一種・保管） 14-習健福460-10（千葉県公開登録簿・2026年6月末時点）",
+      "src": "https://www.pref.chiba.lg.jp/eishi/pet/doubutsu/documents/260630-01narashino.pdf",
+      "by": "site",
+      "checked": "2026-12-14"
+@@ -49843,7 +49843,7 @@
+     },
+     {
+      "k": "動物取扱業",
+-     "v": "第一種動物取扱業（保管）：埼玉県 第71-0306号",
++     "v": "（第一種・保管） 埼玉県 第71-0306号",
+      "src": "https://www.healing-pet.com/",
+      "by": "site",
+      "checked": "2026-12-14"
+@@ -49876,7 +49876,7 @@
+     },
+     {
+      "k": "動物取扱業",
+-     "v": "動物取扱業（保管）：埼玉県 第71-0232号",
++     "v": "（保管） 埼玉県 第71-0232号",
+      "src": "https://www.pref.saitama.lg.jp/documents/58027/list_20261016.xlsx",
+      "by": "site",
+      "checked": "2026-12-14"
+@@ -49915,7 +49915,7 @@
+     },
+     {
+      "k": "動物取扱業",
+-     "v": "動物取扱業：保管15-松健福184-6、訓練15-松健福793-1。",
++     "v": "保管15-松健福184-6、訓練15-松健福793-1。",
+      "src": "https://pet-rplus.com/",
+      "by": "site",
+      "checked": "2026-12-14"
+@@ -51239,7 +51239,7 @@
+     },
+     {
+      "k": "動物取扱業",
+-     "v": "動物取扱業（保管）：福井県 O17K005（県公開登録簿）。",
++     "v": "（保管） 福井県 O17K005（県公開登録簿）。",
+      "src": "https://www.pref.fukui.lg.jp/doc/okuetu-hwc/gyoumu-kankoueiseika_d/fil/001.pdf",
+      "by": "site",
+      "checked": "2026-12-14"
+@@ -52019,7 +52019,7 @@
+    "facts": [
+     {
+      "k": "動物取扱業",
+-     "v": "動物取扱業（保管）：浜松市 223323017。",
++     "v": "（保管） 浜松市 223323017。",
+      "src": "https://www.hama-aikyou.jp/media/20261211-154039-703.pdf",
+      "by": "site",
+      "checked": "2026-12-14"
+@@ -52044,7 +52044,7 @@
+    "facts": [
+     {
+      "k": "動物取扱業",
+-     "v": "第一種動物取扱業（保管）：川口市 503-23。",
++     "v": "（第一種・保管） 川口市 503-23。",
+      "src": "https://www.city.kawaguchi.lg.jp/material/files/group/89/20261014.pdf",
+      "by": "site",
+      "checked": "2026-12-14"
