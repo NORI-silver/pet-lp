@@ -301,6 +301,8 @@ def facts_from(cat, pages):
                         continue
                 hit = [re.sub(r"^(?:お支払い方法|お支払方法|支払方法|お支払い|定休日|駐車場)\s*[:：]\s*", "", h) if k in ("お支払い", "定休日", "駐車場") else h for h in hit]
                 hit = [clip(h) for h in hit]
+                if k == "駐車場":  # 見出し「駐車場：」のあとにほかの文（口コミ「有意義な時間でした!」など）がつながったものは使わない（2026-12-14 東京DOGS 越谷）
+                    hit = [h for h in hit if also.search(h) and not re.search(r"でした|ました|有意義|楽し", h)]
                 if k == "営業・受付時間":  # 時間外・延長の料金の文は営業時間にしない。同じ時間の書き方ちがいは1つに（2026-12-04）
                     hit = [re.sub(r"^(?:OPEN(?:\s*TIME)?|【?(?:営業時間|受付時間|営業|受付)】?)\s*[/:：／]?\s*(?=[\d０-９月火水木金土日平午毎])", "", h) for h in hit if not re.search(r"円|料金|時間外の|時間外に", h)]  # カードの見出し「受付時間」と重ねない
                     _seen, _u = set(), []

@@ -130,7 +130,7 @@ def fact_table_html(e, cat, pf, rs):
     if len(pr) >= 2:
         tax = {"込": "税込", "抜": "税抜"}
         out += _V.bars({"title": cat.get("price_title", "いちばん短いコースの1回の料金（公式サイトの表示どおり）"),
-                        "rows": [(it["name"], f["yen"], f'{f["yen"]:,}円' + (f'／{f["min"]}分' if f.get("min") else "") + (f'（{tax[f["tax"]]}）' if f.get("tax") in tax else ""))
+                        "rows": [(it["name"], f["yen"], f'{f["yen"]:,}円' + (f'／{f["min"]}分' if f.get("min") else "") + (f'（{tax[f["tax"]]}）' if f.get("tax") in tax else "") + (f'・{f["what"]}' if f.get("what") else ""))
                                  for it, f in pr],
                         "note": "店ごとにコースの時間・税の表示がちがうので、そのまま並べています。交通費・初回の費用は別です。"})
     dates = sorted({f.get("checked", "") for it in hs for f in it["facts"]})
