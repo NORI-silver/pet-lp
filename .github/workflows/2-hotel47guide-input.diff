@@ -1,0 +1,715 @@
+--- a/tools/hotels.json
++++ b/tools/hotels.json
+@@ -6306,10 +6306,28 @@
+      "src": "https://ilima-pet.com/hotel/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・猫（大型犬・中型犬はVIPルームのみ。1年以内の狂犬病・混合ワクチン証明書が必要。重篤な持病は不可）",
++     "src": "https://ilima-pet.com/hotel",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "定休日",
++     "v": "年中無休",
++     "src": "https://ilima-pet.com/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+-   "large": true
++   "large": true,
++   "fit_status": {
++    "big": 0
++   },
++   "cat": true
+   },
+   {
+    "id": "PHkc8f8b5",
+@@ -9627,10 +9645,27 @@
+      "by": "site",
+      "checked": "2026-11-29",
+      "yen": 8300
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型〜大型。1年以内の混合ワクチン・狂犬病ワクチン証明書が必要。幼稚園会員・カミヤマドッグトレーニング生徒以外のホテル利用は不可）",
++     "src": "https://www.pawdog-k.com/cont4/main.html",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "駐車場",
++     "v": "店前駐車場2台（満車時は近くのパーキング）",
++     "src": "https://www.pawdog-k.com/map.html",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+-   "large": true
++   "large": true,
++   "fit_status": {
++    "big": 1
++   }
+   },
+   {
+    "id": "PHtae3318e",
+@@ -19765,10 +19800,20 @@
+      "src": "http://star2.gmobb.jp/poodlezoo/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型・中型・大型。混合ワクチン接種証明書が必要。噛み癖・病気・怪我は事前連絡）",
++     "src": "http://star2.gmobb.jp/poodlezoo/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+-   "large": true
++   "large": true,
++   "fit_status": {
++    "shy": 0
++   }
+   },
+   {
+    "id": "PHt68149cc",
+@@ -25300,6 +25345,13 @@
+      "src": "https://www.inunobiyoushitsu-smile.com/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "駐車場",
++     "v": "駐車場10台",
++     "src": "https://www.inunobiyoushitsu-smile.com/salon",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -28261,10 +28313,28 @@
+      "src": "http://dogart.jp/store/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型・中型・大型。ハウス(ケージ)ができない犬は不可。初めての高齢犬(10歳以上)は不可）",
++     "src": "http://dogart.jp/hotel",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "定休日",
++     "v": "年中無休（予約優先）",
++     "src": "http://dogart.jp/hotel",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+-   "pickup": true
++   "pickup": true,
++   "fit_status": {
++    "sen": 0,
++    "big": 1
++   }
+   },
+   {
+    "id": "PHC078",
+@@ -31505,6 +31575,13 @@
+      "src": "https://groomingshop-mocomoco.jimdofree.com/menu-%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（ホテル利用前に日帰り一時預かりまたはカウンセリングが必須）",
++     "src": "https://groomingshop-mocomoco.jimdofree.com/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -31782,10 +31859,20 @@
+      "src": "https://thedoghotel.net/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小型・中型犬の宿泊案内あり。大型犬はホテル料金表で確認できず",
++     "src": "https://thedoghotel.net/hotel/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+-   "pickup": true
++   "pickup": true,
++   "fit_status": {
++    "big": 0
++   }
+   },
+   {
+    "id": "PH036",
+@@ -34738,6 +34825,20 @@
+      "src": "https://catsalon-manana.com/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "猫のみ（部屋により2匹または3匹まで）",
++     "src": "https://catsalon-manana.com/hotel",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "チェックイン10:00から、チェックアウト18:00まで（時間外は要相談・有料の場合あり）",
++     "src": "https://catsalon-manana.com/hotel",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -36361,10 +36462,27 @@
+      "src": "http://kunel-house.jp/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型7kg未満・中型7〜18kg未満・大型18kg以上。ケージフリー可・24時間トレーナー常駐）",
++     "src": "http://kunel-house.jp/hotel/",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "定休日",
++     "v": "不定休",
++     "src": "http://kunel-house.jp/hotel/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+-   "large": true
++   "large": true,
++   "fit_status": {
++    "big": 1
++   }
+   },
+   {
+    "id": "PHt110fab1",
+@@ -45531,10 +45649,20 @@
+      "src": "https://petshopmori.com/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "小型・中型犬の案内あり（高齢犬は要相談、一部の犬種は不可）",
++     "src": "https://petshopmori.com/pethotel/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-29",
+-   "cat": true
++   "cat": true,
++   "fit_status": {
++    "sen": 0
++   }
+   },
+   {
+    "id": "PHC038",
+@@ -46334,6 +46462,13 @@
+      "src": "http://www.liberty-island.jpn.com/faq.html",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（ケージトレーニング済み、1年以内の狂犬病・混合ワクチン接種証明書が必要。ハイシーズンの初回利用は不可）",
++     "src": "http://www.liberty-island.jpn.com/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -52196,6 +52331,13 @@
+      "src": "http://chou2-kounan.jp/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型・中型。混合ワクチン・狂犬病のワクチン接種証明書と本人確認書類が必要。朝晩2回のお散歩付き）",
++     "src": "http://chou2-kounan.jp/service/hotel/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -52841,6 +52983,13 @@
+      "by": "site",
+      "checked": "2026-12-05",
+      "yen": 10000
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（宿泊は姉妹店mo-no垂水店。三ノ宮校でも預け入れ・引き取り可）",
++     "src": "https://gigi-dog.com/price/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -52929,6 +53078,13 @@
+      "checked": "2026-12-05",
+      "yen": 5200,
+      "tax": "込"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（1年以内の混合ワクチン・狂犬病予防接種の証明書が必要）",
++     "src": "https://dogsalon-luna.com/pet-hotel/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -56029,6 +56185,13 @@
+      "by": "site",
+      "checked": "2026-12-05",
+      "yen": 5400
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "同店のトリミング利用犬（部分手入れを含む）。狂犬病・混合ワクチンの証明書が必要。原則10歳以下（超える犬は継続利用・疾患なし・獣医師の宿泊可判断が必要）",
++     "src": "https://wanbu-ke.com/?mode=f7",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -58227,9 +58390,19 @@
+      "src": "https://dogsalon-hana.com/",
+      "by": "site",
+      "checked": "2026-11-30"
+-    }
+-   ],
+-   "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型・中型・大型。初回は身分証明書・狂犬病予防注射済票・ワクチン接種証明書が必要）",
++     "src": "https://dogsalon-hana.com/pet-hotel/",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ],
++   "checked": "2026-11-23",
++   "fit_status": {
++    "big": 1
++   }
+   },
+   {
+    "id": "PHt0b7ac41",
+@@ -62287,6 +62460,13 @@
+      "checked": "2026-12-05",
+      "yen": 4500,
+      "tax": "抜"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（室内飼いに限る。他の犬や人に慣れている子。1日の頭数制限あり。1年以内の狂犬病・混合ワクチン証明書が必要）",
++     "src": "https://wanpoint.net/hotel/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -67616,6 +67796,13 @@
+      "by": "site",
+      "checked": "2026-11-29",
+      "yen": 4400
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（トリミングを何度か利用し性格の分かる犬に限る。多頭預かりなし。超小型犬・小型犬・中型犬）",
++     "src": "https://www.canefelice.jp/pethotel.html",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -69211,10 +69398,27 @@
+      "src": "http://winning-myu.com/dogsalon/pethotel.php",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型・中型・大型・超大型。ワクチン接種の犬に限る。ノミ・ダニの付いている犬は不可）",
++     "src": "http://winning-myu.com/dogsalon/pethotel.php",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "店舗窓口 10:00〜18:00（月曜定休）",
++     "src": "http://winning-myu.com/dogsalon/pethotel.php",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+-   "pickup": true
++   "pickup": true,
++   "fit_status": {
++    "big": 1
++   }
+   },
+   {
+    "id": "PHka14a9e",
+@@ -71492,6 +71696,13 @@
+      "checked": "2026-12-05",
+      "yen": 5500,
+      "tax": "込"
++    },
++    {
++     "k": "駐車場",
++     "v": "モール駐車場あり",
++     "src": "https://kyoto.aeonmall.jp/access/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -72392,6 +72603,20 @@
+      "src": "https://kenken.suzaka1416.jp/?id=shop",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型・中型・大型の宿泊案内あり）",
++     "src": "https://kenken.suzaka1416.jp/storage_hotel/",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "定休日",
++     "v": "宿泊は年中無休（シャンプーは水曜定休）",
++     "src": "https://kenken.suzaka1416.jp/?id=shop_suzaka",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -76839,6 +77064,20 @@
+      "by": "site",
+      "checked": "2026-11-29",
+      "yen": 3250
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（全犬室内個室）",
++     "src": "https://yamanashi-dogschool.com/hotel/",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "定休日",
++     "v": "年中無休",
++     "src": "https://yamanashi-dogschool.com/hotel/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -78115,6 +78354,20 @@
+      "src": "https://www.hirakata-inunosensei.com/",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬専用",
++     "src": "https://www.hirakata-inunosensei.com/",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "定休日",
++     "v": "年中無休",
++     "src": "https://www.hirakata-inunosensei.com/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -80111,6 +80364,13 @@
+      "checked": "2026-12-05",
+      "yen": 7480,
+      "tax": "込"
++    },
++    {
++     "k": "駐車場",
++     "v": "モール駐車場あり（ペット同伴時は指定入口、キャリーまたは抱っこ）",
++     "src": "https://sakaikitahanada.aeonmall.jp/shop/84a17019-ab7d-4dc1-9081-d040f23a1fe2",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -80425,6 +80685,13 @@
+      "checked": "2026-12-05",
+      "yen": 4840,
+      "tax": "込"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "同店でトリミングを3回以上利用した犬のみ",
++     "src": "https://trimming-1style.com/hotel/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -82913,6 +83180,20 @@
+      "src": "https://www.flag-tail.com/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（初回利用の場合、ホテル利用の10日以内にトリミングまたは日中預かりを事前利用）",
++     "src": "https://www.flag-tail.com/services-9",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "駐車場",
++     "v": "駐車場あり",
++     "src": "https://www.flag-tail.com/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -83485,10 +83766,21 @@
+      "src": "http://www.buru-buru.info/pet-hotel.html",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型10kg未満・中型25kg未満・大型25kg以上）・猫（専用個室あり。ワクチン接種証明書が必要）",
++     "src": "http://www.buru-buru.info/pet-hotel.html",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+-   "large": true
++   "large": true,
++   "fit_status": {
++    "big": 1
++   },
++   "cat": true
+   },
+   {
+    "id": "PHt2f310c9",
+@@ -94136,9 +94428,22 @@
+      "src": "https://www.dogsalon-famille.com/menu/index.html",
+      "by": "site",
+      "checked": "2026-11-30"
+-    }
+-   ],
+-   "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型・中型はコースによる。大型は要相談）。ワクチン証明書が必要。持病、老犬、噛み癖・凶暴性などの受け入れ制限あり。",
++     "src": "https://www.dogsalon-famille.com/pethotel/index.html",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ],
++   "checked": "2026-11-23",
++   "fit_status": {
++    "med": 2,
++    "sen": 2,
++    "shy": 2,
++    "big": 0
++   }
+   },
+   {
+    "id": "PH-ST1708",
+@@ -97582,6 +97887,13 @@
+      "src": "https://tokushige.smile-dogcat.com/pet_hotel.html",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "定休日",
++     "v": "年中無休（1月1・2日はホテル受け渡しのみ、10:00〜12:00／16:00〜18:00）",
++     "src": "https://tokushige.smile-dogcat.com/company.html",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -97617,10 +97929,21 @@
+      "src": "http://trimmingsalon-momo.com/hotel/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬・猫・小動物（原則トリミング継続利用(直近4ヶ月以内)の顧客のみ。県外から旅行中の犬は条件付き特例あり。小動物はフード・ケージ持参）",
++     "src": "http://trimmingsalon-momo.com/hotel/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+-   "large": true
++   "large": true,
++   "cat": true,
++   "fit_status": {
++    "a:small": 1
++   }
+   },
+   {
+    "id": "PH128",
+@@ -98465,6 +98788,13 @@
+      "src": "https://hinata-pet.com/info.php",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "ワクチン接種済み・ハウストレーニング済み（噛み癖・吠え癖があると不可）。動物種の明示なし",
++     "src": "https://hinata-pet.com/hotel.php",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+@@ -102766,9 +103096,19 @@
+      "src": "https://www.gold-pp.com/",
+      "by": "site",
+      "checked": "2026-11-23"
+-    }
+-   ],
+-   "checked": "2026-11-23"
++    },
++    {
++     "k": "定休日",
++     "v": "年中無休（営業日365日、受付9:30-18:00）",
++     "src": "https://www.gold-pp.com/",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ],
++   "checked": "2026-11-23",
++   "fit_status": {
++    "日曜も": 1
++   }
+   },
+   {
+    "id": "PHc0df9aa",
+@@ -104765,6 +105105,13 @@
+      "src": "http://www.wanwaneda.com/shop.html",
+      "by": "site",
+      "checked": "2026-11-29"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "1年以内のワクチン接種・狂犬病予防接種、1ヶ月以内のノミ・ダニ駆除（獣医師処方）を確認。受け入れ動物種は明示なし",
++     "src": "http://www.wanwaneda.com/hotel.html",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -107223,10 +107570,21 @@
+      "src": "https://www.dognana.com/02hote/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬（小型5kg・中型15kg・大型35kgまで）・猫。初回ホテル利用は同店トリミング利用者のみ",
++     "src": "https://www.dognana.com/02hote/index.html",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23",
+-   "large": true
++   "large": true,
++   "fit_status": {
++    "big": 1
++   },
++   "cat": true
+   },
+   {
+    "id": "PHcbd035b",
+@@ -107398,6 +107756,13 @@
+      "src": "https://doghotel-noa.sakura.ne.jp/",
+      "by": "site",
+      "checked": "2026-11-23"
++    },
++    {
++     "k": "受け入れ条件",
++     "v": "犬。新規の高齢犬は獣医師の健康確認が必要。感染症、ノミ・ダニ対策未実施、妊娠中・発情中、噛みつき・吠え続けるなどの行動がある犬は不可",
++     "src": "https://doghotel-noa.sakura.ne.jp/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "checked": "2026-11-23"
+@@ -112047,9 +112412,26 @@
+      "src": "http://www.pudel.jp/04.html",
+      "by": "site",
+      "checked": "2026-12-09"
+-    }
+-   ],
+-   "checked": "2026-11-23"
++    },
++    {
++     "k": "定休日",
++     "v": "ホテルは無休（日祝は店舗休み）",
++     "src": "http://www.pudel.jp/05.html",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "営業・受付時間",
++     "v": "店舗窓口 9:00〜17:00",
++     "src": "http://www.pudel.jp/05.html",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ],
++   "checked": "2026-11-23",
++   "fit_status": {
++    "日曜も": 1
++   }
+   },
+   {
+    "id": "PHka2e70a",
