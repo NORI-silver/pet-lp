@@ -114,7 +114,7 @@ mainFields = el("div", "fac-main-fields"); secondBody = el("div");
 details = el("details", "fac-extra");
 optionalFields = el("div", "fac-extra-fields");
 details.append(el("summary", "", "ペットの詳細・補足を入力（任意）"), optionalFields);
-main.append(steps, firstTitle, el("p", "fac-recipient", "宛先：" + name), el("p", "fac-step-help", "ひとことだけ入れれば送れます。ほかは、わかるところだけで大丈夫です。"), mainFields);
+main.append(steps, firstTitle, el("p", "fac-recipient", "宛先：" + name), el("p", "fac-step-help", "（必須）の欄だけで送れます。ほかは、わかるところだけで大丈夫です。"), mainFields);
 var preview = el("details", "fac-extra");
 review = el("ul", "fac-review-list");
 preview.append(el("summary", "", "施設に送る内容を確認"), review);
@@ -257,13 +257,13 @@ copy(ta.value, function(ok){ bc.textContent = ok ? "コピーしました。公�
 });
 if (!ns) btns.appendChild(bc);
 if (partner || ext) {
-var sb = el("div", "fac-send"), nm = el("input"), em = el("input"), ag = el("input"), ms = el("p", "fac-msg"), sd = el("button", "fac-copy", "空き状況を問い合わせる");
+var sb = el("div", "fac-send"), nm = el("input"), em = el("input"), ms = el("p", "fac-msg"), sd = el("button", "fac-copy", "同意して問い合わせる（無料）");
 nm.placeholder = "お名前（必須）"; nm.maxLength = 60; em.type = "email"; em.placeholder = "メールアドレス（必須・お返事をお知らせします）"; em.maxLength = 120;
 if (split) {
 nm.id = "fac-contact-name"; nm.placeholder = ""; nm.autocomplete = "name";
 em.id = "fac-contact-email"; em.placeholder = ""; em.autocomplete = "email";
-} ag.type = "checkbox"; ag.id = "facAg"; sd.type = "button";
-var al = el("label", "", " 上の条件を " + name + " に送ることに同意します（お名前・メールは申込みが決まるまで伝えません）"); al.htmlFor = "facAg"; al.prepend(ag); al.style.fontWeight = "400";
+} sd.type = "button";
+var al = el("p", "fac-step-help", "下のボタンで、上の条件を " + name + " に送ります（お名前・メールは申込みが決まるまで伝えません）。");
 sb.appendChild(el("h3", "", "このサイトから問い合わせる（無料）"));
 if (split) {
 var nl = el("label", "", "お名前（必須）"), eml = el("label", "", "メールアドレス（必須）");
@@ -272,8 +272,7 @@ ms.setAttribute("role", "status");
 sb.append(nl, nm, eml, em, al);
 } else sb.append(nm, em, al, sd, ms);
 sd.addEventListener("click", function(){
-if (!nm.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { ms.textContent = "お名前とメールアドレスを入れてください。"; if (split) (!nm.value.trim() ? nm : em).focus(); return; }
-if (!ag.checked) { ms.textContent = "お送りしてよいかの印を付けてください。"; if (split) ag.focus(); return; }
+if (!nm.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { track("inquiry_invalid", {cat: cat, why: "contact"}); ms.textContent = "お名前とメールアドレスを入れてください。"; if (split) (!nm.value.trim() ? nm : em).focus(); return; }
 sd.disabled = true; ms.textContent = "送っています…";
 var mine = card.closest(".fr,.emg-pref,section") || document, alts = [];
 [mine, document].forEach(function(root){ Array.prototype.forEach.call(root.querySelectorAll("[data-cat=" + cat + "][data-fid]"), function(x){ var id = x.getAttribute("data-fid"); if (x !== card && alts.length < 6 && alts.indexOf(id) < 0 && canSend(x)) alts.push(id); }); });
@@ -314,8 +313,8 @@ if (fieldValue(cat, k)) return;
 var m = el("p", "fac-err", need[k]); m.setAttribute("role", "alert"); m.style.cssText = "color:#b3261e;font-size:.85rem;margin:4px 0"; blk.appendChild(m);
 if (!first) first = blk.querySelector("input,select");
 });
-if (first) { first.focus(); return; }
-showStep(2, true);
+if (first) { track("inquiry_invalid", {cat: cat, why: "step1"}); first.focus(); return; }
+track("inquiry_step2", {cat: cat}); showStep(2, true);
 });
 back.addEventListener("click", () => { if (!sd || !sd.disabled) showStep(1, true); });
 showStep(1, false);
