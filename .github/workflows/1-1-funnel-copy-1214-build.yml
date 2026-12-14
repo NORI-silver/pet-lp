@@ -1,0 +1,41 @@
+name: funnel-copy-1214-review-branch
+on:
+  push:
+    branches: [NORI-silver-funnel-copy-1214]
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Prepare exact two-file copy-only change
+        run: |
+          cp .github/workflows/2-funnel-copy-1214-input.diff /tmp/funnel-copy.diff
+          git fetch origin main
+          git checkout -B candidate origin/main
+          test "$(git rev-parse HEAD)" = 91639b44959d3a32fe301b5bc8a1264fbcc2723c
+          git apply --check /tmp/funnel-copy.diff
+          git apply /tmp/funnel-copy.diff
+          test "$(git diff --name-only | paste -sd ' ' -)" = 'facility-form.js tests/facility-form.browser.mjs'
+          test "$(wc -c < facility-form.js)" -eq 24474
+          git diff --check
+          node --check facility-form.js
+      - name: Validate 18 stubbed browser cases
+        run: |
+          npm install --no-save --no-package-lock playwright@1.48.2
+          npx playwright install --with-deps chromium
+          node tests/facility-form.browser.mjs .
+      - name: Publish review branch only, no PR or deployment
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- facility-form.js tests/facility-form.browser.mjs
+          git commit -m '施設への問い合わせに分野別の入力案内を出す'
+          git push origin HEAD:refs/heads/NORI-silver-funnel-copy-1214-out
