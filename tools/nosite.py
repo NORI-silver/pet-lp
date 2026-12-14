@@ -48,7 +48,11 @@ def hosts():
     for u in us:
         h = (urlsplit(u).hostname or "").lower()
         if h and not GOV.search(h) and (h == "sites.google.com" or not KEEP.search(h)): hs.add(key(u))
-    return hs
+    return hs - ALLOW
+
+
+# 事業者から店のページへのリンクを頼まれ、Nori さんが「その会社だけ出す」と決めた会社（例外。2026-12-14 東京DOGS、決定カード）
+ALLOW = {"tokyo-dogs.com"}
 
 
 # 公式サイトのリンクを残す分野のページ（同じ会社がほかの分野にも載っていても、ここでは外さない）
