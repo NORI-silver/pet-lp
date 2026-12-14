@@ -9484,6 +9484,52 @@
    "stay_src": "https://neko-home.or.jp/"
   },
   {
+   "id": "RD039",
+   "name": "ANKH（老犬介護サービス）",
+   "prefs": [
+    "愛知県"
+   ],
+   "city": "名古屋市守山区",
+   "url": "https://doghotel-noa.com/senior-dog/",
+   "addr": "愛知県名古屋市守山区苗代1丁目5-3",
+   "animals": "犬",
+   "reg": "第031128号",
+   "spec": "日中お預かり・定期的な自宅訪問・短期／長期／終身のお預かり",
+   "review_query": "ANKH 名古屋市守山区",
+   "review_name": "ANKH",
+   "facts": [
+    {
+     "k": "お世話",
+     "v": "日中お預かり・定期的な自宅訪問・短期／長期／終身のお預かり",
+     "src": "https://doghotel-noa.com/senior-dog/",
+     "by": "site",
+     "checked": "2026-11-30",
+     "show": true
+    },
+    {
+     "k": "体制",
+     "v": "スタッフ24時間常駐。寝たきり・認知症の犬に対応し、てんかん発作のある犬は相談。大型犬の老犬介護も受入可。新規お預かりの高齢犬は獣医師による診察（健康状態チェック）後の利用",
+     "src": "https://doghotel-noa.com/senior-dog/",
+     "by": "site",
+     "checked": "2026-12-14"
+    },
+    {
+     "k": "見学・面会",
+     "v": "老犬無料預かり体験あり(一部条件あり)。営業 10:00〜19:00・不定休、予約は公式LINE",
+     "src": "https://doghotel-noa.com/senior-dog/",
+     "by": "site",
+     "checked": "2026-12-14"
+    }
+   ],
+   "stay": {
+    "day": "(日中お預かり)",
+    "short": "ワンちゃんの状態、期間(短期、長期、終身によりケア内容、料金も変わってきますので、公式LINEまたはお電話にて一度ご相談ください。",
+    "long": "ワンちゃんの状態、期間(短期、長期、終身によりケア内容、料金も変わってきますので、公式LINEまたはお電話にて一度ご相談ください。",
+    "visit": "初めに介護者様とケア内容を決め、定期的にご自宅へ訪問し、ケアを行います。"
+   },
+   "stay_src": "https://doghotel-noa.com/senior-dog/"
+  },
+  {
    "id": "R035",
    "name": "老犬ホーム・KOMUGI",
    "prefs": [
@@ -10241,38 +10287,6 @@
    }
   },
   {
-   "id": "RD039",
-   "name": "ANKH（老犬介護サービス）",
-   "prefs": [
-    "愛知県"
-   ],
-   "city": "名古屋市守山区",
-   "url": "https://doghotel-noa.com/senior-dog/",
-   "addr": "愛知県名古屋市守山区苗代1丁目5-3",
-   "animals": "犬",
-   "reg": "第031128号",
-   "spec": "日中お預かり・定期的な自宅訪問・短期／長期／終身のお預かり",
-   "review_query": "ANKH 名古屋市守山区",
-   "review_name": "ANKH",
-   "facts": [
-    {
-     "k": "お世話",
-     "v": "日中お預かり・定期的な自宅訪問・短期／長期／終身のお預かり",
-     "src": "https://doghotel-noa.com/senior-dog/",
-     "by": "site",
-     "checked": "2026-11-30",
-     "show": true
-    }
-   ],
-   "stay": {
-    "day": "(日中お預かり)",
-    "short": "ワンちゃんの状態、期間(短期、長期、終身によりケア内容、料金も変わってきますので、公式LINEまたはお電話にて一度ご相談ください。",
-    "long": "ワンちゃんの状態、期間(短期、長期、終身によりケア内容、料金も変わってきますので、公式LINEまたはお電話にて一度ご相談ください。",
-    "visit": "初めに介護者様とケア内容を決め、定期的にご自宅へ訪問し、ケアを行います。"
-   },
-   "stay_src": "https://doghotel-noa.com/senior-dog/"
-  },
-  {
    "id": "R083",
    "name": "甲斐っトランド 老犬ホーム（いわき甲斐楽園）",
    "prefs": [
@@ -10854,6 +10868,92 @@
     "visit": "老犬のデイケアと老犬シッター"
    },
    "stay_src": "https://sora-to.jp/"
+  },
+  {
+   "id": "RD044",
+   "name": "じょんじょん HappyDogLife（わんちゃんの介護）",
+   "prefs": [
+    "京都府"
+   ],
+   "city": "城陽市",
+   "url": "https://www.john-happylife.com/",
+   "addr": "京都府城陽市富野森山29-4",
+   "animals": "犬",
+   "reg": "京都府登録 第020270-02号（保管）",
+   "spec": "訪問介護（関西の地域はできるかぎりうかがう。出張料・交通費は別）",
+   "review_query": "じょんじょん HappyDogLife 城陽市",
+   "review_name": "じょんじょん HappyDogLife",
+   "facts": [
+    {
+     "k": "お世話",
+     "v": "訪問介護（関西の地域はできるかぎりうかがう。出張料・交通費は別）",
+     "src": "https://www.john-happylife.com/",
+     "by": "site",
+     "checked": "2026-11-30",
+     "show": true
+    },
+    {
+     "k": "体制",
+     "v": "介護相談、ケア(温めケア・マッサージ等)、介護方法のレクチャー、訪問介護(飼い主不在の場合は別途ペットシッター料が必要)",
+     "src": "https://www.john-happylife.com/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E3%82%8F%E3%82%93%E3%81%A1%E3%82%83%E3%82%93%E3%81%AE%E4%BB%8B%E8%AD%B7/",
+     "by": "site",
+     "checked": "2026-12-14"
+    },
+    {
+     "k": "見学・面会",
+     "v": "ホテル初回利用時は事前面談あり(相性・お世話の決まり事を確認)。訪問介護は出張対応",
+     "src": "https://www.john-happylife.com/%E3%81%8A%E4%B8%96%E8%A9%B1-%E3%81%8A%E6%95%A3%E6%AD%A9%E4%BB%A3%E8%A1%8C/",
+     "by": "site",
+     "checked": "2026-12-14"
+    }
+   ],
+   "stay": {
+    "visit": "ご予約・お問い合わせ 出張対応"
+   },
+   "stay_src": "https://www.john-happylife.com/"
+  },
+  {
+   "id": "RD050",
+   "name": "ペット アクティブ ライフ Santa",
+   "prefs": [
+    "兵庫県"
+   ],
+   "city": "西宮市",
+   "url": "https://www.p-santa.com/",
+   "addr": "兵庫県西宮市上甲子園5-9-17-202",
+   "animals": "犬",
+   "reg": "西宮市第192368号（保管）",
+   "spec": "老犬介護プラン・訪問介護・見守りプラン",
+   "review_query": "ペット アクティブ ライフ Santa 西宮市",
+   "review_name": "ペット アクティブ ライフ Santa",
+   "facts": [
+    {
+     "k": "お世話",
+     "v": "老犬介護プラン・訪問介護・見守りプラン",
+     "src": "https://www.p-santa.com/",
+     "by": "site",
+     "checked": "2026-11-30",
+     "show": true
+    },
+    {
+     "k": "体制",
+     "v": "訪問介護・見守り: 最短1時間〜最長10時間。訪問介護=オーナー在宅時の介護手伝い、見守り=不在時の介護代行と区別。トイレ介助・オムツ交換・食事/水飲み介助・立ち上がり/歩行介助・寝返り・清拭等。獣医師の資格がないとできない医療行為はお断りと明記。シッター保険加入",
+     "src": "https://www.p-santa.com/service6",
+     "by": "site",
+     "checked": "2026-12-14"
+    },
+    {
+     "k": "見学・面会",
+     "v": "訪問型サービスのみ(施設なし)。初回は事前打ち合わせ(カウンセリング)訪問あり、その場でのキャンセル可",
+     "src": "https://www.p-santa.com/flow",
+     "by": "site",
+     "checked": "2026-12-14"
+    }
+   ],
+   "stay": {
+    "visit": "訪問介護・見守りサービス"
+   },
+   "stay_src": "https://www.p-santa.com/"
   },
   {
    "id": "R3d4a09b7",
@@ -11724,40 +11824,47 @@
    "stay_src": "https://petshop-alice.com/"
   },
   {
-   "id": "RD044",
-   "name": "じょんじょん HappyDogLife（わんちゃんの介護）",
+   "id": "RD040",
+   "name": "にくきゅう屋（老犬訪問介護＆ペットシッター）",
    "prefs": [
-    "京都府"
+    "三重県"
    ],
-   "city": "城陽市",
-   "url": "https://www.john-happylife.com/",
-   "addr": "京都府城陽市富野森山29-4",
-   "animals": "犬",
-   "reg": "京都府登録 第020270-02号（保管）",
-   "spec": "訪問介護（関西の地域はできるかぎりうかがう。出張料・交通費は別）",
-   "review_query": "じょんじょん HappyDogLife 城陽市",
-   "review_name": "じょんじょん HappyDogLife",
+   "city": "鈴鹿市",
+   "url": "https://nikukyu.crayonsite.info/",
+   "animals": "犬・猫",
+   "reg": "鈴鹿市 保管 R第1-6号",
+   "spec": "鈴鹿市の老犬訪問介護",
+   "review_query": "にくきゅう屋 鈴鹿市",
+   "review_name": "にくきゅう屋",
    "facts": [
     {
      "k": "お世話",
-     "v": "訪問介護（関西の地域はできるかぎりうかがう。出張料・交通費は別）",
-     "src": "https://www.john-happylife.com/",
+     "v": "鈴鹿市の老犬訪問介護",
+     "src": "https://nikukyu.crayonsite.info/",
      "by": "site",
      "checked": "2026-11-30",
      "show": true
     },
     {
      "k": "体制",
-     "v": "介護相談、ケア(温めケア・マッサージ等)、介護方法のレクチャー、訪問介護(飼い主不在の場合は別途ペットシッター料が必要)",
-     "src": "https://www.john-happylife.com/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E3%82%8F%E3%82%93%E3%81%A1%E3%82%83%E3%82%93%E3%81%AE%E4%BB%8B%E8%AD%B7/",
+     "v": "老犬介護(60分): 床ずれ・オムツ・食事介助・水分・口腔ケア・ケージ清掃・体ふき・陰部拭き・散歩。老犬マッサージ無料(状態により不可の場合あり)。手術後・シニア犬の見守り対応(散歩なし可)",
+     "src": "https://nikukyu.crayonsite.info/",
      "by": "site",
      "checked": "2026-12-14"
+    },
+    {
+     "k": "見学・面会",
+     "v": "訪問型のため施設見学なし。契約前に事前訪問打合わせあり(2,000円・交通費込)",
+     "src": "https://nikukyu.crayonsite.info/p/2/",
+     "by": "site",
+     "checked": "2026-12-14",
+     "yen": null
     }
    ],
    "stay": {
-    "visit": "ご予約・お問い合わせ 出張対応"
+    "visit": "三重県鈴鹿市ペットシッター&動物訪問介護 にくきゅう屋 トップページ"
    },
-   "stay_src": "https://www.john-happylife.com/"
+   "stay_src": "https://nikukyu.crayonsite.info/"
   },
   {
    "id": "R054",
@@ -12455,35 +12562,6 @@
    "stay_src": "https://inubiyori.net/service/homecare/"
   },
   {
-   "id": "RD050",
-   "name": "ペット アクティブ ライフ Santa",
-   "prefs": [
-    "兵庫県"
-   ],
-   "city": "西宮市",
-   "url": "https://www.p-santa.com/",
-   "addr": "兵庫県西宮市上甲子園5-9-17-202",
-   "animals": "犬",
-   "reg": "西宮市第192368号（保管）",
-   "spec": "老犬介護プラン・訪問介護・見守りプラン",
-   "review_query": "ペット アクティブ ライフ Santa 西宮市",
-   "review_name": "ペット アクティブ ライフ Santa",
-   "facts": [
-    {
-     "k": "お世話",
-     "v": "老犬介護プラン・訪問介護・見守りプラン",
-     "src": "https://www.p-santa.com/",
-     "by": "site",
-     "checked": "2026-11-30",
-     "show": true
-    }
-   ],
-   "stay": {
-    "visit": "訪問介護・見守りサービス"
-   },
-   "stay_src": "https://www.p-santa.com/"
-  },
-  {
    "id": "RD016",
    "name": "老犬デイサービス おひさまのかおり",
    "prefs": [
@@ -12589,39 +12667,41 @@
    "stay_src": "https://www.shippo21.com/"
   },
   {
-   "id": "RD040",
-   "name": "にくきゅう屋（老犬訪問介護＆ペットシッター）",
+   "id": "RD046",
+   "name": "ペットケアハウス mint",
    "prefs": [
-    "三重県"
+    "大阪府"
    ],
-   "city": "鈴鹿市",
-   "url": "https://nikukyu.crayonsite.info/",
+   "city": "大東市",
+   "url": "https://petcarehouse-minto.com/free/kaigo",
+   "addr": "大阪府大東市三箇2-10-5",
    "animals": "犬・猫",
-   "reg": "鈴鹿市 保管 R第1-6号",
-   "spec": "鈴鹿市の老犬訪問介護",
-   "review_query": "にくきゅう屋 鈴鹿市",
-   "review_name": "にくきゅう屋",
+   "spec": "老犬・老猫の訪問介護。一時預かりから長期のお預かりまで相談できる。大東市から5kmくらい",
+   "review_query": "ペットケアハウス mint 大東市",
+   "review_name": "ペットケアハウス mint",
    "facts": [
     {
      "k": "お世話",
-     "v": "鈴鹿市の老犬訪問介護",
-     "src": "https://nikukyu.crayonsite.info/",
+     "v": "老犬・老猫の訪問介護。一時預かりから長期のお預かりまで相談できる。大東市から5kmくらい",
+     "src": "https://petcarehouse-minto.com/free/kaigo",
      "by": "site",
      "checked": "2026-11-30",
      "show": true
     },
     {
      "k": "体制",
-     "v": "老犬介護(60分): 床ずれ・オムツ・食事介助・水分・口腔ケア・ケージ清掃・体ふき・陰部拭き・散歩。老犬マッサージ無料(状態により不可の場合あり)。手術後・シニア犬の見守り対応(散歩なし可)",
-     "src": "https://nikukyu.crayonsite.info/",
+     "v": "訪問介護: 食事・水分介助(寝たまま給餌・シリンジ使用など)、排泄介助・おむつ交換、床ずれ予防(体位変換・クッション調整)、清拭・ブラッシング、散歩・リハビリ補助(歩行補助ハーネス等)。投薬・処置がある場合は事前にかかりつけ医の指示内容を詳しく確認。寝たきり等は複数名または飼い主の補助を依頼する場合あり。疾患によりお断りする場合あり",
+     "src": "https://petcarehouse-minto.com/free/kaigo",
      "by": "site",
      "checked": "2026-12-14"
     }
    ],
    "stay": {
-    "visit": "三重県鈴鹿市ペットシッター&動物訪問介護 にくきゅう屋 トップページ"
+    "visit": "老犬・高齢犬・猫の訪問介護『ペットケアハウスmint』大東市",
+    "short": "一時預かり〜長期のお預かりまでご相談下さい。",
+    "long": "一時預かり〜長期のお預かりまでご相談下さい。"
    },
-   "stay_src": "https://nikukyu.crayonsite.info/"
+   "stay_src": "https://petcarehouse-minto.com/free/kaigo"
   },
   {
    "id": "R146",
@@ -12893,36 +12973,6 @@
     "visit": "短期・長期のお預かり 通所介護（デイサービス） 訪問看護"
    },
    "stay_src": "https://kabavet.jp/free/homemedicalcare"
-  },
-  {
-   "id": "RD046",
-   "name": "ペットケアハウス mint",
-   "prefs": [
-    "大阪府"
-   ],
-   "city": "大東市",
-   "url": "https://petcarehouse-minto.com/free/kaigo",
-   "addr": "大阪府大東市三箇2-10-5",
-   "animals": "犬・猫",
-   "spec": "老犬・老猫の訪問介護。一時預かりから長期のお預かりまで相談できる。大東市から5kmくらい",
-   "review_query": "ペットケアハウス mint 大東市",
-   "review_name": "ペットケアハウス mint",
-   "facts": [
-    {
-     "k": "お世話",
-     "v": "老犬・老猫の訪問介護。一時預かりから長期のお預かりまで相談できる。大東市から5kmくらい",
-     "src": "https://petcarehouse-minto.com/free/kaigo",
-     "by": "site",
-     "checked": "2026-11-30",
-     "show": true
-    }
-   ],
-   "stay": {
-    "visit": "老犬・高齢犬・猫の訪問介護『ペットケアハウスmint』大東市",
-    "short": "一時預かり〜長期のお預かりまでご相談下さい。",
-    "long": "一時預かり〜長期のお預かりまでご相談下さい。"
-   },
-   "stay_src": "https://petcarehouse-minto.com/free/kaigo"
   },
   {
    "id": "RD061",
