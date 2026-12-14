@@ -1,0 +1,86 @@
+name: hotel12m-47-1214-green-build
+on:
+  push:
+    branches: ['NORI-silver-hotel12m-47-1214']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Apply reviewed hotel-only input on the exact base
+        run: |
+          cp .github/workflows/*hotel47-input.diff /tmp/hotel47.diff
+          git fetch origin main
+          git checkout -q -B candidate origin/main
+          test "$(git rev-parse HEAD)" = 33090a880a38dc3212165bc08956204b0776d1c9
+          test "$(git rev-parse HEAD^{tree})" = 60c89089a4d984ec840dfb2143bc8781af4bda99
+          test "$(TZ=Asia/Tokyo date +%F)" = 2026-12-14
+          git apply --check /tmp/hotel47.diff
+          git apply /tmp/hotel47.diff
+          test "$(git diff --name-only)" = tools/hotels.json
+      - name: Generate twice, then protect routes, prices, index and booking
+        run: |
+          for i in 1 2; do
+            python3 tools/gen_areas.py . > "/tmp/hotel-gen-$i.log" 2>&1 || { tail -40 "/tmp/hotel-gen-$i.log"; exit 1; }
+            git add -A -- . ':!.github'
+            git diff --cached --binary origin/main | sha256sum > "/tmp/hotel-diff-$i.sha"
+          done
+          cmp /tmp/hotel-diff-1.sha /tmp/hotel-diff-2.sha
+          git diff --cached --check origin/main
+          git diff --cached --name-status origin/main | awk -F '\t' '$1!="M" || $2 !~ /^(pet-hotel\/.+\.html|find-data\/pet-hotel\/.+\.json|tools\/(hotels|lastmod|thin_auto)\.json|sitemap(_index)?\.xml|sitemaps\/pet-hotel\.xml|webmcp\/data\.json)$/ { print; bad=1 } END { exit bad }'
+          git diff --exit-code origin/main -- booking guide facility-form.js tests/facility-form.browser.mjs tools/noindex.json tools/moved.json tools/thin_keep.json tools/thin_baseline.json
+          python3 - <<'PY'
+          import collections, json, pathlib, re, subprocess, xml.etree.ElementTree as E
+          b=lambda p:subprocess.check_output(['git','show','origin/main:'+p]); n=lambda p:pathlib.Path(p).read_bytes()
+          urls=lambda data:[e.text for e in E.fromstring(data).iter() if e.tag.split('}')[-1]=='loc']
+          for p in ['sitemap.xml','sitemap_index.xml','sitemaps/pet-hotel.xml']:assert urls(b(p))==urls(n(p)),p
+          a,z=[json.loads(f('tools/thin_auto.json')) for f in (b,n)]; x,y=a.pop('pages'),z.pop('pages'); assert a==z and x.keys()==y.keys(),(a,z,sorted(x.keys()^y.keys()))
+          rb=lambda t:re.findall(rb'<meta\b[^>]*\bname="robots"[^>]*>',t,re.I)
+          for p,v in x.items():
+              if v==y[p]:continue
+              print('THIN_COUNT_ONLY',p,v,'->',y[p]); f=p.strip('/')+'/index.html'
+              assert p.startswith('/pet-hotel/') and all(type(k) is int and 0<=k<a['min_chars'] for k in (v,y[p])),(p,v,y[p]); assert rb(b(f))==rb(n(f)) and any(b'noindex' in t for t in rb(n(f))) and b(f)!=n(f),p
+          a,z=[json.loads(f('webmcp/data.json')) for f in (b,n)]; x,y=a.pop('items'),z.pop('items'); assert a==z and x.keys()==y.keys(); d=lambda q:collections.Counter(json.dumps(k,sort_keys=True) for k in q)
+          assert all(d(x[k])==d(y[k]) for k in x)
+          paths=subprocess.check_output(['git','diff','--cached','--name-only','origin/main']).decode().splitlines()
+          for p in paths:
+              if not p.startswith(('pet-hotel/','find-data/pet-hotel/')):continue
+              assert not p.endswith('.html') or rb(b(p))==rb(n(p)),p
+              def val(f):
+                  t=f(p); a=collections.Counter()
+                  for h in re.findall(rb'<div class="emg-item[^>]*>',t.replace(br'\"',b'"')):
+                      m=re.search(rb' data-fid="([^"]+)"',h)
+                      if m:
+                          y=re.search(rb' data-yen="([^"]+)"',h)
+                          a[(m[1],y[1] if y else b'')]+=1
+                  return a
+              assert val(b)==val(n),p
+          PY
+      - name: Full site rules and tests
+        run: |
+          python3 tools/seo_check.py .
+          python3 tools/rules_check.py .
+          python3 tools/feedback_check.py .
+          python3 tools/consistency_check.py .
+          for t in tests/*.test.cjs; do node "$t"; done
+          npm install --no-save --no-package-lock playwright@1.48.2
+          npx playwright install --with-deps chromium
+          node tests/chip-count.browser.cjs
+      - name: Publish isolated output only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'ペットホテルの未確認47項目を公開情報で補う'
+          git push origin HEAD:refs/heads/NORI-silver-hotel12m-47-1214-out
