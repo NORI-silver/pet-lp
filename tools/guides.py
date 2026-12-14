@@ -881,6 +881,9 @@ GUIDES.extend(TOPIC_GUIDES41)
 # 第42弾：犬のよだれ・ヘビ・ハチ・爪切り・犬の妊娠と出産（2026-12-12）
 from guides_topics42 import TOPIC_GUIDES42
 GUIDES.extend(TOPIC_GUIDES42)
+# 第43弾：犬の角膜潰瘍・巨大食道症・骨肉腫・喉頭麻痺・変性性脊髄症（2026-12-14）
+from guides_topics43 import TOPIC_GUIDES43
+GUIDES.extend(TOPIC_GUIDES43)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
