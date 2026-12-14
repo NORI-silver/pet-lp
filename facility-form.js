@@ -50,6 +50,7 @@ var SHORT_CHOICES = {
  "ずっと預けたい（終生）":"終生で預ける","短い期間だけ":"短期で預ける",
  "見学したい":"見学したい","まだ決めていない":"未定"
 };
+var STEP_HELP = {trainer:"困っていることを入力してください。まだうまく言えなければ「相談したい」でも進めます。",rojin:"相談したいことを入力してください。預け方が決まっていなければ「未定」でも進めます。",trim:"メニューと犬種・体重を入力してください。メニューは「相談したい」、わからない情報は「不明」と書けます。",sitter:"希望日とペットの種類を入力してください。日程が決まっていなければ「未定」と書けます。",hotel:"預ける日・お迎えの日と、ペットの情報を入力してください。日程は「未定」、体重は「不明」と書けます。",detective:"いなくなった日時とペットの情報を入力してください。わからないことは「不明」と書けます。"};
 var DATE_ERR = "希望日を入れてください（決まっていなければ「未定」）";
 var REQUIRED = {
  hotel: {days:DATE_ERR, animal:"種類と体重を入れてください（わからなければ「不明」）"},
@@ -114,7 +115,7 @@ mainFields = el("div", "fac-main-fields"); secondBody = el("div");
 details = el("details", "fac-extra");
 optionalFields = el("div", "fac-extra-fields");
 details.append(el("summary", "", "ペットの詳細・補足を入力（任意）"), optionalFields);
-main.append(steps, firstTitle, el("p", "fac-recipient", "宛先：" + name), el("p", "fac-step-help", "（必須）の欄だけで送れます。ほかは、わかるところだけで大丈夫です。"), mainFields);
+main.append(steps, firstTitle, el("p", "fac-recipient", "宛先：" + name), el("p", "fac-step-help", STEP_HELP[cat]), mainFields);
 var preview = el("details", "fac-extra");
 review = el("ul", "fac-review-list");
 preview.append(el("summary", "", "施設に送る内容を確認"), review);
