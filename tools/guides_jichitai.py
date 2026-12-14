@@ -225,7 +225,7 @@ dict(slug="lost-cat",
       ("迷子の猫は、保健所や動物愛護センターに連れていかれますか？", "保護されて届けられることもありますが、群馬県の動物愛護センターのように猫を収容していない自治体もあります。届け出をしたうえで、自分でさがすことが大切です。"),
       ("呼んでも出てきません。", "こわがっているときは、呼んでも出てこないことがよくあります。静かな夜に、懐中電灯で照らしながら、目でさがしてください。")],
  sources=[ENV_IF, ENV_HOW, GUNMA, TOKYO_LOST],
- related=["lost-pet", "lost-flyer", "cat"]),
+ related=["lost-pet", "lost-flyer", "cat-detective", "cat"]),
 
 dict(slug="lost-dog",
  title="迷子の犬のさがし方",
