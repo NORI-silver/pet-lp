@@ -1,0 +1,145 @@
+# Temporary isolated build for reviewed fixed-row harvest. No deploy.
+name: listing-corrections-1214e-build
+on:
+  push:
+    branches: ['NORI-silver-listing-corrections-1214e']
+    paths: ['.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 入れる
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/*listing-corrections-1214e-build-input.diff /tmp/listing-corrections-1214e.diff
+          git fetch origin main
+          git checkout -q -B work origin/main
+          git log -1 --format='MAIN %H'
+          test "$(git rev-parse HEAD)" = 750a19fd9ec6e1609288e294420b374ff2f84dd6
+          test "$(git rev-parse 'HEAD^{tree}')" = debe537e1fa48c2a18ffe013ed1f18fa0be50ecf
+          test "$(TZ=Asia/Tokyo date +%F)" = 2026-12-14
+          python3 --version
+          git apply --check /tmp/listing-corrections-1214e.diff
+          git apply /tmp/listing-corrections-1214e.diff
+          test "$(git diff --name-only | paste -sd ' ' -)" = "tools/grooming.json tools/hotels.json tools/sitters.json"
+          git status --short | wc -l
+      - name: 作り直し2回（バイト一致の確認）
+        run: |
+          for i in 1 2; do python3 tools/gen_areas.py . > /tmp/g$i.log 2>&1 || { tail -20 /tmp/g$i.log; exit 1; }; git add -A -- . ':!.github'; git diff --cached | md5sum > /tmp/dm$i.txt; echo "pass $i diffmd5 $(cat /tmp/dm$i.txt)"; done; if cmp -s /tmp/dm1.txt /tmp/dm2.txt; then echo "PASS1_EQUALS_PASS2=yes"; else echo "PASS1_EQUALS_PASS2=no"; exit 1; fi
+          test "$(TZ=Asia/Tokyo date +%F)" = 2026-12-14
+          git diff --cached --name-status origin/main | awk -F '\t' '$1!="M" || $2 !~ /^((trimming|pet-sitter|pet-hotel)\/[^\t]+\.html|find-data\/(trimming|pet-sitter|pet-hotel)\/[^\t]+\.json|tools\/(grooming|hotels|sitters|lastmod)\.json|sitemap\.xml|sitemap_index\.xml|sitemaps\/(trimming|pet-sitter|pet-hotel)\.xml|webmcp\/data\.json|llms\.txt|rv\/[0-9]+\.json|area\/(aichi|ishikawa)\/index\.html|chiba\/index\.html|guide\/(cat-sitter|large-dog-hotel|pet-hotel-price|sitter-or-hotel)\/index\.html|sitemaps\/taxi\.xml)$/ { print; bad=1 } END { exit bad }'
+          node -e "const z=require('zlib'),fs=require('fs');console.log('ROJIN_GZ_AFTER',z.gzipSync(fs.readFileSync('rojin-home/index.html','utf8'),{level:9}).length)"
+      - name: 予約ファイルがすべて基準と一致することを確認
+        run: |
+          git diff --exit-code origin/main -- booking
+          git diff origin/main --stat -- booking
+          git diff -U0 origin/main -- booking | grep -E '^[-+][^-+]' | cut -c1-300
+          git diff origin/main --shortstat
+          git diff --name-only origin/main | grep -v '^\.github' | sort > /tmp/files.txt; wc -l /tmp/files.txt; head -12 /tmp/files.txt
+          git show origin/main:booking/Code.gs > /tmp/bm.gs; cp booking/Code.gs /tmp/ba.gs
+          python3 - <<'PY'
+          import json,re,sys
+          a=open('/tmp/bm.gs',encoding='utf8').read().split('\n'); b=open('/tmp/ba.gs',encoding='utf8').read().split('\n')
+          print('LINES',len(a),len(b))
+          d=[i for i in range(min(len(a),len(b))) if a[i]!=b[i]]
+          print('DIFFLINES',d)
+          ok=len(a)==len(b) and len(d)<=1
+          if ok and len(d)==0:
+              print('BOOKING_IDENTICAL_TO_MAIN True')
+          elif ok:
+              i=d[0]
+              dec=json.JSONDecoder()
+              def sp(t):
+                  k=t.index('{'); o,e=dec.raw_decode(t[k:]); return t[:k],o,t[k+e:]
+              pa,oa,sa=sp(a[i]); pb,ob,sb=sp(b[i])
+              print('PREFIX',pa[:80],'| SUFFIX_LEN',len(sa),len(sb),'| KEYS',len(oa),len(ob))
+              print('ADDED',sorted(set(ob)-set(oa))[:20],'REMOVED',sorted(set(oa)-set(ob))[:20],'CHANGED',[k for k in oa if k in ob and oa[k]!=ob[k]][:20])
+              ok=(pa==pb and sa==sb and oa==ob)
+              print('ORDER_CHANGED',list(oa)!=list(ob))
+              print('SAME_KEYS_VALUES',ok)
+          print('BOOKING reorder-only (same key/value set, same text outside the line): ', 'yes' if ok else 'NO')
+          sys.exit(0 if ok else 1)
+          PY
+      - name: 公開対象URLの差分を確認
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, pathlib, xml.etree.ElementTree as ET
+          def base(path):
+              return subprocess.check_output(['git','show','origin/main:'+path]).decode()
+          def locs(text):
+              return {x.text for x in ET.fromstring(text).iter() if x.tag.split('}')[-1]=='loc'}
+          for path in ('sitemap.xml','sitemaps/pet-sitter.xml','sitemaps/trimming.xml','sitemaps/dog-trainer.xml','sitemaps/pet-hotel.xml','sitemaps/taxi.xml','sitemaps/guide.xml'):
+              before,after = locs(base(path)),locs(pathlib.Path(path).read_text())
+              assert before == after, (path, sorted(after-before), sorted(before-after))
+          for path in ("tools/noindex.json","tools/moved.json","tools/thin_auto.json"):
+              assert pathlib.Path(path).read_text() == base(path), path
+          paths=subprocess.check_output(['git','diff','--cached','--name-only','origin/main','--','pet-sitter','trimming','pet-hotel']).decode().splitlines()
+          for name in paths:
+              p=pathlib.Path(name)
+              if p.suffix!='.html' or not p.is_file(): continue
+              assert subprocess.run(['git','cat-file','-e','origin/main:'+name],capture_output=True).returncode==0, name
+              if re.search(r'<meta[^>]+robots[^>]+noindex', base(name), re.I):
+                  assert re.search(r'<meta[^>]+robots[^>]+noindex', p.read_text(), re.I), name
+          print('NO_NEW_INDEXABLE_URLS')
+          PY
+      - name: 許可した集計だけをバイト単位で照合
+        run: |
+          python3 - <<'PY'
+          import pathlib,subprocess,re
+          p=pathlib.Path
+          spec={'area/aichi/index.html':[('愛知県のペットホテル（101件）','愛知県のペットホテル（100件）',1)],'area/ishikawa/index.html':[('石川県のペットホテル（8件）','石川県のペットホテル（7件）',1)],'chiba/index.html':[('千葉県の出張トリミング・訪問トリミング（177件）','千葉県の出張トリミング・訪問トリミング（173件）',1)],'guide/cat-sitter/index.html':[('2872件','2870件',1)],'guide/large-dog-hotel/index.html':[('2872件','2870件',2),('435件','434件',8)],'guide/pet-hotel-price/index.html':[('4,500円〜7,000円','4,500円〜6,600円',1),('4,500円〜<wbr>7,000円','4,500円〜<wbr>6,600円',1)],'guide/sitter-or-hotel/index.html':[('2872件','2870件',4),('435件','434件',1)],'sitemaps/taxi.xml':[(f'<loc>https://pet.shiokonbu.com/{u}/</loc><lastmod>{d}</lastmod>',f'<loc>https://pet.shiokonbu.com/{u}/</loc><lastmod>2026-12-14</lastmod>',1) for u,d in [('chiba','2026-12-13'),('area/aichi','2026-12-13'),('area/ishikawa','2026-12-07')]]}
+          for f,xs in spec.items():
+           baseline=subprocess.check_output(['git','show','origin/main:'+f])
+           for old,new,n in xs:
+            old,new=old.encode(),new.encode(); assert baseline.count(old)==n,(f,baseline.count(old),n); baseline=baseline.replace(old,new)
+           if f=="guide/pet-hotel-price/index.html":
+            bar_styles=[('<i class="tb rg" style="margin-left:47.1%;width:24.3%"', '<i class="tb rg" style="margin-left:50.0%;width:25.8%"'), ('<i class="tb" style="width:57.1%"', '<i class="tb" style="width:60.6%"'), ('<i class="tb rg" style="margin-left:57.1%;width:28.6%"', '<i class="tb rg" style="margin-left:60.6%;width:30.3%"'), ('<i class="tb" style="width:65.7%"', '<i class="tb" style="width:69.7%"'), ('<i class="tb rg" style="margin-left:64.3%;width:35.7%"', '<i class="tb rg" style="margin-left:68.2%;width:31.8%"'), ('<i class="tb" style="width:78.6%"', '<i class="tb" style="width:83.3%"'), ('<i class="tb rg" style="margin-left:47.1%;width:31.4%"', '<i class="tb rg" style="margin-left:50.0%;width:33.3%"'), ('<i class="tb" style="width:62.9%"', '<i class="tb" style="width:66.7%"')]
+            bars=re.compile(rb'<i class="tb(?: rg)?" style="[^"]+"'); mapping={a.encode():b.encode() for a,b in bar_styles}
+            assert bars.findall(baseline)==list(mapping),f
+            baseline=bars.sub(lambda m:mapping[m[0]],baseline)
+           assert p(f).read_bytes()==baseline,f
+           print('EXACT_AGGREGATE_ONLY',f)
+          changed=subprocess.check_output(['git','diff','--name-only','origin/main','--','guide']).decode().splitlines()
+          assert set(changed)=={f for f in spec if f.startswith('guide/')},changed
+          PY
+      - name: 検査とテスト（各ゲートの終了状態を記録。何も省かない）
+        run: |
+          fail=0
+          run(){ n="$1"; shift; rc=0; "$@" > /tmp/gate_$n.log 2>&1 || rc=$?; echo "GATE $n exit=$rc :: $(tail -2 /tmp/gate_$n.log | tr '\n' ' ' | cut -c1-200)"; if [ $rc -ne 0 ]; then fail=1; fi; }
+          run seo python3 tools/seo_check.py .
+          run rules python3 tools/rules_check.py .
+          grep "^NG" /tmp/gate_rules.log | head -8 | cut -c1-300 | sed "s/^/RULESNG /" || true
+          run feedback python3 tools/feedback_check.py .
+          run consistency python3 tools/consistency_check.py .
+          tf=0; tn=0
+          for f in tests/*.test.cjs; do tn=$((tn+1)); rc=0; node "$f" > /tmp/one.log 2>&1 || rc=$?; if [ $rc -ne 0 ]; then tf=$((tf+1)); echo "TEST FAIL exit=$rc $f :: $(grep -E 'bytes gzipped|Error|FAIL' /tmp/one.log | head -3 | tr '\n' ' ')"; fi; done
+          echo "TESTS files=$tn failed=$tf"
+          if [ $tf -ne 0 ]; then fail=1; fi
+          echo "ALL_GATES_EXIT=$fail"
+          exit $fail
+      - name: コミット
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!.github'
+          git status --short | wc -l
+          git commit -qm "トリミング・ホテルの掲載とシッターの登録表記を直す"
+          git log -1 --format='PARENTS %P'
+          git push origin HEAD:refs/heads/NORI-silver-listing-corrections-1214e-out
+          git log -1 --format='HEAD %H'
+      - name: 全国ページの実測
+        if: always()
+        run: |
+          git show origin/main:rojin-home/index.html | grep -o 'data-fid="[^"]*"' | sort -u > /tmp/fb.txt; grep -o 'data-fid="[^"]*"' rojin-home/index.html | sort -u > /tmp/fa.txt; echo "FIDS before $(wc -l < /tmp/fb.txt) after $(wc -l < /tmp/fa.txt) lost $(comm -23 /tmp/fb.txt /tmp/fa.txt | wc -l)"
+          for f in pet-sitter trimming; do git show origin/main:$f/index.html | grep -o 'data-fid="[^"]*"' | sort -u > /tmp/pb.txt; grep -o 'data-fid="[^"]*"' $f/index.html | sort -u > /tmp/pa.txt; lost=$(comm -23 /tmp/pb.txt /tmp/pa.txt | wc -l); echo "FIDS $f before $(wc -l < /tmp/pb.txt) after $(wc -l < /tmp/pa.txt) lost $lost"; comm -23 /tmp/pb.txt /tmp/pa.txt | head -5; if [ "$f" = trimming ]; then if comm -23 /tmp/pb.txt /tmp/pa.txt | grep -vE '^data-fid="(GC028|GC054|GC081|GC084)"$'; then exit 1; fi; else test "$lost" -eq 0; fi; done
+          node -e "const z=require('zlib'),fs=require('fs');for(const f of ['pet-sitter/index.html','trimming/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
+          git show origin/main:rojin-home/index.html > /tmp/m.html; node -e "const z=require('zlib'),fs=require('fs');for(const f of ['/tmp/m.html','rojin-home/index.html'])console.log('GZ9',f,z.gzipSync(fs.readFileSync(f),{level:9}).length)"
+          git diff origin/main --stat -- rojin-home tools | tail -3
