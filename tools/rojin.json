@@ -11724,6 +11724,42 @@
    "stay_src": "https://petshop-alice.com/"
   },
   {
+   "id": "RD044",
+   "name": "じょんじょん HappyDogLife（わんちゃんの介護）",
+   "prefs": [
+    "京都府"
+   ],
+   "city": "城陽市",
+   "url": "https://www.john-happylife.com/",
+   "addr": "京都府城陽市富野森山29-4",
+   "animals": "犬",
+   "reg": "京都府登録 第020270-02号（保管）",
+   "spec": "訪問介護（関西の地域はできるかぎりうかがう。出張料・交通費は別）",
+   "review_query": "じょんじょん HappyDogLife 城陽市",
+   "review_name": "じょんじょん HappyDogLife",
+   "facts": [
+    {
+     "k": "お世話",
+     "v": "訪問介護（関西の地域はできるかぎりうかがう。出張料・交通費は別）",
+     "src": "https://www.john-happylife.com/",
+     "by": "site",
+     "checked": "2026-11-30",
+     "show": true
+    },
+    {
+     "k": "体制",
+     "v": "介護相談、ケア(温めケア・マッサージ等)、介護方法のレクチャー、訪問介護(飼い主不在の場合は別途ペットシッター料が必要)",
+     "src": "https://www.john-happylife.com/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E3%82%8F%E3%82%93%E3%81%A1%E3%82%83%E3%82%93%E3%81%AE%E4%BB%8B%E8%AD%B7/",
+     "by": "site",
+     "checked": "2026-12-14"
+    }
+   ],
+   "stay": {
+    "visit": "ご予約・お問い合わせ 出張対応"
+   },
+   "stay_src": "https://www.john-happylife.com/"
+  },
+  {
    "id": "R054",
    "name": "ペットケアホーム リュッカ",
    "prefs": [
@@ -12419,35 +12455,6 @@
    "stay_src": "https://inubiyori.net/service/homecare/"
   },
   {
-   "id": "RD044",
-   "name": "じょんじょん HappyDogLife（わんちゃんの介護）",
-   "prefs": [
-    "京都府"
-   ],
-   "city": "城陽市",
-   "url": "https://www.john-happylife.com/",
-   "addr": "京都府城陽市富野森山29-4",
-   "animals": "犬",
-   "reg": "京都府登録 第020270-02号（保管）",
-   "spec": "訪問介護（関西の地域はできるかぎりうかがう。出張料・交通費は別）",
-   "review_query": "じょんじょん HappyDogLife 城陽市",
-   "review_name": "じょんじょん HappyDogLife",
-   "facts": [
-    {
-     "k": "お世話",
-     "v": "訪問介護（関西の地域はできるかぎりうかがう。出張料・交通費は別）",
-     "src": "https://www.john-happylife.com/",
-     "by": "site",
-     "checked": "2026-11-30",
-     "show": true
-    }
-   ],
-   "stay": {
-    "visit": "ご予約・お問い合わせ 出張対応"
-   },
-   "stay_src": "https://www.john-happylife.com/"
-  },
-  {
    "id": "RD050",
    "name": "ペット アクティブ ライフ Santa",
    "prefs": [
@@ -12580,6 +12587,41 @@
     "visit": "北九州の老犬介護・老猫の訪問介護とペットシッター｜合同会社しっぽ"
    },
    "stay_src": "https://www.shippo21.com/"
+  },
+  {
+   "id": "RD040",
+   "name": "にくきゅう屋（老犬訪問介護＆ペットシッター）",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "鈴鹿市",
+   "url": "https://nikukyu.crayonsite.info/",
+   "animals": "犬・猫",
+   "reg": "鈴鹿市 保管 R第1-6号",
+   "spec": "鈴鹿市の老犬訪問介護",
+   "review_query": "にくきゅう屋 鈴鹿市",
+   "review_name": "にくきゅう屋",
+   "facts": [
+    {
+     "k": "お世話",
+     "v": "鈴鹿市の老犬訪問介護",
+     "src": "https://nikukyu.crayonsite.info/",
+     "by": "site",
+     "checked": "2026-11-30",
+     "show": true
+    },
+    {
+     "k": "体制",
+     "v": "老犬介護(60分): 床ずれ・オムツ・食事介助・水分・口腔ケア・ケージ清掃・体ふき・陰部拭き・散歩。老犬マッサージ無料(状態により不可の場合あり)。手術後・シニア犬の見守り対応(散歩なし可)",
+     "src": "https://nikukyu.crayonsite.info/",
+     "by": "site",
+     "checked": "2026-12-14"
+    }
+   ],
+   "stay": {
+    "visit": "三重県鈴鹿市ペットシッター&動物訪問介護 にくきゅう屋 トップページ"
+   },
+   "stay_src": "https://nikukyu.crayonsite.info/"
   },
   {
    "id": "R146",
@@ -12851,34 +12893,6 @@
     "visit": "短期・長期のお預かり 通所介護（デイサービス） 訪問看護"
    },
    "stay_src": "https://kabavet.jp/free/homemedicalcare"
-  },
-  {
-   "id": "RD040",
-   "name": "にくきゅう屋（老犬訪問介護＆ペットシッター）",
-   "prefs": [
-    "三重県"
-   ],
-   "city": "鈴鹿市",
-   "url": "https://nikukyu.crayonsite.info/",
-   "animals": "犬・猫",
-   "reg": "鈴鹿市 保管 R第1-6号",
-   "spec": "鈴鹿市の老犬訪問介護",
-   "review_query": "にくきゅう屋 鈴鹿市",
-   "review_name": "にくきゅう屋",
-   "facts": [
-    {
-     "k": "お世話",
-     "v": "鈴鹿市の老犬訪問介護",
-     "src": "https://nikukyu.crayonsite.info/",
-     "by": "site",
-     "checked": "2026-11-30",
-     "show": true
-    }
-   ],
-   "stay": {
-    "visit": "三重県鈴鹿市ペットシッター&動物訪問介護 にくきゅう屋 トップページ"
-   },
-   "stay_src": "https://nikukyu.crayonsite.info/"
   },
   {
    "id": "RD046",

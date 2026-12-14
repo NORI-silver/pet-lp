@@ -206,6 +206,8 @@ def check_page(root, path):
     if m: found.append(("rival", m.group(1)))
     m = TALLY.search(body)
     if m: found.append(("tally", f"「{body[max(0, m.start() - 10):m.end() + 10].strip()}」"))
+    m = re.search(r"<h1[^>]*>\s*<small>([^<]*\d[\d,]*\s*(?:件|店|か所|施設|軒|院|社|団体)[^<]*)</small>", raw)  # 見出しの上の件数（12/14 シッターの県のページ「323店・」）
+    if m: found.append(("tally", f"見出しの上に件数「{m.group(1)}」"))
     if len(p.prefs) > PREFGRID_MAX: found.append(("prefgrid", f"{len(p.prefs)}個（<details> でたたむか、選択欄にする）"))
     if len(p.areas) > PREFGRID_MAX: found.append(("areagrid", f"{len(p.areas)}個（「{p.areas[0]}」…）"))
     parts = [x for x in path.split("/") if x]

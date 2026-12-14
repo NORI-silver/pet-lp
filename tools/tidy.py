@@ -10,7 +10,7 @@
 import os, re
 
 SKIP_DIRS = ("tools", "img", "lib", "node_modules")
-TALLY = re.compile(r"\d[\d,]*\s*(件|か所|施設|店舗|軒|自治体|都道府県|院|社|団体)|公式サイトの情報をもとに|載せて")
+TALLY = re.compile(r"\d[\d,]*\s*(件|か所|施設|店舗|店|軒|自治体|都道府県|院|社|団体)|公式サイトの情報をもとに|載せて")
 
 
 def _end(h, i, tag="div"):

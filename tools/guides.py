@@ -872,6 +872,18 @@ GUIDES.extend(TOPIC_GUIDES38)
 # 第39弾：鳥の寿命・鳥の病気のサイン・ハリネズミ・レオパ・カメの冬眠（2026-12-07）
 from guides_topics39 import TOPIC_GUIDES39
 GUIDES.extend(TOPIC_GUIDES39)
+# 第40弾：血液検査・尿検査・麻酔のリスク・健康診断・薬の飲ませ方（2026-12-07）
+from guides_topics40 import TOPIC_GUIDES40
+GUIDES.extend(TOPIC_GUIDES40)
+# 第41弾：痛み止め・犬と猫の脱毛・ジアルジア・コクシジウム（2026-12-12）
+from guides_topics41 import TOPIC_GUIDES41
+GUIDES.extend(TOPIC_GUIDES41)
+# 第42弾：犬のよだれ・ヘビ・ハチ・爪切り・犬の妊娠と出産（2026-12-12）
+from guides_topics42 import TOPIC_GUIDES42
+GUIDES.extend(TOPIC_GUIDES42)
+# 第43弾：犬の角膜潰瘍・巨大食道症・骨肉腫・喉頭麻痺・変性性脊髄症（2026-12-14）
+from guides_topics43 import TOPIC_GUIDES43
+GUIDES.extend(TOPIC_GUIDES43)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
