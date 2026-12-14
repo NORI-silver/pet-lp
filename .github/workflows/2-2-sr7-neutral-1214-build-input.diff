@@ -1,0 +1,104 @@
+--- a/tools/rojin.json
++++ b/tools/rojin.json
+@@ -12255,6 +12255,13 @@
+      "by": "site",
+      "checked": "2026-11-30",
+      "show": true
++    },
++    {
++     "k": "体制",
++     "v": "介護相談、ケア(温めケア・マッサージ等)、介護方法のレクチャー、訪問介護(飼い主不在の場合は別途ペットシッター料が必要)",
++     "src": "https://www.john-happylife.com/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E3%82%8F%E3%82%93%E3%81%A1%E3%82%83%E3%82%93%E3%81%AE%E4%BB%8B%E8%AD%B7/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "stay": {
+@@ -12751,6 +12758,13 @@
+      "by": "site",
+      "checked": "2026-11-30",
+      "show": true
++    },
++    {
++     "k": "体制",
++     "v": "老犬介護(60分): 床ずれ・オムツ・食事介助・水分・口腔ケア・ケージ清掃・体ふき・陰部拭き・散歩。老犬マッサージ無料(状態により不可の場合あり)。手術後・シニア犬の見守り対応(散歩なし可)",
++     "src": "https://nikukyu.crayonsite.info/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ],
+    "stay": {
+--- a/tools/sitters.json
++++ b/tools/sitters.json
+@@ -51792,6 +51792,13 @@
+      "src": "https://abbeykobe.jimdofree.com/%E8%A9%95%E5%88%A4-%E3%81%AE%E3%83%9A%E3%83%83%E3%83%88%E3%82%B7%E3%83%83%E3%82%BF%E3%83%BC/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%82%B7%E3%83%83%E3%82%BF%E3%83%BC%E3%83%AB%E3%83%8D/",
+      "by": "site",
+      "checked": "2026-11-30"
++    },
++    {
++     "k": "動物取扱業",
++     "v": "動物取扱業登録(保管) 神保保第0906012号(神戸市の登録一覧・2026年9月末時点)",
++     "src": "https://catsitter-rune.jimdofree.com/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/",
++     "by": "site",
++     "checked": "2026-12-14"
+     }
+    ]
+   },
+@@ -52264,7 +52271,15 @@
+    "area": "藤枝市",
+    "url": "https://andmimiaer.jimdofree.com/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/",
+    "chain": "indie",
+-   "facts": []
++   "facts": [
++    {
++     "k": "動物取扱業",
++     "v": "第一種動物取扱業 販売 第227224029号・保管 第227224030号(令和7年4月9日〜令和12年4月8日有効)",
++     "src": "https://andmimiaer.jimdofree.com/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ]
+   },
+   {
+    "id": "Sc8095ff",
+@@ -52390,7 +52405,15 @@
+    "area": "生駒市",
+    "url": "https://petcare-ulu.com/",
+    "chain": "indie",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "動物取扱業",
++     "v": "第一種動物取扱業(保管) 登録番号 第1243009号(令和6年11月21日登録、有効期限 令和11年11月20日)",
++     "src": "https://petcare-ulu.com/profile/",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ],
+    "web": {
+     "src": "https://petcare-ulu.com/",
+     "checked": "2026-11-25",
+@@ -52406,7 +52429,22 @@
+    "area": "大阪市此花区",
+    "url": "https://tetsunyabo.co.jp/",
+    "chain": "indie",
+-   "facts": [],
++   "facts": [
++    {
++     "k": "動物取扱業",
++     "v": "日本ペットシッター協会登録 第9210号。第一種動物取扱業登録 190035B(種別: 保管)",
++     "src": "https://tetsunyabo.co.jp/",
++     "by": "site",
++     "checked": "2026-12-14"
++    },
++    {
++     "k": "対応する動物",
++     "v": "猫専門",
++     "src": "https://tetsunyabo.co.jp/",
++     "by": "site",
++     "checked": "2026-12-14"
++    }
++   ],
+    "web": {
+     "src": "https://tetsunyabo.co.jp/",
+     "checked": "2026-11-25",
