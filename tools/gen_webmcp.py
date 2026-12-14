@@ -4,9 +4,10 @@
 #   電話番号・口コミ・順位は入れない。webmcp.js（ブラウザのAIエージェント用の道具）が読む。
 # - 道具はすべて「見るだけ」。会社への問い合わせ・送信はしない（送信の再開は Nori さんの「再開して」まで）。
 import json, os, re
+from siteconf import HOST as _HOST, SITE as _SITE
 import paused
 
-SITE = "https://pet.shiokonbu.com"
+SITE = _SITE  # tools/siteconf.py
 
 # (カテゴリのID, 日本語の名前, このサイトのページ)
 CATS = [

@@ -5,6 +5,7 @@
 # 「地元のペットタクシーが見つからなかった県」だけは、非公開の事業者マスター（pet-db。電話だけで受けている会社も含む全国155社、2026-11-13時点）で数えた結果を書く。
 # マスターに会社を足したら NO_LOCAL_TAXI も直す。
 import json, os, re
+from siteconf import HOST as _HOST, SITE as _SITE
 
 _T = os.path.dirname(os.path.abspath(__file__))
 _E = json.load(open(os.path.join(_T, "emergency.json"), encoding="utf-8"))
@@ -53,7 +54,7 @@ for r in ROWS:
                    f"{r['emg']}社" if r["emg"] else "なし",
                    "あり" if r["local"] else "見つからず"])
 
-CITE = "ペットタクシー予約窓口「夜にペットが急変したら：47都道府県の夜間の動物病院と移動の手段しらべ（2026年11月）」https://pet.shiokonbu.com/guide/night-emergency-survey/"
+CITE = "ペットタクシー予約窓口「夜にペットが急変したら：47都道府県の夜間の動物病院と移動の手段しらべ（2026年11月）」" + _SITE + "/guide/night-emergency-survey/"
 
 NIGHT_ACCESS = dict(slug="night-emergency-survey",
  title="夜にペットが急変したら：47都道府県の夜間の動物病院と移動の手段しらべ（2026年11月）",

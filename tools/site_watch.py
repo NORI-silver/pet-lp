@@ -5,11 +5,13 @@ tools/site_watch.json にある公式サイトのページを開いて、デー�
 使い方：python3 tools/site_watch.py [出力.md]   外部ライブラリ不要。
 """
 import html, json, re, sys, time, unicodedata, urllib.request, urllib.parse, urllib.error, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from siteconf import HOST as _HOST, SITE as _SITE
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = json.load(open(os.path.join(ROOT, 'tools/site_watch.json')))['pages']
 # ふつうのブラウザと同じ名乗りにする（ロボットの名乗りだと 403 を返すサイトがあるため）
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
-UA2 = 'Mozilla/5.0 (compatible; pet-shiokonbu-sitewatch/1.0; +https://pet.shiokonbu.com/)'
+UA2 = 'Mozilla/5.0 (compatible; pet-shiokonbu-sitewatch/1.0; +' + _SITE + '/)'
 
 def norm(s):
     s = unicodedata.normalize('NFKC', s)

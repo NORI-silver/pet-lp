@@ -5,8 +5,10 @@
 #   python3 tools/indexnow.py --all            … sitemap の全部を送る（はじめの1回や、手で送り直すとき）
 #   python3 tools/indexnow.py <前> --dry       … 送らずに一覧だけ出す
 import glob, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from siteconf import HOST as _HOST, SITE as _SITE
 
-HOST = "pet.shiokonbu.com"
+HOST = _HOST  # tools/siteconf.py
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def key():

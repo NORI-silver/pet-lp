@@ -2,6 +2,7 @@
 使い方: python3 gen_areas.py /home/claude/pet-lp
 """
 import json, os, re, sys, html
+from siteconf import HOST as _HOST, SITE as _SITE
 
 import paused
 
@@ -9,10 +10,10 @@ ROOT = sys.argv[1]
 paused.remove_outputs(ROOT)
 # [B] 前の公開でサイトマップにあったURLを覚えておく（ページをまとめて消えたURLは、最後に近いページへ移す案内を書く。tools/moved.json）
 try:
-    _OLD_URLS = re.findall(r"<loc>https://pet\.shiokonbu\.com(/[^<]*)</loc>", open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read())
+    _OLD_URLS = re.findall(r"<loc>https?://[^/<]+(/[^<]*)</loc>", open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read())
 except Exception:
     _OLD_URLS = []
-SITE = "https://pet.shiokonbu.com"
+SITE = _SITE  # ドメインは tools/siteconf.py の1か所
 TODAY = "2026-10-30"  # 更新日（sitemap と記事の dateModified）
 PUBLISHED = "2026-10-27"  # ガイド記事の公開日
 

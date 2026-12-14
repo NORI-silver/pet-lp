@@ -3,6 +3,7 @@
 # どのページの下からも portal.py の短い表示（TRUST）でここへ来られる。誇張しない：いましていることだけを書く。
 # 運営者の表記は AGENTS.md のとおり「ペットのくらし窓口（ペットタクシーのサービス名は「ペットタクシー予約窓口」）」だけ。
 import json
+from siteconf import HOST as _HOST, SITE as _SITE
 
 SLUG = "about"
 TITLE = "運営者と掲載の基準｜ペットのくらし窓口"
@@ -50,7 +51,7 @@ def render(ctx):
     url = f"{SITE}/{SLUG}/"
     ld = '<script type="application/ld+json">\n' + json.dumps([
         {"@context": "https://schema.org", "@type": "AboutPage", "name": "運営者と掲載の基準", "url": url,
-         "publisher": {"@type": "Organization", "@id": "https://pet.shiokonbu.com/#org", "name": "ペットのくらし窓口"}},
+         "publisher": {"@type": "Organization", "@id": _SITE + "/#org", "name": "ペットのくらし窓口"}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "ペットのくらし窓口", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "運営者と掲載の基準", "item": url}]}],

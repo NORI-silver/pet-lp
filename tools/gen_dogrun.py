@@ -6,6 +6,7 @@
 # 守ること：順位・おすすめなし。電話番号なし。
 # 公式ページの情報だけ書く（書いていない項目は出さない）。データ：tools/dogrun.json（src は参考にした公式ページ）。
 import json, os, re
+from siteconf import HOST as _HOST, SITE as _SITE
 from facility_review_links import link as review_link
 
 # 複合施設はドッグラン単独の口コミと誤解しないよう、リンクの対象を明示する。
@@ -596,7 +597,7 @@ def _survey_pref_table(e, order):
 def _survey_body(e, order):
     nfee = sum(1 for d in RUNS if fee_tag(d)); nreg = sum(1 for d in RUNS if reg_tag(d)); nsz = sum(1 for d in RUNS if d.get("size"))
     nv, nvw = _cnt(RUNS, "need", r"混合|[0-9]種")
-    cite = "ペットタクシー予約窓口「全国のドッグランしらべ（2026年11月）」https://pet.shiokonbu.com/dogrun/survey/"
+    cite = "ペットタクシー予約窓口「全国のドッグランしらべ（2026年11月）」" + _SITE + "/dogrun/survey/"
     return (_p(f'<b>まとめ</b>：全国のドッグラン{TOTAL}か所（{len(BY)}都道府県）のうち、利用料が無料なのは、料金を書いている{nfee}か所のうち{nfree(RUNS)}か所（{_pct(nfree(RUNS), nfee)}）。'
                f'はじめに利用登録がいるのは、登録のことを書いている{nreg}か所のうち{nreg - nnoreg(RUNS)}か所（{_pct(nreg - nnoreg(RUNS), nreg)}）。小型犬のエリアがあるのは、エリアの区分を書いている{nsz}か所のうち{nsmall(RUNS)}か所（{_pct(nsmall(RUNS), nsz)}）。混合ワクチンの証明を求めるのは、必要なものを書いている{nvw}か所のうち{nv}か所（{_pct(nv, nvw)}）でした。')
             + _h("公営・お店や施設・高速道路のSA・PAでくらべる") + _kind_table(e)

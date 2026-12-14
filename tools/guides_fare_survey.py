@@ -2,6 +2,7 @@
 # 数字はすべて tools/display_companies.json（各社の公式サイトの料金表を当サイトが読み取ったもの）から、生成のたびに数える。手で数字を書かない。
 # 会社名は出さない（提携していない会社のため）。同じチェーンのお店は1社ずつ数える。お客さまに見せる金額は100円単位（AGENTS.md「料金は目安」）。
 import json, os, re, collections
+from siteconf import HOST as _HOST, SITE as _SITE
 from prefs import PREFS
 
 _D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "display_companies.json"), encoding="utf-8"))["companies"]
@@ -127,7 +128,7 @@ _pref_links = [(f"{r[0]}のペットタクシー", _FULL[r[0] if r[0] == "北海
 
 NOTE = ("金額は、各社の公式サイトの料金表を同じ式で計算した概算で、100円単位にまるめています。確定料金ではありません。"
         "当日の道順・渋滞・待ち時間などで変わります。お迎え料金・夜間の割増・待ち時間・高速代は、表に書いたもののほかは入っていません。")
-CITE = "ペットタクシー予約窓口「全国のペットタクシー料金しらべ（2026年11月）」https://pet.shiokonbu.com/guide/pet-taxi-fare-survey/"
+CITE = "ペットタクシー予約窓口「全国のペットタクシー料金しらべ（2026年11月）」" + _SITE + "/guide/pet-taxi-fare-survey/"
 
 FARE_SURVEY = dict(slug="pet-taxi-fare-survey",
  title="全国のペットタクシー料金しらべ（2026年11月）",
