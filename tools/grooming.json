@@ -91962,6 +91962,61 @@
    ]
   },
   {
+   "id": "G091",
+   "name": "Ricoco trimming",
+   "prefs": [
+    "群馬県"
+   ],
+   "url": "https://ricoco-trimming.com/",
+   "area": "前橋市",
+   "services": "トリミングサロン。送迎・出張トリミングあり",
+   "city": "前橋市",
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "不定休",
+     "src": "https://ricoco-trimming.com/",
+     "by": "site",
+     "checked": "2026-12-14"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "電話での予約・問い合わせ 9:00〜17:00（施術中は出られない場合あり）",
+     "src": "https://ricoco-trimming.com/3",
+     "by": "site",
+     "checked": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "id": "G-ST1669",
+   "name": "Dogsalon FAV",
+   "prefs": [
+    "埼玉県"
+   ],
+   "city": "川越市",
+   "url": "https://dogsalonfav.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "毎週火曜休み（ほか不定休あり）",
+     "src": "https://dogsalonfav.com/",
+     "by": "site",
+     "checked": "2026-12-14"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "シャンプーは16:00、カットは15:00まで",
+     "src": "https://dogsalonfav.com/",
+     "by": "site",
+     "checked": "2026-12-14"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "G066",
    "name": "自宅出張トリミング ホームトリマー（大阪のトリマー）",
    "prefs": [
@@ -95023,16 +95078,44 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "G091",
-   "name": "Ricoco trimming",
+   "id": "G-HT146",
+   "name": "Dog salon Blutopy",
    "prefs": [
-    "群馬県"
+    "山形県"
    ],
-   "url": "https://ricoco-trimming.com/",
-   "area": "前橋市",
-   "services": "トリミングサロン。送迎・出張トリミングあり",
-   "city": "前橋市",
-   "facts": []
+   "city": "西村山郡大江町",
+   "url": "https://dogsalon-blutopy.studio.site/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "日曜・祝日休み",
+     "src": "https://dogsalon-blutopy.studio.site/#access",
+     "by": "site",
+     "checked": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "id": "G-HT174",
+   "name": "Pet Salon LOU♡LOU(ペットサロン ルル)",
+   "prefs": [
+    "北海道"
+   ],
+   "city": "苫小牧市",
+   "url": "https://loulou1.jp/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "シャンプーは18:00、カットは16:30まで（犬種・カット内容により要相談）",
+     "src": "https://loulou1.jp/#faq",
+     "by": "site",
+     "checked": "2026-12-14"
+    }
+   ]
   },
   {
    "id": "G098",
@@ -95124,19 +95207,6 @@
    "services": "トリミングサロン",
    "shop": true,
    "cat": true,
-   "facts": [],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "G-ST1669",
-   "name": "Dogsalon FAV",
-   "prefs": [
-    "埼玉県"
-   ],
-   "city": "川越市",
-   "url": "https://dogsalonfav.com/",
-   "services": "トリミングサロン",
-   "shop": true,
    "facts": [],
    "checked": "2026-11-23"
   },
@@ -96224,18 +96294,6 @@
    "facts": []
   },
   {
-   "id": "G-HT146",
-   "name": "Dog salon Blutopy",
-   "prefs": [
-    "山形県"
-   ],
-   "city": "西村山郡大江町",
-   "url": "https://dogsalon-blutopy.studio.site/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": []
-  },
-  {
    "id": "G-HT163",
    "name": "POCO PERRO 宮の森",
    "prefs": [
@@ -96243,18 +96301,6 @@
    ],
    "city": "札幌市",
    "url": "https://poco-perro.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": []
-  },
-  {
-   "id": "G-HT174",
-   "name": "Pet Salon LOU♡LOU(ペットサロン ルル)",
-   "prefs": [
-    "北海道"
-   ],
-   "city": "苫小牧市",
-   "url": "https://loulou1.jp/",
    "services": "トリミングサロン",
    "shop": true,
    "facts": []
