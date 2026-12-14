@@ -197,4 +197,9 @@ REL_FIRST = {
     "pet-bee-sting": ["pet-snake-bite", "dog-emergency-hospital", "dog-anemia"],
     "dog-nail-trim": ["trimming-cost", "puppy-first-week", "dog-walk-manners"],
     "dog-pregnancy": ["dog-emergency-hospital", "puppy-first-week", "dog-vaccine"],
+    "dog-corneal-ulcer": ["dog-eye", "dog-dry-eye", "dog-cataract"],
+    "dog-megaesophagus": ["dog-vomiting", "dog-hypothyroid", "dog-addison"],
+    "dog-osteosarcoma": ["dog-limping", "dog-skin-lumps", "dog-lymphoma"],
+    "dog-laryngeal-paralysis": ["dog-cough", "dog-heatstroke", "dog-tracheal-collapse"],
+    "dog-degenerative-myelopathy": ["dog-disc-herniation", "dog-dementia", "pet-senior-age"],
 }
