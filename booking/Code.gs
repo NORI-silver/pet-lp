@@ -733,6 +733,14 @@ function extAsk_(p) {
   var alts = String(p.alts || '').split(',').map(function (x) { return clip_(x, 40).trim(); }).filter(function (x) { return x && x !== fid; }).slice(0, 6);
   return extCreate_(cat, fid, t, { name: name, email: email, tel: tel, text: clip_(p.text, 3000), page: clip_(p.page, 200), fv: fv, alts: alts, from: '', pickupAt: Number(p.pickup_at) || 0 });
 }
+// 返事の期限が日本時間の21時〜10時に入るときは、翌朝10時（その日の朝なら当日10時）まで延ばす
+function extDayDue_(d) {
+  var h = Number(Utilities.formatDate(d, 'Asia/Tokyo', 'H'));
+  if (h >= 10 && h < 21) return d;
+  var day = new Date(d.getTime() + (h >= 21 ? 24 * 3600e3 : 0));
+  var ten = new Date(Utilities.formatDate(day, 'Asia/Tokyo', "yyyy-MM-dd'T'10:00:00+09:00"));
+  return ten > d ? ten : d;
+}
 function extCreate_(cat, fid, t, o) {
   var test = /^\s*テスト/.test(o.name) || o.email.toLowerCase() === String(adminEmail_()).toLowerCase();
   var x = xrows_(xreqSheet_()), now = new Date(), today = Utilities.formatDate(now, 'Asia/Tokyo', 'yyyyMMdd');
@@ -742,6 +750,7 @@ function extCreate_(cat, fid, t, o) {
   if (!t.keep && !replied && mine.filter(function (r) { return r['結果'] === XREQ_ST.NONE; }).length >= EXT_NOREPLY_MAX) return { ok: false, error: 'no_reply_company' };
   var lag = t.form || t.find ? EXT_FORM_LAG_H * 3600e3 : 0; // フォームの会社は届くのが遅れる
   var sendAt = extNextSend_(now), due = new Date(sendAt.getTime() + lag + (EXT_WAIT_H[cat] || 24) * 3600e3);
+  due = extDayDue_(due); // 夜中に切れる期限は翌朝10時まで延ばす（2026-12-15 22時の依頼が0:21で切れた。タクシーは下でお迎えの1時間前までに縮める）
   if (cat === 'taxi' && o.pickupAt) { // タクシーはお迎えの1時間前には返事がそろうように。間に合わないときは送らない
     var lim = new Date(o.pickupAt - 3600e3);
     if (sendAt.getTime() + lag + 30 * 60e3 > lim.getTime()) return { ok: false, error: 'too_late', send_at: extFmt_(sendAt) };
