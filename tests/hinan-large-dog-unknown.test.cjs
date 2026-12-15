@@ -1,0 +1,25 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const data = JSON.parse(fs.readFileSync('hinan/munis.json', 'utf8'));
+const text = p => fs.readFileSync('hinan/' + p + '/index.html', 'utf8');
+const row = (pref, name) => data[pref].find(r => r[0] === name);
+
+const iruma = text('saitama/iruma-shi');
+const fujimi = text('nagano/fujimi-machi');
+const tomisato = text('chiba/tomisato-shi');
+assert.match(iruma, /hk-p-l"><div class="hk-v hard"/);
+assert.match(iruma, /ケージに入れられないペットは原則として避難所では受け入れられません/);
+assert.match(row('埼玉県', '入間市')[7][4], /原則受け入れ不可/);
+assert.match(row('埼玉県', '入間市')[7][1], /ケージに入れることが原則/);
+assert.match(fujimi, /hk-p-l"><div class="hk-v hard"/);
+assert.match(fujimi, /避難所の一覧は未決定/);
+assert.doesNotMatch(fujimi, /大きさ・ケージ・過ごす場所の決まり/);
+assert.match(row('長野県', '富士見町')[7][4], /未決定/);
+assert.match(tomisato, /hk-p-l"><div class="hk-v yes"/);
+assert.match(tomisato, /指定された場所でリードでつな/);
+const answers = Object.values(data).flat().map(r => r[7]?.[4]);
+assert(answers.filter(v => v === '大型犬の受け入れ条件は要確認です。').length > 400);
+assert(!answers.includes('犬の大きさによる区別はありません。'));
+assert(answers.some(v => v && /大型犬を避難所で受け入れない/.test(v)));
+assert.match(text('saitama'), /大型犬の受け入れ条件は要確認/);
+console.log('Unknown, cage-required, tether and explicit denial stay distinct.');

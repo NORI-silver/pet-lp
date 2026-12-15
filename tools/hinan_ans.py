@@ -35,9 +35,7 @@ def _verdict(nm, pid, f, large):
                 "ok": ("yes", "連れて行けます（つないで過ごす）"), "cage": ("hard", "ケージに入る大きさまで"),
                 "no": ("no", "避難所に入れないことがあります"), "nobig": ("hard", "入れないこともあります"),
                 "hard": ("hard", "むずかしいことがあります"), "small": ("hard", "むずかしいことがあります"),
-                "none": ("yes", "大きさで分けていません")}[k]
-        if k == "none":
-            txt = f"{nm}の決まりに、犬の大きさによる区別はありません。国の手引きでも、同行避難は大きさにかかわらず「犬や猫など」が対象です。ケージに入らない子は、人と別の場所にリードでつなぐ形がほとんどです。"
+                "none": ("hard", "受け入れ条件は要確認")}[k]
         return head[0], head[1], txt
     v = f.get({"s": "dog", "c": "cat", "r": "small", "b": "bird", "t": "reptile"}[pid])
     lab = {"s": "犬", "c": "猫", "r": "うさぎ・小動物", "b": "鳥", "t": "爬虫類"}[pid]
@@ -144,10 +142,17 @@ def block(e, it, pf, large, shelter_note=False, title=None):
         alts = "".join(f'<li><a href="{e(u)}"><span class="i" aria-hidden="true">{i}</span><span><b>{e(t)}</b><small>{e(s)}</small></span></a></li>'
                        for i, t, u, s in private_links(pf, p))
         car = "車の中で過ごすときは、エコノミークラス症候群と暑さに気をつけ、ペットは車内に置きっぱなしにしない。" if p in ("s", "l") else ""
-        prep = (it.get("decision_large_prep") or PREP[p]) if p == "l" else PREP[p]
+        prep = PREP[p]
+        if p == "l":
+            prep = it.get("decision_large_prep") or (
+                ["ケージの条件と開設する避難所を確かめる", "リード・首輪と接種の記録を用意する", "入れないときに備えて別の行き先を決めておく"]
+                if large[0] == "none" else PREP[p])
+        panel_where = where
+        if p == "l" and large[0] == "none" and not it.get("place") and not it.get("decision_place"):
+            panel_where = f"{nm}で大型犬が過ごす場所は、開設する避難所の案内を確かめましょう。"
         panels.append(
             f'<div class="hk-p hk-p-{p}"><div class="hk-v {cls}"><span class="i" aria-hidden="true">{ic2}</span><div><b>{e(lab)}：{e(head)}</b><p>{e(why)}</p></div></div>'
-            f'<h3>🏠 どこで過ごす？</h3><p class="hk-x">{e(where)}</p>'
+            f'<h3>🏠 どこで過ごす？</h3><p class="hk-x">{e(panel_where)}</p>'
             f'<h3>☑️ 今日やっておく準備</h3><ul class="hk-c">' + "".join(f"<li>{e(x)}</li>" for x in prep + COMMON) + "</ul>"
             f'<h3>🚗 避難所に入れないとき・長引くとき</h3><p class="hk-x">在宅避難（家が安全なら）・車の中・親戚や知人の家のほか、民間の預け先もあります。{e(car)}</p>'
             f'<ul class="hk-a">{alts}</ul></div>')
