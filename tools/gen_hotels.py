@@ -307,6 +307,25 @@ CAT = dict(slug=SLUG, name="ペットホテル", unit="件", h1=H1, items=ACT, c
 
 # 2026-11-22：件数は足りても中身が薄い県（新しい薄いページは作らない。全国のページには載る）。中身を足したら外す
 CAT["meta_fn"] = _meta
+
+
+def _answer_lead(place, rs):
+    """「{地域}のペットホテルの料金の目安」の答え（公式サイトの1泊の基本料金と、データにある受け入れ条件だけ）。2026-12-17"""
+    ys = _stay_yens(rs)
+    out = []
+    if len(ys) >= 3:
+        lo, hi = (ys[len(ys) // 10], ys[-1 - len(ys) // 10]) if len(ys) >= 10 else (ys[0], ys[-1])
+        out.append(("1泊の料金の目安", f"{place}のペットホテルの1泊の料金は、公式サイトに書いてある基本料金で{lo:,}円〜{hi:,}円です。犬の大きさ・季節・時間外で変わります。"))
+    feat = [lab for k, lab in (("cat", "猫も泊まれるホテル"), ("pickup", "送迎のあるホテル"), ("large", "大型犬を泊められるホテル"), ("vet", "動物病院が運営するホテル"))
+            if any(h.get(k) or (k == "cat" and h.get("cat_only")) for h in rs)]
+    if feat:
+        out.append(("選ぶポイント", f"{place}には{'、'.join(feat)}があります。下の表で受け入れの条件をくらべられます。"))
+    return out
+
+
+CAT["answer_lead"] = _answer_lead
+CAT["answer_h"] = lambda place, rs: f"{place}のペットホテルの料金の目安と選ぶポイント" if len(_stay_yens(rs)) >= 3 else f"{place}のペットホテルを選ぶポイント"
+CAT["near_cities"] = True
 CAT["no_page"] = ('愛媛県',)  # 2026-12-06：青森・岐阜・山梨・富山・山形は中身が足りたので外した（愛媛は2件で薄い）
 CAT["split"] = 20  # 2026-12-07：20件より多い県も市のページに分ける（高崎・郡山・和歌山など。薄い市は prefpages_no_city.json）
 CAT["city_min"] = 5  # 2026-12-07：ペットホテルは5件以上の市区町村にページを作る（作り直して薄い市は prefpages_no_city.json で県のページに残す）

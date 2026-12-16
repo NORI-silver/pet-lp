@@ -812,6 +812,12 @@ def render_pref(ctx, pf, rs):
     _tf, _ts = nfree(rs), nsmall(rs)
     _tx = "・".join(x for x in [f"無料{_tf}か所" if _tf else "", f"小型犬エリア{_ts}か所" if _ts else ""] if x) or "料金・登録・利用時間"
     title = f"{pf}のドッグラン{n}か所｜{_tx}" + (f"（{ctext}）" if ctext and len(ctext) <= 14 else "") + "｜ペットタクシー予約窓口"
+    # [B] 2026-12-17：ランの少ない県（6か所まで）は、名前で探す人のために題名に公営のランの名前を1〜2つ（例：沖縄「八重島公園 ドッグラン」）
+    if n <= 6:
+        _pub = [re.sub(r"\s*(のドッグラン|ドッグラン)$", "", d["name"]).strip() for d in rs if kind(d) == "公営"][:2]
+        _t = f"{pf}のドッグラン{n}か所｜" + "・".join(_pub) + (f"・{_tx}" if _tx else "")
+        if _pub and len(_t) <= 40: title = _t
+        elif _pub and len(f"{pf}のドッグラン{n}か所｜" + "・".join(_pub)) <= 40: title = f"{pf}のドッグラン{n}か所｜" + "・".join(_pub)
     names = "、".join(d["name"] for d in rs[:2])
     desc = (f"{pf}のドッグラン{n}か所（{kind_counts_text(rs)}。{names}{'など' if n > 2 else ''}）を、公式ページに書いてある料金・利用登録・利用時間・"
             f"エリアの区分つきでまとめました。利用料が無料は{nfree(rs)}か所。")

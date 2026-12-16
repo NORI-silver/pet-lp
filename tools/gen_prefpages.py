@@ -169,9 +169,11 @@ def answer_html(e, cat, pf, rs, faq, facts):
     def first(a):
         m = _re.match(r"^(.+?。)(?![）」])", a)
         return m.group(1) if m else a
-    kv = "".join(f'<li><b class="k">{e(q)}</b>{e(first(a))}</li>' for q, a in faq[:3])
+    lead = cat["answer_lead"](pf, rs) if cat.get("answer_lead") else []  # 分野ごとに、そのページの事実で先に答える行（ペットホテルは1泊の料金の目安。2026-12-17）
+    kv = "".join(f'<li><b class="k">{e(q)}</b>{e(first(a))}</li>' for q, a in (lead + faq[:3])[:4])
     more = ("<ul>" + "".join(f"<li>{e(x)}</li>" for x in rest) + "</ul>") if rest else ""
-    return (f'<div class="art pp-ans"><div class="answer"><h2 id="answer">{e(pf)}の{e(cat["name"])}のポイント</h2><ul class="kv">{kv}</ul></div>'
+    h2 = cat["answer_h"](pf, rs) if cat.get("answer_h") else f"{pf}の{cat['name']}のポイント"
+    return (f'<div class="art pp-ans"><div class="answer"><h2 id="answer">{e(h2)}</h2><ul class="kv">{kv}</ul></div>'
             f'{_V.stats(tiles)}{more}</div>')
 
 # [B] 2026-11-16 GSC：県のページが「料金」の検索で出てもクリックが少ない。説明文で、公式サイトに書いてあるいちばん安い1回の料金を先に答える。
@@ -213,6 +215,19 @@ def render_pref(ctx, cat, pf, rows, city=None):
     if city:
         sib = [c for c in split_pref(cat, pf, rows[pf])[0] if c != city]
         near_html = (f'<p><a href="{href(cat, pf)}">{e(pf)}の{e(name)}（{len(rows[pf])}{e(unit)}）</a>' + ("・同じ県の市：" + "、".join(f'<a href="{chref(cat, pf, c)}">{e(c)}</a>' for c in sib) if sib else "") + '</p>')
+    # [B] 2026-12-17：市区町村のページどうしを近い順に3つつなぐ（区のページへの内部リンク。cat["near_cities"] の分野だけ）
+    near_city_html = ""
+    if city and cat.get("near_cities"):
+        import geodata as _GD, math as _m
+        _me = _GD.city_ll(pf, city)
+        _sib = [c for c in split_pref(cat, pf, rows[pf])[0] if c != city]
+        if _me and _sib:
+            def _dist(c):
+                ll = _GD.city_ll(pf, c)
+                return _m.hypot(ll[0] - _me[0], (ll[1] - _me[1]) * _m.cos(_m.radians(_me[0]))) if ll else 9e9
+            _nb = [c for c in sorted(_sib, key=_dist) if _dist(c) < 9e9][:3]
+            if _nb:
+                near_city_html = (f'<p class="pp-near">{e(city)}の近くの{e(name)}：' + "・".join(f'<a href="{chref(cat, pf, c)}">{e(c)}の{e(name)}</a>' for c in _nb) + '</p>')
     city_links = ""
     if cities:
         city_links = (f'<div class="emg-tips pp-cities"><h2 style="font-size:1.05em;margin:0 0 6px">市区町村からさがす</h2><p class="pp-nav">' +
@@ -293,7 +308,7 @@ def render_pref(ctx, cat, pf, rows, city=None):
       <p class="emg-free">{e(cat.get("free", "この一覧は無料の情報です。事業者からお金をもらっていません。おすすめ順や点数順ではありません。" + ("料金は公式サイトに書いてあるものだけを、情報の時点つきで載せています。" if any(it.get("facts") for it in rs) else "料金は載せていないので、それぞれに直接おたずねください。")))}</p>
       {seo["section"] + chr(10) + "      " if seo.get("section") else ""}{cat["extra"](e, pf) if cat.get("extra") else ""}{city_links}
       {cat["fac_chips"](e, pf) + chr(10) + "      " if cat.get("fac_chips") else ""}<section class="emg-pref" data-pref="{e(pf)}"><h2 style="font-size:1.15em">{e(cat.get("list_h", name))}（{e(place)}・{len(show)}{e(unit)}{'・ほかの市区町村' if cities else ''}）</h2>{cards}</section>
-      {answer_html(e, cat, place, rs, faq, facts)}{__import__('hub_price').box(cat['slug'], rs, place, e)}
+      {near_city_html}{answer_html(e, cat, place, rs, faq, facts)}{__import__('hub_price').box(cat['slug'], rs, place, e)}
       {table_html(e, cat, show)}
       {fact_table_html(e, cat, place, show)}
       {seo["extra_after"](e) + chr(10) + "      " if seo.get("extra_after") else ""}{cat["extra_after"](e, pf) if cat.get("extra_after") else ""}
