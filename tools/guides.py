@@ -890,6 +890,9 @@ GUIDES.extend(TOPIC_GUIDES44)
 # 第45弾：移動・お出かけ（猫の通院・犬の病院嫌い・車の遠出・引っ越し当日・猫の車酔い）。2026-12-16
 from guides_topics45 import TOPIC_GUIDES45
 GUIDES.extend(TOPIC_GUIDES45)
+# 第46弾：毎日の世話（散歩の時間・留守番の時間・猫の多頭飼い）。2026-12-17
+from guides_topics46 import TOPIC_GUIDES46
+GUIDES.extend(TOPIC_GUIDES46)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
