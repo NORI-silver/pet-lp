@@ -212,4 +212,9 @@ REL_FIRST = {
     "dog-prostate": ["dog-incontinence", "dog-uti", "dog-bladder-stones"],
     "dog-elbow-dysplasia": ["dog-hip-dysplasia", "dog-arthritis", "dog-osteosarcoma"],
     "dog-myasthenia-gravis": ["dog-megaesophagus", "dog-laryngeal-paralysis", "dog-degenerative-myelopathy"],
+    "cat-vet-visit": ["cat-car-sickness", "dog-vet-visit-fear", "cat-aggression"],
+    "dog-vet-visit-fear": ["cat-vet-visit", "dog-car-sickness", "dog-road-trip"],
+    "dog-road-trip": ["dog-car-sickness", "pet-car-safety", "pet-overseas-travel"],
+    "moving-day-pet": ["moving-with-pet", "cat-escape", "dog-road-trip"],
+    "cat-car-sickness": ["cat-vet-visit", "pet-car-safety", "cat-heatstroke"],
 }
