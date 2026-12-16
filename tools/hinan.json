@@ -3236,16 +3236,20 @@
    "name": "品川区",
    "kind": "city",
    "policy": "2024年度に、すべての避難所でペット同行避難を受け入れる体制を整えた（ペットの受け入れスペースと物資の備え）。",
-   "animals": null,
-   "no": null,
+   "animals": "犬・猫・小動物など（ウサギ・ハムスターなど）。すべての区民避難所でペット同行避難を受け入れる。",
+   "no": "危険性の高い動物や、水槽での飼育など専門的な設備や環境が必要な動物は対象外。",
    "size": null,
-   "cage": null,
-   "rules": [],
-   "place": null,
+   "cage": "ペットは必ずケージに入れて避難し、避難所でもケージに入れて管理する（区もケージやペットシーツなど一部の物資を備蓄）。",
+   "rules": [
+    "ペットの世話や食料などの用意は飼い主が行う",
+    "ペットスペースからの無断移動は禁止",
+    "ペットスペースの清掃や見回りは飼い主で分担する"
+   ],
+   "place": "ペットはペットスペースで生活する。屋外に設けられている避難所もある。",
    "flags": {
-    "dog": null,
-    "cat": null,
-    "small": null,
+    "dog": "yes",
+    "cat": "yes",
+    "small": "yes",
     "bird": null,
     "reptile": null,
     "large": null
@@ -3254,6 +3258,10 @@
     [
      "品川区「イオンペット株式会社と災害時協定締結 ペット同行避難の避難所受入体制を強化」",
      "https://www.city.shinagawa.tokyo.jp/kusei/press_release/1008314/1009329.html"
+    ],
+    [
+     "品川区「ペット同行避難」",
+     "https://www.city.shinagawa.tokyo.jp/bosai/bosai/1003281/1011334.html"
     ]
    ],
    "map": [
@@ -4926,9 +4934,12 @@
    "animals": null,
    "no": null,
    "size": null,
-   "cage": "ケージなどを用意し、リードを付けて避難する。",
-   "rules": [],
-   "place": null,
+   "cage": "ペットは指定された場所に必ずつなぐか、檻やカゴの中で飼う。",
+   "rules": [
+    "ペットの飼育と飼育場所の清掃は飼い主が全責任を負う",
+    "フードと水は少なくとも5日分（できれば7日分）"
+   ],
+   "place": "ペットの飼育場所は原則として屋外。",
    "flags": {
     "dog": null,
     "cat": null,
@@ -4941,6 +4952,10 @@
     [
      "高槻市「避難所運営と生活について」",
      "https://www.city.takatsuki.osaka.jp/soshiki/2/77358.html"
+    ],
+    [
+     "高槻市「避難所運営マニュアル」（PDF）",
+     "https://www.city.takatsuki.osaka.jp/uploaded/attachment/1717.pdf"
     ]
    ],
    "map": [
@@ -11062,22 +11077,24 @@
    "name": "富士市",
    "kind": "city",
    "policy": "ペットと一緒に指定避難所へ避難する「同行避難」をすすめている。50か所の指定避難所にペット避難スペースを用意している。",
-   "animals": null,
-   "no": null,
-   "size": null,
-   "cage": null,
+   "animals": "犬や猫のほか、原則としてうさぎや鳥などの小動物で、クレートやケージで過ごせる動物。",
+   "no": "大型の動物や危険な動物など、専用の飼育設備が必要な動物は、飼い主が別の対応をとる。",
+   "size": "原則、キャリーバッグやケージに入り、飼い主が持ち運べるペットに限る。入りきらないペットは、スペースに余裕があり、伸びないリードでつないでかみつき事故が起きない場合に受け入れを判断する。",
+   "cage": "ペットは指定された場所に必ずつなぐか、ケージなどの中で飼う。",
    "rules": [
     "ペットスペースは飼い主どうしで運営する",
-    "まず飼い主3〜5人で集まり、代表と本部への連絡係2人を決める"
+    "まず飼い主3〜5人で集まり、代表と本部への連絡係2人を決める",
+    "ペットスペースは避難した飼い主同士で「飼い主の会」をつくって運営し、清掃や給餌の時間を決める",
+    "毎年狂犬病予防注射を受け、鑑札と注射済票を着ける"
    ],
-   "place": "50か所の指定避難所に用意されたペット避難スペース。",
+   "place": "50か所の指定避難所に用意されたペット避難スペースで過ごす。",
    "flags": {
-    "dog": null,
-    "cat": null,
-    "small": null,
-    "bird": null,
+    "dog": "yes",
+    "cat": "yes",
+    "small": "yes",
+    "bird": "yes",
     "reptile": null,
-    "large": null
+    "large": "cond"
    },
    "links": [
     [
@@ -11087,6 +11104,14 @@
     [
      "富士市「スターターキットの手順書」（PDF）",
      "https://www.city.fuji.shizuoka.jp/documents/945/tezyunnsyo.pdf"
+    ],
+    [
+     "富士市「指定避難所のペットスペース」",
+     "https://www.city.fuji.shizuoka.jp/1030050000/p007720.html"
+    ],
+    [
+     "富士市「ペットとの同行避難」",
+     "https://www.city.fuji.shizuoka.jp/1030050000/p007721.html"
     ]
    ],
    "map": null,
@@ -12050,24 +12075,32 @@
    "name": "神栖市",
    "kind": "city",
    "policy": "大雨などのときに開く自主避難所には、ペットを連れて行けない。",
-   "animals": null,
-   "no": null,
+   "animals": "犬（特定犬は除く）と猫。",
+   "no": "茨城県の条例で決められた特定犬は受け入れない。狂犬病予防注射を受けていない犬も受け入れない。",
    "size": null,
-   "cage": null,
-   "rules": [],
-   "place": null,
+   "cage": "飼い主がケージやキャリーバッグを用意していること。",
+   "rules": [
+    "えさ・水・ペットシーツ・ごみ袋などを用意し、飼育や掃除は飼い主が行う",
+    "基本的なしつけ（ほえない・飼い主の指示に従う）ができていること",
+    "犬は狂犬病予防注射済票を見せる"
+   ],
+   "place": "人とペットの居住スペースは分ける。かみす防災アリーナと若松公民館は屋内の一部で飼える。それ以外の避難所は、建物の軒下や駐輪場など、できるだけ雨風をしのげる屋外で飼う。",
    "flags": {
-    "dog": null,
-    "cat": null,
+    "dog": "yes",
+    "cat": "yes",
     "small": null,
     "bird": null,
     "reptile": null,
-    "large": null
+    "large": "cond"
    },
    "links": [
     [
      "神栖市「自主避難所」",
      "https://www.city.kamisu.ibaraki.jp/living/safety/1000876/1000886.html"
+    ],
+    [
+     "神栖市「ペットとの同行避難」",
+     "https://www.city.kamisu.ibaraki.jp/living/safety/1000900/1000901/1006683.html"
     ]
    ],
    "map": [
@@ -12372,7 +12405,7 @@
    "kind": "city",
    "policy": "在宅避難でも避難先でも、ペットを飼うのに必要なものは飼い主が用意する。まず自分の安全を守り、そのうえでペットの安全と健康を守る。",
    "animals": null,
-   "no": null,
+   "no": "ペットの種類によっては、避難所で受け入れできないこともある。",
    "size": null,
    "cage": "ケージやキャリーバッグに入るのを嫌がらないよう、ふだんから慣らしておく。避難のときの必需品にキャリーバッグやケージを入れる。",
    "rules": [
@@ -12380,7 +12413,7 @@
     "首輪と迷子札、マイクロチップを付ける",
     "犬は鑑札と狂犬病予防注射済票を付ける"
    ],
-   "place": null,
+   "place": "ペットは屋外の決まった場所で、ケージに入れるなどして飼う。",
    "flags": {
     "dog": null,
     "cat": null,
@@ -12397,6 +12430,10 @@
     [
      "東広島市「ペット災害手帳を作成しました！」",
      "https://www.city.higashihiroshima.lg.jp/soshiki/seikatsukankyo/5/9/45944.html"
+    ],
+    [
+     "東広島市「ペット防災手帳」（PDF）",
+     "https://www.city.higashihiroshima.lg.jp/material/files/group/204/PET-TECHO3.pdf"
     ]
    ],
    "map": null,
@@ -17472,27 +17509,31 @@
    "kind": "city",
    "policy": "災害のときは、飼っているペットを連れて指定緊急避難場所などへ避難する「同行避難」を案内している（市の動物愛護センターの資料）。避難所では、ペットは人の居室には入れない（盲導犬などはのぞく）。",
    "animals": null,
-   "no": null,
+   "no": "大型動物や危険動物は、避難所に連れてくることを断る。",
    "size": null,
-   "cage": null,
+   "cage": "ペットは指定された場所でつなぐか、檻（ケージ）に入れて飼う。",
    "rules": [
     "ペットは人の居室に入れない（盲導犬などの補助犬はのぞく）",
     "避難所のルールを守る",
     "フード・水・ペットシーツ・リード・薬などの避難用品を用意する"
    ],
-   "place": "人の居室とは別（くわしい場所は書いていない）。",
+   "place": "犬・猫などのペットは、避難所の居住スペースに入れない。避難所の敷地の一角に屋根を設けて収容場所とする。",
    "flags": {
     "dog": null,
     "cat": null,
     "small": null,
     "bird": null,
     "reptile": null,
-    "large": null
+    "large": "no"
    },
    "links": [
     [
      "大津市「ペットの飼い主等への災害に備えた啓発について（ペット同行避難、避難後の生活等）」（2025年5月、PDF）",
      "https://www.city.otsu.lg.jp/material/files/group/129/2025052126.pdf"
+    ],
+    [
+     "大津市「避難所運営マニュアル」（PDF）",
+     "https://www.city.otsu.lg.jp/material/files/group/113/hinanjyounneimanyuaru.pdf"
     ]
    ],
    "map": null,
@@ -17862,27 +17903,31 @@
    "kind": "city",
    "policy": "市の防災マップ（やさしい日本語版）で、災害のときにペットと一緒に逃げられるよう、ふだんからしつけや予防接種をしておくよう呼びかけている。",
    "animals": null,
-   "no": null,
+   "no": "大型動物・危険動物・蛇などの爬虫類の同行は原則禁止。",
    "size": null,
-   "cage": "持ち物にキャリーバッグ・ケージをあげている。",
+   "cage": "ケージなどがないペットの受け入れは原則禁止。",
    "rules": [
     "ペットフード・飲み水・ペットシート・キャリーバッグかケージ・リードを用意する",
     "ふだんからしつけと予防接種をしておく",
     "首輪に連絡先を書くなど、はぐれたときに備える"
    ],
-   "place": null,
+   "place": "避難所の居住スペースには、原則としてペットを持ちこめない。受け入れ場所は、避難所の敷地内の屋外部分に指定スペースを確保する。",
    "flags": {
     "dog": null,
     "cat": null,
     "small": null,
     "bird": null,
-    "reptile": null,
-    "large": null
+    "reptile": "no",
+    "large": "no"
    },
    "links": [
     [
      "東近江市「防災マップ（やさしい日本語版）5〜6ページ」（PDF）",
      "https://www.city.higashiomi.shiga.jp/_res/projects/default_project/_page_/001/002/000/bosai_map_05-06_plainjapaneser3.pdf"
+    ],
+    [
+     "東近江市「避難所運営マニュアル」（PDF）",
+     "https://www.city.higashiomi.shiga.jp/_res/projects/default_project/_page_/001/010/822/hinanjyo_manual.pdf"
     ]
    ],
    "map": null,
@@ -19084,12 +19129,12 @@
    "animals": null,
    "no": null,
    "size": null,
-   "cage": "ケージに慣らし、訓練もしておく。",
+   "cage": "ペットは指定された場所に必ずつなぐか、檻の中で飼う。",
    "rules": [
     "ペットフードは持っていく（非常持ち出し袋に準備）",
     "ワクチン接種や寄生虫の駆除、マイクロチップの装着もすすめている"
    ],
-   "place": null,
+   "place": "犬・猫などの動物は、屋外の所定の場所で管理する。",
    "flags": {
     "dog": null,
     "cat": null,
@@ -19102,6 +19147,10 @@
     [
      "鶴岡市「災害時のペットとの同行避難について」（2020年8月、PDF）",
      "https://www.city.tsuruoka.lg.jp/anzen/kokorogamae/doukouhinan.files/20200831_01.pdf"
+    ],
+    [
+     "鶴岡市「避難所運営マニュアル」（PDF）",
+     "https://www.city.tsuruoka.lg.jp/anzen/information/unneimanyuaru.files/20200903_01.pdf"
     ]
    ],
    "map": null,
