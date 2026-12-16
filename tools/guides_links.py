@@ -217,4 +217,7 @@ REL_FIRST = {
     "dog-road-trip": ["dog-car-sickness", "pet-car-safety", "pet-overseas-travel"],
     "moving-day-pet": ["moving-with-pet", "cat-escape", "dog-road-trip"],
     "cat-car-sickness": ["cat-vet-visit", "pet-car-safety", "cat-heatstroke"],
+    "dog-walk-time": ["dog-walk-manners", "dog-heatstroke", "dog-home-alone"],
+    "dog-home-alone": ["dog-noise-fear", "dog-walk-time", "sitter-or-hotel"],
+    "cat-multi-cat": ["cat-aggression", "cat-scratching", "cat-litter-problems"],
 }
