@@ -153,23 +153,33 @@ def _stay_yens(rs):
 
 
 def _meta(place, rs, title, desc):
-    """県・市区町村のページのタイトルと説明文に、公式サイトに出ている1泊の料金を入れる（3件以上のとき）。
-    2026-12-04 Nori「もっとやれ」：「ペットホテル」で品川区・目黒区・千葉市のページが6〜8位なのにクリック0。検索結果で料金が見えるように。"""
+    """県・市区町村のページのタイトルと説明文。公式サイトに出ている1泊の料金（3件以上のとき）と、データにある条件（猫・送迎・大型犬）だけを使う。
+    2026-12-04 Nori「もっとやれ」：「ペットホテル」で品川区・目黒区・千葉市のページが6〜8位なのにクリック0。
+    2026-12-16 Nori「SEOつよくして」：件数と、そのページのホテルに当てはまる条件だけをタイトルに出す（当てはまらない条件の言葉は出さない）。"""
+    import re as _re
     ys = _stay_yens(rs)
-    if len(ys) < 3:
-        return title, desc
-    t2 = f"{place}のペットホテル｜1泊{ys[0]:,}円から・大型犬・猫・夜間｜ペットのくらし窓口"
-    if len(t2) <= 45: title = t2
-    lo, hi = (ys[len(ys) // 10], ys[-1 - len(ys) // 10]) if len(ys) >= 10 else (ys[0], ys[-1])
-    add = f"1泊の料金は{lo:,}円〜{hi:,}円のホテルが多めです。" if len(ys) >= 10 else f"1泊の料金は{lo:,}円〜{hi:,}円です。"
-    head, sep, rest = desc.partition("探す方へ。")
-    if sep:
-        parts = [x for x in rest.split("。") if x]
-        for drop in range(len(parts) + 1):
-            body = "。".join(parts[:len(parts) - drop]) + ("。" if len(parts) > drop else "")
-            new = head + sep + add + body
-            if len(new) <= 160:
-                return title, new
+    n = len(rs)
+    feat = [lab for k, lab in (("cat", "猫OK"), ("pickup", "送迎あり"), ("large", "大型犬OK"))
+            if any(h.get(k) or (k == "cat" and h.get("cat_only")) for h in rs)]
+    head = f"{place}のペットホテル{n}件" if n >= 3 else f"{place}のペットホテル"
+    tail = ([f"1泊{ys[0]:,}円から"] if len(ys) >= 3 else []) + feat
+    for k in range(len(tail), 0, -1):
+        t2 = head + "｜" + "・".join(tail[:k])
+        if len(t2) <= 40:
+            title = t2
+            break
+    names = [_re.sub(r"[（(].*$", "", (h.get("name") or "")).strip() for h in rs]
+    names = [x for i, x in enumerate(names) if x and x not in names[:i]]
+    parts = [f"{head}。"]
+    if len(ys) >= 3:
+        lo, hi = (ys[len(ys) // 10], ys[-1 - len(ys) // 10]) if len(ys) >= 10 else (ys[0], ys[-1])
+        parts.append(f"1泊{lo:,}円〜{hi:,}円（公式サイトの料金をもとに）。")
+    if feat:
+        parts.append(f"{'・'.join(feat)}のホテルもあります。")
+    for k in (3, 2, 1, 0):
+        body = "".join(parts) + (f"{'、'.join(names[:k])}など。" if k else "") + "料金・受け入れ条件・送迎をくらべられます。"
+        if len(body) <= 160:
+            return title, body
     return title, desc
 
 
