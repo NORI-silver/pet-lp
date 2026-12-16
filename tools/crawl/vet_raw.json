@@ -1,612 +1,601 @@
 {
-"_note": "hinan top30 deep h5",
-"search": [
-{
-"pref": "東京都|中央区",
-"q": "東京都中央区 避難所運営マニュアル ペット"
-},
-{
-"pref": "東京都|中央区",
-"q": "東京都中央区 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "東京都|中央区",
-"q": "東京都中央区 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "東京都|品川区",
-"q": "東京都品川区 避難所運営マニュアル ペット"
-},
-{
-"pref": "東京都|品川区",
-"q": "東京都品川区 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "東京都|品川区",
-"q": "東京都品川区 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "東京都|渋谷区",
-"q": "東京都渋谷区 避難所運営マニュアル ペット"
-},
-{
-"pref": "東京都|渋谷区",
-"q": "東京都渋谷区 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "東京都|渋谷区",
-"q": "東京都渋谷区 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "神奈川県|小田原市",
-"q": "神奈川県小田原市 避難所運営マニュアル ペット"
-},
-{
-"pref": "神奈川県|小田原市",
-"q": "神奈川県小田原市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "神奈川県|小田原市",
-"q": "神奈川県小田原市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "大阪府|高槻市",
-"q": "大阪府高槻市 避難所運営マニュアル ペット"
-},
-{
-"pref": "大阪府|高槻市",
-"q": "大阪府高槻市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "大阪府|高槻市",
-"q": "大阪府高槻市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "大阪府|八尾市",
-"q": "大阪府八尾市 避難所運営マニュアル ペット"
-},
-{
-"pref": "大阪府|八尾市",
-"q": "大阪府八尾市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "大阪府|八尾市",
-"q": "大阪府八尾市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "大阪府|大東市",
-"q": "大阪府大東市 避難所運営マニュアル ペット"
-},
-{
-"pref": "大阪府|大東市",
-"q": "大阪府大東市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "大阪府|大東市",
-"q": "大阪府大東市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "大阪府|東大阪市",
-"q": "大阪府東大阪市 避難所運営マニュアル ペット"
-},
-{
-"pref": "大阪府|東大阪市",
-"q": "大阪府東大阪市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "大阪府|東大阪市",
-"q": "大阪府東大阪市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "愛知県|大府市",
-"q": "愛知県大府市 避難所運営マニュアル ペット"
-},
-{
-"pref": "愛知県|大府市",
-"q": "愛知県大府市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "愛知県|大府市",
-"q": "愛知県大府市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "千葉県|浦安市",
-"q": "千葉県浦安市 避難所運営マニュアル ペット"
-},
-{
-"pref": "千葉県|浦安市",
-"q": "千葉県浦安市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "千葉県|浦安市",
-"q": "千葉県浦安市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "兵庫県|伊丹市",
-"q": "兵庫県伊丹市 避難所運営マニュアル ペット"
-},
-{
-"pref": "兵庫県|伊丹市",
-"q": "兵庫県伊丹市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "兵庫県|伊丹市",
-"q": "兵庫県伊丹市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "北海道|旭川市",
-"q": "北海道旭川市 避難所運営マニュアル ペット"
-},
-{
-"pref": "北海道|旭川市",
-"q": "北海道旭川市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "北海道|旭川市",
-"q": "北海道旭川市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "北海道|苫小牧市",
-"q": "北海道苫小牧市 避難所運営マニュアル ペット"
-},
-{
-"pref": "北海道|苫小牧市",
-"q": "北海道苫小牧市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "北海道|苫小牧市",
-"q": "北海道苫小牧市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "静岡県|富士市",
-"q": "静岡県富士市 避難所運営マニュアル ペット"
-},
-{
-"pref": "静岡県|富士市",
-"q": "静岡県富士市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "静岡県|富士市",
-"q": "静岡県富士市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "静岡県|御殿場市",
-"q": "静岡県御殿場市 避難所運営マニュアル ペット"
-},
-{
-"pref": "静岡県|御殿場市",
-"q": "静岡県御殿場市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "静岡県|御殿場市",
-"q": "静岡県御殿場市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "茨城県|神栖市",
-"q": "茨城県神栖市 避難所運営マニュアル ペット"
-},
-{
-"pref": "茨城県|神栖市",
-"q": "茨城県神栖市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "茨城県|神栖市",
-"q": "茨城県神栖市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "広島県|東広島市",
-"q": "広島県東広島市 避難所運営マニュアル ペット"
-},
-{
-"pref": "広島県|東広島市",
-"q": "広島県東広島市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "広島県|東広島市",
-"q": "広島県東広島市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "京都府|亀岡市",
-"q": "京都府亀岡市 避難所運営マニュアル ペット"
-},
-{
-"pref": "京都府|亀岡市",
-"q": "京都府亀岡市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "京都府|亀岡市",
-"q": "京都府亀岡市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "熊本県|八代市",
-"q": "熊本県八代市 避難所運営マニュアル ペット"
-},
-{
-"pref": "熊本県|八代市",
-"q": "熊本県八代市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "熊本県|八代市",
-"q": "熊本県八代市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "滋賀県|長浜市",
-"q": "滋賀県長浜市 避難所運営マニュアル ペット"
-},
-{
-"pref": "滋賀県|長浜市",
-"q": "滋賀県長浜市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "滋賀県|長浜市",
-"q": "滋賀県長浜市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "奈良県|橿原市",
-"q": "奈良県橿原市 避難所運営マニュアル ペット"
-},
-{
-"pref": "奈良県|橿原市",
-"q": "奈良県橿原市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "奈良県|橿原市",
-"q": "奈良県橿原市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "奈良県|生駒市",
-"q": "奈良県生駒市 避難所運営マニュアル ペット"
-},
-{
-"pref": "奈良県|生駒市",
-"q": "奈良県生駒市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "奈良県|生駒市",
-"q": "奈良県生駒市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "滋賀県|大津市",
-"q": "滋賀県大津市 避難所運営マニュアル ペット"
-},
-{
-"pref": "滋賀県|大津市",
-"q": "滋賀県大津市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "滋賀県|大津市",
-"q": "滋賀県大津市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "滋賀県|東近江市",
-"q": "滋賀県東近江市 避難所運営マニュアル ペット"
-},
-{
-"pref": "滋賀県|東近江市",
-"q": "滋賀県東近江市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "滋賀県|東近江市",
-"q": "滋賀県東近江市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "青森県|青森市",
-"q": "青森県青森市 避難所運営マニュアル ペット"
-},
-{
-"pref": "青森県|青森市",
-"q": "青森県青森市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "青森県|青森市",
-"q": "青森県青森市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "山形県|鶴岡市",
-"q": "山形県鶴岡市 避難所運営マニュアル ペット"
-},
-{
-"pref": "山形県|鶴岡市",
-"q": "山形県鶴岡市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "山形県|鶴岡市",
-"q": "山形県鶴岡市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "宮城県|石巻市",
-"q": "宮城県石巻市 避難所運営マニュアル ペット"
-},
-{
-"pref": "宮城県|石巻市",
-"q": "宮城県石巻市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "宮城県|石巻市",
-"q": "宮城県石巻市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "茨城県|筑西市",
-"q": "茨城県筑西市 避難所運営マニュアル ペット"
-},
-{
-"pref": "茨城県|筑西市",
-"q": "茨城県筑西市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "茨城県|筑西市",
-"q": "茨城県筑西市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "埼玉県|坂戸市",
-"q": "埼玉県坂戸市 避難所運営マニュアル ペット"
-},
-{
-"pref": "埼玉県|坂戸市",
-"q": "埼玉県坂戸市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "埼玉県|坂戸市",
-"q": "埼玉県坂戸市 ペット 同行避難 避難所 ケージ"
-},
-{
-"pref": "福岡県|飯塚市",
-"q": "福岡県飯塚市 避難所運営マニュアル ペット"
-},
-{
-"pref": "福岡県|飯塚市",
-"q": "福岡県飯塚市 地域防災計画 ペット 同行避難"
-},
-{
-"pref": "福岡県|飯塚市",
-"q": "福岡県飯塚市 ペット 同行避難 避難所 ケージ"
-}
-],
+"_note": "hinan top30 search hits h6",
+"search": [],
 "fetch": [
 {
-"pref": "東京都|中央区",
-"url": "https://www.city.chuo.lg.jp/a0030/petbosai.html",
+"pref": "東京都|品川区",
+"url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/003/301/hp20260709.pdf",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "東京都|品川区",
-"url": "https://www.city.shinagawa.tokyo.jp/kusei/press_release/1008314/1009329.html",
+"url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/003/422/hpg000001888_71.pdf",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "東京都|品川区",
+"url": "https://www.city.shinagawa.tokyo.jp/bosai/bosai/1003281/1011334.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "東京都|渋谷区",
-"url": "https://www.city.shibuya.tokyo.jp/bosai/bosai/bosai-manual-map/manual_pet.html",
+"url": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/4e53c65c884a4ae4b1144723173660ec/assets_anzen_2021hinanjo_manual.pdf",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "神奈川県|小田原市",
-"url": "https://www.city.odawara.kanagawa.jp/field/envi/pet-wildlife/pet/ki-20170077.html",
+"url": "https://www.city.odawara.kanagawa.jp/field/envi/pet-wildlife/pet/p22344.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "神奈川県|小田原市",
+"url": "https://www.city.odawara.kanagawa.jp/field/disaster/disaster/torikumi/p41639.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "神奈川県|小田原市",
+"url": "https://www.city.odawara.kanagawa.jp/faq/p33671.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "大阪府|高槻市",
-"url": "https://www.city.takatsuki.osaka.jp/soshiki/2/77358.html",
+"url": "https://www.city.takatsuki.osaka.jp/soshiki/2/177093.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "大阪府|八尾市",
-"url": "https://www.city.yao.osaka.jp/kurashi_tetsuzuki/sumai_kurashi_seikatsu/1012763/1003039/1003050.html",
+"url": "https://www.city.yao.osaka.jp/shisei/seisaku_keikaku_zaisei/1003421/1002110/1002121/1002124.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "大阪府|八尾市",
-"url": "https://www.city.yao.osaka.jp/_res/projects/default_project/_page_/001/003/050/saigai.pdf",
+"url": "https://www.city.yao.osaka.jp/shisei/seisaku_keikaku_zaisei/1003421/1002110/1002121/1002125.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "大阪府|大東市",
-"url": "https://www.city.daito.lg.jp/soshiki/17/2158.html",
+"url": "https://www.city.daito.lg.jp/site/bousai/1504.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
-"pref": "大阪府|東大阪市",
-"url": "https://www.city.higashiosaka.lg.jp/kikikanri/0000030892.html",
+"pref": "大阪府|大東市",
+"url": "https://www.city.daito.lg.jp/site/bousai/56925.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "大阪府|大東市",
+"url": "https://www.city.daito.lg.jp/site/bousai/52973.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "愛知県|大府市",
-"url": "https://www.city.obu.aichi.jp/iza/saigai/1005978.html",
+"url": "https://www.city.obu.aichi.jp/kurashi/sumai/pet/1021069/1021167/1029378.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "千葉県|浦安市",
-"url": "https://www.city.urayasu.lg.jp/todokede/kankyo/pet/1000655.html",
+"url": "https://www.city.urayasu.lg.jp/todokede/anzen/bousai/1030666/1029598.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "千葉県|浦安市",
-"url": "https://www.city.urayasu.lg.jp/_res/projects/default_project/_page_/001/000/655/bousai20111.pdf",
+"url": "https://www.city.urayasu.lg.jp/todokede/anzen/bousai/1030671/1029505.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "兵庫県|伊丹市",
-"url": "https://www.city.itami.lg.jp/SOSIKI/SOMU/KIKIKANRI/SAIGAINISONAETE/1471826913920.html",
+"url": "https://www.city.itami.lg.jp/material/files/group/85/honnpennnado.pdf",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "兵庫県|伊丹市",
+"url": "https://www.city.itami.lg.jp/SOSIKI/SOMU/KIKIKANRI/SAIGAINISONAETE/BOUSAINO_TORIKUMI_KEIKAKU/1387875012152.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "北海道|旭川市",
-"url": "https://www.city.asahikawa.hokkaido.jp/kurashi/320/322/d066388_d/fil/hinann_R0601kaitei.pdf",
+"url": "https://www.city.asahikawa.hokkaido.jp/kurashi/320/328001/382001/p008841_d/fil/zennpenn.pdf",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "北海道|旭川市",
+"url": "https://www.city.asahikawa.hokkaido.jp/kurashi/320/kouzui/d083302_d/fil/matomao-42-44.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "北海道|苫小牧市",
-"url": "https://www.city.tomakomai.hokkaido.jp/kurashi/bosai/jishin/kyotei/pethinan.html",
+"url": "https://www.city.tomakomai.hokkaido.jp/kurashi/bosai/jishin/manual/hinannjounneimanyuaru.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "北海道|苫小牧市",
+"url": "https://www.city.tomakomai.hokkaido.jp/kurashi/bosai/jishin/manual/",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "北海道|苫小牧市",
+"url": "https://www.city.tomakomai.hokkaido.jp/kurashi/bosai/jishin/manual/chiikibousaikeikaku.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "北海道|苫小牧市",
+"url": "https://www.city.tomakomai.hokkaido.jp/kurashi/bosai/jishin/evacuation/hinanjoichiran.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "静岡県|富士市",
-"url": "https://www.city.fuji.shizuoka.jp/1030050000/p001015.html",
+"url": "https://www.city.fuji.shizuoka.jp/1004050000/p000055.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "静岡県|富士市",
-"url": "https://www.city.fuji.shizuoka.jp/documents/945/tezyunnsyo.pdf",
+"url": "https://www.city.fuji.shizuoka.jp/1030050000/p007720.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "静岡県|富士市",
+"url": "https://www.city.fuji.shizuoka.jp/1030050000/p007721.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "静岡県|御殿場市",
-"url": "https://www.city.gotemba.lg.jp/anzen/kanri/assets/uploads/2021/04/gotembashi-hinanjouneimanual.pdf",
+"url": "https://www.city.gotemba.lg.jp/anzen/kanri/assets/uploads/2021/04/youshikisyu.pdf",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "静岡県|御殿場市",
+"url": "https://www.city.gotemba.lg.jp/anzen/a-1/a-1-4/71.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "静岡県|御殿場市",
+"url": "https://www.city.gotemba.lg.jp/anzen/a-p-info/a-p-info-01/3273.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "静岡県|御殿場市",
+"url": "https://www.city.gotemba.lg.jp/anzen/a-1/a-1-8/139.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "静岡県|御殿場市",
+"url": "https://www.city.gotemba.lg.jp/kurashi/b-15/b-15-1/18286.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "茨城県|神栖市",
-"url": "https://www.city.kamisu.ibaraki.jp/living/safety/1000876/1000886.html",
+"url": "https://www.city.kamisu.ibaraki.jp/living/safety/1000900/1000901/1006683.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "茨城県|神栖市",
+"url": "https://www.city.kamisu.ibaraki.jp/living/safety/1000876/1004283/index.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "茨城県|神栖市",
+"url": "https://www.city.kamisu.ibaraki.jp/shisei/plan_policy/1003632/1003637.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "広島県|東広島市",
-"url": "https://www.city.higashihiroshima.lg.jp/soshiki/seikatsukankyo/5/9/19050.html",
+"url": "https://www.city.higashihiroshima.lg.jp/bosai/10/24957.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "広島県|東広島市",
-"url": "https://www.city.higashihiroshima.lg.jp/soshiki/seikatsukankyo/5/9/45944.html",
+"url": "https://www.city.higashihiroshima.lg.jp/bosai/6/3352.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "広島県|東広島市",
+"url": "https://www.city.higashihiroshima.lg.jp/bosai/10/36758.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "京都府|亀岡市",
-"url": "https://www.city.kameoka.kyoto.jp/soshiki/15/67546.html",
+"url": "https://www.city.kameoka.kyoto.jp/soshiki/15/2471.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "熊本県|八代市",
-"url": "https://www.city.yatsushiro.lg.jp/kiji00318065/index.html",
+"url": "https://www.city.yatsushiro.lg.jp/bousai/kiji00326813/index.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "熊本県|八代市",
+"url": "https://www.city.yatsushiro.lg.jp/kiji00326813/index.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "熊本県|八代市",
+"url": "https://www.city.yatsushiro.lg.jp/bousai/list01007.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "熊本県|八代市",
+"url": "https://www.city.yatsushiro.lg.jp/kiji00322241/index.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "滋賀県|長浜市",
-"url": "https://www.city.nagahama.lg.jp/0000017180.html",
+"url": "https://www.city.nagahama.lg.jp/0000001550.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|長浜市",
+"url": "https://www.city.nagahama.lg.jp/cmsfiles/contents/0000001/1550/hinanzyounei.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|長浜市",
+"url": "https://www.city.nagahama.lg.jp/0000001062.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|長浜市",
+"url": "https://www.city.nagahama.lg.jp/cmsfiles/contents/0000001/1062/chiikibousaikeikaku(hon).pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|長浜市",
+"url": "https://www.city.nagahama.lg.jp/category/10-3-17-0-0-0-0-0-0-0.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|長浜市",
+"url": "https://www.city.nagahama.lg.jp/soshiki/10-0-0-0-0_9.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "奈良県|橿原市",
-"url": "https://www.city.kashihara.nara.jp/soshiki/1026/gyomu/2/4/2/468.html",
+"url": "https://www.city.kashihara.nara.jp/soshiki/1026/gyomu/2/4/2699.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "奈良県|橿原市",
+"url": "https://www.city.kashihara.nara.jp/soshiki/1026/gyomu/2/4/3/396.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "奈良県|橿原市",
+"url": "https://www.city.kashihara.nara.jp/kurashi_tetsuzuki/anshin_anzen/3/3/index.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "奈良県|生駒市",
-"url": "https://www.city.ikoma.lg.jp/0000019998.html",
+"url": "https://www.city.ikoma.lg.jp/0000005554.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "奈良県|生駒市",
+"url": "https://www.city.ikoma.lg.jp/0000000979.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "滋賀県|大津市",
-"url": "https://www.city.otsu.lg.jp/material/files/group/129/2025052126.pdf",
+"url": "https://www.city.otsu.lg.jp/soshiki/005/1223/bosai/sonae/keikaku/1389777084419.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|大津市",
+"url": "https://www.city.otsu.lg.jp/material/files/group/113/hinanjyounneimanyuaru.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|大津市",
+"url": "https://www.city.otsu.lg.jp/soshiki/021/1442/g/pet/inuneko/73105.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|大津市",
+"url": "https://www.city.otsu.lg.jp/soshiki/005/1223/bosai/sonae/keikaku/1390256962273.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|大津市",
+"url": "https://www.city.otsu.lg.jp/soshiki/005/1223/bosai/hinanjo/index.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "滋賀県|東近江市",
-"url": "https://www.city.higashiomi.shiga.jp/_res/projects/default_project/_page_/001/002/000/bosai_map_05-06_plainjapaneser3.pdf",
+"url": "https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/anzen_anshin/1001940/1010822/index.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|東近江市",
+"url": "https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/anzen_anshin/1001940/index.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|東近江市",
+"url": "https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/anzen_anshin/1001940/1008865/1001944/1001950.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|東近江市",
+"url": "https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/anzen_anshin/1001940/1002013/1002014.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "滋賀県|東近江市",
+"url": "https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/anzen_anshin/1001940/1002013/index.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "青森県|青森市",
-"url": "https://www.city.aomori.aomori.jp/anzen_kinkyu/bousai_shoubou/1002623/1002626.html",
+"url": "https://www.city.aomori.aomori.jp/anzen_kinkyu/bousai_shoubou/1002623/1002630.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "青森県|青森市",
+"url": "https://www.city.aomori.aomori.jp/_res/projects/default_project/_page_/001/002/630/tebiki.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "青森県|青森市",
+"url": "https://www.city.aomori.aomori.jp/shisei/machizukuri/1005734/1005769/1005770.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "青森県|青森市",
+"url": "https://www.city.aomori.aomori.jp/anzen_kinkyu/bousai_shoubou/1002619/1002622.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "山形県|鶴岡市",
-"url": "https://www.city.tsuruoka.lg.jp/anzen/kokorogamae/doukouhinan.files/20200831_01.pdf",
+"url": "https://www.city.tsuruoka.lg.jp/anzen/information/unneimanyuaru.files/20200903_01.pdf",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "山形県|鶴岡市",
+"url": "https://www.city.tsuruoka.lg.jp/anzen/information/unneimanyuaru.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "山形県|鶴岡市",
+"url": "https://www.city.tsuruoka.lg.jp/anzen/kokorogamae/doukouhinan.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "山形県|鶴岡市",
+"url": "https://www.city.tsuruoka.lg.jp/anzen/DisasterPlan/tiikibousaikeikaku.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "山形県|鶴岡市",
+"url": "https://www.city.tsuruoka.lg.jp/anzen/EvacuationArea/index.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "宮城県|石巻市",
-"url": "https://www.city.ishinomaki.lg.jp/bousai/050/n010/00_isinomakisitiikibousaikeikaku.pdf",
+"url": "https://www.city.ishinomaki.lg.jp/bousai/040/0007/9_manual.pdf",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "宮城県|石巻市",
-"url": "https://www.city.ishinomaki.lg.jp/bousai/050/n050/020/petbousai.pdf",
+"url": "https://www.city.ishinomaki.lg.jp/cont/10301000/001/20240604124726.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "宮城県|石巻市",
+"url": "https://www.city.ishinomaki.lg.jp/bousai/050/n010/20150106113334.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "茨城県|筑西市",
-"url": "https://www.city.chikusei.lg.jp/anshin-anzen/bousai-saigai/page009692.html",
+"url": "https://www.city.chikusei.lg.jp/anshin-anzen/bousai-saigai/hinanjo-jouhou/index.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "茨城県|筑西市",
+"url": "https://www.city.chikusei.lg.jp/gyousei/measures/page008195.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "埼玉県|坂戸市",
-"url": "https://www.city.sakado.lg.jp/uploaded/attachment/18491.pdf",
+"url": "https://www.city.sakado.lg.jp/soshiki/10/459.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "埼玉県|坂戸市",
+"url": "https://www.city.sakado.lg.jp/soshiki/20/15079.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 },
 {
 "pref": "福岡県|飯塚市",
-"url": "https://www.city.iizuka.lg.jp/uploaded/attachment/16036.pdf",
+"url": "https://www.city.iizuka.lg.jp/site/bousai/1442.html",
 "noscript": true,
-"max": 6,
-"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|dobutsu|doubutsu|animal|hinan|避難|bosai|bousai|防災|saigai|災害|manual|manyuaru|マニュアル|keikaku|計画|\\.pdf)"
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "福岡県|飯塚市",
+"url": "https://www.city.iizuka.lg.jp/uploaded/attachment/16037.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "福岡県|飯塚市",
+"url": "https://www.city.iizuka.lg.jp/site/bousai/1440.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "福岡県|飯塚市",
+"url": "https://www.city.iizuka.lg.jp/uploaded/attachment/17610.pdf",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
+},
+{
+"pref": "福岡県|飯塚市",
+"url": "https://www.city.iizuka.lg.jp/site/bousai/2459.html",
+"noscript": true,
+"max": 3,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#)).*(pet|petto|ペット|hinan|避難|bosai|bousai|防災|manual|manyuaru|\\.pdf)"
 }
 ]
 }
