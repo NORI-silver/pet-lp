@@ -214,13 +214,16 @@ def render(ctx, d):
     pf, slug, url, nm = d["pref"], PSLUG[d["pref"]], SITE + href(d), d["name"]
     k = G.kind(d)
     kname = {"公営": "公営のドッグラン", "民間": "お店・施設のドッグラン", "高速道路": "高速道路のSA・PAのドッグラン"}[k]
-    tparts = [w for w, f in (("料金", "fee"), ("利用時間", "hours"), ("登録", "reg"), ("行き方", "access")) if d.get(f)]
-    title = f"{nm}（{d.get('city', '')}）｜{'・'.join(tparts)}｜ペットタクシー予約窓口"
-    # [B] 11/30 Nori「CTRを倍にして」：料金が短く書けるときは「料金」の代わりに値を題名に（例：無料・登録・利用時間）
+    # [B] 2026-12-17 Nori「SEOつよくして」：題名は「{名前}（{市区}）｜利用時間・料金・登録」。名前がドッグランで終わらないときは「のドッグラン」を足す。
+    tparts = [w for w, f in (("利用時間", "hours"), ("料金", "fee"), ("登録", "reg")) if d.get(f)]
+    _nm_t = nm if "ドッグラン" in nm else f"{nm}のドッグラン"
+    _city = f"（{d['city']}）" if d.get("city") else ""
+    title = f"{_nm_t}{_city}｜{'・'.join(tparts) or '利用のきまり'}"
+    # [B] 11/30 Nori「CTRを倍にして」：料金が短く書けるときは「料金」の代わりに値を題名に（例：無料）
     _fee = (d.get("fee") or "").split("。")[0]
-    if _fee and len(_fee) <= 10:
-        _t = f"{nm}（{d.get('city', '')}）｜{_fee}・{'・'.join(w for w in tparts if w != '料金')}｜ペットタクシー予約窓口"
-        if len(_t) <= 66: title = _t
+    if _fee and len(_fee) <= 10 and "料金" in tparts:
+        _t = f"{_nm_t}{_city}｜" + "・".join(_fee if w == "料金" else w for w in tparts)
+        if len(_t) <= 60: title = _t
     lead1 = f"{nm}は、{pf}{d.get('city', '')}にある{kname}です（{ck(d)}時点の公式ページの情報）。"
     pts = [lead1]
     if d.get("fee"): pts.append(f"{nm}の料金は「{d['fee']}」です。")
@@ -259,10 +262,11 @@ def render(ctx, d):
     css = ("<style>.emg .tbl{overflow-x:auto;max-width:100%}.pp-tbl th,.pp-tbl td{font-size:13px;padding:5px 6px;text-align:left;vertical-align:top}"
            ".pp-tbl.cmp td,.pp-tbl.cmp th{white-space:nowrap}.pp-tbl.cmp td:first-child{white-space:normal;min-width:9em}.fac-pts{margin:6px 0 4px;padding-left:1.2em}.fac-pts li{margin:3px 0}</style>")
     _dsc = lead1.replace(f"（{ck(d)}時点の公式ページの情報）", f"（{ck(d)}時点）")
-    # 説明文は検索で知りたいこと（料金・時間・登録）を公式ページの値で先に（2026-11-30 SEO：「駒沢公園 ドッグラン 登録」6.1位）
-    _facts = [f"{lb}：{d[k_].split('。')[0]}" for lb, k_ in (("料金", "fee"), ("利用時間", "hours"), ("利用登録", "reg")) if d.get(k_)]
+    # 説明文は検索で知りたいこと（利用時間→料金→登録→駐車場）を公式ページの値で先に（2026-12-17）
+    _facts = [f"{lb}：{d[k_].split('。')[0]}" for lb, k_ in (("利用時間", "hours"), ("料金", "fee"), ("利用登録", "reg"), ("駐車場", "parking")) if d.get(k_)]
+    while _facts and len(_dsc + "。".join(_facts) + "。") > 160: _facts.pop()
     _tail = "。".join(_facts) + "。" if _facts else ""
-    _dsc = _dsc + (_tail if len(_dsc + _tail) <= 160 else "料金・利用時間・利用登録・エリアの大きさなどをまとめています。")
+    _dsc = _dsc + (_tail if _tail else "利用時間・料金・利用登録・エリアの大きさなどをまとめています。")
     return ctx["head"](title, _dsc, url, ld) + css + f"""
 <main>
 <section class="area-hero">
