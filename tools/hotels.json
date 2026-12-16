@@ -5954,6 +5954,64 @@
    }
   },
   {
+   "id": "PHk27c333",
+   "name": "ペットファミリーダイナ鈴鹿店",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "鈴鹿市",
+   "url": "https://dyna-group.jp/pet/family/suzuka",
+   "services": "ペットホテル、トリミング",
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "三重県鈴鹿市稲生4-1",
+     "src": "https://dyna-group.jp/pet/family/suzuka",
+     "by": "site",
+     "checked": "2026-12-07"
+    },
+    {
+     "k": "用意するもの",
+     "v": "混合ワクチン1回目済",
+     "src": "https://dyna-group.jp/pet/arrivals/91638",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00~20:00",
+     "src": "https://dyna-group.jp/pet/family/suzuka",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "定休日",
+     "v": "年中無休",
+     "src": "https://dyna-group.jp/pet/family/suzuka",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "犬・猫・小動物・鳥・爬虫類・観賞魚をあつかう総合ペットショップの中のホテル。美容（トリミング）もある",
+     "src": "https://dyna-group.jp/pet/family/suzuka",
+     "by": "site",
+     "checked": "2026-12-07"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル 小型犬3,960円・中型犬5,940円・大型犬7,920円（税込、中志段味店・竜泉寺北店・稲沢店は価格が異なる）",
+     "src": "https://dyna-group.jp/pet/menu",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3960,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-11-23",
+   "cat": true
+  },
+  {
    "id": "PH-HT196",
    "name": "パラ(PARA)",
    "prefs": [
@@ -30599,55 +30657,6 @@
      "yen": 3500
     }
    ]
-  },
-  {
-   "id": "PHk27c333",
-   "name": "ペットファミリーダイナ鈴鹿店",
-   "prefs": [
-    "三重県"
-   ],
-   "city": "鈴鹿市",
-   "url": "https://dyna-group.jp/pet/family/suzuka",
-   "services": "ペットホテル、トリミング",
-   "facts": [
-    {
-     "k": "所在地",
-     "v": "三重県鈴鹿市稲生4-1",
-     "src": "https://dyna-group.jp/pet/family/suzuka",
-     "by": "site",
-     "checked": "2026-12-07"
-    },
-    {
-     "k": "用意するもの",
-     "v": "混合ワクチン1回目済",
-     "src": "https://dyna-group.jp/pet/arrivals/91638",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00~20:00",
-     "src": "https://dyna-group.jp/pet/family/suzuka",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "定休日",
-     "v": "年中無休",
-     "src": "https://dyna-group.jp/pet/family/suzuka",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "受け入れの注意",
-     "v": "犬・猫・小動物・鳥・爬虫類・観賞魚をあつかう総合ペットショップの中のホテル。美容（トリミング）もある",
-     "src": "https://dyna-group.jp/pet/family/suzuka",
-     "by": "site",
-     "checked": "2026-12-07"
-    }
-   ],
-   "checked": "2026-11-23",
-   "cat": true
   },
   {
    "id": "PHt686d3df",
@@ -75238,6 +75247,59 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHd838b7ba",
+   "name": "konomi動物病院",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市東区",
+   "url": "https://konomiah.com/pethotel.html",
+   "addr": "広島県広島市東区温品5-2-4",
+   "services": "動物病院のペットホテル。犬・猫のほかウサギ・ハムスター・モルモット・フェレットも預かる。大型犬用のケージあり。送迎サービスあり（条件付きで無料）",
+   "cat": true,
+   "pickup": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "small": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 猫4,000円・犬XS（0〜5kg）4,500円・S（5〜10kg）5,000円・M（10〜20kg）5,500円・L（20〜30kg）6,500円・XL（30kg〜）7,500円",
+     "src": "https://konomiah.com/booking/petHotel",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 4000
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd8804d31",
+   "name": "つむぎ動物病院",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "福山市",
+   "url": "https://tsumugi-ah-clossgarden.com/hotel/",
+   "addr": "広島県福山市曙町5-27-19",
+   "services": "動物病院の預かり保育（ホテル）。オープンスペースとキャットウォークがある",
+   "cat": true,
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 〜10kg 4,950円・10〜20kg 6,050円（税込）",
+     "src": "https://tsumugi-ah-clossgarden.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 4950,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
    "id": "PH-HT088",
    "name": "トリミングサロンWagTail",
    "prefs": [
@@ -82198,6 +82260,71 @@
    "cat": true
   },
   {
+   "id": "PHd2ff0c61",
+   "name": "ミリオンペット（新潟市）",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "新潟市東区",
+   "url": "https://www.million-pet.jp/petservice/pethotel/",
+   "addr": "新潟県新潟市東区逢谷内2-3-11",
+   "services": "ペットショップのペットホテル（犬・猫）。希望すればお預かりの様子を写真で送る",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊2日 小型犬・猫4,000円・大型犬7,000円",
+     "src": "https://www.million-pet.jp/petservice/pethotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 4000
+    },
+    {
+     "k": "送迎",
+     "v": "ホテルの送迎はしていない",
+     "src": "https://www.million-pet.jp/petservice/pethotel/",
+     "by": "site",
+     "checked": "2026-12-16"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd555e821",
+   "name": "ペットホテル＋ペットシッター ノンキチ",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "新潟市東区",
+   "url": "https://www.nonkichi.jp/pethotel.php",
+   "addr": "新潟県新潟市東区浜谷町1-1-58",
+   "services": "ケージを使わない完全個室のペットホテル。WEBカメラ付き。東区・中央区の自宅や新潟駅・新潟空港・フェリーターミナルまで無料で送迎",
+   "pickup": true,
+   "camera": true,
+   "private_room": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 7,700円〜（部屋により9,900円・13,200円・18,700円、税込）",
+     "src": "https://www.nonkichi.jp/pethotel.php",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 7700,
+     "tax": "込"
+    },
+    {
+     "k": "送迎",
+     "v": "自宅（東区・中央区）・新潟駅・新潟空港・フェリーターミナルまで無料",
+     "src": "https://www.nonkichi.jp/pethotel.php",
+     "by": "site",
+     "checked": "2026-12-16"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
    "id": "PHt18ff5bc",
    "name": "with sarada FIELD",
    "prefs": [
@@ -87214,6 +87341,499 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHda906d01",
+   "name": "わんダ～らん",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "新潟市西区",
+   "url": "https://wonderrun.com/pet-hotel/",
+   "addr": "新潟県新潟市西区槇尾275-1",
+   "services": "犬のペットホテル。部屋の大きさで料金が分かれ、30kg以上の犬はXLサイズルーム。介護が必要な高齢犬は介護料金を足して預かる。お泊り中の様子をカルテにして渡す",
+   "large": true,
+   "large_basis": "料金表",
+   "senior": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 5,500円・6,600円・8,800円（部屋の大きさ別）、30kg以上のXLサイズルーム11,000円",
+     "src": "https://wonderrun.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 5500
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd601be90",
+   "name": "くまちゃん動物病院",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "新潟市江南区",
+   "url": "https://kumachan-ah.com/trimming/",
+   "addr": "新潟県新潟市江南区亀田四ツ興野4-5-5",
+   "services": "動物病院のペットホテル（犬・猫）。宿泊中のトリミングも予約できる",
+   "cat": true,
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 3,850円（3kgの犬）",
+     "src": "https://kumachan-ah.com/trimming/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3850
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdb321244",
+   "name": "トリミングサロン cheerful（チアフル）",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "長岡市",
+   "url": "https://dog-cheerful.com/pethotel/",
+   "addr": "新潟県長岡市笹崎2丁目4-16",
+   "services": "トリミングサロンのペットホテル。カメラ付きの部屋もある（1泊600円増し）。多頭同室は2割引き",
+   "camera": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊（1部屋）5,000円〜7,700円",
+     "src": "https://dog-cheerful.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 5000
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd13a5d2a",
+   "name": "Dog Onry Wan（ドッグオンリーワン）",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "福岡市",
+   "url": "https://dogonrywan.sakura.ne.jp/hotel.html",
+   "services": "ペットショップのペットホテル（犬・猫）。送迎は有料で南区まで（1,100円〜、距離で変わる）。7泊目から10%オフ",
+   "cat": true,
+   "pickup": true,
+   "large": true,
+   "large_basis": "料金表",
+   "max_kg": 50,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 超小型犬（2kg未満）3,300円・小型犬（5kg未満）4,400円・中型犬（10kg未満）5,500円・大型犬（20kg未満）6,600円・超大型犬（30〜50kg未満）8,800円",
+     "src": "https://dogonrywan.sakura.ne.jp/hotel.html",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3300
+    },
+    {
+     "k": "送迎",
+     "v": "有料（1,100円〜、距離で変わる）。南区まで",
+     "src": "https://dogonrywan.sakura.ne.jp/hotel.html",
+     "by": "site",
+     "checked": "2026-12-16"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdf10de40",
+   "name": "東福岡たぬま動物病院",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "糟屋郡志免町",
+   "url": "https://www.tanuma-vet.com/pet_hotel/",
+   "addr": "福岡県糟屋郡志免町志免中央4-11-17",
+   "services": "動物病院のペットホテル（犬・猫）。1年以内のワクチン接種が要る。40kg以上の犬・犬猫以外は相談",
+   "cat": true,
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 犬（〜7kg）・猫4,400円（大きさにより6,050円・7,150円・8,250円）。連休などは1日2,200円増し",
+     "src": "https://www.tanuma-vet.com/pet_hotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 4400
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd3bd2d51",
+   "name": "今林動物ケアクリニック",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "北九州市若松区",
+   "url": "https://ima-bayashi.com/hotel.html",
+   "addr": "福岡県北九州市若松区白山1-8-9",
+   "services": "動物病院のペットホテル。犬・猫のほか小鳥・フェレット・うさぎ・ハムスターなども、犬猫と離れた小動物専用の部屋で預かる。超大型犬は不可",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "small": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 猫・小型犬4,000円・大型犬（ゴールデン・ラブラドールなど）5,000円、小鳥・ハムスター2,500円〜",
+     "src": "https://ima-bayashi.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 4000
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdf977c95",
+   "name": "わんパラ",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "小郡市",
+   "url": "https://www.frenchbulldogwanpara.com/pethotel/",
+   "addr": "福岡県小郡市二森38-40-2",
+   "services": "犬のペットホテル（1泊は24時間）",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊（24時間）3,300円（2027年1月1日から3,600円、税込）",
+     "src": "https://www.frenchbulldogwanpara.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3300,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd4e39500",
+   "name": "オハナハウス",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "浜松市中央区",
+   "url": "https://ohana-house.co.jp/hotel/",
+   "services": "犬のようちえん・ペットホテル。ハウスの大きさで料金が分かれ、大型のハウスは超大型犬まで使える。送迎あり（5kmまで880円）",
+   "pickup": true,
+   "large": true,
+   "large_basis": "料金表",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 小型犬5,500円・中型犬6,600円・大型犬7,700円（基本料3,300円＋ハウス使用料）",
+     "src": "https://ohana-house.co.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 5500
+    },
+    {
+     "k": "送迎",
+     "v": "5kmまで880円、6km以上は1kmごとに150円増し",
+     "src": "https://ohana-house.co.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-16"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdfedc622",
+   "name": "わんわん美容室",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "浜松市中央区",
+   "url": "https://www.wanwan-pet.jp/hotel/",
+   "addr": "静岡県浜松市中央区舘山寺町2047-5",
+   "services": "浜名湖・舘山寺温泉のペットホテル＆トリミングサロン。14時から翌日13時までが1泊",
+   "large": true,
+   "large_basis": "料金表",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 小型犬4,950円・小〜中型犬6,050円・大型犬7,700円（繁忙期は1,000円増し）",
+     "src": "https://www.wanwan-pet.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 4950
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHddad2d3e",
+   "name": "ドッグハウスラヴァーズ",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "静岡市葵区",
+   "url": "http://doghouse-lovers.com/hotel",
+   "addr": "静岡県静岡市葵区相生町11-11-2",
+   "services": "ペットショップのペットホテル（犬・猫・小動物）",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "small": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 猫・小型犬2,500円・大型犬4,500円（年末年始は500円増し）",
+     "src": "http://doghouse-lovers.com/hotel",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 2500
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd22f9dea",
+   "name": "靖国通り動物病院",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "千代田区",
+   "url": "https://devhalopew03.wpx.jp/course/hotel/",
+   "addr": "東京都千代田区九段南2丁目4-12",
+   "services": "動物病院併設のペットホテル（犬・猫）。犬は40kgまで体重別",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "max_kg": 40,
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊2日 猫5,500円・犬（5kg以下）5,500円・（5〜10kg）6,000円・（10〜20kg）6,500円・（20〜30kg）7,500円・（30〜40kg）8,500円（特定日は1,000円増し）",
+     "src": "https://devhalopew03.wpx.jp/course/hotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 5500
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd297a42b",
+   "name": "バーニー動物病院",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "守口市",
+   "url": "https://www.barney.co.jp/care/hotel.html",
+   "addr": "大阪府守口市馬場町1-4-16",
+   "services": "動物病院の患者向けペットホテル。犬用と猫用の部屋が離れている",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "separate": "犬用と猫用の部屋が離れている",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 4,400円〜（犬（大型）6,600円）",
+     "src": "https://www.barney.co.jp/care/hotel.html",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 4400
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd46acbac",
+   "name": "ペットケアハウス mint",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "大東市",
+   "url": "https://petcarehouse-minto.com/free/hotel",
+   "addr": "大阪府大東市三箇2-10-5",
+   "services": "ペットシッターとペットホテル。宿泊の前に4時間ほどのお試しの預かりで判断する。多頭飼いは同じ部屋でも泊まれる",
+   "large": true,
+   "large_basis": "料金表",
+   "small": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 小中型犬5,000円・大型犬6,000円",
+     "src": "https://petcarehouse-minto.com/info",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 5000
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdbb62086",
+   "name": "ウクレレ動物病院 草津",
+   "prefs": [
+    "滋賀県"
+   ],
+   "city": "草津市",
+   "url": "https://ukulele-vets.com/pet-hotel/",
+   "addr": "滋賀県草津市草津1-16-20",
+   "services": "動物病院のペットホテル。犬・猫・うさぎを体重別で預かり、犬と猫は別々に",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "small": true,
+   "separate": "犬と猫は別々に預かる",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 5kg未満3,000円・5〜20kg未満4,000円・20〜30kg未満の犬5,000円・30kg以上の犬6,000円",
+     "src": "https://ukulele-vets.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3000
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdf36b5bb",
+   "name": "草津大路どうぶつ病院",
+   "prefs": [
+    "滋賀県"
+   ],
+   "city": "草津市",
+   "url": "https://kusatsuoji.com/hotel/index.html",
+   "addr": "滋賀県草津市若竹町9-37",
+   "services": "動物病院のペットホテル（犬・猫）。40kg以上の犬は問い合わせ",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "max_kg": 40,
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 小型犬（10kgまで）・猫3,300円・中型犬（10〜20kg）4,400円・大型犬（20〜40kg）5,500円",
+     "src": "https://kusatsuoji.com/hotel/index.html",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3300
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHddfd8154",
+   "name": "平野動物病院",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市南区",
+   "url": "https://hirano-ah.co.jp/pethotel/",
+   "addr": "広島県広島市南区青崎2-8-29",
+   "services": "動物病院のペットホテル（犬・猫）。宿泊中の食事は持参",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 猫・小型犬（7.5kg未満）3,000円・中型犬（7.5〜15kg未満）4,000円・大型犬（15kg以上）5,000円",
+     "src": "https://hirano-ah.co.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3000
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHde0edcf2",
+   "name": "ひのき動物病院",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市佐伯区",
+   "url": "https://hinokivs.com/boarding/",
+   "addr": "広島県広島市佐伯区五日市町大字美鈴園4-2",
+   "services": "動物病院のペットホテル。犬・猫のほかうさぎ・フェレット・鳥・ハムスター・モルモットも。預ける前に獣医師が健康チェック",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "small": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 猫3,300円・犬（〜10kg）3,850円・（10〜20kg）4,950円・（20kg以上）6,050円",
+     "src": "https://hinokivs.com/boarding/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3300
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd5c90da1",
+   "name": "ペットハウスベティ",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市西区",
+   "url": "https://www.pet-house-betty.com/",
+   "addr": "広島県広島市西区庚午南2-31-9",
+   "services": "トリミングサロンのペットホテル（ペットホテルは年中無休）",
+   "cat": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊（9:00〜翌12:00）猫・小型犬（〜6kg）3,300円〜",
+     "src": "https://www.pet-house-betty.com/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3300
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdd677f1c",
+   "name": "ペットショップ カネユキ",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "福山市",
+   "url": "https://fukuyamadog.com/doghotel/",
+   "addr": "広島県福山市多治米町2-12-10",
+   "services": "ペットショップのドッグホテル。投薬中・13歳以上の老犬・かみつき癖・落ち着きのない大型犬は追加料金か利用不可",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 小型犬（10kg未満）2,000円・中型犬（10kg以上）3,000円（税抜）",
+     "src": "https://fukuyamadog.com/doghotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 2000,
+     "tax": "別"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
    "id": "PH086",
    "name": "武田動物病院",
    "prefs": [
@@ -91348,6 +91968,226 @@
     "shy": 2,
     "big": 0
    }
+  },
+  {
+   "id": "PHd5ba45d1",
+   "name": "とやの動物病院",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "新潟市中央区",
+   "url": "https://www.toyano-ac.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+   "services": "動物病院のペットホテル（犬・猫・うさぎ）。日帰りのホテルもある",
+   "cat": true,
+   "vet": true,
+   "small": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊2日 3,000円〜5,500円（税別、日帰りは1泊2日の半額）",
+     "src": "https://www.toyano-ac.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3000,
+     "tax": "別"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd763506b",
+   "name": "杉野動物病院",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "福岡市南区",
+   "url": "https://sugino-vet.com/pethotel",
+   "services": "動物病院のペットホテル（犬・猫）。犬は混合ワクチン（5種以上）・狂犬病、猫は混合ワクチン（3種以上）の証明が要る",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 超小型犬・猫（〜5kg）3,500円・小型犬（5〜10kg）4,000円・中型犬（10〜20kg）5,000円・大型犬（20kg〜）6,000円〜（繁忙期は高くなる）",
+     "src": "https://sugino-vet.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3500
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHda577527",
+   "name": "Dog Salon Trim",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "浜松市中央区",
+   "url": "https://www.dog-salon-trim.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB",
+   "services": "トリミングサロンのペットホテル（犬）。お泊り中の様子を伝える",
+   "large": true,
+   "large_basis": "料金表",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 小型犬3,300円・中型犬4,400円・大型犬5,500円（フードは1食200円）",
+     "src": "https://www.dog-salon-trim.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3300
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdbcc5570",
+   "name": "澤柳犬猫病院",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "浜松市中央区",
+   "url": "https://www.sawa-candd-hospital.com/pethotel.html",
+   "services": "動物病院のペットホテル（犬・猫）。犬は40kgまで体重別",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "max_kg": 40,
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 犬（〜5kg）3,080円〜（30〜40kgは5,500円）・猫3,080円",
+     "src": "https://www.sawa-candd-hospital.com/pethotel.html",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3080
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHda931fef",
+   "name": "calme（カルム）",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "静岡市駿河区",
+   "url": "https://calme-co.jp/menu/",
+   "services": "愛玩動物看護師のいるペットホテル・訪問ケア。日中の介護・看護もできる（1日550円〜）",
+   "senior": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "宿泊 ケージ（小）5,500円・（中）7,700円・（大）9,900円・個室13,200円（税込）",
+     "src": "https://calme-co.jp/menu/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 5500,
+     "tax": "込"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd6bb6c32",
+   "name": "はぎの動物病院",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "津市",
+   "url": "https://www.hagino-ah.jp/hotel/",
+   "services": "動物病院の入院施設を使うペットホテル（犬・猫）。受け入れ数に限りがある。長期の割引あり",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 猫2,750円〜・大型犬4,400円",
+     "src": "https://www.hagino-ah.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 2750
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd0bbcaf0",
+   "name": "トリミングサロン プレミア",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "三鷹市",
+   "url": "https://vetz-premia.com/hotel/",
+   "services": "ライオン動物病院併設のペットホテル。約10kgまでの小型犬専用ホテルと、猫専用のペットホテル（デラックス以上はキャットタワー付き）。かかりつけの患者が対象。12歳以上は高齢料金1,100円",
+   "cat": true,
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊2日 スタンダード3,800円・デラックス4,500円（特別料金の日は高くなる）",
+     "src": "https://vetz-premia.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3800
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd0aa4ef9",
+   "name": "みどりまち動物病院",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市南区",
+   "url": "https://www.midorimachi-ah.com/pet-hotel/",
+   "services": "犬と猫の動物病院のペットホテル。休診日や特定期間は1泊1,100円増し",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 猫2,750円・小型犬・中型犬（〜10kg）3,300円・中型犬・大型犬（10kg〜）5,500円〜",
+     "src": "https://www.midorimachi-ah.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 2750
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd9e71b61",
+   "name": "ひらた動物病院",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市安佐北区",
+   "url": "https://vetartz.com/hotel/",
+   "services": "動物病院のペットホテル。犬と猫は別々の部屋。犬・猫以外の小動物も事前に連絡すれば預かる",
+   "cat": true,
+   "vet": true,
+   "small": true,
+   "separate": "犬と猫は別々の部屋",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 犬（〜10kg未満）5,500円・（10〜15kg未満）6,500円",
+     "src": "https://vetartz.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 5500
+    }
+   ],
+   "checked": "2026-12-16"
   },
   {
    "id": "PHt7350764",
@@ -112762,6 +113602,55 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHd1235920",
+   "name": "たけペットクリニック",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "新潟市西区",
+   "url": "https://www.takepetclinic.com/trimming",
+   "addr": "新潟県新潟市西区小針2-39-3",
+   "services": "動物病院のペットホテル（犬・猫）。犬は30kgまで体重別の料金",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "max_kg": 30,
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdeccfa6b",
+   "name": "かわい動物病院",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "八尾市",
+   "url": "http://www.kawaiah20141103.com/hotel.html",
+   "addr": "大阪府八尾市上尾町3-13-2",
+   "services": "動物病院のペットホテル。犬と猫は別の部屋で預かり、猫には3段ケージもある。宿泊中のトリミングもできる",
+   "cat": true,
+   "vet": true,
+   "separate": "犬と猫は別の部屋",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd7673e0f",
+   "name": "クローバー動物病院",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市中区",
+   "url": "https://www.hiroshima-clover-ah.com/",
+   "addr": "広島県広島市中区南竹屋町1-21",
+   "services": "動物病院のペットホテル。通院している犬・猫が対象。満4か月齢以下の子犬・子猫やワクチンが済んでいない子は預かれない",
+   "cat": true,
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
    "id": "PHcdba1ea",
    "name": "東海警察犬訓練所",
    "prefs": [
@@ -118053,6 +118942,566 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHd731f2f7",
+   "name": "森谷どうぶつたちの病院",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "新潟市北区",
+   "url": "http://moriya-animals.main.jp/hotel.html",
+   "addr": "新潟県新潟市北区嘉山1丁目1-12",
+   "services": "動物病院のペットホテル。犬は体重別（30kg以上の特殊大型犬まで）、猫はVIPルームで2〜4匹一緒も可、ハムスター・鳥などの小動物も預かる。猫は専用のプレイルームで遊ばせる",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "small": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd5fa3d7f",
+   "name": "ドッグサロン・ペットホテル La la lū（ララルー）",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "長岡市",
+   "url": "https://dogsalon-lalalu.com/hotel.php",
+   "addr": "新潟県長岡市表町3-3-7",
+   "services": "犬・猫のペットホテル。ネットワークカメラでスマートフォンから様子を見られる。無料の送迎もある",
+   "cat": true,
+   "pickup": true,
+   "camera": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdcd51a16",
+   "name": "Pet Salon Figaro de tail",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "長岡市",
+   "url": "https://figarodetail.com/hotel",
+   "addr": "新潟県長岡市草生津2丁目4-10",
+   "services": "トリミングサロンのペットホテル（犬、体重でS〜Lの料金）。お迎えの日のトリミングも予約できる",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHddde093b",
+   "name": "シートン動物病院長岡",
+   "prefs": [
+    "新潟県"
+   ],
+   "city": "長岡市",
+   "url": "http://seton.jp/medical_information/pet_hotel/",
+   "addr": "新潟県長岡市西千手2丁目6-13",
+   "services": "動物病院のペットホテル",
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd7ad6c4f",
+   "name": "ワンパーク 警固店",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "福岡市中央区",
+   "url": "https://www.wanpark.co.jp/hotel/stay/",
+   "services": "犬・猫のペットホテル。鳥類・爬虫類なども相談できる。送迎あり（1,500円〜3,000円）。4泊目から30%オフ",
+   "cat": true,
+   "pickup": true,
+   "small": true,
+   "facts": [
+    {
+     "k": "送迎",
+     "v": "1,500円〜3,000円（送迎なしは1,000円引き・片道は500円引き）",
+     "src": "https://www.wanpark.co.jp/hotel/stay/",
+     "by": "site",
+     "checked": "2026-12-16"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd2f0ab1a",
+   "name": "のぞえ動物病院",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "福岡市東区",
+   "url": "https://nozoe-animal.com/hotel/",
+   "addr": "福岡県福岡市東区原田1-27-3",
+   "services": "動物病院のペットホテル（犬・猫）。犬は体重別で、大型犬（20kg〜）・超大型犬も料金表にある",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd375d32b",
+   "name": "博多犬猫医療センター",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "福岡市博多区",
+   "url": "https://www.hakata-dcm.jp/",
+   "addr": "福岡県福岡市博多区千代1-16-14",
+   "services": "動物病院のペットホテル。ふだん通っている犬・猫が対象で、獣医師と看護スタッフが預かる",
+   "cat": true,
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd1e7fdf7",
+   "name": "80Dog’s",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "糟屋郡志免町",
+   "url": "https://80old.80dogs.com/pet-hotel-for-dogs/",
+   "addr": "福岡県糟屋郡志免町桜丘2丁目19-6",
+   "services": "犬・猫のペットホテル（猫専用ホテルあり）。超大型犬の区分もある。お泊りセットは店で用意",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd0ef7280",
+   "name": "ペットサロン Dspace",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "北九州市小倉南区",
+   "url": "https://www.dspace-kokura.com/service.php",
+   "addr": "福岡県北九州市小倉南区蒲生2-2-30",
+   "services": "ケージではなく部屋タイプのペットホテル。夜もスタッフが館内に常駐する。お泊り中の様子を写真付きの日誌で渡す",
+   "private_room": true,
+   "night_staff": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdf459f7a",
+   "name": "ペットサロン アベニール",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "静岡市葵区",
+   "url": "http://www.avenir-p.com/hotel/",
+   "addr": "静岡県静岡市葵区竜南1-5-2",
+   "services": "ペットサロンのホテル。犬（大型犬・超大型犬も）・ねこ・小動物を預かる。送迎あり（有料）。2頭以上・3泊以上は10%割引",
+   "cat": true,
+   "pickup": true,
+   "large": true,
+   "large_basis": "料金表",
+   "small": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd3aeb7c8",
+   "name": "鷹匠ペットクリニック",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "静岡市葵区",
+   "url": "https://takajopet-cl.jp/pet_hotel.html",
+   "addr": "静岡県静岡市葵区鷹匠2-1-3",
+   "services": "動物病院のペットホテル。犬・猫・小動物を預かる。1年以内に混合ワクチンを接種していることが条件",
+   "cat": true,
+   "vet": true,
+   "small": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHda491bad",
+   "name": "すこやか動物病院",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "静岡市駿河区",
+   "url": "https://sukoyaka-ah.com/trimming/index.html",
+   "addr": "静岡県静岡市駿河区泉町5-7",
+   "services": "動物病院のペットホテル（犬・猫）。猫にはトイレ砂と隠れられる部屋を用意",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd2bec116",
+   "name": "ルナ動物病院",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "津市",
+   "url": "https://www.luna-animal.com/hotel/",
+   "addr": "三重県津市押加部町11-3",
+   "services": "動物病院のペットホテル（犬・猫・フェレット）。混合ワクチンの接種が要る",
+   "cat": true,
+   "vet": true,
+   "small": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd46fbe7c",
+   "name": "トリミング&ペットホテル Birthday（バースデイ）",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "津市",
+   "url": "https://www.birthday-0717.com/lp_hotel",
+   "addr": "三重県津市雲出本郷町595-1",
+   "services": "トリミングサロンのペットホテル",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdcd4fa85",
+   "name": "三鷹台動物病院",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "三鷹市",
+   "url": "https://mitakadai-ah.com/pethotel/",
+   "addr": "東京都三鷹市井の頭2-1-3",
+   "services": "犬・猫専門の動物病院のペットホテル。犬は30kgまで体重別（大型犬は体高・体長で預かれないことがある）",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "max_kg": 30,
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdc744d09",
+   "name": "あいち犬猫医療センター（杉浦犬猫病院）",
+   "prefs": [
+    "愛知県"
+   ],
+   "city": "安城市",
+   "url": "https://www.sugiuravet.com/services/hotel/",
+   "addr": "愛知県安城市今池町3-5-10",
+   "services": "動物病院の患者向けペットホテル（猫・25kg未満の犬）。25kg以上の大型犬は受けていない",
+   "cat": true,
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd2891f0a",
+   "name": "ミドリペットクリニック",
+   "prefs": [
+    "愛知県"
+   ],
+   "city": "安城市",
+   "url": "https://midori-petclinic.net/pethotel/",
+   "addr": "愛知県安城市緑町2-10-2",
+   "services": "動物病院のペットホテル（犬・猫）。犬は体重別で16kg以上の区分もある",
+   "cat": true,
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd40e2364",
+   "name": "ル・レーヴ動物病院",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "八尾市",
+   "url": "https://www.lereveah.com/pethotel.php",
+   "addr": "大阪府八尾市中田5-60-1",
+   "services": "動物病院のペットホテル。体重20kg以上の犬は部屋の扉の都合で預かれない",
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdd342ba4",
+   "name": "ペットハウスMCクラブ",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "大東市",
+   "url": "https://www.pethousemcclub.com/",
+   "addr": "大阪府大東市北楠の里町27-24",
+   "services": "ペットショップのペットホテル・トリミング。シニアや持病のある犬もできる限り対応",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHda1b4a0d",
+   "name": "Rootsどうぶつ病院",
+   "prefs": [
+    "奈良県"
+   ],
+   "city": "生駒市",
+   "url": "https://www.roots-ah.com/trimming-hotel",
+   "addr": "奈良県生駒市俵口町1142-3",
+   "services": "動物病院のトリミング・ペットホテル。大型犬の区分もある",
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd33ba001",
+   "name": "セピどうぶつ病院",
+   "prefs": [
+    "愛知県"
+   ],
+   "city": "豊橋市",
+   "url": "https://www.sepi-ah.com/pethotel/",
+   "addr": "愛知県豊橋市多米西町1-3-1",
+   "services": "動物病院のペットホテル（犬・猫）。犬は体重別で30kg以上の大型犬種も",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd2524ce9",
+   "name": "ポッケ動物病院",
+   "prefs": [
+    "愛知県"
+   ],
+   "city": "豊橋市",
+   "url": "https://www.pokke-animal.com/pet-hotel/",
+   "addr": "愛知県豊橋市三ツ相町376-2",
+   "services": "動物病院のペットホテル。犬・猫のほかエキゾチックアニマル、大型犬も預かる。日帰りも相談できる",
+   "cat": true,
+   "large": true,
+   "large_basis": "文",
+   "vet": true,
+   "small": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd923db15",
+   "name": "がじゅまる動物クリニック",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市南区",
+   "url": "https://gajyu-ac.jimdoweb.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB-%E3%83%88%E3%83%AA%E3%83%9F%E3%83%B3%E3%82%B0-%E3%83%89%E3%83%83%E3%82%B0%E3%83%9E%E3%83%83%E3%82%B5%E3%83%BC%E3%82%B8/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+   "addr": "広島県広島市南区段原南2-1-15",
+   "services": "動物病院のペットホテル（犬・猫）。入院中の動物もいるので予防の確認がある",
+   "cat": true,
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHddaaaf95",
+   "name": "ペットサロン Pet Salon Rio",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市安佐北区",
+   "url": "https://riohau.com/",
+   "addr": "広島県広島市安佐北区口田南3-32-19",
+   "services": "トリミングサロンのペットホテル",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd70fc64f",
+   "name": "かみがいち動物病院",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市安芸区",
+   "url": "https://kamigaichi-ah.com/hotel.html",
+   "addr": "広島県広島市安芸区船越南1丁目5-13",
+   "services": "動物病院のペットホテル。わんちゃんと猫ちゃんの部屋は分かれ、大型犬は2部屋分を使う。犬は40kgまで、猫・小動物も",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "max_kg": 40,
+   "vet": true,
+   "small": true,
+   "separate": "犬と猫の部屋は別",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdceb5c08",
+   "name": "ペッツジョイ",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "福山市",
+   "url": "https://www.pets-joy-fukuyama.com/",
+   "addr": "広島県福山市三吉町1丁目8-26",
+   "services": "ペット美容室のペットホテル（24時間冷暖房）",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdbc32090",
+   "name": "松本動物病院",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "呉市",
+   "url": "https://aki-vt.com/",
+   "addr": "広島県呉市阿賀北8-1-24",
+   "services": "動物病院のホテル室。超大型犬から猫・小動物まで預かる",
+   "cat": true,
+   "large": true,
+   "large_basis": "文",
+   "vet": true,
+   "small": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd62735d7",
+   "name": "いせい動物病院",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "北九州市若松区",
+   "url": "https://isei-ah.com/hotel/",
+   "addr": "福岡県北九州市若松区塩屋3丁目34-10",
+   "services": "動物病院のペットホテル（かかりつけの犬・猫のみ）。ホテル室にカメラがあり、散歩は1日3回で付属のドッグランも使う",
+   "cat": true,
+   "vet": true,
+   "camera": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd247c1cb",
+   "name": "ペットホテル 犬宿",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "北九州市八幡西区",
+   "url": "https://orage8.xyz/petshotel.html",
+   "addr": "福岡県北九州市八幡西区香月西2-7-9",
+   "services": "犬のペットホテル。送迎サービスもある",
+   "pickup": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd4536778",
+   "name": "Laughing Dogs",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "北九州市八幡東区",
+   "url": "https://laughingdogs.jp/pethotel",
+   "addr": "福岡県北九州市八幡東区祝町1-16-17",
+   "services": "犬の保育園の延長のペットホテル。慣れた場所で慣れたスタッフと過ごせる",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd333f483",
+   "name": "ドッグサロン vivi",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "久留米市",
+   "url": "http://www.dog-vivi.com/sp/hotel.html",
+   "addr": "福岡県久留米市津福本町2233-6",
+   "services": "ドッグサロンのペットホテル。遊べる庭があり、こまめに遊ばせる。長期の預かりも相談できる",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdf118901",
+   "name": "くるめ犬猫クリニック",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "久留米市",
+   "url": "https://krmdcclinic.com/free/hotel",
+   "addr": "福岡県久留米市国分町1949-12",
+   "services": "動物病院のホテルと日中の預かり。中度以上のてんかんや持病のある子は預かれない",
+   "cat": true,
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdcd9bb90",
+   "name": "わんニャンシャンプー山形店",
+   "prefs": [
+    "山形県"
+   ],
+   "city": "山形市",
+   "url": "https://www.lukfuk.com/",
+   "addr": "山形県山形市飯田3丁目1-5",
+   "services": "トリミングサロンのペットホテル（犬・猫）",
+   "cat": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHda2ab9b7",
+   "name": "てらやま動物病院",
+   "prefs": [
+    "山形県"
+   ],
+   "city": "米沢市",
+   "url": "https://terayama-vet.com/pethotel/",
+   "addr": "山形県米沢市金池7丁目3-3",
+   "services": "動物病院のペットホテル",
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdb215d45",
+   "name": "けい犬猫クリニック",
+   "prefs": [
+    "山形県"
+   ],
+   "city": "長井市",
+   "url": "https://www.keiinuneko.com/pet-hotel/",
+   "addr": "山形県長井市今泉1857",
+   "services": "犬・猫の動物病院のペットホテル",
+   "cat": true,
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd8ee148a",
+   "name": "ゆう動物病院（福山市）",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "福山市",
+   "url": "https://yuu-animal.com/hotel/",
+   "addr": "広島県福山市手城町3丁目14-23",
+   "services": "動物病院のペットホテル。スタッフが遊びを通じて関わり、不安やストレスを減らすようにしている",
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
    "id": "PH149",
    "name": "にゃんこのおやど",
    "prefs": [
@@ -118721,6 +120170,143 @@
    "services": "ペットホテル、トリミング",
    "facts": [],
    "checked": "2026-11-29"
+  },
+  {
+   "id": "PHdd9dcbca",
+   "name": "めとき動物病院",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "福岡市博多区",
+   "url": "https://metoki-cl.info/etc/",
+   "services": "動物病院のペットホテル（犬・猫）。認知症の犬・猫を月極めで預かるサービスもある",
+   "cat": true,
+   "vet": true,
+   "senior": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd9b3f14e",
+   "name": "ダック",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "浜松市",
+   "url": "https://petsitter-dach.com/pethotel/",
+   "services": "トリミングサロンのペットホテル。中型・大型犬も受ける。お泊り中の様子を細かく報告",
+   "large": true,
+   "large_basis": "料金表",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd5ee2f19",
+   "name": "津北動物病院",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "津市",
+   "url": "https://tsukita-ah.com/hotel/",
+   "services": "動物病院の犬と猫のホテル。猫の部屋にはタオルと猫砂のトイレを用意",
+   "cat": true,
+   "vet": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdc8f179f",
+   "name": "ペットホテルBRUNO",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市東区",
+   "url": "https://aubergecaninebruno.com/",
+   "services": "ケージフリーのホームステイ型ペットホテル（犬）。1泊から最大1年まで1頭ずつ預かる。24時間人がいる。宿泊のチェックイン・チェックアウト日の送迎サービスあり",
+   "pickup": true,
+   "night_staff": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd2502417",
+   "name": "ワンコ亭",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市西区",
+   "url": "https://qz2bu.hp.peraichi.com/Wankotei/",
+   "services": "犬専用のケージフリーのペットホテル。宿泊中は朝夕の1日2回、各30分のお散歩",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdf6073eb",
+   "name": "WANHOUSE",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市安佐北区",
+   "url": "https://wanhouse.jp/hotel/",
+   "services": "ドッグラン・トリミングのある施設のペットホテル。大型犬・超大型犬も過ごせる広さ。連泊・ロングステイも対応",
+   "large": true,
+   "large_basis": "文",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd4acd3e4",
+   "name": "ドッグファンタジー",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市南区",
+   "url": "https://dog-fantasy.jimdoweb.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+   "services": "トリミング・ペットショップのペットホテル（犬・猫）。当店でトリミングしている人と当店から迎えた犬が対象。猫は1日2頭まで",
+   "cat": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd734607b",
+   "name": "ふじい動物病院",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "福山市",
+   "url": "https://www.fujii-animalclinic.com/pet-hotel",
+   "services": "動物病院のペットホテル。高齢犬も預かる。予約と前金が要る",
+   "vet": true,
+   "senior": true,
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd9218c4a",
+   "name": "アコルくんのペットショップ",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "久留米市",
+   "url": "https://www.accord-pet.jp/hotel/",
+   "services": "ペットショップのペットホテル（犬・猫）。15kg以上は特別室。1か月以上は15%割引",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "facts": [],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdbbb1050",
+   "name": "ペットショップ すい～とどっぐ",
+   "prefs": [
+    "山形県"
+   ],
+   "city": "山形市",
+   "url": "https://www.sweetdog.info/service/pethotel/",
+   "services": "ペットショップのペットホテル。朝晩2回のドッグラン付き。広めの「すい～とルーム」もある",
+   "facts": [],
+   "checked": "2026-12-16"
   }
  ],
  "unpublished_hotels": [
