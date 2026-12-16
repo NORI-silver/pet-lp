@@ -1,53 +1,35 @@
 {
-"_note": "w-hospital batch79 板橋区・武蔵野市：東京都獣医師会の地域の一覧",
-"search": [
-{
-"pref": "東京都",
-"q": "豊田動物病院 武蔵野市",
-"id": "G13606"
-},
-{
-"pref": "東京都",
-"q": "本宿犬猫病院 武蔵野市",
-"id": "G13607"
-},
-{
-"pref": "東京都",
-"q": "てらぞの動物病院 武蔵野市",
-"id": "G51575"
-},
-{
-"pref": "東京都",
-"q": "サカキバラ動物病院 武蔵野市",
-"id": "G51577"
-},
-{
-"pref": "東京都",
-"q": "田中どうぶつ病院 武蔵野市",
-"id": "G51579"
-}
-],
+"_note": "w-hospital batch80 武蔵野市・板橋区：公式サイト",
+"search": [],
 "fetch": [
 {
 "pref": "東京都",
-"url": "https://tvma.or.jp/area/%E6%9D%BF%E6%A9%8B%E5%8C%BA/",
-"id": "A1",
+"url": "https://terazono-animal.com/",
+"id": "G51575",
 "noscript": true,
-"follow": "/clinic/",
-"max": 40
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2
 },
 {
 "pref": "東京都",
-"url": "https://tvma.or.jp/area/%E6%AD%A6%E8%94%B5%E9%87%8E%E5%B8%82/",
-"id": "A2",
+"url": "https://anihos.com/",
+"id": "N1",
 "noscript": true,
-"follow": "/clinic/",
-"max": 25
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2
 },
 {
 "pref": "東京都",
-"url": "https://kichijoji-pet.com/",
-"id": "G51578",
+"url": "https://www.munivet.info/",
+"id": "N2",
+"noscript": true,
+"follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+"max": 2
+},
+{
+"pref": "東京都",
+"url": "https://www.lizaniho.jp/",
+"id": "N3",
 "noscript": true,
 "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
 "max": 2
