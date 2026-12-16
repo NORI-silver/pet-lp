@@ -1,161 +1,158 @@
 {
- "_note": "w-hospital batch83 豊橋市：公式サイトをさがす",
- "search": [
+ "_note": "w-hospital batch84 豊橋市：公式サイト",
+ "search": [],
+ "fetch": [
   {
    "pref": "愛知県",
-   "q": "向山動物病院 豊橋市向山町三ノ輪",
-   "id": "G50291"
+   "url": "https://www.miyuki-ah.com/",
+   "id": "G50430",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "さくら動物病院 豊橋市中岩田",
-   "id": "G51202"
+   "url": "https://heart-ac.com/",
+   "id": "G50527",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "さいとう動物病院 豊橋市佐藤",
-   "id": "G50647"
+   "url": "https://heart-ac-kmt.com/",
+   "id": "G51119",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "みゆきパーク動物病院 豊橋市佐藤",
-   "id": "G50430"
+   "url": "https://www.mac-animal-cl.net/",
+   "id": "G51172",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "ハート動物クリニック 豊橋市前田南町",
-   "id": "G50527"
+   "url": "https://kujira-ah.net/toyohashi/",
+   "id": "G51181",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "のより動物病院 豊橋市野依町字花ノ",
-   "id": "G50528"
+   "url": "https://www.preve-ah.com/",
+   "id": "G51190",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "こばやし動物病院 豊橋市往完町字往還",
-   "id": "G50653"
+   "url": "https://oliba-minowa.com/",
+   "id": "G51191",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "ハート動物クリニック豊橋小松病院 豊橋市北山町",
-   "id": "G51119"
+   "url": "https://oliba-dog-and-cat-clinic.jp/",
+   "id": "G51192",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "山本獣医科 豊橋市菰口町",
-   "id": "G51135"
+   "url": "https://www.pokke-animal.com/",
+   "id": "G51193",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "大崎動物病院 豊橋市大崎町字平地",
-   "id": "G51170"
+   "url": "https://www.sepi-ah.com/",
+   "id": "G51194",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "マック動物病院 豊橋市飯村北",
-   "id": "G51172"
+   "url": "https://www.takashiryokuchi-ah.com/",
+   "id": "G51195",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "Peonyどうぶつ病院 豊橋市牛川町西側",
-   "id": "G51174"
+   "url": "http://www.arisa-animals.com/toyohashi/",
+   "id": "G51196",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "くじら動物病院(分院) 豊橋市西幸町字笠松",
-   "id": "G51181"
+   "url": "http://www.sora-ah.com/",
+   "id": "G51198",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "プリベ動物病院 豊橋市飯村南",
-   "id": "G51190"
+   "url": "http://www.shibataanimalclinic.com/",
+   "id": "G51199",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "オリバ犬猫病院三ノ輪院 豊橋市伝馬町",
-   "id": "G51191"
+   "url": "http://www.uchida-ah.jp/",
+   "id": "G51200",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "オリバ犬猫病院 豊橋市牟呂町字扇田",
-   "id": "G51192"
+   "url": "https://www.topiaah.com/",
+   "id": "G51204",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "ポッケ動物病院 豊橋市三ツ相町",
-   "id": "G51193"
+   "url": "https://www.matsumoto-ac.jp/",
+   "id": "G51208",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "セピどうぶつ病院 豊橋市多米西町",
-   "id": "G51194"
+   "url": "https://www.tsutanoha-ac.website/",
+   "id": "G51209",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   },
   {
    "pref": "愛知県",
-   "q": "高師緑地どうぶつ病院 豊橋市高師町字北新",
-   "id": "G51195"
-  },
-  {
-   "pref": "愛知県",
-   "q": "アリサ動物病院 豊橋市井原町",
-   "id": "G51196"
-  },
-  {
-   "pref": "愛知県",
-   "q": "キフジ動物病院 豊橋市中世古町",
-   "id": "G51197"
-  },
-  {
-   "pref": "愛知県",
-   "q": "そら動物病院 豊橋市富士見台",
-   "id": "G51198"
-  },
-  {
-   "pref": "愛知県",
-   "q": "柴田動物クリニック 豊橋市大岩町字北山",
-   "id": "G51199"
-  },
-  {
-   "pref": "愛知県",
-   "q": "うちだ動物病院 豊橋市牟呂市場町",
-   "id": "G51200"
-  },
-  {
-   "pref": "愛知県",
-   "q": "すなはら動物病院 豊橋市南大清水町字",
-   "id": "G51201"
-  },
-  {
-   "pref": "愛知県",
-   "q": "トピア動物病院 豊橋市東雲町",
-   "id": "G51204"
-  },
-  {
-   "pref": "愛知県",
-   "q": "河合動物病院 豊橋市柱四",
-   "id": "G51205"
-  },
-  {
-   "pref": "愛知県",
-   "q": "犬猫病院ドクトルひこ 豊橋市三本木町新三",
-   "id": "G51206"
-  },
-  {
-   "pref": "愛知県",
-   "q": "マツモト動物クリニック 豊橋市浜道町管石",
-   "id": "G51208"
-  },
-  {
-   "pref": "愛知県",
-   "q": "つたのは犬猫病院 豊橋市福岡町",
-   "id": "G51209"
-  },
-  {
-   "pref": "愛知県",
-   "q": "豊橋獣医科病院 豊橋市春日町",
-   "id": "G51210"
+   "url": "http://toyohashi-ah.cihp.jp/",
+   "id": "G51210",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.png|\\.pdf)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|faq|qa|question|first|診療|案内|アクセス|よくある)",
+   "max": 3
   }
- ],
- "fetch": []
+ ]
 }
