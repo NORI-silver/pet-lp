@@ -326,7 +326,7 @@ def _answer_lead(place, rs):
 CAT["answer_lead"] = _answer_lead
 CAT["answer_h"] = lambda place, rs: f"{place}のペットホテルの料金の目安と選ぶポイント" if len(_stay_yens(rs)) >= 3 else f"{place}のペットホテルを選ぶポイント"
 CAT["near_cities"] = True
-CAT["no_page"] = ('愛媛県',)  # 2026-12-06：青森・岐阜・山梨・富山・山形は中身が足りたので外した（愛媛は2件で薄い）
+CAT["no_page"] = ()  # 2026-12-06：青森・岐阜・山梨・富山・山形は中身が足りたので外した。2026-12-17 愛媛も13件になったので外した（前は2件で薄かった）
 CAT["split"] = 20  # 2026-12-07：20件より多い県も市のページに分ける（高崎・郡山・和歌山など。薄い市は prefpages_no_city.json）
 CAT["city_min"] = 5  # 2026-12-07：ペットホテルは5件以上の市区町村にページを作る（作り直して薄い市は prefpages_no_city.json で県のページに残す）
 CAT["fact_cols"] = [("料金", ("料金",)), ("営業・受付時間", ("営業・受付時間",)), ("定休日", ("定休日",)), ("駐車場", ("駐車場",)), ("送迎", ("送迎",))]
