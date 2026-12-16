@@ -884,6 +884,9 @@ GUIDES.extend(TOPIC_GUIDES42)
 # 第43弾：犬の角膜潰瘍・巨大食道症・骨肉腫・喉頭麻痺・変性性脊髄症（2026-12-14）
 from guides_topics43 import TOPIC_GUIDES43
 GUIDES.extend(TOPIC_GUIDES43)
+# 第44弾：血管肉腫・肥満細胞腫・BOAS・尿もれ・眼瞼内反・舐性皮膚炎・猫ざ瘡・前立腺肥大・肘関節形成不全・重症筋無力症（2026-12-16）
+from guides_topics44 import TOPIC_GUIDES44
+GUIDES.extend(TOPIC_GUIDES44)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
