@@ -2300,6 +2300,49 @@ def pref_local(pf, short, key):
         faq.append((q, f"{basis}の料金表で計算すると、{km}kmで片道{_pref_text(key, km)[0]}が目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。" + (f"いまは{pf}にお迎えに行ける会社が見つかっていないので、全国の会社の料金表から出した参考の金額です。" if no_pick(key) else "お迎えの料金や夜間の割増は会社ごとに違うので、フォームに場所と日時を入れると、来てもらえる会社ごとの目安が出ます。")))
     return html, faq
 
+# [B] 2026-12-17 地域ページ（GSC「ペットタクシー」大阪10.7位・兵庫7.6位・愛知5.8位）：県ごとにちがう中身を足す。
+# ①県庁のあたりから、その県の夜間・救急の動物病院までの車の道のり（tools/area_hosp_km.json、道路データで出したもの）と、
+#   県に来てくれる会社の料金表から計算した運賃の目安（_pref_text と同じ式）。病院の名前は緊急の欄と同じもの。会社名は出さない。
+# ②かかりつけの動物病院の県・市のページ（gen_vetclinics の公開条件と同じもの）へのリンク。
+_AHK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "area_hosp_km.json"), encoding="utf-8"))
+import gen_vetclinics as _VCg
+def _office(pf): return pf + "庁"
+def pref_hosp_routes(pf, short, key):
+    km = _AHK["km"].get(pf, {})
+    hs = [h for h in EMG["hospitals"].get(pf, []) if not other_pref(h, pf) and km.get(h.get("id"))]
+    if not hs or no_pick(key): return "", None
+    hs = sorted(hs, key=lambda h: km[h["id"]])[:6]
+    rows, bars = [], []
+    for h in hs:
+        k = max(1, int(round(km[h["id"]])))
+        t = _pref_text(key, k)[0]
+        rows.append(f'<tr><td>{e(h["name"])}<br><small>{e(h["city"])}</small></td><td>{k}km</td><td>{t}</td></tr>')
+        bars.append((f'{h["name"]}（{k}km）', int(re.sub(r"[^0-9]", "", t.split("円")[0])), t))
+    basis = _pref_text(key, 10)[1]
+    basis = f"{pf}に来てくれる会社のうち料金表をのせている{basis}" if basis != "全国" else "全国の会社"
+    h0 = hs[0]; k0 = max(1, int(round(km[h0["id"]])))
+    html = (f'<h3>{e(_office(pf))}のあたりから夜間・救急の動物病院までの料金の目安（片道）</h3>'
+            f'<p>夜に具合が悪くなったときは、まず病院に電話して受け入れを確かめてから向かいます。{e(_office(pf))}のあたりを出発したときの、{e(pf)}の夜間・救急の動物病院までの車の道のりと運賃の目安です。</p>'
+            + _V.bars({"title": "病院までの運賃のまんなか（片道・概算）", "rows": bars})
+            + f'<table><thead><tr><th>夜間・救急の動物病院</th><th>車の道のりの目安</th><th>料金の目安（まんなか・安い〜高い）</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+            + f'<p class="small">道のりは地図の道路データで出した目安です（{e(_AHK["checked"].replace("-", "年", 1).replace("-", "月", 1))}日時点）。運賃は{e(basis)}の公式サイトの料金表をもとに計算した乗った距離の概算で、確定料金ではありません。お迎え料金・待ち時間・夜間や早朝の割増は入っていません。お住まいの場所からの目安は、上のフォームにお迎えの場所と病院の住所を入れると会社ごとに出ます。</p>')
+    faq = (f"{_office(pf)}のあたりから夜間・救急の動物病院まで、ペットタクシーはいくらですか？",
+           f"{pf}の夜間・救急の動物病院でいちばん近い{h0['city']}の病院までは、車の道のりで{k0}kmで、{basis}の料金表で計算すると片道{_pref_text(key, k0)[0]}が目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。夜間・早朝の割増やお迎えの料金は会社ごとに違うので、フォームにお迎えの場所と病院の住所を入れて確かめてください。")
+    return html, faq
+def _night_href(pf):
+    return gen_prefpages.href(gen_prefcats.NIGHT, pf) if pf in gen_prefpages.by_pref(gen_prefcats.NIGHT) else f"/hospital/night/#pref={quote(pf)}"
+def pref_vet_links(pf):
+    cs = _VCg.by_pref().get(pf, [])
+    if not _VCg._page_ok(cs, _VCg.PREF_MIN): return ""
+    ps = _VCg._pslug()[pf]
+    cities = {}
+    for c in cs: cities.setdefault(c["city"], []).append(c)
+    ok = sorted(((ct, v) for ct, v in cities.items() if _VCg._city_ok(pf, ct, v)), key=lambda x: -len(x[1]))
+    ls = "".join(f'<li><a href="/hospital/{ps}/{_VCg.cslug(pf, ct)}/">{e(ct)}の動物病院<small>{len(v)}院</small></a></li>' for ct, v in ok)
+    return (f'<p>ふだんの通院先は、<a href="/hospital/{ps}/">{e(pf)}の動物病院（{len(cs)}院）</a>で、診療時間・休診日・診る動物からさがせます。'
+            '病院が決まったら、その住所を上のフォームの行き先に入れると、ペットタクシーの料金の目安が出ます。</p>'
+            + (f'<ul class="other">{ls}</ul>' if ls else ""))
+
 for slug, pf, short, cities in PREFS:
     url = f'{SITE}/area/{slug}/'
     data_html, n_cos = pref_data_html(pf, short)
@@ -2344,8 +2387,9 @@ for slug, pf, short, cities in PREFS:
     _key = pf if pf == "北海道" else pf[:-1]
     _hin = [h for h in hs if not other_pref(h, pf)]
     local_html, local_faq = pref_local(pf, short, _key)
-    local_html += city_links(pf)
-    pfaq = list(local_faq)
+    _hr_html, _hr_faq = pref_hosp_routes(pf, short, _key)
+    local_html += _hr_html + city_links(pf)
+    pfaq = list(local_faq) + ([_hr_faq] if _hr_faq else [])
     if n_cos:
         _ns = _nsame(_key)
         pfaq.append((f"{short}に来てくれるペットタクシーは何社ありますか？",
@@ -2400,7 +2444,8 @@ for slug, pf, short, cities in PREFS:
 
     <h2>{e(pf)}の夜間・救急の動物病院と、緊急の搬送</h2>
     <p>一刻を争う症状のときは、まずかかりつけや夜間・救急の動物病院に電話して、受け入れてもらえるか確かめてください。{hosp_lead}</p>
-    <p>受付時間つきの一覧は<a href="/hospital/night/#pref={quote(pf)}">{e(pf)}の夜間・救急の動物病院</a>に、家まで来てくれる獣医さんは<a href="/hospital/visit/#pref={quote(pf)}">往診専門の動物病院</a>にまとめています。</p>
+    <p>受付時間つきの一覧は<a href="{_night_href(pf)}">{e(pf)}の夜間・救急の動物病院</a>に、家まで来てくれる獣医さんは<a href="/hospital/visit/#pref={quote(pf)}">往診専門の動物病院</a>にまとめています。</p>
+    {pref_vet_links(pf)}
     {gen_dogrun.area_snippet(pf, e)}
     {gen_prefpages.area_snippet(pf, e, [gen_prefcats.NIGHT, gen_prefcats.SOUGI, gen_rojin.CAT, gen_trainers.CAT, gen_sitters.CAT, gen_grooming.CAT, gen_hotels.CAT])}
     <div class="emg">
