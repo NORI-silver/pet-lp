@@ -316,9 +316,26 @@ def render_hosp(ctx, x):
     if len(hdesc) > 160: hdesc = lead
     quick = _NIGHT_QUICK.get(x["id"], {})
     if quick:
-        title = quick["title"] + "｜ペットのくらし窓口"
         hdesc = quick["desc"]
         pts = quick["points"]
+    # [B] 2026-12-16 Nori「SEOつよくして」：病院名で来る人に、このページで分かること（受付時間・料金・アクセス）を題名で示す。
+    # 書いてある項目だけを並べる。説明文は受付時間を先に。
+    _has = [w for w, ks in (("受付時間", ("受付時間",)), ("料金", ("夜間の料金", "費用の目安")),
+                            ("アクセス", ("最寄り駅", "行き方", "所在地", "駐車場"))) if any(fact(x, k) for k in ks)]
+    if _has:
+        _city = f"（{x['city']}）" if x.get("city") and x["city"] not in nm_t else ""
+        title = f"{nm_t}{_city}｜夜間の{'・'.join(_has)}"
+    if hours:
+        _fee_all = fact(x, "夜間の料金").rstrip("。") if fact(x, "夜間の料金") else ""
+        _parts = [f"{nm}（{pf}{x.get('city', '')}）の夜間の受付時間は「{hours.rstrip('。')}」。",
+                  (f"夜間の料金は「{fee}」。" if fee else ""),
+                  (f"{fact(x, '来院前の連絡').rstrip('。')}。" if fact(x, "来院前の連絡") else ""),
+                  f"{ck}時点の公式サイトの情報です。"]
+        for _drop in ((), (2,), (1, 2)):
+            _d = "".join(v for i, v in enumerate(_parts) if i not in _drop)
+            if len(_d) <= 160:
+                hdesc = _d
+                break
     return _page(ctx, title=title, desc=hdesc, url=url,
                  crumbs=[("ペットタクシー予約窓口", "/"), ("条件でさがす動物病院", "/hospital/"), ("夜間・救急", "/hospital/night/"), (pf, f"/hospital/night/{slug}/")],
                  nm=nm, pts=pts, rows=_rows(e, x, H_KEYS), card=_card(e, "hosp", x, "病院", rid), cmp=cmp, faq=faq,
