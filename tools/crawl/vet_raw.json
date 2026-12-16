@@ -1,277 +1,304 @@
 {
- "_note": "hotel e3",
- "search": [
+ "_note": "hotel e4",
+ "search": [],
+ "fetch": [
   {
    "pref": "広島県|東広島市",
-   "q": "ペットホテル 東広島市"
+   "url": "https://takayama-petshop.co.jp/pet-hotel/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "広島県|東広島市",
+   "url": "https://www.sakura-petclinic.jp/column/entry/post-5/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "広島県|東広島市",
+   "url": "http://zweistern.net/hotel/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "広島県|尾道市",
-   "q": "ペットホテル 尾道市"
+   "url": "https://mogu-pet.com/hotel/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "広島県|尾道市",
+   "url": "https://yankeeangel.com/?page_id=507",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "広島県|三原市",
-   "q": "ペットホテル 三原市"
+   "url": "http://www.petco-maks.com/hotel.html",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "広島県|三原市",
+   "url": "https://lavita-pet.com/mihara",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "広島県|廿日市市",
-   "q": "ペットホテル 廿日市市"
+   "url": "https://www.dog-cat-lemon.com/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "広島県|廿日市市",
+   "url": "https://www.higopet.com/shop/s_hatsukaichi/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "広島県|呉市",
-   "q": "ペットホテル 呉市"
+   "url": "https://fullest412.com/pethotel/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "広島県|呉市",
+   "url": "https://pethouse-mary.com/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "広島県|呉市",
+   "url": "https://www.pet-onelove.com/hotel/page87.php",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "広島県|三次市",
-   "q": "ペットホテル 三次市"
+   "url": "https://noba-ah.com/pethotel/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "広島県|三次市",
+   "url": "https://www.maeda-vet.com/pethotel/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "大阪府|守口市",
-   "q": "ペットホテル 守口市"
+   "url": "https://oneluke.net/moriguchishieki/hotel/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "大阪府|守口市",
-   "q": "守口市 動物病院 ペットホテル 料金"
+   "url": "https://www.yuunagiah.com/pethotel/index.html",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "大阪府|大東市",
-   "q": "大東市 動物病院 ペットホテル 料金"
+   "url": "https://www.pet-onelove.com/hotel/page139.php",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "大阪府|大東市",
+   "url": "https://www.cocona-salon.com/price.php",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "大阪府|大東市",
+   "url": "https://oonishi-ac.com/annai/hospital-introduction/pet-hotel",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "高知県|高知市",
-   "q": "高知市 動物病院 ペットホテル 料金 1泊"
+   "url": "https://smile-vet.com/posts/hotel-price",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "高知県|高知市",
+   "url": "https://petcarehouse-nana.jimdofree.com/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "高知県|高知市",
+   "url": "https://www.prettydog.info/hotel/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "高知県|四万十市",
-   "q": "ペットホテル 四万十市"
+   "url": "https://syabondama.info/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
-   "pref": "高知県|高知市",
-   "q": "高知市 トリミング ペットホテル 1泊"
+   "pref": "高知県|四万十市",
+   "url": "https://wanlife-kochi.com/pages/pet-hotel",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
-   "pref": "佐賀県|鳥栖市",
-   "q": "ペットホテル 鳥栖市"
+   "pref": "高知県|四万十市",
+   "url": "https://dogsalon-nicoco.com/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
-   "pref": "佐賀県|伊万里市",
-   "q": "ペットホテル 伊万里市"
-  },
-  {
-   "pref": "佐賀県|佐賀市",
-   "q": "佐賀市 動物病院 ペットホテル 1泊"
+   "pref": "高知県|四万十市",
+   "url": "https://petshop-takemura.info/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "佐賀県|武雄市",
-   "q": "ペットホテル 武雄市"
-  },
-  {
-   "pref": "宮崎県|都城市",
-   "q": "ペットホテル 都城市 料金"
-  },
-  {
-   "pref": "宮崎県|延岡市",
-   "q": "ペットホテル 延岡市"
-  },
-  {
-   "pref": "宮崎県|日向市",
-   "q": "ペットホテル 日向市"
-  },
-  {
-   "pref": "宮崎県|宮崎市",
-   "q": "宮崎市 動物病院 ペットホテル 1泊"
-  },
-  {
-   "pref": "宮崎県|宮崎市",
-   "q": "宮崎市 トリミング ペットホテル 料金"
-  }
- ],
- "fetch": [
-  {
-   "pref": "佐賀県|佐賀市",
-   "url": "https://i-lovepet.com/hotel",
+   "url": "https://www.pet-onelove.com/hotel/page193.php",
    "noscript": true,
    "max": 5,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
-   "pref": "佐賀県|佐賀市",
-   "url": "http://chuoinuneko.com/kennel/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "佐賀県|佐賀市",
-   "url": "https://saga-tamuradoubutsu.com/",
+   "pref": "佐賀県|武雄市",
+   "url": "https://wanteku.com/",
    "noscript": true,
    "max": 5,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "佐賀県|鳥栖市",
-   "url": "https://tokiwa-ac.com/",
+   "url": "http://star-dogs.co.jp/",
    "noscript": true,
    "max": 5,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
-   "pref": "佐賀県|佐賀市",
-   "url": "https://kura-ah.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "佐賀県|唐津市",
-   "url": "https://seed-animalclinic.ci-hp.jp/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "佐賀県|唐津市",
-   "url": "https://kagami-ah.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "佐賀県|唐津市",
-   "url": "https://www.furukawa-vet.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "佐賀県|佐賀市",
-   "url": "https://inuinekozaemon.com/pethotel/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "佐賀県|佐賀市",
-   "url": "http://www.petsalon-clara.com/price.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "佐賀県|唐津市",
-   "url": "https://www.pets-kennel.com/pet-hotel/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "佐賀県|唐津市",
-   "url": "https://onlywan-niko.com/page7",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "高知県|高知市",
-   "url": "https://www.ichimura-animalclinic.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "高知県|高知市",
-   "url": "http://www.sanbashi-vet.com/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "高知県|高知市",
-   "url": "https://www.hamada-a-h.jp/treatment/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "高知県|高知市",
-   "url": "https://www.petstep.jp/trimming_hoterl/hotel.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "高知県|高知市",
-   "url": "https://www.sakurai-pc.jp/pet/index.html",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "高知県|南国市",
-   "url": "https://yuzunokiah.jp/hotel/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "高知県|香南市",
-   "url": "https://www.natural-family.jp/pet-hotel/",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "宮崎県|宮崎市",
-   "url": "http://www.rooms-lunlun.com/?page_id=52",
-   "noscript": true,
-   "max": 5,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
-  },
-  {
-   "pref": "宮崎県|宮崎市",
-   "url": "http://www.ayabe-ah.com/content/hotel/",
+   "pref": "佐賀県|鳥栖市",
+   "url": "https://tokiwa-ac-daa.jp/information/",
    "noscript": true,
    "max": 5,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "宮崎県|都城市",
-   "url": "https://www.animal-eye-med.com/",
+   "url": "https://www.pet-onelove.com/hotel/page279.php",
    "noscript": true,
    "max": 5,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
    "pref": "宮崎県|都城市",
-   "url": "https://rona-mc.com/",
+   "url": "https://www.pet-onelove.com/hotel/page131.php",
    "noscript": true,
    "max": 5,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
-   "pref": "広島県|呉市",
-   "url": "https://aki-vt.com/",
+   "pref": "宮崎県|都城市",
+   "url": "http://charmy.miyazaki.jp/pethotel/",
    "noscript": true,
    "max": 5,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
-   "pref": "大阪府|守口市",
-   "url": "https://www.dogsalon-hapii.com/",
+   "pref": "宮崎県|都城市",
+   "url": "http://doghouse00ippo.web.fc2.com/NEW/hotel2.htm",
    "noscript": true,
    "max": 5,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
-   "pref": "大阪府|大東市",
-   "url": "https://nenecojam.jimdofree.com/",
+   "pref": "宮崎県|延岡市",
+   "url": "https://dogsalonme-nobeokashi.com/",
    "noscript": true,
    "max": 5,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
   },
   {
-   "pref": "大阪府|大東市",
-   "url": "http://pet.prnet.jp/page/sauria2/",
+   "pref": "宮崎県|延岡市",
+   "url": "https://dogsalon-hotel-nica.com/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "宮崎県|延岡市",
+   "url": "https://k9zoo.co.jp/tenpo/nobeokaminami/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "宮崎県|延岡市",
+   "url": "http://www.pet-trimming-hotel-pooh.com/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "宮崎県|日向市",
+   "url": "https://sunnet-hyuga.com/service-coco.html",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "宮崎県|日向市",
+   "url": "https://www.kowapets.co.jp/search-store/list/1233/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "宮崎県|宮崎市",
+   "url": "https://www.hiyori-pc.net/information",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "宮崎県|宮崎市",
+   "url": "https://ooyodo.info/",
+   "noscript": true,
+   "max": 5,
+   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
+  },
+  {
+   "pref": "宮崎県|宮崎市",
+   "url": "https://petsalontororo.com/menuprice",
    "noscript": true,
    "max": 5,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide)"
