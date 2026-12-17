@@ -4189,6 +4189,24 @@
      "v": "アイペット保険は窓口で精算できず、飼い主が自分で請求する",
      "src": "https://ebetsu.lifemate-vh.com/night/",
      "checked": "2026-12-01"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫",
+     "src": "https://ebetsu.lifemate-vh.com/night/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "電話（夜間救急外来のことだけ、21:00まで）",
+     "src": "https://ebetsu.lifemate-vh.com/night/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "アイペットの保険は窓口精算できない（自分で請求）",
+     "src": "https://ebetsu.lifemate-vh.com/night/",
+     "checked": "2026-12-17"
     }
    ],
    "tel": "011-382-2008",
@@ -7295,62 +7313,6 @@
    ],
    "tel": "0565-34-1351",
    "tel_src": "https://info-dpc.net/medical/",
-   "tel_checked": "2026-12-17"
-  },
-  {
-   "id": "H124",
-   "name": "江別白樺通りアニマルクリニック 夜間救急外来",
-   "pref": "北海道",
-   "city": "江別市",
-   "url": "https://ebetsu.lifemate-vh.com/night/",
-   "ok": true,
-   "closed": false,
-   "facts": [
-    {
-     "k": "所在地",
-     "v": "北海道江別市野幌屯田町37-28",
-     "src": "https://ebetsu.lifemate-vh.com/night/",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "受付時間",
-     "v": "月・金・土・日・祝の20:00〜22:00。電話は21:00まで。22:00をこえると連絡があっても診られない",
-     "src": "https://ebetsu.lifemate-vh.com/night/",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "対象の動物",
-     "v": "犬・猫",
-     "src": "https://ebetsu.lifemate-vh.com/night/",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "来院前の連絡",
-     "v": "電話（夜間救急外来のことだけ、21:00まで）",
-     "src": "https://ebetsu.lifemate-vh.com/night/",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "夜間の料金",
-     "v": "夜間の検査・処置の料金に加えて、夜間診療料金 5,000円",
-     "src": "https://ebetsu.lifemate-vh.com/night/",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "支払い方法",
-     "v": "アイペットの保険は窓口精算できない（自分で請求）",
-     "src": "https://ebetsu.lifemate-vh.com/night/",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "診療の内容",
-     "v": "少ない人数のため、できない検査・処置がありほかの病院を案内することがある。緊急性がないと判断したときは後日の対応",
-     "src": "https://ebetsu.lifemate-vh.com/night/",
-     "checked": "2026-12-17"
-    }
-   ],
-   "tel": "011-382-2008",
-   "tel_src": "https://ebetsu.lifemate-vh.com/night/",
    "tel_checked": "2026-12-17"
   }
  ]
