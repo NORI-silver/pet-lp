@@ -1,80 +1,65 @@
 {
- "fetch": [
-  {
-   "pref": "神奈川県",
-   "url": "https://www.sagamihara-vma.com/ac_member/%E3%81%95%E3%81%8C%E3%81%BF%E7%B7%8F%E5%90%88%E3%81%A9%E3%81%86%E3%81%B6%E3%81%A4%E5%8C%BB%E7%99%82%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "神奈川県",
-   "url": "https://www.sagamihara-vma.com/ac_member/%E4%BD%90%E3%80%85%E6%9C%A8%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "神奈川県",
-   "url": "https://www.sagamihara-vma.com/ac_member/%E3%83%9A%E3%83%86%E3%83%A2%E3%81%A9%E3%81%86%E3%81%B6%E3%81%A4%E5%8C%BB%E7%99%82%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E7%9B%B8%E6%A8%A1%E5%8E%9F/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "愛知県",
-   "url": "https://aichi-vet.or.jp/clinic/fh-mcc.html",
-   "id": "G50078",
-   "max": 0
-  },
-  {
-   "pref": "愛知県",
-   "url": "https://aichi-vet.or.jp/clinic/kozawa-cfh.html",
-   "id": "G50661",
-   "max": 0
-  },
-  {
-   "pref": "愛知県",
-   "url": "https://aichi-vet.or.jp/clinic/kei-ams.html",
-   "id": "G50668",
-   "max": 0
-  },
-  {
-   "pref": "愛知県",
-   "url": "https://kei-animal.com/",
-   "id": "G50668",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 8
-  }
- ],
+ "fetch": [],
  "search": [
   {
    "pref": "神奈川県",
-   "q": "相模原市 狂犬病予防注射 実施 動物病院 一覧 緑区",
-   "id": "sgm1"
+   "q": "相模原市緑区 橋本 動物病院",
+   "id": "sg00"
   },
   {
    "pref": "神奈川県",
-   "q": "相模原市 南区 動物病院 一覧 獣医",
-   "id": "sgm2"
+   "q": "相模原市緑区 城山 動物病院",
+   "id": "sg01"
   },
   {
    "pref": "神奈川県",
-   "q": "横浜市獣医師会 金沢区 動物病院",
-   "id": "kz"
+   "q": "相模原市緑区 津久井 動物病院",
+   "id": "sg02"
   },
   {
    "pref": "神奈川県",
-   "q": "横浜市 旭区 動物病院 一覧 獣医師会",
-   "id": "as"
+   "q": "相模原市緑区 相模湖 藤野 動物病院",
+   "id": "sg03"
   },
   {
-   "pref": "岡山県",
-   "q": "岡山市獣医師会 動物病院 北区 一覧",
-   "id": "ok"
+   "pref": "神奈川県",
+   "q": "相模原市緑区 大島 下九沢 動物病院",
+   "id": "sg04"
   },
   {
-   "pref": "宮城県",
-   "q": "仙台市 泉区 動物病院 一覧 獣医師会",
-   "id": "iz"
+   "pref": "神奈川県",
+   "q": "相模原市緑区 二本松 西橋本 動物病院",
+   "id": "sg05"
+  },
+  {
+   "pref": "神奈川県",
+   "q": "相模原市南区 相模大野 動物病院",
+   "id": "sg06"
+  },
+  {
+   "pref": "神奈川県",
+   "q": "相模原市南区 上鶴間 動物病院",
+   "id": "sg07"
+  },
+  {
+   "pref": "神奈川県",
+   "q": "相模原市南区 古淵 動物病院",
+   "id": "sg08"
+  },
+  {
+   "pref": "神奈川県",
+   "q": "相模原市南区 相武台 動物病院",
+   "id": "sg09"
+  },
+  {
+   "pref": "神奈川県",
+   "q": "相模原市南区 麻溝台 当麻 動物病院",
+   "id": "sg10"
+  },
+  {
+   "pref": "神奈川県",
+   "q": "相模原市南区 南台 鵜野森 動物病院",
+   "id": "sg11"
   }
  ]
 }
