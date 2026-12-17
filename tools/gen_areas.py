@@ -81,6 +81,12 @@ _EMG_RV = _EMG_J["taxis"] + [h for l in _EMG_J["hospitals"].values() for h in l]
 # 条件でさがす動物病院（/hospital/、tools/hospitals.json）の往診・猫専門の病院も同じしくみで口コミを出す
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import visual as _V  # 図で読む部品（2026-11-14 Nori「文字ばかりで読むのに疲れます」）
+# [B] 12/17 phone_check の文字だけの画面（/kanagawa/・/area/ の6県）：文に並べていたことを、アイコンつきの短い行にする。
+# items は (アイコンの名前（visual._ICON）, 行のHTML)。行のHTMLは呼ぶ側でエスケープする（リンクを入れられるように）。
+def _iconlist(items):
+    return ('<ul style="list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:8px">' + "".join(
+        f'<li style="display:flex;gap:10px;align-items:center;margin:0"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:0 0 30px;width:30px;height:30px;padding:6px;box-sizing:border-box;border-radius:50%;background:var(--o-l,#fff1e6);stroke:var(--o-d,#c2551a);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">{_V._ICON[k]}</svg><span>{h}</span></li>'
+        for k, h in items) + '</ul>')
 # [E] 並び順：情報が多い施設を先に出す（tools/richsort.py。Nori 2026-11-25）。生成器が読む前に施設データを並び替える
 import richsort as _richsort; _richsort.sort_all()
 import gen_hospitals
@@ -709,12 +715,15 @@ AREAS = [
   desc=scene_desc("神奈川県（横浜・川崎・相模原など）", "神奈川県"),
   lede="横浜・川崎から湘南エリアまで。動物病院への通院や、都内の専門病院への移動、羽田空港への送迎に。お迎えの場所を入れると、来てもらえる会社と料金の目安が出ます。",
   body=[
-   ("川崎・横浜で犬を乗せるとき、普通のタクシーとどう選ぶ？", "キャリーに入る子でも、一般のタクシーは動物やキャリーの条件が会社ごとに違います。配車前に、動物の種類とキャリーの大きさを伝えて確認してください。キャリーに入れない大型犬、乗り降りに介助が要る子、多頭で荷物がある場合は、車の広さや設備を事前に聞けるペットタクシーも比べてください。"),
+   ("川崎・横浜で犬を乗せるとき、普通のタクシーとどう選ぶ？", "キャリーに入る子でも、一般のタクシーは動物やキャリーの条件が会社ごとに違います。配車前に、動物の種類とキャリーの大きさを伝えて確認してください。次のようなときは、車の広さや設備を事前に聞けるペットタクシーも比べてください。",
+    _iconlist([("heart", "キャリーに入れない大型犬"), ("cross", "乗り降りに介助が要る子"), ("home", "多頭で、荷物もある")])),
    ("神奈川発の見積もり：運賃とお迎え料金を分けて見る",  # [B] 12/16 Agent B：「ペットタクシー 川崎」で /kanagawa/（23.7位）と /kanagawa/kawasaki/（18.3位）が食い合うので、川崎だけの見出し・FAQは市のページへ
-   "同じ距離でも、お迎えの場所から車を出す営業所までの距離、診察中の待機、県外への移動で総額が変わることがあります。例えば「武蔵小杉駅周辺から高津区の動物病院へ。犬1頭、飼い主1人同乗。帰りは診察後」のように入れて、往復で待ってもらう場合と帰りに迎え直してもらう場合を比べると条件をそろえられます。"),
+   "同じ距離でも、次の3つで総額が変わることがあります。",
+   _iconlist([("home", "お迎えの場所から、車を出す営業所までの距離"), ("moon", "診察中に待ってもらう時間"), ("yen", "県外への移動")])
+   + "<p>例えば「武蔵小杉駅周辺から高津区の動物病院へ。犬1頭、飼い主1人同乗。帰りは診察後」のように入れて、往復で待ってもらう場合と帰りに迎え直してもらう場合を比べると条件をそろえられます。</p>"),
    ("神奈川・横浜・川崎でペットタクシーを使う理由", "横浜市や川崎市は坂道や丘の上の住宅地が多く、大型犬やシニアの子を連れて歩いたり、公共交通で移動したりするのは大変です。ペットタクシーなら玄関先まで迎えに来てくれるので、抱っこやキャリーで長く歩かせる必要がありません。"),
-   ("横浜市内（18区）の通院・移動", f"横浜市は鶴見区・神奈川区・西区・中区・南区・港南区・保土ケ谷区・旭区・磯子区・金沢区・港北区・緑区・青葉区・都筑区・戸塚区・栄区・泉区・瀬谷区の18区があり、区をまたいでかかりつけや専門の動物病院へ通う方も多い地域です。神奈川県のお迎えに対応している{_ncos('神奈川')}社のうち、公式サイトの対応エリアに「横浜」と書いている会社は{_ccos('神奈川','横浜')}社でした。区の中や隣の区への5kmの移動で{nat_text(5)}、区をまたぐ10kmで{nat_text(10)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。"),
-   ("川崎市（7区）の通院・移動", f"川崎市は川崎区・幸区・中原区・高津区・宮前区・多摩区・麻生区の7区です。神奈川県のお迎えに対応している{_ncos('神奈川')}社のうち、公式サイトの対応エリアに「川崎」と書いている会社は{_ccos('神奈川','川崎')}社、そのうち24時間受け付けている会社は{len([x for x in _DISP if '神奈川' in x.get('areas', []) and '川崎' in (x.get('area_text') or '') and x.get('hours') == '0-24'])}社でした。高津区久地には日本動物高度医療センター川崎本院があり、夜間・救急の病院は中原区（24時間）と高津区（川崎市獣医師会の夜間の病院、診療日が限られます）にあります。区の中や隣の区への5kmの移動で{nat_text(5)}、市の南北をまたぐ15kmで{nat_text(15)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。"),
+   ("横浜市内（18区）の通院・移動", f"横浜市は18区あり（下の一覧）、区をまたいでかかりつけや専門の動物病院へ通う方も多い地域です。神奈川県のお迎えに対応している{_ncos('神奈川')}社のうち、公式サイトの対応エリアに「横浜」と書いている会社は{_ccos('神奈川','横浜')}社でした。区の中や隣の区への5kmの移動で{nat_text(5)}、区をまたぐ10kmで{nat_text(10)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。", '<ul class="chips">' + "".join(f"<li>{w}</li>" for w in "鶴見区・神奈川区・西区・中区・南区・港南区・保土ケ谷区・旭区・磯子区・金沢区・港北区・緑区・青葉区・都筑区・戸塚区・栄区・泉区・瀬谷区".split("・")) + "</ul>"),
+   ("川崎市（7区）の通院・移動", f"川崎市は7区です（下の一覧）。神奈川県のお迎えに対応している{_ncos('神奈川')}社のうち、公式サイトの対応エリアに「川崎」と書いている会社は{_ccos('神奈川','川崎')}社、そのうち24時間受け付けている会社は{len([x for x in _DISP if '神奈川' in x.get('areas', []) and '川崎' in (x.get('area_text') or '') and x.get('hours') == '0-24'])}社でした。高津区久地には日本動物高度医療センター川崎本院があり、夜間・救急の病院は中原区（24時間）と高津区（川崎市獣医師会の夜間の病院、診療日が限られます）にあります。区の中や隣の区への5kmの移動で{nat_text(5)}、市の南北をまたぐ15kmで{nat_text(15)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。", '<ul class="chips">' + "".join(f"<li>{w}</li>" for w in "川崎区・幸区・中原区・高津区・宮前区・多摩区・麻生区".split("・")) + "</ul>"),
    ("川崎・横浜から都内への移動も", "神奈川から東京の専門病院や二次診療の動物病院へ通う方も多くいます。お迎えに来られる会社と料金の目安がフォームに出るので、気になる会社を選んで、空き状況と料金を問い合わせできます。"),
   ],
   cities=["横浜市","川崎市","相模原市","藤沢市","横須賀市","鎌倉市","茅ヶ崎市","大和市","厚木市","平塚市","海老名市","小田原市"],
@@ -2429,7 +2438,9 @@ for slug, pf, short, cities in PREFS:
         ''.join(f'<details><summary>{e(q)}</summary><div class="a">{e(a_)}</div></details>' for q, a_ in pfaq) + '</div>')
     ld += '\n<script type="application/ld+json">\n' + json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
       {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a_}} for q, a_ in pfaq]}, ensure_ascii=False, indent=1) + '\n</script>'
-    checks = ''.join(f'<h3>{e(h)}</h3><p>{e(t)} <a href="/guide/{g}/">{e(GBY[g]["title"])}</a></p>' for h, t, g in PREF_CHECKS)
+    # [B] 12/17 phone_check の文字だけの画面（京都・和歌山など）：アイコンつきのカードにし、記事へのリンクは後ろにまとめる
+    checks = _V.checks("", [(k, h, t) for (h, t, g), k in zip(PREF_CHECKS, ("home", "yen", "shield", "heart", "chat", "doc"))], tag="h3") + (
+        '<ul class="other">' + "".join(f'<li><a href="/guide/{g}/">{e(GBY[g]["title"])}</a></li>' for g in dict.fromkeys(g for _, _, g in PREF_CHECKS)) + '</ul>')
     _np = no_pick(pf if pf == "北海道" else pf[:-1])
     _flag = (f'<p class="fare-flag"><b>{e(pf)}にお迎えに行けるペットタクシーの会社は、まだ見つかっていません。</b>見つかったら、上のフォームでさがせるようにします。</p>' if _np else
              f'<p class="fare-flag"><b>{e(pf)}からのお迎えも、上のフォームでさがせます。</b>{NOT_YET}会社ごとに対応する地域が違うので、近くに会社が見つからないこともあります。</p>')
@@ -2458,7 +2469,7 @@ for slug, pf, short, cities in PREFS:
 
     <h2>{e(pf)}の夜間・救急の動物病院と、緊急の搬送</h2>
     <p>一刻を争う症状のときは、まずかかりつけや夜間・救急の動物病院に電話して、受け入れてもらえるか確かめてください。{hosp_lead}</p>
-    <p>受付時間つきの一覧は<a href="{_night_href(pf)}">{e(pf)}の夜間・救急の動物病院</a>に、家まで来てくれる獣医さんは<a href="/hospital/visit/#pref={quote(pf)}">往診専門の動物病院</a>にまとめています。</p>
+    {_iconlist([("moon", f'<a href="{_night_href(pf)}">{e(pf)}の夜間・救急の動物病院</a>（受付時間つきの一覧）'), ("home", f'<a href="/hospital/visit/#pref={quote(pf)}">往診専門の動物病院</a>（家まで来てくれる獣医さん）')])}
     {pref_vet_links(pf)}
     {gen_dogrun.area_snippet(pf, e)}
     {gen_prefpages.area_snippet(pf, e, [gen_prefcats.NIGHT, gen_prefcats.SOUGI, gen_rojin.CAT, gen_trainers.CAT, gen_sitters.CAT, gen_grooming.CAT, gen_hotels.CAT])}
