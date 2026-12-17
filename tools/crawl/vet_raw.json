@@ -1,1133 +1,1504 @@
 {
- "_note": "hotel facpages e5",
- "search": [],
- "fetch": [
-  {
-   "pref": "東京都|PHt617ead5",
-   "url": "https://monoribyreoche.com/trimming",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt617ead5",
-   "url": "https://monoribyreoche.com/studio",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt617ead5",
-   "url": "https://monoribyreoche.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHd6e4c4ce",
-   "url": "https://yao.jpbvet.com/price/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk38c848",
-   "url": "http://chouchoucane.net/content2.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk38c848",
-   "url": "http://chouchoucane.net/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk63dbd3",
-   "url": "https://nicopaw.com/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk63dbd3",
-   "url": "https://nicopaw.com/beginner/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk63dbd3",
-   "url": "https://nicopaw.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "福岡県|PH102",
-   "url": "https://midorigaoka.vet/pethotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk2ff829",
-   "url": "https://www.petsalon-chopper.jp/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk2ff829",
-   "url": "https://www.petsalon-chopper.jp/hotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk2ff829",
-   "url": "https://www.petsalon-chopper.jp/guide",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk047e27",
-   "url": "https://thedoghotel.net/qa/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk047e27",
-   "url": "https://thedoghotel.net/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk047e27",
-   "url": "https://thedoghotel.net/trimming/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHtb2d0715",
-   "url": "https://fure-pet.com/company/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHtb2d0715",
-   "url": "https://fure-pet.com/pet-hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHtb2d0715",
-   "url": "https://fure-pet.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHd46acbac",
-   "url": "https://petcarehouse-minto.com/free/hotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHd46acbac",
-   "url": "https://petcarehouse-minto.com/info",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHtf7a2532",
-   "url": "http://jam-dog.com/opa.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHtf7a2532",
-   "url": "http://jam-dog.com/access.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHtf7a2532",
-   "url": "http://jam-dog.com/price.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHtac7e28e",
-   "url": "https://dogsalonaroma.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHtac7e28e",
-   "url": "https://dogsalonaroma.com/question.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHtac7e28e",
-   "url": "https://dogsalonaroma.com/hotel.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt5c9daa2",
-   "url": "https://www.miffyno.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt5c9daa2",
-   "url": "https://www.miffyno.com/trimming/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt5c9daa2",
-   "url": "https://www.miffyno.com/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PH039",
-   "url": "https://nekobeya.pechika.jp/terms.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PH039",
-   "url": "https://nekobeya.pechika.jp/houses/suginami.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PH039",
-   "url": "https://nekobeya.pechika.jp/faq",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt93fefc1",
-   "url": "https://leo-ts.jp/course/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt93fefc1",
-   "url": "https://leo-ts.jp/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt93fefc1",
-   "url": "https://leo-ts.jp/access/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHta0b1aae",
-   "url": "https://puppykitty-nakagawa.com/hotel-sitter/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHta0b1aae",
-   "url": "https://puppykitty-nakagawa.com/about-us/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHta0b1aae",
-   "url": "https://puppykitty-nakagawa.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt4dc2c0a",
-   "url": "https://www.dogsalon-li-s.jp/about",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt4dc2c0a",
-   "url": "https://www.dogsalon-li-s.jp/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt4dc2c0a",
-   "url": "https://www.dogsalon-li-s.jp/faq",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt522556c",
-   "url": "https://www.petsalon-leaf.com/faq",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt522556c",
-   "url": "https://www.petsalon-leaf.com/guide",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt522556c",
-   "url": "https://www.petsalon-leaf.com/pethotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt1f357ce",
-   "url": "https://www.petsalon-toutou.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt1f357ce",
-   "url": "https://www.petsalon-toutou.com/hotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt1f357ce",
-   "url": "https://www.petsalon-toutou.com/trimming",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHtf1b676b",
-   "url": "https://www.pethoteldelta.com/hotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHtf1b676b",
-   "url": "https://www.pethoteldelta.com/cathotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHtf1b676b",
-   "url": "https://www.pethoteldelta.com/other/7165",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHtfdfe9d4",
-   "url": "https://www.dog-picasso.com/dog-hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHtfdfe9d4",
-   "url": "https://www.dog-picasso.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHtfdfe9d4",
-   "url": "https://www.dog-picasso.com/about/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt7fbd228",
-   "url": "https://violetbat7.sakura.ne.jp/%e3%83%9a%e3%83%83%e3%83%88%e3%83%9b%e3%83%86%e3%83%ab%e3%83%bb%e4%bf%9d%e8%82%b2%e5%9c%92/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt7fbd228",
-   "url": "https://violetbat7.sakura.ne.jp/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt20bb75b",
-   "url": "https://merry-poo.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt20bb75b",
-   "url": "https://merry-poo.com/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt20bb75b",
-   "url": "https://merry-poo.com/trimming/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt168843c",
-   "url": "https://pets-door.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk030656",
-   "url": "http://winning-myu.com/dogsalon/trimming.php",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk030656",
-   "url": "http://winning-myu.com/dogsalon/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk030656",
-   "url": "http://winning-myu.com/dogsalon/pethotel.php",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHte604095",
-   "url": "https://seijo-pocci.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHte604095",
-   "url": "https://seijo-pocci.com/beginner/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHte604095",
-   "url": "https://seijo-pocci.com/trimming/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk016588",
-   "url": "http://dogart.jp/faq/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk016588",
-   "url": "http://dogart.jp/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk016588",
-   "url": "http://dogart.jp/store/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkcb191c",
-   "url": "https://dogsalon-moomin.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkcb191c",
-   "url": "https://dogsalon-moomin.com/hotel.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHte77e6ca",
-   "url": "https://www.petplace.yokohama/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHte77e6ca",
-   "url": "https://www.petplace.yokohama/pet-hotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHte77e6ca",
-   "url": "https://www.petplace.yokohama/about-us",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt01cb779",
-   "url": "https://www.wonderfulhouse2024.com/access",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt01cb779",
-   "url": "https://www.wonderfulhouse2024.com/hotelold",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt01cb779",
-   "url": "https://www.wonderfulhouse2024.com/home",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt2263df3",
-   "url": "https://alodog.com/hotel.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt2263df3",
-   "url": "https://alodog.com/pickup.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkc84ebd",
-   "url": "https://catofliberty.com/pet-hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkc84ebd",
-   "url": "https://catofliberty.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkfa698e",
-   "url": "https://www.dogsalon-qoo.com/izumisano",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkfa698e",
-   "url": "https://www.dogsalon-qoo.com/hotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkfa698e",
-   "url": "https://www.dogsalon-qoo.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt0380e9f",
-   "url": "https://dog-salon-zero.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt0380e9f",
-   "url": "https://dog-salon-zero.com/menu/trim.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt0380e9f",
-   "url": "https://dog-salon-zero.com/menu/hotel.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "福岡県|PHd9218c4a",
-   "url": "https://www.accord-pet.jp/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt15ff3d4",
-   "url": "https://oakmont.jp/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt15ff3d4",
-   "url": "https://oakmont.jp/info/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt15ff3d4",
-   "url": "https://oakmont.jp/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "福岡県|PH107",
-   "url": "https://b-spa.co.jp/nekohotel.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "福岡県|PH107",
-   "url": "https://b-spa.co.jp/shop.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "福岡県|PH107",
-   "url": "https://b-spa.co.jp/hotel.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt71e1442",
-   "url": "https://www.ofuna-caniche.com/menu/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt71e1442",
-   "url": "https://www.ofuna-caniche.com/salon/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt71e1442",
-   "url": "https://www.ofuna-caniche.com/access/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkfdb3aa",
-   "url": "https://www.mag-20415.com/pet_hotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkfdb3aa",
-   "url": "https://www.mag-20415.com/guide",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkfdb3aa",
-   "url": "https://www.mag-20415.com/aboutus",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt9ba1b3a",
-   "url": "http://saezar-house.com/free/page-price1699852580",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt9ba1b3a",
-   "url": "http://saezar-house.com/free/page-trimming",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt9ba1b3a",
-   "url": "http://saezar-house.com/free/page-hotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt8f39db5",
-   "url": "https://koasalon.jp/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt8f39db5",
-   "url": "https://koasalon.jp/hotelpricelist/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt8f39db5",
-   "url": "https://koasalon.jp/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt13fe137",
-   "url": "https://ca-merci.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt13fe137",
-   "url": "https://ca-merci.com/menu/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PH079",
-   "url": "http://nyankonchi.jp/shop/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PH079",
-   "url": "http://nyankonchi.jp/shop/miyakojima/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PH079",
-   "url": "http://nyankonchi.jp/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk5d87c4",
-   "url": "https://plandorl.com/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk5d87c4",
-   "url": "https://plandorl.com/info/25/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk5d87c4",
-   "url": "https://plandorl.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt87187fa",
-   "url": "https://godog-waseda.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt87187fa",
-   "url": "https://godog-waseda.com/pet-hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt95533b1",
-   "url": "https://wankoto-wa.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt95533b1",
-   "url": "https://wankoto-wa.com/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt95533b1",
-   "url": "https://wankoto-wa.com/faq%ef%bc%88%e3%82%88%e3%81%8f%e3%81%82%e3%82%8b%e8%b3%aa%e5%95%8f%ef%bc%89/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt27c93e7",
-   "url": "https://www.shonankai.com/%E5%85%A5%E5%9C%92%E3%81%AE%E6%B5%81%E3%82%8C-%E5%88%9D%E3%82%81%E3%81%A6%E3%81%AE%E6%96%B9/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt27c93e7",
-   "url": "https://www.shonankai.com/and-more/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9-map/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt27c93e7",
-   "url": "https://www.shonankai.com/%E6%96%99%E9%87%91/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk68df97",
-   "url": "https://smilepet.p-kit.com/pet-Hotel.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk68df97",
-   "url": "https://smilepet.p-kit.com/dogtrimming.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk68df97",
-   "url": "https://smilepet.p-kit.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt8ad6d23",
-   "url": "https://wan-tec.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt8ad6d23",
-   "url": "https://wan-tec.com/access-map/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt8ad6d23",
-   "url": "https://wan-tec.com/hotel2025nov/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkb914f0",
-   "url": "https://www.wgpw.jp/access/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkb914f0",
-   "url": "https://www.wgpw.jp/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHkb914f0",
-   "url": "https://www.wgpw.jp/faq/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHtc719879",
-   "url": "http://www.dogsdaycare.jp/pg495.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHtc719879",
-   "url": "http://www.dogsdaycare.jp/service_info/dog_hospital.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHtc719879",
-   "url": "http://www.dogsdaycare.jp/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHta725649",
-   "url": "http://www.aquarist-jp.com/access.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHta725649",
-   "url": "http://www.aquarist-jp.com/company.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHta725649",
-   "url": "http://www.aquarist-jp.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt9d58fbf",
-   "url": "https://playbow.jp/doghotel/oneday/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt9d58fbf",
-   "url": "https://playbow.jp/howto-enter-nursery/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt9d58fbf",
-   "url": "https://playbow.jp/doghotel/howto-doghotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt70e7f5c",
-   "url": "http://r.goope.jp/shippo1908/about",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt70e7f5c",
-   "url": "http://r.goope.jp/shippo1908/free/goriyoukiyaku",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt70e7f5c",
-   "url": "http://r.goope.jp/shippo1908/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHdeccfa6b",
-   "url": "http://www.kawaiah20141103.com/hotel.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk549d39",
-   "url": "https://wink-dogsalon.com/faq/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk549d39",
-   "url": "https://wink-dogsalon.com/pethotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "大阪府|PHk549d39",
-   "url": "https://wink-dogsalon.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt5bd4f3d",
-   "url": "http://www.nwan8-info.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt5bd4f3d",
-   "url": "http://www.nwan8-info.com/access.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt5bd4f3d",
-   "url": "http://www.nwan8-info.com/company.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt3eccb31",
-   "url": "https://chamomile-wanwan.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt3eccb31",
-   "url": "https://chamomile-wanwan.com/?page_id=151",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt3eccb31",
-   "url": "https://chamomile-wanwan.com/?page_id=152",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt04f3ecb",
-   "url": "https://tiara-dogsalon.jp/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt04f3ecb",
-   "url": "https://tiara-dogsalon.jp/hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt3de1eb6",
-   "url": "https://unique.jpn.com/doghotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt3de1eb6",
-   "url": "https://unique.jpn.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "東京都|PHt3de1eb6",
-   "url": "https://unique.jpn.com/dogcafe/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt63c1dc3",
-   "url": "https://kanedai-isehara.com/pet/trimming/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt63c1dc3",
-   "url": "https://kanedai-isehara.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "神奈川県|PHt63c1dc3",
-   "url": "https://kanedai-isehara.com/wp-content/uploads/2026/11/pethotel_price_n1.jpg",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  }
- ]
+"_note": "hotel facpages e6",
+"search": [],
+"fetch": [
+{
+"pref": "大阪府|PHkfa698e",
+"url": "https://www.dogsalon-qoo.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHkfa698e",
+"url": "https://www.dogsalon-qoo.com/izumisano",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHkfa698e",
+"url": "https://www.dogsalon-qoo.com/hotel",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "福岡県|PHd9218c4a",
+"url": "https://www.accord-pet.jp/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt8f39db5",
+"url": "https://koasalon.jp/hotelpricelist/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt8f39db5",
+"url": "https://koasalon.jp/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt8f39db5",
+"url": "https://koasalon.jp/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PH039",
+"url": "https://nekobeya.pechika.jp/houses/suginami.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PH039",
+"url": "https://nekobeya.pechika.jp/faq",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PH039",
+"url": "https://nekobeya.pechika.jp/terms.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt0380e9f",
+"url": "https://dog-salon-zero.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt0380e9f",
+"url": "https://dog-salon-zero.com/menu/trim.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt0380e9f",
+"url": "https://dog-salon-zero.com/menu/shop.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt27c93e7",
+"url": "https://www.shonankai.com/%E3%83%9B%E3%83%86%E3%83%AB/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt27c93e7",
+"url": "https://www.shonankai.com/%E6%96%99%E9%87%91/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt27c93e7",
+"url": "https://www.shonankai.com/%E5%85%A5%E5%9C%92%E3%81%AE%E6%B5%81%E3%82%8C-%E5%88%9D%E3%82%81%E3%81%A6%E3%81%AE%E6%96%B9/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHkb914f0",
+"url": "https://www.wgpw.jp/access/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHkb914f0",
+"url": "https://www.wgpw.jp/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHkb914f0",
+"url": "https://www.wgpw.jp/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtc719879",
+"url": "http://www.dogsdaycare.jp/pg495.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtc719879",
+"url": "http://www.dogsdaycare.jp/service_info/dog_hospital.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtc719879",
+"url": "http://www.dogsdaycare.jp/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHta725649",
+"url": "http://www.aquarist-jp.com/concept3.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHta725649",
+"url": "http://www.aquarist-jp.com/access.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHta725649",
+"url": "http://www.aquarist-jp.com/company.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt9d58fbf",
+"url": "https://playbow.jp/mukogaoka/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt9d58fbf",
+"url": "https://playbow.jp/doghotel/howto-doghotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt9d58fbf",
+"url": "https://playbow.jp/howto-enter-nursery/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt70e7f5c",
+"url": "http://r.goope.jp/shippo1908/info",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt70e7f5c",
+"url": "http://r.goope.jp/shippo1908/free/goriyouryoukin",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt70e7f5c",
+"url": "http://r.goope.jp/shippo1908/free/goriyoukiyaku",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHdeccfa6b",
+"url": "http://www.kawaiah20141103.com/hotel.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk549d39",
+"url": "https://wink-dogsalon.com/faq/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk549d39",
+"url": "https://wink-dogsalon.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk549d39",
+"url": "https://wink-dogsalon.com/pethotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt5bd4f3d",
+"url": "http://www.nwan8-info.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt5bd4f3d",
+"url": "http://www.nwan8-info.com/concept.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt5bd4f3d",
+"url": "http://www.nwan8-info.com/company.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt3eccb31",
+"url": "https://chamomile-wanwan.com/?page_id=154",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt3eccb31",
+"url": "https://chamomile-wanwan.com/?page_id=151",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt3eccb31",
+"url": "https://chamomile-wanwan.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt04f3ecb",
+"url": "https://tiara-dogsalon.jp/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt04f3ecb",
+"url": "https://tiara-dogsalon.jp/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt3de1eb6",
+"url": "https://unique.jpn.com/doghotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt3de1eb6",
+"url": "https://unique.jpn.com/dogcafe/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt3de1eb6",
+"url": "https://unique.jpn.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt63c1dc3",
+"url": "https://kanedai-isehara.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt63c1dc3",
+"url": "https://kanedai-isehara.com/access/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt63c1dc3",
+"url": "https://kanedai-isehara.com/pet/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtb035f92",
+"url": "http://www.pethotel-lala.tokyo/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtb035f92",
+"url": "http://www.pethotel-lala.tokyo/concept.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtb035f92",
+"url": "http://www.pethotel-lala.tokyo/access.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt16454a1",
+"url": "https://www.aeonpet.com/shop/hinode/index.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt16454a1",
+"url": "https://www.aeonpet.com/service/index.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt16454a1",
+"url": "https://www.aeonpet.com/shop/hinode/price/index.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHkcb90e7",
+"url": "https://hello-pet.jp/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHkcb90e7",
+"url": "https://hello-pet.jp/hotel",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHkcb90e7",
+"url": "https://hello-pet.jp/pet-hotel",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt26a60b7",
+"url": "https://www.petsalon-nora.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt26a60b7",
+"url": "https://www.petsalon-nora.com/pethotel",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt26a60b7",
+"url": "https://www.petsalon-nora.com/trimming",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt3ca6ade",
+"url": "https://saloa.jp/about",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt3ca6ade",
+"url": "https://saloa.jp/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt3ca6ade",
+"url": "https://saloa.jp/hotel",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtb04fda1",
+"url": "https://schoolofdog.tokyo/futako/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtb04fda1",
+"url": "https://schoolofdog.tokyo/service/hotel24/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt699f33e",
+"url": "https://pet-anan.net/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt699f33e",
+"url": "https://pet-anan.net/access/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt699f33e",
+"url": "https://pet-anan.net/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt2055b64",
+"url": "https://www.dog-freaks.com/shop-zama/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt2055b64",
+"url": "https://www.dog-freaks.com/trimming/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt2055b64",
+"url": "https://www.dog-freaks.com/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt0ffbe6d",
+"url": "https://www.grooming-cocochi.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt0ffbe6d",
+"url": "https://www.grooming-cocochi.com/%E5%BA%97%E8%88%97%E7%B4%B9%E4%BB%8B/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHke1c150",
+"url": "https://ydogts.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHke1c150",
+"url": "https://ydogts.com/training-menu/beginners/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHke1c150",
+"url": "https://ydogts.com/training-menu/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk743cc5",
+"url": "https://www.wanlink.jp/flow/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk743cc5",
+"url": "https://www.wanlink.jp/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk743cc5",
+"url": "https://www.wanlink.jp/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt44a13cc",
+"url": "https://lulumalu.jimdofree.com/access/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt44a13cc",
+"url": "https://lulumalu.jimdofree.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt44a13cc",
+"url": "https://lulumalu.jimdofree.com/price/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt3858cb2",
+"url": "https://petsalon-puppyhouse.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt3858cb2",
+"url": "https://petsalon-puppyhouse.com/pethotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt130ca54",
+"url": "https://aiueog8816.com/training-lesson/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt130ca54",
+"url": "https://aiueog8816.com/daycare-training/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt130ca54",
+"url": "https://aiueog8816.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt24bb266",
+"url": "https://terrierstyle.jp/about/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt24bb266",
+"url": "https://terrierstyle.jp/trimming_hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt24bb266",
+"url": "https://terrierstyle.jp/setagaya/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt31fd87e",
+"url": "https://ilio.jp/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt31fd87e",
+"url": "https://ilio.jp/stores/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk3e6c38",
+"url": "https://dogsalon-soleil.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk3e6c38",
+"url": "http://dogsalon-soleil.com/price-list/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt0f527d6",
+"url": "https://wish-for-doggies.com/machida/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt0f527d6",
+"url": "https://wish-for-doggies.com/machida/training/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt0f527d6",
+"url": "https://wish-for-doggies.com/machida/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk6e5873",
+"url": "https://www.puru-mu.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk6e5873",
+"url": "https://www.puru-mu.com/hotel.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk6e5873",
+"url": "https://www.puru-mu.com/shop.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt8605509",
+"url": "https://www.junior1.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt8605509",
+"url": "https://www.junior1.com/shop/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt5a848ac",
+"url": "https://chiwapoo.jp/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt5a848ac",
+"url": "https://chiwapoo.jp/access/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt5a848ac",
+"url": "https://chiwapoo.jp/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtf9e72ba",
+"url": "https://rjpetsitter.com/guide.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtf9e72ba",
+"url": "https://rjpetsitter.com/service.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtf9e72ba",
+"url": "https://rjpetsitter.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHtcf70e47",
+"url": "https://www.millionpet-nestor.co.jp/service.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHtcf70e47",
+"url": "https://www.millionpet-nestor.co.jp/company.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHtcf70e47",
+"url": "https://www.millionpet-nestor.co.jp/price.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtcdf2e6e",
+"url": "https://tonarinoshippo.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtcdf2e6e",
+"url": "https://tonarinoshippo.com/faq/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtcdf2e6e",
+"url": "https://tonarinoshippo.com/price/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtd67df0d",
+"url": "https://www.dogs-base.com/price/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtd67df0d",
+"url": "https://www.dogs-base.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtd67df0d",
+"url": "https://www.dogs-base.com/service/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt61d0b58",
+"url": "https://www.dogamigo.info/dogamigo-%E3%83%89%E3%83%83%E3%82%B0%E3%82%A2%E3%83%9F%E3%83%BC%E3%82%B4%E3%80%80%E7%AB%8B%E7%9F%B3%E5%BA%97/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt61d0b58",
+"url": "https://www.dogamigo.info/%e3%83%9a%e3%83%83%e3%83%88%e3%83%9b%e3%83%86%e3%83%ab/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt9580136",
+"url": "https://www.petsalon-uchinoko.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt9580136",
+"url": "https://www.petsalon-uchinoko.com/pet_hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt9580136",
+"url": "https://www.petsalon-uchinoko.com/feed/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt8d91279",
+"url": "https://solun-grooming.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt8d91279",
+"url": "https://solun-grooming.com/pethotel",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk2477ab",
+"url": "https://wancoco.net/wancoco%E4%BC%9A%E5%93%A1%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk2477ab",
+"url": "https://wancoco.net/pethotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk2477ab",
+"url": "https://wancoco.net/trainingkindergarten/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtcc80571",
+"url": "https://petsalon-lamer.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtcc80571",
+"url": "https://petsalon-lamer.com/menu",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk2e7064",
+"url": "https://cocotte-vert.me/plus/hotel.shtml",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk2e7064",
+"url": "https://cocotte-vert.me/plus/shopintro.shtml",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk2e7064",
+"url": "https://cocotte-vert.me/plus/faq.shtml",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk626f2f",
+"url": "https://chocomoka.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk626f2f",
+"url": "https://chocomoka.com/article?id=qy72brojxfk4",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt2e919db",
+"url": "https://d-buddy.pet/transfer/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt2e919db",
+"url": "https://d-buddy.pet/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt2e919db",
+"url": "https://d-buddy.pet/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt4aca6b9",
+"url": "https://animals-life-saves.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt4aca6b9",
+"url": "https://animals-life-saves.com/?page_id=10584",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt4aca6b9",
+"url": "https://animals-life-saves.com/?page_id=8590",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHte62fb93",
+"url": "http://loveanddog.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHte62fb93",
+"url": "http://loveanddog.com/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHte62fb93",
+"url": "http://loveanddog.com/all_menu/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt30bcad5",
+"url": "https://wakabadaiah.com/access.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt30bcad5",
+"url": "https://wakabadaiah.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk3fb06c",
+"url": "https://hapinesu.crayonsite.info/p/2/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk3fb06c",
+"url": "https://hapinesu.crayonsite.info/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt050d3ff",
+"url": "https://pet-support-ai.wixsite.com/mysite",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtc898733",
+"url": "https://www.dogsalon-nanohana.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtc898733",
+"url": "https://www.dogsalon-nanohana.com/price",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHte0d4b5b",
+"url": "https://wamihappydog.com/servis",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHte0d4b5b",
+"url": "https://wamihappydog.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHte0d4b5b",
+"url": "https://wamihappydog.com/pethotel",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt29cdfdc",
+"url": "https://dogsalon-luce.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt29cdfdc",
+"url": "https://dogsalon-luce.com/trimming/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt29cdfdc",
+"url": "https://dogsalon-luce.com/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtfdd577c",
+"url": "https://services.cheriee.jp/price",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtfdd577c",
+"url": "https://services.cheriee.jp/share",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtfdd577c",
+"url": "https://lemonheart.dog/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHtaedfc57",
+"url": "https://www.pet-spa.co.jp/firsttime/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHtaedfc57",
+"url": "https://www.pet-spa.co.jp/shop/kanagawa/azamino/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHtaedfc57",
+"url": "https://www.pet-spa.co.jp/shop/kanagawa/azamino/hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt3ae0e79",
+"url": "https://www.dog-rocco.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt3ae0e79",
+"url": "https://www.dog-rocco.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt3ae0e79",
+"url": "https://www.dog-rocco.com/%E6%96%99%E9%87%91%E8%A1%A8/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtcc2d00c",
+"url": "https://skippy.pet/kurume/hotel",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtcc2d00c",
+"url": "https://skippy.pet/kurume/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHtcc2d00c",
+"url": "https://skippy.pet/kurume/hotel-vs-sitter",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt4aa360b",
+"url": "https://www.wankonoyu.org/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt4aa360b",
+"url": "https://www.wankonoyu.org/doghotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt31786ed",
+"url": "https://hotelapril.pet/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt31786ed",
+"url": "https://hotelapril.pet/access/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt31786ed",
+"url": "https://hotelapril.pet/kiyaku/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk3d4225",
+"url": "https://pepperhouse.jp/contact/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk3d4225",
+"url": "https://pepperhouse.jp/price/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt0f4f482",
+"url": "https://www.cheriwange.com/faq/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt0f4f482",
+"url": "https://www.cheriwange.com/guide/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt0f4f482",
+"url": "https://www.cheriwange.com/ikebukuro/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt6d61ddf",
+"url": "https://tellme557.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt6d61ddf",
+"url": "https://tellme557.com/trimming.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt6d61ddf",
+"url": "https://tellme557.com/hotel.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk83d9e6",
+"url": "https://pethotel-petsalon.piece-my-wan.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk83d9e6",
+"url": "https://pethotel-petsalon.piece-my-wan.com/pet-hotel/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt958242f",
+"url": "http://www.happypet-2004.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHt958242f",
+"url": "http://www.happypet-2004.com/content1.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk44e223",
+"url": "https://parcs-pet.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHk44e223",
+"url": "https://parcs-pet.com/pet-hotel%e3%83%9a%e3%83%83%e3%83%88%e3%83%9b%e3%83%86%e3%83%ab",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "福岡県|PH106",
+"url": "https://fukuneco.jp/cat-hotel/price",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "福岡県|PH106",
+"url": "https://fukuneco.jp/cat-hotel/tos",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "福岡県|PH106",
+"url": "https://fukuneco.jp/access",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHta12434d",
+"url": "https://www.kennel-hakone.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHta12434d",
+"url": "https://www.kennel-hakone.com/hotel.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHta12434d",
+"url": "https://www.kennel-hakone.com/access.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt475df5f",
+"url": "https://largo-aiken.net/access/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt475df5f",
+"url": "https://largo-aiken.net/prices/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt475df5f",
+"url": "https://largo-aiken.net/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt2336891",
+"url": "http://www7b.biglobe.ne.jp/~petshop-chacha/index.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt2336891",
+"url": "http://www7b.biglobe.ne.jp/~petshop-chacha/tenpo.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt2336891",
+"url": "http://www7b.biglobe.ne.jp/~petshop-chacha/hotel.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt773dde6",
+"url": "https://ohana-kk.com/petsalon/hotel_menu.html",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt773dde6",
+"url": "https://ohana-kk.com/petsalon/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHte179e2e",
+"url": "https://wanpeace111.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHte179e2e",
+"url": "https://wanpeace111.com/%e5%88%a9%e7%94%a8%e8%a6%8f%e7%b4%84/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHte179e2e",
+"url": "https://wanpeace111.com/wp-content/uploads/2025/12/price2-487x1024.jpg",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt79d17ec",
+"url": "https://grooming-house-kids.com/access",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt79d17ec",
+"url": "https://grooming-house-kids.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "東京都|PHt79d17ec",
+"url": "https://grooming-house-kids.com/price",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHtb603909",
+"url": "https://www.blissdog-yokohama.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHtb603909",
+"url": "https://www.blissdog-yokohama.com/pet-hotel",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "神奈川県|PHtb603909",
+"url": "https://www.blissdog-yokohama.com/about",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHkcea2d4",
+"url": "https://kinki-dogschool.com/",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHkcea2d4",
+"url": "https://kinki-dogschool.com/%e3%81%8a%e7%94%b3%e3%81%97%e8%be%bc%e3%81%bf%e3%82%ab%e3%82%a6%e3%83%b3%e3%82%bb%e3%83%aa%e3%83%b3%e3%82%b0",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+},
+{
+"pref": "大阪府|PHkcea2d4",
+"url": "https://kinki-dogschool.com/%e9%a0%90%e3%81%8b%e3%82%8a%e3%83%bb%e5%90%88%e5%ae%bf%e3%83%88%e3%83%ac%e3%83%bc%e3%83%8b%e3%83%b3%e3%82%b0-%e8%a8%93%e7%b7%b4",
+"noscript": true,
+"max": 6,
+"follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
+}
+]
 }
