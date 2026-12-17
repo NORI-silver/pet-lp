@@ -4189,6 +4189,24 @@
      "v": "アイペット保険は窓口で精算できず、飼い主が自分で請求する",
      "src": "https://ebetsu.lifemate-vh.com/night/",
      "checked": "2026-12-01"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫",
+     "src": "https://ebetsu.lifemate-vh.com/night/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "電話（夜間救急外来のことだけ、21:00まで）",
+     "src": "https://ebetsu.lifemate-vh.com/night/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "アイペットの保険は窓口精算できない（自分で請求）",
+     "src": "https://ebetsu.lifemate-vh.com/night/",
+     "checked": "2026-12-17"
     }
    ],
    "tel": "011-382-2008",
@@ -6693,6 +6711,608 @@
    ],
    "tel": "06-6353-7753",
    "tel_src": "https://www.doushin-amc.jp/",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H114",
+   "name": "武蔵国どうぶつ医療センター 夜間救急",
+   "pref": "埼玉県",
+   "city": "久喜市",
+   "url": "https://musashinokuni-amc.com/service/night_visit/",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "埼玉県久喜市本町3-11-31",
+     "src": "https://musashinokuni-amc.com/service/night_visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "平日 20:00〜22:00（受付は21:00まで）。22時以降は留守番電話でほかの夜間救急病院を案内",
+     "src": "https://musashinokuni-amc.com/service/night_visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "休診日",
+     "v": "夜間救急は土曜・日曜・祝日は休み",
+     "src": "https://musashinokuni-amc.com/service/night_visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫が中心",
+     "src": "https://musashinokuni-amc.com/service/night_visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "来院の前に必ず電話",
+     "src": "https://musashinokuni-amc.com/service/night_visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "夜間診察料が別にかかる（金額は公式サイトに書いていない）",
+     "src": "https://musashinokuni-amc.com/service/night_visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "クレジットカード（タッチ決済）・電子マネー・QRコード。アニコム・アイペットの保険",
+     "src": "https://musashinokuni-amc.com/service/night_visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "駐車場",
+     "v": "無料駐車場32台",
+     "src": "https://musashinokuni-amc.com/service/night_visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "持ち物",
+     "v": "誤飲のときは、飲みこんだ物か成分の分かる写真",
+     "src": "https://musashinokuni-amc.com/service/night_visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "設備",
+     "v": "MRI・CTなどの画像検査・超音波・内視鏡・関節鏡・腹腔鏡手術",
+     "src": "https://musashinokuni-amc.com/service/night_visit/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "0480-25-1100",
+   "tel_src": "https://musashinokuni-amc.com/service/night_visit/",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H115",
+   "name": "マリー動物病院 夜間救急",
+   "pref": "埼玉県",
+   "city": "川越市",
+   "url": "https://marie-smile.com/emergency.html",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "埼玉県川越市久保町5-9",
+     "src": "https://marie-smile.com/emergency.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "20:00〜22:00（受付は21:30まで）。月〜土曜",
+     "src": "https://marie-smile.com/emergency.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "休診日",
+     "v": "日曜・祝日・臨時休診日は夜間救急なし",
+     "src": "https://www.marie-kawagoe-ah.com/yakankyukyu_kyukan.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "電話で夜間救急の希望と症状を伝え、来院する時刻を決めてから来院",
+     "src": "https://www.marie-kawagoe-ah.com/yakankyukyu_kyukan.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "時間外診察料と、検査・治療費がかかる（金額は公式サイトに書いていない）",
+     "src": "https://marie-smile.com/emergency.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "診療の内容",
+     "v": "夜間救急・急患。緊急手術などは対応できないことがある",
+     "src": "https://marie-smile.com/emergency.html",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "049-236-7373",
+   "tel_src": "https://www.marie-kawagoe-ah.com/yakankyukyu_kyukan.html",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H116",
+   "name": "さざんか動物病院 夜間診療",
+   "pref": "埼玉県",
+   "city": "越谷市",
+   "url": "https://www.sazanka-ah.com/medical#night",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "埼玉県越谷市西新井663-1 1F",
+     "src": "https://www.sazanka-ah.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "水・木・金・土・日・祝の19:00〜23:00（受付は22:30まで）。月・火曜は夜間対応なし",
+     "src": "https://www.sazanka-ah.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "休診日",
+     "v": "火曜",
+     "src": "https://www.sazanka-ah.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫・小型の哺乳類（ウサギ・チンチラ・ハムスター・フェレット・ハリネズミなど）",
+     "src": "https://www.sazanka-ah.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "夜間は電話で予約",
+     "src": "https://www.sazanka-ah.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "各種クレジットカード・電子マネー・交通系電子マネー。窓口精算できるペット保険あり",
+     "src": "https://www.sazanka-ah.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "駐車場",
+     "v": "6台（満車のときは電話すると第二駐車場を案内）",
+     "src": "https://www.sazanka-ah.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "行き方",
+     "v": "東武スカイツリーライン 越谷駅からバス（東川口駅北口行）で「西新井」下車",
+     "src": "https://www.sazanka-ah.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "設備",
+     "v": "エキゾチックアニマル専用の診察室と入院室",
+     "src": "https://www.sazanka-ah.com/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "048-971-6211",
+   "tel_src": "https://www.sazanka-ah.com/",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H117",
+   "name": "埼玉動物医療センター（時間外の緊急診療）",
+   "pref": "埼玉県",
+   "city": "入間市",
+   "url": "https://www.samec.jp/contents/emergency/",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "埼玉県入間市狭山台2-2-15",
+     "src": "https://www.samec.jp/contents/emergency/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "時間外の緊急診療は24時間365日",
+     "src": "https://www.samec.jp/contents/emergency/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "基本は当院を受診したことがある方。時間外は緊急性のある子だけ",
+     "src": "https://www.samec.jp/contents/emergency/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "電話。夜間は留守番電話になり、当直の獣医師から15分以内に折り返す予定。診察券の番号が要る",
+     "src": "https://www.samec.jp/contents/emergency/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "夜間時間外（診察終了〜21:00）3,300円、21:00〜翌8:30は6,600円。診察料・処置料は別、夜間の初診は夜間初診料が加わる",
+     "src": "https://www.samec.jp/contents/emergency/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "04-2935-2100",
+   "tel_src": "https://www.samec.jp/contents/emergency/",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H118",
+   "name": "苅谷動物病院 市川総合病院",
+   "pref": "千葉県",
+   "city": "市川市",
+   "url": "https://www.kariya-ah.co.jp/access/ichikawa",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "千葉県市川市市川2-6-14",
+     "src": "https://www.kariya-ah.co.jp/access/ichikawa",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "24時間救急・年中無休。夜間は19:00〜翌8:59",
+     "src": "https://www.kariya-ah.co.jp/access/ichikawa",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫が中心",
+     "src": "https://www.kariya-ah.co.jp/access/ichikawa",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "19時〜翌9時は、初診料か診察料に夜間救急割増料金15,000円（税抜）が加わる。保証金40,000円を預かり、翌日9時以降に差額を精算",
+     "src": "https://www.kariya-ah.co.jp/about/fee",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "現金・クレジットカード・電子マネー・デビットカード・PayPayなど。アニコム・アイペット・リトルファミリーは窓口精算",
+     "src": "https://www.kariya-ah.co.jp/about/fee",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "駐車場",
+     "v": "14台",
+     "src": "https://www.kariya-ah.co.jp/access/ichikawa",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "最寄り駅",
+     "v": "JR総武線 市川駅から徒歩5分",
+     "src": "https://www.kariya-ah.co.jp/access/ichikawa",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "設備",
+     "v": "CT・内視鏡",
+     "src": "https://www.kariya-ah.co.jp/access/ichikawa",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "047-329-5588",
+   "tel_src": "https://www.kariya-ah.co.jp/access/ichikawa",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H119",
+   "name": "あいす動物病院（夜の緊急対応）",
+   "pref": "千葉県",
+   "city": "市川市",
+   "url": "https://www.ice-ah.jp/",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "千葉県市川市南八幡2-16-14",
+     "src": "https://www.ice-ah.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "月・水・木・金・日の19:00〜21:00は緊急対応のみ",
+     "src": "https://www.ice-ah.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "休診日",
+     "v": "火曜・土曜午後・祝日午後",
+     "src": "https://www.ice-ah.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫",
+     "src": "https://www.ice-ah.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "来院の前に電話で相談",
+     "src": "https://www.ice-ah.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "最寄り駅",
+     "v": "本八幡駅・鬼越駅から徒歩15分",
+     "src": "https://www.ice-ah.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "設備",
+     "v": "超音波・デジタルレントゲン・猫専用の待合と診察と入院のエリア",
+     "src": "https://www.ice-ah.jp/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "047-702-5797",
+   "tel_src": "https://www.ice-ah.jp/",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H120",
+   "name": "上大岡キルシェ動物医療センター",
+   "pref": "神奈川県",
+   "city": "横浜市南区",
+   "url": "https://kirsche-vet.jp/visit/",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "神奈川県横浜市南区大岡3-8-24",
+     "src": "https://kirsche-vet.jp/visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "夜間診療の受付 19:30〜23:00（月〜日曜）",
+     "src": "https://kirsche-vet.jp/visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "休診日",
+     "v": "年中無休",
+     "src": "https://kirsche-vet.jp/visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫・フェレット・ウサギ・小型の哺乳類・爬虫類・両生類・小鳥など（めずらしい動物は電話で確認）",
+     "src": "https://kirsche-vet.jp/visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "夜間救急は必ず先に電話",
+     "src": "https://kirsche-vet.jp/visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "ふだんの診療費に夜間診療費が加わる（金額は公式サイトに書いていない）",
+     "src": "https://kirsche-vet.jp/visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "駐車場",
+     "v": "敷地内に11台",
+     "src": "https://kirsche-vet.jp/visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "最寄り駅",
+     "v": "弘明寺駅（ブルーライン）から徒歩8分／上大岡駅から徒歩12分",
+     "src": "https://kirsche-vet.jp/visit/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "持ち物",
+     "v": "前の検査・治療の資料・便や尿や吐いたもの・ふだんのフード・症状のメモ（写真や動画も）",
+     "src": "https://kirsche-vet.jp/visit/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "045-714-5006",
+   "tel_src": "https://kirsche-vet.jp/visit/",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H121",
+   "name": "ペットドクターカー（夜間の往診）",
+   "pref": "東京都",
+   "city": "東京23区など（往診）",
+   "url": "https://petdoctorcar.net/",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "東京都杉並区下高井戸2-2-2（事務所。来院の施設はない）",
+     "src": "https://petdoctorcar.net/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "20:00〜翌3:00（電話受付は終わりの30分前まで）。夜間の往診のみ",
+     "src": "https://petdoctorcar.net/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫・ウサギ・ハムスター・モルモット・小鳥",
+     "src": "https://petdoctorcar.net/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "電話で獣医師と話し、救急の対応が要ると判断したとき、同意のうえで往診",
+     "src": "https://petdoctorcar.net/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "往診料 10,000円〜（距離で変わる）・診察料 15,500円〜・注射 1,000〜5,000円・お薬 700円〜。総額は30,000〜60,000円（税別）が多い",
+     "src": "https://petdoctorcar.net/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "その日に精算。現金・クレジットカード",
+     "src": "https://petdoctorcar.net/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "診療の内容",
+     "v": "車に薬と医療機器をのせて、その場で診察と治療。次の日からはかかりつけで",
+     "src": "https://petdoctorcar.net/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "080-7288-8283",
+   "tel_src": "https://petdoctorcar.net/",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H122",
+   "name": "ガーデン動物病院（犬と猫の救急）",
+   "pref": "大阪府",
+   "city": "岸和田市",
+   "url": "https://garden-ah.com/clinical/night.html",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "大阪府岸和田市大町121-3",
+     "src": "https://garden-ah.com/clinical/night.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "20:00〜深夜0:00",
+     "src": "https://garden-ah.com/clinical/night.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "休診日",
+     "v": "日曜（一般診療は火・金曜休診だが、予約制の救急は対応）",
+     "src": "https://garden-ah.com/clinical/night.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫のみ（エキゾチックアニマルは不可）",
+     "src": "https://garden-ah.com/clinical/night.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "電話で予約してから来院",
+     "src": "https://garden-ah.com/clinical/night.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "初診料・時間外料金・軽い検査や処置で25,000円が目安。重い場合は35,000〜40,000円。緊急入院はその日に内金30,000円（すべて税抜）",
+     "src": "https://garden-ah.com/clinical/night.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "現金・クレジットカード・PayPayの一括払い",
+     "src": "https://garden-ah.com/clinical/night.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "駐車場",
+     "v": "あり",
+     "src": "https://garden-ah.com/clinical/night.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "持ち物",
+     "v": "身分証・現金かクレジットカード（必ず）。あれば診察券・飲んでいる薬・前の検査結果",
+     "src": "https://garden-ah.com/clinical/night.html",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "診療の内容",
+     "v": "緊急手術（帝王切開・胃捻転など）・交通事故などの重い子・入院。往診はしない",
+     "src": "https://garden-ah.com/clinical/night.html",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "072-440-0689",
+   "tel_src": "https://garden-ah.com/clinical/night.html",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H123",
+   "name": "ダイゴペットクリニック 豊田中央医療センター 夜間救急",
+   "pref": "愛知県",
+   "city": "豊田市",
+   "url": "https://info-dpc.net/medical/",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "愛知県豊田市松ヶ枝町2-33-1",
+     "src": "https://info-dpc.net/medical/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "年中無休。深夜・早朝は提携の獣医師が対応",
+     "src": "https://info-dpc.net/medical/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫。ウサギ・ハムスター・フェレット・鳥は相談",
+     "src": "https://info-dpc.net/medical/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "豊田中央医療センターに電話して、その日の夜間救急の番号を聞いてかけ直す。出られないときは留守番電話にカルテ番号・名前・住所・症状・折り返し先を残すと、診られる場合は15分以内に折り返し",
+     "src": "https://info-dpc.net/medical/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "時間外診療は別に 5,500円〜（時間と内容で変わる）",
+     "src": "https://info-dpc.net/medical/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "診療の内容",
+     "v": "豊田市・岡崎市・みよし市・日進市・東郷町・名古屋市の方が中心",
+     "src": "https://info-dpc.net/medical/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "0565-34-1351",
+   "tel_src": "https://info-dpc.net/medical/",
    "tel_checked": "2026-12-17"
   }
  ]
