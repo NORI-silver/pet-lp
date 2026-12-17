@@ -1,59 +1,73 @@
 {
- "_note": "w-hospital batch117 高松・佐世保・久留米",
+ "_note": "w-hospital batch118 高松・佐世保・久留米のサイト",
  "search": [
   {
    "pref": "香川県",
-   "q": "高松市 動物病院 診療時間 休診日",
+   "q": "高松市 動物病院 犬 猫 診療時間",
    "id": "assoc"
   },
   {
-   "pref": "長崎県",
-   "q": "佐世保市 動物病院 診療時間 対象動物",
+   "pref": "福岡県",
+   "q": "久留米市 動物病院 診療時間 対象動物",
    "id": "assoc"
   }
  ],
  "fetch": [
   {
-   "pref": "香川県",
-   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E9%A6%99%E5%B7%9D%E7%9C%8C&address=%E9%AB%98%E6%9D%BE%E5%B8%82&page=1",
-   "id": "assoc",
-   "max": 0
+   "pref": "",
+   "url": "https://mag-ah.jimdofree.com/",
+   "id": "tk1",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "香川県",
-   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E9%A6%99%E5%B7%9D%E7%9C%8C&address=%E9%AB%98%E6%9D%BE%E5%B8%82&page=2",
-   "id": "assoc",
-   "max": 0
+   "pref": "",
+   "url": "https://kawanishi-ah.com/",
+   "id": "tk2",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "長崎県",
-   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E9%95%B7%E5%B4%8E%E7%9C%8C&address=%E4%BD%90%E4%B8%96%E4%BF%9D%E5%B8%82&page=1",
-   "id": "assoc",
-   "max": 0
+   "pref": "",
+   "url": "https://petclinic-iwakiri.info/",
+   "id": "ss1",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "長崎県",
-   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E9%95%B7%E5%B4%8E%E7%9C%8C&address=%E4%BD%90%E4%B8%96%E4%BF%9D%E5%B8%82&page=2",
-   "id": "assoc",
-   "max": 0
+   "pref": "",
+   "url": "https://www.atom-pet-clinic.com/",
+   "id": "ss2",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "福岡県",
-   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E7%A6%8F%E5%B2%A1%E7%9C%8C&address=%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82&page=1",
-   "id": "assoc",
-   "max": 0
+   "pref": "",
+   "url": "http://dcc3223.blog.fc2.com/",
+   "id": "G42036",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "福岡県",
-   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E7%A6%8F%E5%B2%A1%E7%9C%8C&address=%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82&page=2",
-   "id": "assoc",
-   "max": 0
+   "pref": "",
+   "url": "https://www.sugar-animal-hospital.com/",
+   "id": "G40209",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "香川県",
-   "url": "https://www.kagawaken-vet.jp/hospital/",
-   "id": "assoc",
-   "max": 0
+   "pref": "",
+   "url": "https://hiro-animalhospital.com/aboutus",
+   "id": "G51789",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   }
  ]
 }
