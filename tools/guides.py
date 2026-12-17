@@ -881,6 +881,18 @@ GUIDES.extend(TOPIC_GUIDES41)
 # 第42弾：犬のよだれ・ヘビ・ハチ・爪切り・犬の妊娠と出産（2026-12-12）
 from guides_topics42 import TOPIC_GUIDES42
 GUIDES.extend(TOPIC_GUIDES42)
+# 第43弾：犬の角膜潰瘍・巨大食道症・骨肉腫・喉頭麻痺・変性性脊髄症（2026-12-14）
+from guides_topics43 import TOPIC_GUIDES43
+GUIDES.extend(TOPIC_GUIDES43)
+# 第44弾：血管肉腫・肥満細胞腫・BOAS・尿もれ・眼瞼内反・舐性皮膚炎・猫ざ瘡・前立腺肥大・肘関節形成不全・重症筋無力症（2026-12-16）
+from guides_topics44 import TOPIC_GUIDES44
+GUIDES.extend(TOPIC_GUIDES44)
+# 第45弾：移動・お出かけ（猫の通院・犬の病院嫌い・車の遠出・引っ越し当日・猫の車酔い）。2026-12-16
+from guides_topics45 import TOPIC_GUIDES45
+GUIDES.extend(TOPIC_GUIDES45)
+# 第46弾：毎日の世話（散歩の時間・留守番の時間・猫の多頭飼い）。2026-12-17
+from guides_topics46 import TOPIC_GUIDES46
+GUIDES.extend(TOPIC_GUIDES46)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":

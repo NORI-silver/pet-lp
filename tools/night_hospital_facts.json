@@ -1735,6 +1735,12 @@
      "v": "運転免許証または保険証などの公的な身分証明書",
      "src": "https://www.vet.kagoshima-u.ac.jp/KUVTH/service/night-visit/",
      "checked": "2026-12-01"
+    },
+    {
+     "k": "駐車場",
+     "v": "大学の正門に門衛がいるのは平日8時〜17時30分。ほかの時間に車で来るときは電話で相談する。夜間の入口は鹿児島市立病院の近く",
+     "src": "https://www.vet.kagoshima-u.ac.jp/KUVTH/service/night-visit/",
+     "checked": "2026-12-17"
     }
    ],
    "note": "夜間料金の記載なし。大学正門は平日17時30分以降は門衛不在で、時間外は電話で相談との記載",
@@ -3140,6 +3146,12 @@
      "v": "近鉄奈良線 学園前駅の北口バス停4番のりば「学園前朝日町循環」で登美ヶ丘一丁目下車、徒歩4分",
      "src": "https://nara-amc.com/access/",
      "checked": "2026-12-01"
+    },
+    {
+     "k": "休診日",
+     "v": "火曜と木曜の午後は通常の診療を休み、17時〜19時は救急だけ受け付ける",
+     "src": "https://nara-amc.com/medical/emergency/",
+     "checked": "2026-12-17"
     }
    ],
    "tel": "0742-48-4111",
@@ -3172,6 +3184,12 @@
      "v": "緊急手術にも対応。獣医師・看護師が常に複数いる。診察のあと、かかりつけ向けの報告書をつくる",
      "src": "https://nagoyavet.jp/hospital_yakan.php",
      "checked": "2026-11-14"
+    },
+    {
+     "k": "設備",
+     "v": "獣医師と看護師が常に複数いて緊急手術に対応する。2013年11月から電子カルテを使い、かかりつけ医への報告は電子メールでも送れる",
+     "src": "https://nagoyavet.jp/hospital_yakan.php",
+     "checked": "2026-12-17"
     }
    ]
   },
@@ -3442,6 +3460,12 @@
      "v": "犬と猫の専門病院。院長の体調や夜間の手術の状況で対応",
      "src": "https://www.oshima-ah.com/%E5%A4%9C%E9%96%93%E6%95%91%E6%80%A5",
      "checked": "2026-11-14"
+    },
+    {
+     "k": "休診日",
+     "v": "院長がいない日は夜間救急を休む（休む日は公式サイトのお知らせに書く）。緊急手術や院長の体調で診られないこともある",
+     "src": "https://www.oshima-ah.com/%E5%A4%9C%E9%96%93%E6%95%91%E6%80%A5",
+     "checked": "2026-12-17"
     }
    ],
    "tel": "088-693-1811",
@@ -3805,6 +3829,12 @@
      "v": "駐車スペースが少ない（電話してから来院）",
      "src": "https://www.kirara-vet-chizuka.com/",
      "checked": "2026-11-30"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "20時からは夜間料金がかかる（夜8時〜10時が時間外・夜間の対応）",
+     "src": "https://www.kirara-vet-chizuka.com/",
+     "checked": "2026-12-17"
     }
    ],
    "tel": "055-287-9731",
@@ -6155,6 +6185,515 @@
      "checked": "2026-11-14"
     }
    ]
+  },
+  {
+   "id": "H088",
+   "name": "岡山夜間どうぶつ救急病院",
+   "pref": "岡山県",
+   "city": "岡山市南区",
+   "url": "https://okayama-yakan.jp/",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "岡山県岡山市南区福浜町1-27（永原動物病院内）",
+     "src": "https://okayama-yakan.jp/access",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "診察 21:00〜翌5:00／電話受付 20:30〜翌4:30",
+     "src": "https://okayama-yakan.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "休診日",
+     "v": "不定休（12/30〜1/3は通常どおり診療）",
+     "src": "https://okayama-yakan.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "中国地方・四国地方の動物。野良猫と、ノミ・マダニ予防をしていない外猫は診察を断ることがある",
+     "src": "https://okayama-yakan.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "来院前に必ず電話。症状と着く時刻を伝える。連絡なしの来院は断ることがある。病気の相談だけの電話は受けない",
+     "src": "https://okayama-yakan.jp/treatment",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "21時より前・5時より後の来院は時間外診察料がかかる。正月の特別休日割増 5,000円",
+     "src": "https://okayama-yakan.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "クレジットカードと電子決済のみ（現金は不可）",
+     "src": "https://okayama-yakan.jp/treatment",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "持ち物",
+     "v": "クレジットカード・かかりつけの診察券と最近の検査結果・身分証・飲んでいる薬・誤飲なら飲みこんだ物・吐いたものや便",
+     "src": "https://okayama-yakan.jp/treatment",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "診療の内容",
+     "v": "問診票と同意書のあと、必要な検査・処置・治療（手術をふくむ）。続けての入院はできない。診療報告書をかかりつけの病院に渡す",
+     "src": "https://okayama-yakan.jp/treatment",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "設備",
+     "v": "ICU・麻酔器（2026年9月導入）・内視鏡（2026年4月導入）",
+     "src": "https://okayama-yakan.jp/",
+     "checked": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": "H108",
+   "name": "にしまち犬と猫の病院",
+   "pref": "広島県",
+   "city": "福山市",
+   "url": "https://nishi-inuneko.jp/yakan/",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "広島県福山市西町1-6-18",
+     "src": "https://nishi-inuneko.jp/yakan/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "夜間・救急は先に電話で相談し、折り返しを待つ（ふだんの診療は平日9:00〜12:00・16:00〜19:00）",
+     "src": "https://nishi-inuneko.jp/yakan/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "休診日",
+     "v": "火曜・土曜（夜間や休診日は、スタッフの人数により対症療法だけになることがある）",
+     "src": "https://nishi-inuneko.jp/yakan/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "必ず先に電話。留守番電話に折り返しの電話番号・診察券番号・名前・住所・症状を残す。電話なしの来院は受けられない",
+     "src": "https://nishi-inuneko.jp/yakan/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "夜間時間外料金 8,800円（税込）、午前1時以降は13,200円（税込）から。夜間時間外料金は保険の対象外",
+     "src": "https://nishi-inuneko.jp/yakan/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "費用の目安",
+     "v": "診察＋血液検査 22,000円〜／診察＋超音波検査 16,000円〜／診察＋X線検査 22,000円〜／軽い嘔吐・下痢（対症療法）15,000円〜／異物の誤食（催吐処置）22,000円〜",
+     "src": "https://nishi-inuneko.jp/yakan/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "現金・各種クレジットカード。アニコム損保・アイペット損保は保険証があれば窓口で精算",
+     "src": "https://nishi-inuneko.jp/yakan/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "診療の内容",
+     "v": "診察・血液検査・超音波検査・X線検査・催吐処置・対症療法と、最低限の日数のお薬。診療報告書を出し、翌日に当院かかかりつけの病院を受診するのが原則",
+     "src": "https://nishi-inuneko.jp/yakan/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "070-9105-8721",
+   "tel_src": "https://nishi-inuneko.jp/yakan/",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H109",
+   "name": "日本動物医療センター",
+   "pref": "東京都",
+   "city": "渋谷区",
+   "url": "https://jamc.co.jp/yakanshinryo",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "東京都渋谷区本町6-22-3",
+     "src": "https://jamc.co.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "24時間365日。21時〜9時は先に電話相談の窓口につながり、受診するときは本院へ転送",
+     "src": "https://jamc.co.jp/yakanshinryo",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "休診日",
+     "v": "水曜は休診（救急は対応）",
+     "src": "https://jamc.co.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬（大型犬もふくむ）・猫・うさぎ・フェレット・ハムスター",
+     "src": "https://jamc.co.jp/yakanshinryo",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "先に電話。飼い主と動物の名前・症状・種類と年齢・性別・体重・これまでの病気・来院する時刻を伝える",
+     "src": "https://jamc.co.jp/yakanshinryo",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "診察料 4,950円に加えて時間外料金。夜間（20:00〜9:00）13,200円・日中（13:00〜16:00）7,700円。初診料 6,050円",
+     "src": "https://jamc.co.jp/yakanshinryo",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "費用の目安",
+     "v": "血液検査 20,200円〜（動物の状態や大きさで変わる）",
+     "src": "https://jamc.co.jp/yakanshinryo",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "現金・クレジットカード・電子マネー・QR決済。夜間はペット保険の窓口精算ができない",
+     "src": "https://jamc.co.jp/yakanshinryo",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "駐車場",
+     "v": "あり",
+     "src": "https://jamc.co.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "最寄り駅",
+     "v": "京王線 幡ヶ谷駅から徒歩7分",
+     "src": "https://jamc.co.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "設備",
+     "v": "大型犬用の診察室と大型犬舎",
+     "src": "https://jamc.co.jp/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "03-3378-3366",
+   "tel_src": "https://jamc.co.jp/yakanshinryo",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H110",
+   "name": "ALLONE八王子動物医療センター",
+   "pref": "東京都",
+   "city": "八王子市",
+   "url": "https://center.allone-ah.co.jp/emergency",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "東京都八王子市小比企町3510-2（2026年10月に移転）",
+     "src": "https://center.allone-ah.co.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "夜間診療 19:00〜翌9:00",
+     "src": "https://center.allone-ah.co.jp/emergency",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫（猫はキャリーケースに入れて来院）",
+     "src": "https://center.allone-ah.co.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "先に電話。飼い主の名前、動物の名前・種類・年齢・性別、症状、これまでの病気を伝える",
+     "src": "https://center.allone-ah.co.jp/emergency",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "夜間診療費が別にかかる。当日の緊急対応で追加の料金がかかることがある",
+     "src": "https://center.allone-ah.co.jp/emergency",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "現金・各種クレジットカード・各種電子マネー。ペット保険は窓口精算なし（飼い主が請求）",
+     "src": "https://center.allone-ah.co.jp/emergency",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "駐車場",
+     "v": "専用駐車場あり（24時間使える）",
+     "src": "https://center.allone-ah.co.jp/emergency",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "持ち物",
+     "v": "飼い主の身分証明書。あれば飲んでいる薬・最近の検査結果・便や尿や吐いたもの",
+     "src": "https://center.allone-ah.co.jp/emergency",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "設備",
+     "v": "MRI・CT・Cアーム・超音波メス・ICU・歯科用レントゲン",
+     "src": "https://center.allone-ah.co.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "診療の内容",
+     "v": "重い子・急ぐ子を先に診る。必要なときは預かって救命処置をする。入院中の面会にも対応",
+     "src": "https://center.allone-ah.co.jp/emergency",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "042-683-1010",
+   "tel_src": "https://center.allone-ah.co.jp/emergency",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H111",
+   "name": "京浜夜間動物病院",
+   "pref": "神奈川県",
+   "city": "川崎市川崎区",
+   "url": "https://keihin-nightanimal.com/",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "神奈川県川崎市川崎区宮前町2-4 ホーユウパレス1F",
+     "src": "https://keihin-nightanimal.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "19:00〜翌1:00（電話受付も同じ）。当日の予約もできる",
+     "src": "https://keihin-nightanimal.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫・うさぎ。ほかのペットは先に相談",
+     "src": "https://keihin-nightanimal.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "予約制。先に電話で予約する",
+     "src": "https://keihin-nightanimal.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "夜間診察料 11,000円（税込）。深夜1時を過ぎると時間外手数料がかかることがある",
+     "src": "https://keihin-nightanimal.com/price/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "費用の目安",
+     "v": "血液検査 16,000円〜／レントゲン 9,000円〜／超音波検査 6,600円〜。支払いの平均は30,000〜50,000円（税込）",
+     "src": "https://keihin-nightanimal.com/price/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "クレジットカードのみ（防犯のため）",
+     "src": "https://keihin-nightanimal.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "駐車場",
+     "v": "専用駐車場なし（近くのコインパーキング）",
+     "src": "https://keihin-nightanimal.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "最寄り駅",
+     "v": "川崎駅から徒歩10分（大田区の蒲田から車で15分）",
+     "src": "https://keihin-nightanimal.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "持ち物",
+     "v": "健康手帳やワクチンの証明書・飲んでいる薬や前の診療の記録・身分証・支払い用のクレジットカード",
+     "src": "https://keihin-nightanimal.com/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "044-589-8909",
+   "tel_src": "https://keihin-nightanimal.com/",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H112",
+   "name": "青葉どうぶつ医療センター 夜間救急",
+   "pref": "神奈川県",
+   "city": "横浜市青葉区",
+   "url": "https://aoba-amc.com/night_medical_treatment/",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "神奈川県横浜市青葉区桂台1-2-10",
+     "src": "https://aoba-amc.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "金・土・日・月曜の22:00〜翌6:00",
+     "src": "https://aoba-amc.com/night_medical_treatment/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫",
+     "src": "https://aoba-amc.com/night_medical_treatment/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "来院前に必ず電話",
+     "src": "https://aoba-amc.com/night_medical_treatment/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "夜間診察料 10,000円",
+     "src": "https://aoba-amc.com/night_medical_treatment/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "費用の目安",
+     "v": "血液検査 25,000円〜／レントゲン1〜3枚 10,000円／腹部エコー・胸部エコー 各10,000円",
+     "src": "https://aoba-amc.com/night_medical_treatment/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "キャッシュレスのみ（現金・分割は不可）。アニコム・アイペットは窓口精算",
+     "src": "https://aoba-amc.com/night_medical_treatment/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "駐車場",
+     "v": "敷地内に5台（第2駐車場は閉鎖、近くのコインパーキング）",
+     "src": "https://aoba-amc.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "行き方",
+     "v": "東急田園都市線 青葉台駅からバス（51系統 日体大行）で「公園前」下車",
+     "src": "https://aoba-amc.com/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "持ち物",
+     "v": "飼い主の身分証・飲んでいる薬や最近の検査結果・便や尿や吐いたもの・保険証・キャッシュレスの支払い手段。リードかキャリーケースで",
+     "src": "https://aoba-amc.com/night_medical_treatment/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "045-500-9033",
+   "tel_src": "https://aoba-amc.com/night_medical_treatment/",
+   "tel_checked": "2026-12-17"
+  },
+  {
+   "id": "H113",
+   "name": "同心動物医療センター 夜間診療",
+   "pref": "大阪府",
+   "city": "大阪市北区",
+   "url": "https://www.doushin-amc.jp/services/",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "大阪府大阪市北区同心2-15-4",
+     "src": "https://www.doushin-amc.jp/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受付時間",
+     "v": "夜間 19:30〜22:00（受付は21:30まで）",
+     "src": "https://www.doushin-amc.jp/services/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "休診日",
+     "v": "夜間診療は月曜・木曜は休み",
+     "src": "https://www.doushin-amc.jp/services/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫・うさぎ・ハムスター",
+     "src": "https://www.doushin-amc.jp/services/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "先に電話で、かんたんな症状と来院する時刻を伝える。電話での相談・診断はしない。緊急手術中は留守番電話",
+     "src": "https://www.doushin-amc.jp/services/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "夜間診察料 6,600円（ふだんの診察料とは別）。21:30以降の来院は11,000円。検査・治療費はふだんと同じ",
+     "src": "https://www.doushin-amc.jp/services/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "支払い方法",
+     "v": "現金かクレジットカード（1回払い）",
+     "src": "https://www.doushin-amc.jp/services/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "駐車場",
+     "v": "専用駐車場なし。近くの指定の駐車場の証明を持っていくと400円分の駐車券",
+     "src": "https://www.doushin-amc.jp/services/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "診療の内容",
+     "v": "夜間はお薬・フードの処方やホテルの受付はしない。朝まで診る病院ではないので、入院や朝まで開いているほかの夜間病院を紹介することがある",
+     "src": "https://www.doushin-amc.jp/services/",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "設備",
+     "v": "高濃度酸素室・デジタルX線",
+     "src": "https://www.doushin-amc.jp/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "tel": "06-6353-7753",
+   "tel_src": "https://www.doushin-amc.jp/",
+   "tel_checked": "2026-12-17"
   }
  ]
 }

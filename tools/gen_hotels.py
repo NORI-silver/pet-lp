@@ -153,23 +153,33 @@ def _stay_yens(rs):
 
 
 def _meta(place, rs, title, desc):
-    """県・市区町村のページのタイトルと説明文に、公式サイトに出ている1泊の料金を入れる（3件以上のとき）。
-    2026-12-04 Nori「もっとやれ」：「ペットホテル」で品川区・目黒区・千葉市のページが6〜8位なのにクリック0。検索結果で料金が見えるように。"""
+    """県・市区町村のページのタイトルと説明文。公式サイトに出ている1泊の料金（3件以上のとき）と、データにある条件（猫・送迎・大型犬）だけを使う。
+    2026-12-04 Nori「もっとやれ」：「ペットホテル」で品川区・目黒区・千葉市のページが6〜8位なのにクリック0。
+    2026-12-16 Nori「SEOつよくして」：件数と、そのページのホテルに当てはまる条件だけをタイトルに出す（当てはまらない条件の言葉は出さない）。"""
+    import re as _re
     ys = _stay_yens(rs)
-    if len(ys) < 3:
-        return title, desc
-    t2 = f"{place}のペットホテル｜1泊{ys[0]:,}円から・大型犬・猫・夜間｜ペットのくらし窓口"
-    if len(t2) <= 45: title = t2
-    lo, hi = (ys[len(ys) // 10], ys[-1 - len(ys) // 10]) if len(ys) >= 10 else (ys[0], ys[-1])
-    add = f"1泊の料金は{lo:,}円〜{hi:,}円のホテルが多めです。" if len(ys) >= 10 else f"1泊の料金は{lo:,}円〜{hi:,}円です。"
-    head, sep, rest = desc.partition("探す方へ。")
-    if sep:
-        parts = [x for x in rest.split("。") if x]
-        for drop in range(len(parts) + 1):
-            body = "。".join(parts[:len(parts) - drop]) + ("。" if len(parts) > drop else "")
-            new = head + sep + add + body
-            if len(new) <= 160:
-                return title, new
+    n = len(rs)
+    feat = [lab for k, lab in (("cat", "猫OK"), ("pickup", "送迎あり"), ("large", "大型犬OK"))
+            if any(h.get(k) or (k == "cat" and h.get("cat_only")) for h in rs)]
+    head = f"{place}のペットホテル{n}件" if n >= 3 else f"{place}のペットホテル"
+    tail = ([f"1泊{ys[0]:,}円から"] if len(ys) >= 3 else []) + feat
+    for k in range(len(tail), 0, -1):
+        t2 = head + "｜" + "・".join(tail[:k])
+        if len(t2) <= 40:
+            title = t2
+            break
+    names = [_re.sub(r"[（(].*$", "", (h.get("name") or "")).strip() for h in rs]
+    names = [x for i, x in enumerate(names) if x and x not in names[:i]]
+    parts = [f"{head}。"]
+    if len(ys) >= 3:
+        lo, hi = (ys[len(ys) // 10], ys[-1 - len(ys) // 10]) if len(ys) >= 10 else (ys[0], ys[-1])
+        parts.append(f"1泊{lo:,}円〜{hi:,}円（公式サイトの料金をもとに）。")
+    if feat:
+        parts.append(f"{'・'.join(feat)}のホテルもあります。")
+    for k in (3, 2, 1, 0):
+        body = "".join(parts) + (f"{'、'.join(names[:k])}など。" if k else "") + "料金・受け入れ条件・送迎をくらべられます。"
+        if len(body) <= 160:
+            return title, body
     return title, desc
 
 
@@ -297,7 +307,26 @@ CAT = dict(slug=SLUG, name="ペットホテル", unit="件", h1=H1, items=ACT, c
 
 # 2026-11-22：件数は足りても中身が薄い県（新しい薄いページは作らない。全国のページには載る）。中身を足したら外す
 CAT["meta_fn"] = _meta
-CAT["no_page"] = ('愛媛県',)  # 2026-12-06：青森・岐阜・山梨・富山・山形は中身が足りたので外した（愛媛は2件で薄い）
+
+
+def _answer_lead(place, rs):
+    """「{地域}のペットホテルの料金の目安」の答え（公式サイトの1泊の基本料金と、データにある受け入れ条件だけ）。2026-12-17"""
+    ys = _stay_yens(rs)
+    out = []
+    if len(ys) >= 3:
+        lo, hi = (ys[len(ys) // 10], ys[-1 - len(ys) // 10]) if len(ys) >= 10 else (ys[0], ys[-1])
+        out.append(("1泊の料金の目安", f"{place}のペットホテルの1泊の料金は、公式サイトに書いてある基本料金で{lo:,}円〜{hi:,}円です。犬の大きさ・季節・時間外で変わります。"))
+    feat = [lab for k, lab in (("cat", "猫も泊まれるホテル"), ("pickup", "送迎のあるホテル"), ("large", "大型犬を泊められるホテル"), ("vet", "動物病院が運営するホテル"))
+            if any(h.get(k) or (k == "cat" and h.get("cat_only")) for h in rs)]
+    if feat:
+        out.append(("選ぶポイント", f"{place}には{'、'.join(feat)}があります。下の表で受け入れの条件をくらべられます。"))
+    return out
+
+
+CAT["answer_lead"] = _answer_lead
+CAT["answer_h"] = lambda place, rs: f"{place}のペットホテルの料金の目安と選ぶポイント" if len(_stay_yens(rs)) >= 3 else f"{place}のペットホテルを選ぶポイント"
+CAT["near_cities"] = True
+CAT["no_page"] = ()  # 2026-12-06：青森・岐阜・山梨・富山・山形は中身が足りたので外した。2026-12-17 愛媛も13件になったので外した（前は2件で薄かった）
 CAT["split"] = 20  # 2026-12-07：20件より多い県も市のページに分ける（高崎・郡山・和歌山など。薄い市は prefpages_no_city.json）
 CAT["city_min"] = 5  # 2026-12-07：ペットホテルは5件以上の市区町村にページを作る（作り直して薄い市は prefpages_no_city.json で県のページに残す）
 CAT["fact_cols"] = [("料金", ("料金",)), ("営業・受付時間", ("営業・受付時間",)), ("定休日", ("定休日",)), ("駐車場", ("駐車場",)), ("送迎", ("送迎",))]

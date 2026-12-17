@@ -82,7 +82,8 @@ def href(f): return f"/sougi/{PSLUG[f['pref']]}/{f['id'].lower()}/"
 # 薄くて検索に出していないページ（tools/thin_auto.json）は選ばない。
 # 899字の境界ページ /sougi/shizuoka/s857664/ は選ばない。MOREのリンクで施設名が5ページ以上の共有文扱いになり、
 # 薄い判定と往復して生成が実行ごとに揺れる（sg3/sg4の実行で確かめた）。リンクを足さない現状のままにする。
-MORE_SKIP = {"/sougi/shizuoka/s857664/"}
+# 2026-12-17 同じ揺れが /sougi/ibaraki/s70883b/・/sougi/shizuoka/s8a84cf/ でも出た（SEOスレッドの知らせ。2回目の生成で差分が残る）ので足す。
+MORE_SKIP = {"/sougi/shizuoka/s857664/", "/sougi/ibaraki/s70883b/", "/sougi/shizuoka/s8a84cf/"}
 def _more_links():
     try:
         thin = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "thin_auto.json"), encoding="utf-8")).get("pages", {}))

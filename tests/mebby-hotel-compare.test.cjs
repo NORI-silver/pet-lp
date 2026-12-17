@@ -8,11 +8,12 @@ test('MeBBY lodging conditions do not become a numeric hotel comparison', () => 
     .filter((m) => m[0].includes(`data-fid="${id}"`));
   const hotel = JSON.parse(fs.readFileSync('tools/hotels.json', 'utf8')).hotels.find((x) => x.id === id);
   assert.equal(hotel.facts.find((x) => x.k === '料金').yen, null);
-  const tokyo = fs.readFileSync('pet-hotel/tokyo/index.html', 'utf8');
+  // 2026-12-16：三鷹市のページができたので、MeBBY（三鷹市）のカードは東京都のページから三鷹市のページへ移った。
+  // 市のページに載るホテルは県のさがす欄のデータ（find-data）には入らない（ほかの市のページと同じ）。
+  const tokyo = fs.readFileSync('pet-hotel/tokyo/mitaka-shi/index.html', 'utf8');
   const groups = JSON.parse(fs.readFileSync('find-data/pet-hotel/tokyo.json', 'utf8')).groups;
   const search = groups.flatMap(([, cs]) => cs).find((x) => lookup(x).length);
-  assert.ok(search, 'search card exists');
-  for (const t of [tokyo, search]) {
+  for (const t of [tokyo, search].filter(Boolean)) {
     const matches = lookup(t);
     assert.equal(matches.length, 1);
     assert.doesNotMatch(matches[0][0], /\bdata-yen=/);

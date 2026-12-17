@@ -206,6 +206,8 @@ def check_page(root, path):
     if m: found.append(("rival", m.group(1)))
     m = TALLY.search(body)
     if m: found.append(("tally", f"「{body[max(0, m.start() - 10):m.end() + 10].strip()}」"))
+    m = re.search(r"<h1[^>]*>\s*<small>([^<]*\d[\d,]*\s*(?:件|店|か所|施設|軒|院|社|団体)[^<]*)</small>", raw)  # 見出しの上の件数（12/14 シッターの県のページ「323店・」）
+    if m: found.append(("tally", f"見出しの上に件数「{m.group(1)}」"))
     if len(p.prefs) > PREFGRID_MAX: found.append(("prefgrid", f"{len(p.prefs)}個（<details> でたたむか、選択欄にする）"))
     if len(p.areas) > PREFGRID_MAX: found.append(("areagrid", f"{len(p.areas)}個（「{p.areas[0]}」…）"))
     parts = [x for x in path.split("/") if x]
@@ -267,7 +269,13 @@ RIVALS = ("rouken-care.jp", "ginnohige.jp", "pet-shukatsu-annai.jp", "cat-nagaik
           "hotpepper.jp", "curama.jp", "zehitomo.com", "meetsmore.com", "itsumo.dog", "petpet.ne.jp", "torepet.com", "petsitter-search.com",
           "petokoto.com", "pet-home.jp", "jmty.jp", "satoya-boshu.net", "omusubi-pet.com", "godog-run.com", "dogrun-uzuz.com", "animaru-navi.com",
           "animalpark-pv.com", "uchinoshippo.jp", "rouken.rulez.jp", "olddogcat.com", "withdog.iconia.co.jp", "jalan.net", "ikyu.com",
-          "tabelog.com", "retty.me", "e-sogi.com", "breeder-navi.jp", "minnanobreeder.jp")
+          "tabelog.com", "retty.me", "e-sogi.com", "breeder-navi.jp", "minnanobreeder.jp",
+          # 2026-12-17 データの点検で見つけた病院・トリミングの比較・まとめサイト
+          "pet-systems.com", "petsite.jp", "neconome.com", "pochica.jp", "caloo.jp", "kanagawa-doctors.com", "navida.ne.jp", "ugpet.com",
+          "anicom-ah.com", "doctorsfile.jp", "anicli24.com", "apokul.jp", "pets-review.com", "tekuteku.pet", "shisetsu-zukan.com",
+          "nihon-byouin.jp", "vets-s.com", "health.ne.jp", "byoin-machi.net", "homemate-research-pet-clinic.com", "everpet.jp",
+          "d-mypet.com", "pethomeweb.com", "misemiru.jp", "juusho.com", "usagi-mado.com", "anipita.jp", "waghub.jp", "jarmec.co.jp",
+          "pet-db.jp", "pfirst.jp/partnerdetails", "itp.ne.jp/info")
 RIVAL_RE = re.compile(r'href="https?://(?:[\w-]+\.)*(' + "|".join(re.escape(r) for r in RIVALS) + r')[/"?]')
 
 def check_data(root):

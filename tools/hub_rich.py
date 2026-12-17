@@ -89,7 +89,7 @@ def detective(ROOT):
            f'<tr><td>1日（6〜8時間）</td><td>{md[0]:,}円〜{md[2]:,}円</td><td>{md[1]:,}円</td></tr>'
            f'<tr><td>3日間</td><td>{m3[0]:,}円〜{m3[2]:,}円</td><td>{m3[1]:,}円</td></tr></tbody></table></div>'
            f'<p>{WHEN}に各社が公表しているプランのいちばん安い金額です。交通費・チラシ代・成功報酬が別にかかる会社があります。'
-           f'くわしくは記事「<a href="/guide/pet-detective-cost/">ペット探偵の料金の相場</a>」へ。</p></div></div></section><!--/hub-price-->')
+           f'くわしくは記事「<a href="/guide/pet-detective-cost/">ペット探偵の料金の相場</a>」と「<a href="/guide/cat-detective/">猫探偵とは</a>」へ。</p></div></div></section><!--/hub-price-->')
     t, k = re.subn(r'<!--hub-price-->.*?<!--/hub-price-->', lambda m: sec, t, count=1, flags=re.S)
     if not k: t = t.replace("</main>", sec + "\n</main>", 1)
     if t != t0: open(f, "w", encoding="utf-8").write(t); return 1

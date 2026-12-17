@@ -15,6 +15,15 @@ const cases = [
  ['hotel','/pet-hotel/','PH110',['days','animal','memo'],'days','日程は未定','金曜18時から土曜の午後まで',['animal','days','memo']],
  ['detective','/pet-detective/','PDbcfce1',['date','city','animal'],'animal','猫','茶トラのオス・5歳',['animal','feature','city','date','state','memo']],
 ];
+// Exercise the examples before contact and the stubbed submit path.
+const stepHelp = {
+ trainer: [/困っていること.*相談したい/, {worry:'相談したい'}],
+ rojin: [/相談したいこと.*未定/, {stay:'未定'}],
+ trim: [/メニュー.*犬種・体重.*不明/, {menu:'相談したい',dog:'犬種・体重不明'}],
+ sitter: [/希望日.*ペットの種類.*未定/, {days:'未定',animal:'猫2匹'}],
+ hotel: [/預ける日.*ペットの情報.*体重.*不明/, {days:'未定',animal:'犬・体重不明'}],
+ detective: [/いなくなった日時.*ペットの情報.*不明/, {date:'不明',animal:'猫・年齢不明'}],
+};
 try {
  for(const [cat,uri,fid,first,key,preset,custom,keys] of cases){
   for(const width of [360,412,1100]){
@@ -38,7 +47,7 @@ try {
    await open.click({force:true});
    const d=page.locator('dialog[open]'),body=d.locator('.fac-scroll'),next=d.getByRole('button',{name:'次へ：連絡先'});
    const close=d.getByRole('button',{name:'閉じる',exact:true});
-   const send=d.getByRole('button',{name:'空き状況を問い合わせる',exact:true});
+   const send=d.getByRole('button',{name:'同意して問い合わせる（無料）',exact:true});
    const names=()=>d.locator('.fac-main-fields > [data-question]').evaluateAll(es=>es.map(e=>e.dataset.question));
    const box=k=>d.locator('#fac_'+k);
    const chapter=k=>d.locator('[data-question="'+k+'"]');
@@ -56,6 +65,20 @@ try {
    assert.equal(await d.locator('#fac-contact-name').isVisible(),false);
    await bounds(next);
    if(process.env.PET_SHOTS&&width===360)await page.screenshot({path:join(process.env.PET_SHOTS,cat+'.png')});
+   const [help, answers]=stepHelp[cat], required=Object.entries(answers);
+   const contact=d.getByRole('heading',{name:'連絡先と送信'});
+   assert.match(await d.locator('.fac-step-help:visible').textContent(),help);
+   assert.equal(await d.locator('.fac-main-fields label span').filter({hasText:'（必須）'}).count(),required.length);
+   await next.click();assert.equal(await contact.isVisible(),false);
+   assert.equal(await d.locator('.fac-err').count(),required.length);
+   for(const [i,[field,value]] of required.entries()){
+    await box(field).fill(value);await next.click();
+    assert.equal(await contact.isVisible(),i===required.length-1);
+   }
+   assert.equal(posts.length,0);
+   await d.getByRole('button',{name:'戻る',exact:true}).click();
+   for(const [field] of required)await box(field).fill('');
+
    const chosen=pick(key,preset);
    if(width===1100){ await chosen.focus();await page.keyboard.press('Space'); } else await chosen.tap();
    assert.equal(await box(key).inputValue(),preset);assert.equal(await chosen.getAttribute('aria-pressed'),'true');
@@ -107,8 +130,6 @@ try {
    }
    await send.click();assert.equal(posts.length,0);assert.equal(await page.evaluate(()=>document.activeElement.id),'fac-contact-name');
    await d.getByLabel('お名前（必須）').fill('テスト表示');await d.getByLabel('メールアドレス（必須）').fill('test@example.invalid');
-   await send.click();assert.equal(posts.length,0);assert.equal(await page.evaluate(()=>document.activeElement.id),'facAg');
-   await d.locator('#facAg').check();
    await bounds(send);await send.click();
    await d.getByRole('status').filter({hasText:'お送りしました'}).waitFor();
    assert.equal(posts.length,1);assert.equal(posts[0].get('kind'),'ext_ask');assert.equal(posts[0].get('fid'),fid);
