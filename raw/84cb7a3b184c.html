@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <!-- Google Tag Manager -->
+    
+    <!-- End Google Tag Manager -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>ペットホテルのご案内｜ペットショップwith(ウィズ):石川、福井の犬猫販売・ホテル・トリミング・しつけ</title>
+    
+    <!-- standard -->
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="ペットショップwith(ウィズ)は石川県内3店舗、福井県敦賀市に1店舗を展開。安心して長くお付き合いできるお店を目指してます。かわいい子犬子猫が勢ぞろい。ペット美容室、ペットホテル完備、しつけ教室定期開催。知識豊富なスタッフが、ライフスタイルに合わせてアドバイス!" />
+    <meta name="keywords" content="ペットショップwith,石川県,金沢市,野々市市,ペットショップ,ペットホテル,トリミング" />
+    <!-- common -->
+    <!--<link rel="shortcut icon" href="/favicon.ico" />-->
+    <link rel="stylesheet" href="../common/css/styles.css" />
+    
+    <!-- table scroll -->
+    <link rel="stylesheet" href="https://unpkg.com/scroll-hint@1.1.10/css/scroll-hint.css" />
+    
+    
+
+<style>
+/* =============================================
+   Reset & Base
+============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+  background: #ede6e6;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; }
+
+/* =============================================
+   Outer card  ← hotel.html の box box-w 相当
+============================================= */
+.hotel-day {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 24px;
+  padding: 52px 44px 60px;
+  box-shadow: 0 10px 50px rgba(0,0,0,0.10);
+}
+
+/* =============================================
+   Header
+============================================= */
+.day-head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.day-head .tag {
+  display: inline-block;
+  background: #fae5e8;
+  color: #b86068;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  padding: 5px 20px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.day-head h2 {
+  font-size: 30px;
+  font-weight: bold;
+  color: #222;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+.day-head .rule {
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #e8a4a4, #c07070);
+  margin: 0 auto 14px;
+}
+.day-head .caution {
+  font-size: 11.5px;
+  color: #aaa;
+}
+
+/* =============================================
+   Step section  (full-width split card)
+============================================= */
+.step-sec {
+  display: flex;
+  min-height: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 22px rgba(0,0,0,0.07);
+  border: 1px solid #f0dada;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  position: relative;
+  margin-bottom: 0;
+}
+.step-sec:hover {
+  box-shadow: 0 10px 36px rgba(0,0,0,0.12);
+  transform: translateY(-3px);
+}
+
+.sec-r { flex-direction: row; }
+.sec-l { flex-direction: row-reverse; }
+
+/* Photo side */
+.sec-photo {
+  flex: 1.15;
+  overflow: hidden;
+  min-height: 260px;
+  background: #f5e8e8;
+  position: relative;
+}
+.sec-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.step-sec:hover .sec-photo img { transform: scale(1.06); }
+
+/* Text side */
+.sec-body {
+  flex: 0.85;
+  padding: 42px 38px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Giant background step number */
+.sec-body::after {
+  content: attr(data-n);
+  position: absolute;
+  font-size: 164px;
+  font-weight: 900;
+  font-family: 'Georgia', serif;
+  line-height: 1;
+  color: rgba(0,0,0,0.04);
+  bottom: -28px;
+  right: -8px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* STEP XX tag */
+.sec-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 13px;
+  position: relative;
+  z-index: 1;
+}
+.sec-tag-bar {
+  width: 28px;
+  height: 2px;
+  border-radius: 1px;
+}
+.sec-tag-txt {
+  font-size: 10.5px;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+}
+
+/* Title */
+.sec-title {
+  font-size: 30px;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 10px;
+  line-height: 1.15;
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtitle badge */
+.sec-sub {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: bold;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  align-self: flex-start;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.03em;
+}
+
+/* Body text */
+.sec-txt {
+  font-size: 12.5px;
+  line-height: 1.92;
+  color: #555;
+  position: relative;
+  z-index: 1;
+}
+
+/* Reference note */
+.sec-ref {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 5px 12px 5px 8px;
+  border-radius: 5px;
+  position: relative;
+  z-index: 1;
+  gap: 6px;
+}
+.sec-ref::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ─────── per-step accent colours ─────── */
+.s1 .sec-body { background: #fffbfb; }
+.s1 .sec-tag-txt { color: #c87070; }
+.s1 .sec-tag-bar { background: #c87070; }
+.s1 .sec-sub { background: #fde8e8; color: #c87070; }
+.s1 .sec-ref { background: #fdf2f2; color: #c87070; border: 1px solid #f5d4d4; }
+.s1 .sec-ref::before { background: #c87070; }
+
+.s2 .sec-body { background: #fffdf9; }
+.s2 .sec-tag-txt { color: #b07840; }
+.s2 .sec-tag-bar { background: #b07840; }
+.s2 .sec-sub { background: #fdf0e2; color: #b07840; }
+.s2 .sec-ref { background: #fdf8f0; color: #b07840; border: 1px solid #f0dcc0; }
+.s2 .sec-ref::before { background: #b07840; }
+
+.s3 .sec-body { background: #fffdf8; }
+.s3 .sec-tag-txt { color: #c07840; }
+.s3 .sec-tag-bar { background: #c07840; }
+.s3 .sec-sub { background: #feeee0; color: #c07840; }
+.s3 .sec-ref { background: #fef8f0; color: #c07840; border: 1px solid #f5dcc8; }
+.s3 .sec-ref::before { background: #c07840; }
+
+.s4 .sec-body { background: #fffdfa; }
+.s4 .sec-tag-txt { color: #a89030; }
+.s4 .sec-tag-bar { background: #a89030; }
+.s4 .sec-sub { background: #faf6e0; color: #a89030; }
+
+.s5 .sec-body { background: #fdfaff; }
+.s5 .sec-tag-txt { color: #7058b0; }
+.s5 .sec-tag-bar { background: #7058b0; }
+.s5 .sec-sub { background: #f0ebfb; color: #7058b0; }
+
+.s6 .sec-body { background: #fffdf9; }
+.s6 .sec-tag-txt { color: #b07840; }
+.s6 .sec-tag-bar { background: #b07840; }
+.s6 .sec-sub { background: #fdf0e2; color: #b07840; }
+
+.s7 .sec-body { background: #fffbfb; }
+.s7 .sec-tag-txt { color: #c87070; }
+.s7 .sec-tag-bar { background: #c87070; }
+.s7 .sec-sub { background: #fde8e8; color: #c87070; }
+.s7 .sec-ref { background: #fdf2f2; color: #c87070; border: 1px solid #f5d4d4; }
+.s7 .sec-ref::before { background: #c87070; }
+
+/* =============================================
+   Connector arrows between steps
+============================================= */
+.step-conn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 52px;
+  position: relative;
+  z-index: 1;
+}
+.step-conn::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, #e8b8b8, #d09090);
+}
+.conn-circle {
+  width: 34px;
+  height: 34px;
+  background: #fff;
+  border: 2px solid #dda8a8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 9px;
+  position: relative;
+  z-index: 1;
+  color: #c88888;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* =============================================
+   Dual-panel (散歩 / 室内)
+============================================= */
+.step-dual {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #c8e4c8;
+  box-shadow: 0 4px 22px rgba(0,0,0,0.07);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  background: #f8fef8;
+}
+.step-dual:hover {
+  box-shadow: 0 10px 36px rgba(0,0,0,0.12);
+  transform: translateY(-3px);
+}
+.dual-band {
+  background: linear-gradient(135deg, #4a9060 0%, #5aaa74 100%);
+  color: #fff;
+  padding: 18px 30px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.dual-band-tag {
+  font-size: 10.5px;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+.dual-band-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+.dual-band-note {
+  margin-left: auto;
+  font-size: 11px;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+.dual-cols {
+  display: flex;
+}
+.dual-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.dual-col + .dual-col {
+  border-left: 2px solid #d8f0d8;
+}
+.dual-photo {
+  height: 230px;
+  overflow: hidden;
+  position: relative;
+}
+.dual-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.dual-col:hover .dual-photo img { transform: scale(1.05); }
+.weather-tag {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  background: rgba(255,255,255,0.92);
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 11px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+}
+.dual-body {
+  padding: 20px 24px 24px;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+.dual-body::after {
+  content: attr(data-n);
+  position: absolute;
+  font-size: 130px;
+  font-weight: 900;
+  font-family: 'Georgia', serif;
+  line-height: 1;
+  color: rgba(0,0,0,0.04);
+  bottom: -16px;
+  right: -6px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.dual-title {
+  font-size: 17px;
+  font-weight: bold;
+  color: #3a7850;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dual-title--blue { color: #306898; }
+.badge {
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 9px;
+  border-radius: 10px;
+}
+.badge-paid { background: #fde8e8; color: #c47070; }
+.badge-free { background: #deeeff; color: #3870a8; }
+.dual-sub {
+  font-size: 10.5px;
+  color: #aaa;
+  margin-bottom: 11px;
+  letter-spacing: 0.03em;
+}
+.dual-txt {
+  font-size: 12px;
+  line-height: 1.85;
+  color: #555;
+}
+.dual-ref {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 10.5px;
+  font-weight: bold;
+  color: #4a9060;
+  padding: 4px 10px;
+  background: #edfaef;
+  border: 1px solid #b8e4c0;
+  border-radius: 4px;
+}
+
+/* =============================================
+   Footer note
+============================================= */
+.day-foot {
+  text-align: center;
+  font-size: 11px;
+  color: #bbb;
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid #f5e8e8;
+  letter-spacing: 0.05em;
+}
+
+/* =============================================
+   Responsive
+============================================= */
+/* ── 720px: tighten spacing, shrink fonts ── */
+@media (max-width: 720px) {
+  .hotel-day  { padding: 36px 20px 44px; border-radius: 18px; }
+  .sec-title  { font-size: 22px; }
+  .sec-body   { padding: 24px 20px 22px; min-width: 0; }
+  .sec-body::after { font-size: 100px; }
+  .sec-photo  { min-width: 0; }
+  .dual-body  { padding: 16px 18px 18px; min-width: 0; }
+}
+/* ── 640px: stack step cards to single column ── */
+@media (max-width: 640px) {
+  .hotel-day  { padding: 28px 14px 36px; border-radius: 14px; }
+  /* stack step cards */
+  .step-sec   { flex-direction: column !important; min-height: unset; }
+  .sec-photo  { flex: none; width: 100%; height: 220px; min-height: 220px; order: -1; }
+  .sec-photo img { width: 100%; height: 220px; object-fit: cover; }
+  .sec-body   { flex: none; width: 100%; padding: 20px 16px 18px; box-sizing: border-box; }
+  .sec-body::after { font-size: 90px; bottom: -14px; }
+  .sec-title  { font-size: 20px; }
+  .sec-txt    { font-size: 12px; }
+  /* stack dual-col */
+  .dual-cols  { flex-direction: column; }
+  .dual-col + .dual-col { border-left: none; border-top: 2px solid #d8f0d8; }
+  .dual-photo { height: 200px; }
+  .dual-photo img { width: 100%; height: 200px; object-fit: cover; }
+  .dual-band-note { display: none; }
+  /* dog image below text */
+  .col2       { flex-direction: column !important; }
+  .hotel-dog  { width: 120px; margin-left: 0; margin-top: 16px; }
+}
+/* ── 380px: smallest phones ── */
+@media (max-width: 380px) {
+  .sec-title  { font-size: 18px; }
+  .sec-body   { padding: 14px 12px; }
+  .sec-sub    { font-size: 10px; }
+}
+
+/* =============================================
+   Global overrides
+============================================= */
+/* Expand both sections to full container width */
+.hotel-day { max-width: none; }
+.mainIn .box.box-w { max-width: none; }
+
+/* Center the hotel heading image */
+.h2a img { margin: 0 auto; }
+
+/* Dog image: beside text on desktop */
+.col2       { display: flex !important; align-items: flex-start; }
+.hotel-onegai { flex: 1; min-width: 0; }
+.hotel-dog  { flex-shrink: 0; width: 100px; margin-left: 16px; }
+.hotel-dog img { width: 100%; height: auto; }
+
+/* Pricing tables — breed name spans wrap at all sizes (prevents desktop scroll) */
+.table_hotel td span {
+  display: block;
+  white-space: normal;
+  word-break: break-word;
+  max-width: 180px;
+}
+
+/* Additional mobile table density reductions */
+@media (max-width: 640px) {
+  .table_hotel { font-size: 11px; }
+  .table_hotel th,
+  .table_hotel td { padding: 7px 8px; }
+  .table_hotel td span { max-width: 110px; }
+}
+@media (max-width: 440px) {
+  .table_hotel { font-size: 10px; }
+  .table_hotel th,
+  .table_hotel td { padding: 5px 6px; }
+  .table_hotel td span { max-width: 90px; }
+}
+
+/* =============================================
+   飼い主様に注意とお願い ─ 詳細版
+============================================= */
+.onegai-list,
+.discount-list,
+.terms-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.onegai-list { margin-top: 14px; }
+.onegai-list li,
+.discount-list li,
+.terms-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #555;
+  margin-bottom: 9px;
+  overflow-wrap: break-word;
+}
+.onegai-list li:last-child,
+.discount-list li:last-child,
+.terms-list li:last-child { margin-bottom: 0; }
+.onegai-list li::before,
+.discount-list li::before {
+  content: '●';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  color: #c87070;
+  font-size: 8px;
+}
+.terms-list li::before {
+  content: '●';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  color: #4a9060;
+  font-size: 8px;
+}
+.onegai-note,
+.discount-note,
+.terms-note {
+  display: block;
+  font-size: 11px;
+  color: #414141;
+  margin-top: 3px;
+}
+
+/* Discount box */
+.discount-box {
+  border: 1px solid #f0dada;
+  background: #fffafa;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin: 18px 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+.discount-list li strong { color: #c87070; }
+
+.onegai-foot {
+  font-size: 11px;
+  color: #414141;
+  line-height: 1.9;
+  margin-top: 14px;
+}
+
+/* ご利用条件・注意事項 board */
+.terms-board {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #c8e4c8;
+  box-shadow: 0 4px 22px rgba(0,0,0,0.07);
+  margin: 22px 0 32px;
+}
+.terms-board-head {
+  background: linear-gradient(135deg, #4a9060 0%, #5aaa74 100%);
+  color: #fff;
+  padding: 14px 22px;
+  font-size: 15px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.03em;
+}
+.terms-warn { font-size: 17px; line-height: 1; }
+.terms-board-body {
+  background: #f8fef8;
+  padding: 20px 22px 22px;
+}
+.terms-sub {
+  font-size: 12.5px;
+  font-weight: bold;
+  color: #3a7850;
+  margin: 16px 0 10px;
+  letter-spacing: 0.03em;
+}
+.terms-sub:first-child { margin-top: 0; }
+
+/* Responsive tightening for the 飼い主様に注意とお願い block */
+@media (max-width: 720px) {
+  .discount-box { padding: 16px 18px; }
+  .terms-board-body { padding: 18px 18px 20px; }
+}
+@media (max-width: 640px) {
+  .onegai-list li,
+  .discount-list li,
+  .terms-list li { font-size: 12px; line-height: 1.85; }
+  .discount-box { padding: 14px 16px; margin: 16px 0; }
+  .terms-board { margin: 18px 0 26px; border-radius: 14px; }
+  .terms-board-head { padding: 12px 16px; font-size: 14px; }
+  .terms-board-body { padding: 16px 16px 18px; }
+  .terms-sub { font-size: 12px; margin: 14px 0 8px; }
+}
+@media (max-width: 380px) {
+  .onegai-list li,
+  .discount-list li,
+  .terms-list li { font-size: 11.5px; }
+  .discount-box { padding: 12px 14px; }
+  .terms-board-head { font-size: 13px; padding: 10px 14px; }
+  .terms-board-body { padding: 14px 14px 16px; }
+}
+
+
+/* =============================================
+   持ち物・当日のお願い board (checklist)
+============================================= */
+.checklist {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+.checklist li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #555;
+  margin-bottom: 10px;
+  overflow-wrap: break-word;
+}
+.checklist li:last-child { margin-bottom: 0; }
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #4a9060;
+  border-radius: 3px;
+  background: #fff;
+}
+
+/* =============================================
+   店舗アクセス (地図カード)
+============================================= */
+.shop-access {
+  display: flex;
+  gap: 22px;
+  margin: 22px 0 8px;
+}
+.shop-card {
+  flex: 1;
+  min-width: 0;
+  background: #f8fef8;
+  border: 1px solid #c8e4c8;
+  border-radius: 16px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 4px 22px rgba(0,0,0,0.06);
+}
+.shop-card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.shop-logo {
+  background: linear-gradient(135deg, #4a9060 0%, #5aaa74 100%);
+  color: #fff;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 14px;
+  letter-spacing: 0.02em;
+}
+.shop-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #222;
+}
+.shop-contact { margin-bottom: 12px; }
+.shop-tel {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+  color: #222;
+}
+.shop-addr {
+  display: block;
+  font-size: 12.5px;
+  color: #777;
+  margin-top: 2px;
+}
+.shop-hours {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.hours-badge {
+  background: #4a9060;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 14px;
+  white-space: nowrap;
+}
+.hours-time { font-size: 13.5px; font-weight: bold; color: #222; }
+.hours-note { font-size: 10.5px; color: #414141; }
+.shop-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.sbadge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+.sbadge-1 { background: #c87070; }
+.sbadge-2 { background: #b07840; }
+.sbadge-3 { background: #3870a8; }
+.sbadge-4 { background: #4a9060; }
+.sbadge-5 { background: #7058b0; }
+.sbadge-6 { background: #c07840; }
+.shop-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #d8f0d8;
+}
+@media (max-width: 720px) {
+  .shop-card { padding: 16px 16px 18px; }
+  .sbadge { width: 46px; height: 46px; font-size: 9.5px; }
+}
+@media (max-width: 640px) {
+  .shop-access { flex-direction: column; gap: 18px; margin: 18px 0 6px; }
+  .shop-tel { font-size: 16px; }
+}
+
+/* =============================================
+   Footer SNS icons — spacing / sizing fix
+============================================= */
+#f-sns-link .f-sns-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  float: none !important;
+  gap: 16px !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+/* Instagram QR banners sit in their own row, LINE + Facebook in the row below */
+#f-sns-link .f-sns-row {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  float: none !important;
+  gap: 20px !important;
+  width: 100% !important;
+}
+#f-sns-link .f-sns {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+#f-sns-link .f-sns img {
+  display: block !important;
+  width: 38px !important;
+  height: 38px !important;
+  max-width: none !important;
+  object-fit: contain !important;
+}
+/* The instagram QR banners are wide badges (icon + store name + QR code baked in),
+   not square icons like LINE/FB — forcing width == height squishes them down.
+   Fix the height only and let width scale naturally so the badge stays legible. */
+#f-sns-link .f-sns img.f-sns-icon-insta {
+  width: auto !important;
+  height: 125px !important;
+}
+@media (max-width: 640px) {
+  #f-sns-link .f-sns-wrap { gap: 12px !important; }
+  #f-sns-link .f-sns-row { gap: 14px !important; }
+  #f-sns-link .f-sns img { width: 38px !important; height: 38px !important; }
+  #f-sns-link .f-sns img.f-sns-icon-insta { width: auto !important; height: 125px !important; }
+}
+@media (max-width: 380px) {
+  #f-sns-link .f-sns-wrap { gap: 10px !important; }
+  #f-sns-link .f-sns-row { gap: 10px !important; }
+  #f-sns-link .f-sns img { width: 38px !important; height: 38px !important; }
+  #f-sns-link .f-sns img.f-sns-icon-insta { width: auto !important; height: 125px !important; }
+}
+
+/* Space the icon row off the white card above it */
+#f-sns-link {
+  display: block !important;
+  width: 100% !important;
+  margin: 28px 0 !important;
+  padding: 0 16px !important;
+  text-align: center !important;
+  float: none !important;
+}
+@media (max-width: 640px) {
+  #f-sns-link { margin: 20px 0 !important; }
+}
+.hotel-usage-note {
+  text-align: left !important;
+  margin: 10px 0 0 !important;
+}
+.hotel-usage-note + .hotel-usage-note {
+  margin-top: 0 !important;
+}
+
+</style>
+  </head>
+
+  <body id="secondbody">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNVWF2Z" height="0" width="0" style="display: none; visibility: hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="page">
+      <!-- header ==================================================================== -->
+      <header id="headerArea"><!-- #BeginLibraryItem "/Library/navpc.lbi" -->      <div id="headerWrap" class="fixedBox">
+        <div id="header">
+          <h1 class="hLogo"><a href="/"><img src="../common/images/logo.svg" alt="ペットショップwith(ウィズ)"></a></h1>
+          <nav class="nav-pc-wrap">
+          <div id="gNav">
+            <ul>
+                <li><a href="/">ホーム</a></li>
+                <li class="toggle"><a href="/?post_type=products">ペットを探す</a>
+                    <div class="menu">
+                    <ul class="menu_inner menu1">
+                        <li><a href="/?products_cat=dog">犬種別一覧</a></li>
+                        <li><a href="/?products_cat=cat">猫種別一覧</a></li>
+                        <li><a href="/?page_id=19396">店舗別一覧</a></li>
+                        <li><a href="/?page_id=19437">種類別一覧</a></li>
+                        <li><a href="/?products_cat=with">withで産まれた子を探す</a></li>
+                    </ul>
+                    </div>
+                </li>
+                <li class="toggle"><a href="hotel.html">ペットサービス</a>
+                    <div class="menu">
+                    <ul class="menu_inner menu2">
+                        <li><a href="hotel.html">ペットホテル</a></li>
+                        <li><a href="triming.html">トリミング</a></li>
+                        <li><a href="self.html">セルフ美容室</a></li>
+                        <li><a href="shitsuke.html">しつけ方教室</a></li>
+                        <li><a href="/?p=22396">犬のほいくえん</a></li>
+                        <li><a href="fee.html">トリミング料金表</a></li>
+                    </ul>
+                    </div>
+                </li>
+                <li class="toggle"><a href="../petlife/dog.html">ペットと楽しく暮らすために</a>
+                <div class="menu">
+                    <ul class="menu_inner menu3">
+                        <li><a href="../petlife/dog.html">ワンコと楽しく生活するために</a></li>
+                        <li><a href="../petlife/cat.html">ネコと楽しく暮らすために</a></li>
+                    </ul>
+                    </div>
+                </li>
+                <li class="toggle"><a href="../shop/index.html">会社概要</a>
+                <div class="menu">
+                    <ul class="menu_inner menu4">
+                        <li><a href="../shop/index.html">会社案内</a></li>
+                        <li><a href="../shop/staff.html">スタッフ紹介</a></li>
+                        <li><a href="../shop/shoplist.html">ショップ一覧</a></li>
+                    </ul>
+                    </div>
+                </li>
+                <li><a href="/?page_id=19411">お問い合わせ</a></li>
+            </ul>
+          </div>
+          </nav>
+        </div>
+      </div><!-- #EndLibraryItem --><!-- #BeginLibraryItem "/Library/navsp.lbi" -->
+<div class="nav-button-wrap">
+      <a class="nav-button" href="#">
+          <span></span>
+          <span></span>
+          <span></span>
+      </a>
+    </div>
+	<nav class="nav-wrap">
+    <ul class="nav">
+        <li><a href="/">ホーム</a></li>
+        <li><a href="/?post_type=products">ペットを探す</a>
+            <ul class="menu_inner menu1">
+                <li><a href="/?products_cat=dog">犬種別一覧</a></li>
+                <li><a href="/?products_cat=cat">猫種別一覧</a></li>
+                <li><a href="/?page_id=19396">店舗別一覧</a></li>
+                <li><a href="/?page_id=19437">種類別一覧</a></li>
+                <li><a href="/?products_cat=with">withで産まれた子を探す</a></li>
+            </ul>
+        </li>
+        <li><a href="index.html">ペットサービス</a>
+            <ul class="menu_inner menu2">
+                <li><a href="hotel.html">ペットホテル</a></li>
+                <li><a href="triming.html">トリミング</a></li>
+                <li><a href="self.html">セルフ美容室</a></li>
+                <li><a href="shitsuke.html">しつけ方教室</a></li>
+                <li><a href="/?p=22396">犬のほいくえん</a></li>
+                <li><a href="fee.html">トリミング料金表</a></li>
+            </ul>
+        </li>
+        <li><a href="../petlife/index.html">ペットと楽しく暮らすために</a>
+            <ul class="menu_inner menu3">
+                <li><a href="../petlife/dog.html">ワンコと楽しく生活するために</a></li>
+                <li><a href="../petlife/cat.html">ネコと楽しく暮らすために</a></li>
+            </ul>
+        </li>
+        <li><a href="../company/index.html">会社概要</a>
+            <ul class="menu_inner menu4">
+                <li><a href="../shop/index.html">会社案内</a></li>
+                <li><a href="../shop/staff.html">スタッフ紹介</a></li>
+                <li><a href="../shop/shoplist.html">ショップ一覧</a></li>
+            </ul>
+        </li>
+                <li><a href="/?page_id=19411">お問い合わせ</a></li>
+    </ul>
+  </nav><!-- #EndLibraryItem --><!-- /nav ==================================================================== -->
+        <figure><img src="images/main_hotel1.png" alt="" /></figure>
+      </header>
+      <!-- /header ==================================================================== -->
+      <!-- contents ==================================================================== -->
+      <div id="contents" class="clearfix">
+        <!-- main -->
+        <div id="main" class="bg3">
+          <article id="service">
+            <div class="breadlist">
+              <div class="mainIn"><a href="../">ホーム</a> &gt; ペットホテルのご案内</div>
+            </div>
+            <section>
+              <div class="mainIn">
+                <h2 class="h2a"><img src="images/ttl_hotel1.png" alt="ペットホテルのご案内" /></h2>
+                <div class="box box-w">
+                  <p class="txt20">
+                    <strong>ホテル（お泊まり）料金（税込）</strong><br />
+
+                  </p>
+                  <div class="box box-p2 js-scrollable">
+                    <table class="table_a table_hotel">
+                      <tbody>
+                        <tr>
+                          <th scope="col">サイズ・犬種</th>
+                          <th scope="col">1泊</th>
+                          <th scope="col">お散歩
+                          （1回）</th>
+                        </tr>
+                        <tr>
+                          <td>小型犬<br /><span>チワワ・ダックス・マルチーズ・ポメラニアン・ヨークシャ・Tプードル</span></td>
+                          <td>3,800 円</td>
+                          <td>500 円</td>
+                        </tr>
+                        <tr>
+                          <td>中型犬・猫<br /><span>パグ・ボストンT・Fブルドッグ・ウェスティ・Mシュナウザー・キャバリア・シェルティ・柴犬</span></td>
+                          <td>4,800 円</td>
+                          <td>700 円</td>
+                        </tr>
+
+                      </tbody>
+                    </table>
+                    <p class="tRight txt13 hotel-usage-note">*1泊 (各店舗の開店時間から翌日閉店時間まで)</p>
+                    <p class="tRight txt13 hotel-usage-note">*お散歩（一回に10〜15分）</p>
+                  </div>
+
+                  <p class="txt20"><strong>一時預かり料金（税込）</strong></p>
+                  <div class="box box-p2 js-scrollable">
+                    <table class="table_a table_hotel">
+                      <tbody>
+                        <tr>
+                          <th scope="col">サイズ</th>
+                          <th scope="col">基本料金（1時間）</th>
+                          <th scope="col">延長料金（30分毎）</th>
+                          <th scope="col">4時間半以上</th>
+                        </tr>
+                        <tr>
+                          <td>小型犬</td>
+                          <td>500 円</td>
+                          <td>250 円</td>
+                          <td>2,250 円</td>
+                        </tr>
+                        <tr>
+                          <td>中型犬・猫</td>
+                          <td>600 円</td>
+                          <td>300 円</td>
+                          <td>2,700 円</td>
+                        </tr>
+
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="col2">
+                    <div class="hotel-onegai">
+                      <p class="txt18"><strong>飼い主様に注意とお願い</strong></p>
+
+                      <ul class="onegai-list">
+                        <li>年末のペットホテルのご利用料金は10％割増になります</li>
+                        <li>記載のない犬種、MIX犬の料金は、大きさの近い犬種を参考に決めさせていただきます</li>
+                        <li>事前予約制。お早めのご予約をお願いいたします</li>
+                        <li>営業時間内に限らせていただきます。預かり受付は閉店時間の30分前までにご来店ください</li>
+                        <li>初回は申込書などのご説明、ご確認をさせていただきますので、お時間に余裕をもってお越しください</li>
+                        <li>お散歩なしの場合は朝夕2回室内サークルでの運動（10～15分）をいたします</li>
+                        <li>
+                          お預かりの期間、時間帯、ご予定の変更がございましたら、速やかにご連絡いただけますようお願いいたします
+                          <span class="onegai-note">※各店のご予約状況により受け入れできない場合や、お断りする場合がございます</span>
+                          <span class="onegai-note">※予告なくサービスを変更、終了する場合がございます</span>
+                        </li>
+                      </ul>
+
+                      <div class="discount-box">
+                        <ul class="discount-list">
+                          <li><strong>多頭割引</strong>…2頭以上で5％、3頭以上で10％の宿泊料金が割引</li>
+                          <li><strong>長期割引</strong>…2週間（14泊）以上で10％、4週間（28泊）以上で20％、宿泊料金が割引（※先払い）</li>
+                          <li>
+                            <strong>美容割引</strong>…宿泊のみ、トリミングとの併用で美容料金が基本料金より10％割引（単品、オプション除く）
+                            <span class="discount-note">お迎えの際、綺麗な状態でお返しできるように、ご利用いただくことをおすすめいたします</span>
+                            <span class="discount-note">予約状況によってはお受けできない場合もありますので、ご希望の際はお問合せください</span>
+                          </li>
+                        </ul>
+                      </div>
+
+                      <p class="onegai-foot">
+                        ※複数の割引併用はできません（割引率の大きい方を優先させていただきます）<br>
+                        ※長期（2週間以上）ご利用の場合は、身分証明書（免許証、マイナンバーカードなど）をお持ちください。確認した上、コピーを頂戴致します
+                      </p>
+                    </div>
+                    <div class="hotel-dog"><img src="images/hotel_dog.png" alt="" /></div>
+                  </div>
+
+                  <div class="terms-board">
+                    <div class="terms-board-head"><span class="terms-warn">⚠</span>ご利用条件・注意事項</div>
+                    <div class="terms-board-body">
+                      <p class="terms-sub">【ご利用条件】</p>
+                      <ul class="terms-list">
+                        <li>予防注射（混合ワクチン、狂犬病）の接種を1年以内に済ませていること</li>
+                        <li>病気、ケガの治療中ではないこと。持病がなく、健康状態に問題がないこと</li>
+                        <li>発情、妊娠中ではないこと</li>
+                        <li>ノミ、ダニ予防がされていること</li>
+                        <li>他のペットに対し、攻撃性がないこと</li>
+                        <li>飼い主様の元から離れることで起こりうる問題（吠える、騒ぐ、噛む、暴れるなどの分離不安症）の可能性もご了承いただけること</li>
+                        <li>生後4ヵ月〜10歳未満（10歳以上や健康に問題などがある場合、万が一の事態を考慮し、別途同意書の内容にご同意いただける場合のみとさせていただきます）</li>
+                        <li>
+                          食事はご持参になります。1食分ずつ分けて頂けるようお願い致します（食べ慣れた物をお持ちください）
+                          <span class="terms-note">※お忘れの場合や持込フードが足りなくなった場合は、ご連絡した上で店内からフードをお選びします。お迎え時に合わせてご精算をお願いいたします</span>
+                        </li>
+                        <li>大型犬のペットホテル・一時預かりはご利用できません</li>
+                      </ul>
+
+                      <p class="terms-sub">【注意事項】</p>
+                      <ul class="terms-list">
+                        <li>上記の条件を満たしていない場合や、当店でお世話が困難と判断した場合は、お預かりをお断りしております</li>
+                        <li>後日、ご利用条件を満たしていないことが発覚した場合は、いかなる事情においても責任を負いかねますのでご了承ください</li>
+                        <li>お預かり中の体調変化、発病、発症の際にはご連絡の上、当店指定の動物病院にて診療いたします。当方の不注意、過失などによるケガなどがあった場合を除き、治療費はお客様のご負担とさせていただきます</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="terms-board">
+                    <div class="terms-board-head"><span class="terms-warn">👜</span>持ち物・当日のお願い</div>
+                    <div class="terms-board-body">
+                      <ul class="checklist">
+                        <li>混合ワクチン接種証明書(1年以内のもの)</li>
+                        <li>狂犬病予防注射済票・済証(1年以内のもの)</li>
+                        <li>身分証明書(免許証、マイナンバーカードなど)
+                          <span class="terms-note">※2週間以上預りの場合に限ります。確認した上、コピーを頂戴致します</span>
+                        </li>
+                        <li>
+                          フード回数分(緊張や不安等で食べない場合もあるため食べ慣れた物をお持ちください)
+                          <span class="terms-note">※1食ずつ分けて頂くようお願いいたします</span>
+                          <span class="terms-note">※缶詰、パウチなどウェットフード、茹で野菜、肉、オヤツ等は持込可能です(未加熱の生ものは不可)</span>
+                          <span class="terms-note">※お忘れの場合は、店内にてフードをご購入していただきます</span>
+                          <span class="terms-note">※持込フードが足りなくなった場合は、ご連絡した上で店内からお選びいたします</span>
+                          <span class="terms-note">お迎え時に、合わせてご精算をお願いいたします</span>
+                        </li>
+                      </ul>
+
+                      <p class="terms-sub">【犬】</p>
+                      <ul class="terms-list">
+                        <li>
+                          首輪、ハーネス、リード着用でお越しください
+                          <span class="terms-note">※散歩をご希望の際は、必ずご持参ください(ゆるみ、消耗、破損の確認を必ずお願いいたします)</span>
+                        </li>
+                      </ul>
+
+                      <p class="terms-sub">【猫】</p>
+                      <ul class="terms-list">
+                        <li>キャリーケースに入れた状態でお渡しください。それ以外はお受けできません</li>
+                        <li>オシッコのニオイがついた猫砂を少量ご持参ください</li>
+                      </ul>
+
+                      <p class="terms-sub">【その他】</p>
+                      <ul class="terms-list">
+                        <li>洋服は汚れ、破損の恐れがあるため脱がせてください※皮フ病を除く</li>
+                        <li>安心できる毛布などお持ちいただくことは可能ですが、必ず清潔な状態にしてお持ちください</li>
+                        <li>洗濯、掃除がなされていない用品、犬舎に入らないベッドはお返しいたします</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="shop-access">
+                    <div class="shop-card">
+                      <div class="shop-card-head">
+                        <span class="shop-logo">with</span>
+                        <span class="shop-name">本店</span>
+                      </div>
+                      <div class="shop-contact">
+                        <span class="shop-tel">076-266-0033</span>
+                        <span class="shop-addr">金沢市西都1丁目125</span>
+                      </div>
+                      <div class="shop-hours">
+                        <span class="hours-badge">営業時間</span>
+                        <span class="hours-time">10:00〜19:00</span>
+                        <span class="hours-note">年中無休</span>
+                      </div>
+                      <div class="shop-badges">
+                        <span class="sbadge sbadge-1">犬猫<br>販売</span>
+                        <span class="sbadge sbadge-2">飼育<br>用品</span>
+                        <span class="sbadge sbadge-3">トリ<br>ミング</span>
+                        <span class="sbadge sbadge-4">ペット<br>ホテル</span>
+                        <span class="sbadge sbadge-5">一時<br>預かり</span>
+                        <span class="sbadge sbadge-6">セルフ<br>美容室</span>
+                      </div>
+                      <div class="shop-map"><img src="https://pet-with.com/images/with_map_honten.png" alt="with本店 地図"></div>
+                    </div>
+                    <div class="shop-card">
+                      <div class="shop-card-head">
+                        <span class="shop-logo">with</span>
+                        <span class="shop-name">イオンタウン野々市店</span>
+                      </div>
+                      <div class="shop-contact">
+                        <span class="shop-tel">076-248-0025</span>
+                        <span class="shop-addr">野々市市白山町4番1号</span>
+                      </div>
+                      <div class="shop-hours">
+                        <span class="hours-badge">営業時間</span>
+                        <span class="hours-time">10:00〜19:00</span>
+                        <span class="hours-note">年中無休</span>
+                      </div>
+                      <div class="shop-badges">
+                        <span class="sbadge sbadge-1">犬猫<br>販売</span>
+                        <span class="sbadge sbadge-2">飼育<br>用品</span>
+                        <span class="sbadge sbadge-3">トリ<br>ミング</span>
+                        <span class="sbadge sbadge-4">ペット<br>ホテル</span>
+                        <span class="sbadge sbadge-5">一時<br>預かり</span>
+                      </div>
+                      <div class="shop-map"><img src="https://pet-with.com/images/with_map_nonoichisi.png" alt="withイオンタウン野々市店 地図"></div>
+                    </div>
+                  </div>
+
+                  <div class="tCenter">
+                    <button class="btn-p"><a href="hotel_kiyaku.html">withペットホテルご利用規約</a></button>
+                  </div>
+                  <p class="tCenter txt13">※必ずお読みください</p>
+                </div>
+
+                <!-- ペットホテルでの一日 (新レイアウト) -->
+                <div class="hotel-day">
+
+  <!-- ─── Header ─── -->
+  <header class="day-head">
+    <div class="tag">(受付～お迎え)</div>
+    <h2>お預かりの流れ<br>
+（お泊まり）</h2>
+    <div class="rule"></div>
+    <p class="caution">※ご利用状況によって内容が異なる 場合がありますので、ご了承ください。</p>
+  </header>
+
+  <!-- STEP 1 受付 -->
+  <div class="step-sec sec-r s1">
+    <div class="sec-body" data-n="01">
+      <div class="sec-tag">
+        <span class="sec-tag-bar">&nbsp;</span>
+        <span class="sec-tag-txt">STEP 01</span>
+      </div>
+      <h3 class="sec-title">受付</h3>
+      <span class="sec-sub">開店〜閉店30分前まで</span>
+      <p class="sec-txt">
+        預かり受付時にご提示ください<br>
+・混合ワクチン接種証明書(1年以内のもの) <br>
+・狂犬病予防注射済票・済証(1年以内のもの) <br>
+・身分証明書(免許証、マイナンバーカードなど) ※2週間以上預かりの場合に限ります。 確認した上、 コピーを頂戴致します。<br>
+※初回は申込書などのご説明、ご確認をさせて頂きますので、 お時間に余裕をもってお越しください。</p>
+    </div>
+    <div class="sec-photo">
+      <img src="https://uncept.co.jp/img/with_pethotel_01_01.jpg" alt="受付の様子">
+    </div>
+  </div>
+
+  <div class="step-conn"><div class="conn-circle">▼</div></div>
+
+  <!-- STEP 2 トリミング -->
+  <div class="step-sec sec-r s2">
+    <div class="sec-body" data-n="02">
+      <div class="sec-tag">
+        <span class="sec-tag-bar">&nbsp;</span>
+        <span class="sec-tag-txt">STEP 02</span>
+      </div>
+      <h3 class="sec-title">トリミングも併せて予約されてるお客様へ</h3>
+<!--      <span class="sec-sub">開店〜開店30分前まで</span>-->
+      <p class="sec-txt">
+        カット内容等の確認をさせて頂きます。 ※トリミングとの併用で、美容料金が 基本料金より10％割引になります。
+      </p>
+    </div>
+    <div class="sec-photo">
+      <img src="https://uncept.co.jp/img/with_pethotel_07_01.jpg" alt="トリミング受付の様子">
+    </div>
+  </div>
+
+  <div class="step-conn"><div class="conn-circle">▼</div></div>
+
+  <!-- STEP 3 お預かり中 -->
+  <div class="step-sec sec-l s3">
+    <div class="sec-body" data-n="03">
+      <div class="sec-tag">
+        <span class="sec-tag-bar"></span>
+        <span class="sec-tag-txt">STEP 03</span>
+      </div>
+      <h3 class="sec-title">お預かり中</h3>
+<!--      <span class="sec-sub">安心・快適なお部屋でお留守番</span>-->
+      <p class="sec-txt">
+        1頭ずつ個別のケージでお預かりします。<br>
+        ・食事の食べ具合、排泄の有無など、様子を確認します。
+※体調、様子に変化があれば、電話にてご連絡させて頂きます。<br>
+        ・ホテル室は、冷暖房完備です。<br>
+        ・閉店後から翌朝まで、店内はスタッフ不在となります。</p>
+    </div>
+    <div class="sec-photo">
+      <img src="https://uncept.co.jp/img/with_pethotel_09_01.jpg" alt="お預かり中の様子">
+    </div>
+  </div>
+
+  <div class="step-conn"><div class="conn-circle">▼</div></div>
+
+  <!-- STEP 4 お散歩 / 室内サークル -->
+  <div class="step-dual">
+    <div class="dual-band">
+      <div>
+        <div class="dual-band-tag">STEP 04</div>
+        <div class="dual-band-title">お散歩 ／ 室内サークルにて運動</div>
+      </div>
+      <span class="dual-band-note">晴れの日・雨の日それぞれに対応</span>
+    </div>
+    <div class="dual-cols">
+      <!-- お散歩 -->
+      <div class="dual-col">
+        <div class="dual-photo">
+          <img src="https://uncept.co.jp/img/with_pethotel_04_01.jpg" alt="お散歩の様子">
+          <span class="weather-tag">☀ 晴れの日</span>
+        </div>
+        <div class="dual-body">
+          <h4 class="dual-title">
+            お散歩
+            <span class="badge badge-paid">有料</span>
+          </h4>
+          <p class="dual-sub">10〜15分 ／ ※1回毎につき有料</p>
+          <p class="dual-txt">
+            ※ご希望の方は、普段お使いのリード、首輪、ハーネスを必ず ご持参ください(ゆるみ、消耗、破損の確認を必ずお願いします) ※悪天候、犬の健康状態など、 ご希望に沿えない場合がございますのでご了承ください
+          </p>
+        </div>
+      </div>
+      <!-- 室内運動 -->
+      <div class="dual-col">
+        <div class="dual-photo">
+          <img src="https://uncept.co.jp/img/with_pethotel_03_01_4.jpg" alt="室内サークルの様子">
+          <span class="weather-tag" style="color:#3870a8;">☂ 雨の日</span>
+        </div>
+        <div class="dual-body" data-n="04">
+          <h4 class="dual-title dual-title--blue">
+            室内サークルにて運動
+            <span class="badge badge-free">無料</span>
+          </h4>
+          <p class="dual-sub">10〜15分 ／ 朝夕1日2回</p>
+          <p class="dual-txt">
+            ペットシーツにてトイレ出し致します。 <br>
+          ※猫の場合はケージ内にトイレをご用意し、1日ケージ内で 過ごす事となります。 </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-conn"><div class="conn-circle">▼</div></div>
+
+  <!-- STEP 5 ゴハン -->
+  <div class="step-sec sec-r s4">
+    <div class="sec-body" data-n="05">
+      <div class="sec-tag">
+        <span class="sec-tag-bar"></span>
+        <span class="sec-tag-txt">STEP 05</span>
+      </div>
+      <h3 class="sec-title">ゴハン</h3>
+<!--      <span class="sec-sub">運動の後はお待ちかねの夕食タイム</span>-->
+      <p class="sec-txt">
+        ※食事はお客様ご持参になります。1食分ずつ分けて 頂けるようお願いします。(緊張や不安などで食べない 場合もあるため、食べ慣れた物をお持ちください)<br>
+※お忘れの場合は、店内にてフードをご購入して頂きます。<br>
+※持込のフードが足りなくなった場合は、ご連絡した上で 店内からお選びします。お迎え時に合わせてご精算を お願い致します。 食器は、消毒を毎回致しておりますので、当店のステンレス製食器を使用させて頂きます。</p>
+    </div>
+    <div class="sec-photo">
+      <img src="https://uncept.co.jp/img/with_pethotel_05_01.jpg" alt="ゴハンの様子">
+    </div>
+  </div>
+
+  <div class="step-conn"><div class="conn-circle">▼</div></div>
+
+  <!-- STEP 6 お迎え -->
+  <div class="step-sec sec-l s7">
+    <div class="sec-body" data-n="06">
+      <div class="sec-tag">
+        <span class="sec-tag-bar"></span>
+        <span class="sec-tag-txt">STEP 06</span>
+      </div>
+      <h3 class="sec-title">お迎え</h3>
+<!--      <span class="sec-sub">お帰りは営業時間内であれば何時でもOK</span>-->
+      <p class="sec-txt">
+        ・レジにてお会計をお済ませください。 <br>
+      ・お預かり中の様子をお伝えします。 </p>
+    </div>
+    <div class="sec-photo">
+      <img src="https://uncept.co.jp/img/with_pethotel_08_01.jpg" alt="お迎えの様子">
+    </div>
+  </div>
+
+  <p class="day-foot">※ご利用状況によって内容が異なる場合があります。</p>
+
+</div><!-- /.hotel-day --><!-- #BeginLibraryItem "/Library/f-sns-link.lbi" --><div id="f-sns-link">
+	<div class="f-sns-wrap">
+				<div class="f-sns-row f-sns-row-insta">
+					<a href="https://www.instagram.com/with_honten/" target="_blank" class="f-sns"><img class="f-sns-icon-insta" src="https://pet-with.com/images/icn_insta_honten_qr.svg" alt="Instagram 本店"></a>
+					<a href="https://www.instagram.com/with_nonoichi/" target="_blank" class="f-sns"><img class="f-sns-icon-insta" src="https://pet-with.com/images/icn_insta_nonoichi_qr.svg" alt="Instagram 野々市店"></a>
+				</div>
+				<div class="f-sns-row f-sns-row-sub">
+					<a href="https://liff.line.me/1645278921-kWRPP32q?openerPlatform=native&openerKey=urlSchema%3Aexternal&accountId=189qukct" target="_blank" class="f-sns"><img src="../images/icn_line.svg" alt="LINE"></a>
+					<a href="https://www.facebook.com/%E3%83%9A%E3%83%83%E3%83%88%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97with-240945579426600/?ref=profile" target="_blank" class="f-sns"><img src="../images/icn_fb.svg" alt="facebook"></a>
+				</div>
+		</div>
+			</div><!-- #EndLibraryItem --></div>
+            </section>
+          </article>
+        </div>
+        <!-- / #main -->
+      </div>
+      <!-- /contents ==================================================================== -->
+      <!-- footer ==================================================================== --><!-- #BeginLibraryItem "/Library/fot.lbi" --><footer>
+	<div id="fTitle">
+		<div><a href="/"><img src="../common/images/logo.svg" alt="ペットショップwith(ウィズ)"></a></div>
+	</div>
+  <div id="fNav">
+    <ul>
+      <li>ペットを探す<br>
+		<a href="/?products_cat=dog">∟犬種別一覧</a><br>
+		<a href="/?products_cat=cat">∟猫種別一覧</a><br>
+		<a href="/?page_id=19396">∟店舗別一覧</a><br>
+	  <a href="/?page_id=19437">∟種類別一覧</a></li>
+        <a href="/?products_cat=with">∟withで産まれた子を探す</a></li>
+    </ul>
+    <ul>
+      <li>ペットサービス<br>
+<a href="hotel.html">∟ペットホテル</a><br>
+<a href="triming.html">∟トリミング</a><br>
+<a href="self.html">∟セルフ美容室</a><br>
+<a href="shitsuke.html">∟しつけ方教室</a><br>
+<a href="/?p=22396">∟犬のほいくえん</a><br>
+<a href="fee.html">∟トリミング料金表</a></li>
+	  </ul>
+	  <ul>
+      <li>ペットと楽しく暮らすために<br>
+<a href="../petlife/dog.html">∟犬と楽しく生活するために</a><br>
+<a href="../petlife/cat.html">∟猫と楽しく暮らすために</a></li>
+      <li><a href="/?cat=20">イベント一覧</a></li>
+      <li><a href="/?cat=39">お知らせ一覧</a></li>
+      <li><a href="/?post_type=post">ほっとひといきブログ一覧</a></li>
+    </ul>
+    <ul>
+      <li>サービス<br>
+<a href="/blog/?p=11427">∟withプレミアムパスポート</a><br>
+<a href="card.html">∟ポイントカードのご案内</a><br>
+<a href="/blog/?page_id=33">∟ちょーグルト</a><br>
+<a href="cake.html">∟ペットケーキ</a><br>
+<a href="/blog/?page_id=15222">∟セカンドパートナー（里親）</a></li>
+    </ul>
+    <ul>
+      <li>会社概要<br>
+<a href="../shop/index.html">∟会社案内</a><br>
+<a href="../shop/staff.html">∟スタッフ紹介</a><br>
+<a href="../shop/shoplist.html">∟ショップ一覧</a></li>
+		<li><a href="../privacy.html">プライバシーポリシー</a></li>
+		<li><a href="/?page_id=19411">お問い合わせ</a></li>
+    </ul>
+  </div>
+  <p class="f-search"><a href="/?post_type=products"><img src="../common/images/btn_search.png" alt="ペットを探す"></a></p>
+    <p class="pagetop"><a href="#page"><img src="../common/images/btn_pagetop.png" alt="ページのTOPへ"></a></p>
+  <div id="footerCopy">
+	  <div id="footerCopyWrap">
+    <p>Copyright © 2005-2021 Petshop with All rights reserved.</p>
+		  </div>
+  </div>
+  <!-- / #footer -->
+</footer><!-- #EndLibraryItem --><!-- /footer ==================================================================== -->
+    </div>
+    <!-- / #page -->
+  </body>
+</html>

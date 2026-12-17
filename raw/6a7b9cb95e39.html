@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ペットサロン ちょこら 犬のトリミング ペットホテル 美容室 出雲市 </title>
+  <meta name="description" content="出雲市白枝町のペットサロンちょこら。小型犬〜大型犬のトリミング、ペットホテル、一時預かり、子犬の仲介を行っております。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body id="top">
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <img src="title.gif" alt="ペットサロン ちょこら" class="header-logo">
+      <br>
+      <div class="top-info-banner">
+        <i class="fa-solid fa-square-parking"></i> 屋根付き駐車場あり！
+      </div>
+      
+      <!-- 定休日・電話番号 -->
+      <div class="header-address-tel">
+        <div class="addr-text">
+          <i class="fa-solid fa-calendar-xmark" style="color: var(--primary);"></i> 定休日：毎週水曜日
+        </div>
+        <a href="tel:07037797575" class="tel-link">
+          <i class="fa-solid fa-phone"></i> 070-3779-7575
+        </a>
+      </div>
+
+      <!-- インデックス（目次） -->
+      <nav class="header-index">
+        <ul class="index-list">
+          <li><a href="#mascot" class="index-link"><i class="fa-solid fa-dog"></i> 看板犬</a></li>
+          <li><a href="#guide" class="index-link"><i class="fa-solid fa-circle-info"></i> ご利用案内</a></li>
+          <li><a href="#price" class="index-link"><i class="fa-solid fa-scissors"></i> 料金表</a></li>
+          <li><a href="#hotel" class="index-link"><i class="fa-solid fa-hotel"></i> ホテル・一時預かり</a></li>
+          <li><a href="#access" class="index-link"><i class="fa-solid fa-location-dot"></i> アクセス</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Intro -->
+    <section class="hero-card">
+      <h2>PetSalon ちょこらへようこそ！</h2>
+      <p>
+        小型犬〜大型犬の<span class="highlight-badge">トリミング</span>・<span class="highlight-badge">ペットホテル</span>・<span class="highlight-badge">一時預かり</span>・<span class="highlight-badge">子犬の仲介</span>を行っております。<br>
+        ご相談などもお気軽にお問い合わせください♪
+      </p>
+    </section>
+
+    <!-- 看板犬紹介 -->
+    <section class="mascot-section" id="mascot">
+      <div class="mascot-title">
+        <i class="fa-solid fa-dog"></i>
+        <span>当サロンの看板犬をご紹介★</span>
+      </div>
+      <div class="mascot-grid">
+        <div class="mascot-card">
+          <div class="mascot-img-wrap">
+            <img src="choco.png" alt="看板犬 ちょこちゃん" onerror="this.onerror=null; this.src='https://via.placeholder.com/150/ffcad4/ffffff?text=Choco';">
+          </div>
+          <div class="mascot-name">ちょこちゃん</div>
+        </div>
+        <div class="mascot-card">
+          <div class="mascot-img-wrap">
+            <img src="lum.png" alt="看板犬 らむちゃん" onerror="this.onerror=null; this.src='https://via.placeholder.com/150/a5d8ff/ffffff?text=Lum';">
+          </div>
+          <div class="mascot-name">らむちゃん</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Cards Section (Image Modals) -->
+    <section class="info-cards-section" id="guide">
+      <div class="section-header">
+        <h2 class="section-title">ご利用案内 & LINE予約</h2>
+      </div>
+      <div class="cards-grid">
+        <!-- Card 1 -->
+        <div class="info-card" onclick="openModal('chocora03-2.jpg')">
+          <img src="chocora03-2.jpg" alt="LINE予約・お願い">
+          <div class="card-caption">
+            <i class="fa-solid fa-magnifying-glass-plus"></i> LINE予約 & ご案内
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="info-card" onclick="openModal('chocora01.JPG')">
+          <img src="chocora01.JPG" alt="教えてほしいこと">
+          <div class="card-caption">
+            <i class="fa-solid fa-magnifying-glass-plus"></i> ご予約時に教えてほしいこと
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="info-card" onclick="openModal('chocora02.JPG')">
+          <img src="chocora02.JPG" alt="ワクチンについて">
+          <div class="card-caption">
+            <i class="fa-solid fa-magnifying-glass-plus"></i> ワクチン証明書について
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trimming Price Section -->
+    <section class="price-section" id="price">
+      <div class="section-header">
+        <h2 class="section-title"><i class="fa-solid fa-scissors"></i> トリミング料金</h2>
+      </div>
+      
+      <div class="price-notice">※価格はすべて税込みです</div>
+      
+      <div class="paypay-tag">
+        <img src="paypay.png" alt="PayPay" onerror="this.style.display='none'">
+        <span>PayPayご利用いただけます</span>
+      </div>
+
+      <div class="table-container">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>犬種</th>
+              <th>シャンプー</th>
+              <th>シャンプーカット</th>
+              <th class="header-desc">コース内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="breed">チワワ</td>
+              <td class="price">2,800円〜</td>
+              <td class="price">3,300円〜</td>
+              <td class="desc" rowspan="11">
+                <strong>【シャンプーコース】</strong><br>
+                爪切り / 耳掃除 / 肛門腺しぼり / 足まわりカット<br><br>
+                <strong>【シャンプー＆カット】</strong><br>
+                上記4点 ＋ 全身カット
+              </td>
+            </tr>
+            <tr>
+              <td class="breed">M・ダックス</td>
+              <td class="price">3,300円〜</td>
+              <td class="price">3,800円〜</td>
+            </tr>
+            <tr>
+              <td class="breed">ポメラニアン / パピヨン<br>マルチーズ / シーズー<br>ヨークシャテリア</td>
+              <td class="price">3,500円〜</td>
+              <td class="price">4,300円〜</td>
+            </tr>
+            <tr>
+              <td class="breed">トイプードル / シュナウザー</td>
+              <td class="price">3,800円〜</td>
+              <td class="price">5,000円〜</td>
+            </tr>
+            <tr>
+              <td class="breed">コーギー</td>
+              <td class="price">4,500円〜</td>
+              <td class="price">-</td>
+            </tr>
+            <tr>
+              <td class="breed">柴犬</td>
+              <td class="price">5,000円〜</td>
+              <td class="price">-</td>
+            </tr>
+            <tr>
+              <td class="breed">シェルティ</td>
+              <td class="price">6,000円〜</td>
+              <td class="price">-</td>
+            </tr>
+            <tr>
+              <td class="breed">ラブラドール</td>
+              <td class="price">7,300円〜</td>
+              <td class="price">-</td>
+            </tr>
+            <tr>
+              <td class="breed">ゴールデン</td>
+              <td class="price">8,300円〜</td>
+              <td class="price">-</td>
+            </tr>
+            <tr>
+              <td class="breed">シェパード</td>
+              <td class="price">9,800円〜</td>
+              <td class="price">-</td>
+            </tr>
+            <tr>
+              <td class="breed">超大型犬<br><small>(ピレニーズ, デーン等)</small></td>
+              <td class="price" colspan="2">ご相談ください</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="price-notes">
+        ・爪切り・肛門腺絞り・足裏足回りカットなど単品（500円〜）もお受けいたします。<br>
+        ・毛玉やもつれ、カット内容によって価格が変動する場合がございます。
+      </div>
+    </section>
+
+    <!-- Hotel & Option Section -->
+    <section class="hotel-grid" id="hotel">
+      <div class="hotel-card">
+        <h3><i class="fa-solid fa-hotel"></i> ペットホテル</h3>
+        <p style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 8px;">（一泊分の料金）</p>
+        <ul class="hotel-price-list">
+          <li>小型犬：<span>2,500円</span></li>
+          <li>中型犬：<span>3,500円</span></li>
+          <li>大型犬：<span>応相談</span></li>
+        </ul>
+      </div>
+
+      <div class="hotel-card">
+        <h3><i class="fa-solid fa-clock"></i> 一時預かり</h3>
+        <p style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 8px;">（お出かけ時などに）</p>
+        <div style="font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-top: 10px;">
+          1時間 <span style="color: #e03131;">300円</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Access & Shop Info -->
+    <section class="access-section" id="access">
+      <div class="section-header">
+        <h2 class="section-title"><i class="fa-solid fa-location-dot"></i> 店舗情報・アクセス</h2>
+      </div>
+
+      <div class="shop-details">
+        <strong>Petsalon ちょこら</strong><br>
+        〒693-0006 島根県出雲市白枝町741-5<br>
+        <strong>TEL: 070-3779-7575</strong><br>
+        定休日：<strong>毎週水曜日</strong><br>
+        <small style="color: var(--text-sub);">（あすなろ第一保育園を南に約200m / 旧国道9号線白枝交差点から大社方面へ100m先）</small>
+      </div>
+
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3248.878772097262!2d132.7410041!3d35.3582869!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5fe344b11597066d%3A0xe9c1fce183e81166!2z44G644Gj44Gf44K144Ot44Oz44Gh44Gn44GT44KJ!5e0!3m2!1sja!2sjp!4v1710000000000!5m2!1sja!2sjp" 
+          width="100%" 
+          height="400" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <div class="license-info">
+        第一種動物取扱業の種別<br>
+        販売：第163101034号 / 保管：第163102034号<br>
+        有効期限：R4/03/10 〜 R9/03/09<br>
+        動物取扱責任者：竹内太亮
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; Petsalon ちょこら All Rights Reserved.</p>
+  </footer>
+
+  <!-- Topに戻るボタン -->
+  <a href="#top" class="back-to-top" id="backToTop">
+    <i class="fa-solid fa-paw"></i>
+    <span>TOP</span>
+  </a>
+
+  <!-- Floating Call to Action Bar -->
+  <div class="floating-cta">
+    <a href="https://line.me/ti/p/~cyokora7575" target="_blank" class="cta-btn btn-line">
+      <i class="fa-brands fa-line fa-lg"></i> LINE予約
+    </a>
+    <a href="tel:07037797575" class="cta-btn btn-tel">
+      <i class="fa-solid fa-phone"></i> お電話予約
+    </a>
+  </div>
+
+  <!-- Image Modal View -->
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img class="modal-content" id="modalImg">
+  </div>
+
+  
+</body>
+</html>

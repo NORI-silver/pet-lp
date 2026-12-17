@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="ja">
+	<head>
+		<!-- Google Tag Manager -->
+		
+		<!-- End Google Tag Manager -->
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+		<meta name="csrf-token" content="OxbokicSkAwa8WuQq5YNrJEz6ZTS6PDTBjpWcUim">
+		<title>WEB予約｜金沢市のペットホテル専門店｜SIMPLE×PURE(シンプルピュア)</title>
+		<meta name="description" content="WEBからのご予約フォーム
+">
+		<meta name="keywords" content="WEB予約,ペットホテル専門店,SIMPLE×PURE(シンプルピュア),金沢,石川
+">
+		<meta name="theme-color" content="#ffffff">
+		<meta name="theme-color" content="#ffffff">
+		<meta name="thumbnail" content="https://pre.simplexpure.com/images/common/thumbnail.jpg" />
+		<link rel="manifest" href="https://pre.simplexpure.com/manifest.json">
+		<link rel="shortcut icon" href="https://pre.simplexpure.com/images/icons/icon.png">
+		<link rel="apple-touch-icon" href="https://pre.simplexpure.com/images/icons/icon.png">
+		<!--  -->
+<style>
+	/* ローダー start */
+	#loader {
+		width: 100%;
+		height: 100%;
+		background: #000;
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 20000;
+		display: -webkit-flex;
+		display: -moz-flex;
+		display: -ms-flex;
+		display: -o-flex;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+	.orbit-spinner, .orbit-spinner * {
+		box-sizing: border-box;
+	}
+	.orbit-spinner {
+		height: 55px;
+		width: 55px;
+		border-radius: 50%;
+		perspective: 800px;
+	}
+	.orbit-spinner .orbit {
+		position: absolute;
+		box-sizing: border-box;
+		width: 100%;
+		height: 100%;
+		border-radius: 50%;
+	}
+	.orbit-spinner .orbit:nth-child(1) {
+		left: 0%;
+		top: 0%;
+		animation: orbit-spinner-orbit-one-animation 1200ms linear infinite;
+		border-bottom: 5px solid #fff;
+	}
+	.orbit-spinner .orbit:nth-child(2) {
+		right: 0%;
+		top: 0%;
+		animation: orbit-spinner-orbit-two-animation 1200ms linear infinite;
+		border-right: 5px solid #ddd;
+	}
+	.orbit-spinner .orbit:nth-child(3) {
+		right: 0%;
+		bottom: 0%;
+		animation: orbit-spinner-orbit-three-animation 1200ms linear infinite;
+		border-top: 5px solid #aaa;
+	}
+	@keyframes orbit-spinner-orbit-one-animation {
+		0% {
+			transform: rotateX(35deg) rotateY(-45deg) rotateZ(0deg);
+		}
+		100% {
+			transform: rotateX(35deg) rotateY(-45deg) rotateZ(360deg);
+		}
+	}
+	@keyframes orbit-spinner-orbit-two-animation {
+		0% {
+			transform: rotateX(50deg) rotateY(10deg) rotateZ(0deg);
+		}
+		100% {
+			transform: rotateX(50deg) rotateY(10deg) rotateZ(360deg);
+		}
+	}
+	@keyframes orbit-spinner-orbit-three-animation {
+		0% {
+			transform: rotateX(35deg) rotateY(55deg) rotateZ(0deg);
+		}
+		100% {
+			transform: rotateX(35deg) rotateY(55deg) rotateZ(360deg);
+		}
+	}
+	/* ローダー end */
+</style>
+
+<!-- 初期化CSS -->
+<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.0/normalize.min.css"> -->
+<!-- WEBアイコンCSS -->
+<!-- <link rel="preload" href="https://pre.simplexpure.com/css/fontawesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://pre.simplexpure.com/css/fontawesome.min.css"></noscript>
+<link rel="preload" href="https://pre.simplexpure.com/css/brands.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://pre.simplexpure.com/css/brands.min.css"></noscript>
+<link rel="preload" href="https://pre.simplexpure.com/css/solid.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://pre.simplexpure.com/css/solid.min.css"></noscript> -->
+<!-- メインCSS -->
+<!-- <link rel="preload" href="https://pre.simplexpure.com/css/app.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://pre.simplexpure.com/css/app.css"></noscript> -->
+<link rel="preload" href="https://pre.simplexpure.com/webfonts/Oranienbaum.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://pre.simplexpure.com/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://pre.simplexpure.com/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://pre.simplexpure.com/css/all.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://pre.simplexpure.com/css/all.css"></noscript>			</head>
+	<body>
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKRMFR5"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+		<!--[if lte IE 9]>
+		<![endif]-->
+		<noscript>
+			<p>JavaScriptがオンになっていないと利用できません。</p>
+		</noscript>
+		<!-- ローディング -->
+		<div id="loader">
+			<div class="orbit-spinner">
+				<div class="orbit"></div>
+				<div class="orbit"></div>
+				<div class="orbit"></div>
+			</div>
+		</div>
+		<div id="app">
+			<nav id="navbar" class="navbar has-text-weight-semibold">
+	<div class="container">
+		<div class="navbar-brand">
+			<a class="navbar-item" href="https://pre.simplexpure.com">
+				<img src="https://pre.simplexpure.com/images/common/logo.png" width="44" height="27.8667" alt="SIMPLE×PURE(シンプルピュア)ロゴ">
+			</a>
+			<div class="navbar-item is-hidden-desktop">
+				<a href="https://www.facebook.com/simplexpure/" title="Fackbook" target="_blank" rel="noopener" class="navbar-item"><span class="fab fa-facebook" aria-hidden="true"></span></a>
+				<a href="https://twitter.com/simple_x_pure" title="Twitter" target="_blank" rel="noopener" class="navbar-item"><span class="fab fa-twitter" aria-hidden="true"></span></a>
+				<a href="https://www.instagram.com/simplexpure2017/" title="Instagram" target="_blank" rel="noopener" class="navbar-item"><span class="fab fa-instagram" aria-hidden="true"></span></a>
+				<a disabled class="button is-small is-primary">予約する</a>
+			</div>
+			<div class="navbar-burger burger" data-target="navMenuExample">
+				<span></span>
+				<span></span>
+				<span></span>
+			</div>
+		</div>
+		<div class="navbar-menu">
+			<div class="navbar-start">
+				<a class="navbar-item" href="https://pre.simplexpure.com/concept/">
+					コンセプト
+				</a>
+				<div class="navbar-item has-dropdown is-hoverable">
+					<a class="navbar-link is-active" href="https://pre.simplexpure.com/hotel">
+						ペットホテル
+					</a>
+					<div class="navbar-dropdown">
+						<a class="navbar-item" href="https://pre.simplexpure.com/hotel">
+							ペットホテルについて
+						</a>
+						<a class="navbar-item" href="https://pre.simplexpure.com/hotel/#price">
+							料金表
+						</a>
+						<a class="navbar-item" href="https://pre.simplexpure.com/hotel/price-simulate/">
+							料金シミュレーション
+						</a>
+					</div>
+				</div>
+				<div class="navbar-item has-dropdown is-hoverable">
+					<a class="navbar-link is-active" href="https://pre.simplexpure.com/seminer/">
+						セミナー
+					</a>
+					<div class="navbar-dropdown">
+						<a class="navbar-item" href="https://pre.simplexpure.com/seminer/apna/">
+							ペット食育入門講座
+						</a>
+						<a class="navbar-item" href="https://pre.simplexpure.com/seminer/apna/#2kyu">
+							ペット食育士®2級認定講座
+						</a>
+						<a class="navbar-item" href="https://pre.simplexpure.com/seminer/apna/#1kyu">
+							ペット食育士®1級認定講座
+						</a>
+						<a class="navbar-item" href="https://pre.simplexpure.com/seminer/apna/#ng">
+							NG食材セミナー
+						</a>
+						<a class="navbar-item" href="https://pre.simplexpure.com/seminer/oral-care/">
+							お口元気UPセミナー
+						</a>
+						<a class="navbar-item" href="https://pre.simplexpure.com/seminer/grooming/">
+							グルーミングセミナー
+						</a>
+						<a class="navbar-item" href="https://pre.simplexpure.com/seminer/vaccine/">
+							ワクチン・フィラリアセミナー
+						</a>
+					</div>
+				</div>
+				<a class="navbar-item" href="https://pre.simplexpure.com/page/bio/">
+					バイオレゾナンス
+				</a>
+				<a class="navbar-item" href="https://pre.simplexpure.com/access/">
+					アクセス
+				</a>
+				<a class="navbar-item" href="https://shop.simplexpure.com/" target="_blank" rel="noopener">
+					通販
+				</a>
+				<a class="navbar-item" href="https://pre.simplexpure.com/blog/" target="_blank">
+					ブログ
+				</a>
+			</div>
+			<div class="navbar-end has-text-weight-normal is-hidden-touch">
+				<a href="https://www.facebook.com/simplexpure/" title="Fackbook" target="_blank" rel="noopener" class="navbar-item"><span class="fab fa-facebook" aria-hidden="true"></span></a>
+				<a href="https://twitter.com/simple_x_pure" title="Twitter" target="_blank" rel="noopener" class="navbar-item"><span class="fab fa-twitter" aria-hidden="true"></span></a>
+				<a href="https://www.instagram.com/simplexpure2017/" title="Instagram" target="_blank" rel="noopener" class="navbar-item"><span class="fab fa-instagram" aria-hidden="true"></span></a>
+				<div class="navbar-item">
+					<a disabled class="button is-primary box-shadow is-radiusless">予約する</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>			<main class="main-contents">
+				
+<link rel="preload" href="https://pre.simplexpure.com/css/price-simulate/jquery.datetimepicker.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://pre.simplexpure.com/css/price-simulate/jquery.datetimepicker.css"></noscript>
+
+<section id="header-hero" class="hero is-light has-text-centered border-top" style="background: url('https://pre.simplexpure.com/images/common/headbackground_mr.png');">
+	<div class="hero-body">
+		<div class="container">
+			<a href="https://pre.simplexpure.com">
+				<img src="https://pre.simplexpure.com/images/common/logo.png" width="80" alt="SIMPLE×PURE(シンプルピュア)ロゴ" />
+			</a>
+			<p class="alpha-num is-size-3">SIMPLE × PURE</p>
+			<h1 class="subtitle is-size-7 has-text-weight-semibold">
+				金沢市のペットホテル専門店
+			</h1>
+		</div>
+	</div>
+</section>
+<div class="has-background-light border-top">
+	<div class="container">
+		<nav class="breadcrumb has-succeeds-separator is-small padding-10" aria-label="breadcrumbs">
+			<ul>
+				<li><span class="fa fa-home" aria-hidden="true"></span> <a href="https://pre.simplexpure.com">HOME</a></li>
+				<li><a href="https://pre.simplexpure.com/reserve/" aria-current="page">WEB予約一覧</a></li>
+<li class="is-active"><a href="#" aria-current="page">WEB予約</a></li>
+			</ul>
+		</nav>
+	</div>
+</div>
+<section class="section border-top">
+	<div class="container">
+		<h2 class="title is-size-4 mincho has-text-centered f-ls-5">ペットホテル予約</h2>
+		<p class="subtitle is-size-6 has-text-centered alpha-num has-text-weight-semibold f-ls-5 has-text-danger">- HOTEL RESERVE -</p>
+		<form method="POST" action="https://pre.simplexpure.com/reserve/conf" accept-charset="UTF-8" autocomplete="off"><input name="_token" type="hidden" value="OxbokicSkAwa8WuQq5YNrJEz6ZTS6PDTBjpWcUim">
+		<input name="component" type="hidden" value="hotel">
+		<div class="column is-8 is-offset-2 m-t-40">
+			<div class="border-w-1 border-s-dashed border-c-sub has-background-white padding-10 p-l-20 p-r-20 f-s-9">
+				<ul class="lists">
+					<li class="circle-n">ご予約前に必ず「<a href="https://pre.simplexpure.com/hotel" target="_blank" class="f-w-700" style="text-decoration:underline">SIMPLE×PUREというペットホテル</a>」をご熟読下さい。</li>
+					<li class="circle-n f-w-700">当店では、初めて利用されるお子様に『 2時間のお試し預かり（有料） 』を全てのお子様にご利用いただいております。</li>
+					<li class="circle-n f-w-700">当店はサービスの特性上、他ペットホテルに比べお預かり料金が高額になっているため、「 <a href="https://pre.simplexpure.com/hotel/price-simulate" target="_blank" class="f-w-700" style="text-decoration:underline">料金シミュレーション</a> 」より料金の目安を確認した上でご予約をお願い致します。</li>
+					<li class="circle-n">営業時間外のお預け、お迎えは時間外料金を別途頂戴いたします。</li>
+					<li class="circle-n">お預かり予定の時間に遅れた場合でも、お預かり予定時間からのお預かり料金を頂戴いたします。</li>
+					<li class="circle-n">当店はワンちゃんのみ、お預かりを承っております。ネコちゃんはお預かり出来かねます。ご了承下さい。</li>
+					<li class="circle-n">契約書等のご説明をさせて頂くので、お預け時間の<span class="f-w-700 marker-red-thick"> 30 分前 </span>のご来店をお願い致します。</li>
+				</ul>
+			</div>
+
+			
+			
+			<h3 class="title is-size-6 border-w-5 border-s-solid border-c-sub border-d-top border-d-bottom border-d-right padding-10 m-t-40">ご予約情報</h3>
+
+			<!-- お預け種別 -->
+			<div class="field is-horizontal">
+				<div class="field-label">
+					<label class="label">お試し預かり</label>
+				</div>
+				<div class="field-body">
+					<div class="field">
+						<div class="control">
+												<input id="Trial" name="trial" type="checkbox" value="1"> <label for="Trial">お試し預かりを希望する</label>
+						</div>
+						<p class="help f-c-sub">※ 初回、もしくは１年以上当店をご利用されていない場合はこちらに<strong class="f-w-700 marker-green-thick">必ずチェック</strong>をお願い致します。</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- お試し第１希望日 -->
+			<div class="field is-horizontal trial-show">
+				<div class="field-label">
+					<label class="label">お試し希望 <span class="b-c-sub f-c-white required">必須</span></label>
+				</div>
+				<div class="field-body">
+					<div class="field has-addons">
+						<p class="control">
+							<a class="button is-static">
+							第１希望
+							</a>
+						</p>
+						<p class="control has-icons-left is-expanded">
+														<input id="HopeReserveStartDate1" class="input datetimepicker-trial"  placeholder="【必須】お試し希望日時" name="hope_reserve_start_date_1" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-calendar-alt"></i>
+							</span>
+						</p>
+						<p class="control">
+							<a class="button is-static">
+							～
+							</a>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- お試し第２希望日 -->
+			<div class="field is-horizontal trial-show">
+				<div class="field-label"></div>
+				<div class="field-body">
+					<div class="field has-addons">
+						<p class="control">
+							<a class="button is-static">
+							第２希望
+							</a>
+						</p>
+						<p class="control has-icons-left is-expanded">
+														<input id="HopeReserveStartDate2" class="input datetimepicker-trial"  placeholder="お試し希望日時" name="hope_reserve_start_date_2" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-calendar-alt"></i>
+							</span>
+						</p>
+						<p class="control">
+							<a class="button is-static">
+							～
+							</a>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- お試し第３希望日 -->
+			<div class="field is-horizontal trial-show">
+				<div class="field-label"></div>
+				<div class="field-body">
+					<div class="field has-addons">
+						<p class="control">
+							<a class="button is-static">
+							第３希望
+							</a>
+						</p>
+						<p class="control has-icons-left is-expanded">
+														<input id="HopeReserveStartDate3" class="input datetimepicker-trial"  placeholder="お試し希望日時" name="hope_reserve_start_date_3" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-calendar-alt"></i>
+							</span>
+						</p>
+						<p class="control">
+							<a class="button is-static">
+							～
+							</a>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- お試し預かりの注意点 -->
+			<div class="trial-show padding-25 border-w-1 border-s-dashed border-c-sub has-background-white f-w-600 f-s-9 m-t-30 m-b-30">
+				<h4 class="f-w-700 f-s-11">◆ お試し預かりの注意点</h4>
+				<ol class="lists">
+					<li class="circle-n">実際のお預け前にお試し預かりを希望される場合、上記フォームにお試し希望日時を入力して下さい。</li>
+					<li class="circle-n">お預け当日にお試し預かりを実施することは可能ですが、お預け当日にお断りさせて頂く場合がありますので、ご了承下さい。（ 可能でしたら事前のお試し預かりがおススメです ）</li>
+					<li class="circle-n">お預け当日にお試し預かりを希望される場合は、お預け日時にお試し希望日時と同じ日時を入力して下さい。</li>
+				</ul>
+			</div>
+
+			<!-- 第１お預け希望日 -->
+			<div class="field is-horizontal trial-hide">
+				<div class="field-label">
+					<label class="label">お預け日時 <span class="b-c-sub f-c-white required">必須</span></label>
+				</div>
+				<div class="field-body">
+					<div class="field has-addons">
+						<p class="control">
+							<a class="button is-static">
+							第１希望（預）
+							</a>
+						</p>
+						<p class="control has-icons-left is-expanded">
+														<input id="ReserveStartDate1" class="input datetimepicker"  placeholder="【必須】お預け日時" name="reserve_start_date_1" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-calendar-alt"></i>
+							</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 第１お迎え希望日 -->
+			<div class="field is-horizontal trial-hide">
+				<div class="field-label">
+				</div>
+				<div class="field-body">
+					<div class="field has-addons">
+						<p class="control">
+							<a class="button is-static">
+							第１希望（迎）
+							</a>
+						</p>
+						<p class="control has-icons-left is-expanded">
+														<input id="ReserveEndDate1" class="input datetimepicker"  placeholder="【必須】お迎え日時" name="reserve_end_date_1" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-calendar-alt"></i>
+							</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 第１お預け希望日 -->
+			<div class="field is-horizontal trial-show">
+				<div class="field-label">
+					<label class="label">お預け日時</label>
+				</div>
+				<div class="field-body">
+					<div class="field has-addons">
+						<p class="control">
+							<a class="button is-static">
+							第１希望（預）
+							</a>
+						</p>
+						<p class="control has-icons-left is-expanded">
+														<input id="TrialReserveStartDate1" class="input datetimepicker"  placeholder="お預け日時" name="trial_reserve_start_date_1" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-calendar-alt"></i>
+							</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 第１お迎え希望日 -->
+			<div class="field is-horizontal trial-show">
+				<div class="field-label"></div>
+				<div class="field-body">
+					<div class="field has-addons">
+						<p class="control">
+							<a class="button is-static">
+							第１希望（迎）
+							</a>
+						</p>
+						<p class="control has-icons-left is-expanded">
+														<input id="TrialReserveEndDate1" class="input datetimepicker"  placeholder="お迎え日時" name="trial_reserve_end_date_1" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-calendar-alt"></i>
+							</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 第２お預け希望日 -->
+			<div class="field is-horizontal">
+				<div class="field-label"></div>
+				<div class="field-body">
+					<div class="field has-addons">
+						<p class="control">
+							<a class="button is-static">
+							第２希望（預）
+							</a>
+						</p>
+						<p class="control has-icons-left is-expanded">
+														<input id="ReserveStartDate2" class="input datetimepicker"  placeholder="お預け日時" name="reserve_start_date_2" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-calendar-alt"></i>
+							</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 第２お迎え希望日 -->
+			<div class="field is-horizontal">
+				<div class="field-label"></div>
+				<div class="field-body">
+					<div class="field has-addons">
+						<p class="control">
+							<a class="button is-static">
+							第２希望（迎）
+							</a>
+						</p>
+						<p class="control has-icons-left is-expanded">
+														<input id="ReserveEndDate2" class="input datetimepicker"  placeholder="お迎え日時" name="reserve_end_date_2" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-calendar-alt"></i>
+							</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 第３お預け希望日 -->
+			<div class="field is-horizontal">
+				<div class="field-label"></div>
+				<div class="field-body">
+					<div class="field has-addons">
+						<p class="control">
+							<a class="button is-static">
+							第３希望（預）
+							</a>
+						</p>
+						<p class="control has-icons-left is-expanded">
+														<input id="ReserveStartDate3" class="input datetimepicker"  placeholder="お預け日時" name="reserve_start_date_3" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-calendar-alt"></i>
+							</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 第３お迎え希望日 -->
+			<div class="field is-horizontal">
+				<div class="field-label"></div>
+				<div class="field-body">
+					<div class="field has-addons">
+						<p class="control">
+							<a class="button is-static">
+							第３希望（迎）
+							</a>
+						</p>
+						<p class="control has-icons-left is-expanded">
+														<input id="ReserveEndDate3" class="input datetimepicker"  placeholder="お迎え日時" name="reserve_end_date_3" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-calendar-alt"></i>
+							</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 頭数 -->
+			<div class="field is-horizontal">
+				<div class="field-label">
+					<label class="label">頭数 <span class="b-c-sub f-c-white required">必須</span></label>
+				</div>
+				<div class="field-body">
+					<div class="field">
+						<div class="field has-addons">
+							<p class="control is-expanded">
+																<input required id="HeadCount" class="input" placeholder="" name="head_count" type="text">
+							</p>
+						</div>
+						<p class="help f-c-sub">例）○ 頭 ( 内パピー ○ 頭 )</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 犬種 -->
+			<div class="field is-horizontal">
+				<div class="field-label">
+					<label class="label">犬種 <span class="b-c-sub f-c-white required">必須</span></label>
+				</div>
+				<div class="field-body">
+					<div class="field">
+						<div class="field has-addons">
+							<p class="control is-expanded">
+																<input required id="DogBreed" class="input" placeholder="" name="dog_breed" type="text">
+							</p>
+						</div>
+						<p class="help f-c-sub">例）ヨークシャーテリア、マルチーズ × プードル など</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 名前 -->
+			<div class="field is-horizontal">
+				<div class="field-label">
+					<label class="label">名前 <span class="b-c-sub f-c-white required">必須</span></label>
+				</div>
+				<div class="field-body">
+					<div class="field">
+						<div class="field has-addons">
+							<p class="control is-expanded">
+																<input required id="DogName" class="input" placeholder="お子様の名前を入力" name="dog_name" type="text">
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- 年齢 -->
+			<div class="field is-horizontal">
+				<div class="field-label">
+					<label class="label">年齢 <span class="b-c-sub f-c-white required">必須</span></label>
+				</div>
+				<div class="field-body">
+					<div class="field">
+						<div class="field has-addons">
+							<p class="control">
+																<input required id="DogAge" class="input" maxlength="3" placeholder="お子様の年齢を入力" name="dog_age" type="text">
+							</p>
+							<p class="control">
+								<a class="button is-static">
+									歳
+								</a>
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- 体重 -->
+			<div class="field is-horizontal">
+				<div class="field-label">
+					<label class="label">体重 <span class="b-c-sub f-c-white required">必須</span></label>
+				</div>
+				<div class="field-body">
+					<div class="field">
+						<div class="field has-addons">
+							<p class="control">
+																<input required id="DogWeight" class="input" maxlength="3" placeholder="お子様の体重を入力" name="dog_weight" type="text">
+							</p>
+							<p class="control">
+								<a class="button is-static">
+									kg
+								</a>
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<h3 class="title is-size-6 border-w-5 border-s-solid border-c-sub border-d-top border-d-bottom border-d-right padding-10 m-t-40">お客様情報</h3>
+			<!-- 氏名 -->
+			<div class="field is-horizontal">
+				<div class="field-label">
+					<label class="label">氏名 <span class="b-c-sub f-c-white required">必須</span></label>
+				</div>
+				<div class="field-body">
+					<div class="field">
+						<p class="control has-icons-left">
+														<input required id="Name" class="input" placeholder="保護者様氏名" name="name" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-user"></i>
+							</span>
+						</p>
+						<p class="control has-icons-left m-t-10">
+														<input required id="NameKana" class="input" placeholder="ふりがな" name="name_kana" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-user"></i>
+							</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- メール -->
+			<div class="field is-horizontal">
+				<div class="field-label">
+					<label class="label">メール <span class="b-c-sub f-c-white required">必須</span></label>
+				</div>
+				<div class="field-body">
+					<div class="field">
+						<p class="control is-expanded has-icons-left has-icons-right">
+														<input required id="Email" class="input" placeholder="メールアドレス" name="email" type="text">
+							<span class="icon is-small is-left">
+								<i class="fas fa-envelope"></i>
+							</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 電話番号 -->
+			<div class="field is-horizontal">
+				<div class="field-label">
+					<label class="label">電話番号 <span class="b-c-sub f-c-white required">必須</span></label>
+				</div>
+				<div class="field-body">
+					<div class="field">
+						<div class="field has-addons">
+							<p class="control has-icons-left">
+																<input required id="Tel" class="input" placeholder="電話番号" name="tel" type="text">
+								<span class="icon is-small is-left">
+									<i class="fas fa-phone"></i>
+								</span>
+							</p>
+						</div>
+						<p class="help f-c-sub">※「 - 」なしで入力</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 郵便番号 -->
+			<div class="field is-horizontal">
+				<div class="field-label">
+					<label class="label">郵便番号 <span class="b-c-sub f-c-white required">必須</span></label>
+				</div>
+				<div class="field-body">
+					<div class="field">
+						<div class="field has-addons">
+							<p class="control">
+								<a class="button is-static">
+									〒
+								</a>
+							</p>
+							<p class="control">
+																<input required id="Zipcode" class="input" maxlength="7" placeholder="郵便番号" name="zipcode" type="text">
+							</p>
+						</div>
+						<p class="help f-c-sub">※「 - 」なしで入力</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 住所 -->
+			<div class="field is-horizontal">
+				<div class="field-label">
+					<label class="label">住所 <span class="b-c-sub f-c-white required">必須</span></label>
+				</div>
+				<div class="field-body">
+					<div class="field">
+						<div class="control">
+							<div class="select is-fullwidth">
+																<select name="address1"><option value="" selected="selected">都道府県を選択してください</option><option value="北海道">北海道</option><option value="青森県">青森県</option><option value="岩手県">岩手県</option><option value="宮城県">宮城県</option><option value="秋田県">秋田県</option><option value="山形県">山形県</option><option value="福島県">福島県</option><option value="茨城県">茨城県</option><option value="栃木県">栃木県</option><option value="群馬県">群馬県</option><option value="埼玉県">埼玉県</option><option value="千葉県">千葉県</option><option value="東京都">東京都</option><option value="神奈川県">神奈川県</option><option value="新潟県">新潟県</option><option value="富山県">富山県</option><option value="石川県">石川県</option><option value="福井県">福井県</option><option value="山梨県">山梨県</option><option value="長野県">長野県</option><option value="岐阜県">岐阜県</option><option value="静岡県">静岡県</option><option value="愛知県">愛知県</option><option value="三重県">三重県</option><option value="滋賀県">滋賀県</option><option value="京都府">京都府</option><option value="大阪府">大阪府</option><option value="兵庫県">兵庫県</option><option value="奈良県">奈良県</option><option value="和歌山県">和歌山県</option><option value="鳥取県">鳥取県</option><option value="島根県">島根県</option><option value="岡山県">岡山県</option><option value="広島県">広島県</option><option value="山口県">山口県</option><option value="徳島県">徳島県</option><option value="香川県">香川県</option><option value="愛媛県">愛媛県</option><option value="高知県">高知県</option><option value="福岡県">福岡県</option><option value="佐賀県">佐賀県</option><option value="長崎県">長崎県</option><option value="熊本県">熊本県</option><option value="大分県">大分県</option><option value="宮崎県">宮崎県</option><option value="鹿児島県">鹿児島県</option><option value="沖縄県">沖縄県</option></select>
+							</div>
+						</div>
+						<div class="control m-t-10">
+														<input required id="Address2" class="input" placeholder="市区町村番地" name="address2" type="text">
+						</div>
+						<p class="help f-c-sub">例）金沢市米泉町7丁目73-9</p>
+						<div class="control m-t-5">
+														<input id="Address3" class="input" placeholder="マンション／ビル名　部屋番号" name="address3" type="text">
+						</div>
+						<p class="help f-c-sub">例）金澤マンション　204号室</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 備考・その他 -->
+			<div class="field is-horizontal">
+				<div class="field-label">
+					<label class="label">備考</label>
+				</div>
+				<div class="field-body">
+					<div class="field">
+						<div class="control">
+														<textarea id="Sup" class="textarea" maxlength="1000" placeholder="お気軽にどうぞ" name="sup" cols="50" rows="10"></textarea>
+						</div>
+						<p class="help f-c-sub">※ 1000文字以内で入力して下さい。</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- キャンセルポリシー -->
+			<div class="padding-20 p-t-15 p-b-10 border-w-2 border-s-dashed border-c-sub has-background-white m-t-30 f-w-600 f-s-9">
+				<h4 class="f-w-700 f-s-11">◆ キャンセルポリシー</h4>
+				<ol class="lists">
+					<li>キャンセル料については、当店の損失として、食事の用意、事前準備、準備に要した人件費、ご予約キャンセルにより得られなかった利益相当額等を以下の通り頂戴致します。当店が既に料金を頂いている場合は、下記キャンセル料を差し引いた金額をお返し致します。<br>
+					以下のキャンセル料金にオプション料金も含まれます。<br>
+					前日までのキャンセル：お預り料金の<span class="marker-red-thick"> 50% </span><br>
+					当日のキャンセル：お預り料金の<span class="marker-red-thick"> 100% </span><br>
+					</li>
+					<li>お預り日より<span class="marker-red-thick"> 10日前までのキャンセル </span>については、キャンセル料は発生致しません。</li>
+					<li>お預り後に宿泊日数短縮による返金は致しかねます。</li>
+				</ol>
+			</div>
+
+			<!-- 注意文 -->
+			<p class="m-t-20">スパム対策も兼ねまして、お手数ですが以下を全てお読み頂き、ご理解、ご納得いただけた方は、お読みになった文章の頭にチェックを入れて送信ボタンを押して下さい。</p>
+			<p class="f-c-sub">※ 以降のご利用時も以下の内容に了承したと見なします。</p>
+
+			<div class="m-t-20">
+				<p><input required id="check1" name="check1" type="checkbox" value="1"> <label for='check1'>私はSIMPLE×PUREのサービス内容や方針を納得した上でペットを預けます。</label></p><p><input required id="check2" name="check2" type="checkbox" value="1"> <label for='check2'>キャンセルはキャンセルポリシーに従い履行します。</label></p><p><input required id="check3" name="check3" type="checkbox" value="1"> <label for='check3'>この予約申込フォームは「予約意思表明」であることを理解しています。</label></p><p><input required id="check4" name="check4" type="checkbox" value="1"> <label for='check4'>ホームページの内容を理解し、了承します。</label></p>			</div>
+
+		</div>
+		<div class="buttons is-centered m-t-40 fadein bin">
+			<button disabled type="submit" class="button is-warning box-shadow padding-20 p-l-30 p-r-30 is-radiusless">予約休止中</button>
+		</div>
+		<form method="POST" action="https://pre.simplexpure.com/reserve/hotel" accept-charset="UTF-8"><input name="_token" type="hidden" value="OxbokicSkAwa8WuQq5YNrJEz6ZTS6PDTBjpWcUim">
+
+	</div>
+
+</section>
+
+			</main>
+			<p id="page-top" class="has-text-centered">
+				<a href="#app">
+					<img src="https://pre.simplexpure.com/images/common/logo_black_no_text.png" alt="ページトップへ" /><br>
+					<span class="is-size-7">PAGE TOP</span>
+				</a>
+			</p>
+			<div id="link-banner" class="has-background-white has-text-centered padding-20 border-top">
+	<a href="http://www.apna.jp/" target="_blank" rel="noopener" title="ペット食育協会 APNA（エイプナ）">
+		<picture>
+			<img src="https://pre.simplexpure.com/images/link_banner/apna_rogo00-min.jpg" alt="ペット食育協会 APNA（エイプナ）" />
+		</picture>
+	</a>
+</div>
+<section class="section has-background-white-ter border-top">
+	<div class="container">
+		<div class="columns">
+			<div class="column is-4">
+				<div class="card has-background-white-ter is-shadowless has-text-centered">
+					<picture>
+						<img src="https://pre.simplexpure.com/images/common/logo.png" width="120" alt="金沢市のペットホテル専門店 SIMPLE×PURE(シンプルピュア) ロゴ">
+					</picture>
+					<p class="is-size-3 alpha-num">SIMPLE × PURE</p>
+					<p class="subtitle is-size-7 has-text-weight-semibold">金沢市のペットホテル専門店</p>
+					<div class="box is-radiusless">
+						<!-- <p>お気軽にお問合せください</p>
+						<p class="is-size-3 has-text-danger"><span class="fas fa-phone-square"></span> <a href="tel:050-6862-0513">050-6862-0513</a></p>
+						<small class="is-size-7 has-text-danger">お散歩やお客様応対時は<br>留守録に用件をお話し下さい。</small>
+						<table class="table is-fullwidth m-t-20"> -->
+						<table class="table is-fullwidth">
+							<tr>
+								<th>営業時間</th>
+								<td>10:00～18:00</td>
+							</tr>
+							<tr>
+								<th>定休日</th>
+								<td>火曜日<br>当店規定休日</td>
+							</tr>
+						</table>
+						<a disabled class="button is-medium is-fullwidth is-warning is-radiusless">
+							<span class="fa far fa-envelope has-text-weight-normal"></span><small>お問合せ</small>
+						</a>
+						<!-- <a disabled class="button is-medium is-fullwidth is-warning is-radiusless" href="https://pre.simplexpure.com/contact/">
+							<span class="fa far fa-envelope has-text-weight-normal"></span><small>お問合せ</small>
+						</a> -->
+					</div>
+				</div>
+			</div>
+			<div class="column is-8">
+				<div class="columns">
+					<div class="column is-4">
+						<ul class="lists">
+							<li class="r-arrow"><a href="https://pre.simplexpure.com/concept/">コンセプト</a></li>
+							<li class="circle-n">
+								<a href="https://pre.simplexpure.com/hotel">ペットホテル</a>
+								<ul class="lists">
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/hotel">ペットホテルについて</a></li>
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/hotel/#price">料金表</a></li>
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/hotel/price-simulate/">料金シミュレーション</a></li>
+								</ul>
+							</li>
+							<li class="circle-n">
+								<a href="https://pre.simplexpure.com/reserve/">WEB予約</a>
+								<ul class="lists">
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/reserve/hotel/">ペットホテル予約</a></li>
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/reserve/">セミナー予約</a></li>
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/reserve/counseling/">ペットのお悩み相談予約</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+					<div class="column is-4">
+						<ul class="lists">
+							<li class="circle-n">
+								<a href="https://pre.simplexpure.com/seminer/">セミナー</a>
+								<ul class="lists">
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/seminer/apna/">ペット食育入門講座</a></li>
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/seminer/apna/#2kyu">ペット食育士®2級認定講座</a></li>
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/seminer/apna/#1kyu">ペット食育士®1級認定講座</a></li>
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/seminer/apna/#ng">NG食材セミナー</a></li>
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/seminer/apna/">ペット食育講座</a></li>
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/seminer/oral-care/">お口元気UPセミナー</a></li>
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/seminer/grooming/">グルーミングセミナー</a></li>
+									<li class="r-arrow"><a href="https://pre.simplexpure.com/seminer/vaccine/">ワクチン・フィラリアセミナー</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+					<div class="column is-4">
+						<ul class="lists">
+							<li class="r-arrow"><a href="https://pre.simplexpure.com/page/bio/" class="r-arrow">バイオレゾナンス</a></li>
+							<li class="r-arrow"><a href="https://pre.simplexpure.com/access/" class="r-arrow">アクセス</a></li>
+							<li class="r-arrow"><a href="https://shop.simplexpure.com/" target="_blank" rel="noopener">通販</a></li>
+							<li class="r-arrow"><a href="https://pre.simplexpure.com/blog/">ブログ</a></li>
+							<li class="r-arrow"><a href="https://pre.simplexpure.com/contact/">お問合せ</a></li>
+							<li class="r-arrow"><a href="https://pre.simplexpure.com/page/privacy-policy/">プライバシーポリシー</a></li>
+							<li class="r-arrow"><a href="https://pre.simplexpure.com/page/site-map/">サイトマップ</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+			<footer class="has-background-black border-top padding-20">
+	<p class="alpha-num has-text-centered has-text-white">© 2017-2022 SIMPLE × PURE</p>
+</footer>		</div>
+		
+		
+
+
+
+	</body>
+</html>
