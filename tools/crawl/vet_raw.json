@@ -1,78 +1,59 @@
 {
- "_note": "w-hospital batch116 香川・山形の一覧・秋田・佐世保",
+ "_note": "w-hospital batch117 高松・佐世保・久留米",
  "search": [
   {
-   "pref": "秋田県",
-   "q": "秋田市 動物病院 秋田県獣医師会 hospital",
+   "pref": "香川県",
+   "q": "高松市 動物病院 診療時間 休診日",
+   "id": "assoc"
+  },
+  {
+   "pref": "長崎県",
+   "q": "佐世保市 動物病院 診療時間 対象動物",
    "id": "assoc"
   }
  ],
  "fetch": [
   {
    "pref": "香川県",
-   "url": "https://www.kagawaken-vet.jp/hospital/member/",
-   "id": "assoc",
-   "noscript": true,
-   "follow": "kagawaken-vet\\.jp/hospital/",
-   "max": 25
-  },
-  {
-   "pref": "山形県",
-   "url": "https://www.yamagata-vet.or.jp/?page_id=54",
-   "id": "assoc",
-   "noscript": true,
-   "follow": "yamagata-vet\\.or\\.jp/\\?page_id=\\d+$",
-   "max": 30
-  },
-  {
-   "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/hospital/%E6%89%8B%E5%BD%A2%E5%B1%B1%E3%81%99%E3%81%9A%E3%81%8D%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2",
+   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E9%A6%99%E5%B7%9D%E7%9C%8C&address=%E9%AB%98%E6%9D%BE%E5%B8%82&page=1",
    "id": "assoc",
    "max": 0
   },
   {
-   "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/hospital/%E7%A7%8B%E7%94%B0%E4%BA%88%E9%98%B2%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2",
+   "pref": "香川県",
+   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E9%A6%99%E5%B7%9D%E7%9C%8C&address=%E9%AB%98%E6%9D%BE%E5%B8%82&page=2",
    "id": "assoc",
    "max": 0
   },
   {
-   "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/hospital/%E3%81%8A%E3%81%8E%E3%82%8F%E3%82%89%E3%83%9A%E3%83%83%E3%83%88%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF",
+   "pref": "長崎県",
+   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E9%95%B7%E5%B4%8E%E7%9C%8C&address=%E4%BD%90%E4%B8%96%E4%BF%9D%E5%B8%82&page=1",
    "id": "assoc",
    "max": 0
   },
   {
-   "pref": "",
-   "url": "https://tegatayama-suzuki.com/",
-   "id": "akita1",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "pref": "長崎県",
+   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E9%95%B7%E5%B4%8E%E7%9C%8C&address=%E4%BD%90%E4%B8%96%E4%BF%9D%E5%B8%82&page=2",
+   "id": "assoc",
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://akita-yobo-ah.com/",
-   "id": "akita2",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "pref": "福岡県",
+   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E7%A6%8F%E5%B2%A1%E7%9C%8C&address=%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82&page=1",
+   "id": "assoc",
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.ogiwara-pc.jp/",
-   "id": "akita3",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "pref": "福岡県",
+   "url": "https://www.jsava.org/hospital_search?search=1&pref=%E7%A6%8F%E5%B2%A1%E7%9C%8C&address=%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82&page=2",
+   "id": "assoc",
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "http://tsuruno-ah.com/",
-   "id": "G42035",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "pref": "香川県",
+   "url": "https://www.kagawaken-vet.jp/hospital/",
+   "id": "assoc",
+   "max": 0
   }
  ]
 }
