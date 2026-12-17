@@ -1,283 +1,75 @@
 {
- "_note": "w-hospital batch115 八戸・山形・秋田・高松・久留米・佐世保",
+ "_note": "w-hospital batch116 香川・山形の一覧・秋田・佐世保",
  "search": [
   {
-   "pref": "香川県",
-   "q": "香川県獣医師会 会員 動物病院 一覧 高松市",
-   "id": "assoc"
-  },
-  {
-   "pref": "山形県",
-   "q": "山形県獣医師会 動物病院 山形市",
-   "id": "assoc"
-  },
-  {
    "pref": "秋田県",
-   "q": "秋田県獣医師会 動物病院 秋田市 一覧",
+   "q": "秋田市 動物病院 秋田県獣医師会 hospital",
    "id": "assoc"
   }
  ],
  "fetch": [
   {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/129/",
+   "pref": "香川県",
+   "url": "https://www.kagawaken-vet.jp/hospital/member/",
    "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/130/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/131/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/132/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/134/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/138/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/139/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/140/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/142/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/143/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/2320/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/2323/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/512/",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "青森県",
-   "url": "https://aomori-jyuishikai.jp/clinic/sanpachi/518/",
-   "id": "assoc",
-   "max": 0
+   "noscript": true,
+   "follow": "kagawaken-vet\\.jp/hospital/",
+   "max": 25
   },
   {
    "pref": "山形県",
-   "url": "https://www.yamagata-vet.or.jp/?page_id=456",
+   "url": "https://www.yamagata-vet.or.jp/?page_id=54",
    "id": "assoc",
-   "max": 0
+   "noscript": true,
+   "follow": "yamagata-vet\\.or\\.jp/\\?page_id=\\d+$",
+   "max": 30
   },
   {
-   "pref": "山形県",
-   "url": "https://www.yamagata-vet.or.jp/?page_id=441",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "山形県",
-   "url": "https://www.yamagata-vet.or.jp/?page_id=483",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "山形県",
-   "url": "https://www.yamagata-vet.or.jp/?page_id=469",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "山形県",
-   "url": "https://www.yamagata-vet.or.jp/?page_id=458",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "山形県",
-   "url": "https://www.yamagata-vet.or.jp/?page_id=535",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "山形県",
-   "url": "https://www.yamagata-vet.or.jp/?page_id=538",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "山形県",
-   "url": "https://www.yamagata-vet.or.jp/?page_id=546",
+   "pref": "秋田県",
+   "url": "https://www.akitaken-juishikai.or.jp/hospital/%E6%89%8B%E5%BD%A2%E5%B1%B1%E3%81%99%E3%81%9A%E3%81%8D%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2",
    "id": "assoc",
    "max": 0
   },
   {
    "pref": "秋田県",
-   "url": "https://www.akitaken-juishikai.or.jp/hospital",
+   "url": "https://www.akitaken-juishikai.or.jp/hospital/%E7%A7%8B%E7%94%B0%E4%BA%88%E9%98%B2%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2",
    "id": "assoc",
    "max": 0
   },
   {
-   "pref": "福岡県",
-   "url": "https://e-fukujyu.com/animalhospitals/page/12",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "福岡県",
-   "url": "https://e-fukujyu.com/animalhospitals/page/13",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "福岡県",
-   "url": "https://e-fukujyu.com/animalhospitals/page/15",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "福岡県",
-   "url": "https://e-fukujyu.com/animalhospitals/page/18",
-   "id": "assoc",
-   "max": 0
-  },
-  {
-   "pref": "長崎県",
-   "url": "https://nagasaki-vet.com/hospital/",
+   "pref": "秋田県",
+   "url": "https://www.akitaken-juishikai.or.jp/hospital/%E3%81%8A%E3%81%8E%E3%82%8F%E3%82%89%E3%83%9A%E3%83%83%E3%83%88%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF",
    "id": "assoc",
    "max": 0
   },
   {
    "pref": "",
-   "url": "https://kaize-ah.com/",
-   "id": "G42037",
+   "url": "https://tegatayama-suzuki.com/",
+   "id": "akita1",
    "noscript": true,
    "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
    "max": 6
   },
   {
    "pref": "",
-   "url": "https://yydch14.com/",
-   "id": "G42038",
+   "url": "https://akita-yobo-ah.com/",
+   "id": "akita2",
    "noscript": true,
    "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
    "max": 6
   },
   {
    "pref": "",
-   "url": "https://hinata-petclinic.com/",
-   "id": "G42041",
+   "url": "https://www.ogiwara-pc.jp/",
+   "id": "akita3",
    "noscript": true,
    "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
    "max": 6
   },
   {
    "pref": "",
-   "url": "https://www.gonzyouzi-animal-clinic.co.jp/",
-   "id": "G42034",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://www.a-h-yamanaka.com/",
-   "id": "G50412",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://haretahi.jp/",
-   "id": "G51743",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://ashil-ah.com/",
-   "id": "G51744",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://www.fuseishiah.com/",
-   "id": "G51735",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://akitakomatsu-ah.com/",
-   "id": "G05001",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://kouhoku-ah.com/",
-   "id": "G50664",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://suzunoki-inuneko.com/",
-   "id": "G50615",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://www.akita-ueda-ah.com/",
-   "id": "G50745",
+   "url": "http://tsuruno-ah.com/",
+   "id": "G42035",
    "noscript": true,
    "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
    "max": 6
