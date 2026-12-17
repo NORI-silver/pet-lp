@@ -370,4 +370,5 @@ def area_snippet(pf, e, cats):
         if pf in rows:
             ls.append(f'<a href="{href(cat, pf)}">{e(pf)}の{e(cat["name"])}（{len(rows[pf])}{e(cat["unit"])}）</a>')
     if not ls: return ""
-    return f'<h3>{e(pf)}のペットのサービス</h3><p>載せている一覧：' + "、".join(ls) + '。</p>'
+    # [B] 12/17 phone_check の文字だけの画面（埼玉）：リンクを文の中に並べず、箇条書きにして見つけやすく
+    return f'<h3>{e(pf)}のペットのサービス</h3><ul>' + "".join(f"<li>{x}</li>" for x in ls) + '</ul>'
