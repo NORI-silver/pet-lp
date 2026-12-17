@@ -1,73 +1,102 @@
 {
- "_note": "w-hospital batch118 高松・佐世保・久留米のサイト",
- "search": [
-  {
-   "pref": "香川県",
-   "q": "高松市 動物病院 犬 猫 診療時間",
-   "id": "assoc"
-  },
-  {
-   "pref": "福岡県",
-   "q": "久留米市 動物病院 診療時間 対象動物",
-   "id": "assoc"
-  }
- ],
+ "_note": "w-hospital batch119 電話番号の点検用の一覧",
+ "search": [],
  "fetch": [
   {
-   "pref": "",
-   "url": "https://mag-ah.jimdofree.com/",
-   "id": "tk1",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "pref": "大阪府",
+   "url": "https://osakasiju.jp/rp/rp3/",
+   "id": "assoc",
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://kawanishi-ah.com/",
-   "id": "tk2",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "pref": "埼玉県",
+   "url": "https://www.city.saitama.lg.jp/008/004/003/newsfromawmcenter/newstogeneralpublic/p032821_d/fil/ichiran.pdf",
+   "id": "assoc",
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://petclinic-iwakiri.info/",
-   "id": "ss1",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "pref": "京都府",
+   "url": "https://www.kyoto-shiju.or.jp/hospital/hospital_list_all.html",
+   "id": "assoc",
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.atom-pet-clinic.com/",
-   "id": "ss2",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "pref": "長野県",
+   "url": "https://www.nagano-juishikai.or.jp/hospital",
+   "id": "assoc",
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "http://dcc3223.blog.fc2.com/",
-   "id": "G42036",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "pref": "石川県",
+   "url": "https://www.ishikawa-vma.org/hospital/",
+   "id": "assoc",
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://www.sugar-animal-hospital.com/",
-   "id": "G40209",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "pref": "沖縄県",
+   "url": "https://www.okijyu.jp/hospital-list.php",
+   "id": "assoc",
+   "max": 0
   },
   {
-   "pref": "",
-   "url": "https://hiro-animalhospital.com/aboutus",
-   "id": "G51789",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "pref": "鹿児島県",
+   "url": "https://www.city.kagoshima.lg.jp/kenkofukushi/hokenjo/seiei-jueki/kurashi/dobutsu/shiiku/yobo/inu-02.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "静岡県",
+   "url": "https://www.shizujyu.com/pages/21/",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "徳島県",
+   "url": "https://tokuju.or.jp/animal-hospitals/",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2%e4%b8%80%e8%a6%a7%e6%9c%ad%e5%b9%8c%e5%b8%82%e8%bf%91%e9%83%8a.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "千葉県",
+   "url": "https://www.city.funabashi.lg.jp/kurashi/doubutsu/002/p124148.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "愛媛県",
+   "url": "https://ehimeken-vet.or.jp/vhp_chuyo.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "高知県",
+   "url": "https://www.kochikenjuishikai.or.jp/hospital/chuo/index.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "新潟県",
+   "url": "https://www.city.niigata.lg.jp/kurashi/animal/animal_aigo/shiiku/inu_sinsei.files/dobutsu-byouinR7.pdf",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "宮崎県",
+   "url": "https://miyazaki-vet.com/pages/51/",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "福井県",
+   "url": "https://www.fukuijuu.com/hospital/list12.html",
+   "id": "assoc",
+   "max": 0
   }
  ]
 }
