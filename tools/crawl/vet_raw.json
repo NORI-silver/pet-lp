@@ -1,28 +1,149 @@
 {
  "fetch": [
   {
-   "pref": "愛知県",
-   "url": "https://nagoyavet.jp/hospital_nakagawa.html",
+   "pref": "神奈川県",
+   "url": "https://www.sagamihara-vma.com/hospitals/page/2/",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://www.sagamihara-vma.com/hospitals/page/3/",
    "id": "assoc",
    "max": 0
   },
   {
    "pref": "愛知県",
-   "url": "https://nagoyavet.jp/hospital_midori.html",
+   "url": "https://nagoyavet.jp/hospital_naka.html",
    "id": "assoc",
    "max": 0
   },
   {
    "pref": "愛知県",
-   "url": "https://nagoyavet.jp/hospital_nishi.html",
+   "url": "https://nagoyavet.jp/hospital_nakamura.html",
    "id": "assoc",
    "max": 0
   },
   {
    "pref": "愛知県",
-   "url": "https://nagoyavet.jp/hospital_chikusa.html",
+   "url": "https://nagoyavet.jp/hospital_kita.html",
    "id": "assoc",
    "max": 0
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://nagoyavet.jp/hospital_minami.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://nagoyavet.jp/hospital_tenpaku.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://nagoyavet.jp/hospital_moriyama.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://nagoyavet.jp/hospital_showa.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://nagoyavet.jp/hospital_higashi.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://nagoyavet.jp/hospital_minato.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://nagoyavet.jp/hospital_atsuta.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://nagoyavet.jp/hospital_mizuho.html",
+   "id": "assoc",
+   "max": 0
+  },
+  {
+   "pref": "愛知県",
+   "url": "https://jiyugaoka-ah.net/",
+   "id": "G23027",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "愛知県",
+   "url": "http://www.kibougaoka-ac.com",
+   "id": "G23026",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "愛知県",
+   "url": "http://www.higashiyamavet.com/",
+   "id": "G23030",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "愛知県",
+   "url": "http://www.chayagasaka-ah.jp",
+   "id": "G23028",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "愛知県",
+   "url": "http://www.h-a-h.net/",
+   "id": "G23029",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  }
+ ],
+ "search": [
+  {
+   "pref": "愛知県",
+   "q": "水野獣医科病院 名古屋市千種区 動物病院",
+   "id": "G23031"
+  },
+  {
+   "pref": "愛知県",
+   "q": "覚王山獣医科病院 名古屋市千種区 動物病院",
+   "id": "G23025"
+  },
+  {
+   "pref": "愛知県",
+   "q": "猫の病院エムズキャットクリニック 名古屋市千種区 動物病院",
+   "id": "G50078"
+  },
+  {
+   "pref": "愛知県",
+   "q": "こざわ犬猫病院 名古屋市千種区 動物病院",
+   "id": "G50661"
+  },
+  {
+   "pref": "愛知県",
+   "q": "けい動物医療センター 名古屋市千種区 動物病院",
+   "id": "G50668"
   }
  ]
 }
