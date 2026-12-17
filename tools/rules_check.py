@@ -269,7 +269,13 @@ RIVALS = ("rouken-care.jp", "ginnohige.jp", "pet-shukatsu-annai.jp", "cat-nagaik
           "hotpepper.jp", "curama.jp", "zehitomo.com", "meetsmore.com", "itsumo.dog", "petpet.ne.jp", "torepet.com", "petsitter-search.com",
           "petokoto.com", "pet-home.jp", "jmty.jp", "satoya-boshu.net", "omusubi-pet.com", "godog-run.com", "dogrun-uzuz.com", "animaru-navi.com",
           "animalpark-pv.com", "uchinoshippo.jp", "rouken.rulez.jp", "olddogcat.com", "withdog.iconia.co.jp", "jalan.net", "ikyu.com",
-          "tabelog.com", "retty.me", "e-sogi.com", "breeder-navi.jp", "minnanobreeder.jp")
+          "tabelog.com", "retty.me", "e-sogi.com", "breeder-navi.jp", "minnanobreeder.jp",
+          # 2026-12-17 データの点検で見つけた病院・トリミングの比較・まとめサイト
+          "pet-systems.com", "petsite.jp", "neconome.com", "pochica.jp", "caloo.jp", "kanagawa-doctors.com", "navida.ne.jp", "ugpet.com",
+          "anicom-ah.com", "doctorsfile.jp", "anicli24.com", "apokul.jp", "pets-review.com", "tekuteku.pet", "shisetsu-zukan.com",
+          "nihon-byouin.jp", "vets-s.com", "health.ne.jp", "byoin-machi.net", "homemate-research-pet-clinic.com", "everpet.jp",
+          "d-mypet.com", "pethomeweb.com", "misemiru.jp", "juusho.com", "usagi-mado.com", "anipita.jp", "waghub.jp", "jarmec.co.jp",
+          "pet-db.jp", "pfirst.jp/partnerdetails", "itp.ne.jp/info")
 RIVAL_RE = re.compile(r'href="https?://(?:[\w-]+\.)*(' + "|".join(re.escape(r) for r in RIVALS) + r')[/"?]')
 
 def check_data(root):
