@@ -2290,7 +2290,9 @@ def pref_local(pf, short, key):
     basis = _pref_text(key, 10)[1]
     basis = f"{pf}に来てくれる会社のうち料金表をのせている{basis}" if basis != "全国" else "全国の会社"
     html = (f'<h2>{e(short)}でペットタクシーを使うとき</h2><p>{e(L["why"])}</p>'
-            + (f'<p>{e(pf)}のお迎えに対応している{n}社のうち、公式サイトの対応エリアに市の名前を書いている会社の数は、' + "・".join(f"「{e(st)}」{c}社" for st, c in cs) + "でした。名前を書いていない市にも来てくれることがあるので、お迎えの場所をフォームに入れて確かめてください。</p>" if cs else "")
+            # [B] 12/17 phone_check の文字だけの画面（三重など）：市ごとの社数は文の中に並べず表に
+            + (f'<p>{e(pf)}のお迎えに対応している{n}社のうち、公式サイトの対応エリアに市の名前を書いている会社の数は下の表のとおりです。名前を書いていない市にも来てくれることがあるので、お迎えの場所をフォームに入れて確かめてください。</p>'
+               + '<table><thead><tr><th>市・町</th><th>対応エリアに書いている会社</th></tr></thead><tbody>' + "".join(f"<tr><td>{e(st)}</td><td>{c}社</td></tr>" for st, c in cs) + '</tbody></table>' if cs else "")
             + f'<h3>よく行く区間の料金の目安（片道）</h3>' + _V.bars({"title": "区間ごとの運賃のまんなか（片道・概算）", "rows": [(f"{r}（{km}km）", int(re.sub(r"[^0-9]", "", _pref_text(key, km)[0].split("円")[0])), _pref_text(key, km)[0]) for r, km in L["routes"]]})
             + f'<table><thead><tr><th>区間</th><th>車の道のりの目安</th><th>料金の目安（まんなか・安い〜高い）</th></tr></thead><tbody>{rows}</tbody></table>'
             + f'<p class="small">{e(basis)}の公式サイトの料金表をもとに計算した乗った距離の運賃の概算で、確定料金ではありません。お迎え料金・夜間の割増は入っていません。当日の道順・渋滞・待ち時間などで変わり、高速道路を使うときはその料金が別にかかります。</p>'
