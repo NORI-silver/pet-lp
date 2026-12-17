@@ -1025,7 +1025,7 @@ for a in AREAS:
         <dl>
 {''.join(f"          {_nat_row(k)}" + chr(10) for k in (5, 10, 20, 30, 50))}        </dl>
         <h3>たとえば</h3>
-        <dl><div class="row"><dt>{e(a["route"][0])}<br>（道のり約{a["route"][1]}km）</dt><dd>{nat_text(a["route"][1])}</dd></div></dl>
+        <dl><div class="row"><dt>{e(a["route"][0])}<br>（道のりの目安{a["route"][1]}km）</dt><dd>{nat_text(a["route"][1])}</dd></div></dl>
       </div>
     </div>
 {NAT_NOTES}
@@ -1035,6 +1035,7 @@ for a in AREAS:
 <section id="area-companies">
   <div class="wrap prose">
     {'<p><a href="#form">千葉の通院・大型犬送迎の料金をくらべる</a> ・ <a href="/guide/large-dog/">大型犬の乗り降り・車両の確認項目</a></p>' + chr(10) + "    " if a["slug"] == "chiba" else ""}{pref_company_table(a["pref"], a["short"], [x for x in _DISP if a["pref"][:-1] in x.get("areas", [])], a["cities"])}
+    <!--hosproutes-->
     {city_links(a["pref"])}
     <h3>{e(a["pref"])}の夜間・救急の動物病院</h3>
     <p>夜や休日に具合が悪くなったときのために、{e(a["pref"])}の夜間・救急の動物病院を受付時間つきで<a href="/hospital/night/#pref={quote(a["pref"])}">夜間・救急の動物病院の一覧</a>にまとめています。往診専門の動物病院（家まで来てくれる獣医さん）は<a href="/hospital/visit/#pref={quote(a["pref"])}">往診の一覧</a>、猫だけを診る病院は<a href="/hospital/cat/#pref={quote(a["pref"])}">猫専門の動物病院</a>にあります。</p>
@@ -2349,6 +2350,13 @@ def pref_vet_links(pf):
             '病院が決まったら、その住所を上のフォームの行き先に入れると、ペットタクシーの料金の目安が出ます。</p>'
             + (f'<ul class="other">{ls}</ul>' if ls else ""))
 
+# [B] 2026-12-17 coordinator（Nori「SEO」）：東京・神奈川・千葉・埼玉のページにも、都庁・県庁のあたりから夜間・救急の動物病院までの
+# 車の道のりと運賃の目安（上の pref_hosp_routes と同じ道のりのデータ・同じ式）を、市ごとのリンクの前に入れる。
+for a in AREAS:
+    _f = os.path.join(ROOT, a["slug"], "index.html")
+    _h = open(_f, encoding="utf-8").read()
+    _h2 = _h.replace("<!--hosproutes-->", pref_hosp_routes(a["pref"], a["short"], a["pref"][:-1])[0], 1)
+    if _h2 != _h: open(_f, "w", encoding="utf-8").write(_h2)
 for slug, pf, short, cities in PREFS:
     url = f'{SITE}/area/{slug}/'
     data_html, n_cos = pref_data_html(pf, short)
