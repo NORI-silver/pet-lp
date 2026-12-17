@@ -3129,6 +3129,8 @@ if _late:
     _s2 = re.sub(r"  <url><loc>([^<]+)</loc>.*?</url>\n", lambda m: "" if m.group(1) in _late_u else m.group(0), _s)
     if _s2 != _s: open(_sf, "w", encoding="utf-8").write(_s2)
   print("thin (後処理のあと)", len(_late), "pages noindex")
+import citylinks  # [B] 同じ市区町村のほかの分野へのリンク（tools/citylinks.py）
+print("citylinks", citylinks.build(ROOT, CITIES, NOINDEX), "pages")
 # [B] noindex.json のページに noindex,follow を入れる（ほかの後処理のあと）
 for _p in NOINDEX:
   _f = os.path.join(ROOT, _p.strip("/"), "index.html")
