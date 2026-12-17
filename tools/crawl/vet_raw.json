@@ -1,65 +1,115 @@
 {
- "fetch": [],
+ "fetch": [
+  {
+   "pref": "神奈川県",
+   "url": "https://hashimoto.bliss-pc.com/",
+   "id": "sg_bliss",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://www.xn--p8j0cn7c5984b2la08nrx1a580e.com/",
+   "id": "sg_higashi",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://shiroyama-ah.net/",
+   "id": "sg_shiro",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://www.tsukuiko-animal.com/",
+   "id": "sg_tsukui",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://www.oosawaah.com/",
+   "id": "sg_oosawa",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://www.primo-ah.com/hospital/sagamiono/",
+   "id": "sg_primo",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://nyuta-ahp.com/",
+   "id": "sg_nyuta",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://www.mizukamivet-sagamihara.com/",
+   "id": "sg_mizukami",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://soubudai-ahp.com/",
+   "id": "sg_soubu",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://ajisai-ah.com/",
+   "id": "sg_ajisai",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://dccpets.jp/clinictop/dcc-sagamihara/",
+   "id": "sg_dcc",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://sagamec.com/",
+   "id": "sg_sagamec",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  },
+  {
+   "pref": "神奈川県",
+   "url": "https://mc.aeonpet.com/sagamihara/",
+   "id": "sg_petemo",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 8
+  }
+ ],
  "search": [
   {
    "pref": "神奈川県",
-   "q": "相模原市緑区 橋本 動物病院",
-   "id": "sg00"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "相模原市緑区 城山 動物病院",
-   "id": "sg01"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "相模原市緑区 津久井 動物病院",
-   "id": "sg02"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "相模原市緑区 相模湖 藤野 動物病院",
-   "id": "sg03"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "相模原市緑区 大島 下九沢 動物病院",
-   "id": "sg04"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "相模原市緑区 二本松 西橋本 動物病院",
-   "id": "sg05"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "相模原市南区 相模大野 動物病院",
-   "id": "sg06"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "相模原市南区 上鶴間 動物病院",
-   "id": "sg07"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "相模原市南区 古淵 動物病院",
-   "id": "sg08"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "相模原市南区 相武台 動物病院",
-   "id": "sg09"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "相模原市南区 麻溝台 当麻 動物病院",
-   "id": "sg10"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "相模原市南区 南台 鵜野森 動物病院",
-   "id": "sg11"
+   "q": "佐々木動物病院 相模原市南区 東林間",
+   "id": "sg_sasaki"
   }
  ]
 }
