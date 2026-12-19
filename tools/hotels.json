@@ -24706,6 +24706,48 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHc253964",
+   "name": "ドッグスクールはぎわら",
+   "prefs": [
+    "長野県"
+   ],
+   "city": "千曲市",
+   "url": "https://www.dogschool-hagiwara.com/hotel",
+   "services": "しつけ・トレーニング、ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "[営業時間]9:00~18:00",
+     "src": "https://www.dogschool-hagiwara.com/hotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "[定休日]不定休",
+     "src": "https://www.dogschool-hagiwara.com/hotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "対象の動物",
+     "v": "小型犬から超大型犬まで対応可能ですので、お気軽にご利用ください。",
+     "src": "https://www.dogschool-hagiwara.com/hotel",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "駐車場",
+     "v": "スクール敷地内に広い駐車スペースあり。",
+     "label": "公式サイト",
+     "src": "https://www.dogschool-hagiwara.com/hotel",
+     "checked": "2026-12-19"
+    }
+   ],
+   "checked": "2026-11-23",
+   "large": true
+  },
+  {
    "id": "PHte8e48eb",
    "name": "Trimming & Care Mane (トリミングアンドケアー マーヌ)",
    "prefs": [
@@ -27012,41 +27054,6 @@
      "src": "https://www.dog-training-rupee.com/",
      "by": "site",
      "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23",
-   "large": true
-  },
-  {
-   "id": "PHc253964",
-   "name": "ドッグスクールはぎわら",
-   "prefs": [
-    "長野県"
-   ],
-   "city": "千曲市",
-   "url": "https://www.dogschool-hagiwara.com/hotel",
-   "services": "しつけ・トレーニング、ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "[営業時間]9:00~18:00",
-     "src": "https://www.dogschool-hagiwara.com/hotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "[定休日]不定休",
-     "src": "https://www.dogschool-hagiwara.com/hotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "対象の動物",
-     "v": "小型犬から超大型犬まで対応可能ですので、お気軽にご利用ください。",
-     "src": "https://www.dogschool-hagiwara.com/hotel",
-     "by": "site",
-     "checked": "2026-11-29"
     }
    ],
    "checked": "2026-11-23",
@@ -36499,6 +36506,49 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHt61383a4",
+   "name": "まつもと動物病院",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "相模原市",
+   "url": "https://matsumoto-animalhospital.com/hotel/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "病院前にテナント共同駐車場有り （8台分有ります）",
+     "src": "https://matsumoto-animalhospital.com/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "小型犬・猫 3,850円・中型犬（10kg以上）4,400円・大型犬（20kg以上）5,500円（1泊＝預けてから24時間・税込）",
+     "src": "https://matsumoto-animalhospital.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-01",
+     "yen": 3850,
+     "tax": "込"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "要予約。1年以内の混合ワクチン接種、2か月以内のノミ・マダニ予防、犬はフィラリア予防も条件。未実施の場合は事前に予防。",
+     "label": "公式サイト",
+     "src": "https://matsumoto-animalhospital.com/hotel/",
+     "checked": "2026-12-19"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預け・お迎えは診療時間内。予約制で、キャンセルや時間に間に合わない場合は早めに連絡。",
+     "label": "公式サイト",
+     "src": "https://matsumoto-animalhospital.com/hotel/",
+     "checked": "2026-12-19"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHt5628141",
    "name": "Chez Maman 幼稚園",
    "prefs": [
@@ -44401,35 +44451,6 @@
      "src": "https://www.shoutoukan.com/etc/qa.html",
      "by": "site",
      "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHt61383a4",
-   "name": "まつもと動物病院",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "相模原市",
-   "url": "https://matsumoto-animalhospital.com/hotel/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "病院前にテナント共同駐車場有り （8台分有ります）",
-     "src": "https://matsumoto-animalhospital.com/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "小型犬・猫 3,850円・中型犬（10kg以上）4,400円・大型犬（20kg以上）5,500円（1泊＝預けてから24時間・税込）",
-     "src": "https://matsumoto-animalhospital.com/hotel/",
-     "by": "site",
-     "checked": "2026-12-01",
-     "yen": 3850,
-     "tax": "込"
     }
    ],
    "checked": "2026-11-23"
@@ -75559,6 +75580,102 @@
    "checked": "2026-12-16"
   },
   {
+   "id": "PHd53a3b5c",
+   "name": "ペットステーション ジュエル",
+   "prefs": [
+    "徳島県"
+   ],
+   "city": "徳島市",
+   "url": "https://petcare-jewel.com/pet-hotel/",
+   "addr": "徳島県徳島市八万町弍丈49番地15",
+   "services": "小型〜大型犬、子犬〜老犬まで預かるペットの総合施設のペットホテル。猫・うさぎ・小動物も預かる。年1回の混合ワクチンと月1回のノミ・ダニ予防が必要",
+   "cat": true,
+   "large": true,
+   "large_basis": "文",
+   "senior": true,
+   "small": "うさぎ・小動物",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "猫 1匹 1泊（24時間）3,500円（税込）",
+     "src": "https://petcare-jewel.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3500,
+     "tax": "込"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "年に1回の混合ワクチンと、月に1回のノミ・ダニ予防をしていること",
+     "src": "https://petcare-jewel.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-16"
+    },
+    {
+     "k": "定休日",
+     "v": "ペットステーションは定休日なし。完全予約制。",
+     "label": "公式サイト",
+     "src": "https://petcare-jewel.com/pet-hotel/",
+     "checked": "2026-12-19"
+    },
+    {
+     "k": "駐車場",
+     "v": "ホテルの駐車場は玄関前4台、建物横6台。",
+     "label": "公式サイト",
+     "src": "https://petcare-jewel.com/pet-hotel/",
+     "checked": "2026-12-19"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd19b116d",
+   "name": "ドッグサロン Me",
+   "prefs": [
+    "宮崎県"
+   ],
+   "city": "延岡市",
+   "url": "https://dogsalonme-nobeokashi.com/pethotel/",
+   "addr": "宮崎県延岡市船倉町1丁目4-6 松下ビル1F",
+   "services": "シニア犬も預かるドッグサロンのペットホテル。年齢や体調、その日の様子を見ながら無理をさせない",
+   "large": true,
+   "large_basis": "料金表",
+   "senior": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル 1泊 小型犬（10kg未満）4,000円、中型犬（10〜20kg）5,000円、大型犬（20kg以上）6,000円",
+     "src": "https://dogsalonme-nobeokashi.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 4000,
+     "tax": "込"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "2泊目からは半額（小型犬 2,000円など）。散歩は400円、営業時間外の預かりは1時間1,000円を追加。病歴・服薬・発作歴は事前に知らせる",
+     "src": "https://dogsalonme-nobeokashi.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-16"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "店舗営業時間は9:00〜18:00。予約状況により早く終了する場合あり。店休日・時間外のお預けやお迎えは対応時間が限られるため、予約時に相談（時間外のお預かりは別料金）。",
+     "label": "公式サイト",
+     "src": "https://dogsalonme-nobeokashi.com/pethotel/",
+     "checked": "2026-12-19"
+    },
+    {
+     "k": "定休日",
+     "v": "店舗は日曜・祝日が定休日。店休日の受け渡しは対応できる時間帯が限られるため予約時に要相談。",
+     "label": "公式サイト",
+     "src": "https://dogsalonme-nobeokashi.com/pethotel/",
+     "checked": "2026-12-19"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
    "id": "PHC189",
    "name": "小谷流の里 ドギーズアイランド",
    "prefs": [
@@ -85069,6 +85186,50 @@
    "checked": "2026-12-16"
   },
   {
+   "id": "PH017",
+   "name": "犬猫倶楽部ウィズ",
+   "prefs": [
+    "埼玉県"
+   ],
+   "city": "さいたま市大宮区",
+   "url": "http://www.with-dogscats.com/hotel",
+   "large": true,
+   "services": "ペットホテル（犬・猫）、一時預かり",
+   "cat": true,
+   "large_basis": "料金表",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "料金(1泊)：小型犬 4,400円／中型犬 5,500円／大型犬 6,600円",
+     "src": "http://www.with-dogscats.com/hotel",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 4400
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00~19:00",
+     "src": "https://www.with-dogscats.com/shop",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休",
+     "src": "https://www.with-dogscats.com/shop",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "ホテル・一時預かりはワクチン未接種の場合はお預かり不可。",
+     "label": "公式サイト",
+     "src": "http://www.with-dogscats.com/hotel",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
    "id": "PH-ST0314",
    "name": "Dog Salon 本町1丁目",
    "prefs": [
@@ -87832,43 +87993,6 @@
      "k": "駐車場",
      "v": "5台",
      "src": "https://gurumit.com/shop.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
-   "id": "PH017",
-   "name": "犬猫倶楽部ウィズ",
-   "prefs": [
-    "埼玉県"
-   ],
-   "city": "さいたま市大宮区",
-   "url": "http://www.with-dogscats.com/hotel",
-   "large": true,
-   "services": "ペットホテル（犬・猫）、一時預かり",
-   "cat": true,
-   "large_basis": "料金表",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "料金(1泊)：小型犬 4,400円／中型犬 5,500円／大型犬 6,600円",
-     "src": "http://www.with-dogscats.com/hotel",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 4400
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00~19:00",
-     "src": "https://www.with-dogscats.com/shop",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "定休日",
-     "v": "不定休",
-     "src": "https://www.with-dogscats.com/shop",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -91151,41 +91275,6 @@
    "checked": "2026-12-16"
   },
   {
-   "id": "PHd53a3b5c",
-   "name": "ペットステーション ジュエル",
-   "prefs": [
-    "徳島県"
-   ],
-   "city": "徳島市",
-   "url": "https://petcare-jewel.com/pet-hotel/",
-   "addr": "徳島県徳島市八万町弍丈49番地15",
-   "services": "小型〜大型犬、子犬〜老犬まで預かるペットの総合施設のペットホテル。猫・うさぎ・小動物も預かる。年1回の混合ワクチンと月1回のノミ・ダニ予防が必要",
-   "cat": true,
-   "large": true,
-   "large_basis": "文",
-   "senior": true,
-   "small": "うさぎ・小動物",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "猫 1匹 1泊（24時間）3,500円（税込）",
-     "src": "https://petcare-jewel.com/pet-hotel/",
-     "by": "site",
-     "checked": "2026-12-16",
-     "yen": 3500,
-     "tax": "込"
-    },
-    {
-     "k": "受け入れ条件",
-     "v": "年に1回の混合ワクチンと、月に1回のノミ・ダニ予防をしていること",
-     "src": "https://petcare-jewel.com/pet-hotel/",
-     "by": "site",
-     "checked": "2026-12-16"
-    }
-   ],
-   "checked": "2026-12-16"
-  },
-  {
    "id": "PHdae18590",
    "name": "ているぽいんと",
    "prefs": [
@@ -91338,39 +91427,6 @@
      "k": "受け入れ条件",
      "v": "大型犬（15kg〜）は受付を止めている。1年以内のワクチン証明書が必要。ノミ・ダニがいる子は預からない。年末年始・GW・お盆は550円を追加（この時期や定休日も預かる）",
      "src": "http://charmy.miyazaki.jp/pethotel/",
-     "by": "site",
-     "checked": "2026-12-16"
-    }
-   ],
-   "checked": "2026-12-16"
-  },
-  {
-   "id": "PHd19b116d",
-   "name": "ドッグサロン Me",
-   "prefs": [
-    "宮崎県"
-   ],
-   "city": "延岡市",
-   "url": "https://dogsalonme-nobeokashi.com/pethotel/",
-   "addr": "宮崎県延岡市船倉町1丁目4-6 松下ビル1F",
-   "services": "シニア犬も預かるドッグサロンのペットホテル。年齢や体調、その日の様子を見ながら無理をさせない",
-   "large": true,
-   "large_basis": "料金表",
-   "senior": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ペットホテル 1泊 小型犬（10kg未満）4,000円、中型犬（10〜20kg）5,000円、大型犬（20kg以上）6,000円",
-     "src": "https://dogsalonme-nobeokashi.com/pethotel/",
-     "by": "site",
-     "checked": "2026-12-16",
-     "yen": 4000,
-     "tax": "込"
-    },
-    {
-     "k": "受け入れ条件",
-     "v": "2泊目からは半額（小型犬 2,000円など）。散歩は400円、営業時間外の預かりは1時間1,000円を追加。病歴・服薬・発作歴は事前に知らせる",
-     "src": "https://dogsalonme-nobeokashi.com/pethotel/",
      "by": "site",
      "checked": "2026-12-16"
     }
@@ -92607,6 +92663,138 @@
      "v": "送迎は要相談。",
      "label": "公式サイト",
      "src": "https://uchinowanko.jp/pet-hotel/",
+     "checked": "2026-12-19"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHddad2d3e",
+   "name": "ドッグハウスラヴァーズ",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "静岡市葵区",
+   "url": "http://doghouse-lovers.com/hotel",
+   "addr": "静岡県静岡市葵区相生町11-11-2",
+   "services": "ペットショップのペットホテル（犬・猫・小動物）",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "small": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 猫・小型犬2,500円・大型犬4,500円（年末年始は500円増し）",
+     "src": "http://doghouse-lovers.com/hotel",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 2500
+    },
+    {
+     "k": "送迎",
+     "v": "ホテル送迎は前日までに予約。目安は9:00〜10:00／16:00〜17:00、時間外も相談可。1泊ホテル利用のみの場合は送迎不可。",
+     "label": "公式サイト",
+     "src": "http://doghouse-lovers.com/hotel",
+     "checked": "2026-12-19"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdd580a35",
+   "name": "アニマル動物病院",
+   "prefs": [
+    "熊本県"
+   ],
+   "city": "菊陽町",
+   "url": "http://animaldoubutsu.com/pethotel/",
+   "addr": "熊本県菊池郡菊陽町武蔵ヶ丘北1丁目10-37",
+   "services": "動物病院のペットホテル（犬・猫）。超大型犬（40kg超）まで料金表がある。GW・お盆・年末年始は2割増",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル 超小型犬（5kgまで）1泊2日 4,000円（税別）",
+     "src": "http://animaldoubutsu.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 4000,
+     "tax": "抜"
+    },
+    {
+     "k": "駐車場",
+     "v": "病院の建物の隣に駐車場あり。",
+     "label": "公式サイト",
+     "src": "http://animaldoubutsu.com/pethotel/",
+     "checked": "2026-12-19"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd34783de",
+   "name": "のび動物病院",
+   "prefs": [
+    "鳥取県"
+   ],
+   "city": "鳥取市",
+   "url": "http://www.nobi-ah.jp/hotel.html",
+   "addr": "鳥取県鳥取市桜谷270",
+   "services": "動物病院のペットホテル（猫・小型犬・中型犬）。大型犬・超大型犬は預からない。お迎えの時間で料金が変わる",
+   "cat": true,
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ホテル料金 1泊あたり ネコ2,500円・小型犬3,000円・中型犬3,500円",
+     "src": "http://www.nobi-ah.jp/hotel.html",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 2500
+    },
+    {
+     "k": "定休日",
+     "v": "休診日・お盆・年末年始は預かり不可。",
+     "label": "公式サイト",
+     "src": "http://www.nobi-ah.jp/hotel.html",
+     "checked": "2026-12-19"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd4b68861",
+   "name": "ロビンス動物病院",
+   "prefs": [
+    "徳島県"
+   ],
+   "city": "徳島市",
+   "url": "http://www.robins-animalhospital.jp/sp/hotel.php",
+   "addr": "徳島県徳島市住吉5-8-25",
+   "services": "動物病院のペットホテル。ふだん診ている犬・猫が対象。犬は40kgまで体重別の料金。予約制の送迎もある",
+   "cat": true,
+   "pickup": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル 犬（10kgまで）3,020円〜",
+     "src": "http://www.robins-animalhospital.jp/sp/hotel.php",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3020
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "当院で診察している生後4か月以上の犬猫のみ。1年以内の伝染病予防ワクチン、犬はフィラリア検査も必要。他院接種・検査済みは証明を持参。当院で宿泊中に接種・検査可（別料金）。10歳以上は宿泊前に血液検査（別料金）。極度にストレスを感じやすい子は不可の場合あり。前日までに電話または来院で予約。",
+     "label": "公式サイト",
+     "src": "http://www.robins-animalhospital.jp/sp/hotel.php",
      "checked": "2026-12-19"
     }
    ],
@@ -97435,32 +97623,6 @@
    "checked": "2026-12-16"
   },
   {
-   "id": "PHddad2d3e",
-   "name": "ドッグハウスラヴァーズ",
-   "prefs": [
-    "静岡県"
-   ],
-   "city": "静岡市葵区",
-   "url": "http://doghouse-lovers.com/hotel",
-   "addr": "静岡県静岡市葵区相生町11-11-2",
-   "services": "ペットショップのペットホテル（犬・猫・小動物）",
-   "cat": true,
-   "large": true,
-   "large_basis": "料金表",
-   "small": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1泊 猫・小型犬2,500円・大型犬4,500円（年末年始は500円増し）",
-     "src": "http://doghouse-lovers.com/hotel",
-     "by": "site",
-     "checked": "2026-12-16",
-     "yen": 2500
-    }
-   ],
-   "checked": "2026-12-16"
-  },
-  {
    "id": "PHd22f9dea",
    "name": "靖国通り動物病院",
    "prefs": [
@@ -98005,33 +98167,6 @@
    "checked": "2026-12-16"
   },
   {
-   "id": "PHdd580a35",
-   "name": "アニマル動物病院",
-   "prefs": [
-    "熊本県"
-   ],
-   "city": "菊陽町",
-   "url": "http://animaldoubutsu.com/pethotel/",
-   "addr": "熊本県菊池郡菊陽町武蔵ヶ丘北1丁目10-37",
-   "services": "動物病院のペットホテル（犬・猫）。超大型犬（40kg超）まで料金表がある。GW・お盆・年末年始は2割増",
-   "cat": true,
-   "large": true,
-   "large_basis": "料金表",
-   "vet": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ペットホテル 超小型犬（5kgまで）1泊2日 4,000円（税別）",
-     "src": "http://animaldoubutsu.com/pethotel/",
-     "by": "site",
-     "checked": "2026-12-16",
-     "yen": 4000,
-     "tax": "抜"
-    }
-   ],
-   "checked": "2026-12-16"
-  },
-  {
    "id": "PHd2856512",
    "name": "星子動物病院",
    "prefs": [
@@ -98293,30 +98428,6 @@
    "checked": "2026-12-16"
   },
   {
-   "id": "PHd34783de",
-   "name": "のび動物病院",
-   "prefs": [
-    "鳥取県"
-   ],
-   "city": "鳥取市",
-   "url": "http://www.nobi-ah.jp/hotel.html",
-   "addr": "鳥取県鳥取市桜谷270",
-   "services": "動物病院のペットホテル（猫・小型犬・中型犬）。大型犬・超大型犬は預からない。お迎えの時間で料金が変わる",
-   "cat": true,
-   "vet": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ホテル料金 1泊あたり ネコ2,500円・小型犬3,000円・中型犬3,500円",
-     "src": "http://www.nobi-ah.jp/hotel.html",
-     "by": "site",
-     "checked": "2026-12-16",
-     "yen": 2500
-    }
-   ],
-   "checked": "2026-12-16"
-  },
-  {
    "id": "PHd51e25a8",
    "name": "くぼた動物病院",
    "prefs": [
@@ -98439,33 +98550,6 @@
      "checked": "2026-12-16",
      "yen": 4400,
      "tax": "込"
-    }
-   ],
-   "checked": "2026-12-16"
-  },
-  {
-   "id": "PHd4b68861",
-   "name": "ロビンス動物病院",
-   "prefs": [
-    "徳島県"
-   ],
-   "city": "徳島市",
-   "url": "http://www.robins-animalhospital.jp/sp/hotel.php",
-   "addr": "徳島県徳島市住吉5-8-25",
-   "services": "動物病院のペットホテル。ふだん診ている犬・猫が対象。犬は40kgまで体重別の料金。予約制の送迎もある",
-   "cat": true,
-   "pickup": true,
-   "large": true,
-   "large_basis": "料金表",
-   "vet": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ペットホテル 犬（10kgまで）3,020円〜",
-     "src": "http://www.robins-animalhospital.jp/sp/hotel.php",
-     "by": "site",
-     "checked": "2026-12-16",
-     "yen": 3020
     }
    ],
    "checked": "2026-12-16"
@@ -118450,6 +118534,43 @@
    "checked": "2026-12-16"
   },
   {
+   "id": "PHd03ad55d",
+   "name": "のば動物病院",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "三次市",
+   "url": "https://noba-ah.com/pethotel/",
+   "addr": "広島県三次市西酒屋町36-2",
+   "services": "動物病院のペットホテル。この病院でワクチンを受けている子が対象。看護に慣れた病院のスタッフが世話をする",
+   "cat": true,
+   "vet": true,
+   "facts": [
+    {
+     "k": "受け入れ条件",
+     "v": "この病院での1年以内の混合ワクチンが必要。前日までに予約。診療時間外の預かり・お迎えは基本的にしない",
+     "src": "https://noba-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-16"
+    },
+    {
+     "k": "部屋",
+     "v": "ご飯は朝9時前と18時ごろ（投薬も同じ時間）。ご飯の前に病院の敷地内を軽く散歩する",
+     "src": "https://noba-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-16"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "お預かりとお迎えは原則診療時間内、予約は前日まで。キャンセル・延長は必ず電話連絡。",
+     "label": "公式サイト",
+     "src": "https://noba-ah.com/pethotel/",
+     "checked": "2026-12-19"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
    "id": "PHt8a31eb8",
    "name": "k-dogs",
    "prefs": [
@@ -124554,36 +124675,6 @@
    "checked": "2026-12-16"
   },
   {
-   "id": "PHd03ad55d",
-   "name": "のば動物病院",
-   "prefs": [
-    "広島県"
-   ],
-   "city": "三次市",
-   "url": "https://noba-ah.com/pethotel/",
-   "addr": "広島県三次市西酒屋町36-2",
-   "services": "動物病院のペットホテル。この病院でワクチンを受けている子が対象。看護に慣れた病院のスタッフが世話をする",
-   "cat": true,
-   "vet": true,
-   "facts": [
-    {
-     "k": "受け入れ条件",
-     "v": "この病院での1年以内の混合ワクチンが必要。前日までに予約。診療時間外の預かり・お迎えは基本的にしない",
-     "src": "https://noba-ah.com/pethotel/",
-     "by": "site",
-     "checked": "2026-12-16"
-    },
-    {
-     "k": "部屋",
-     "v": "ご飯は朝9時前と18時ごろ（投薬も同じ時間）。ご飯の前に病院の敷地内を軽く散歩する",
-     "src": "https://noba-ah.com/pethotel/",
-     "by": "site",
-     "checked": "2026-12-16"
-    }
-   ],
-   "checked": "2026-12-16"
-  },
-  {
    "id": "PHdede577f",
    "name": "前田動物病院",
    "prefs": [
@@ -124798,6 +124889,74 @@
      "v": "預け入れ・お迎えは診察時間内。診療9:00〜12:00／16:00〜19:30（月〜土の午後の診療受付は19:00まで）。水曜と日祝午後は休診。事前予約制。",
      "label": "公式サイト",
      "src": "https://www.pokke-animal.com/pet-hotel/",
+     "checked": "2026-12-19"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHdcd4fa85",
+   "name": "三鷹台動物病院",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "三鷹市",
+   "url": "https://mitakadai-ah.com/pethotel/",
+   "addr": "東京都三鷹市井の頭2-1-3",
+   "services": "犬・猫専門の動物病院のペットホテル。犬は30kgまで体重別（大型犬は体高・体長で預かれないことがある）",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "max_kg": 30,
+   "vet": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "受け渡しは診察時間内。9:00〜12:00／16:00〜19:00。木曜と日曜・祝日午後は休診。予約制。",
+     "label": "公式サイト",
+     "src": "https://mitakadai-ah.com/pethotel/",
+     "checked": "2026-12-19"
+    },
+    {
+     "k": "定休日",
+     "v": "木曜、日曜・祝日午後は休診。ホテルの受け渡しは診察時間内。",
+     "label": "公式サイト",
+     "src": "https://mitakadai-ah.com/pethotel/",
+     "checked": "2026-12-19"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHd70fc64f",
+   "name": "かみがいち動物病院",
+   "prefs": [
+    "広島県"
+   ],
+   "city": "広島市安芸区",
+   "url": "https://kamigaichi-ah.com/hotel.html",
+   "addr": "広島県広島市安芸区船越南1丁目5-13",
+   "services": "動物病院のペットホテル。わんちゃんと猫ちゃんの部屋は分かれ、大型犬は2部屋分を使う。犬は40kgまで、猫・小動物も",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "max_kg": 40,
+   "vet": true,
+   "small": true,
+   "separate": "犬と猫の部屋は別",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "要予約。受け渡しは診療時間内（9:00〜12:00／15:00〜19:30、日祝も通常どおり）。診療受付は終了30分前まで。預け入れ前に健康確認あり。年末年始・学会等は臨時休診の場合あり。",
+     "label": "公式サイト",
+     "src": "https://kamigaichi-ah.com/hotel.html",
+     "checked": "2026-12-19"
+    },
+    {
+     "k": "定休日",
+     "v": "定期の休診日なし、日祝も通常診療。年末年始や学会参加時は臨時休診の場合あり。ホテルの受け渡しは診療時間内。",
+     "label": "公式サイト",
+     "src": "https://kamigaichi-ah.com/hotel.html",
      "checked": "2026-12-19"
     }
    ],
@@ -128415,47 +128574,6 @@
    "checked": "2026-12-16"
   },
   {
-   "id": "PHC264",
-   "name": "ペットホテル・トリミングサロン麻布十番ダンボ市川店",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "市川市",
-   "url": "https://dumbo-azabu10ban.jp/ichikawa/",
-   "services": "ペットホテル",
-   "cat": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "お電話の受付時間は10:00~19:00 、 メールでのお問合せ、メールフォームでのご予約 なら24時間 受け付けています。",
-     "src": "https://dumbo-azabu10ban.jp/petsitter/contact.php",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHk239306",
-   "name": "ペットシッターアビー",
-   "prefs": [
-    "兵庫県"
-   ],
-   "city": "神戸市東灘区",
-   "url": "https://petsabbey.com/",
-   "services": "ペットホテル、しつけ、ペットシッター、送迎",
-   "facts": [
-    {
-     "k": "定休日",
-     "v": "休業日− 不定休",
-     "src": "https://petsabbey.com/profile/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PH015",
    "name": "Pet Care House OCEAN",
    "prefs": [
@@ -128506,8 +128624,82 @@
      "src": "https://www.pch-ocean.com/hotel.html",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "来店時はリード着用。飼い主の身分証、かかりつけ病院の診察券、1年以内のワクチン接種証明書を持参（コピーを保管）。ノミ・ダニ等の外部寄生虫は事前予防が前提。",
+     "label": "公式サイト",
+     "src": "http://www.pch-ocean.com/hotel.html",
+     "checked": "2026-12-19"
     }
    ]
+  },
+  {
+   "id": "PHdf459f7a",
+   "name": "ペットサロン アベニール",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "静岡市葵区",
+   "url": "http://www.avenir-p.com/hotel/",
+   "addr": "静岡県静岡市葵区竜南1-5-2",
+   "services": "ペットサロンのホテル。犬（大型犬・超大型犬も）・ねこ・小動物を預かる。送迎あり（有料）。2頭以上・3泊以上は10%割引",
+   "cat": true,
+   "pickup": true,
+   "large": true,
+   "large_basis": "料金表",
+   "small": true,
+   "facts": [
+    {
+     "k": "送迎",
+     "v": "ホテルの送迎あり。片道・往復の案内あり。店舗からの距離で料金が変わり、遠方など一部地域は対象外。",
+     "label": "公式サイト",
+     "src": "http://www.avenir-p.com/hotel/",
+     "checked": "2026-12-19"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PHC264",
+   "name": "ペットホテル・トリミングサロン麻布十番ダンボ市川店",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "市川市",
+   "url": "https://dumbo-azabu10ban.jp/ichikawa/",
+   "services": "ペットホテル",
+   "cat": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "お電話の受付時間は10:00~19:00 、 メールでのお問合せ、メールフォームでのご予約 なら24時間 受け付けています。",
+     "src": "https://dumbo-azabu10ban.jp/petsitter/contact.php",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "PHk239306",
+   "name": "ペットシッターアビー",
+   "prefs": [
+    "兵庫県"
+   ],
+   "city": "神戸市東灘区",
+   "url": "https://petsabbey.com/",
+   "services": "ペットホテル、しつけ、ペットシッター、送迎",
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "休業日− 不定休",
+     "src": "https://petsabbey.com/profile/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PH044",
@@ -130308,24 +130500,6 @@
    "checked": "2026-12-16"
   },
   {
-   "id": "PHdf459f7a",
-   "name": "ペットサロン アベニール",
-   "prefs": [
-    "静岡県"
-   ],
-   "city": "静岡市葵区",
-   "url": "http://www.avenir-p.com/hotel/",
-   "addr": "静岡県静岡市葵区竜南1-5-2",
-   "services": "ペットサロンのホテル。犬（大型犬・超大型犬も）・ねこ・小動物を預かる。送迎あり（有料）。2頭以上・3泊以上は10%割引",
-   "cat": true,
-   "pickup": true,
-   "large": true,
-   "large_basis": "料金表",
-   "small": true,
-   "facts": [],
-   "checked": "2026-12-16"
-  },
-  {
    "id": "PHd3aeb7c8",
    "name": "鷹匠ペットクリニック",
    "prefs": [
@@ -130368,24 +130542,6 @@
    "url": "https://www.birthday-0717.com/lp_hotel",
    "addr": "三重県津市雲出本郷町595-1",
    "services": "トリミングサロンのペットホテル",
-   "facts": [],
-   "checked": "2026-12-16"
-  },
-  {
-   "id": "PHdcd4fa85",
-   "name": "三鷹台動物病院",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "三鷹市",
-   "url": "https://mitakadai-ah.com/pethotel/",
-   "addr": "東京都三鷹市井の頭2-1-3",
-   "services": "犬・猫専門の動物病院のペットホテル。犬は30kgまで体重別（大型犬は体高・体長で預かれないことがある）",
-   "cat": true,
-   "large": true,
-   "large_basis": "料金表",
-   "max_kg": 30,
-   "vet": true,
    "facts": [],
    "checked": "2026-12-16"
   },
@@ -130460,26 +130616,6 @@
    "url": "https://riohau.com/",
    "addr": "広島県広島市安佐北区口田南3-32-19",
    "services": "トリミングサロンのペットホテル",
-   "facts": [],
-   "checked": "2026-12-16"
-  },
-  {
-   "id": "PHd70fc64f",
-   "name": "かみがいち動物病院",
-   "prefs": [
-    "広島県"
-   ],
-   "city": "広島市安芸区",
-   "url": "https://kamigaichi-ah.com/hotel.html",
-   "addr": "広島県広島市安芸区船越南1丁目5-13",
-   "services": "動物病院のペットホテル。わんちゃんと猫ちゃんの部屋は分かれ、大型犬は2部屋分を使う。犬は40kgまで、猫・小動物も",
-   "cat": true,
-   "large": true,
-   "large_basis": "料金表",
-   "max_kg": 40,
-   "vet": true,
-   "small": true,
-   "separate": "犬と猫の部屋は別",
    "facts": [],
    "checked": "2026-12-16"
   },
