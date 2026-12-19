@@ -19234,6 +19234,102 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH075",
+   "name": "ゆう動物病院",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "豊中市",
+   "url": "https://www.you-ac.com/pet-hotel.html",
+   "large": true,
+   "services": "動物病院のペットホテル（犬・猫・うさぎ）",
+   "cat": true,
+   "vet": true,
+   "max_kg": 50,
+   "large_basis": "料金表",
+   "trust": {
+    "reg": {
+     "no": "01608-2",
+     "kind": "保管",
+     "checked": "2026-11-16",
+     "auth": "大阪府",
+     "by": "registry",
+     "src": "https://www.pref.osaka.lg.jp/o120200/doaicenter/doaicenter/gyoushakoukai.html",
+     "registry": {
+      "name": "大阪府",
+      "asof": "2026-10-17",
+      "page": "https://www.pref.osaka.lg.jp/o120200/doaicenter/doaicenter/gyoushakoukai.html"
+     }
+    }
+   },
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "診療時間は9:00〜11:45、16:30〜19:15。LINE受付は7:00〜11:00／14:30〜18:30。",
+     "src": "https://www.you-ac.com/pet-hotel.html",
+     "by": "site",
+     "checked": "2026-12-19"
+    },
+    {
+     "k": "駐車場",
+     "v": "（駐車場：5台）",
+     "src": "https://www.you-ac.com/pet-hotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "混合ワクチン証明書（※当院で接種済の方は不要）",
+     "src": "https://www.you-ac.com/pet-hotel.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "対象の動物",
+     "v": "毎日のお世話の際に扉を開けると飛び出すような 逃走癖のある猫ちゃんはお預かりできません。",
+     "src": "https://www.you-ac.com/pet-hotel.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "ペットホテル1泊2日：小型犬（10kgまで）3,500円・中型犬（20kgまで）4,500円",
+     "src": "https://www.you-ac.com/pet-hotel.html",
+     "by": "site",
+     "checked": "2026-12-04",
+     "yen": 3500
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "予約は3か月前から。1か月以内のノミ・マダニ予防が必要。10歳以上・持病がある・1年以上来院していない場合は断ることがある",
+     "src": "https://www.you-ac.com/pet-hotel.html",
+     "by": "site",
+     "checked": "2026-12-06"
+    },
+    {
+     "k": "部屋",
+     "v": "小動物は小ケージ（最大60cm・90cm）。そのほかの動物はケージを持ち込み",
+     "src": "https://www.you-ac.com/pet-hotel.html",
+     "by": "site",
+     "checked": "2026-12-06"
+    },
+    {
+     "k": "預かり期間",
+     "v": "預け入れ・お迎えは診療時間内（休診日は受け渡し不可）。",
+     "src": "https://www.you-ac.com/pet-hotel.html",
+     "by": "site",
+     "checked": "2026-12-19"
+    },
+    {
+     "k": "定休日",
+     "v": "木曜・祝日・第1日曜・第1以外の日曜午後・臨時休診日はチェックイン・チェックアウト不可。翌日の診療時間に対応。",
+     "src": "https://www.you-ac.com/pet-hotel.html",
+     "by": "site",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
    "id": "PH041",
    "name": "ヌーノクラブ新井薬師店",
    "prefs": [
@@ -19723,95 +19819,6 @@
      "src": "https://nekobeya.pechika.jp/houses/koshigaya.html",
      "by": "site",
      "checked": "2026-12-17"
-    }
-   ]
-  },
-  {
-   "id": "PH075",
-   "name": "ゆう動物病院",
-   "prefs": [
-    "大阪府"
-   ],
-   "city": "豊中市",
-   "url": "https://www.you-ac.com/pet-hotel.html",
-   "large": true,
-   "services": "動物病院のペットホテル（犬・猫・うさぎ）",
-   "cat": true,
-   "vet": true,
-   "max_kg": 50,
-   "large_basis": "料金表",
-   "trust": {
-    "reg": {
-     "no": "01608-2",
-     "kind": "保管",
-     "checked": "2026-11-16",
-     "auth": "大阪府",
-     "by": "registry",
-     "src": "https://www.pref.osaka.lg.jp/o120200/doaicenter/doaicenter/gyoushakoukai.html",
-     "registry": {
-      "name": "大阪府",
-      "asof": "2026-10-17",
-      "page": "https://www.pref.osaka.lg.jp/o120200/doaicenter/doaicenter/gyoushakoukai.html"
-     }
-    }
-   },
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "LINE受付時間：7:00~11:00/14:30-18:30",
-     "src": "https://www.you-ac.com/pet-hotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "（駐車場：5台）",
-     "src": "https://www.you-ac.com/pet-hotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "混合ワクチン証明書（※当院で接種済の方は不要）",
-     "src": "https://www.you-ac.com/pet-hotel.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "対象の動物",
-     "v": "毎日のお世話の際に扉を開けると飛び出すような 逃走癖のある猫ちゃんはお預かりできません。",
-     "src": "https://www.you-ac.com/pet-hotel.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "ペットホテル1泊2日：小型犬（10kgまで）3,500円・中型犬（20kgまで）4,500円",
-     "src": "https://www.you-ac.com/pet-hotel.html",
-     "by": "site",
-     "checked": "2026-12-04",
-     "yen": 3500
-    },
-    {
-     "k": "受け入れ条件",
-     "v": "予約は3か月前から。1か月以内のノミ・マダニ予防が必要。10歳以上・持病がある・1年以上来院していない場合は断ることがある",
-     "src": "https://www.you-ac.com/pet-hotel.html",
-     "by": "site",
-     "checked": "2026-12-06"
-    },
-    {
-     "k": "部屋",
-     "v": "小動物は小ケージ（最大60cm・90cm）。そのほかの動物はケージを持ち込み",
-     "src": "https://www.you-ac.com/pet-hotel.html",
-     "by": "site",
-     "checked": "2026-12-06"
-    },
-    {
-     "k": "預かり期間",
-     "v": "お預かり・お迎えは診察時間内。木曜・祝日・日曜午後・臨時休診日はチェックイン・チェックアウトできない",
-     "src": "https://www.you-ac.com/pet-hotel.html",
-     "by": "site",
-     "checked": "2026-12-06"
     }
    ]
   },
@@ -33477,10 +33484,10 @@
     },
     {
      "k": "予約のしかた",
-     "v": "ご宿泊・一時預かりのご予約・ご相談はお電話またはフォームにてお気軽にお問い合わせください。",
+     "v": "宿泊・一時預かりの予約は電話またはフォーム。",
      "src": "https://ke-aloha2018.com/aboutus/",
      "by": "site",
-     "checked": "2026-11-23"
+     "checked": "2026-12-19"
     },
     {
      "k": "対象の動物",
@@ -43259,10 +43266,10 @@
     },
     {
      "k": "送迎",
-     "v": "弊社は無料送迎サービスがご利用頂けますので、大変お得です。",
-     "src": "https://azabupet.jp/faq/",
+     "v": "ホテルスタッフが自宅と店舗間を送迎（要予約）。無料送迎は一部エリアのみ。対象エリア・料金は要確認。",
+     "src": "https://azabupet.jp/service/hotel/",
      "by": "site",
-     "checked": "2026-11-29"
+     "checked": "2026-12-19"
     },
     {
      "k": "様子の報告",
