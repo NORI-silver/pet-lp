@@ -769,7 +769,7 @@ def _too_big(h):
     # 2026-11-27 マップへ飛ぶ口コミのリンクを外した。以前の件数の決め方（リンクの分だけ重い前提で作った余裕）を変えないよう、外す前と同じ重さの見積もりを足して測る。
     return len(gzip.compress((h + _star_pad(h)).encode("utf-8"), 9)) > _EST_LIMIT  # あとで cardskin.py がカードの形をそろえて少し重くなるので、余裕を残す
 
-def _trim(h, keep, retained=(), exact=False):
+def _trim(h, keep, retained=(), exact=False, smallest=False):
     """全国のページで重すぎるとき、都道府県ごとの箱（emg-pref、見出しに県のページへのリンク）に最初の keep 件だけ残し、のこりは県のページへのリンクにする（施設は県のページにすべて載っている。tests/info-light の「上限を超えたら県のページへのリンクに」）"""
     out, i = [], 0
     for sm in re.finditer(r'<section class="emg-pref"[^>]*>', h):
@@ -787,6 +787,8 @@ def _trim(h, keep, retained=(), exact=False):
         # 2026-11-30 あとから足した老犬デイケア・訪問介護（id が RD で始まる）は、前から全国のページに出ていた施設を押し出さないよう後ろに回す
         _rd = lambda n: 'data-fid="RD' in sec[cards[n].start():cards[n].start() + 400]
         normal = iter(sorted((n for n in range(len(cards)) if n not in pinned), key=_rd))
+        if smallest and exact and not pinned:  # 2026-12-19 ペットホテルの全国のページ：固定した施設のない県は、いちばん軽いカード1件を出す（施設に公式サイトの事実を足すたびに、その県の1件が入れかわって全国のページが重さの上限をこえないように。のこりは県のページへのリンク）
+            normal = iter(sorted((n for n in range(len(cards)) if n not in pinned), key=lambda n: (_end(sec, cards[n].start(), "div") - cards[n].start(), n)))
         included = pinned if (exact and pinned) else pinned | {next(normal) for _ in range(max(0, (1 if exact else keep) - len(pinned)))}  # exact：固定した施設だけを出す（ペットホテル。件数をずらさない）。2026-12-17 固定した施設のない県（あとからホテルを足した鳥取・山口・佐賀・宮崎など）は1件だけ出して、のこりは県のページへのリンクにする（県ごと2件だと全国のページが重さの見積もりを超えて作りかえられなくなるため）
         parts, j, cut = [], 0, 0
         for n, m in enumerate(cards):
@@ -978,7 +980,7 @@ def build(ROOT):
             # 全部の施設を並べる全国のページが重すぎるときは、県ごとに数件だけ残して県のページへのリンクにする（写真のない古い形のまま残さない）
             for keep in (n for n in (8, 6, 4, 3, 2) if summary_max is None or n <= summary_max):
                 if h2 is not None: break
-                h2 = _one(_trim(h, keep, retained, exact=(d in ("pet-hotel", "rojin-home"))), conf, fbn)
+                h2 = _one(_trim(h, keep, retained, exact=(d in ("pet-hotel", "rojin-home")), smallest=(d == "pet-hotel")), conf, fbn)
                 if h2 is not None: print(f"faccard: 重いので県ごとに{keep}件まで", os.path.relpath(p, ROOT))
             mp = os.path.join(base, "more.json")
             if h2 is None and base != os.path.join(ROOT, d):  # 県のページは全部の施設を残し、「そのほか」の中身だけ別のファイルに
