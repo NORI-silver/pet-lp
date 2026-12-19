@@ -1725,6 +1725,8 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
   var EXT = {on: false, ids: {}};
   try { fetch("/ext-ids.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ids) { EXT = j; if (typeof quoteCards !== "undefined" && quoteCards.length) drawCards(); syncOpenNote(); } }).catch(function(){}); } catch (e) {}
   function extOk(cat, id){ var staff = false; try { staff = localStorage.getItem("petStaff") === "1"; } catch (e) {} return (EXT.on || staff) && (EXT.ids[cat] || []).indexOf(id) >= 0; }
+  // 会社への1通目は町名まで（番地・建物は送らない）。「久米1635-1（所沢市）」→「久米（所沢市）」。2026-12-19 番地のまま送っていたのを直した
+  function extPlace(a){ var m = String(a || "").match(/^(.*?)(（[^（）]*）)?$/); var t = extTown(m[1]); return (t || m[1].replace(/[0-9０-９].*$/, "")).trim() + (m[2] || ""); }
   function extTown(a){ return String(a || "").replace(/〒?\s*\d{3}[-‐ー−]?\d{4}\s*/, "").replace(/[0-9０-９].*$/, "").replace(/[一二三四五六七八九十〇]+(丁目|番地?|号).*$/, "").trim(); }
   function extFields(){
     var fd = new FormData(form), v = function(n){ return String(fd.get(n) || "").trim(); };
@@ -1735,7 +1737,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     }).filter(Boolean);
     var cage = Array.prototype.map.call(form.querySelectorAll("input[name$=_cage]:checked"), function(x){ return x.value; }).filter(function(x){ return x !== "どれでも"; });
     var trip = v("trip") === "往復" ? "往復" + (v("ret_date") && v("ret_hour") ? "（帰り " + v("ret_date").replace(/^\d{4}-0?(\d+)-0?(\d+)$/, "$1月$2日") + " " + v("ret_hour") + ":" + (v("ret_minute") || "00").padStart(2, "0") + "）" : "") : "片道";
-    var f = [["when", at], ["from", v("pickup")], ["to", v("dropoff")], ["trip", trip], ["pets", pets.join("・")], ["riders", v("riders")], ["cage", [cage.length ? "ケージ：" + cage.join("・") : "", v("luggage") ? "荷物：" + v("luggage") : ""].filter(Boolean).join("／")], ["memo", v("notes").slice(0, 200)]];
+    var f = [["when", at], ["from", extPlace(v("pickup"))], ["to", extPlace(v("dropoff"))], ["trip", trip], ["pets", pets.join("・")], ["riders", v("riders")], ["cage", [cage.length ? "ケージ：" + cage.join("・") : "", v("luggage") ? "荷物：" + v("luggage") : ""].filter(Boolean).join("／")], ["memo", v("notes").slice(0, 200)]];
     var ts = 0; if (v("date") && v("hour")) { var d = new Date(v("date") + "T" + String(v("hour")).padStart(2, "0") + ":" + (v("minute") || "00").padStart(2, "0") + ":00+09:00"); ts = d.getTime() || 0; }
     return {f: f, ts: ts};
   }

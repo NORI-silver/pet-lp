@@ -721,6 +721,11 @@ function extMailHtml_(cat, t, id, fv, due) {
 }
 
 // kind=ext_ask：飼い主さまからの問い合わせを受ける
+// 住所を町名までにする（郵便番号・番地・号・建物を外す。「（市）」の書き足しは残す）
+function extTownS_(a) {
+  var m = String(a || '').match(/^(.*?)(（[^（）]*）)?$/), x = m[1].replace(/〒?\s*\d{3}[-‐ー−]?\d{4}\s*/, '').replace(/[0-9０-９].*$/, '').replace(/[一二三四五六七八九十〇]+(丁目|番地?|号).*$/, '').replace(/付近$/, '').trim();
+  return x + (m[2] || '');
+}
 function extAsk_(p) {
   var cat = clip_(p.cat, 20), fid = clip_(p.fid, 40), name = clip_(p.name, 60).trim(), email = clip_(p.email, 120).trim(), tel = clip_(p.tel, 20).replace(/[^\d-]/g, '');
   PAGE_BRAND = extBrand_(cat);
@@ -728,6 +733,7 @@ function extAsk_(p) {
   if (cat !== 'taxi' && extIsPartner_(cat, fid)) return facAsk_(p); // 提携している施設は今までの流れ
   if (cat === 'taxi' && extIsPartner_(cat, fid)) return { ok: false, error: 'partner' }; // 提携しているタクシーは、ふつうの問い合わせ（フォームの送信）で
   var fv = facFields_(p), t = extTarget_(cat, fid, cat === 'taxi' ? '' : p.fname);
+  if (cat === 'taxi') ['from', 'to'].forEach(function (k) { if (fv[k]) fv[k] = extTownS_(fv[k]); }); // 会社には町名まで（番地は送らない）
   if (!t) return { ok: false, error: 'no_route' };
   t.fid = fid;
   var alts = String(p.alts || '').split(',').map(function (x) { return clip_(x, 40).trim(); }).filter(function (x) { return x && x !== fid; }).slice(0, 6);
@@ -754,6 +760,7 @@ function extCreate_(cat, fid, t, o) {
   if (cat === 'taxi' && o.pickupAt) { // タクシーはお迎えの1時間前には返事がそろうように。間に合わないときは送らない
     var lim = new Date(o.pickupAt - 3600e3);
     if (sendAt.getTime() + lag + 30 * 60e3 > lim.getTime()) return { ok: false, error: 'too_late', send_at: extFmt_(sendAt) };
+    if (o.pickupAt - sendAt.getTime() > 26 * 3600e3) due = extDayDue_(new Date(sendAt.getTime() + lag + 24 * 3600e3)); // お迎えが先の日なら1日待つ（2026-12-19 5日後の依頼が2時間で切れた）
     if (due > lim) due = lim;
   }
   var sentToday = x.rows.filter(function (r) { return r['送信日時'] && Utilities.formatDate(new Date(r['送信日時']), 'Asia/Tokyo', 'yyyyMMdd') === today && r['テスト'] !== '○'; }).length;
