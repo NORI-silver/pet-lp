@@ -143,7 +143,7 @@ CSS = ("<style>.emg .tbl{overflow-x:auto;max-width:100%}.pp-tbl th,.pp-tbl td{fo
 def _geo(fname, x):
     ll, _p = geodata.facility_ll(fname, x)
     return {"@type": "GeoCoordinates", "latitude": ll[0], "longitude": ll[1]} if ll else None
-def _page(ctx, *, title, desc, url, crumbs, nm, pts, rows, card, cmp, faq, related, note, cta, ld_main, src_url, ck_iso, quick_src=""):
+def _page(ctx, *, title, desc, url, crumbs, nm, pts, rows, card, cmp, faq, related, note, cta, ld_main, src_url, ck_iso, quick_src="", first_call_src=""):
     e, SITE = ctx["e"], ctx["SITE"]
     _lds = [
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -162,7 +162,7 @@ def _page(ctx, *, title, desc, url, crumbs, nm, pts, rows, card, cmp, faq, relat
 <section class="area-hero">
   <div class="wrap">
     <nav class="crumb" aria-label="パンくずリスト">{crumb}</nav>
-    <h1>{e(nm)}</h1>
+    <h1>{e(nm)}</h1>{f'<p class="emg-note"><a href="{e(first_call_src)}">夜間救急の連絡先を公式サイトで確認</a></p>' if first_call_src else ""}
   </div>
 </section>
 <section style="padding-top:8px">
@@ -336,6 +336,9 @@ def render_hosp(ctx, x):
             if len(_d) <= 160:
                 hdesc = _d
                 break
+    first_call_src = x["url"] if x["id"] == "H080" and fact(x, "来院前の連絡") else ""
+    if first_call_src and hours:
+        hdesc = f"{pf}{x.get('city', '')}・{nm_t}の夜間救急。{hours.rstrip('。')}。受診前の連絡先は公式サイトで確認してください。時間は{ck}時点。"
     return _page(ctx, title=title, desc=hdesc, url=url,
                  crumbs=[("ペットタクシー予約窓口", "/"), ("条件でさがす動物病院", "/hospital/"), ("夜間・救急", "/hospital/night/"), (pf, f"/hospital/night/{slug}/")],
                  nm=nm, pts=pts, rows=_rows(e, x, H_KEYS), card=_card(e, "hosp", x, "病院", rid), cmp=cmp, faq=faq,
@@ -344,7 +347,7 @@ def render_hosp(ctx, x):
                           + ([("夜間の動物病院の診察料と支払い総額の違い", "/guide/night-vet-fee/")] if quick else []),
                  note=f"当サイトは{e(nm)}とは別の運営で、病院からお金をもらっていません。おすすめや順位ではありません。受付時間や受け入れは変わることがあるので、行く前に必ず病院に電話で確かめてください。",
                  cta="<h2>急ぎでない通院は、ペットタクシーで</h2><p>再診や検査など急ぎでない通院は、ペットタクシーを前もって頼めます。夜間の急病で移動の手段がないときは、下の「緊急の連絡先・搬送の会社」から搬送の会社に直接ご連絡ください。</p>",
-                 ld_main=ld_main, src_url=x["url"], ck_iso=ck_iso, quick_src=quick.get("src", ""))
+                 ld_main=ld_main, src_url=x["url"], ck_iso=ck_iso, quick_src=quick.get("src", ""), first_call_src=first_call_src)
 
 
 # ---- 犬と泊まれる宿 ----
