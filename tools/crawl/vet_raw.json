@@ -1,316 +1,318 @@
 {
- "_note": "batch136 伊丹・三田・彦根・瀬戸・尾張旭・半田",
- "search": [
+ "_note": "batch137 伊丹・三田・彦根・瀬戸・尾張旭・半田の公式サイト",
+ "search": [],
+ "fetch": [
   {
-   "pref": "兵庫県",
-   "q": "けやき台動物病院 三田市",
-   "id": "G50666"
+   "pref": "",
+   "url": "https://www.keyakidaiah.com/",
+   "id": "G50666",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "クローバー動物病院 伊丹市",
-   "id": "G50671"
+   "pref": "",
+   "url": "https://www.ikedapetclinic.com/",
+   "id": "G25041",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "滋賀県",
-   "q": "生駒動物病院 彦根市",
-   "id": "G25038"
+   "pref": "",
+   "url": "https://www.mt-noda.info/",
+   "id": "G25043",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "滋賀県",
-   "q": "坂本犬猫病院 彦根市",
-   "id": "G25039"
+   "pref": "",
+   "url": "https://nishimura-ah.com/",
+   "id": "G25044",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "滋賀県",
-   "q": "谷動物病院 彦根市",
-   "id": "G25040"
+   "pref": "",
+   "url": "https://www.minamihikonevh.com/",
+   "id": "G25045",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "滋賀県",
-   "q": "いけだペットクリニック 彦根市 動物病院",
-   "id": "G25041"
+   "pref": "",
+   "url": "https://www.hikone-inuneko.com/",
+   "id": "G25046",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "滋賀県",
-   "q": "柴山動物病院 彦根市",
-   "id": "G25042"
+   "pref": "",
+   "url": "https://bell-ah.com/",
+   "id": "G25047",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "滋賀県",
-   "q": "野田山動物病院 彦根市",
-   "id": "G25043"
+   "pref": "",
+   "url": "https://www.nagata-animal.com/",
+   "id": "G28097",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "滋賀県",
-   "q": "にしむら動物病院 彦根市",
-   "id": "G25044"
+   "pref": "",
+   "url": "https://www.honjo-ah.com/",
+   "id": "G50032",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "滋賀県",
-   "q": "南彦根どうぶつ病院 彦根市",
-   "id": "G25045"
+   "pref": "",
+   "url": "https://sophia-vet.com/",
+   "id": "G50091",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "滋賀県",
-   "q": "彦根犬猫病院 彦根市",
-   "id": "G25046"
+   "pref": "",
+   "url": "http://www.tokiwa-ah.com/",
+   "id": "G50209",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "滋賀県",
-   "q": "ベルどうぶつ病院 彦根市",
-   "id": "G25047"
+   "pref": "",
+   "url": "https://www.matsubara-ahp.com/",
+   "id": "G50223",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "ながた動物病院 伊丹市",
-   "id": "G28097"
+   "pref": "",
+   "url": "https://www.s-sugar-ah.com/",
+   "id": "G50266",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "三田獣医科医院 三田市 動物病院",
-   "id": "G28139"
+   "pref": "",
+   "url": "http://www.vet-mizukoshi.com/",
+   "id": "G50446",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "新三田イシモト動物病院 三田市",
-   "id": "G28141"
+   "pref": "",
+   "url": "https://maria-ah.com/",
+   "id": "G50452",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "本庄動物病院 三田市",
-   "id": "G50032"
+   "pref": "",
+   "url": "https://hashimoto-vet.com/",
+   "id": "G50522",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "北浦動物病院 三田市",
-   "id": "G50043"
+   "pref": "",
+   "url": "https://www.narita-ah.com/",
+   "id": "G50542",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "南が丘動物病院・三田駅前動物医療センター 三田市",
-   "id": "G50085"
+   "pref": "",
+   "url": "https://tom-animal.com/",
+   "id": "G50564",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "愛知県",
-   "q": "動物病院ソフィア 瀬戸市",
-   "id": "G50091"
+   "pref": "",
+   "url": "https://topazpc.jp/",
+   "id": "G50567",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "生尾どうぶつ病院 三田市",
-   "id": "G50180"
+   "pref": "",
+   "url": "https://www.tanaka-ah.com/",
+   "id": "G50595",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "愛知県",
-   "q": "植村動物病院 尾張旭市",
-   "id": "G50208"
+   "pref": "",
+   "url": "https://www.kotani-ah.com/",
+   "id": "G50657",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "常磐動物病院 伊丹市",
-   "id": "G50209"
+   "pref": "",
+   "url": "https://kawaseac.jimdofree.com/",
+   "id": "G50703",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "松田動物病院 伊丹市",
-   "id": "G50218"
+   "pref": "",
+   "url": "http://woodytown.p-kit.com/",
+   "id": "G50741",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "愛知県",
-   "q": "松原動物病院 半田市",
-   "id": "G50223"
+   "pref": "",
+   "url": "https://with-animal-hospital.com/",
+   "id": "G50747",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "三田シュガー動物病院 三田市",
-   "id": "G50266"
+   "pref": "",
+   "url": "https://itami-inuneko.jp/",
+   "id": "G50758",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "伊丹動物医療センター 伊丹市 動物病院",
-   "id": "G50374"
+   "pref": "",
+   "url": "https://anfa-animal.com/",
+   "id": "G50771",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "愛知県",
-   "q": "みずこし動物病院 尾張旭市",
-   "id": "G50446"
+   "pref": "",
+   "url": "https://aoki-ah2008.com/",
+   "id": "G50805",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "愛知県",
-   "q": "マリア動物病院 尾張旭市",
-   "id": "G50452"
+   "pref": "",
+   "url": "https://hiiragi-anicli.com/",
+   "id": "G51139",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "愛知県",
-   "q": "ポポロ動物病院 半田市",
-   "id": "G50463"
+   "pref": "",
+   "url": "https://handananohana-ah.com/",
+   "id": "G51140",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "愛知県",
-   "q": "ハシモト動物病院 瀬戸市",
-   "id": "G50522"
+   "pref": "",
+   "url": "https://www.setokenkou.com/",
+   "id": "G51143",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "愛知県",
-   "q": "バウワウ動物病院 瀬戸市",
-   "id": "G50523"
+   "pref": "",
+   "url": "http://iwai-ah.net/",
+   "id": "G51180",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "愛知県",
-   "q": "なりた犬猫病院 半田市",
-   "id": "G50542"
+   "pref": "",
+   "url": "https://www.kouei-pet.com/",
+   "id": "G51273",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "トム動物病院 三田市",
-   "id": "G50564"
+   "pref": "",
+   "url": "https://www.tounomachi-ah.com/",
+   "id": "G51303",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "トパーズ犬猫クリニック 伊丹市 動物病院",
-   "id": "G50567"
+   "pref": "",
+   "url": "http://www.kaivet.com/",
+   "id": "G51305",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "たなか動物病院 伊丹市",
-   "id": "G50595"
+   "pref": "",
+   "url": "https://35hana.com/",
+   "id": "G51308",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "コタニ動物病院 伊丹市",
-   "id": "G50657"
+   "pref": "",
+   "url": "https://www.harayamadai-ac.com/",
+   "id": "G51310",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "愛知県",
-   "q": "かわせ動物病院 尾張旭市",
-   "id": "G50703"
+   "pref": "",
+   "url": "https://shinanopetclinic.web.fc2.com/",
+   "id": "G51311",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "ウッディタウン動物病院 三田市",
-   "id": "G50741"
+   "pref": "",
+   "url": "https://www.vets-ac.com/",
+   "id": "G51356",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "兵庫県",
-   "q": "ウィズ動物病院 伊丹市",
-   "id": "G50747"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "いたみ犬猫病院 伊丹市",
-   "id": "G50758"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "アンファ動物病院 三田市",
-   "id": "G50771"
-  },
-  {
-   "pref": "兵庫県",
-   "q": "あおき動物病院 伊丹市",
-   "id": "G50805"
-  },
-  {
-   "pref": "愛知県",
-   "q": "知多大動物病院 半田市",
-   "id": "G51128"
-  },
-  {
-   "pref": "愛知県",
-   "q": "伊藤獣医科 半田市 動物病院",
-   "id": "G51132"
-  },
-  {
-   "pref": "愛知県",
-   "q": "ひいらぎ動物病院 半田市",
-   "id": "G51139"
-  },
-  {
-   "pref": "愛知県",
-   "q": "半田なのはな動物病院 半田市",
-   "id": "G51140"
-  },
-  {
-   "pref": "愛知県",
-   "q": "瀬戸健滉動物病院 瀬戸市",
-   "id": "G51143"
-  },
-  {
-   "pref": "愛知県",
-   "q": "てらざわ犬猫病院 瀬戸市",
-   "id": "G51153"
-  },
-  {
-   "pref": "愛知県",
-   "q": "榊原獣医科クリニック 半田市 動物病院",
-   "id": "G51163"
-  },
-  {
-   "pref": "愛知県",
-   "q": "小栗獣医科医院 半田市 動物病院",
-   "id": "G51176"
-  },
-  {
-   "pref": "愛知県",
-   "q": "いわい動物病院 瀬戸市",
-   "id": "G51180"
-  },
-  {
-   "pref": "愛知県",
-   "q": "新井獣医科病院 尾張旭市",
-   "id": "G51188"
-  },
-  {
-   "pref": "愛知県",
-   "q": "こうえいペットクリニック 半田市 動物病院",
-   "id": "G51273"
-  },
-  {
-   "pref": "愛知県",
-   "q": "陶のまちどうぶつ病院 瀬戸市",
-   "id": "G51303"
-  },
-  {
-   "pref": "愛知県",
-   "q": "かい動物病院 尾張旭市",
-   "id": "G51305"
-  },
-  {
-   "pref": "愛知県",
-   "q": "あさひ動物病院 尾張旭市",
-   "id": "G51306"
-  },
-  {
-   "pref": "愛知県",
-   "q": "おおきた動物病院 尾張旭市",
-   "id": "G51307"
-  },
-  {
-   "pref": "愛知県",
-   "q": "三郷hanaどうぶつ病院 尾張旭市",
-   "id": "G51308"
-  },
-  {
-   "pref": "愛知県",
-   "q": "原山台動物病院 瀬戸市",
-   "id": "G51310"
-  },
-  {
-   "pref": "愛知県",
-   "q": "品野ペットクリニック 瀬戸市 動物病院",
-   "id": "G51311"
-  },
-  {
-   "pref": "愛知県",
-   "q": "新瀬戸どうぶつ病院 瀬戸市",
-   "id": "G51356"
-  },
-  {
-   "pref": "愛知県",
-   "q": "ずいほう動物病院 尾張旭市",
-   "id": "G51597"
+   "pref": "",
+   "url": "https://www7b.biglobe.ne.jp/~zuiho-vet/",
+   "id": "G51597",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   }
- ],
- "fetch": []
+ ]
 }
