@@ -1,35 +1,30 @@
 {
- "_note": "batch130 岩見沢",
- "search": [
-  {
-   "pref": "北海道",
-   "q": "安藤動物病院 岩見沢市",
-   "id": "G01222"
-  },
-  {
-   "pref": "北海道",
-   "q": "山本動物クリニック 岩見沢市",
-   "id": "G01229"
-  },
-  {
-   "pref": "北海道",
-   "q": "岩見沢インター動物病院",
-   "id": "G01230"
-  },
-  {
-   "pref": "北海道",
-   "q": "アニマルクリニック・セノウ 岩見沢",
-   "id": "G01225"
-  }
- ],
+ "_note": "batch131 岩見沢 獣医師会",
+ "search": [],
  "fetch": [
   {
-   "pref": "",
-   "url": "http://www.paretto-since2012.com/",
-   "id": "G01226",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/animal/%E5%AE%89%E8%97%A4%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-4/",
+   "id": "G01222",
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/animal/%E5%B1%B1%E6%9C%AC%E5%8B%95%E7%89%A9%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF-4/",
+   "id": "G01229",
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/animal/%E5%B2%A9%E8%A6%8B%E6%B2%A2%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2-4/",
+   "id": "G01230",
+   "max": 0
+  },
+  {
+   "pref": "北海道",
+   "url": "https://www.hokkaido-juishikai.jp/animal/%E3%82%A2%E3%83%8B%E3%83%9E%E3%83%AB%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E3%83%BB%E3%82%BB%E3%83%8E%E3%82%A6-4/",
+   "id": "G01225",
+   "max": 0
   }
  ]
 }
