@@ -44,7 +44,25 @@
   IDS = IDS.filter(function(x){ return x; });
   if (!IDS.length || location.hostname !== "pet.shiokonbu.com") return;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function(){ dataLayer.push(arguments); };
+  // 問い合わせ（generate_lead）は「1人1回」で数える（2026-12-20 デザイン係・票 20261217-pet-02）。同じ端末から最初の問い合わせのあと
+  // 24時間以内に送られた分は generate_lead_repeat に名前を変えて送る（中身は同じ）。キーイベントの数が同じ人の連打でふくらまないように。
+  // 端末に覚えるのは最初に送った時刻だけ（お名前・連絡先・入力内容は覚えない・送らない）。lead_n＝その24時間の中で何回目か
+  var LEAD_GAP = 864e5;
+  function args(){ return arguments; }
+  window.gtag = function(){
+    var a = arguments;
+    if (a[0] === "event" && a[1] === "generate_lead") {
+      var now = Date.now(), at = 0, n = 0, p = {}, k;
+      try { at = +localStorage.getItem("petLeadAt") || 0; n = +localStorage.getItem("petLeadN") || 0; } catch (e) {}
+      if (!at || now - at >= LEAD_GAP) { at = now; n = 0; }
+      n++;
+      try { localStorage.setItem("petLeadAt", String(at)); localStorage.setItem("petLeadN", String(n)); } catch (e) {}
+      for (k in (a[2] || {})) p[k] = a[2][k];
+      p.lead_n = n;
+      a = args("event", n > 1 ? "generate_lead_repeat" : "generate_lead", p);
+    }
+    dataLayer.push(a);
+  };
   gtag("js", new Date());
   // URL の受付番号・署名・見本のリンクなどは送らない。広告の印（utm_…・gclid）だけ残す（2026-11-08）
   function clean(u){
