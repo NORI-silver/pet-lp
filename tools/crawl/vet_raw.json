@@ -1,110 +1,95 @@
 {
- "_note": "batch159",
- "search": [],
+ "_note": "batch160",
+ "search": [
+  {
+   "pref": "埼玉県",
+   "q": "所沢市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:所沢市"
+  },
+  {
+   "pref": "埼玉県",
+   "q": "上尾市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:上尾市"
+  },
+  {
+   "pref": "埼玉県",
+   "q": "三郷市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:三郷市"
+  },
+  {
+   "pref": "埼玉県",
+   "q": "加須市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:加須市"
+  },
+  {
+   "pref": "埼玉県",
+   "q": "ふじみ野市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:ふじみ野市"
+  },
+  {
+   "pref": "埼玉県",
+   "q": "鴻巣市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:鴻巣市"
+  },
+  {
+   "pref": "埼玉県",
+   "q": "坂戸市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:坂戸市"
+  },
+  {
+   "pref": "埼玉県",
+   "q": "行田市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:行田市"
+  },
+  {
+   "pref": "愛知県",
+   "q": "東海市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:東海市"
+  },
+  {
+   "pref": "京都府",
+   "q": "長岡京市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:長岡京市"
+  },
+  {
+   "pref": "京都府",
+   "q": "京田辺市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:京田辺市"
+  },
+  {
+   "pref": "京都府",
+   "q": "亀岡市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:亀岡市"
+  },
+  {
+   "pref": "愛知県",
+   "q": "長久手市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:長久手市"
+  },
+  {
+   "pref": "愛知県",
+   "q": "大府市 狂犬病予防注射 協力動物病院 一覧",
+   "id": "CITY:大府市"
+  },
+  {
+   "pref": "埼玉県",
+   "q": "site:saitama-vma.org hospital 所沢市",
+   "id": "SVMA:所沢"
+  },
+  {
+   "pref": "埼玉県",
+   "q": "site:saitama-vma.org hospital 上尾市",
+   "id": "SVMA:上尾"
+  }
+ ],
  "fetch": [
   {
-   "pref": "",
-   "url": "http://umemidai-ah.com/",
-   "id": "G26103",
+   "pref": "埼玉県",
+   "url": "https://www.saitama-vma.org/hospital/",
+   "id": "SVMA",
    "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://cosmos2011.com/",
-   "id": "G26104",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://kunimidai-ah.com/",
-   "id": "G26109",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://www.iroha-ac.com/",
-   "id": "G26106",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://www.haruvet.com/",
-   "id": "G26107",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "http://hajiri-ah.com/",
-   "id": "G26108",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://www.emu-vet.jp/",
-   "id": "G12095",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://ohana-pc.com/",
-   "id": "G12098",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://www.ohyama-ah.com/",
-   "id": "G12121",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://haruanimalhospital.com/",
-   "id": "G12122",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://www.yachiyo-ah.jp/",
-   "id": "G50070",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://shiroyamadai-pet.com/",
-   "id": "G50211",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://hase-ah.jp/",
-   "id": "G50518",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "follow": "saitama-vma\\.org/(hospital|area|search|category)",
+   "max": 40
   }
  ]
 }
