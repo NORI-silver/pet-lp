@@ -1,130 +1,127 @@
 {
- "_note": "batch149",
+ "_note": "batch150",
  "search": [
   {
-   "pref": "北海道",
-   "q": "アニマルクリニックセノウ 岩見沢",
-   "id": "G01225"
+   "pref": "千葉県",
+   "q": "流山市 犬の登録 動物病院 一覧",
+   "id": "CITY:流山市"
   },
   {
-   "pref": "北海道",
-   "q": "平岸ペットクリニック 岩見沢院",
-   "id": "G01227"
+   "pref": "長野県",
+   "q": "飯田市 犬の登録 狂犬病 動物病院",
+   "id": "CITY:飯田市"
   },
   {
-   "pref": "北海道",
-   "q": "山本動物クリニック 岩見沢",
-   "id": "G01229"
-  },
-  {
-   "pref": "北海道",
-   "q": "岩見沢インター動物病院",
-   "id": "G01230"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "七里ヶ浜ペットクリニック 鎌倉",
-   "id": "G14042"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "本田獣医科病院 鎌倉",
-   "id": "G14046"
-  },
-  {
-   "pref": "山口県",
-   "q": "片桐動物病院 宇部",
-   "id": "G35063"
-  },
-  {
-   "pref": "山口県",
-   "q": "とみの動物病院 宇部",
-   "id": "G35069"
-  },
-  {
-   "pref": "愛知県",
-   "q": "ポポロ動物病院 半田",
-   "id": "G50463"
-  },
-  {
-   "pref": "愛知県",
-   "q": "伊藤獣医科 半田",
-   "id": "G51132"
-  },
-  {
-   "pref": "愛知県",
-   "q": "小栗獣医科医院 半田",
-   "id": "G51176"
-  },
-  {
-   "pref": "山口県",
-   "q": "宇部市 動物病院 一覧 狂犬病",
-   "id": "CITY:宇部市"
-  },
-  {
-   "pref": "北海道",
-   "q": "岩見沢市 狂犬病予防注射 動物病院",
-   "id": "CITY:岩見沢市"
-  },
-  {
-   "pref": "神奈川県",
-   "q": "鎌倉市 狂犬病予防注射 動物病院 一覧",
-   "id": "CITY:鎌倉市"
-  },
-  {
-   "pref": "愛知県",
-   "q": "半田市 狂犬病予防注射 動物病院",
-   "id": "CITY:半田市"
+   "pref": "大阪府",
+   "q": "松原市 狂犬病予防注射 動物病院",
+   "id": "CITY:松原市"
   }
  ],
  "fetch": [
   {
    "pref": "",
-   "url": "http://www.oishi-ah.com/",
-   "id": "G14038",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "url": "https://www.city.yachiyo.lg.jp/soshiki/22/21886.html",
+   "id": "L:八千代市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
   },
   {
    "pref": "",
-   "url": "http://nagisa-ah.com/",
-   "id": "G14043",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "url": "https://www.city.hirosaki.aomori.jp/kurashi/kankyo/2023-0405-1302-49.html",
+   "id": "L:弘前市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
   },
   {
    "pref": "",
-   "url": "http://nakakoshi-ube.com/",
-   "id": "G35061",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "url": "https://www.city.kasuga.fukuoka.jp/kurashi/pet/1017947/1001268.html",
+   "id": "L:春日市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
   },
   {
    "pref": "",
-   "url": "https://www.c-able.ne.jp/~r-sogo/",
-   "id": "G35064",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "url": "https://www.city.onojo.fukuoka.jp/kiji0036360/index.html",
+   "id": "L:大野城市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
   },
   {
    "pref": "",
-   "url": "https://www.nomiyama-animal.com/",
-   "id": "G35066",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "url": "https://www.city.hitachinaka.lg.jp/kurashi/pet/1005656.html",
+   "id": "L:ひたちなか市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
   },
   {
    "pref": "",
-   "url": "http://www.clac.co.jp/",
-   "id": "G51128",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
+   "url": "https://www.city.iruma.saitama.jp/soshiki/sekatsukankyoka/pet_animal/pet/432.html",
+   "id": "L:入間市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.kushiro.lg.jp/kurashi/doubutsu/1004359/1004360.html",
+   "id": "L:釧路市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.otaru.lg.jp/docs/2020101100148/",
+   "id": "L:小樽市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.kizugawa.lg.jp/0000000900.html",
+   "id": "L:木津川市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.obu.aichi.jp/kurashi/sumai/pet/1002087.html",
+   "id": "L:大府市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.nishio.aichi.jp/kurashi/pet/1001408/1001994.html",
+   "id": "L:西尾市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.kashihara.nara.jp/soshiki/1029/gyomu/3/1/306.html",
+   "id": "L:橿原市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.shunan.lg.jp/soshiki/18/1340.html",
+   "id": "L:周南市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.tokai.aichi.jp/kurashi/1001699/1001902/1001914/1001915.html",
+   "id": "L:東海市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.nagaokakyo.lg.jp/0000001318.html",
+   "id": "L:長岡京市",
+   "follow": "(?i)\\.pdf|byoin|byouin|hospital|動物病院",
+   "max": 3
   }
  ]
 }
