@@ -320,11 +320,37 @@ def render_hosp(ctx, x):
         pts = quick["points"]
     # [B] 2026-12-16 Nori「SEOつよくして」：病院名で来る人に、このページで分かること（受付時間・料金・アクセス）を題名で示す。
     # 書いてある項目だけを並べる。説明文は受付時間を先に。
-    _has = [w for w, ks in (("受付時間", ("受付時間",)), ("料金", ("夜間の料金", "費用の目安")),
+    _has = [w for w, ks in (("料金", ("夜間の料金", "費用の目安")), ("受付時間", ("受付時間",)), ("休診日", ("休診日",)),
                             ("アクセス", ("最寄り駅", "行き方", "所在地", "駐車場"))) if any(fact(x, k) for k in ks)]
+    if pf == "静岡県":  # 静岡県の夜間の一覧は止めているので、題名は 12/16 の形のまま変えない
+        _has = [w for w in ("受付時間", "料金", "アクセス") if w in _has]
     if _has:
         _city = f"（{x['city']}）" if x.get("city") and x["city"] not in nm_t else ""
         title = f"{nm_t}{_city}｜夜間の{'・'.join(_has)}"
+        # [B] 2026-12-19 GSC（12/3〜12/16）：「病院名 料金」で5位・表示87・1クリック（芝アニマルクリニック）など。
+        # 「料金」「受付時間」の言葉だけでなく、公式サイトに書いてある答え（受付の時間帯・診察料の金額）を題名に出す。
+        # 金額は上で短くした fee（22字まで・数字あり）、時間は受付時間の最初の「◯時〜◯時」。長すぎるときは後ろから落とす。
+        _m = re.search(r"(\d{1,2}(?:時|:\d\d)(?:半|\d{1,2}分)?)\s*[〜～-]\s*((?:翌|翌日)?\d{1,2}(?:時|:\d\d)(?:半|\d{1,2}分)?)", hours or "")
+        _ans = []
+        if pf == "静岡県": _ans = ["静岡"]  # 下の数字の判定で外れて、もとの題名のまま
+        elif "24時間" in (hours or ""): _ans.append("24時間受付")
+        elif _m: _ans.append(f"夜間{_m.group(1)}〜{_m.group(2)}受付")
+        _fm = re.match(r"(.*?\d[\d,]*万?円(?:（税[^）]*）)?)(.*)$", fee or "")
+        # 金額だけで言い切れる料金（「夜間診察料8,000円（税別）」など）だけ。「◯◯に加算」「合計」「＋」「◯時まで」のような条件つきは出さない。
+        # 静岡県の夜間の一覧は止めているので、題名も変えない。
+        if (_fm and pf != "静岡県" and len(_fm.group(1)) <= 22 and "約" not in fee and re.search(r"(料|費)\s*\d", _fm.group(1))
+                and not re.search(r"に|＋|\+|合計|まで|処置|加算|のみ|一般|夜間・", _fm.group(1))
+                and not re.search(r"加え|別に|加算|割増|〜|から", _fm.group(2))):
+            _fe = re.sub(r"\s+(?=\d)", "", _fm.group(1))
+            _ans.insert(0, _fe if re.match(r"(夜間|救急|時間外)", _fe) else "夜間の" + _fe)
+        # [B] 2026-12-20 GSC（12/9〜15 と 12/16〜19）：「病院名 料金」の検索（1日22回→13回）が、題名から料金の金額・「休診日」が
+        # 消えたあと減った。12/16 より前の題名のように、料金（金額か「料金」の言葉）を先に、休診日も戻す。アクセスは最後（長いときは落とす）。
+        elif "料金" in _has and _ans and _ans != ["静岡"]: _ans.insert(0, "夜間の料金")
+        if fact(x, "休診日") and _ans and _ans != ["静岡"]: _ans.append("休診日")
+        if "アクセス" in _has: _ans.append("アクセス")
+        while _ans and len(f"{nm_t}{_city}｜{'・'.join(_ans)}") > 60: _ans.pop()
+        if any(re.search(r"\d", w) for w in _ans): title = f"{nm_t}{_city}｜{'・'.join(_ans)}"
+    if quick.get("title"): title = quick["title"]  # 手で書いた題名（_NIGHT_QUICK）を優先する
     if hours:
         _fee_all = fact(x, "夜間の料金").rstrip("。") if fact(x, "夜間の料金") else ""
         _parts = [f"{nm}（{pf}{x.get('city', '')}）の夜間の受付時間は「{hours.rstrip('。')}」。",
@@ -474,6 +500,17 @@ def render_hotel(ctx, x):
     tparts = [w for w, k in (("料金", "料金"), ("受付時間", "営業・受付時間"), ("送迎", "送迎"), ("駐車場", "駐車場")) if fact(x, k)]
     title = f"{nm}（{x.get('city', '')}）｜ペットホテルの{'・'.join(tparts) or '条件'}｜ペットタクシー予約窓口"
     if len(title) > 60: title = f"{nm}（{x.get('city', '') or pf}）｜ペットホテル｜ペットタクシー予約窓口"
+    # [B] 2026-12-19 GSC（12/3〜12/16）：ホテルの名前の検索で7〜10位・クリック0（ビアンカナイツ・ドッグダイヤモンドなど）。
+    # 県・市のページ（gen_hotels._meta）と同じ決まりで読める1泊の基本料金が公式サイトにあるときは、題名に「1泊◯円から」を出す。
+    import gen_hotels as _GH
+    _ys = _GH._stay_yens([x])
+    if _ys:
+        _rest = [w for w in tparts if w != "料金"]
+        for _k in range(len(_rest), -1, -1):
+            _t = f"{nm}（{x.get('city', '') or pf}）｜ペットホテル1泊{_ys[0]:,}円から" + ("・" + "・".join(_rest[:_k]) if _k else "")
+            if len(_t) <= 48:
+                title = _t
+                break
     lead = f"{nm}は、{pf}{x.get('city', '')}のペットホテルです（{ck}時点の公式サイトの情報）。"
     pts = [lead]
     # 公式サイトに書いてある条件（データの印。全国の一覧のカードと同じ条件）を、名前を主語にした1文で要点にも出す

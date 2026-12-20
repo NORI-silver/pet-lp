@@ -2,7 +2,7 @@
 # 戦略担当 2026-11-09（Nori「倍のスピードで」）：火葬30の結果を待たずにドッグランも30。確かめた項目5つ以上は下げない。
 # 書くのは tools/dogrun.json の値（公式ページの情報）と、そこから数えたことだけ。書いていない項目は行ごと出さない。
 # 電話番号・順位・おすすめは書かない。各ページに「このドッグランまでのペットタクシー」（facility_taxi。高速道路のSA・PAは外からは入れないので付けない）。
-import json, os
+import json, os, re
 import gen_dogrun as G
 import geodata  # 構造化データに座標（tools/geo.json、国土地理院で取得）を足す
 
@@ -215,15 +215,24 @@ def render(ctx, d):
     k = G.kind(d)
     kname = {"公営": "公営のドッグラン", "民間": "お店・施設のドッグラン", "高速道路": "高速道路のSA・PAのドッグラン"}[k]
     # [B] 2026-12-17 Nori「SEOつよくして」：題名は「{名前}（{市区}）｜利用時間・料金・登録」。名前がドッグランで終わらないときは「のドッグラン」を足す。
-    tparts = [w for w, f in (("利用時間", "hours"), ("料金", "fee"), ("登録", "reg")) if d.get(f)]
+    # [B] 2026-12-20 GSC（12/9〜15 と 12/16〜19）：12/16 に「料金」を後ろへ回し「行き方」を外したあと、
+    # 「◯◯ ドッグラン 料金」の検索で順位・表示が下がった（グラン・ドッグランド 1日37回→6回）。12/16 より前と同じ
+    # 「料金・利用時間・登録・行き方」の順に戻し、公式ページの値が短く言い切れるときは言葉の代わりに値を出す。
+    tparts = [w for w, f in (("料金", "fee"), ("利用時間", "hours"), ("登録", "reg"), ("行き方", "access")) if d.get(f)]
     _nm_t = nm if "ドッグラン" in nm else f"{nm}のドッグラン"
     _city = f"（{d['city']}）" if d.get("city") else ""
-    title = f"{_nm_t}{_city}｜{'・'.join(tparts) or '利用のきまり'}"
-    # [B] 11/30 Nori「CTRを倍にして」：料金が短く書けるときは「料金」の代わりに値を題名に（例：無料）
     _fee = (d.get("fee") or "").split("。")[0]
-    if _fee and len(_fee) <= 10 and "料金" in tparts:
-        _t = f"{_nm_t}{_city}｜" + "・".join(_fee if w == "料金" else w for w in tparts)
-        if len(_t) <= 60: title = _t
+    _seg = re.split(r"[、，／]", _fee)[0]
+    if _fee.startswith("無料"): _fv = "無料"
+    elif _fee.startswith("利用は無料"): _fv = "利用無料"
+    elif len(_seg) <= 12 and re.search(r"\d[\d,]*円", _seg) and not re.search(r"約|から|〜|まで|ごと$", _seg): _fv = _seg
+    else: _fv = "料金"
+    _h = re.split(r"[。（(]", d.get("hours") or "")[0].strip()
+    _tm = r"\d{1,2}(?::\d\d|時(?:\d+分|半)?)"
+    _hv = _h if re.fullmatch(rf"{_tm}〜(?:{_tm}|日没)|24時間|日の出から日没まで", _h) else "利用時間"
+    _vals = [{"料金": _fv, "利用時間": _hv}.get(w, w) for w in tparts]
+    while len(_vals) > 1 and len(f"{_nm_t}{_city}｜{'・'.join(_vals)}") > 60: _vals.pop()
+    title = f"{_nm_t}{_city}｜{'・'.join(_vals) or '利用のきまり'}"
     lead1 = f"{nm}は、{pf}{d.get('city', '')}にある{kname}です（{ck(d)}時点の公式ページの情報）。"
     pts = [lead1]
     if d.get("fee"): pts.append(f"{nm}の料金は「{d['fee']}」です。")
