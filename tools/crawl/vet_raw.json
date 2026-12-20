@@ -1,150 +1,276 @@
 {
- "_note": "batch213",
- "search": [],
- "fetch": [
+ "_note": "batch214",
+ "search": [
   {
    "pref": "",
-   "url": "https://yoshinaga-animal-hospital.com/",
-   "id": "N:0",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "高槻市 狂犬病予防注射 委託 動物病院 一覧",
+   "id": "S:高槻市"
   },
   {
    "pref": "",
-   "url": "http://www.myokoji-ah.com/",
-   "id": "N:1",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "ゆたか動物病院 高槻市",
+   "id": "Q:G51622"
   },
   {
    "pref": "",
-   "url": "https://www.endovet.info/",
-   "id": "N:2",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "フレンズ動物病院 高槻市",
+   "id": "Q:G27157"
   },
   {
    "pref": "",
-   "url": "http://www.kato-inuneko-ac.com/",
-   "id": "N:3",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "ひだまり動物病院 高槻市",
+   "id": "Q:G51623"
   },
   {
    "pref": "",
-   "url": "https://www.fujisawa-vet-er.com/",
-   "id": "N:4",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "ジャム動物医院 高槻市",
+   "id": "Q:G27155"
   },
   {
    "pref": "",
-   "url": "https://ah.aeonpet.com/hospitals/shounan/",
-   "id": "N:5",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "ハート動物病院 高槻市",
+   "id": "Q:G27156"
   },
   {
    "pref": "",
-   "url": "https://ah.aeonpet.com/hospitals/akashi/",
-   "id": "N:6",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "東田獣医科 高槻市",
+   "id": "Q:G27244"
   },
   {
    "pref": "",
-   "url": "https://www.life-ahp.com/",
-   "id": "N:7",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "やまぎし動物病院 高槻市",
+   "id": "Q:G27245"
   },
   {
    "pref": "",
-   "url": "https://www.seida-hospital.com/",
-   "id": "N:8",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "あぶの動物病院 高槻市",
+   "id": "Q:G51627"
   },
   {
    "pref": "",
-   "url": "https://www.potato-ah.com/",
-   "id": "N:9",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "江口動物病院 高槻市",
+   "id": "Q:G51519"
   },
   {
    "pref": "",
-   "url": "https://oi-anihos.com/",
-   "id": "N:10",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "日吉台動物病院 高槻市",
+   "id": "Q:G51520"
   },
   {
    "pref": "",
-   "url": "https://www.chiaki-ah.com/",
-   "id": "N:11",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "たかつき鳥の病院 高槻市",
+   "id": "Q:G51521"
   },
   {
    "pref": "",
-   "url": "https://www.ito-vet.jp/",
-   "id": "N:12",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "ごんた動物病院 高槻市",
+   "id": "Q:G51619"
   },
   {
    "pref": "",
-   "url": "https://nicopet.jp/ichinomiya/service/clinic/",
-   "id": "N:13",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
+   "q": "アルフ動物病院 高槻市",
+   "id": "Q:G51624"
   },
   {
    "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/%E6%98%A5%E6%97%A5%E4%BA%95%E5%B8%82.html",
-   "id": "C:0",
-   "noscript": true,
-   "follow": "aichi-vet\\.or\\.jp/clinic/[a-z0-9_-]+\\.html$",
-   "max": 45
+   "q": "バウ動物病院 高槻市",
+   "id": "Q:G51626"
   },
   {
    "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/%E4%B8%80%E5%AE%AE%E5%B8%82.html",
-   "id": "C:1",
-   "noscript": true,
-   "follow": "aichi-vet\\.or\\.jp/clinic/[a-z0-9_-]+\\.html$",
-   "max": 45
+   "q": "アトム動物病院 高槻市",
+   "id": "Q:G51628"
   },
   {
    "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/%E8%B1%8A%E7%94%B0%E5%B8%82.html",
-   "id": "C:2",
-   "noscript": true,
-   "follow": "aichi-vet\\.or\\.jp/clinic/[a-z0-9_-]+\\.html$",
-   "max": 45
+   "q": "茨木市 狂犬病予防注射 委託 動物病院 一覧",
+   "id": "S:茨木市"
   },
   {
    "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/%E5%B2%A1%E5%B4%8E%E5%B8%82.html",
-   "id": "C:3",
-   "noscript": true,
-   "follow": "aichi-vet\\.or\\.jp/clinic/[a-z0-9_-]+\\.html$",
-   "max": 45
+   "q": "アノン動物診療室 茨木市",
+   "id": "Q:G27150"
+  },
+  {
+   "pref": "",
+   "q": "イーズペットクリニック 茨木市",
+   "id": "Q:G27151"
+  },
+  {
+   "pref": "",
+   "q": "動物メディカルセンター 茨木市",
+   "id": "Q:G27153"
+  },
+  {
+   "pref": "",
+   "q": "ヤマザキ動物病院 茨木市",
+   "id": "Q:G27154"
+  },
+  {
+   "pref": "",
+   "q": "金田動物病院 茨木市",
+   "id": "Q:G50309"
+  },
+  {
+   "pref": "",
+   "q": "アン動物病院 茨木市",
+   "id": "Q:G51518"
+  },
+  {
+   "pref": "",
+   "q": "OK動物病院 茨木市",
+   "id": "Q:G51629"
+  },
+  {
+   "pref": "",
+   "q": "小西動物医院 茨木市",
+   "id": "Q:G51630"
+  },
+  {
+   "pref": "",
+   "q": "チャッピー動物病院 茨木市",
+   "id": "Q:G51631"
+  },
+  {
+   "pref": "",
+   "q": "ひだまりの丘動物病院 茨木市",
+   "id": "Q:G51634"
+  },
+  {
+   "pref": "",
+   "q": "北摂けものみち動物医療センター 茨木市",
+   "id": "Q:G51635"
+  },
+  {
+   "pref": "",
+   "q": "もみじ動物病院 茨木市",
+   "id": "Q:G51636"
+  },
+  {
+   "pref": "",
+   "q": "寝屋川市 狂犬病予防注射 委託 動物病院 一覧",
+   "id": "S:寝屋川市"
+  },
+  {
+   "pref": "",
+   "q": "おさむら動物病院 寝屋川市",
+   "id": "Q:G27110"
+  },
+  {
+   "pref": "",
+   "q": "ウリ動物病院 寝屋川市",
+   "id": "Q:G27113"
+  },
+  {
+   "pref": "",
+   "q": "オレンジ動物病院 寝屋川市",
+   "id": "Q:G27114"
+  },
+  {
+   "pref": "",
+   "q": "かやしま動物病院 寝屋川市",
+   "id": "Q:G27115"
+  },
+  {
+   "pref": "",
+   "q": "木田動物病院 寝屋川市",
+   "id": "Q:G27116"
+  },
+  {
+   "pref": "",
+   "q": "CoCo動物病院 寝屋川市",
+   "id": "Q:G27117"
+  },
+  {
+   "pref": "",
+   "q": "桜が丘動物病院 寝屋川市",
+   "id": "Q:G27118"
+  },
+  {
+   "pref": "",
+   "q": "さち動物病院 寝屋川市",
+   "id": "Q:G27119"
+  },
+  {
+   "pref": "",
+   "q": "たきもと動物病院 寝屋川市",
+   "id": "Q:G27120"
+  },
+  {
+   "pref": "",
+   "q": "宝町動物病院 寝屋川市",
+   "id": "Q:G27121"
+  },
+  {
+   "pref": "",
+   "q": "ペットクリニック タニ 寝屋川市",
+   "id": "Q:G27122"
+  },
+  {
+   "pref": "",
+   "q": "ヒロ犬猫病院 寝屋川市",
+   "id": "Q:G27123"
+  },
+  {
+   "pref": "",
+   "q": "ひまわり動物病院 東寝屋川医療センター 寝屋川市",
+   "id": "Q:G27124"
+  },
+  {
+   "pref": "",
+   "q": "ボンド動物病院 寝屋川市",
+   "id": "Q:G27125"
+  },
+  {
+   "pref": "",
+   "q": "山田犬猫病院 寝屋川市",
+   "id": "Q:G27126"
+  },
+  {
+   "pref": "",
+   "q": "ラーク動物医院 寝屋川市",
+   "id": "Q:G27127"
+  },
+  {
+   "pref": "",
+   "q": "加古川市 狂犬病予防注射 委託 動物病院 一覧",
+   "id": "S:加古川市"
+  },
+  {
+   "pref": "",
+   "q": "ブリス動物病院 加古川市",
+   "id": "Q:G28181"
+  },
+  {
+   "pref": "",
+   "q": "あさの動物病院 加古川市",
+   "id": "Q:G28159"
+  },
+  {
+   "pref": "",
+   "q": "かなざわ動物病院 加古川市",
+   "id": "Q:G28165"
+  },
+  {
+   "pref": "",
+   "q": "ひっぽ動物病院 加古川市",
+   "id": "Q:G28178"
+  },
+  {
+   "pref": "",
+   "q": "ポチアンドタマ総合動物病院 加古川市",
+   "id": "Q:G28182"
+  },
+  {
+   "pref": "",
+   "q": "山野動物病院 加古川市",
+   "id": "Q:G28192"
+  },
+  {
+   "pref": "",
+   "q": "吉田獣医科病院 加古川市",
+   "id": "Q:G50319"
   }
- ]
+ ],
+ "fetch": []
 }
