@@ -3112,6 +3112,8 @@ import cardpolicy
 print("cardpolicy", cardpolicy.build(ROOT))
 import cardtext  # カードの行の文の印・区切り・かっこを最後にそろえる（Nori 2026-11-30。cardpolicy のあと、find_data の前）
 print("cardtext", cardtext.build(ROOT), "pages")
+import hotel_national  # 2026-12-19 ペットホテルの全国のページのカードを「名前・場所・1泊◯円から・リンク」だけに
+print("hotel_national", hotel_national.build(ROOT), "cards")
 # 公式サイトへの動線をなくす（しつけ・シッター・火葬／霊園・探偵・トリミング。URL はデータにだけ残す。tools/nosite.py、Nori 2026-12-02）
 import nosite
 print("nosite", nosite.build(ROOT), "files")
