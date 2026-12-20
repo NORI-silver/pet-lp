@@ -541,6 +541,33 @@ REGIONS = [("北海道・東北", ["北海道", "青森県", "岩手県", "宮�
            ("九州・沖縄", ["福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"])]
 
 
+def _tight(js):
+    """文字列の外だけ、演算子のまわりの空白を詰める（/hosp.js は 24KB まで。2026-12-20 往診の地域の判定を足した分）。"""
+    out, i, q = [], 0, None
+    ops = (" || ", " && ", " === ", " !== ", " = ")
+    while i < len(js):
+        ch = js[i]
+        if q:
+            out.append(ch)
+            if ch == "\\": out.append(js[i + 1]); i += 2; continue
+            if ch == q: q = None
+            i += 1; continue
+        if ch in "\"'": q = ch; out.append(ch); i += 1; continue
+        if ch == "/" and (not out or "".join(out).rstrip()[-1:] in "(,=:[!&|?{};\n" or "".join(out).rstrip().endswith("return")):
+            j, cls = i + 1, False  # 正規表現の中は触らない（/[&<>"]/ の " で文字列と取りちがえないように）
+            while j < len(js) and (js[j] != "/" or cls):
+                if js[j] == "\\": j += 1
+                elif js[j] == "[": cls = True
+                elif js[j] == "]": cls = False
+                j += 1
+            out.append(js[i:j + 1]); i = j + 1; continue
+        for op in ops:
+            if js.startswith(op, i): out.append(op.strip()); i += len(op); break
+        else:
+            out.append(ch); i += 1
+    return "".join(out)
+
+
 def write_js(ROOT, avail, pslug, counts=None):
     import prefkeep
     body = open(os.path.join(HERE, "hosp_find.js"), encoding="utf-8").read()
@@ -555,5 +582,6 @@ def write_js(ROOT, avail, pslug, counts=None):
         return "\n".join(line.strip() for line in src.split("\n") if line.strip() and not line.strip().startswith("//"))
     js = "// generated: tools/hosp_find.py\n(function(){" + lite(prefkeep.FN + prefkeep.GUESS) + "\n" + lite(body) + "\n})();\n"
     js = __import__("re").sub(r"var NAMES = \[[^\]]*\]", lambda m: m.group(0).replace('", "', '","'), js)  # 県名の並びの空白だけ詰める（/hosp.js は 24KB まで）
+    js = _tight(js)
     open(os.path.join(ROOT, "hosp.js"), "w", encoding="utf-8").write(js)
     return len(js.encode())
