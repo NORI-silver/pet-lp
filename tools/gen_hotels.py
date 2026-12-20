@@ -161,16 +161,37 @@ _SHINAGAWA_DOG = ("ペットプラス大井町トラックス店には大型犬�
 _SHINAGAWA_CAT = "CAT FRIENDS HOTEL TOKYOは猫専用です。空きや受け入れ条件は施設に確認してください。"
 
 
+def _gsc_name(x):
+    from title_guard import norm
+    return norm(x)
+
+
+def _gsc_terms():
+    try:
+        snap = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gsc_title_terms.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return {t for v in snap.get("pages", {}).values() for t in v.get("terms", [])}
+
+
+_GSC_TERMS = _gsc_terms()
+
+
 def _meta(place, rs, title, desc):
     """県・市区町村のページのタイトルと説明文。公式サイトに出ている1泊の料金（3件以上のとき）と、データにある条件（猫・送迎・大型犬）だけを使う。
     2026-12-04 Nori「もっとやれ」：「ペットホテル」で品川区・目黒区・千葉市のページが6〜8位なのにクリック0。
     2026-12-16 Nori「SEOつよくして」：件数と、そのページのホテルに当てはまる条件だけをタイトルに出す（当てはまらない条件の言葉は出さない）。"""
-    if place == "品川区":
-        return ("品川区のペットホテル｜犬・猫の宿泊、受け入れ条件を比較",
-                "品川区で犬や猫を預けるなら。大井町の大型犬対応の部屋や猫専用ホテルなど、受け入れ条件・料金・送迎を施設ごとに比較できます。希望日や体重で預けられるかは施設に確認してください。")
     import re as _re
     ys = _stay_yens(rs)
     n = len(rs)
+    if place == "品川区":
+        # [B] 2026-12-20 GSC：「犬 預（ける）」「ペットホテル」で6位前後・1日32回だったのが、12/16 に題名から「犬」の言葉
+        # （大型犬）が消えたあと1日13回・8〜10位に。検索の言葉（犬・猫を預ける）を先に、件数と1泊の料金も戻す。
+        # 大型犬の部屋は公式予約ページの確認例（_SHINAGAWA_DOG）による。
+        _y = f"・1泊{ys[0]:,}円から" if len(ys) >= 3 else ""
+        return (f"品川区のペットホテル{n}件｜犬・猫を預ける{_y}・大型犬の部屋も",
+                f"品川区で犬や猫を預けるなら。ペットホテル{n}件" + (f"、1泊{ys[0]:,}円から（公式サイトの料金をもとに）" if _y else "")
+                + "。大井町の大型犬対応の部屋や猫専用ホテルなど、受け入れ条件・料金・送迎を施設ごとに比較できます。希望日や体重で預けられるかは施設に確認してください。")
     feat = [lab for k, lab in (("cat", "猫OK"), ("pickup", "送迎あり"), ("large", "大型犬OK"))
             if any(h.get(k) or (k == "cat" and h.get("cat_only")) for h in rs)]
     head = f"{place}のペットホテル{n}件" if n >= 3 else f"{place}のペットホテル"
@@ -182,7 +203,10 @@ def _meta(place, rs, title, desc):
             break
     names = [_re.sub(r"[（(].*$", "", (h.get("name") or "")).strip() for h in rs]
     names = [x for i, x in enumerate(names) if x and x not in names[:i]]
-    parts = [f"{head}。"]
+    # [B] 2026-12-20 title_guard：検索されている施設名（tools/gsc_title_terms.json の言葉）を説明文の名前の先に出す（高槻市の「ぽっけハウス」が消えていた）。
+    names.sort(key=lambda x: _gsc_name(x) not in _GSC_TERMS)
+    # 「犬 預（ける）」の検索の言葉を先に（目黒区：12/16 に説明文から「犬」が消えた）。
+    parts = [f"{place}で犬や猫を預けるなら。{head}。"]
     if len(ys) >= 3:
         # [B] 2026-12-20：題名の「1泊◯円から」（いちばん安い料金）と食いちがわないように、説明文も同じ金額から始める。
         # 10件以上のときは、はしの1割を除いた幅を「多くは」として添える（足立区：題名3,000円・説明文3,300円〜 だった）。
