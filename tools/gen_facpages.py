@@ -353,7 +353,9 @@ def render_hosp(ctx, x):
     if quick.get("title"): title = quick["title"]  # 手で書いた題名（_NIGHT_QUICK）を優先する
     if hours:
         _fee_all = fact(x, "夜間の料金").rstrip("。") if fact(x, "夜間の料金") else ""
-        _parts = [f"{nm}（{pf}{x.get('city', '')}）の夜間の受付時間は「{hours.rstrip('。')}」。",
+        # [B] 2026-12-20 title_guard：12/16 の書きかえで説明文から「動物病院」が消え、「◯◯ 動物病院 夜間」の検索の言葉が落ちた。名前にないときは先に書く。
+        _kind = "" if "動物病院" in nm else "夜間・救急の動物病院。"
+        _parts = [f"{nm}（{pf}{x.get('city', '')}）は{_kind}夜間の受付時間は「{hours.rstrip('。')}」。" if _kind else f"{nm}（{pf}{x.get('city', '')}）の夜間の受付時間は「{hours.rstrip('。')}」。",
                   (f"夜間の料金は「{fee}」。" if fee else ""),
                   (f"{fact(x, '来院前の連絡').rstrip('。')}。" if fact(x, "来院前の連絡") else ""),
                   f"{ck}時点の公式サイトの情報です。"]
@@ -364,7 +366,7 @@ def render_hosp(ctx, x):
                 break
     first_call_src = x["url"] if x["id"] == "H080" and fact(x, "来院前の連絡") else ""
     if first_call_src and hours:
-        hdesc = f"{pf}{x.get('city', '')}・{nm_t}の夜間救急。{hours.rstrip('。')}。受診前の連絡先は公式サイトで確認してください。時間は{ck}時点。"
+        hdesc = f"{pf}{x.get('city', '')}・{nm_t}の夜間救急の動物病院。{hours.rstrip('。')}。受診前の連絡先は公式サイトで確認してください。時間は{ck}時点。"
     return _page(ctx, title=title, desc=hdesc, url=url,
                  crumbs=[("ペットタクシー予約窓口", "/"), ("条件でさがす動物病院", "/hospital/"), ("夜間・救急", "/hospital/night/"), (pf, f"/hospital/night/{slug}/")],
                  nm=nm, pts=pts, rows=_rows(e, x, H_KEYS), card=_card(e, "hosp", x, "病院", rid), cmp=cmp, faq=faq,
