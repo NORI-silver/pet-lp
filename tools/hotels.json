@@ -6179,6 +6179,82 @@
    "addr": "岩手県滝沢市大釜風林525-38"
   },
   {
+   "id": "PH138",
+   "name": "甲府ユリイカ動物病院 ペットホテル",
+   "prefs": [
+    "山梨県"
+   ],
+   "city": "甲府市",
+   "url": "https://eureka-ah.com/pethotel/",
+   "services": "動物病院のペットホテル。大型犬（30kg位まで）",
+   "large": true,
+   "large_basis": "料金表",
+   "max_kg": 30,
+   "vet": true,
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "11台",
+     "src": "https://eureka-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "用意するもの",
+     "v": "1ヶ月以内のノミダニ予防、1年以内の狂犬病予防注射・混合ワクチン(証明書をお持ちください。",
+     "src": "https://eureka-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "ペットホテル（1泊2日の基本料金）：猫・小型犬（5kgくらいまで）3,500円〜・中型犬（15kgくらいまで）4,500円〜・大型犬（30kgくらいまで）5,500円〜",
+     "src": "https://eureka-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-04",
+     "yen": 3500
+    },
+    {
+     "k": "健康診断",
+     "v": "初めて使うときは、事前に獣医師が健康診断をする",
+     "src": "https://eureka-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け渡しの時間",
+     "v": "診療時間内だけ（時間外はしない）。年末年始など預からない期間がある",
+     "src": "https://eureka-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "ワクチンがないとき",
+     "v": "ワクチンやノミダニ予防が確認できないときは、預けるときに病院で受けられる（相談）",
+     "src": "https://eureka-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "ホテルの預け入れ・お迎えは診療時間内。診療時間外は不可。",
+     "src": "https://eureka-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20",
+   "trust": {
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "1年以内の狂犬病予防注射・混合ワクチン（証明書をお持ちください。）",
+     "src": "https://eureka-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
    "id": "PHC076",
    "name": "Fairytale",
    "prefs": [
@@ -9013,82 +9089,6 @@
    ],
    "checked": "2026-12-20",
    "large": true
-  },
-  {
-   "id": "PH138",
-   "name": "甲府ユリイカ動物病院 ペットホテル",
-   "prefs": [
-    "山梨県"
-   ],
-   "city": "甲府市",
-   "url": "https://eureka-ah.com/pethotel/",
-   "services": "動物病院のペットホテル。大型犬（30kg位まで）",
-   "large": true,
-   "large_basis": "料金表",
-   "max_kg": 30,
-   "vet": true,
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "11台",
-     "src": "https://eureka-ah.com/pethotel/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "用意するもの",
-     "v": "1ヶ月以内のノミダニ予防、1年以内の狂犬病予防注射・混合ワクチン(証明書をお持ちください。",
-     "src": "https://eureka-ah.com/pethotel/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "ペットホテル（1泊2日の基本料金）：猫・小型犬（5kgくらいまで）3,500円〜・中型犬（15kgくらいまで）4,500円〜・大型犬（30kgくらいまで）5,500円〜",
-     "src": "https://eureka-ah.com/pethotel/",
-     "by": "site",
-     "checked": "2026-12-04",
-     "yen": 3500
-    },
-    {
-     "k": "健康診断",
-     "v": "初めて使うときは、事前に獣医師が健康診断をする",
-     "src": "https://eureka-ah.com/pethotel/",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "受け渡しの時間",
-     "v": "診療時間内だけ（時間外はしない）。年末年始など預からない期間がある",
-     "src": "https://eureka-ah.com/pethotel/",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "ワクチンがないとき",
-     "v": "ワクチンやノミダニ予防が確認できないときは、預けるときに病院で受けられる（相談）",
-     "src": "https://eureka-ah.com/pethotel/",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "ホテルの預け入れ・お迎えは診療時間内。診療時間外は不可。",
-     "src": "https://eureka-ah.com/pethotel/",
-     "by": "site",
-     "checked": "2026-12-20"
-    }
-   ],
-   "checked": "2026-12-20",
-   "trust": {
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "1年以内の狂犬病予防注射・混合ワクチン（証明書をお持ちください。）",
-     "src": "https://eureka-ah.com/pethotel/",
-     "by": "site",
-     "checked": "2026-11-22"
-    }
-   }
   },
   {
    "id": "PH-HT196",
