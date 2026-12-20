@@ -770,7 +770,7 @@ def build(root, cats=("rojin", "hotel", "sitter", "trainer", "trim")):
             f = os.path.join(dp, "index.html")
             t = open(f, encoding="utf-8").read()
             u = page(t, cat, D)
-            if u != t and 'id="pc-css"' in u and len(u) > 150000 and _gz(u) > 61440 - 400:
+            if u != t and 'id="pc-css"' in u and len(u) > 150000 and _gz(u) > 61440 - 400 and os.path.relpath(f, root) != os.path.join("pet-hotel", "index.html"):  # ホテルの全国のページは tools/hotel_national.py が軽いカードにする
                 u = _lazy_pc(u, dp, root)
             if u != t: open(f, "w", encoding="utf-8").write(u); n += 1
     for cat in cats: _relink(root, top[cat])
