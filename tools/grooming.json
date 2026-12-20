@@ -12655,6 +12655,63 @@
    "shop": true
   },
   {
+   "id": "GSkd9c6d2",
+   "name": "Dogsalon Beam",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "高槻市",
+   "url": "https://www.dogsalon-beam.jp/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "[営業時間]10:00~営業終了次第 [定休日]不定休",
+     "src": "https://www.dogsalon-beam.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "ご来店時には混合ワクチンと狂犬病ワクチンの接種をした状態でのご来店をお願いしております。(何らかの理由で接種をしていない場合は理由をお聞かせください)",
+     "src": "https://www.dogsalon-beam.jp/guide",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "チワワ・ダックス：¥6,600／Aコース ¥5,500 1時間程",
+     "src": "https://www.dogsalon-beam.jp/menu",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 5500
+    },
+    {
+     "k": "送迎",
+     "v": "A : 送迎サービスは行っておりません。",
+     "src": "https://www.dogsalon-beam.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "駐車場",
+     "v": "A : 駐車場のご用意はございません。近隣のコインパーキングをご利用ください。",
+     "src": "https://www.dogsalon-beam.jp/faq",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業開始10:00。終了時刻は固定せず営業が終わり次第閉店。",
+     "src": "https://www.dogsalon-beam.jp/access",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "G020",
    "name": "cocotrim.（ココトリム）",
    "prefs": [
@@ -15086,56 +15143,6 @@
    "checked": "2026-11-23",
    "car": true,
    "area": "横浜市港北区・都筑区・鶴見区、川崎市高津区・中原区・幸区"
-  },
-  {
-   "id": "GSkd9c6d2",
-   "name": "Dogsalon Beam",
-   "prefs": [
-    "大阪府"
-   ],
-   "city": "高槻市",
-   "url": "https://www.dogsalon-beam.jp/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "定休日",
-     "v": "[営業時間]10:00~営業終了次第 [定休日]不定休",
-     "src": "https://www.dogsalon-beam.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "ご来店時には混合ワクチンと狂犬病ワクチンの接種をした状態でのご来店をお願いしております。(何らかの理由で接種をしていない場合は理由をお聞かせください)",
-     "src": "https://www.dogsalon-beam.jp/guide",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "チワワ・ダックス：¥6,600／Aコース ¥5,500 1時間程",
-     "src": "https://www.dogsalon-beam.jp/menu",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 5500
-    },
-    {
-     "k": "送迎",
-     "v": "A : 送迎サービスは行っておりません。",
-     "src": "https://www.dogsalon-beam.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "駐車場",
-     "v": "A : 駐車場のご用意はございません。近隣のコインパーキングをご利用ください。",
-     "src": "https://www.dogsalon-beam.jp/faq",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
   },
   {
    "id": "GSk93719e",
@@ -20848,6 +20855,63 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "Gt9240252",
+   "name": "チロのアトリエ",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "葉山町",
+   "url": "https://chironoatorie.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間: 9:30〜18:00",
+     "src": "https://chironoatorie.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "お客様駐車場を1台ご用意 しております。駐車場までの案内図はこちらの動画をご覧ください↓",
+     "src": "https://chironoatorie.com/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "狂犬病ワクチン証明 書 必須 (狂犬病予防接種猶予証明書も可能です)",
+     "src": "https://chironoatorie.com/guide/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "<< 現金または以下のキャッシュレス決済対応しております >>",
+     "src": "https://chironoatorie.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "料金",
+     "v": "チワワ(smooth)：¥ 3,605〜／(〜3kg) ¥ 4,760〜",
+     "src": "https://chironoatorie.com/menu/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3605
+    },
+    {
+     "k": "定休日",
+     "v": "営業日は火〜金。月・土・日は休み。",
+     "src": "https://chironoatorie.com/aboutus/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "Gst38d12ed",
    "name": "ANIER -Dog Grooming Room-",
    "prefs": [
@@ -23597,56 +23661,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "Gt9240252",
-   "name": "チロのアトリエ",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "葉山町",
-   "url": "https://chironoatorie.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間: 9:30〜18:00",
-     "src": "https://chironoatorie.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "お客様駐車場を1台ご用意 しております。駐車場までの案内図はこちらの動画をご覧ください↓",
-     "src": "https://chironoatorie.com/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "狂犬病ワクチン証明 書 必須 (狂犬病予防接種猶予証明書も可能です)",
-     "src": "https://chironoatorie.com/guide/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "<< 現金または以下のキャッシュレス決済対応しております >>",
-     "src": "https://chironoatorie.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "料金",
-     "v": "チワワ(smooth)：¥ 3,605〜／(〜3kg) ¥ 4,760〜",
-     "src": "https://chironoatorie.com/menu/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3605
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "GSk1b84ff",
    "name": "WanRoom",
    "prefs": [
@@ -25399,6 +25413,41 @@
    ],
    "checked": "2026-11-23",
    "shop": true
+  },
+  {
+   "id": "G-HT012",
+   "name": "ペットサロンフェアリー",
+   "prefs": [
+    "山形県"
+   ],
+   "url": "https://fairypaani.grupo.jp/free1959793",
+   "area": "",
+   "services": "出張トリミング",
+   "city": "",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "入店には１年以内の混合ワクチン接種が必要となっております",
+     "src": "https://fairypaani.grupo.jp/free1959793",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "猫 2,750円／小型犬(~9kg台) 3,300円",
+     "src": "https://fairypaani.grupo.jp/free1959890",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 2750
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "問い合わせ・予約受付は10:00〜18:00。トリミングは完全予約制。",
+     "src": "https://fairypaani.grupo.jp/free1959793",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ]
   },
   {
    "id": "Gt24bc213",
@@ -32160,34 +32209,6 @@
      "src": "https://booboo-pet.jp/shop-contact/?service_id=1350",
      "by": "site",
      "checked": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "id": "G-HT012",
-   "name": "ペットサロンフェアリー",
-   "prefs": [
-    "山形県"
-   ],
-   "url": "https://fairypaani.grupo.jp/free1959793",
-   "area": "",
-   "services": "出張トリミング",
-   "city": "",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "入店には１年以内の混合ワクチン接種が必要となっております",
-     "src": "https://fairypaani.grupo.jp/free1959793",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "猫 2,750円／小型犬(~9kg台) 3,300円",
-     "src": "https://fairypaani.grupo.jp/free1959890",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 2750
     }
    ]
   },
