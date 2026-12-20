@@ -98,6 +98,10 @@ def main():
         ng.append(f"{SITE}{_p}: 新しい薄いページ（そのページだけの字数 {_c} 字・{thin_gate.MIN_CHARS} 字が基準）。作らないか、中身を足す（tools/thin_gate.py）")
     for t, us in titles.items():
         if t and len(us) > 1: ng.append(f"title が重複「{t}」: {', '.join(us)}")
+    # 検索の言葉が題名・説明文から消えていないか（tools/title_guard.py、GSC の写しは tools/gsc_title_terms.json）。2026-12-20、12/16 の書きかえで落ちたため。
+    import title_guard
+    for _p, _w, _q in title_guard.check(ROOT):
+        warn.append(f"{SITE}{_p}: 題名・説明文・h1 から検索の言葉「{_w}」が消えた（検索「{_q}」）。新しい情報は残して、この言葉を先に戻す")
     for w in warn: print("注意:", w)
     for n in ng: print("NG:", n)
     print(f"{len(locs)}ページを確認。NG {len(ng)}件・注意 {len(warn)}件")
