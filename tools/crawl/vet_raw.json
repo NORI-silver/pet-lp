@@ -1,76 +1,13 @@
 {
- "_note": "batch153",
- "search": [
-  {
-   "pref": "神奈川県",
-   "q": "湘南鎌倉動物病院 岩瀬",
-   "id": "NEW:shonankamakura"
-  },
-  {
-   "pref": "埼玉県",
-   "q": "小谷田動物病院 入間",
-   "id": "NEW:koyata"
-  },
-  {
-   "pref": "山口県",
-   "q": "宇部市 動物病院 診療時間 休診日",
-   "id": "X:ube"
-  }
- ],
+ "_note": "batch154",
+ "search": [],
  "fetch": [
   {
    "pref": "",
-   "url": "https://samec.jp/",
-   "id": "NEW:saitama-amc",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "url": "https://www.hokkaido-juishikai.jp/%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2%E4%B8%80%E8%A6%A7%E7%A9%BA%E7%9F%A5.html",
+   "id": "L:sorachi",
+   "follow": "/animal/(%E5%AE%89%E8%97%A4|%E5%B1%B1%E6%9C%AC|%E5%B2%A9%E8%A6%8B%E6%B2%A2|安藤|山本|岩見沢)",
    "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://r.goope.jp/clumbonah/",
-   "id": "NEW:kuramubon",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "https://www.dr-ozawa.jp/iruma",
-   "id": "NEW:ozawa",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 6
-  },
-  {
-   "pref": "",
-   "url": "http://oishi-ah.com/",
-   "id": "G14038",
-   "max": 0
-  },
-  {
-   "pref": "",
-   "url": "http://www.nagisa-ah.com/",
-   "id": "G14043",
-   "max": 0
-  },
-  {
-   "pref": "",
-   "url": "http://www.nomiyama-animal.com/",
-   "id": "G35066",
-   "max": 0
-  },
-  {
-   "pref": "",
-   "url": "http://aomori-jyuishikai.jp/district/hirosaki/",
-   "id": "L:hirosaki",
-   "max": 0
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.nagareyama.chiba.jp/life/1002584/1002623/1002632.html",
-   "id": "L:nagareyama",
-   "max": 0
   }
  ]
 }
