@@ -244,7 +244,8 @@ def record(h, pref, tags, depts_of):
     if re.search(r"年中無休|休診日なし|休みなし|無休", every): y.update(("nohol", "sat", "sun", "hol"))
     if closed or re.search(r"休", hours):
         cl = closed + " " + " ".join(re.findall(r"[（(]([^）)]*休[^）)]*)[）)]", hours))
-        if re.search(r"日曜(?!と祝日の午後|・祝日の午後|の午後)|日・|・日(?!本)|日祝|^日$|、日", cl) and not re.search(r"日曜[^、・]*午後", cl): n.add("sun")
+        # 「土曜日・祝日」の「日・」を日曜とまちがえない（2026-12-20：伊奈獣医科など、日曜も診る病院が「日曜も」で外れていた）
+        if re.search(r"日曜(?!と祝日の午後|・祝日の午後|の午後)|(?<![月火水木金土]曜)日・|・日(?!本)|日祝|^日$|、日", cl) and not re.search(r"日曜[^、・]*午後", cl): n.add("sun")
         elif closed: y.add("sun")
         if re.search(r"土曜(?!午後|の午後)|土・|・土", cl): n.add("sat")
         elif closed: y.add("sat")
