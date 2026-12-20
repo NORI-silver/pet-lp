@@ -303,13 +303,14 @@ NOTE = ('<p class="emg-note">当サイトとは別の病院です。{src}{how}�
 
 
 def _srcs(pf, cs):
-    """県の病院の出どころの名前（多い順に3つまで）。獣医師会の一覧と市の一覧などを合わせた県があるため（2026-12-04）。"""
+    """県の病院の出どころの名前（多い順に2つまで）。獣医師会の一覧と市の一覧などを合わせた県があるため（2026-12-04）。
+    [B] 2026-12-20：3つ並べると下の注意書きが長くなり、スマホで文字だけの画面になる（phone_check textonly、多摩市）ので2つまでにした。"""
     import collections
     base = (VC["sources"].get(pf) or {}).get("name")
     ns = collections.Counter(c.get("src_name") or base for c in cs)
     ns.pop(None, None)
-    top = [n for n, _ in ns.most_common(3)]
-    return "・".join(top) + ("など" if len(ns) > 3 else "")
+    top = [n for n, _ in ns.most_common(2)]
+    return "・".join(top) + ("など" if len(ns) > 2 else "")
 
 
 def pages(ctx):

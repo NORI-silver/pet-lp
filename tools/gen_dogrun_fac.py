@@ -2,7 +2,7 @@
 # 戦略担当 2026-11-09（Nori「倍のスピードで」）：火葬30の結果を待たずにドッグランも30。確かめた項目5つ以上は下げない。
 # 書くのは tools/dogrun.json の値（公式ページの情報）と、そこから数えたことだけ。書いていない項目は行ごと出さない。
 # 電話番号・順位・おすすめは書かない。各ページに「このドッグランまでのペットタクシー」（facility_taxi。高速道路のSA・PAは外からは入れないので付けない）。
-import json, os
+import json, os, re
 import gen_dogrun as G
 import geodata  # 構造化データに座標（tools/geo.json、国土地理院で取得）を足す
 
@@ -215,22 +215,35 @@ def render(ctx, d):
     k = G.kind(d)
     kname = {"公営": "公営のドッグラン", "民間": "お店・施設のドッグラン", "高速道路": "高速道路のSA・PAのドッグラン"}[k]
     # [B] 2026-12-17 Nori「SEOつよくして」：題名は「{名前}（{市区}）｜利用時間・料金・登録」。名前がドッグランで終わらないときは「のドッグラン」を足す。
-    tparts = [w for w, f in (("利用時間", "hours"), ("料金", "fee"), ("登録", "reg")) if d.get(f)]
+    # [B] 2026-12-20 GSC（12/9〜15 と 12/16〜19）：12/16 に「料金」を後ろへ回し「行き方」を外したあと、
+    # 「◯◯ ドッグラン 料金」の検索で順位・表示が下がった（グラン・ドッグランド 1日37回→6回）。12/16 より前と同じ
+    # 「料金・利用時間・登録・行き方」の順に戻し、公式ページの値が短く言い切れるときは言葉の代わりに値を出す。
+    tparts = [w for w, f in (("料金", "fee"), ("利用時間", "hours"), ("登録", "reg"), ("行き方", "access"), ("駐車場", "parking")) if d.get(f)]  # 駐車場：2026-12-20「代々木公園ドッグラン 駐車場」（最後に足し、60字をこえたら先に落ちる）
     _nm_t = nm if "ドッグラン" in nm else f"{nm}のドッグラン"
     _city = f"（{d['city']}）" if d.get("city") else ""
-    title = f"{_nm_t}{_city}｜{'・'.join(tparts) or '利用のきまり'}"
-    # [B] 11/30 Nori「CTRを倍にして」：料金が短く書けるときは「料金」の代わりに値を題名に（例：無料）
     _fee = (d.get("fee") or "").split("。")[0]
-    if _fee and len(_fee) <= 10 and "料金" in tparts:
-        _t = f"{_nm_t}{_city}｜" + "・".join(_fee if w == "料金" else w for w in tparts)
-        if len(_t) <= 60: title = _t
+    _seg = re.split(r"[、，／]", _fee)[0]
+    if _fee.startswith("無料"): _fv = "無料"
+    elif _fee.startswith("利用は無料"): _fv = "利用無料"
+    elif len(_seg) <= 12 and re.search(r"\d[\d,]*円", _seg) and not re.search(r"約|から|〜|まで|ごと$", _seg): _fv = _seg
+    else: _fv = "料金"
+    _h = re.split(r"[。（(]", d.get("hours") or "")[0].strip()
+    _tm = r"\d{1,2}(?::\d\d|時(?:\d+分|半)?)"
+    _hv = _h if re.fullmatch(rf"{_tm}〜(?:{_tm}|日没)|24時間|日の出から日没まで", _h) else "利用時間"
+    _vals = [{"料金": _fv, "利用時間": _hv}.get(w, w) for w in tparts]
+    while len(_vals) > 1 and len(f"{_nm_t}{_city}｜{'・'.join(_vals)}") > 60: _vals.pop()
+    title = f"{_nm_t}{_city}｜{'・'.join(_vals) or '利用のきまり'}"
     lead1 = f"{nm}は、{pf}{d.get('city', '')}にある{kname}です（{ck(d)}時点の公式ページの情報）。"
-    pts = [lead1]
+    # [B] 2026-12-20 GSC：施設名・「◯◯ 料金」で5〜10位なのに押されない（DOG PAL 表示254・1クリック）。
+    # 最初の節は検索で知りたい答え（料金→利用時間→登録→エリア）を先に、どんなドッグランか（時点）は最後に。
+    pts = []
     if d.get("fee"): pts.append(f"{nm}の料金は「{d['fee']}」です。")
     if d.get("hours"): pts.append(f"{nm}の利用時間は「{d['hours']}」です。")
     if d.get("reg"): pts.append(f"{nm}の利用登録は「{d['reg']}」です。")
     if d.get("size"): pts.append(f"{nm}のエリアは「{d['size']}」です。")
-    pts = pts[:5]
+    pts = pts[:4] + [lead1]
+    _pts_h = "・".join(w for w, f in (("料金", "fee"), ("利用時間", "hours"), ("登録", "reg")) if d.get(f))
+    _pts_h = f"{nm}の{_pts_h}" if _pts_h else "要点"
     srcs = [d["url"]] + [u for u in d.get("src", []) if u != d["url"]]
     src_html = "、".join(f'<a href="{e(u)}" target="_blank" rel="noopener">公式ページ{"" if i == 0 else i + 1}</a>' for i, u in enumerate(srcs)) + f"（{e(ck(d))}に確認）"
     rows = "".join(f'<tr><th scope="row">{e(lab)}</th><td>{e(v)}</td></tr>' for lab, v in facts(d))
@@ -261,12 +274,13 @@ def render(ctx, d):
     faq_html = "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in _faq(d))
     css = ("<style>.emg .tbl{overflow-x:auto;max-width:100%}.pp-tbl th,.pp-tbl td{font-size:13px;padding:5px 6px;text-align:left;vertical-align:top}"
            ".pp-tbl.cmp td,.pp-tbl.cmp th{white-space:nowrap}.pp-tbl.cmp td:first-child{white-space:normal;min-width:9em}.fac-pts{margin:6px 0 4px;padding-left:1.2em}.fac-pts li{margin:3px 0}</style>")
-    _dsc = lead1.replace(f"（{ck(d)}時点の公式ページの情報）", f"（{ck(d)}時点）")
-    # 説明文は検索で知りたいこと（利用時間→料金→登録→駐車場）を公式ページの値で先に（2026-12-17）
-    _facts = [f"{lb}：{d[k_].split('。')[0]}" for lb, k_ in (("利用時間", "hours"), ("料金", "fee"), ("利用登録", "reg"), ("駐車場", "parking")) if d.get(k_)]
-    while _facts and len(_dsc + "。".join(_facts) + "。") > 160: _facts.pop()
-    _tail = "。".join(_facts) + "。" if _facts else ""
-    _dsc = _dsc + (_tail if _tail else "利用時間・料金・利用登録・エリアの大きさなどをまとめています。")
+    # 説明文は検索で知りたいこと（料金→利用時間→登録→駐車場）を公式ページの値で先に（2026-12-17、12/20 料金を先頭・前置きを短く）
+    _head = f"{nm}（{pf}{d.get('city', '')}）"
+    _end = f"{ck(d)}時点の公式ページの情報。"
+    _facts = [f"{lb}：{d[k_].split('。')[0]}" for lb, k_ in (("料金", "fee"), ("利用時間", "hours"), ("利用登録", "reg"), ("駐車場", "parking")) if d.get(k_)]
+    while _facts and len(_head + "。" + "。".join(_facts) + "。" + _end) > 160: _facts.pop()
+    if _facts: _dsc = _head + "。" + "。".join(_facts) + "。" + _end
+    else: _dsc = lead1.replace(f"（{ck(d)}時点の公式ページの情報）", f"（{ck(d)}時点）") + "利用時間・料金・利用登録・エリアの大きさなどをまとめています。"
     return ctx["head"](title, _dsc, url, ld) + css + f"""
 <main>
 <section class="area-hero">
@@ -278,7 +292,7 @@ def render(ctx, d):
 <section style="padding-top:8px">
   <div class="wrap">
     <div class="emg">
-      <div class="emg-tips" style="margin-top:0"><h2 style="font-size:1.05em;margin:0 0 4px">要点</h2><ul class="fac-pts">{"".join(f"<li>{e(x)}</li>" for x in pts)}</ul></div>
+      <div class="emg-tips" style="margin-top:0"><h2 style="font-size:1.05em;margin:0 0 4px">{e(_pts_h)}</h2><ul class="fac-pts">{"".join(f"<li>{e(x)}</li>" for x in pts)}</ul></div>
       <div class="emg-tips"><h2 style="font-size:1.05em;margin:0 0 6px">基本の情報</h2><div class="tbl"><table class="pp-tbl"><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>{rows}</tbody></table></div>
       <p class="emg-tips-note">出どころ：{src_html}。書いていない項目は載せていません。変わることがあるので、出かける前に必ず公式ページでご確認ください。</p></div>
       {taxi}

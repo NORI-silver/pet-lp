@@ -161,16 +161,37 @@ _SHINAGAWA_DOG = ("ペットプラス大井町トラックス店には大型犬�
 _SHINAGAWA_CAT = "CAT FRIENDS HOTEL TOKYOは猫専用です。空きや受け入れ条件は施設に確認してください。"
 
 
+def _gsc_name(x):
+    from title_guard import norm
+    return norm(x)
+
+
+def _gsc_terms():
+    try:
+        snap = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gsc_title_terms.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return {t for v in snap.get("pages", {}).values() for t in v.get("terms", [])}
+
+
+_GSC_TERMS = _gsc_terms()
+
+
 def _meta(place, rs, title, desc):
     """県・市区町村のページのタイトルと説明文。公式サイトに出ている1泊の料金（3件以上のとき）と、データにある条件（猫・送迎・大型犬）だけを使う。
     2026-12-04 Nori「もっとやれ」：「ペットホテル」で品川区・目黒区・千葉市のページが6〜8位なのにクリック0。
     2026-12-16 Nori「SEOつよくして」：件数と、そのページのホテルに当てはまる条件だけをタイトルに出す（当てはまらない条件の言葉は出さない）。"""
-    if place == "品川区":
-        return ("品川区のペットホテル｜犬・猫の宿泊、受け入れ条件を比較",
-                "品川区で犬や猫を預けるなら。大井町の大型犬対応の部屋や猫専用ホテルなど、受け入れ条件・料金・送迎を施設ごとに比較できます。希望日や体重で預けられるかは施設に確認してください。")
     import re as _re
     ys = _stay_yens(rs)
     n = len(rs)
+    if place == "品川区":
+        # [B] 2026-12-20 GSC：「犬 預（ける）」「ペットホテル」で6位前後・1日32回だったのが、12/16 に題名から「犬」の言葉
+        # （大型犬）が消えたあと1日13回・8〜10位に。検索の言葉（犬・猫を預ける）を先に、件数と1泊の料金も戻す。
+        # 大型犬の部屋は公式予約ページの確認例（_SHINAGAWA_DOG）による。
+        _y = f"・1泊{ys[0]:,}円から" if len(ys) >= 3 else ""
+        return (f"品川区のペットホテル{n}件｜犬・猫を預ける{_y}・大型犬の部屋も",
+                f"品川区で犬や猫を預けるなら。ペットホテル{n}件" + (f"、1泊{ys[0]:,}円から（公式サイトの料金をもとに）" if _y else "")
+                + "。大井町の大型犬対応の部屋や猫専用ホテルなど、受け入れ条件・料金・送迎を施設ごとに比較できます。希望日や体重で預けられるかは施設に確認してください。")
     feat = [lab for k, lab in (("cat", "猫OK"), ("pickup", "送迎あり"), ("large", "大型犬OK"))
             if any(h.get(k) or (k == "cat" and h.get("cat_only")) for h in rs)]
     head = f"{place}のペットホテル{n}件" if n >= 3 else f"{place}のペットホテル"
@@ -182,10 +203,15 @@ def _meta(place, rs, title, desc):
             break
     names = [_re.sub(r"[（(].*$", "", (h.get("name") or "")).strip() for h in rs]
     names = [x for i, x in enumerate(names) if x and x not in names[:i]]
-    parts = [f"{head}。"]
+    # [B] 2026-12-20 title_guard：検索されている施設名（tools/gsc_title_terms.json の言葉）を説明文の名前の先に出す（高槻市の「ぽっけハウス」が消えていた）。
+    names.sort(key=lambda x: _gsc_name(x) not in _GSC_TERMS)
+    # 「犬 預（ける）」の検索の言葉を先に（目黒区：12/16 に説明文から「犬」が消えた）。
+    parts = [f"{place}で犬や猫を預けるなら。{head}。"]
     if len(ys) >= 3:
+        # [B] 2026-12-20：題名の「1泊◯円から」（いちばん安い料金）と食いちがわないように、説明文も同じ金額から始める。
+        # 10件以上のときは、はしの1割を除いた幅を「多くは」として添える（足立区：題名3,000円・説明文3,300円〜 だった）。
         lo, hi = (ys[len(ys) // 10], ys[-1 - len(ys) // 10]) if len(ys) >= 10 else (ys[0], ys[-1])
-        parts.append(f"1泊{lo:,}円〜{hi:,}円（公式サイトの料金をもとに）。")
+        parts.append(f"1泊{ys[0]:,}円から（多くは{lo:,}円〜{hi:,}円、公式サイトの料金をもとに）。" if lo != ys[0] else f"1泊{lo:,}円〜{hi:,}円（公式サイトの料金をもとに）。")
     if feat:
         parts.append(f"{'・'.join(feat)}のホテルもあります。")
     for k in (3, 2, 1, 0):
@@ -236,6 +262,9 @@ def render(ctx):
       ("ペットホテルの料金はいくらですか？", _fee_text(ACT) + "散歩やおやつ、送迎が別料金のこともあります。"),
       ("ペットホテルとペットシッター、どちらがいいですか？", "家から出ると落ち着かない子や猫はシッター、人やほかの動物に慣れている子や長い日数はホテル、などが目安です。記事「ペットシッターとペットホテル、どちらがいい？」にまとめました。"),
       ("ホテルまでの送り迎えはどうすれば？", "送迎をしているホテルもあります（「送迎がある」でしぼりこめます）。送迎の範囲や料金はホテルごとに違うので、公式サイトで確かめてください。"),
+      ("ドッグホテル・ペット預かりとペットホテルはちがいますか？", "犬だけを泊めるお店は「ドッグホテル」、日中だけや数時間あずけるのは「一時預かり」「ペット預かり」と書かれることが多く、呼び方がちがっても、お金をもらってペットを預かる仕事には動物取扱業（保管）の登録が要ります。"
+       f"この一覧では、一時預かりもしていると公式サイトに書いているホテルを{sum(_day(h) for h in ACT)}件、動物病院が運営するホテルを{sum(bool(h.get('vet')) for h in ACT)}件載せています。"),
+      ("近くのペットホテルをさがすには？", "上のさがす欄で「詳しい条件で絞り込む」を開き、「現在地から」で今いる場所から3km・5km・10km・20km・30km以内にしぼれます（端末の位置の利用を許可したときだけ）。「表示順」で「料金が安い順」にも並べかえられます。"),
     ]
     faq_html = "".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in faq)
     n_fee = sum(1 for h in ACT if any((f.get("k") or "") == "料金" for f in h.get("facts", []) if isinstance(f, dict)))
@@ -300,6 +329,23 @@ def write_all(ROOT, ctx):
 def _facts(rs):
     n = len(rs)
     return [f"{lab}と公式サイトに書いてある：{sum(bool(h.get(k)) for h in rs)}／{n}" for k, lab in CONDS if sum(bool(h.get(k)) for h in rs)]
+def _day(h):
+    """一時預かり（日中だけ・数時間）もしていると公式サイトに書いているか（services の文）。"""
+    sv = h.get("services")
+    return "一時預かり" in ("、".join(sv) if isinstance(sv, list) else (sv or ""))
+
+
+# [B] 2026-12-20 GSC（12/1〜19）：「ドッグホテル」「ペット 預かり」「ここから近いペットホテル」で市区町村のページが出るのに、
+# ページにその言葉の答えがなかった。呼び方のちがいと、近くでさがす方法を答える。
+def _faq_near(pf, rs):
+    d = sum(_day(h) for h in rs)
+    return [(f"{pf}でドッグホテル・ペット預かりをさがすときは？",
+             "犬だけを泊めるお店は「ドッグホテル」、日中だけや数時間あずけるのは「一時預かり」「ペット預かり」と書かれることが多く、どれもペットホテルと同じく動物取扱業（保管）の登録が要る仕事です。"
+             + (f"この一覧の{pf}では、一時預かりもしていると公式サイトに書いているホテルが{d}件あります。" if d else "")),
+            (f"{pf}の近くのペットホテルをさがすには？",
+             "全国のペットホテルのページのさがす欄で「詳しい条件で絞り込む」を開き、「現在地から」で今いる場所から3km・5km・10km・20km・30km以内にしぼれます（端末の位置の利用を許可したときだけ）。")]
+
+
 def _faq(pf, rs, n):
     c = lambda k: sum(bool(h.get(k)) for h in rs)
     large = _SHINAGAWA_DOG if pf == "品川区" else f"この一覧の{pf}の{n}件のうち、大型犬を受けると公式サイトに書いているのは{c('large')}件です。体重の上限はカードでご確認ください。"
@@ -310,7 +356,7 @@ def _faq(pf, rs, n):
      ("ペットホテルが登録を受けているかは、どう確かめられますか？", "ペットを預かる仕事には動物取扱業（保管）の登録が要り、登録番号と有効期限を店の標識とホームページなどの広告に出すことになっています。東京都・大阪府・埼玉県・千葉市・札幌市・北九州市などは、登録している業者の一覧を公開しています。このページのカードの「登録一覧に掲載」は、その一覧でも名前と番号が合ったホテルです。"),
      (f"{pf}のペットホテルの料金はいくらですか？", _fee_text(rs, True)),
      ("ホテルまでの送り迎えは？", f"送迎があると書いているのは{c('pickup')}件です。送迎の範囲や料金はホテルごとに違うので、公式サイトで確かめてください。"),
-    ]
+    ] + _faq_near(pf, rs)
 CAT = dict(slug=SLUG, name="ペットホテル", unit="件", h1=H1, items=ACT, card=_card, checked=J["checked"], reviews=False,
   title_word="ペットホテル", title_tail="大型犬OK・猫専用・送迎・動物病院併設",
   desc_tail="ペットホテルを、大型犬を泊められるか・猫専用か・動物病院の併設・送迎・シニアの子・夜のスタッフとあわせて載せています。料金は公開しているホテルだけ載せ、順位は付けていません。",

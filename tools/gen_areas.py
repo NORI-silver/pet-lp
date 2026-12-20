@@ -211,6 +211,8 @@ CITIES = [
   # 対応エリアに名前を書く会社がある市区から。道のりは地図の車の道のりのおおよそ（概算の目安）。
   dict(slug="setagaya", path="/tokyo/setagaya/", pref="東京都", key="東京", city="世田谷区", stems=["世田谷"], parent=("/tokyo/", "東京"),
     wards="三軒茶屋・二子玉川・成城・下北沢のまわりなど",
+    # [B] SEO 12/19 Agent C：GSC 11/19〜12/16「ペットタクシー 世田谷区」16表示・11.9位・0クリック、「ペットタクシー」7表示・0クリック。どの区も同じ題名だったので、世田谷の地名と対応する会社の数を題名に
+    title_tail="対応{n}社の料金の目安（三軒茶屋・二子玉川・成城・下北沢）無料",
     why="世田谷区は23区でいちばん人口が多く、犬や猫と暮らす家庭も多い区です。区の中に夜間・救急に対応する動物病院があり、渋谷区や目黒区の専門の動物病院へ通う人もいます。電車にはキャリーに入る子しか乗れず、大型犬は乗れません。住宅街の細い道や坂も多く、大きな子やシニアの子を抱えて駅まで歩くのは大変です。羽田空港への送迎や、お引っ越しの移動にも使われます。",
     routes=[("三軒茶屋 → 世田谷区深沢（TRVA動物医療センターのあたり）", 4), ("三軒茶屋 → 渋谷区本町（日本動物医療センターのあたり）", 6), ("三軒茶屋 → 羽田空港", 18)],
     guides=["trva-yakan-taxi", "jamc-shibuya-taxi", "airport-moving"]),
@@ -2354,10 +2356,13 @@ def pref_vet_links(pf):
     cities = {}
     for c in cs: cities.setdefault(c["city"], []).append(c)
     ok = sorted(((ct, v) for ct, v in cities.items() if _VCg._city_ok(pf, ct, v)), key=lambda x: -len(x[1]))
-    ls = "".join(f'<li><a href="/hospital/{ps}/{_VCg.cslug(pf, ct)}/">{e(ct)}の動物病院<small>{len(v)}院</small></a></li>' for ct, v in ok)
+    li = [f'<li><a href="/hospital/{ps}/{_VCg.cslug(pf, ct)}/">{e(ct)}の動物病院<small>{len(v)}院</small></a></li>' for ct, v in ok]
+    # [B] 2026-12-20：市のページが増えてリンクの箱が1画面より高くなる（phone_check tallgrid）ので、病院の多い8市だけ出し、のこりは折りたたむ（品質の決まり B5）
+    ls = "".join(li[:8]) and (f'<ul class="other">{"".join(li[:8])}</ul>'
+                              + (f'<details class="cpt more"><summary>ほかの{len(li) - 8}市の動物病院を見る</summary><ul class="other">{"".join(li[8:])}</ul></details>' if len(li) > 8 else ""))
     return (f'<p>ふだんの通院先は、<a href="/hospital/{ps}/">{e(pf)}の動物病院（{len(cs)}院）</a>で、診療時間・休診日・診る動物からさがせます。'
             '病院が決まったら、その住所を上のフォームの行き先に入れると、ペットタクシーの料金の目安が出ます。</p>'
-            + (f'<ul class="other">{ls}</ul>' if ls else ""))
+            + ls)
 
 # [B] 2026-12-17 coordinator（Nori「SEO」）：東京・神奈川・千葉・埼玉のページにも、都庁・県庁のあたりから夜間・救急の動物病院までの
 # 車の道のりと運賃の目安（上の pref_hosp_routes と同じ道のりのデータ・同じ式）を、市ごとのリンクの前に入れる。
@@ -2931,6 +2936,9 @@ for c in CITIES:
              f"対応エリアに「{c['stems'][0]}」と書いている{named}社の公式サイトには、当日の予約も受けるとはっきり書いている会社は見つかりませんでした（{_FC}時点）。空いていれば受ける会社もあります。")
             + "当サイトのフォームでは、お迎えの時刻をいまから3時間以上あとで選べます。会社にメールで空きを確かめてから決まるしくみのためです。"))
     title = f"{city}のペットタクシー｜{SCENE_T}｜ペットタクシー予約窓口"
+    # [B] SEO 12/19 Agent C：市区ごとの題名（対応エリアに市区の名前を書く会社の数は毎回数える）
+    if c.get("title_tail") and named:
+        title = f"{city}のペットタクシー｜{c['title_tail'].format(n=named)}｜ペットタクシー予約窓口"
     desc = scene_desc(f"{city}（{c['wards']}）", c["pref"])
     ld = [
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -3107,6 +3115,8 @@ import cardpolicy
 print("cardpolicy", cardpolicy.build(ROOT))
 import cardtext  # カードの行の文の印・区切り・かっこを最後にそろえる（Nori 2026-11-30。cardpolicy のあと、find_data の前）
 print("cardtext", cardtext.build(ROOT), "pages")
+import hotel_national  # 2026-12-19 ペットホテルの全国のページのカードを「名前・場所・1泊◯円から・リンク」だけに
+print("hotel_national", hotel_national.build(ROOT), "cards")
 # 公式サイトへの動線をなくす（しつけ・シッター・火葬／霊園・探偵・トリミング。URL はデータにだけ残す。tools/nosite.py、Nori 2026-12-02）
 import nosite
 print("nosite", nosite.build(ROOT), "files")
