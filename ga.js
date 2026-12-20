@@ -46,7 +46,9 @@
   window.dataLayer = window.dataLayer || [];
   // 問い合わせ（generate_lead）は「1人1回」で数える（2026-12-20 デザイン係・票 20261217-pet-02）。同じ端末から最初の問い合わせのあと
   // 24時間以内に送られた分は generate_lead_repeat に名前を変えて送る（中身は同じ）。キーイベントの数が同じ人の連打でふくらまないように。
-  // 端末に覚えるのは最初に送った時刻だけ（お名前・連絡先・入力内容は覚えない・送らない）。lead_n＝その24時間の中で何回目か
+  // 端末に覚えるのは最初に送った時刻と回数だけ（petLeadAt・petLeadN。お名前・連絡先・入力内容は覚えない・送らない）。lead_n＝その24時間の中で何回目か
+  // 数字を見る係へ：このコードが公開された日から generate_lead は「1台24時間で1回」。前と比べるときは人数（totalUsers）で比べる。
+  // 分野別（cat）・会社別の件数は generate_lead＋generate_lead_repeat の合計で見る（24時間以内に2つ目の分野へ送った人は repeat に入るため）
   var LEAD_GAP = 864e5;
   function args(){ return arguments; }
   window.gtag = function(){
