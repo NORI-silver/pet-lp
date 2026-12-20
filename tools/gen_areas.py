@@ -2356,10 +2356,13 @@ def pref_vet_links(pf):
     cities = {}
     for c in cs: cities.setdefault(c["city"], []).append(c)
     ok = sorted(((ct, v) for ct, v in cities.items() if _VCg._city_ok(pf, ct, v)), key=lambda x: -len(x[1]))
-    ls = "".join(f'<li><a href="/hospital/{ps}/{_VCg.cslug(pf, ct)}/">{e(ct)}の動物病院<small>{len(v)}院</small></a></li>' for ct, v in ok)
+    li = [f'<li><a href="/hospital/{ps}/{_VCg.cslug(pf, ct)}/">{e(ct)}の動物病院<small>{len(v)}院</small></a></li>' for ct, v in ok]
+    # [B] 2026-12-20：市のページが増えてリンクの箱が1画面より高くなる（phone_check tallgrid）ので、病院の多い8市だけ出し、のこりは折りたたむ（品質の決まり B5）
+    ls = "".join(li[:8]) and (f'<ul class="other">{"".join(li[:8])}</ul>'
+                              + (f'<details class="cpt more"><summary>ほかの{len(li) - 8}市の動物病院を見る</summary><ul class="other">{"".join(li[8:])}</ul></details>' if len(li) > 8 else ""))
     return (f'<p>ふだんの通院先は、<a href="/hospital/{ps}/">{e(pf)}の動物病院（{len(cs)}院）</a>で、診療時間・休診日・診る動物からさがせます。'
             '病院が決まったら、その住所を上のフォームの行き先に入れると、ペットタクシーの料金の目安が出ます。</p>'
-            + (f'<ul class="other">{ls}</ul>' if ls else ""))
+            + ls)
 
 # [B] 2026-12-17 coordinator（Nori「SEO」）：東京・神奈川・千葉・埼玉のページにも、都庁・県庁のあたりから夜間・救急の動物病院までの
 # 車の道のりと運賃の目安（上の pref_hosp_routes と同じ道のりのデータ・同じ式）を、市ごとのリンクの前に入れる。
