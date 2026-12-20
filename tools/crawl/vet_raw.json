@@ -1,719 +1,530 @@
 {
- "_note": "hotel e22",
+ "_note": "hotel e23",
  "search": [],
  "fetch": [
   {
-   "pref": "山形県|東村山郡山辺町",
-   "url": "http://www.yamagata-dog-school.com/",
+   "pref": "東京都|杉並区",
+   "url": "https://www.dogtrainer-jige.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|東根市",
-   "url": "https://www.dogsaloncrea.com/concept",
+   "pref": "石川県|羽咋市",
+   "url": "http://www.pet-furue.sakura.ne.jp/hotel.html",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|長井市",
-   "url": "https://chouchou-petsalon.com/",
+   "pref": "京都府|向日市",
+   "url": "https://daisyhill.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|天童市",
-   "url": "https://caramel-land.com/",
+   "pref": "神奈川県|横須賀市",
+   "url": "https://www.kawabata-vet.jp/facility/pethotel/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|西村山郡大江町",
-   "url": "https://coropokuruwanwan.com/",
+   "pref": "大阪府|大阪市天王寺区",
+   "url": "https://www.kondo-petshop.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|鶴岡市",
-   "url": "https://pet-salon-hotel--kiki-rara.simdif.com/",
+   "pref": "東京都|八王子市",
+   "url": "http://www.pethotel-lala.tokyo/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|山形市",
-   "url": "https://wans-care.com/",
+   "pref": "大分県|大分市",
+   "url": "https://wanh.ehoh.net/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|山形市",
-   "url": "https://www.lukfuk.com/",
+   "pref": "茨城県|牛久市",
+   "url": "https://www.angeltail.net/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|山形市",
-   "url": "https://www.sweetdog.info/service/pethotel/",
+   "pref": "兵庫県|神戸市垂水区",
+   "url": "https://petsalon-mint.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|上山市",
-   "url": "https://www.dogsalon-mheart.com/contact/",
+   "pref": "東京都|港区",
+   "url": "https://tonarinoshippo.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|東根市",
-   "url": "https://sakuranboahp.com/",
+   "pref": "大阪府|泉佐野市",
+   "url": "https://www.pethotel-promenade.com/access/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|村山市",
-   "url": "https://www.doghearts2010.com/hotel/",
+   "pref": "茨城県|鹿嶋市",
+   "url": "https://www.caline.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|鶴岡市",
-   "url": "https://totoya-tsuruoka.com/",
+   "pref": "徳島県|徳島市",
+   "url": "https://www.pethouse-wans.com/hotel.php",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|東根市",
-   "url": "https://www.saitoh-ah.com/",
+   "pref": "兵庫県|神戸市兵庫区",
+   "url": "https://nekomori-kobe.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|山形市",
-   "url": "http://sweeethome.jp/",
+   "pref": "北海道|札幌市",
+   "url": "https://hirotaah.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|鶴岡市",
-   "url": "https://tsuruoka-ginza.com/%E9%8A%80%E5%BA%A7%E9%80%9A%E3%82%8A/paw-tsuruoka/",
+   "pref": "神奈川県|横浜市港北区",
+   "url": "https://furfur-pet.com/access/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|長井市",
-   "url": "https://www.keiinuneko.com/pet-hotel/",
+   "pref": "大阪府|高石市",
+   "url": "https://chocomoka.com/article?id=qy72brojxfk4",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|米沢市",
-   "url": "https://terayama-vet.com/pethotel/",
+   "pref": "大阪府|泉佐野市",
+   "url": "https://www.dogsalon-qoo.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山形県|酒田市",
-   "url": "https://dogandcommunicationclub-piccola.com/",
+   "pref": "栃木県|宇都宮市",
+   "url": "https://shabon.crayonsite.net/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|金沢市",
-   "url": "https://www.ponta-pet.com/hotel/",
+   "pref": "東京都|葛飾区",
+   "url": "https://www.dogamigo.info/dogamigo-%E3%83%89%E3%83%83%E3%82%B0%E3%82%A2%E3%83%9F%E3%83%BC%E3%82%B4%E3%80%80%E7%AB%8B%E7%9F%B3%E5%BA%97/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|輪島市",
-   "url": "https://www.wajimapet.com/",
+   "pref": "宮城県|仙台市宮城野区",
+   "url": "https://www.matatabitei.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|金沢市",
-   "url": "https://kizuna-labo.com/",
+   "pref": "埼玉県|幸手市",
+   "url": "https://www.benoit-trim.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|小松市",
-   "url": "https://ramukan.com/",
+   "pref": "埼玉県|熊谷市",
+   "url": "https://dogsalon-bullshome.net/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|金沢市",
-   "url": "https://uchinowanko.jp/pet-hotel/",
+   "pref": "兵庫県|神戸市須磨区",
+   "url": "https://www.dog-salon-hotel-milimili.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|かほく市",
-   "url": "https://leafah.jimdofree.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+   "pref": "東京都|港区",
+   "url": "https://cocopal.co/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|金沢市",
-   "url": "https://wangaku.eby.co.jp/hotel/",
+   "pref": "千葉県|木更津市",
+   "url": "https://www.mikazuki.co.jp/ryugujo/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|金沢市",
-   "url": "https://aianimalhospital.com/sp/hotel_torimming_sp.html",
+   "pref": "埼玉県|加須市",
+   "url": "https://www.nagashimaya.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|金沢市",
-   "url": "https://pet-with.com/service/hotel.html",
+   "pref": "大阪府|堺市東区",
+   "url": "https://wink-dogsalon.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|金沢市",
-   "url": "https://www.izumi-vet.com/sp/support/hotel.html",
+   "pref": "福井県|あわら市",
+   "url": "https://hinata-pet.com/price.php",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|かほく市",
-   "url": "https://pompon1.jimdofree.com/%E3%83%9B%E3%83%86%E3%83%AB/",
+   "pref": "神奈川県|横浜市戸塚区",
+   "url": "https://www.plus-wan.info/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|金沢市",
-   "url": "https://pettel-k.com/",
+   "pref": "埼玉県|入間市",
+   "url": "https://salon-torimate.com/shop/irima/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|能美市",
-   "url": "http://trimmingsalon-momo.com/hotel/",
+   "pref": "大阪府|河内長野市",
+   "url": "https://wancoco.net/wancoco%E4%BC%9A%E5%93%A1%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|白山市",
-   "url": "https://mikawa-ah.jimdoweb.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+   "pref": "三重県|三重郡川越町",
+   "url": "https://cathotel-nyan.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|金沢市",
-   "url": "https://pre.simplexpure.com/",
+   "pref": "茨城県|つくば市",
+   "url": "https://kenran-bihaku-vell.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|野々市市",
-   "url": "https://chienchien.co.jp/trimming/",
+   "pref": "大阪府|大阪市港区",
+   "url": "https://www.yuunagiah.com/pethotel/index.html",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|金沢市",
-   "url": "https://yamauchi-ahp.com/hotel/",
+   "pref": "栃木県|宇都宮市",
+   "url": "https://utsunomiya-zoo.com/about-zoo/pet-hotel/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|金沢市",
-   "url": "https://www.koharu-ac.biz/",
+   "pref": "富山県|中市",
+   "url": "https://nolja.info/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "石川県|小松市",
-   "url": "https://www.dogsalon-kenken.com/",
+   "pref": "千葉県|佐倉市",
+   "url": "https://www.bobtail.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|西牟婁郡",
-   "url": "https://jasper-wanlife.com/",
+   "pref": "神奈川県|鎌倉市",
+   "url": "https://anlee.la.coocan.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|和歌山市",
-   "url": "https://www.candycoco.jp/",
+   "pref": "東京都|杉並区",
+   "url": "https://chiwapoo.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|東牟婁郡",
-   "url": "https://www.petcare-momo.com/",
+   "pref": "三重県|三重郡",
+   "url": "https://www.sikanoyu.co.jp/pethotel/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|和歌山市",
-   "url": "https://www.petsalon-noncha.com/",
+   "pref": "兵庫県|神戸市中央区",
+   "url": "https://www.dogsalon-pele.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|有田郡",
-   "url": "http://yuasa-petsalon.com/puppy.html",
+   "pref": "福島県|福島市",
+   "url": "https://leoandrosso.wixsite.com/leoandrosso",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|和歌山市",
-   "url": "https://www.kimamana-miiko.jp/",
+   "pref": "東京都|港区",
+   "url": "https://www.dogfun-mococo.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|岩出市",
-   "url": "https://trinity.jp.net/",
+   "pref": "神奈川県|横浜市港北区",
+   "url": "https://www.mdogspa.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|田辺市",
-   "url": "https://gariber.jp/",
+   "pref": "茨城県|坂東市",
+   "url": "https://www.wanwanbarber.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|和歌山市",
-   "url": "https://www.chashirooo.com/",
+   "pref": "京都府|宇治市",
+   "url": "https://www.animalforest.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|田辺市",
-   "url": "https://www.petshop-atomhouse.com/",
+   "pref": "埼玉県|所沢市",
+   "url": "https://rabifar.jp/tokorozawa/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|岩出市",
-   "url": "http://petcomcom.com/pet-shop/pet-smile/",
+   "pref": "東京都|足立区",
+   "url": "http://loveanddog.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|岩出市",
-   "url": "https://dogsalon-cuu.com/",
+   "pref": "富山県|南田町",
+   "url": "https://catsalon-manana.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|西牟婁郡",
-   "url": "https://doghotel-shirahama.jp/",
+   "pref": "福岡県|大野城市",
+   "url": "https://www.univet.jp/hotel/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|紀の川市",
-   "url": "http://www.kisen-dog.com/price.html",
+   "pref": "茨城県|龍ケ崎市",
+   "url": "https://dog-s-luce.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|和歌山市",
-   "url": "https://www.softplan.jp/hidaka-pet/",
+   "pref": "北海道|札幌市",
+   "url": "https://www.rera-ah.com/yurigahara/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|和歌山市",
-   "url": "https://wanwanshizu.com/",
+   "pref": "宮城県|仙台市",
+   "url": "https://natu-room.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|和歌山市",
-   "url": "https://dogsalon-h-8989.sakura.ne.jp/",
+   "pref": "東京都|江東区",
+   "url": "https://www.dogs-base.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "和歌山県|和歌山市",
-   "url": "https://family-kong.com/",
+   "pref": "宮城県|仙台市",
+   "url": "https://www.brilliant-heart1.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|笛吹市",
-   "url": "https://www.pethotelkennel.com/",
+   "pref": "岐阜県|羽島市",
+   "url": "https://www.hashimapd.com/pet-hotel",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|甲府市",
-   "url": "https://eureka-ah.com/pethotel/",
+   "pref": "神奈川県|茅ヶ崎市",
+   "url": "https://www.dog-noah.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|甲府市",
-   "url": "http://www.mycatkofu.com/?page=page16",
+   "pref": "新潟県|妙高市",
+   "url": "https://www.doghousehosaka.com/doghousehotel",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|甲斐市",
-   "url": "https://teddyhouse.jp/pet_hotel/",
+   "pref": "宮城県|仙台市",
+   "url": "https://www.pttah.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|甲府市",
-   "url": "https://www.jurian4170.com/",
+   "pref": "沖縄県|浦添市",
+   "url": "https://nekotabi.okinawa/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|北杜市",
-   "url": "http://kunel-house.jp/",
+   "pref": "千葉県|千葉市中央区",
+   "url": "https://juyell.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|山梨市",
-   "url": "https://petfield.jp/",
+   "pref": "千葉県|千葉市花見川区",
+   "url": "https://r.goope.jp/nankuru-naisa/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|甲斐市",
-   "url": "https://www.hotel-naturally.com/",
+   "pref": "神奈川県|南足柄市",
+   "url": "https://doghotel-ru.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|甲府市",
-   "url": "https://noah-vet.co.jp/services/hotel/",
+   "pref": "長野県|大町市",
+   "url": "https://lovelywhine.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|甲府市",
-   "url": "https://www.meipuru.jp/",
+   "pref": "大阪府|大阪市都島区",
+   "url": "https://www.pet-miyakojima.com/service/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|南巨摩郡南部町",
-   "url": "https://www.hotaruhouse.com/",
+   "pref": "栃木県|佐野市",
+   "url": "https://trimming-passione.jp/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|",
-   "url": "https://yamanashi-dogschool.com/",
+   "pref": "東京都|荒川区",
+   "url": "https://www.neko-ofuro.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|甲府市",
-   "url": "https://www.petshop-aplus.com/",
+   "pref": "栃木県|日光市",
+   "url": "https://hidamarinekosabou.jimdofree.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|",
-   "url": "http://www.milky-pets.com/",
+   "pref": "兵庫県|西宮市",
+   "url": "https://www.nekohotel-sumi.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|南都留郡富士河口湖町",
-   "url": "https://cocowan.jimdofree.com/",
+   "pref": "東京都|町田市",
+   "url": "https://animals-life-saves.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|南都留郡富士河口湖町",
-   "url": "https://groomingharuru.wixsite.com/haruru",
+   "pref": "千葉県|松戸市",
+   "url": "https://leonsdoggy.net/pet-hotel/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|笛吹市",
-   "url": "https://liendogsalon.com/",
+   "pref": "大阪府|豊中市",
+   "url": "https://kaichan.crayonsite.info/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|上野原市",
-   "url": "https://www.pet-aspen.com/",
+   "pref": "東京都|新宿区",
+   "url": "https://dog-salon-zero.com/",
    "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   },
   {
-   "pref": "山梨県|南都留郡山中湖村",
-   "url": "http://www.dogresortwoof.jp/",
+   "pref": "新潟県|柏崎市",
+   "url": "http://www.yoshidaya-pet.jp/hotel",
    "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "山梨県|南アルプス市",
-   "url": "https://www.petsalon-birdie.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "山梨県|甲府市",
-   "url": "https://mofandful-dognursery.com/%E5%BA%97%E8%88%97%E7%B4%B9%E4%BB%8B%E3%83%BB%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|東近江市",
-   "url": "https://pet-salon-elufl.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|高島市",
-   "url": "http://www.aqua-5511.com/shop",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|彦根市",
-   "url": "https://www.eonet.ne.jp/~liane/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|東近江市",
-   "url": "https://www.petsalon-lei.jp/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|守山市",
-   "url": "https://www.dogsalonwanwan.com/hotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|草津市",
-   "url": "https://yagura-ac.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|高島市",
-   "url": "https://www.takaraya-kennel.com/company/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|草津市",
-   "url": "https://ukulele-vets.com/pet-hotel/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|長浜市",
-   "url": "https://www.bear-seed.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|甲賀市",
-   "url": "https://www.eonet.ne.jp/~dogsalon-milky/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|東近江市",
-   "url": "https://dogsalonren.wixsite.com/dog-salon-ren",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|高島市",
-   "url": "https://bambini.petshop-love.net/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|守山市",
-   "url": "https://www.petshop-halelea.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|草津市",
-   "url": "https://www.pittan-animal.com/service/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|草津市",
-   "url": "https://kusatsuoji.com/hotel/index.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|守山市",
-   "url": "https://peace-pet.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|彦根市",
-   "url": "https://hug.i-ll-net.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|甲賀市",
-   "url": "https://www.mochizukidogstadium.jp/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|長浜市",
-   "url": "https://www.inunobiyoushitsu-wanq.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|栗東市",
-   "url": "https://dogsalon-oz.com/pet-hotel",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|彦根市",
-   "url": "https://baron-de-yuya.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|栗東市",
-   "url": "https://oppoto.com/top",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|彦根市",
-   "url": "https://padma-lotus.com/trimming.html",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|湖南市",
-   "url": "https://dogschoolsugar.jimdofree.com/",
-   "noscript": true,
-   "max": 6,
-   "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
-  },
-  {
-   "pref": "滋賀県|高島市",
-   "url": "https://petshop-love.net/",
-   "noscript": true,
-   "max": 6,
+   "max": 7,
    "follow": "(?i)^(?!.*(wp-json|/api/|/feed|\\.css|\\.js(\\?|$)|#|\\.(jpg|png|gif)$)).*(hotel|hoteru|ホテル|price|ryokin|ryoukin|料金|fee|menu|service|azukari|預か|access|company|about|info|shop|guide|faq|flow|rule|kiyaku|規約)"
   }
  ]
