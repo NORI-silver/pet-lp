@@ -1,13 +1,47 @@
 {
- "_note": "batch154",
- "search": [],
+ "_note": "batch155",
+ "search": [
+  {
+   "pref": "神奈川県",
+   "q": "おおいし動物病院 鎌倉 診療時間",
+   "id": "G14038"
+  },
+  {
+   "pref": "神奈川県",
+   "q": "七里ガ浜ペットクリニック",
+   "id": "G14042"
+  }
+ ],
  "fetch": [
   {
    "pref": "",
-   "url": "https://www.hokkaido-juishikai.jp/%E5%8B%95%E7%89%A9%E7%97%85%E9%99%A2%E4%B8%80%E8%A6%A7%E7%A9%BA%E7%9F%A5.html",
-   "id": "L:sorachi",
-   "follow": "/animal/(%E5%AE%89%E8%97%A4|%E5%B1%B1%E6%9C%AC|%E5%B2%A9%E8%A6%8B%E6%B2%A2|安藤|山本|岩見沢)",
+   "url": "https://www.shonankamakura.net/",
+   "id": "NEW:shonankamakura",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
    "max": 6
+  },
+  {
+   "pref": "",
+   "url": "https://kotoshiba-petclinic.com/",
+   "id": "NEW:kotoshiba",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
+  },
+  {
+   "pref": "",
+   "url": "https://kumagai-petclinic.com/",
+   "id": "G35068",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
+  },
+  {
+   "pref": "",
+   "url": "https://oishi-ah.com/",
+   "id": "G14038",
+   "max": 0
   }
  ]
 }
