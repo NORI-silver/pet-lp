@@ -320,8 +320,10 @@ def render_hosp(ctx, x):
         pts = quick["points"]
     # [B] 2026-12-16 Nori「SEOつよくして」：病院名で来る人に、このページで分かること（受付時間・料金・アクセス）を題名で示す。
     # 書いてある項目だけを並べる。説明文は受付時間を先に。
-    _has = [w for w, ks in (("受付時間", ("受付時間",)), ("料金", ("夜間の料金", "費用の目安")),
+    _has = [w for w, ks in (("料金", ("夜間の料金", "費用の目安")), ("受付時間", ("受付時間",)), ("休診日", ("休診日",)),
                             ("アクセス", ("最寄り駅", "行き方", "所在地", "駐車場"))) if any(fact(x, k) for k in ks)]
+    if pf == "静岡県":  # 静岡県の夜間の一覧は止めているので、題名は 12/16 の形のまま変えない
+        _has = [w for w in ("受付時間", "料金", "アクセス") if w in _has]
     if _has:
         _city = f"（{x['city']}）" if x.get("city") and x["city"] not in nm_t else ""
         title = f"{nm_t}{_city}｜夜間の{'・'.join(_has)}"
@@ -340,7 +342,11 @@ def render_hosp(ctx, x):
                 and not re.search(r"に|＋|\+|合計|まで|処置|加算|のみ|一般|夜間・", _fm.group(1))
                 and not re.search(r"加え|別に|加算|割増|〜|から", _fm.group(2))):
             _fe = re.sub(r"\s+(?=\d)", "", _fm.group(1))
-            _ans.append(_fe if re.match(r"(夜間|救急|時間外)", _fe) else "夜間の" + _fe)
+            _ans.insert(0, _fe if re.match(r"(夜間|救急|時間外)", _fe) else "夜間の" + _fe)
+        # [B] 2026-12-20 GSC（12/9〜15 と 12/16〜19）：「病院名 料金」の検索（1日22回→13回）が、題名から料金の金額・「休診日」が
+        # 消えたあと減った。12/16 より前の題名のように、料金（金額か「料金」の言葉）を先に、休診日も戻す。アクセスは最後（長いときは落とす）。
+        elif "料金" in _has and _ans and _ans != ["静岡"]: _ans.insert(0, "夜間の料金")
+        if fact(x, "休診日") and _ans and _ans != ["静岡"]: _ans.append("休診日")
         if "アクセス" in _has: _ans.append("アクセス")
         while _ans and len(f"{nm_t}{_city}｜{'・'.join(_ans)}") > 60: _ans.pop()
         if any(re.search(r"\d", w) for w in _ans): title = f"{nm_t}{_city}｜{'・'.join(_ans)}"
