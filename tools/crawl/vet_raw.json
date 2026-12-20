@@ -1,140 +1,166 @@
 {
- "_note": "batch161",
- "search": [],
- "fetch": [
-  {
-   "pref": "埼玉県",
-   "url": "https://www.saitama-vma.org/city/%E8%A5%BF%E9%83%A8%E5%9C%B0%E5%9F%9F/%E6%89%80%E6%B2%A2%E5%B8%82/",
-   "id": "SV:所沢市",
-   "noscript": true,
-   "follow": "saitama-vma.org/hospital/",
-   "max": 30
-  },
-  {
-   "pref": "埼玉県",
-   "url": "https://www.saitama-vma.org/city/%E5%88%A9%E6%A0%B9%E5%9C%B0%E5%9F%9F/%E5%8A%A0%E9%A0%88%E5%B8%82/",
-   "id": "SV:加須市",
-   "noscript": true,
-   "follow": "saitama-vma.org/hospital/",
-   "max": 30
-  },
-  {
-   "pref": "埼玉県",
-   "url": "https://www.saitama-vma.org/city/",
-   "id": "SV:index",
-   "noscript": true,
-   "max": 1
-  },
-  {
-   "pref": "埼玉県",
-   "url": "https://www.saitama-vma.org/",
-   "id": "SV:top",
-   "noscript": true,
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.sakado.lg.jp/soshiki/20/225.html",
-   "id": "L:坂戸市",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.misato.lg.jp/soshiki/shiminseikatsu/kurinraifu/12/1129.html",
-   "id": "L:三郷市",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.ageo.lg.jp/page/39-tikukenntouroku.html",
-   "id": "L:上尾市",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.fujimino.saitama.jp/soshikiichiran/kankyoka/kankyokakari/pet/1518.html",
-   "id": "L:ふじみ野市",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.tokai.aichi.jp/kurashi/1001699/1001902/1001914/1001915.html",
-   "id": "L:東海市",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.nagakute.lg.jp/soshiki/kurashibunkabu/kankyoka/kurashi/gomi/doubutu/953.html",
-   "id": "L:長久手市",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://kyotofu-jyui.or.jp/pages/30/",
-   "id": "L:京都支部",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://kyotofu-jyui.or.jp/pages/24/",
-   "id": "L:京都府獣医師会登録",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.kameoka.kyoto.jp/soshiki/21/52043.html",
-   "id": "L:亀岡市",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.kyotanabe.lg.jp/0000013182.html",
-   "id": "L:京田辺市",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/city-list/chita/oobu/oobu-list.html",
-   "id": "L:大府市",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.tokorozawa.saitama.jp/kurashi/pet/syugou.html",
-   "id": "L:所沢市",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.kazo.lg.jp/soshiki/kakyou_seisaku/pet/5246.html",
-   "id": "L:加須市",
-   "noscript": true,
-   "follow": "\\.pdf$|ichiran|list|byoin|byouin",
-   "max": 3
-  }
- ]
+"_note": "batch162",
+"search": [
+{
+"pref": "埼玉県",
+"q": "アニマルケアガーデン椿峰 所沢市",
+"id": "TK00"
+},
+{
+"pref": "埼玉県",
+"q": "えにし動物病院 所沢市",
+"id": "TK01"
+},
+{
+"pref": "埼玉県",
+"q": "大串ペット動物病院 所沢市",
+"id": "TK02"
+},
+{
+"pref": "埼玉県",
+"q": "かねこペットクリニック 所沢市",
+"id": "TK03"
+},
+{
+"pref": "埼玉県",
+"q": "きら星動物病院 所沢市",
+"id": "TK05"
+},
+{
+"pref": "埼玉県",
+"q": "桐原動物病院 所沢市",
+"id": "TK06"
+},
+{
+"pref": "埼玉県",
+"q": "けやき台動物病院 所沢市",
+"id": "TK07"
+},
+{
+"pref": "埼玉県",
+"q": "小手指ペットクリニック 所沢市",
+"id": "TK09"
+},
+{
+"pref": "埼玉県",
+"q": "彩の森動物病院 狭山ヶ丘 所沢市",
+"id": "TK11"
+},
+{
+"pref": "埼玉県",
+"q": "さわはた動物病院 所沢市",
+"id": "TK12"
+},
+{
+"pref": "埼玉県",
+"q": "せせらぎ動物病院 所沢市",
+"id": "TK14"
+},
+{
+"pref": "埼玉県",
+"q": "所沢アニマルメディカルセンター 所沢市",
+"id": "TK17"
+},
+{
+"pref": "埼玉県",
+"q": "所沢さくら動物医療センター 所沢市",
+"id": "TK18"
+},
+{
+"pref": "埼玉県",
+"q": "所沢動物病院 所沢市",
+"id": "TK19"
+},
+{
+"pref": "埼玉県",
+"q": "所沢みはるの森動物病院 所沢市",
+"id": "TK20"
+},
+{
+"pref": "埼玉県",
+"q": "パシェル獣医科 所沢市",
+"id": "TK21"
+},
+{
+"pref": "埼玉県",
+"q": "ファーブル動物病院 所沢市",
+"id": "TK23"
+},
+{
+"pref": "埼玉県",
+"q": "ファミリー動物病院 所沢市",
+"id": "TK24"
+},
+{
+"pref": "埼玉県",
+"q": "フェリス動物病院 所沢市",
+"id": "TK25"
+},
+{
+"pref": "埼玉県",
+"q": "ペットクリニック茶々 所沢市",
+"id": "TK26"
+},
+{
+"pref": "埼玉県",
+"q": "PET-SPA エミテラス所沢動物病院 所沢市",
+"id": "TK27"
+},
+{
+"pref": "埼玉県",
+"q": "星の宮動物病院 所沢市",
+"id": "TK28"
+},
+{
+"pref": "埼玉県",
+"q": "マインズアニマルクリニック 所沢市",
+"id": "TK29"
+},
+{
+"pref": "埼玉県",
+"q": "マインズ動物病院 所沢市",
+"id": "TK30"
+},
+{
+"pref": "埼玉県",
+"q": "メープル動物病院 所沢市",
+"id": "TK31"
+},
+{
+"pref": "埼玉県",
+"q": "メルシーアニマルクリニック 所沢市",
+"id": "TK32"
+},
+{
+"pref": "埼玉県",
+"q": "もみの木動物病院 所沢市",
+"id": "TK33"
+},
+{
+"pref": "埼玉県",
+"q": "山口どうぶつ病院 所沢市",
+"id": "TK34"
+},
+{
+"pref": "埼玉県",
+"q": "レイシア動物医療センター 所沢市",
+"id": "TK35"
+},
+{
+"pref": "埼玉県",
+"q": "いちかわペットクリニック 坂戸市",
+"id": "SK0"
+},
+{
+"pref": "埼玉県",
+"q": "ブン動物病院 坂戸市",
+"id": "SK1"
+},
+{
+"pref": "埼玉県",
+"q": "若葉はるかぜ動物病院 坂戸市",
+"id": "SK2"
+}
+],
+"fetch": []
 }
