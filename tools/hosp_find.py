@@ -329,6 +329,19 @@ def build(ROOT, ctx, CONDS, rows_of, hhref_of, vet_by_pref, vet_page_of, pslug, 
             else:
                 for k, x in v.items():
                     if k not in cur["h"] or not cur["h"][k]: cur["h"][k] = x
+    # 同じ病院の「（時間外の緊急診療）」のような夜間・救急の行と、ふつうの病院の行を1つにまとめる
+    # （入間市で同じ病院が2枚出て、市の院数がずれていた。2026-12-20）。夜間のページへのリンクは夜間の行のものを使う
+    for pf, m in per.items():
+        for k in list(m):
+            b = re.sub(r"[（(][^）)]*[）)]$", "", k).strip()
+            if b == k or b not in m or not re.search(r"夜間|時間外|救急|緊急", k[len(b):]): continue
+            x, y = m[k], m.pop(b)
+            if (x["h"].get("city") or "") != (y["h"].get("city") or ""): m[b] = y; continue
+            x["tags"] |= y["tags"]
+            for kk, v in y["h"].items():
+                if kk not in x["h"] or not x["h"][kk]: x["h"][kk] = v
+            x["h"]["name"] = b
+            m[b] = m.pop(k)
     out_dir = os.path.join(ROOT, "hospital", "data")
     os.makedirs(out_dir, exist_ok=True)
     avail, counts = {}, {}
