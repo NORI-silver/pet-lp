@@ -1,38 +1,41 @@
 {
- "_note": "batch207 city lists",
- "search": [],
- "fetch": [
+ "_note": "batch208",
+ "search": [
   {
    "pref": "",
-   "url": "https://www.city.onojo.fukuoka.jp/kiji0036360/index.html",
-   "id": "C:onojo",
-   "noscript": true,
-   "follow": "(\\.pdf|kiji|1017947|shinsei)",
-   "max": 4
+   "q": "飯塚犬猫病院 飯塚市",
+   "id": "S00"
   },
   {
    "pref": "",
-   "url": "https://www.city.kasuga.fukuoka.jp/kurashi/pet/1017947/1001268.html",
-   "id": "C:kasuga",
-   "noscript": true,
-   "follow": "(\\.pdf|kiji|1017947|shinsei)",
-   "max": 4
+   "q": "田辺愛犬病院",
+   "id": "S01"
   },
   {
    "pref": "",
-   "url": "https://www.city.iizuka.lg.jp/site/shinsei/2162.html",
-   "id": "C:iizuka",
-   "noscript": true,
-   "follow": "(\\.pdf|kiji|1017947|shinsei)",
-   "max": 4
+   "q": "ハロー動物病院 飯塚",
+   "id": "S02"
   },
   {
    "pref": "",
-   "url": "https://www.city.onojo.fukuoka.jp/kiji0036370/index.html",
-   "id": "C:onojo2",
-   "noscript": true,
-   "follow": "(\\.pdf|kiji|1017947|shinsei)",
-   "max": 4
+   "q": "犬丸獣医科クリニック",
+   "id": "S03"
+  },
+  {
+   "pref": "",
+   "q": "陽だまり動物病院 飯塚",
+   "id": "S04"
+  },
+  {
+   "pref": "",
+   "q": "松本動物病院 飯塚",
+   "id": "S05"
+  },
+  {
+   "pref": "",
+   "q": "かほまち愛犬病院",
+   "id": "S06"
   }
- ]
+ ],
+ "fetch": []
 }
