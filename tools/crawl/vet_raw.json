@@ -1,86 +1,38 @@
 {
- "_note": "batch206",
- "search": [
+ "_note": "batch207 city lists",
+ "search": [],
+ "fetch": [
   {
    "pref": "",
-   "q": "動物病院 春日市 惣利",
-   "id": "S00"
+   "url": "https://www.city.onojo.fukuoka.jp/kiji0036360/index.html",
+   "id": "C:onojo",
+   "noscript": true,
+   "follow": "(\\.pdf|kiji|1017947|shinsei)",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "動物病院 春日市 光町",
-   "id": "S01"
+   "url": "https://www.city.kasuga.fukuoka.jp/kurashi/pet/1017947/1001268.html",
+   "id": "C:kasuga",
+   "noscript": true,
+   "follow": "(\\.pdf|kiji|1017947|shinsei)",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "動物病院 春日市 小倉",
-   "id": "S02"
+   "url": "https://www.city.iizuka.lg.jp/site/shinsei/2162.html",
+   "id": "C:iizuka",
+   "noscript": true,
+   "follow": "(\\.pdf|kiji|1017947|shinsei)",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "動物病院 大野城市 大池",
-   "id": "S03"
-  },
-  {
-   "pref": "",
-   "q": "動物病院 大野城市 中央",
-   "id": "S04"
-  },
-  {
-   "pref": "",
-   "q": "動物病院 大野城市 東大利",
-   "id": "S05"
-  },
-  {
-   "pref": "",
-   "q": "動物病院 飯塚市 伊岐須",
-   "id": "S06"
-  },
-  {
-   "pref": "",
-   "q": "動物病院 飯塚市 吉原町",
-   "id": "S07"
-  },
-  {
-   "pref": "",
-   "q": "動物病院 飯塚市 頴田",
-   "id": "S08"
-  },
-  {
-   "pref": "",
-   "q": "動物病院 飯塚市 弁分",
-   "id": "S09"
-  },
-  {
-   "pref": "",
-   "q": "犬猫病院 飯塚市",
-   "id": "S10"
-  },
-  {
-   "pref": "",
-   "q": "犬猫病院 春日市",
-   "id": "S11"
-  },
-  {
-   "pref": "",
-   "q": "犬猫病院 大野城市",
-   "id": "S12"
-  },
-  {
-   "pref": "",
-   "q": "飯塚市 狂犬病予防注射 委託 動物病院",
-   "id": "S13"
-  },
-  {
-   "pref": "",
-   "q": "春日市 狂犬病予防注射 動物病院 一覧",
-   "id": "S14"
-  },
-  {
-   "pref": "",
-   "q": "大野城市 狂犬病予防注射 動物病院 一覧",
-   "id": "S15"
+   "url": "https://www.city.onojo.fukuoka.jp/kiji0036370/index.html",
+   "id": "C:onojo2",
+   "noscript": true,
+   "follow": "(\\.pdf|kiji|1017947|shinsei)",
+   "max": 4
   }
- ],
- "fetch": []
+ ]
 }
