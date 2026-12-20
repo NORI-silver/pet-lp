@@ -25415,41 +25415,6 @@
    "shop": true
   },
   {
-   "id": "G-HT012",
-   "name": "ペットサロンフェアリー",
-   "prefs": [
-    "山形県"
-   ],
-   "url": "https://fairypaani.grupo.jp/free1959793",
-   "area": "",
-   "services": "出張トリミング",
-   "city": "",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "入店には１年以内の混合ワクチン接種が必要となっております",
-     "src": "https://fairypaani.grupo.jp/free1959793",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "猫 2,750円／小型犬(~9kg台) 3,300円",
-     "src": "https://fairypaani.grupo.jp/free1959890",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 2750
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "問い合わせ・予約受付は10:00〜18:00。トリミングは完全予約制。",
-     "src": "https://fairypaani.grupo.jp/free1959793",
-     "by": "site",
-     "checked": "2026-12-20"
-    }
-   ]
-  },
-  {
    "id": "Gt24bc213",
    "name": "COTA HOUSE",
    "prefs": [
@@ -68064,6 +68029,33 @@
      "src": "https://inunoaberu.com/about",
      "by": "site",
      "checked": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "G-HT012",
+   "name": "ペットサロンフェアリー",
+   "prefs": [
+    "山形県"
+   ],
+   "url": "https://fairypaani.grupo.jp/free1959793",
+   "area": "",
+   "services": "出張トリミング",
+   "city": "",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "入店には１年以内の混合ワクチン接種が必要となっております",
+     "src": "https://fairypaani.grupo.jp/free1959793",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "問い合わせ・予約受付は10:00〜18:00。トリミングは完全予約制。",
+     "src": "https://fairypaani.grupo.jp/free1959793",
+     "by": "site",
+     "checked": "2026-12-20"
     }
    ]
   },

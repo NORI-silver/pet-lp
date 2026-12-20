@@ -58712,36 +58712,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PH-HT199",
-   "name": "ペットサロンフェアリー",
-   "prefs": [
-    "山形県"
-   ],
-   "url": "https://fairypaani.grupo.jp/free1959793",
-   "city": "",
-   "services": "ペットホテル、トリミング",
-   "addr": "山形県白鷹町荒砥甲636-12",
-   "cat": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "入店には１年以内の混合ワクチン接種が必要となっております",
-     "src": "https://fairypaani.grupo.jp/free1959793",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "1泊2日（税込）猫2,750円・小型犬（〜9kg台）3,300円・中型犬（10〜20kg）4,400円・大型犬（20kg〜）5,500円（犬は朝晩の散歩つき）",
-     "src": "https://fairypaani.grupo.jp/free1959890",
-     "by": "site",
-     "checked": "2026-12-05",
-     "yen": 2750
-    }
-   ]
-  },
-  {
    "id": "PH-ST0454",
    "name": "パピーリボン",
    "prefs": [
@@ -74582,42 +74552,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PHk9f7ffa",
-   "name": "Ruルー",
-   "prefs": [
-    "大阪府"
-   ],
-   "city": "東大阪市",
-   "url": "https://www.pet-sitter-ru-ru.com/",
-   "services": "ペットホテル、トリミング、ペットシッター、送迎",
-   "facts": [
-    {
-     "k": "送迎",
-     "v": "※場所により送迎料金が発生する場合がありますのでお住まいの地域を担当者にお尋ね下さい",
-     "src": "https://www.pet-sitter-ru-ru.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "1日2回：小型犬 3,100円／中型犬 3,680円／大型犬 5,040円",
-     "src": "https://www.pet-sitter-ru-ru.com/cont2/main.html",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3100
-    },
-    {
-     "k": "お支払い",
-     "v": "オーナー様にもっとRuルーをお気軽にご利用頂けますよう各種クレジットカード決済を導入させて",
-     "src": "https://www.pet-sitter-ru-ru.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23",
-   "pickup": true
   },
   {
    "id": "PHt5092c44",
@@ -104114,6 +104048,47 @@
     }
    ],
    "checked": "2026-12-20"
+  },
+  {
+   "id": "PH-HT199",
+   "name": "ペットサロンフェアリー",
+   "prefs": [
+    "山形県"
+   ],
+   "url": "https://fairypaani.grupo.jp/free1959890",
+   "city": "",
+   "services": "ペットホテル、トリミング",
+   "addr": "山形県白鷹町荒砥甲636-12",
+   "cat": true,
+   "checked": "2026-12-20",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "入店には１年以内の混合ワクチン接種が必要となっております",
+     "src": "https://fairypaani.grupo.jp/free1959793",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "ペットホテルは2021年9月に終了しました。",
+     "src": "https://fairypaani.grupo.jp/free1959890",
+     "checked": "2026-12-20",
+     "by": "site"
+    }
+   ],
+   "historical_lodging_facts": [
+    {
+     "k": "料金",
+     "v": "1泊2日（税込）猫2,750円・小型犬（〜9kg台）3,300円・中型犬（10〜20kg）4,400円・大型犬（20kg〜）5,500円（犬は朝晩の散歩つき）",
+     "src": "https://fairypaani.grupo.jp/free1959890",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 2750
+    }
+   ],
+   "ended": true,
+   "ok": false
   },
   {
    "id": "PHnk152",
@@ -137358,6 +137333,49 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PHk9f7ffa",
+   "name": "Ruルー",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "東大阪市",
+   "url": "https://www.pet-sitter-ru-ru.com/",
+   "services": "ペットホテル、トリミング、ペットシッター、送迎",
+   "facts": [
+    {
+     "k": "送迎",
+     "v": "※場所により送迎料金が発生する場合がありますのでお住まいの地域を担当者にお尋ね下さい",
+     "src": "https://www.pet-sitter-ru-ru.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1日2回：小型犬 3,100円／中型犬 3,680円／大型犬 5,040円",
+     "src": "https://www.pet-sitter-ru-ru.com/cont2/main.html",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3100
+    },
+    {
+     "k": "お支払い",
+     "v": "オーナー様にもっとRuルーをお気軽にご利用頂けますよう各種クレジットカード決済を導入させて",
+     "src": "https://www.pet-sitter-ru-ru.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "checked": "2026-11-23",
+   "pickup": true,
+   "unpublished_status": {
+    "state": "temporarily_suspended",
+    "src": "https://www.pet-sitter-ru-ru.com/",
+    "checked": "2026-12-20",
+    "reason": "公式サイトでペットホテルの一時休止を確認。トリミングの終了ではありません。再開時に内容を再確認。",
+    "archive_note": "過去の料金記録の出典はシッター料金ページ。ホテルの現行料金として再使用しない。"
+   }
   }
  ]
 }
