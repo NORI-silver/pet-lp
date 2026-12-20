@@ -1,532 +1,316 @@
 {
- "_note": "batch210 大阪 sites",
+ "_note": "batch211",
  "search": [
   {
    "pref": "",
-   "q": "八尾市内委託動物病院",
-   "id": "C:yao"
+   "q": "藤沢夜間救急動物病院 藤沢市",
+   "id": "Q:G14122"
+  },
+  {
+   "pref": "",
+   "q": "まつもと動物病院 厚木市",
+   "id": "Q:G14010"
+  },
+  {
+   "pref": "",
+   "q": "吉田動物病院 藤沢市",
+   "id": "Q:G14129"
+  },
+  {
+   "pref": "",
+   "q": "くすもと動物病院 藤沢市",
+   "id": "Q:G14115"
+  },
+  {
+   "pref": "",
+   "q": "湘南どうぶつ病院 茅ヶ崎市",
+   "id": "Q:G14084"
+  },
+  {
+   "pref": "",
+   "q": "清田動物病院 厚木市",
+   "id": "Q:G14005"
+  },
+  {
+   "pref": "",
+   "q": "豊浦獣医科クリニック 厚木市",
+   "id": "Q:G14007"
+  },
+  {
+   "pref": "",
+   "q": "ぽてと動物病院 厚木市",
+   "id": "Q:G14009"
+  },
+  {
+   "pref": "",
+   "q": "シーサイドアニマルクリニック 茅ヶ崎市",
+   "id": "Q:G14082"
+  },
+  {
+   "pref": "",
+   "q": "下山動物病院 茅ヶ崎市",
+   "id": "Q:G14083"
+  },
+  {
+   "pref": "",
+   "q": "大輔どうぶつ病院 茅ヶ崎市",
+   "id": "Q:G14085"
+  },
+  {
+   "pref": "",
+   "q": "いしがみ動物病院 藤沢市",
+   "id": "Q:G14108"
+  },
+  {
+   "pref": "",
+   "q": "奥山動物病院 藤沢市",
+   "id": "Q:G14110"
+  },
+  {
+   "pref": "",
+   "q": "きち動物病院 藤沢市",
+   "id": "Q:G14114"
+  },
+  {
+   "pref": "",
+   "q": "ごしょみ動物病院 藤沢市",
+   "id": "Q:G14116"
+  },
+  {
+   "pref": "",
+   "q": "笹子動物病院 藤沢市",
+   "id": "Q:G14117"
+  },
+  {
+   "pref": "",
+   "q": "湘南なぎさ動物病院 藤沢市",
+   "id": "Q:G14118"
+  },
+  {
+   "pref": "",
+   "q": "辻堂犬猫病院 藤沢市",
+   "id": "Q:G14119"
+  },
+  {
+   "pref": "",
+   "q": "辻本獣医科 藤沢市",
+   "id": "Q:G14120"
+  },
+  {
+   "pref": "",
+   "q": "ペットクリニック大橋 藤沢市",
+   "id": "Q:G14123"
+  },
+  {
+   "pref": "",
+   "q": "ペテモ動物病院テラスモール湘南 藤沢市",
+   "id": "Q:G14124"
+  },
+  {
+   "pref": "",
+   "q": "マーブル動物医療センター 藤沢市",
+   "id": "Q:G14125"
+  },
+  {
+   "pref": "",
+   "q": "山本獣医科病院 藤沢市",
+   "id": "Q:G14128"
+  },
+  {
+   "pref": "",
+   "q": "ライフ動物病院 藤沢市",
+   "id": "Q:G14130"
+  },
+  {
+   "pref": "",
+   "q": "りほの動物病院 藤沢市",
+   "id": "Q:G14131"
+  },
+  {
+   "pref": "",
+   "q": "江井島動物病院 明石市",
+   "id": "Q:G28191"
+  },
+  {
+   "pref": "",
+   "q": "松尾動物病院 明石市",
+   "id": "Q:G28193"
+  },
+  {
+   "pref": "",
+   "q": "堂本動物病院 明石市",
+   "id": "Q:G28198"
+  },
+  {
+   "pref": "",
+   "q": "林獣医科病院 春日井市",
+   "id": "Q:G50010"
+  },
+  {
+   "pref": "",
+   "q": "豊島犬猫病院 一宮市",
+   "id": "Q:G50044"
+  },
+  {
+   "pref": "",
+   "q": "桃花園動物病院 春日井市",
+   "id": "Q:G50099"
+  },
+  {
+   "pref": "",
+   "q": "朝霧獣医科総合病院 明石市",
+   "id": "Q:G50119"
+  },
+  {
+   "pref": "",
+   "q": "大久保動物病院 明石市",
+   "id": "Q:G50153"
+  },
+  {
+   "pref": "",
+   "q": "吉永動物病院 春日井市",
+   "id": "Q:G50323"
+  },
+  {
+   "pref": "",
+   "q": "アニマルメディカルケア 鵠沼センター病院 藤沢市",
+   "id": "Q:G50784"
+  },
+  {
+   "pref": "",
+   "q": "みわしペットクリニック 春日井市",
+   "id": "Q:G51160"
+  },
+  {
+   "pref": "",
+   "q": "若草動物病院 春日井市",
+   "id": "Q:G51183"
+  },
+  {
+   "pref": "",
+   "q": "よしだ動物病院 春日井市",
+   "id": "Q:G51317"
+  },
+  {
+   "pref": "",
+   "q": "西川ふれあい動物病院 春日井市",
+   "id": "Q:G51318"
+  },
+  {
+   "pref": "",
+   "q": "花井動物病院 春日井市",
+   "id": "Q:G51321"
+  },
+  {
+   "pref": "",
+   "q": "妙興寺どうぶつ病院 一宮市",
+   "id": "Q:G51335"
+  },
+  {
+   "pref": "",
+   "q": "遠藤獣医科 一宮市",
+   "id": "Q:G51337"
+  },
+  {
+   "pref": "",
+   "q": "村上犬猫病院 一宮市",
+   "id": "Q:G51338"
+  },
+  {
+   "pref": "",
+   "q": "明石市 狂犬病予防注射 動物病院 一覧",
+   "id": "S:明石市 狂犬病予防注射 動物病院 一覧"
+  },
+  {
+   "pref": "",
+   "q": "茅ヶ崎市 狂犬病予防注射 動物病院",
+   "id": "S:茅ヶ崎市 狂犬病予防注射 動物病院"
+  },
+  {
+   "pref": "",
+   "q": "厚木市 狂犬病予防注射 動物病院 一覧",
+   "id": "S:厚木市 狂犬病予防注射 動物病院 一覧"
+  },
+  {
+   "pref": "",
+   "q": "藤沢市 狂犬病予防注射 動物病院 一覧",
+   "id": "S:藤沢市 狂犬病予防注射 動物病院 一覧"
+  },
+  {
+   "pref": "",
+   "q": "一宮市 狂犬病予防注射 動物病院",
+   "id": "S:一宮市 狂犬病予防注射 動物病院"
+  },
+  {
+   "pref": "",
+   "q": "春日井市 狂犬病予防注射 動物病院 一覧",
+   "id": "S:春日井市 狂犬病予防注射 動物病院 一覧"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 明石市 西明石",
+   "id": "S:動物病院 明石市 西明石"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 明石市 大久保",
+   "id": "S:動物病院 明石市 大久保"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 明石市 魚住",
+   "id": "S:動物病院 明石市 魚住"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 茅ヶ崎市 辻堂",
+   "id": "S:動物病院 茅ヶ崎市 辻堂"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 茅ヶ崎市 香川",
+   "id": "S:動物病院 茅ヶ崎市 香川"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 厚木市 本厚木",
+   "id": "S:動物病院 厚木市 本厚木"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 厚木市 愛甲石田",
+   "id": "S:動物病院 厚木市 愛甲石田"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 藤沢市 湘南台",
+   "id": "S:動物病院 藤沢市 湘南台"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 藤沢市 辻堂",
+   "id": "S:動物病院 藤沢市 辻堂"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 藤沢市 善行",
+   "id": "S:動物病院 藤沢市 善行"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 一宮市 尾西",
+   "id": "S:動物病院 一宮市 尾西"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 春日井市 勝川",
+   "id": "S:動物病院 春日井市 勝川"
+  },
+  {
+   "pref": "",
+   "q": "動物病院 春日井市 高蔵寺",
+   "id": "S:動物病院 春日井市 高蔵寺"
   }
  ],
- "fetch": [
-  {
-   "pref": "",
-   "url": "https://alpha-21.com/",
-   "id": "G27071",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "http://1525ai.net/",
-   "id": "G27068",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://anima-fam.jp/",
-   "id": "G27069",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://ariba-ah.com/",
-   "id": "G27070",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://kuma-animalclinic.com/",
-   "id": "G27073",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.shimizu-ah.com/",
-   "id": "G27074",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://senri-ntah.com/",
-   "id": "G27076",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://nile-hospital.com/",
-   "id": "G27077",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "http://nakanishi-vet.jp/",
-   "id": "G27079",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.panacea-ah.com/",
-   "id": "G27080",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.bao.jp/",
-   "id": "G27081",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://hoppo-ah.o.oo7.jp/",
-   "id": "G27082",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://luke-ah.jp/",
-   "id": "G27083",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://esse-animal-cl.com/",
-   "id": "G27084",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.ain-ah.com/",
-   "id": "G27085",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://cton.jp/",
-   "id": "G27086",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://donguri-ah.jp/",
-   "id": "G27087",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://taniguchianimalhospital.web.fc2.com/",
-   "id": "G27088",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://ciao-esaka.com/",
-   "id": "G27089",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://hashimoto-suita-ac.com/",
-   "id": "G27091",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://hokusetsusuita.com/",
-   "id": "G27092",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://minamisuita-ah.jp/",
-   "id": "G27093",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.euro-ah.com/",
-   "id": "G27094",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "http://www.r-ah.com/",
-   "id": "G27096",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.aozoravmc.jp/",
-   "id": "G27097",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://takaoka-ah.com/",
-   "id": "G27098",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.kinsei-ah.com/",
-   "id": "G27100",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://goto-ah.com/",
-   "id": "G27101",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://namiki-animal.com/",
-   "id": "G27102",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://parkside-ah.com/",
-   "id": "G27103",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://hirakata-ah.g.dgdg.jp/index.html",
-   "id": "G27104",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.makino-ah.com/",
-   "id": "G27106",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www5f.biglobe.ne.jp/~mdch/",
-   "id": "G27107",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.mutoh-pc.com/",
-   "id": "G27108",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://mochi-ah.com/",
-   "id": "G27109",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.eonet.ne.jp/~vetyamamoto/",
-   "id": "G27111",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://ruri-ac.com/",
-   "id": "G27112",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.akashi-ah.com/",
-   "id": "G27158",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://ohisama-ah.com/",
-   "id": "G27159",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "http://shiota-ah.com/",
-   "id": "G27161",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "http://www.tomita-vet.com/",
-   "id": "G27162",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://daktari-yao.com/",
-   "id": "G27164",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.miyamachi-ah.com/",
-   "id": "G27166",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://yao.jpbvet.com/",
-   "id": "G27168",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.toyonaga-ah.net/",
-   "id": "G51522",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "http://matsumura-a-h.com/",
-   "id": "G51523",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.momo-ah.com/",
-   "id": "N:momo",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://senrichuo-amc.com/",
-   "id": "N:senrichuo",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://yurinoki-vc.com/",
-   "id": "N:yurinoki",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://marl-ah.com/",
-   "id": "N:marl",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.mona-ah.com/",
-   "id": "N:mona",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://hs-gac.jp/",
-   "id": "N:hsgac",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://total-pet.jp/",
-   "id": "N:kuzuha",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://nagao.la.coocan.jp/",
-   "id": "N:nagao",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://ryu-hirakata-ah.com/",
-   "id": "N:ryu",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://yamanoue-ah.com/",
-   "id": "N:yamanoue",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://alba-ah.com/",
-   "id": "N:alba",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.miraizu-animal-hospital.com/",
-   "id": "N:miraizu",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://fujii-animal-clinic.com/",
-   "id": "N:fujii",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.you-ac.com/",
-   "id": "N:you",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://wolveshand.jp/osaka/senrioka/",
-   "id": "N:senrioka",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.hirakata.osaka.jp/0000007987.html",
-   "id": "C:hirakata",
-   "noscript": true,
-   "follow": "(\\.pdf)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.toyonaka.osaka.jp/kurashi/pettp-inuneko/kaiinu_kaineko/inu.html",
-   "id": "C:toyonaka",
-   "noscript": true,
-   "follow": "(\\.pdf)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.suita.osaka.jp/kurashi/1018501/1018506/1018507/1015348.html",
-   "id": "C:suita",
-   "noscript": true,
-   "follow": "(\\.pdf)",
-   "max": 3
-  },
-  {
-   "pref": "",
-   "url": "https://www.kdc2000.co.jp/kdc_hospital/toyonakashi_itaku.html",
-   "id": "C:kdc",
-   "noscript": true,
-   "follow": "(\\.pdf)",
-   "max": 3
-  }
- ]
+ "fetch": []
 }
