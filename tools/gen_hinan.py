@@ -361,9 +361,11 @@ def render_pref(ctx, pf, its, done):
     small = [x for x in allc if not has_page(x)]
     big = [x for x in allc if x["name"] in SEIREI or x["name"] in CHUKAKU]
     head_names = "・".join(x["name"] for x in (big or allc)[:3])
-    title = (f"{pf}のペット同行避難｜市区町村ごとの避難所の決まり（{head_names}など）｜ペットタクシー予約窓口" if allc else
+    # [B] 2026-12-20 GSC：「避難所 ペット 受け入れ 大阪」10位・「…愛知県」16位。今の言葉（同行避難・市区町村ごと・避難所の決まり）は残して、
+    # 「ペットの受け入れ」を足す。
+    title = (f"{pf}のペット同行避難｜避難所のペットの受け入れ・市区町村ごとの決まり（{head_names}など）｜ペットタクシー予約窓口" if allc else
              f"{pf}のペット同行避難｜避難所で受け入れる動物・大型犬・ケージの決まり｜ペットタクシー予約窓口")
-    desc = (f"{pf}でペットと避難するときの決まりを、{pf}と{len(allc)}の市区町村ごとにまとめました。避難所で受け入れる動物（犬・猫・うさぎ・小鳥・爬虫類）、"
+    desc = (f"{pf}の避難所のペットの受け入れ（同行避難）の決まりを、{pf}と{len(allc)}の市区町村ごとにまとめました。避難所で受け入れる動物（犬・猫・うさぎ・小鳥・爬虫類）、"
             f"大型犬の扱い、ケージ・リード、避難所で飼う場所、受付の手続き、ペットを受け入れる避難所の調べ方。" if allc else
             f"{pf}でペットと避難するときの決まりを、{pf}の決まりをまとめました。避難所で受け入れる動物、大型犬の扱い、ケージ・リード、避難所で飼う場所、ペットを受け入れる避難所の調べ方。")
     faq = faq_for(pf, prefs_it + big[:3] if big else prefs_it + allc[:3])
