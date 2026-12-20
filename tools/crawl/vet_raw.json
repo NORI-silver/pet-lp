@@ -1,56 +1,76 @@
 {
- "_note": "batch152",
+ "_note": "batch153",
  "search": [
   {
-   "pref": "埼玉県",
-   "q": "埼玉動物医療センター 入間市",
-   "id": "NEW:saitama-amc"
+   "pref": "神奈川県",
+   "q": "湘南鎌倉動物病院 岩瀬",
+   "id": "NEW:shonankamakura"
   },
   {
    "pref": "埼玉県",
-   "q": "クラムボン動物病院 入間市",
-   "id": "NEW:kuramubon"
-  },
-  {
-   "pref": "埼玉県",
-   "q": "ドクターオザワ入間病院",
-   "id": "NEW:ozawa"
-  },
-  {
-   "pref": "埼玉県",
-   "q": "小谷田動物病院 入間市",
+   "q": "小谷田動物病院 入間",
    "id": "NEW:koyata"
   },
   {
-   "pref": "北海道",
-   "q": "イセ動物病院 釧路市",
-   "id": "NEW:ise"
-  },
-  {
-   "pref": "茨城県",
-   "q": "そら動物病院 ひたちなか市 松戸町",
-   "id": "NEW:sora"
-  },
-  {
-   "pref": "千葉県",
-   "q": "流山市 動物病院 犬の登録 委託",
-   "id": "CITY2:流山市"
-  },
-  {
-   "pref": "千葉県",
-   "q": "八千代市 犬の登録 鑑札 動物病院 一覧",
-   "id": "CITY2:八千代市"
-  },
-  {
-   "pref": "福岡県",
-   "q": "大野城市 狂犬病 預託 動物病院",
-   "id": "CITY2:大野城市"
-  },
-  {
-   "pref": "青森県",
-   "q": "弘前市 動物病院 一覧 獣医師会",
-   "id": "CITY2:弘前市"
+   "pref": "山口県",
+   "q": "宇部市 動物病院 診療時間 休診日",
+   "id": "X:ube"
   }
  ],
- "fetch": []
+ "fetch": [
+  {
+   "pref": "",
+   "url": "https://samec.jp/",
+   "id": "NEW:saitama-amc",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
+  },
+  {
+   "pref": "",
+   "url": "https://r.goope.jp/clumbonah/",
+   "id": "NEW:kuramubon",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
+  },
+  {
+   "pref": "",
+   "url": "https://www.dr-ozawa.jp/iruma",
+   "id": "NEW:ozawa",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
+  },
+  {
+   "pref": "",
+   "url": "http://oishi-ah.com/",
+   "id": "G14038",
+   "max": 0
+  },
+  {
+   "pref": "",
+   "url": "http://www.nagisa-ah.com/",
+   "id": "G14043",
+   "max": 0
+  },
+  {
+   "pref": "",
+   "url": "http://www.nomiyama-animal.com/",
+   "id": "G35066",
+   "max": 0
+  },
+  {
+   "pref": "",
+   "url": "http://aomori-jyuishikai.jp/district/hirosaki/",
+   "id": "L:hirosaki",
+   "max": 0
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.nagareyama.chiba.jp/life/1002584/1002623/1002632.html",
+   "id": "L:nagareyama",
+   "max": 0
+  }
+ ]
 }
