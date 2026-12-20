@@ -28281,8 +28281,10 @@
    "hours": "午前：9:00〜12:00・午後：15:30〜19:00／変則：日曜日は完全予約制になります。予めお電話での ご予約をお願いいたします。",
    "closed": "木曜・祝日",
    "animals": "イヌ・ネコ・トリ・ウサギ・その他",
-   "services": "",
-   "pay": ""
+   "services": "往診・送迎・トリミング・ペットホテル",
+   "pay": "",
+   "svc_src": "https://sites.google.com/site/toyovs",
+   "svc_checked": "2026-12-20"
   },
   {
    "id": "G50069",
@@ -29545,8 +29547,12 @@
    "hours": "午前：9:00〜12:00・午後：16:00〜19:00",
    "closed": "木曜",
    "animals": "イヌ・ネコ",
-   "services": "",
-   "pay": ""
+   "services": "オンライン診療・ペットホテル",
+   "pay": "現金・クレジットカード・PayPay・d払い・楽天ペイ",
+   "pay_src": "https://ac-rav.com",
+   "pay_checked": "2026-12-20",
+   "svc_src": "https://ac-rav.com",
+   "svc_checked": "2026-12-20"
   },
   {
    "id": "G50939",
@@ -37339,14 +37345,16 @@
    "hours": "am9時〜pm7時",
    "closed": "なし",
    "animals": "犬・猫",
-   "services": "",
+   "services": "往診専門（岩見沢市内・江別・三笠・月形・栗山・長沼・美唄）・在宅看護・ワクチン・血液検査・健康相談",
    "pay": "",
-   "url": "http://www.paretto-since2012.com/",
+   "url": "http://palette-ac.com/",
    "src": "https://www.hokkaido-juishikai.jp/animal/%e3%81%b1%e3%82%8c%e3%81%a3%e3%81%a8%e5%8b%95%e7%89%a9%e3%82%af%e3%83%aa%e3%83%8b%e3%83%83%e3%82%af/",
    "checked": "2026-12-06",
    "tel": "090-3110-5625",
    "tel_src": "https://www.hokkaido-juishikai.jp/%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2%e4%b8%80%e8%a6%a7%e7%a9%ba%e7%9f%a5.html",
-   "src_name": "北海道獣医師会の動物病院紹介"
+   "src_name": "北海道獣医師会の動物病院紹介",
+   "svc_src": "http://palette-ac.com/info.html",
+   "svc_checked": "2026-12-20"
   },
   {
    "id": "G01236",
@@ -67379,14 +67387,16 @@
    "hours": "往診診療",
    "closed": "水曜日",
    "animals": "産業動物及び小動物",
-   "services": "",
+   "services": "往診（産業動物も）",
    "pay": "",
    "url": "",
    "src": "https://www.hokkaido-juishikai.jp/animal/%e3%82%a2%e3%83%8b%e3%83%9e%e3%83%ab%e3%82%af%e3%83%aa%e3%83%8b%e3%83%83%e3%82%af%e3%83%bb%e3%82%bb%e3%83%8e%e3%82%a6-4/",
    "checked": "2026-12-06",
    "tel": "0126-26-5102",
    "tel_src": "https://www.hokkaido-juishikai.jp/%e5%8b%95%e7%89%a9%e7%97%85%e9%99%a2%e4%b8%80%e8%a6%a7%e7%a9%ba%e7%9f%a5.html",
-   "src_name": "北海道獣医師会の動物病院紹介"
+   "src_name": "北海道獣医師会の動物病院紹介",
+   "svc_src": "https://www.hokkaido-juishikai.jp/animal/%E3%82%A2%E3%83%8B%E3%83%9E%E3%83%AB%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E3%83%BB%E3%82%BB%E3%83%8E%E3%82%A6-4/",
+   "svc_checked": "2026-12-20"
   },
   {
    "id": "G01227",
@@ -79966,7 +79976,7 @@
    "src_name": "早川小動物病院の公式サイト",
    "hours": "9:00〜12:30・16:00〜18:00（土曜の午後は15:00〜17:00）",
    "closed": "金曜・日曜・祝日",
-   "animals": "",
+   "animals": "犬・猫・うさぎ・フェレット・小鳥・その他の小動物",
    "services": "",
    "pay": "",
    "hours_src": "https://www.hayakawa-smallpet-hospital.com/",
@@ -79974,7 +79984,9 @@
    "closed_src": "https://www.hayakawa-smallpet-hospital.com/",
    "closed_checked": "2026-12-20",
    "tel": "04-2953-1190",
-   "tel_src": "https://www.city.sayama.saitama.jp/kurashi/ecopet/pets/dogsayama.html"
+   "tel_src": "https://www.city.sayama.saitama.jp/kurashi/ecopet/pets/dogsayama.html",
+   "animals_src": "https://www.hayakawa-smallpet-hospital.com/medical",
+   "animals_checked": "2026-12-20"
   },
   {
    "id": "G51882",
@@ -79988,15 +80000,21 @@
    "src_name": "はる動物病院の公式サイト",
    "hours": "9:00〜12:00・16:00〜20:00（日曜は午後のみ）",
    "closed": "水曜・祝日",
-   "animals": "",
-   "services": "",
-   "pay": "",
+   "animals": "犬・猫",
+   "services": "往診・マイクロチップ",
+   "pay": "現金・クレジットカード・PayPay",
    "hours_src": "https://www.haru-animal-clinic.com/",
    "hours_checked": "2026-12-20",
    "closed_src": "https://www.haru-animal-clinic.com/",
    "closed_checked": "2026-12-20",
    "tel": "04-2954-0126",
-   "tel_src": "https://www.city.sayama.saitama.jp/kurashi/ecopet/pets/dogsayama.html"
+   "tel_src": "https://www.city.sayama.saitama.jp/kurashi/ecopet/pets/dogsayama.html",
+   "animals_src": "https://www.haru-animal-clinic.com/",
+   "animals_checked": "2026-12-20",
+   "svc_src": "https://www.haru-animal-clinic.com/",
+   "svc_checked": "2026-12-20",
+   "pay_src": "https://www.haru-animal-clinic.com/",
+   "pay_checked": "2026-12-20"
   },
   {
    "id": "G51883",
@@ -80010,15 +80028,19 @@
    "src_name": "彩の森動物病院の公式サイト",
    "hours": "9:00〜12:00・16:00〜19:00（金曜の午前は狭山ヶ丘分院で診察）",
    "closed": "金曜午後",
-   "animals": "",
-   "services": "",
+   "animals": "犬・猫・うさぎ",
+   "services": "しつけ教室・トリミング・ペットホテル・CT",
    "pay": "",
    "hours_src": "https://www.sainomori.info/",
    "hours_checked": "2026-12-20",
    "closed_src": "https://www.sainomori.info/",
    "closed_checked": "2026-12-20",
    "tel": "04-2937-7797",
-   "tel_src": "https://www.city.sayama.saitama.jp/kurashi/ecopet/pets/dogsayama.html"
+   "tel_src": "https://www.city.sayama.saitama.jp/kurashi/ecopet/pets/dogsayama.html",
+   "animals_src": "https://www.sainomori.info/",
+   "animals_checked": "2026-12-20",
+   "svc_src": "https://www.sainomori.info/",
+   "svc_checked": "2026-12-20"
   },
   {
    "id": "G51885",
@@ -80032,7 +80054,7 @@
    "src_name": "かすみペットクリニックの公式サイト",
    "hours": "9:00〜12:00・16:00〜19:00",
    "closed": "金曜・祝日・日曜午後",
-   "animals": "",
+   "animals": "犬・猫",
    "services": "猫のFIP治療",
    "pay": "",
    "hours_src": "https://kasumi-petclinic.com/",
@@ -80042,7 +80064,9 @@
    "svc_src": "https://kasumi-petclinic.com/",
    "svc_checked": "2026-12-20",
    "tel": "04-2935-7661",
-   "tel_src": "https://www.city.sayama.saitama.jp/kurashi/ecopet/pets/dogsayama.html"
+   "tel_src": "https://www.city.sayama.saitama.jp/kurashi/ecopet/pets/dogsayama.html",
+   "animals_src": "https://kasumi-petclinic.com/",
+   "animals_checked": "2026-12-20"
   },
   {
    "id": "G51887",
@@ -80784,13 +80808,21 @@
    "url": "https://shiraishi9699.co.jp/",
    "src": "https://www.jsava.org/hospital_search?search=1&page=4",
    "src_name": "日本小動物獣医師会の動物病院検索",
-   "hours": "",
-   "closed": "",
-   "animals": "",
-   "services": "",
+   "hours": "9:00〜12:00・16:00〜19:00（木曜・日曜は予約制）",
+   "closed": "年末年始（12月30日〜1月3日）",
+   "animals": "犬・猫・小鳥・うさぎ",
+   "services": "歯科・皮膚科・整形外科・腫瘍科・FIP専門治療・トリミング",
    "pay": "現金・クレジットカード・PayPay",
    "pay_src": "https://shiraishi9699.co.jp/",
-   "pay_checked": "2026-12-20"
+   "pay_checked": "2026-12-20",
+   "hours_src": "https://shiraishi9699.co.jp/",
+   "hours_checked": "2026-12-20",
+   "closed_src": "https://shiraishi9699.co.jp/",
+   "closed_checked": "2026-12-20",
+   "animals_src": "https://shiraishi9699.co.jp/",
+   "animals_checked": "2026-12-20",
+   "svc_src": "https://shiraishi9699.co.jp/",
+   "svc_checked": "2026-12-20"
   },
   {
    "id": "G51569",
