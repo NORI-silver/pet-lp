@@ -184,8 +184,10 @@ def _meta(place, rs, title, desc):
     names = [x for i, x in enumerate(names) if x and x not in names[:i]]
     parts = [f"{head}。"]
     if len(ys) >= 3:
+        # [B] 2026-12-20：題名の「1泊◯円から」（いちばん安い料金）と食いちがわないように、説明文も同じ金額から始める。
+        # 10件以上のときは、はしの1割を除いた幅を「多くは」として添える（足立区：題名3,000円・説明文3,300円〜 だった）。
         lo, hi = (ys[len(ys) // 10], ys[-1 - len(ys) // 10]) if len(ys) >= 10 else (ys[0], ys[-1])
-        parts.append(f"1泊{lo:,}円〜{hi:,}円（公式サイトの料金をもとに）。")
+        parts.append(f"1泊{ys[0]:,}円から（多くは{lo:,}円〜{hi:,}円、公式サイトの料金をもとに）。" if lo != ys[0] else f"1泊{lo:,}円〜{hi:,}円（公式サイトの料金をもとに）。")
     if feat:
         parts.append(f"{'・'.join(feat)}のホテルもあります。")
     for k in (3, 2, 1, 0):
