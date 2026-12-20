@@ -7832,42 +7832,6 @@
    "stay_src": "https://pet-ciel.jp/"
   },
   {
-   "id": "RD015",
-   "name": "いわき総合どうぶつ診療センター（老犬老猫デイサービス）",
-   "prefs": [
-    "福島県"
-   ],
-   "city": "いわき市",
-   "url": "https://www.sakaivet.com/dayservice.html",
-   "addr": "福島県いわき市内郷綴町金谷2-13",
-   "animals": "犬・猫",
-   "spec": "老犬・老猫のデイサービス（半日お預かり）。動物病院",
-   "review_query": "いわき総合どうぶつ診療センター いわき市",
-   "review_name": "いわき総合どうぶつ診療センター",
-   "facts": [
-    {
-     "k": "お世話",
-     "v": "老犬・老猫のデイサービス（半日お預かり）。動物病院",
-     "src": "https://www.sakaivet.com/dayservice.html",
-     "by": "site",
-     "checked": "2026-11-30",
-     "show": true
-    },
-    {
-     "k": "料金",
-     "v": "老犬老猫・半日預かりサービス(税別)：小型 2500円／中型 3500円",
-     "src": "https://www.sakaivet.com/dayservice.html",
-     "by": "site",
-     "checked": "2026-12-03",
-     "yen": 2500
-    }
-   ],
-   "stay": {
-    "day": "デイサービス（半日お預かり） | いわき総合どうぶつ診療センター（さかい動物病院） | 福島県いわき市"
-   },
-   "stay_src": "https://www.sakaivet.com/dayservice.html"
-  },
-  {
    "id": "RD041",
    "name": "ドッグケア ベース 滋賀",
    "prefs": [
@@ -13629,5 +13593,49 @@
    "R081",
    "R087"
   ]
- }
+ },
+ "unpublished_homes": [
+  {
+   "id": "RD015",
+   "name": "いわき総合どうぶつ診療センター（老犬老猫デイサービス）",
+   "prefs": [
+    "福島県"
+   ],
+   "city": "いわき市",
+   "url": "https://www.sakaivet.com/dayservice.html",
+   "addr": "福島県いわき市内郷綴町金谷2-13",
+   "animals": "犬・猫",
+   "spec": "老犬・老猫のデイサービス（半日お預かり）。動物病院",
+   "review_query": "いわき総合どうぶつ診療センター いわき市",
+   "review_name": "いわき総合どうぶつ診療センター",
+   "facts": [
+    {
+     "k": "お世話",
+     "v": "老犬・老猫のデイサービス（半日お預かり）。動物病院",
+     "src": "https://www.sakaivet.com/dayservice.html",
+     "by": "site",
+     "checked": "2026-11-30",
+     "show": true
+    },
+    {
+     "k": "料金",
+     "v": "老犬老猫・半日預かりサービス(税別)：小型 2500円／中型 3500円",
+     "src": "https://www.sakaivet.com/dayservice.html",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 2500
+    }
+   ],
+   "stay": {
+    "day": "デイサービス（半日お預かり） | いわき総合どうぶつ診療センター（さかい動物病院） | 福島県いわき市"
+   },
+   "stay_src": "https://www.sakaivet.com/dayservice.html",
+   "unpublished_status": {
+    "state": "temporarily_suspended",
+    "src": "https://www.sakaivet.com/dayservice.html",
+    "checked": "2026-12-20",
+    "reason": "公式のデイサービス案内で一時休止を確認。動物病院の閉院ではありません。サービス再開時に内容を再確認。"
+   }
+  }
+ ]
 }
