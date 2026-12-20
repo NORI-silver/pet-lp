@@ -30081,6 +30081,101 @@
    "cat": true
   },
   {
+   "id": "PHee0891f4",
+   "name": "Dog and Sea（ドッグアンドシー）",
+   "prefs": [
+    "高知県"
+   ],
+   "city": "高知市",
+   "url": "https://dog-and-sea.com/pet-hotel/",
+   "addr": "高知県高知市春野町弘岡下2655-7",
+   "services": "小型犬だけを預かる、店舗兼住宅のホームステイ型のペットホテル。昼は天然芝のドッグランで遊び、夜もスタッフが同じ空間で過ごす。預かり中の様子を毎日写真で知らせる",
+   "small": true,
+   "run": true,
+   "night_staff": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "宿泊（24時間）1泊2日6,500円（小型犬のみ・税込）",
+     "src": "https://dog-and-sea.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 6500
+    },
+    {
+     "k": "料金の決まり",
+     "v": "連泊は1泊ふえるごとに6,500円ずつ（7泊8日45,500円）。24時間をこえると1時間ごとに825円。時間預かりは最初の1時間2,500円で、1時間ふえるごとに500円（7時間で5,500円）",
+     "src": "https://dog-and-sea.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "対象の動物",
+     "v": "室内で飼われている小型犬だけ",
+     "src": "https://dog-and-sea.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "1年以内にワクチンを接種した犬だけ（証明書を出す）。預ける数日前にノミ・ダニ駆除の薬をすませる",
+     "src": "https://dog-and-sea.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "屋外で飼われている犬・ヒート中や妊娠中の犬・持病があり体調のすぐれない犬・人や犬に攻撃的な犬・むだぼえがひどい犬は預けられない",
+     "src": "https://dog-and-sea.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "天気のよい日は天然芝のドッグランで遊び、手作りごはんも用意している。店舗兼住宅なので夜もスタッフが一緒に過ごす。預かり中の様子を毎日写真で知らせる",
+     "src": "https://dog-and-sea.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "フードは店で用意できる（決まったものがあれば持参）",
+     "src": "https://dog-and-sea.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "10:00〜19:00（ドッグランは日没まで）",
+     "src": "https://dog-and-sea.com/shopinfo/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "水曜・木曜",
+     "src": "https://dog-and-sea.com/shopinfo/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "預ける前に",
+     "v": "ノミ・ダニがいたときの処置や、けが・体調不良でかかりつけの病院にかかった費用は飼い主の負担",
+     "src": "https://dog-and-sea.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "登録",
+     "v": "第一種動物取扱業（保管）第150号",
+     "src": "https://dog-and-sea.com/shopinfo/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
    "id": "PH013",
    "name": "キャットホテル ねこの館",
    "prefs": [
@@ -37075,6 +37170,648 @@
     }
    ],
    "checked": "2026-12-16"
+  },
+  {
+   "id": "PHe2a4daaf",
+   "name": "スティンガー長崎",
+   "prefs": [
+    "長崎県"
+   ],
+   "city": "大村市",
+   "url": "https://stinger-nagasaki.com/hotel/",
+   "addr": "長崎県大村市黒木町1132-2",
+   "services": "自然の多い場所にある犬舎のペットホテル。ドッグランがあり、市内の送迎と空港までの送迎もできる。小動物・猛禽類も相談できる",
+   "pickup": true,
+   "run": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル1日預かり 小型犬3,000円・中型犬3,500円",
+     "src": "https://stinger-nagasaki.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 3000
+    },
+    {
+     "k": "対象の動物",
+     "v": "小型犬・中型犬。小動物・猛禽類は問い合わせ",
+     "src": "https://stinger-nagasaki.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "送迎",
+     "v": "市内1,000円。空港までの送迎もできる",
+     "src": "https://stinger-nagasaki.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "予約のしかた",
+     "v": "電話だけで受け付け（9:00〜18:00）",
+     "src": "https://stinger-nagasaki.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "お支払い",
+     "v": "JCB・PayPay",
+     "src": "https://stinger-nagasaki.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休",
+     "src": "https://stinger-nagasaki.com/access/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "駐車場",
+     "v": "あり",
+     "src": "https://stinger-nagasaki.com/access/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "自然の多い環境で、広いドッグランがある",
+     "src": "https://stinger-nagasaki.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）県央振保衛(保)第5035号",
+     "src": "https://stinger-nagasaki.com/access/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHe3d61ce2",
+   "name": "いぬ&ねこの家クラスメイト",
+   "prefs": [
+    "秋田県"
+   ],
+   "city": "秋田市",
+   "url": "https://classmate-akita.com/service/pethotel/",
+   "addr": "秋田県秋田市保戸野千代田町2-45（保戸野店）・東通4丁目1-31（広面店）",
+   "cat": true,
+   "large": true,
+   "large_basis": "文",
+   "pickup": true,
+   "run": true,
+   "private_room": true,
+   "services": "犬も猫も体格に合わせた完全個室で預かるペットホテル。日中は室内ドッグランで遊び、猫の部屋にはキャットウォークがある。朝と夕方にLINEで動画か写真を送る。秋田市に保戸野店と広面店がある",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル（当日9:00から翌日18:30まで）小型犬・猫4,500円・中型犬6,300円・大型犬8,500円（税込）",
+     "src": "https://classmate-akita.com/service/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 4500
+    },
+    {
+     "k": "料金の決まり",
+     "v": "小型犬は7kgまで・中型犬は15kgまで・大型犬は15kg以上。GW・お盆・年末年始は1泊550円増し、8:30からの時間外は小型犬・猫1,100円・中型犬1,300円・大型犬1,500円。13歳以上は別料金。3頭以上で5%・5泊以上で5%・会員は10%割引",
+     "src": "https://classmate-akita.com/service/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "チェックイン 当日9:00〜18:30・チェックアウト 翌日9:00〜18:30（18:30以降のお迎えは翌日になり1泊分かかる）",
+     "src": "https://classmate-akita.com/service/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "送迎",
+     "v": "店から5km以内は片道550円・往復1,100円、10km以内は片道1,100円・往復2,200円（時間と料金は事前に相談）",
+     "src": "https://classmate-akita.com/service/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "ワクチン証明書と狂犬病手帳（はじめての利用）・小分けにしたご飯（回数分と予備1食）・マナーパンツ（1日5枚ほど）。散歩を頼むときは犬具2セット",
+     "src": "https://classmate-akita.com/service/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "ワクチンプログラムを終え、定期的に混合ワクチン・狂犬病予防注射を受けている。ノミ・ダニの駆除と予防をしている。はじめては登録用紙を書く",
+     "src": "https://classmate-akita.com/service/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "日中から夕方は室内ドッグランで相性を見ながら遊び、夜は個室で休む（個室だけも選べる）。猫はキャットウォークつきの天井の高い個室。朝と夕方にLINEで動画か写真を送る。散歩のオプションは1回20分ほどで550円",
+     "src": "https://classmate-akita.com/service/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "予約のしかた",
+     "v": "各店のLINEか電話",
+     "src": "https://classmate-akita.com/access/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休（両店とも営業時間9:00〜19:00、最終受付18:30）",
+     "src": "https://classmate-akita.com/access/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHe43cded5",
+   "name": "どうぶつのびょういん",
+   "prefs": [
+    "山梨県"
+   ],
+   "city": "甲府市",
+   "url": "https://dbkofu.jp/medical.html",
+   "addr": "山梨県甲府市住吉4-23-20",
+   "vet": true,
+   "cat": true,
+   "large": true,
+   "large_basis": "文",
+   "services": "甲府市の犬・猫の動物病院のペットホテル。小型犬から大型犬・猫まで預かり、高齢や持病のある子は先に診察してから預かる。預かり中の投薬も頼める",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊（24時間まで）猫・小型犬（10kg以下）3,000円・中型犬（10〜20kg）4,000円・大型犬（20kg以上）5,000円（税抜）",
+     "src": "https://dbkofu.jp/medical.html",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 3000
+    },
+    {
+     "k": "料金の決まり",
+     "v": "日帰りは猫・小型犬1,500円・中型犬2,000円・大型犬2,500円（税抜）。1泊2日でも24時間をこえると半日料金がかかる",
+     "src": "https://dbkofu.jp/medical.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫だけ",
+     "src": "https://dbkofu.jp/medical.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "1年以内に混合ワクチンを受けていること（ほかの病院なら証明書を持参。預ける1週間前までに接種）。せき・くしゃみなどうつる病気が疑われるとき、ノミ・ダニがいるとき、高齢や持病があるときは先に問い合わせる",
+     "src": "https://dbkofu.jp/medical.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "預ける前に",
+     "v": "高齢や持病がある子は先に診察してから預かる。預かり中の投薬も頼める。同意書を書き、当日は印鑑を持参",
+     "src": "https://dbkofu.jp/medical.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "食べ慣れたフードを回数分に分けて持参（病院でも用意できるが、内容によってはフード代がかかる）",
+     "src": "https://dbkofu.jp/medical.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "診療 10:00〜13:00・15:00〜18:00（受付は終了の30分前まで）",
+     "src": "https://dbkofu.jp/about.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "駐車場",
+     "v": "8台",
+     "src": "https://dbkofu.jp/about.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "お支払い",
+     "v": "現金・クレジットカード（VISA・MASTER・JCB・AMEX・Diners・discover）",
+     "src": "https://dbkofu.jp/about.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHee47a22d",
+   "name": "わんこのじかん",
+   "prefs": [
+    "長崎県"
+   ],
+   "city": "佐世保市",
+   "url": "https://wankonojikan.jimdofree.com/",
+   "cat": true,
+   "night_staff": true,
+   "senior": true,
+   "services": "佐世保市の少人数のペットホテル。ケージに閉じこめず部屋や庭で過ごし、夜も人がいる。様子は動画や写真でLINEに送る。猫・うさぎ・小鳥・ハムスターも預かる",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ホテル 小型犬1泊3,000円・中型犬（8kg以上・要相談）1泊3,500円",
+     "src": "https://wankonojikan.jimdofree.com/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 3000
+    },
+    {
+     "k": "料金の決まり",
+     "v": "多頭割引あり。介護・投薬など看護が必要な子は500円増し。預け入れ・お迎えが時間外なら500円。猫は1泊2,500円、うさぎ・小鳥1,500円、ハムスター1,000円。歯みがき500円・リラックスマッサージ1,000円",
+     "src": "https://wankonojikan.jimdofree.com/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "対象の動物",
+     "v": "小型犬・中型犬（相談）・猫・うさぎ・小鳥・ハムスターなどの小動物",
+     "src": "https://wankonojikan.jimdofree.com/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "預け入れ・お迎え 9:00〜18:00（時間外は7:00〜21:00で対応）",
+     "src": "https://wankonojikan.jimdofree.com/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "ヒート中の子・未去勢の子・13歳以上・持病がある・分離不安がある子・中型犬は相談（状態によってはサークルやクレートで預かる）",
+     "src": "https://wankonojikan.jimdofree.com/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "預ける前に",
+     "v": "はじめての子は、まず時間預かりや幼稚園で慣れてから泊まる",
+     "src": "https://wankonojikan.jimdofree.com/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "ドッグフード・散歩用の首輪かハーネス・マナーベルト（マーキングする子）・お気に入りの毛布やタオル。小動物はケージごと預け、フードとお世話用品を持参",
+     "src": "https://wankonojikan.jimdofree.com/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "ハウスに閉じこめず、部屋や庭でのびのび過ごす。少人数なので1頭ずつ様子を見る。夜も無人にならない。おしっこが外派の子にも対応。ほかの犬が苦手な子には別の部屋。猫は猫専用の部屋で、基本は三段のキャットケージ",
+     "src": "https://wankonojikan.jimdofree.com/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休（予約が入っていない日）。年末年始も営業",
+     "src": "https://wankonojikan.jimdofree.com/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "登録",
+     "v": "第一種動物取扱業（保管）7長崎県生衛（保）第12号",
+     "src": "https://wankonojikan.jimdofree.com/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHe90283aa",
+   "name": "北陸よつや動物医療センター",
+   "prefs": [
+    "富山県"
+   ],
+   "city": "高岡市",
+   "url": "https://yotsuya-ah.jp/pethotel",
+   "addr": "富山県高岡市四屋260",
+   "vet": true,
+   "cat": true,
+   "large": true,
+   "large_basis": "文",
+   "services": "高岡市の動物医療センターのペットホテル。獣医師の身体検査つきで、預かり中にシャンプー・トリミング・予防接種・健康診断も頼める",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル1日 猫3,300円・犬5kg未満3,520円・5〜10kg4,180円・10〜20kg4,840円・20kg以上5,830円（税込・獣医師の身体検査つき）",
+     "src": "https://yotsuya-ah.jp/pethotel",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 3300
+    },
+    {
+     "k": "料金の決まり",
+     "v": "半日は2,750円",
+     "src": "https://yotsuya-ah.jp/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "院内感染を防ぐため、混合ワクチンなどの予防が必要（遅れているときは相談）",
+     "src": "https://yotsuya-ah.jp/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "預ける前に",
+     "v": "預かり中のシャンプー・トリミング・予防接種・予防薬の投薬・健康診断も相談できる",
+     "src": "https://yotsuya-ah.jp/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "診療 9:00〜11:30・16:00〜19:30",
+     "src": "https://yotsuya-ah.jp/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "お支払い",
+     "v": "現金・クレジットカード・QR決済。アニコム・アイペットは窓口で精算できる",
+     "src": "https://yotsuya-ah.jp/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "駐車場",
+     "v": "約50台",
+     "src": "https://yotsuya-ah.jp/access",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHe874c66c",
+   "name": "マーチグループ（黒部店・滑川店）",
+   "prefs": [
+    "富山県"
+   ],
+   "city": "黒部市",
+   "url": "https://march-group.jp/hotel",
+   "addr": "富山県黒部市前沢字北1616（黒部店）・滑川市上小泉271-1（滑川店）",
+   "cat": true,
+   "large": true,
+   "large_basis": "文",
+   "services": "黒部市と滑川市のドッグスクール・トリミングの店のペットホテル。犬・猫のほか、ハムスター・リス・インコ・うさぎ・フェレットなどの小動物も預かる",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 小型犬（5kg未満）3,500円〜・中型犬（15kg未満）4,500円〜・大型犬（15kg以上）6,000円〜（税別）",
+     "src": "https://march-group.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 3500
+    },
+    {
+     "k": "料金の決まり",
+     "v": "5時間延長は小型犬5,250円〜・中型犬6,750円〜・大型犬9,000円〜。10時間延長は2泊扱い。ハムスター1,500円〜・リス・モモンガ2,000円〜・うさぎ・モルモット・デグー2,500円〜。GW・お盆・年末年始は割増。ケージの大きさやお世話の内容で変わる",
+     "src": "https://march-group.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫・ハムスター・リス・モモンガ・インコ・文鳥・うさぎ・モルモット・デグー・フェレット",
+     "src": "https://march-group.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "混合ワクチンと狂犬病予防接種の証明書を見せる。持病がある子は先に相談",
+     "src": "https://march-group.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "フードは持ちこめる。犬・猫以外は飼育ケージと食事を持参",
+     "src": "https://march-group.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "食事・排泄のケア・保温管理、犬は散歩もする。夜はスタッフがいない",
+     "src": "https://march-group.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "黒部店 10:00〜18:30・滑川店 10:00〜18:00（ホテルのスタッフは黒部店9:00〜18:30・滑川店9:00〜18:00）",
+     "src": "https://march-group.jp/shoplist",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "水曜",
+     "src": "https://march-group.jp/shoplist",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）富山県新保第005号（黒部店）・中保第003号（滑川店）",
+     "src": "https://march-group.jp/shoplist",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHe98e4ca7",
+   "name": "Mari Maeda ドッグスタジオ",
+   "prefs": [
+    "高知県"
+   ],
+   "city": "高知市",
+   "url": "https://mari-maeda.jp/price/",
+   "addr": "高知県高知市はりまや町1丁目10-19",
+   "large": true,
+   "large_basis": "文",
+   "pickup": true,
+   "services": "高知市はりまや町で約40年の犬専門のペットショップ・トリミングの店のペットホテル。大型犬も入れる犬舎が複数あり、高知市内は送迎もある",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル1泊2日 小型犬3,300円・中型犬4,400円",
+     "src": "https://mari-maeda.jp/price/",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 3300
+    },
+    {
+     "k": "料金の決まり",
+     "v": "営業時間内のおあずかりは小型犬1,650円・中型犬2,200円（5時間以上は1,100円増し）。料金は犬種や体格で変わる",
+     "src": "https://mari-maeda.jp/price/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬だけ（大型犬も入れる犬舎が複数ある）",
+     "src": "https://mari-maeda.jp/service/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "食事は体格に合わせた量のロイヤルカナンのフード。いつものフードを持ちこむこともできる",
+     "src": "https://mari-maeda.jp/service/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "送迎",
+     "v": "高知市内（旧高知市の範囲）は送迎がある。送迎料は1,100円（遠方は断ることがある）",
+     "src": "https://mari-maeda.jp/service/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "9:30〜18:00",
+     "src": "https://mari-maeda.jp/price/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "毎週月曜・毎月第3日曜",
+     "src": "https://mari-maeda.jp/price/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "駐車場",
+     "v": "無料で停められる",
+     "src": "https://mari-maeda.jp/service/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "登録",
+     "v": "第一種動物取扱業（保管）登録60号",
+     "src": "https://mari-maeda.jp/price/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHe259c485",
+   "name": "犬の美容室 わんずくらぶ",
+   "prefs": [
+    "高知県"
+   ],
+   "city": "高知市",
+   "url": "https://wans-club.info/",
+   "addr": "高知県高知市中万々184-22",
+   "pickup": true,
+   "services": "高知市の犬の美容室のペットホテル。日帰りから長期の宿泊まで預かり、散歩もする。近くなら送り迎えもできる",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "一泊3,000円〜（種類で変わる・税抜）",
+     "src": "https://wans-club.info/",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 3000
+    },
+    {
+     "k": "預かり期間",
+     "v": "日帰りから長期の宿泊まで受ける",
+     "src": "https://wans-club.info/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "長期の宿泊でも散歩をする",
+     "src": "https://wans-club.info/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "送迎",
+     "v": "車がない人は相談。近くなら迎えに行く",
+     "src": "https://wans-club.info/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "9:00〜17:00",
+     "src": "https://wans-club.info/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "火曜",
+     "src": "https://wans-club.info/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "駐車場",
+     "v": "あり",
+     "src": "https://wans-club.info/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "お支払い",
+     "v": "クレジットカードは使えない",
+     "src": "https://wans-club.info/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）第31号",
+     "src": "https://wans-club.info/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
   },
   {
    "id": "PHt5628141",
@@ -44497,6 +45234,376 @@
     }
    ],
    "checked": "2026-12-16"
+  },
+  {
+   "id": "PHe8d92130",
+   "name": "はらだ動物病院",
+   "prefs": [
+    "長崎県"
+   ],
+   "city": "大村市",
+   "url": "https://harada-animalhospital.com/pethotel",
+   "addr": "長崎県大村市桜馬場2丁目576-2",
+   "vet": true,
+   "cat": true,
+   "large": true,
+   "large_basis": "文",
+   "separate": "犬と猫は別の部屋",
+   "services": "犬と猫は別々の部屋で、1頭ずつステンレスのケージで預かる動物病院のペットホテル。うさぎ・フェレット・ハムスター・小鳥・カメなども別の部屋で預かる",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "一泊 犬5kg未満3,000円・5〜10kg3,500円・10〜20kg4,000円・20〜40kg4,500円・40kg以上5,000円（税別）",
+     "src": "https://harada-animalhospital.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 3000
+    },
+    {
+     "k": "料金の決まり",
+     "v": "猫3,000円。うさぎ・フクロモモンガ・ハリネズミ・フェレット・カメ（小）・小鳥・ハムスターは2,500円（いずれも一泊・税別）。診察時間外の預け入れ・お迎えは追加料金",
+     "src": "https://harada-animalhospital.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫・うさぎ・フェレット・ハリネズミ・フクロモモンガ・ハムスター・小鳥・カメ（小）など",
+     "src": "https://harada-animalhospital.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "予約制。過去1年以内に混合ワクチン（ほかの病院なら証明書を持参。受けていなければ接種してから預かる）。1か月以内にノミ・マダニ予防（していなければ預かるときに予防する）",
+     "src": "https://harada-animalhospital.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "決まったフードがあれば持参。犬・猫以外の動物は飼育ケージとフードを持参",
+     "src": "https://harada-animalhospital.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "預け入れ・お迎えは診察時間内",
+     "src": "https://harada-animalhospital.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "部屋",
+     "v": "犬と猫は別々の部屋で、それぞれ個別のステンレスケージ。それ以外の動物は犬・猫と別の部屋。全室エアコン",
+     "src": "https://harada-animalhospital.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "食事は基本1日2回、病院で用意したフード",
+     "src": "https://harada-animalhospital.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHeaec9d0f",
+   "name": "長崎企画",
+   "prefs": [
+    "長崎県"
+   ],
+   "city": "長崎市",
+   "url": "https://www.nagasakikikaku.com/",
+   "addr": "長崎県長崎市エミネント葉山町23-14",
+   "large": true,
+   "large_basis": "文",
+   "services": "長崎市のペット美容室・ペットホテル。年中無休で夜21時まで営業。一級愛玩動物飼養管理士のスタッフがいて、トイレのしつけができている子はケージなしで預かる。散歩は1日3回",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "宿泊1日 小型犬4,000円・中型犬4,500円・大型犬5,000円",
+     "src": "https://www.nagasakikikaku.com/",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 4000
+    },
+    {
+     "k": "過ごし方",
+     "v": "散歩は1日3回（朝・夕・夜）。食事は1日2回で、手作りの食事かいつものフード。トイレのしつけができている子はケージなしで預かる",
+     "src": "https://www.nagasakikikaku.com/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "狂犬病と混合ワクチンの証明書。いつものフードやリラックスできる毛布・おもちゃがあれば",
+     "src": "https://www.nagasakikikaku.com/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "予約のしかた",
+     "v": "連休や年末年始の前後は混むので早めに予約",
+     "src": "https://www.nagasakikikaku.com/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "9:00〜21:00",
+     "src": "https://www.nagasakikikaku.com/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "年中無休",
+     "src": "https://www.nagasakikikaku.com/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "駐車場",
+     "v": "あり",
+     "src": "https://www.nagasakikikaku.com/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）29長崎県生衛(保)第2号",
+     "src": "https://www.nagasakikikaku.com/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHe0c6afd3",
+   "name": "敦賀どうぶつ病院",
+   "prefs": [
+    "福井県"
+   ],
+   "city": "敦賀市",
+   "url": "https://tsuruga-ah.jp/pethotel/",
+   "addr": "福井県敦賀市松島町29-18-1",
+   "vet": true,
+   "cat": true,
+   "services": "敦賀市の動物病院のペットホテル。かかりつけの患者だけが使え、完全予約制。猫はキャットタワーつきの特大ケージも選べる",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊（午前チェックアウト）猫4,400円・猫の特大ケージ（キャットタワーつき）7,150円（税込）。犬は体重（5kg未満〜30kg未満）と特大ケージで変わる",
+     "src": "https://tsuruga-ah.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 4400
+    },
+    {
+     "k": "料金の決まり",
+     "v": "午後に帰るときは追加料金（猫1,100円など）。病院で混合ワクチン・ノミマダニ予防・フィラリア予防（犬）をすべてしている子は午後の追加料金から1,000円引き。ご飯を病院で用意するときは1泊500円（小型犬・猫）〜1,000円（中・大型犬）",
+     "src": "https://tsuruga-ah.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "病院の患者だけ。完全予約制。1年以内の混合ワクチン、通年のノミ・マダニ予防、狂犬病予防接種をしていること",
+     "src": "https://tsuruga-ah.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "大きさや性格によっては受けられないことがある。特大ケージは入院で使っていると受けられないことがある",
+     "src": "https://tsuruga-ah.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "チェックイン・チェックアウトは診察時間内（平日9:00〜12:00・16:00〜18:30、日・祝9:00〜12:00）。休診日は受け付けない",
+     "src": "https://tsuruga-ah.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "ふだんのご飯を1食ずつ小分けにして持参",
+     "src": "https://tsuruga-ah.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "駐車場",
+     "v": "病院の敷地に13台",
+     "src": "https://tsuruga-ah.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "登録",
+     "v": "第一種動物取扱業（保管）福井県指令第N25K003号",
+     "src": "https://tsuruga-ah.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHe0d6651b",
+   "name": "ペットのおふろやさんHanoHano",
+   "prefs": [
+    "奈良県"
+   ],
+   "city": "奈良市",
+   "url": "http://www.hanohano20151001.com/custom12.html",
+   "addr": "奈良県奈良市三条栄町4-8 タダスビル1階",
+   "cat": true,
+   "large": true,
+   "large_basis": "文",
+   "services": "奈良市のトリミングとペットの温泉の店のペットホテル。24時間空調で、猫と犬を預かる。超大型犬も相談できる",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊6,600円から（猫・犬の大きさで変わる）",
+     "src": "http://www.hanohano20151001.com/custom12.html",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 6600
+    },
+    {
+     "k": "料金の決まり",
+     "v": "連泊は1泊の料金に泊数をかける。中型犬は体高25cm以上か10kg以上、大型犬は体高51cm以上か25kg以上。超大型犬は1日16,500円から。特定日・繁忙期は1泊2,200円増し。24時間空調の費用が1日550円。営業時間外の受付は1時間2,200円（定休日・祝日などは3,300円）",
+     "src": "http://www.hanohano20151001.com/custom12.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "登録証か鑑札、1年以内の狂犬病予防注射などの書類を出す。かかりつけの動物病院の診察券を預ける。去勢・避妊をしていない猫はケージを持参",
+     "src": "http://www.hanohano20151001.com/custom12.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "ノミ・ダニがいる子は預けられない。トリミングなどを使ったことがない子、高齢や持病のある子は安全のため断ることがある。大型犬・超大型犬の送迎はしていない",
+     "src": "http://www.hanohano20151001.com/custom12.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "ふだんのフードを1回分ずつ小分けにして持参",
+     "src": "http://www.hanohano20151001.com/custom12.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "10:00〜17:00",
+     "src": "http://www.hanohano20151001.com/custom12.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "火曜・祝日",
+     "src": "http://www.hanohano20151001.com/custom12.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "駐車場",
+     "v": "あり",
+     "src": "http://www.hanohano20151001.com/access.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHd70f305e",
+   "name": "Dogsalon&Hotel とろろ",
+   "prefs": [
+    "宮崎県"
+   ],
+   "city": "宮崎市",
+   "url": "https://petsalontororo.com/menuprice",
+   "addr": "宮崎県宮崎市広島2丁目4-10 KKTファーストビル1階",
+   "services": "室内ドッグランのあるトリミングサロンのペットホテル。ワクチン接種済みで健康な犬・猫が対象",
+   "cat": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル 1泊 シングル 3,500円、デラックス 4,000円、セミスイート 4,500円、スイート 5,000円、キャットルーム 3,500円（通常シーズン）",
+     "src": "https://petsalontororo.com/menuprice",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3500,
+     "tax": "込"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "前払い制。年末年始・GW・お盆などのハイシーズンは料金が上がる。24時間スタッフが常駐するわけではない",
+     "src": "https://petsalontororo.com/menuprice",
+     "by": "site",
+     "checked": "2026-12-16"
+    },
+    {
+     "k": "駐車場",
+     "v": "ホテル利用者向けの専用駐車場はありません。近隣の有料駐車場を利用。店舗裏1台はトリミング送迎専用。",
+     "label": "公式サイト",
+     "src": "https://petsalontororo.com/infomation",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "部屋",
+     "v": "シングル6部屋（8kg未満の小型犬）・デラックス2部屋（10kg未満、同居犬は同室可で2匹目は室料30%引き）・セミスイート1部屋（13kg未満）・スイート2部屋（中型犬まで）・キャットルーム1部屋（3畳、同居猫も一緒に泊まれる）",
+     "src": "https://petsalontororo.com/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "シングルとキャットルームのほかは見守りカメラつきで、飼い主の携帯から24時間ようすを見られる（1家族1台）。外の散歩はせず、施設の中のお世話室やサロンで遊ぶ。猫は朝と夕方のお世話のときの動画を公式LINEで送る",
+     "src": "https://petsalontororo.com/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "使い慣れたベッドや毛布・小分けのドライフードとトッピング用のウェットフード・おやつ・リードとハーネス・1年以内の混合ワクチンと狂犬病予防接種の証明書（コピーか写真でよい）・おむつ・おもちゃ",
+     "src": "https://petsalontororo.com/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "ワクチン接種から1週間以内は泊まれない。公式LINEですぐ予約できるのは10歳未満の犬（10歳以上や13kg以上は相談）。去勢・避妊していない犬は申し出る",
+     "src": "https://petsalontororo.com/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "予約のしかた",
+     "v": "公式LINE",
+     "src": "https://petsalontororo.com/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-16",
+   "camera": true
   },
   {
    "id": "PHde85cc2f",
@@ -52932,6 +54039,80 @@
    "checked": "2026-12-16"
   },
   {
+   "id": "PHe91a74d0",
+   "name": "堤動物病院",
+   "prefs": [
+    "長崎県"
+   ],
+   "city": "大村市",
+   "url": "https://tsutsumi-vet.com/service.html",
+   "vet": true,
+   "cat": true,
+   "run": true,
+   "private_room": true,
+   "services": "大村市の動物病院のペットホテル。1頭に1部屋のステンレスの部屋で、24時間冷暖房。犬は1日2回、となりのドッグランで散歩する",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "一泊二日 猫・犬（5kg未満）2,000円〜・犬（5〜10kg）2,500円〜・犬（10kg〜）2,700円〜（税別）",
+     "src": "https://tsutsumi-vet.com/service.html",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 2000
+    },
+    {
+     "k": "料金の決まり",
+     "v": "一時預かりはホテル料金の半額。休日は別の料金がかかる",
+     "src": "https://tsutsumi-vet.com/service.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫",
+     "src": "https://tsutsumi-vet.com/service.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "予約制。1年以内に混合ワクチンを接種していること（ほかの病院で接種したときは証明書を見せる）",
+     "src": "https://tsutsumi-vet.com/service.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "ひどく攻撃的な動物や、ほかの病院で病気を治療中の動物は受けられないことがある",
+     "src": "https://tsutsumi-vet.com/service.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "病院の診療時間内",
+     "src": "https://tsutsumi-vet.com/service.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "部屋",
+     "v": "1頭に1部屋の清潔なステンレスの部屋。24時間冷暖房。掃除は中性電解水で毎回除菌・消臭",
+     "src": "https://tsutsumi-vet.com/service.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "犬は1日2回、となりのドッグランで散歩する。フードは病院で用意する（決まったものがあれば持参）",
+     "src": "https://tsutsumi-vet.com/service.html",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
    "id": "PHt2816c46",
    "name": "ドッグ ノーティカ",
    "prefs": [
@@ -60913,6 +62094,198 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PHe157f863",
+   "name": "HotDogs（ホットドッグス）",
+   "prefs": [
+    "宮崎県"
+   ],
+   "city": "宮崎市",
+   "url": "https://www.miyazakihotdogs.jp/%E3%83%9B%E3%83%86%E3%83%AB/",
+   "large": true,
+   "large_basis": "文",
+   "pickup": true,
+   "night_staff": true,
+   "services": "自宅で営業するワンちゃん専門の美容室のペットホテル。24時間スタッフがいて、運動場と屋内で遊び、冷暖房の個室ケージで休む。宮崎市内は送迎もある",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 小型犬（〜10kg）3,500円・中型犬（10kg〜）4,500円・大型犬（20kg〜）5,500円（食事・軽い運動つき）",
+     "src": "https://www.miyazakihotdogs.jp/%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 3500
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "トリミングかホテルを半年以内に使った犬だけ。1年以内の混合ワクチン・狂犬病ワクチンの証明書を持参。はじめての利用は規約に同意し、身分証明書を見せる",
+     "src": "https://www.miyazakihotdogs.jp/%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "高齢の犬は原則断る（ふだんから利用している犬は受けることもある）。かみ癖がある・ケージに入れない・体調が悪い犬は断ることがある",
+     "src": "https://www.miyazakihotdogs.jp/%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "送迎",
+     "v": "宮崎市内500円",
+     "src": "https://www.miyazakihotdogs.jp/%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "料金の決まり",
+     "v": "営業時間外の利用は1時間ごとに500円",
+     "src": "https://www.miyazakihotdogs.jp/%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "予約のしかた",
+     "v": "電話かLINE",
+     "src": "https://www.miyazakihotdogs.jp/%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "運動場と屋内で遊び、冷暖房の屋内個室ケージで休む。自宅で営業しているので24時間スタッフがいる",
+     "src": "https://www.miyazakihotdogs.jp/%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHe447099d",
+   "name": "ながよし動物病院",
+   "prefs": [
+    "鹿児島県"
+   ],
+   "city": "鹿児島市",
+   "url": "https://nagayoshi-ah.com/pethotel/",
+   "addr": "鹿児島県鹿児島市草牟田二丁目26番22号",
+   "vet": true,
+   "cat": true,
+   "services": "鹿児島市の護国神社の近くの動物病院のペットホテル。カルテのある犬・猫だけが使える完全予約制。大型犬は預からない",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊2日 猫3,500円・小型犬（大きなケージ）5,000円（税別）",
+     "src": "https://nagayoshi-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 3500
+    },
+    {
+     "k": "料金の決まり",
+     "v": "猫は1日2,500円。3泊以上は1泊ふえるごとに猫3,000円・小型犬4,000円を足す。中型犬は相談。3時間までの一時預かりは500円〜。投薬やケアは別料金のことがある",
+     "src": "https://nagayoshi-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "完全予約制。病院にカルテのある犬・猫だけ（はじめての子は先に来院してカルテ作成と体のチェック）。混合ワクチンを接種していること（1年以内の接種がわかるものを持参。していなければ当日までに接種）",
+     "src": "https://nagayoshi-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "大型犬は預からない",
+     "src": "https://nagayoshi-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "預け入れ・お迎えは診察時間内（9:00〜12:00・15:00〜19:00）。休診日は時間を指定",
+     "src": "https://nagayoshi-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "木曜・日曜午後・祝祭日",
+     "src": "https://nagayoshi-ah.com/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHee316ecd",
+   "name": "QUEENS DOG（クイーンズドッグ）ナフコ時津店",
+   "prefs": [
+    "長崎県"
+   ],
+   "city": "時津町",
+   "url": "https://queensdog.jp/hotel/",
+   "large": true,
+   "large_basis": "文",
+   "max_kg": 35,
+   "services": "時津町のトリミングサロンのペットホテル。小型犬から35kg未満の大型犬まで、サロンを使っている犬を預かる。散歩はオプションで頼める",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル 小型犬（8kg未満）4,400円・中型犬（20kg未満）5,500円・大型犬（35kg未満）6,600円（当日の料金・税込）",
+     "src": "https://queensdog.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 4400
+    },
+    {
+     "k": "料金の決まり",
+     "v": "翌日からは1日ごとに同じ額を足す。散歩は別料金で1回 小型犬550円・中型犬880円・大型犬1,000円。週末・連休・GW・年末年始は料金が変わる。料金は前払いで、早くお迎えに来ても返金はない",
+     "src": "https://queensdog.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "1年以内に接種したワクチンの証明書を毎年見せる。1年以上サロンを使っていない犬は預けられない。健康状態や持病は先に伝える",
+     "src": "https://queensdog.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "ワクチン接種が終わっていない・かみ癖やひどいむだぼえがある・発情期や妊娠中・体調不良や不衛生な犬、10歳以上の犬は預けられない",
+     "src": "https://queensdog.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "小分けした食べ慣れたご飯・首輪か胴輪とリード・マナーパンツ（マーキングする子）・お気に入りのおもちゃなど",
+     "src": "https://queensdog.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "9:00〜19:00（お迎えは18:00まで。営業時間外はスタッフがいない）",
+     "src": "https://queensdog.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "預ける前に",
+     "v": "預かり中に体調をくずしたときは店の判断で病院に連れて行き、診療費は飼い主の負担",
+     "src": "https://queensdog.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
   },
   {
    "id": "PH-HT264",
@@ -86670,44 +88043,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PHd70f305e",
-   "name": "Dogsalon&Hotel とろろ",
-   "prefs": [
-    "宮崎県"
-   ],
-   "city": "宮崎市",
-   "url": "https://petsalontororo.com/menuprice",
-   "addr": "宮崎県宮崎市広島2丁目4-10 KKTファーストビル1階",
-   "services": "室内ドッグランのあるトリミングサロンのペットホテル。ワクチン接種済みで健康な犬・猫が対象",
-   "cat": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ペットホテル 1泊 シングル 3,500円、デラックス 4,000円、セミスイート 4,500円、スイート 5,000円、キャットルーム 3,500円（通常シーズン）",
-     "src": "https://petsalontororo.com/menuprice",
-     "by": "site",
-     "checked": "2026-12-16",
-     "yen": 3500,
-     "tax": "込"
-    },
-    {
-     "k": "受け入れ条件",
-     "v": "前払い制。年末年始・GW・お盆などのハイシーズンは料金が上がる。24時間スタッフが常駐するわけではない",
-     "src": "https://petsalontororo.com/menuprice",
-     "by": "site",
-     "checked": "2026-12-16"
-    },
-    {
-     "k": "駐車場",
-     "v": "ホテル利用者向けの専用駐車場はありません。近隣の有料駐車場を利用。店舗裏1台はトリミング送迎専用。",
-     "label": "公式サイト",
-     "src": "https://petsalontororo.com/infomation",
-     "checked": "2026-12-20"
-    }
-   ],
-   "checked": "2026-12-16"
-  },
-  {
    "id": "PHk2788af",
    "name": "犬の床屋わんず",
    "prefs": [
@@ -86748,6 +88083,85 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PHea6abfb7",
+   "name": "イシハラドッグサロン 甲府本店",
+   "prefs": [
+    "山梨県"
+   ],
+   "city": "甲府市",
+   "url": "https://ishiharadogsalon.com/hotel",
+   "addr": "山梨県甲府市相生3-5-40",
+   "large": true,
+   "large_basis": "文",
+   "services": "犬のホテルに力を入れた犬専門のショップ。滞在中に運動させ、冷暖房も完備。部屋は小型犬から大型犬まで大きさを選べ、ホテルと一緒にトリミングも頼める",
+   "facts": [
+    {
+     "k": "料金の決まり",
+     "v": "リニューアルで仕組みと料金が変わったため、料金は店に問い合わせ。2頭目からは20%割引。GW・お盆・年末年始はシーズン料金。店のごはんは1食220円",
+     "src": "https://ishiharadogsalon.com/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "利用の日から1年以内の混合ワクチンと狂犬病予防ワクチンの証明書を見せる。ノミ・ダニの予防をすませる。預けるときに同意書にサインする",
+     "src": "https://ishiharadogsalon.com/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "部屋",
+     "v": "小型犬は中型犬・大型犬の部屋に、中型犬は大型犬の部屋に変えられる。大型犬は大型犬の部屋だけ。冷暖房完備",
+     "src": "https://ishiharadogsalon.com/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "預ける前に",
+     "v": "夜間・早朝はスタッフがいない。ホテルと一時預かりは前払い。キャンセル料は前日50%・当日と不泊100%（台風などの災害で交通が大きく乱れたときは除く）",
+     "src": "https://ishiharadogsalon.com/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "いつも食べているフードを1食分ずつ分け、日付と名前を書いて持参。お気に入りのおもちゃや敷物があればよい",
+     "src": "https://ishiharadogsalon.com/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "10:00〜19:00（当日受付は10:00〜15:00）。ホテルの受付・お迎えは予約した時間に",
+     "src": "https://ishiharadogsalon.com/salon-info",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "木曜（年に2〜3日、研修の臨時休業あり）",
+     "src": "https://ishiharadogsalon.com/salon-info",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "予約のしかた",
+     "v": "電話",
+     "src": "https://ishiharadogsalon.com/hotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）甲第1060号",
+     "src": "https://ishiharadogsalon.com/salon-info",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "checked": "2026-12-20"
   },
   {
    "id": "PH-ST0314",
