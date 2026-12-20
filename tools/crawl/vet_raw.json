@@ -1,146 +1,102 @@
 {
- "_note": "batch156",
- "search": [
+ "_note": "batch157",
+ "search": [],
+ "fetch": [
   {
-   "pref": "青森県",
-   "q": "弘前市 動物病院 診療時間",
-   "id": "CITY3:弘前市"
+   "pref": "",
+   "url": "https://iroha-vet.jp/",
+   "id": "N:nag-iroha",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "千葉県",
-   "q": "流山市 動物病院 診療時間",
-   "id": "CITY3:流山市"
+   "pref": "",
+   "url": "https://www.chiba-ah.com/",
+   "id": "N:nag-chiba",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "千葉県",
-   "q": "八千代市 動物病院 診療時間",
-   "id": "CITY3:八千代市"
+   "pref": "",
+   "url": "https://nishiyama-ac.jp/",
+   "id": "N:nag-nishiyama",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "愛知県",
-   "q": "大府市 動物病院 診療時間",
-   "id": "CITY3:大府市"
+   "pref": "",
+   "url": "https://morinoanimalclinic.com/",
+   "id": "N:nag-morino",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "愛知県",
-   "q": "西尾市 動物病院 診療時間",
-   "id": "CITY3:西尾市"
+   "pref": "",
+   "url": "https://www.beluga-ah.jp/",
+   "id": "N:nag-beluga",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "長野県",
-   "q": "飯田市 動物病院 診療時間",
-   "id": "CITY3:飯田市"
+   "pref": "",
+   "url": "https://www.algo-ah.com/",
+   "id": "N:nag-algo",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "北海道",
-   "q": "釧路市 動物病院 診療時間",
-   "id": "CITY3:釧路市"
+   "pref": "",
+   "url": "https://www.nisimura-ah.com/",
+   "id": "N:ya-nishimura",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "福岡県",
-   "q": "大野城市 動物病院 診療時間",
-   "id": "CITY3:大野城市"
+   "pref": "",
+   "url": "https://okuyama-ac.com/",
+   "id": "N:ya-okuyama",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "福岡県",
-   "q": "春日市 動物病院 診療時間",
-   "id": "CITY3:春日市"
+   "pref": "",
+   "url": "https://www.bremen-animal-hospital.com/",
+   "id": "N:ya-bremen",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "茨城県",
-   "q": "ひたちなか市 動物病院 診療時間",
-   "id": "CITY3:ひたちなか市"
+   "pref": "",
+   "url": "https://moriya-forest.com/",
+   "id": "N:mo-forest",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "京都府",
-   "q": "木津川市 動物病院 診療時間",
-   "id": "CITY3:木津川市"
+   "pref": "",
+   "url": "https://www.moriya-ah.jp/",
+   "id": "N:mo-moriya",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
-   "pref": "奈良県",
-   "q": "橿原市 動物病院 診療時間",
-   "id": "CITY3:橿原市"
-  },
-  {
-   "pref": "愛知県",
-   "q": "東海市 動物病院 診療時間",
-   "id": "CITY3:東海市"
-  },
-  {
-   "pref": "愛知県",
-   "q": "長久手市 動物病院 診療時間",
-   "id": "CITY3:長久手市"
-  },
-  {
-   "pref": "北海道",
-   "q": "恵庭市 動物病院 診療時間",
-   "id": "CITY3:恵庭市"
-  },
-  {
-   "pref": "埼玉県",
-   "q": "加須市 動物病院 診療時間",
-   "id": "CITY3:加須市"
-  },
-  {
-   "pref": "茨城県",
-   "q": "守谷市 動物病院 診療時間",
-   "id": "CITY3:守谷市"
-  },
-  {
-   "pref": "京都府",
-   "q": "長岡京市 動物病院 診療時間",
-   "id": "CITY3:長岡京市"
-  },
-  {
-   "pref": "青森県",
-   "q": "弘前市 動物病院 開院",
-   "id": "CITY4:弘前市"
-  },
-  {
-   "pref": "千葉県",
-   "q": "流山市 動物病院 開院",
-   "id": "CITY4:流山市"
-  },
-  {
-   "pref": "千葉県",
-   "q": "八千代市 動物病院 開院",
-   "id": "CITY4:八千代市"
-  },
-  {
-   "pref": "愛知県",
-   "q": "大府市 動物病院 開院",
-   "id": "CITY4:大府市"
-  },
-  {
-   "pref": "愛知県",
-   "q": "西尾市 動物病院 開院",
-   "id": "CITY4:西尾市"
-  },
-  {
-   "pref": "長野県",
-   "q": "飯田市 動物病院 開院",
-   "id": "CITY4:飯田市"
-  },
-  {
-   "pref": "北海道",
-   "q": "釧路市 動物病院 開院",
-   "id": "CITY4:釧路市"
-  },
-  {
-   "pref": "福岡県",
-   "q": "大野城市 動物病院 開院",
-   "id": "CITY4:大野城市"
-  },
-  {
-   "pref": "福岡県",
-   "q": "春日市 動物病院 開院",
-   "id": "CITY4:春日市"
-  },
-  {
-   "pref": "茨城県",
-   "q": "ひたちなか市 動物病院 開院",
-   "id": "CITY4:ひたちなか市"
+   "pref": "",
+   "url": "https://pico-ac.com/",
+   "id": "N:ki-pico",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   }
- ],
- "fetch": []
+ ]
 }
