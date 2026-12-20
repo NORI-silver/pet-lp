@@ -152,10 +152,22 @@ def _stay_yens(rs):
                   and not re.search(r"(?i)うさぎ|ラビット|rabbit|フクロウ|exo", h.get("name") or ""))  # 文の最初の金額が yen のものだけ
 
 
+# 品川区: 一覧の構造化フラグで拾えない、公式予約ページで確認済みの例。
+# https://petplus.rakuraku-karte.com/oimachi-tracks/booking/hotel/
+# https://ts-alamode.salon-de-one.com/booking/hotel/shinagawa
+# https://catfriendshotel.com/
+_SHINAGAWA_DOG = ("ペットプラス大井町トラックス店には大型犬対応のデラックスルームがあります。"
+                  "アラモード品川店は15〜30kgの予約区分を掲載しています。空きや個別の受け入れは施設に確認してください。")
+_SHINAGAWA_CAT = "CAT FRIENDS HOTEL TOKYOは猫専用です。空きや受け入れ条件は施設に確認してください。"
+
+
 def _meta(place, rs, title, desc):
     """県・市区町村のページのタイトルと説明文。公式サイトに出ている1泊の料金（3件以上のとき）と、データにある条件（猫・送迎・大型犬）だけを使う。
     2026-12-04 Nori「もっとやれ」：「ペットホテル」で品川区・目黒区・千葉市のページが6〜8位なのにクリック0。
     2026-12-16 Nori「SEOつよくして」：件数と、そのページのホテルに当てはまる条件だけをタイトルに出す（当てはまらない条件の言葉は出さない）。"""
+    if place == "品川区":
+        return ("品川区のペットホテル｜犬・猫の宿泊、受け入れ条件を比較",
+                "品川区で犬や猫を預けるなら。大井町の大型犬対応の部屋や猫専用ホテルなど、受け入れ条件・料金・送迎を施設ごとに比較できます。希望日や体重で預けられるかは施設に確認してください。")
     import re as _re
     ys = _stay_yens(rs)
     n = len(rs)
@@ -172,8 +184,10 @@ def _meta(place, rs, title, desc):
     names = [x for i, x in enumerate(names) if x and x not in names[:i]]
     parts = [f"{head}。"]
     if len(ys) >= 3:
+        # [B] 2026-12-20：題名の「1泊◯円から」（いちばん安い料金）と食いちがわないように、説明文も同じ金額から始める。
+        # 10件以上のときは、はしの1割を除いた幅を「多くは」として添える（足立区：題名3,000円・説明文3,300円〜 だった）。
         lo, hi = (ys[len(ys) // 10], ys[-1 - len(ys) // 10]) if len(ys) >= 10 else (ys[0], ys[-1])
-        parts.append(f"1泊{lo:,}円〜{hi:,}円（公式サイトの料金をもとに）。")
+        parts.append(f"1泊{ys[0]:,}円から（多くは{lo:,}円〜{hi:,}円、公式サイトの料金をもとに）。" if lo != ys[0] else f"1泊{lo:,}円〜{hi:,}円（公式サイトの料金をもとに）。")
     if feat:
         parts.append(f"{'・'.join(feat)}のホテルもあります。")
     for k in (3, 2, 1, 0):
@@ -290,9 +304,11 @@ def _facts(rs):
     return [f"{lab}と公式サイトに書いてある：{sum(bool(h.get(k)) for h in rs)}／{n}" for k, lab in CONDS if sum(bool(h.get(k)) for h in rs)]
 def _faq(pf, rs, n):
     c = lambda k: sum(bool(h.get(k)) for h in rs)
+    large = _SHINAGAWA_DOG if pf == "品川区" else f"この一覧の{pf}の{n}件のうち、大型犬を受けると公式サイトに書いているのは{c('large')}件です。体重の上限はカードでご確認ください。"
+    cat = _SHINAGAWA_CAT if pf == "品川区" else f"猫専用、または犬とは別の部屋・フロアで猫を預かると書いているのは{sum(bool(h.get('cat_only') or h.get('separate')) for h in rs)}件です。"
     return [
-     (f"{pf}で大型犬を泊められるペットホテルは？", f"この一覧の{pf}の{n}件のうち、大型犬を受けると公式サイトに書いているのは{c('large')}件です。体重の上限はカードでご確認ください。"),
-     (f"{pf}に猫専用のペットホテルはありますか？", f"猫専用、または犬とは別の部屋・フロアで猫を預かると書いているのは{sum(bool(h.get('cat_only') or h.get('separate')) for h in rs)}件です。"),
+     (f"{pf}で大型犬を泊められるペットホテルは？", large),
+     (f"{pf}に猫専用のペットホテルはありますか？", cat),
      ("ペットホテルが登録を受けているかは、どう確かめられますか？", "ペットを預かる仕事には動物取扱業（保管）の登録が要り、登録番号と有効期限を店の標識とホームページなどの広告に出すことになっています。東京都・大阪府・埼玉県・千葉市・札幌市・北九州市などは、登録している業者の一覧を公開しています。このページのカードの「登録一覧に掲載」は、その一覧でも名前と番号が合ったホテルです。"),
      (f"{pf}のペットホテルの料金はいくらですか？", _fee_text(rs, True)),
      ("ホテルまでの送り迎えは？", f"送迎があると書いているのは{c('pickup')}件です。送迎の範囲や料金はホテルごとに違うので、公式サイトで確かめてください。"),
@@ -300,7 +316,7 @@ def _faq(pf, rs, n):
 CAT = dict(slug=SLUG, name="ペットホテル", unit="件", h1=H1, items=ACT, card=_card, checked=J["checked"], reviews=False,
   title_word="ペットホテル", title_tail="大型犬OK・猫専用・送迎・動物病院併設",
   desc_tail="ペットホテルを、大型犬を泊められるか・猫専用か・動物病院の併設・送迎・シニアの子・夜のスタッフとあわせて載せています。料金は公開しているホテルだけ載せ、順位は付けていません。",
-  lede=lambda pf, n: f"{pf}のペットホテルを{n}件まとめました。大型犬OK・猫専用でもしぼれます。公式サイトに書いてある受け入れの条件だけを載せています。",
+  lede=lambda pf, n: ("品川区で犬や猫を預けられる場所を、受け入れ条件・料金・送迎で比較。大型犬用の部屋と猫専用ホテルの例も紹介しています。" if pf == "品川区" else f"{pf}のペットホテルを{n}件まとめました。大型犬OK・猫専用でもしぼれます。公式サイトに書いてある受け入れの条件だけを載せています。"),
   facts=_facts, faq=_faq, before_title="ペットホテルに預ける前に確かめること", before=[], extra_after=lambda e, pf: checklist(e) + _ended_html(e, pf),
   taxi_h="ホテルへの送り迎えは、ペットタクシーで", taxi_p="大型犬やキャリーの猫も、飼い主さまと一緒に家の前からホテルの前まで移動できます。",
   links=[("大型犬を預けられるペットホテルの探し方", "/guide/large-dog-hotel/"), ("猫をペットホテルに預けるとき", "/guide/cat-hotel/"), ("ペットシッターとペットホテル、どちらがいい？", "/guide/sitter-or-hotel/"), ("トリミング・ペットホテルへの送迎ガイド", "/guide/grooming-hotel/"), ("全国のペットシッター", "/pet-sitter/")])
@@ -318,7 +334,9 @@ def _answer_lead(place, rs):
         out.append(("1泊の料金の目安", f"{place}のペットホテルの1泊の料金は、公式サイトに書いてある基本料金で{lo:,}円〜{hi:,}円です。犬の大きさ・季節・時間外で変わります。"))
     feat = [lab for k, lab in (("cat", "猫も泊まれるホテル"), ("pickup", "送迎のあるホテル"), ("large", "大型犬を泊められるホテル"), ("vet", "動物病院が運営するホテル"))
             if any(h.get(k) or (k == "cat" and h.get("cat_only")) for h in rs)]
-    if feat:
+    if place == "品川区":
+        out.insert(0, ("犬・猫の宿泊先の例", "大井町には大型犬対応の部屋があり、品川区には猫専用ホテルもあります。"))
+    elif feat:
         out.append(("選ぶポイント", f"{place}には{'、'.join(feat)}があります。下の表で受け入れの条件をくらべられます。"))
     return out
 

@@ -81,6 +81,12 @@ _EMG_RV = _EMG_J["taxis"] + [h for l in _EMG_J["hospitals"].values() for h in l]
 # 条件でさがす動物病院（/hospital/、tools/hospitals.json）の往診・猫専門の病院も同じしくみで口コミを出す
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import visual as _V  # 図で読む部品（2026-11-14 Nori「文字ばかりで読むのに疲れます」）
+# [B] 12/17 phone_check の文字だけの画面（/kanagawa/・/area/ の6県）：文に並べていたことを、アイコンつきの短い行にする。
+# items は (アイコンの名前（visual._ICON）, 行のHTML)。行のHTMLは呼ぶ側でエスケープする（リンクを入れられるように）。
+def _iconlist(items):
+    return ('<ul style="list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:8px">' + "".join(
+        f'<li style="display:flex;gap:10px;align-items:center;margin:0"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:0 0 30px;width:30px;height:30px;padding:6px;box-sizing:border-box;border-radius:50%;background:var(--o-l,#fff1e6);stroke:var(--o-d,#c2551a);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">{_V._ICON[k]}</svg><span>{h}</span></li>'
+        for k, h in items) + '</ul>')
 # [E] 並び順：情報が多い施設を先に出す（tools/richsort.py。Nori 2026-11-25）。生成器が読む前に施設データを並び替える
 import richsort as _richsort; _richsort.sort_all()
 import gen_hospitals
@@ -205,6 +211,8 @@ CITIES = [
   # 対応エリアに名前を書く会社がある市区から。道のりは地図の車の道のりのおおよそ（概算の目安）。
   dict(slug="setagaya", path="/tokyo/setagaya/", pref="東京都", key="東京", city="世田谷区", stems=["世田谷"], parent=("/tokyo/", "東京"),
     wards="三軒茶屋・二子玉川・成城・下北沢のまわりなど",
+    # [B] SEO 12/19 Agent C：GSC 11/19〜12/16「ペットタクシー 世田谷区」16表示・11.9位・0クリック、「ペットタクシー」7表示・0クリック。どの区も同じ題名だったので、世田谷の地名と対応する会社の数を題名に
+    title_tail="対応{n}社の料金の目安（三軒茶屋・二子玉川・成城・下北沢）無料",
     why="世田谷区は23区でいちばん人口が多く、犬や猫と暮らす家庭も多い区です。区の中に夜間・救急に対応する動物病院があり、渋谷区や目黒区の専門の動物病院へ通う人もいます。電車にはキャリーに入る子しか乗れず、大型犬は乗れません。住宅街の細い道や坂も多く、大きな子やシニアの子を抱えて駅まで歩くのは大変です。羽田空港への送迎や、お引っ越しの移動にも使われます。",
     routes=[("三軒茶屋 → 世田谷区深沢（TRVA動物医療センターのあたり）", 4), ("三軒茶屋 → 渋谷区本町（日本動物医療センターのあたり）", 6), ("三軒茶屋 → 羽田空港", 18)],
     guides=["trva-yakan-taxi", "jamc-shibuya-taxi", "airport-moving"]),
@@ -709,12 +717,15 @@ AREAS = [
   desc=scene_desc("神奈川県（横浜・川崎・相模原など）", "神奈川県"),
   lede="横浜・川崎から湘南エリアまで。動物病院への通院や、都内の専門病院への移動、羽田空港への送迎に。お迎えの場所を入れると、来てもらえる会社と料金の目安が出ます。",
   body=[
-   ("川崎・横浜で犬を乗せるとき、普通のタクシーとどう選ぶ？", "キャリーに入る子でも、一般のタクシーは動物やキャリーの条件が会社ごとに違います。配車前に、動物の種類とキャリーの大きさを伝えて確認してください。キャリーに入れない大型犬、乗り降りに介助が要る子、多頭で荷物がある場合は、車の広さや設備を事前に聞けるペットタクシーも比べてください。"),
+   ("川崎・横浜で犬を乗せるとき、普通のタクシーとどう選ぶ？", "キャリーに入る子でも、一般のタクシーは動物やキャリーの条件が会社ごとに違います。配車前に、動物の種類とキャリーの大きさを伝えて確認してください。次のようなときは、車の広さや設備を事前に聞けるペットタクシーも比べてください。",
+    _iconlist([("heart", "キャリーに入れない大型犬"), ("cross", "乗り降りに介助が要る子"), ("home", "多頭で、荷物もある")])),
    ("神奈川発の見積もり：運賃とお迎え料金を分けて見る",  # [B] 12/16 Agent B：「ペットタクシー 川崎」で /kanagawa/（23.7位）と /kanagawa/kawasaki/（18.3位）が食い合うので、川崎だけの見出し・FAQは市のページへ
-   "同じ距離でも、お迎えの場所から車を出す営業所までの距離、診察中の待機、県外への移動で総額が変わることがあります。例えば「武蔵小杉駅周辺から高津区の動物病院へ。犬1頭、飼い主1人同乗。帰りは診察後」のように入れて、往復で待ってもらう場合と帰りに迎え直してもらう場合を比べると条件をそろえられます。"),
+   "同じ距離でも、次の3つで総額が変わることがあります。",
+   _iconlist([("home", "お迎えの場所から、車を出す営業所までの距離"), ("moon", "診察中に待ってもらう時間"), ("yen", "県外への移動")])
+   + "<p>例えば「武蔵小杉駅周辺から高津区の動物病院へ。犬1頭、飼い主1人同乗。帰りは診察後」のように入れて、往復で待ってもらう場合と帰りに迎え直してもらう場合を比べると条件をそろえられます。</p>"),
    ("神奈川・横浜・川崎でペットタクシーを使う理由", "横浜市や川崎市は坂道や丘の上の住宅地が多く、大型犬やシニアの子を連れて歩いたり、公共交通で移動したりするのは大変です。ペットタクシーなら玄関先まで迎えに来てくれるので、抱っこやキャリーで長く歩かせる必要がありません。"),
-   ("横浜市内（18区）の通院・移動", f"横浜市は鶴見区・神奈川区・西区・中区・南区・港南区・保土ケ谷区・旭区・磯子区・金沢区・港北区・緑区・青葉区・都筑区・戸塚区・栄区・泉区・瀬谷区の18区があり、区をまたいでかかりつけや専門の動物病院へ通う方も多い地域です。神奈川県のお迎えに対応している{_ncos('神奈川')}社のうち、公式サイトの対応エリアに「横浜」と書いている会社は{_ccos('神奈川','横浜')}社でした。区の中や隣の区への5kmの移動で{nat_text(5)}、区をまたぐ10kmで{nat_text(10)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。"),
-   ("川崎市（7区）の通院・移動", f"川崎市は川崎区・幸区・中原区・高津区・宮前区・多摩区・麻生区の7区です。神奈川県のお迎えに対応している{_ncos('神奈川')}社のうち、公式サイトの対応エリアに「川崎」と書いている会社は{_ccos('神奈川','川崎')}社、そのうち24時間受け付けている会社は{len([x for x in _DISP if '神奈川' in x.get('areas', []) and '川崎' in (x.get('area_text') or '') and x.get('hours') == '0-24'])}社でした。高津区久地には日本動物高度医療センター川崎本院があり、夜間・救急の病院は中原区（24時間）と高津区（川崎市獣医師会の夜間の病院、診療日が限られます）にあります。区の中や隣の区への5kmの移動で{nat_text(5)}、市の南北をまたぐ15kmで{nat_text(15)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。"),
+   ("横浜市内（18区）の通院・移動", f"横浜市は18区あり（下の一覧）、区をまたいでかかりつけや専門の動物病院へ通う方も多い地域です。神奈川県のお迎えに対応している{_ncos('神奈川')}社のうち、公式サイトの対応エリアに「横浜」と書いている会社は{_ccos('神奈川','横浜')}社でした。区の中や隣の区への5kmの移動で{nat_text(5)}、区をまたぐ10kmで{nat_text(10)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。", '<ul class="chips">' + "".join(f"<li>{w}</li>" for w in "鶴見区・神奈川区・西区・中区・南区・港南区・保土ケ谷区・旭区・磯子区・金沢区・港北区・緑区・青葉区・都筑区・戸塚区・栄区・泉区・瀬谷区".split("・")) + "</ul>"),
+   ("川崎市（7区）の通院・移動", f"川崎市は7区です（下の一覧）。神奈川県のお迎えに対応している{_ncos('神奈川')}社のうち、公式サイトの対応エリアに「川崎」と書いている会社は{_ccos('神奈川','川崎')}社、そのうち24時間受け付けている会社は{len([x for x in _DISP if '神奈川' in x.get('areas', []) and '川崎' in (x.get('area_text') or '') and x.get('hours') == '0-24'])}社でした。高津区久地には日本動物高度医療センター川崎本院があり、夜間・救急の病院は中原区（24時間）と高津区（川崎市獣医師会の夜間の病院、診療日が限られます）にあります。区の中や隣の区への5kmの移動で{nat_text(5)}、市の南北をまたぐ15kmで{nat_text(15)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。", '<ul class="chips">' + "".join(f"<li>{w}</li>" for w in "川崎区・幸区・中原区・高津区・宮前区・多摩区・麻生区".split("・")) + "</ul>"),
    ("川崎・横浜から都内への移動も", "神奈川から東京の専門病院や二次診療の動物病院へ通う方も多くいます。お迎えに来られる会社と料金の目安がフォームに出るので、気になる会社を選んで、空き状況と料金を問い合わせできます。"),
   ],
   cities=["横浜市","川崎市","相模原市","藤沢市","横須賀市","鎌倉市","茅ヶ崎市","大和市","厚木市","平塚市","海老名市","小田原市"],
@@ -752,7 +763,9 @@ AREAS = [
   lede="さいたま市・川口から川越・所沢まで。動物病院への通院や都内の専門病院への移動に。お迎えの場所を入れると、来てもらえる会社と料金の目安が出ます。",
   body=[
    ("埼玉でペットタクシーを使う理由", "埼玉県は都内へ通う方が多く、平日の昼間は家族が付き添えないことがよくあります。ペットタクシーなら、飼い主さんが乗れない日でも、ペットだけを病院やトリミング、ペットホテルへ送ってもらえます。"),
-   ("川口・戸田・朝霞・和光・所沢など、都内に近い南部から", f"埼玉県のお迎えに対応している{_ncos('埼玉')}社のうち、公式サイトの対応エリアに「川口」と書いている会社は{_ccos('埼玉','川口')}社、「朝霞」は{_ccos('埼玉','朝霞')}社、「和光」は{_ccos('埼玉','和光')}社、「所沢」は{_ccos('埼玉','所沢')}社でした（市の名前まで書いていない会社もあります）。かかりつけへの5kmで{nat_text(5)}、都内の病院まで15kmで{nat_text(15)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。"),
+   # [B] 12/17 phone_check の文字だけの画面（埼玉）：市ごとの社数は文から表に移した。数は毎回データから数える
+   ("川口・戸田・朝霞・和光・所沢など、都内に近い南部から", f"埼玉県のお迎えに対応している{_ncos('埼玉')}社のうち、公式サイトの対応エリアに市の名前を書いている会社の数は下の表のとおりです（市の名前まで書いていない会社もあります）。かかりつけへの5kmで{nat_text(5)}、都内の病院まで15kmで{nat_text(15)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。",
+    '<table><thead><tr><th>市</th><th>対応エリアに書いている会社</th></tr></thead><tbody>' + "".join(f'<tr><td>{c}市</td><td>{_ccos("埼玉", c)}社</td></tr>' for c in ("川口", "朝霞", "和光", "所沢")) + '</tbody></table>'),
    # [B] SEO 12/7 Agent D：「ペットタクシー 川越」「越谷」で出ているのに本文に節がなかった。料金は毎回データから計算
    ("川越・越谷・春日部など、県の中ほどと東部から", f"川越・越谷・春日部・上尾のあたりは、都内や県の南部にお店がある会社が迎えに来ることが多く、お店からの道のりでお迎えの料金が変わります。公式サイトの対応エリアに市の名前まで書いていない会社も多いので、お迎えの場所を入れて、来てもらえる会社をフォームでたしかめてください。川越から所沢の専門の動物病院や、越谷・春日部から都内の病院まで20km乗ると{nat_text(20)}が片道の目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。"),
    ("さいたま市から都内の専門病院へ", "大宮・浦和から都内の二次診療の動物病院へ通う方もいます。お迎えに来られる会社と料金の目安がフォームに出るので、気になる会社を選んで、空き状況と料金を問い合わせできます。"),
@@ -992,7 +1005,7 @@ for a in AREAS:
         {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":ans}} for q,ans in a["faq"]]},
     ]
     ld_html = "\n".join('<script type="application/ld+json">\n' + json.dumps(x, ensure_ascii=False, indent=1) + '\n</script>' for x in ld)
-    body = "".join(f'<h2>{e(h)}</h2><p>{e(p)}</p>' if i == 0 else f'<h3>{e(h)}</h3><p>{e(p)}</p>' for i,(h,p) in enumerate(a["body"]))
+    body = "".join((f'<h2>{e(b[0])}</h2>' if i == 0 else f'<h3>{e(b[0])}</h3>') + f'<p>{e(b[1])}</p>' + (b[2] if len(b) > 2 else "") for i, b in enumerate(a["body"]))  # 3つめは表など（生成したHTML）
     area_html = f'''<!-- 地域の説明（gen_areas.py の AREAS） -->
 <section id="area-info">
   <div class="wrap prose">
@@ -1023,7 +1036,7 @@ for a in AREAS:
         <dl>
 {''.join(f"          {_nat_row(k)}" + chr(10) for k in (5, 10, 20, 30, 50))}        </dl>
         <h3>たとえば</h3>
-        <dl><div class="row"><dt>{e(a["route"][0])}<br>（道のり約{a["route"][1]}km）</dt><dd>{nat_text(a["route"][1])}</dd></div></dl>
+        <dl><div class="row"><dt>{e(a["route"][0])}<br>（道のりの目安{a["route"][1]}km）</dt><dd>{nat_text(a["route"][1])}</dd></div></dl>
       </div>
     </div>
 {NAT_NOTES}
@@ -1033,6 +1046,7 @@ for a in AREAS:
 <section id="area-companies">
   <div class="wrap prose">
     {'<p><a href="#form">千葉の通院・大型犬送迎の料金をくらべる</a> ・ <a href="/guide/large-dog/">大型犬の乗り降り・車両の確認項目</a></p>' + chr(10) + "    " if a["slug"] == "chiba" else ""}{pref_company_table(a["pref"], a["short"], [x for x in _DISP if a["pref"][:-1] in x.get("areas", [])], a["cities"])}
+    <!--hosproutes-->
     {city_links(a["pref"])}
     <h3>{e(a["pref"])}の夜間・救急の動物病院</h3>
     <p>夜や休日に具合が悪くなったときのために、{e(a["pref"])}の夜間・救急の動物病院を受付時間つきで<a href="/hospital/night/#pref={quote(a["pref"])}">夜間・救急の動物病院の一覧</a>にまとめています。往診専門の動物病院（家まで来てくれる獣医さん）は<a href="/hospital/visit/#pref={quote(a["pref"])}">往診の一覧</a>、猫だけを診る病院は<a href="/hospital/cat/#pref={quote(a["pref"])}">猫専門の動物病院</a>にあります。</p>
@@ -1903,7 +1917,7 @@ EMG_GUESS_JS = """if (!sel.value) (function(){
     }).catch(byNet); else byNet();
   })();"""
 ep = head("ペットの緊急搬送・動物救急車（緊急のペットタクシー）と夜間の動物病院｜全国の一覧｜ペットタクシー予約窓口",
-  "ペットの具合が急に悪くなったときの連絡先。緊急の搬送をしている会社と、夜間・救急の動物病院を、全国47都道府県から探せます。名前と公式サイトへのリンク、受付時間をまとめた無料の一覧です。", emg_url, emg_ld) + f"""
+  "ペットの具合が急に悪くなったときの連絡先。ペットの救急車（動物救急車・緊急の搬送）を走らせている会社と、夜間・救急の動物病院を、全国47都道府県から探せます。名前と公式サイトへのリンク、受付時間をまとめた無料の一覧です。", emg_url, emg_ld) + f"""
 <main>
 <section class="area-hero">
   <div class="wrap">
@@ -1979,8 +1993,10 @@ PREF_CHECKS = [
 def pref_fare_html(pf):
     rows = PREF_FARES.get(pf)
     if not rows:
-        return (f'<p>{e(pf)}のペットタクシーの料金は、当サイトにはまだ載っていません。料金は会社ごとに決まっていて、多くは乗る距離で計算します。'
-                'そのほかに、お迎え料金や待ち時間の料金、夜間・早朝の割増がかかることがあります。頼む前に、どこまでが基本料金に入っているかを確かめてください。</p>')
+        # [B] 12/17 phone_check の文字だけの画面（茨城など）：かかる料金は文に並べず箇条書きに
+        return (f'<p>{e(pf)}のペットタクシーの料金は、当サイトにはまだ載っていません。料金は会社ごとに決まっていて、次のようなものがかかります。</p>'
+                '<ul><li>乗る料金（多くは乗る距離で計算）</li><li>お迎え料金</li><li>待ち時間の料金</li><li>夜間・早朝の割増</li></ul>'
+                '<p>頼む前に、どこまでが基本料金に入っているかを確かめてください。</p>')
     return ('<p>' + e(pf) + 'のペットタクシー会社が公式サイトに書いている料金の例です。同じ「基本料金」でも、含まれる距離やお迎え・待ち時間の扱いは会社ごとに違います。</p>'
             '<div class="tbl"><table><thead><tr><th>会社のある場所</th><th>乗る料金</th><th>お迎えなど</th></tr></thead><tbody>' +
             ''.join(f'<tr><th>{e(w)}</th><td>{e(f)}</td><td>{e(pk)}</td></tr>' for w, f, pk in rows) + '</tbody></table></div>'
@@ -2288,7 +2304,9 @@ def pref_local(pf, short, key):
     basis = _pref_text(key, 10)[1]
     basis = f"{pf}に来てくれる会社のうち料金表をのせている{basis}" if basis != "全国" else "全国の会社"
     html = (f'<h2>{e(short)}でペットタクシーを使うとき</h2><p>{e(L["why"])}</p>'
-            + (f'<p>{e(pf)}のお迎えに対応している{n}社のうち、公式サイトの対応エリアに市の名前を書いている会社の数は、' + "・".join(f"「{e(st)}」{c}社" for st, c in cs) + "でした。名前を書いていない市にも来てくれることがあるので、お迎えの場所をフォームに入れて確かめてください。</p>" if cs else "")
+            # [B] 12/17 phone_check の文字だけの画面（三重など）：市ごとの社数は文の中に並べず表に
+            + (f'<p>{e(pf)}のお迎えに対応している{n}社のうち、公式サイトの対応エリアに市の名前を書いている会社の数は下の表のとおりです。名前を書いていない市にも来てくれることがあるので、お迎えの場所をフォームに入れて確かめてください。</p>'
+               + '<table><thead><tr><th>市・町</th><th>対応エリアに書いている会社</th></tr></thead><tbody>' + "".join(f"<tr><td>{e(st)}</td><td>{c}社</td></tr>" for st, c in cs) + '</tbody></table>' if cs else "")
             + f'<h3>よく行く区間の料金の目安（片道）</h3>' + _V.bars({"title": "区間ごとの運賃のまんなか（片道・概算）", "rows": [(f"{r}（{km}km）", int(re.sub(r"[^0-9]", "", _pref_text(key, km)[0].split("円")[0])), _pref_text(key, km)[0]) for r, km in L["routes"]]})
             + f'<table><thead><tr><th>区間</th><th>車の道のりの目安</th><th>料金の目安（まんなか・安い〜高い）</th></tr></thead><tbody>{rows}</tbody></table>'
             + f'<p class="small">{e(basis)}の公式サイトの料金表をもとに計算した乗った距離の運賃の概算で、確定料金ではありません。お迎え料金・夜間の割増は入っていません。当日の道順・渋滞・待ち時間などで変わり、高速道路を使うときはその料金が別にかかります。</p>'
@@ -2343,6 +2361,13 @@ def pref_vet_links(pf):
             '病院が決まったら、その住所を上のフォームの行き先に入れると、ペットタクシーの料金の目安が出ます。</p>'
             + (f'<ul class="other">{ls}</ul>' if ls else ""))
 
+# [B] 2026-12-17 coordinator（Nori「SEO」）：東京・神奈川・千葉・埼玉のページにも、都庁・県庁のあたりから夜間・救急の動物病院までの
+# 車の道のりと運賃の目安（上の pref_hosp_routes と同じ道のりのデータ・同じ式）を、市ごとのリンクの前に入れる。
+for a in AREAS:
+    _f = os.path.join(ROOT, a["slug"], "index.html")
+    _h = open(_f, encoding="utf-8").read()
+    _h2 = _h.replace("<!--hosproutes-->", pref_hosp_routes(a["pref"], a["short"], a["pref"][:-1])[0], 1)
+    if _h2 != _h: open(_f, "w", encoding="utf-8").write(_h2)
 for slug, pf, short, cities in PREFS:
     url = f'{SITE}/area/{slug}/'
     data_html, n_cos = pref_data_html(pf, short)
@@ -2415,7 +2440,9 @@ for slug, pf, short, cities in PREFS:
         ''.join(f'<details><summary>{e(q)}</summary><div class="a">{e(a_)}</div></details>' for q, a_ in pfaq) + '</div>')
     ld += '\n<script type="application/ld+json">\n' + json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
       {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a_}} for q, a_ in pfaq]}, ensure_ascii=False, indent=1) + '\n</script>'
-    checks = ''.join(f'<h3>{e(h)}</h3><p>{e(t)} <a href="/guide/{g}/">{e(GBY[g]["title"])}</a></p>' for h, t, g in PREF_CHECKS)
+    # [B] 12/17 phone_check の文字だけの画面（京都・和歌山など）：アイコンつきのカードにし、記事へのリンクは後ろにまとめる
+    checks = _V.checks("", [(k, h, t) for (h, t, g), k in zip(PREF_CHECKS, ("home", "yen", "shield", "heart", "chat", "doc"))], tag="h3") + (
+        '<ul class="other">' + "".join(f'<li><a href="/guide/{g}/">{e(GBY[g]["title"])}</a></li>' for g in dict.fromkeys(g for _, _, g in PREF_CHECKS)) + '</ul>')
     _np = no_pick(pf if pf == "北海道" else pf[:-1])
     _flag = (f'<p class="fare-flag"><b>{e(pf)}にお迎えに行けるペットタクシーの会社は、まだ見つかっていません。</b>見つかったら、上のフォームでさがせるようにします。</p>' if _np else
              f'<p class="fare-flag"><b>{e(pf)}からのお迎えも、上のフォームでさがせます。</b>{NOT_YET}会社ごとに対応する地域が違うので、近くに会社が見つからないこともあります。</p>')
@@ -2444,7 +2471,7 @@ for slug, pf, short, cities in PREFS:
 
     <h2>{e(pf)}の夜間・救急の動物病院と、緊急の搬送</h2>
     <p>一刻を争う症状のときは、まずかかりつけや夜間・救急の動物病院に電話して、受け入れてもらえるか確かめてください。{hosp_lead}</p>
-    <p>受付時間つきの一覧は<a href="{_night_href(pf)}">{e(pf)}の夜間・救急の動物病院</a>に、家まで来てくれる獣医さんは<a href="/hospital/visit/#pref={quote(pf)}">往診専門の動物病院</a>にまとめています。</p>
+    {_iconlist([("moon", f'<a href="{_night_href(pf)}">{e(pf)}の夜間・救急の動物病院</a>（受付時間つきの一覧）'), ("home", f'<a href="/hospital/visit/#pref={quote(pf)}">往診専門の動物病院</a>（家まで来てくれる獣医さん）')])}
     {pref_vet_links(pf)}
     {gen_dogrun.area_snippet(pf, e)}
     {gen_prefpages.area_snippet(pf, e, [gen_prefcats.NIGHT, gen_prefcats.SOUGI, gen_rojin.CAT, gen_trainers.CAT, gen_sitters.CAT, gen_grooming.CAT, gen_hotels.CAT])}
@@ -2906,6 +2933,9 @@ for c in CITIES:
              f"対応エリアに「{c['stems'][0]}」と書いている{named}社の公式サイトには、当日の予約も受けるとはっきり書いている会社は見つかりませんでした（{_FC}時点）。空いていれば受ける会社もあります。")
             + "当サイトのフォームでは、お迎えの時刻をいまから3時間以上あとで選べます。会社にメールで空きを確かめてから決まるしくみのためです。"))
     title = f"{city}のペットタクシー｜{SCENE_T}｜ペットタクシー予約窓口"
+    # [B] SEO 12/19 Agent C：市区ごとの題名（対応エリアに市区の名前を書く会社の数は毎回数える）
+    if c.get("title_tail") and named:
+        title = f"{city}のペットタクシー｜{c['title_tail'].format(n=named)}｜ペットタクシー予約窓口"
     desc = scene_desc(f"{city}（{c['wards']}）", c["pref"])
     ld = [
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -3082,6 +3112,8 @@ import cardpolicy
 print("cardpolicy", cardpolicy.build(ROOT))
 import cardtext  # カードの行の文の印・区切り・かっこを最後にそろえる（Nori 2026-11-30。cardpolicy のあと、find_data の前）
 print("cardtext", cardtext.build(ROOT), "pages")
+import hotel_national  # 2026-12-19 ペットホテルの全国のページのカードを「名前・場所・1泊◯円から・リンク」だけに
+print("hotel_national", hotel_national.build(ROOT), "cards")
 # 公式サイトへの動線をなくす（しつけ・シッター・火葬／霊園・探偵・トリミング。URL はデータにだけ残す。tools/nosite.py、Nori 2026-12-02）
 import nosite
 print("nosite", nosite.build(ROOT), "files")
@@ -3123,6 +3155,8 @@ if _late:
     _s2 = re.sub(r"  <url><loc>([^<]+)</loc>.*?</url>\n", lambda m: "" if m.group(1) in _late_u else m.group(0), _s)
     if _s2 != _s: open(_sf, "w", encoding="utf-8").write(_s2)
   print("thin (後処理のあと)", len(_late), "pages noindex")
+import citylinks  # [B] 同じ市区町村のほかの分野へのリンク（tools/citylinks.py）
+print("citylinks", citylinks.build(ROOT, CITIES, NOINDEX), "pages")
 # [B] noindex.json のページに noindex,follow を入れる（ほかの後処理のあと）
 for _p in NOINDEX:
   _f = os.path.join(ROOT, _p.strip("/"), "index.html")

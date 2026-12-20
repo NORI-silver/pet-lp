@@ -92,7 +92,8 @@
   }
   function card(r){
     var b = [];
-    if (r.a) b.push('<span>' + esc(r.a.length > 22 ? r.a.slice(0, 22) + "…" : r.a) + '</span>');
+    // [B] 12/17 カードの行は最後まで出す（…で切らない。品質の決まり B18）
+    if (r.a) b.push('<span>' + esc(r.a) + '</span>');
     function badge(l){ var x = '<span>' + esc(l) + '</span>'; if (l && b.indexOf(x) < 0) b.push(x); }
     keys().forEach(function(k){ if (k === "open" ? openNow(r) : has(r, k)) badge(LABEL[k] || NEEDL[k] || k.slice(2)); });
     FEAT.forEach(function(f){ if (b.length < 6 && has(r, f[0])) badge(f[1]); });

@@ -275,7 +275,7 @@ RIVALS = ("rouken-care.jp", "ginnohige.jp", "pet-shukatsu-annai.jp", "cat-nagaik
           "anicom-ah.com", "doctorsfile.jp", "anicli24.com", "apokul.jp", "pets-review.com", "tekuteku.pet", "shisetsu-zukan.com",
           "nihon-byouin.jp", "vets-s.com", "health.ne.jp", "byoin-machi.net", "homemate-research-pet-clinic.com", "everpet.jp",
           "d-mypet.com", "pethomeweb.com", "misemiru.jp", "juusho.com", "usagi-mado.com", "anipita.jp", "waghub.jp", "jarmec.co.jp",
-          "pet-db.jp", "pfirst.jp/partnerdetails", "itp.ne.jp/info")
+          "pet-db.jp", "pfirst.jp/partnerdetails", "itp.ne.jp/info", "inutosanin.jp")
 RIVAL_RE = re.compile(r'href="https?://(?:[\w-]+\.)*(' + "|".join(re.escape(r) for r in RIVALS) + r')[/"?]')
 
 def check_data(root):
