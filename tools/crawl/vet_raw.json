@@ -1,563 +1,164 @@
 {
- "_note": "batch238",
- "search": [],
+ "_note": "batch239",
+ "search": [
+  {
+   "pref": "",
+   "q": "梨の木どうぶつ病院 昭島",
+   "id": "S:昭島市:0"
+  },
+  {
+   "pref": "",
+   "q": "北里動物病院 守口 菊水通",
+   "id": "S:守口市:1"
+  },
+  {
+   "pref": "",
+   "q": "コナ動物病院 守口",
+   "id": "S:守口市:2"
+  },
+  {
+   "pref": "",
+   "q": "ペテモ動物病院 大日",
+   "id": "S:守口市:3"
+  },
+  {
+   "pref": "",
+   "q": "イセ動物病院 釧路",
+   "id": "S:釧路市:4"
+  },
+  {
+   "pref": "",
+   "q": "室賀ペットクリニック 上田",
+   "id": "S:上田市:5"
+  },
+  {
+   "pref": "",
+   "q": "奥田動物病院 守口 大枝北町",
+   "id": "S:守口市:6"
+  },
+  {
+   "pref": "",
+   "q": "きんだ動物病院 守口",
+   "id": "S:守口市:7"
+  }
+ ],
  "fetch": [
   {
    "pref": "",
-   "url": "https://www.city.oyama.tochigi.jp/kurashi/gomi-seikatsu/pet/page001068.html",
+   "url": "https://welina-ah.com/",
    "id": "N:0",
-   "city": "小山市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.iwata.shizuoka.jp/kurashi_tetsuzuki/juutaku_pet_seikatsu/pet/1001519.html",
-   "id": "N:1",
-   "city": "磐田市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.takaoka.toyama.jp/soshiki/shiminseikatsuka/2/2/1/3922.html",
-   "id": "N:2",
-   "city": "高岡市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.higashimurayama.tokyo.jp/kurashi/sumai/pet/syomu3.html",
-   "id": "N:3",
-   "city": "東村山市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.kushiro.lg.jp/kurashi/doubutsu/1004359/1004360.html",
-   "id": "N:4",
-   "city": "釧路市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.tochigi.lg.jp/soshiki/22/618.html",
-   "id": "N:5",
-   "city": "栃木市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.asaka.lg.jp/soshiki/14/inutetuzuki.html",
-   "id": "N:6",
-   "city": "朝霞市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.ueda.nagano.jp/soshiki/seikan/3577.html",
-   "id": "N:7",
-   "city": "上田市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.okinawa.okinawa.jp/k017/kurashi/pettodoubutsu/kaikata/p00095.html",
-   "id": "N:8",
-   "city": "沖縄市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.moriguchi.osaka.jp/kakukanoannai/kankyougesuidoubu/kankyoutaisakuka/inu/2966.html",
-   "id": "N:9",
    "city": "守口市",
-   "gid": "list",
+   "gid": "G51997",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
    "pref": "",
-   "url": "https://www.city.misato.lg.jp/soshiki/shiminseikatsu/kurinraifu/12/1071.html",
-   "id": "N:10",
-   "city": "三郷市",
-   "gid": "list",
+   "url": "https://osaka-moriguchi-yakan-ah.jp/",
+   "id": "N:1",
+   "city": "守口市",
+   "gid": "G27128",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
    "pref": "",
-   "url": "https://www.city.ashikaga.tochigi.jp/living/000018/000129/000574/p004149.html",
-   "id": "N:11",
-   "city": "足利市",
-   "gid": "list",
+   "url": "https://www.okabe-animal-clinic.com/",
+   "id": "N:2",
+   "city": "守口市",
+   "gid": "G27129",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
    "pref": "",
-   "url": "https://www.city.kuwana.lg.jp/kankyo/kurashi/pet/24-43377-225-350.html",
-   "id": "N:12",
-   "city": "桑名市",
-   "gid": "list",
+   "url": "https://www.kinnda-ah.jp/",
+   "id": "N:3",
+   "city": "守口市",
+   "gid": "G27130",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
    "pref": "",
-   "url": "https://www.city.narita.chiba.jp/kurashi/page0129_00030.html",
-   "id": "N:13",
-   "city": "成田市",
-   "gid": "list",
+   "url": "https://manekinekohospital.com/",
+   "id": "N:4",
+   "city": "守口市",
+   "gid": "G52038",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
    "pref": "",
-   "url": "https://www.city.zama.kanagawa.jp/kurashi/doubutsu/pet/1002513.html",
-   "id": "N:14",
-   "city": "座間市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.shunan.lg.jp/soshiki/18/1340.html",
-   "id": "N:15",
-   "city": "周南市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.isahaya.nagasaki.jp/soshiki/38/1781.html",
-   "id": "N:16",
-   "city": "諫早市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.ishinomaki.lg.jp/cont/10301000/1077/20160225105930.html",
-   "id": "N:17",
-   "city": "石巻市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.uruma.lg.jp/1006004000/contents/p000051.html",
-   "id": "N:18",
-   "city": "うるま市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.kokubunji.tokyo.jp/kurashi/seikatsu/1011339/1037334.html",
-   "id": "N:19",
-   "city": "国分寺市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.onomichi.hiroshima.jp/soshiki/15/1196.html",
-   "id": "N:20",
-   "city": "尾道市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.kashihara.nara.jp/soshiki/1029/gyomu/3/1/306.html",
-   "id": "N:21",
-   "city": "橿原市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.akishima.lg.jp/kurashi/seikatsu/1002559/1002563.html",
-   "id": "N:22",
+   "url": "https://shimizuah.com/",
+   "id": "N:5",
    "city": "昭島市",
-   "gid": "list",
+   "gid": "G51958",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
    "pref": "",
-   "url": "https://www.city.urasoe.lg.jp/doc/609e73613d59ae2434bfdb98/",
-   "id": "N:23",
-   "city": "浦添市",
-   "gid": "list",
+   "url": "http://koyama-ah.net",
+   "id": "N:6",
+   "city": "昭島市",
+   "gid": "G13328",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
    "pref": "",
-   "url": "https://www.city.kounosu.saitama.jp/page/1252.html",
-   "id": "N:24",
-   "city": "鴻巣市",
-   "gid": "list",
+   "url": "https://tamachuo-ah.com/",
+   "id": "N:7",
+   "city": "昭島市",
+   "gid": "G51569",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
    "pref": "",
-   "url": "https://www.city.ise.mie.jp/kurashi/pet/1001255.html",
-   "id": "N:25",
-   "city": "伊勢市",
-   "gid": "list",
+   "url": "https://www.kamoah.com/",
+   "id": "N:8",
+   "city": "昭島市",
+   "gid": "G51568",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
    "pref": "",
-   "url": "https://www.city.higashikurume.lg.jp/kurashi/kankyo/doubutsu/1000305.html",
-   "id": "N:26",
-   "city": "東久留米市",
-   "gid": "list",
+   "url": "https://kai-veterinary-clinic.square.site/",
+   "id": "N:9",
+   "city": "昭島市",
+   "gid": "G51957",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 6
   },
   {
    "pref": "",
-   "url": "https://www.city.matsubara.lg.jp/docs/2819978.html",
-   "id": "N:27",
-   "city": "松原市",
-   "gid": "list",
+   "url": "https://kona-moriguchi-yakan-ah.jp/",
+   "id": "N:10",
+   "city": "守口市",
+   "gid": "new",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 5
   },
   {
    "pref": "",
-   "url": "https://www.city.daito.lg.jp/soshiki/17/2154.html",
-   "id": "N:28",
-   "city": "大東市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.tsuruoka.lg.jp/kurashi/dobutsu/kenko0120170301-1.html",
-   "id": "N:29",
-   "city": "鶴岡市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.nasushiobara.tochigi.jp/soshikikarasagasu/np/1/2104.html",
-   "id": "N:30",
-   "city": "那須塩原市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.tokai.aichi.jp/kurashi/1001699/1001902/1001914/1001915.html",
-   "id": "N:31",
-   "city": "東海市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.fujimino.saitama.jp/soshikiichiran/kankyoka/kankyokakari/pet/1518.html",
-   "id": "N:32",
-   "city": "ふじみ野市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.kadoma.osaka.jp/soshiki/kankyosuidobu/kankyoseisakuka/shidogroup/2/2/2017.html",
-   "id": "N:33",
-   "city": "門真市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.inzai.lg.jp/0000001117.html",
-   "id": "N:34",
-   "city": "印西市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.karatsu.lg.jp/site/navi/4003.html",
-   "id": "N:35",
-   "city": "唐津市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.sano.lg.jp/soshikiichiran/nourin/kankyoseisakuka/gyomuannai/3/3883.html",
-   "id": "N:36",
-   "city": "佐野市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.hofu.yamaguchi.jp/soshiki/15/tourokutyusya-syugou.html",
-   "id": "N:37",
-   "city": "防府市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/24/8720.html",
-   "id": "N:38",
-   "city": "延岡市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.kazo.lg.jp/soshiki/kakyou_seisaku/pet/5246.html",
-   "id": "N:39",
-   "city": "加須市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.hakusan.lg.jp/seikatsu/kankyo/1001753/1001756.html",
-   "id": "N:40",
-   "city": "白山市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.aizuwakamatsu.fukushima.jp/docs/2008100700026/",
-   "id": "N:41",
-   "city": "会津若松市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.nagahama.lg.jp/0000013669.html",
-   "id": "N:42",
-   "city": "長浜市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.habikino.lg.jp/soshiki/shiminjinken/kankyouhozen/seikan_eisei_dog_cat/868.html",
-   "id": "N:43",
-   "city": "羽曳野市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.oshu.iwate.jp/soshiki/5/1051/9/2/1055.html",
-   "id": "N:44",
-   "city": "奥州市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.toride.ibaraki.jp/kankyo/kurashi/kankyo/pet/inuwokau-3.html",
-   "id": "N:45",
-   "city": "取手市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.tondabayashi.lg.jp/soshiki/17/122113.html",
-   "id": "N:46",
-   "city": "富田林市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.mishima.shizuoka.jp/page/1229.html",
-   "id": "N:47",
-   "city": "三島市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.omuta.lg.jp/kiji00315768/index.html",
-   "id": "N:48",
-   "city": "大牟田市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.ichinoseki.iwate.jp/archive/contents-154746",
-   "id": "N:49",
-   "city": "一関市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.tajimi.lg.jp/kurashi_tetsuduzuki/sumai_seikatsu_dobutsu/1005528/1005529.html",
-   "id": "N:50",
-   "city": "多治見市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.itoshima.lg.jp/s011/010/030/010/070/itoshimashoudoubutujuuisikai.html",
-   "id": "N:51",
-   "city": "糸島市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.isehara.kanagawa.jp/docs/2014062600113/",
-   "id": "N:52",
-   "city": "伊勢原市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.otaru.lg.jp/docs/2020101100148/",
-   "id": "N:53",
-   "city": "小樽市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.izumisano.lg.jp/kakuka/kenkou/hoken/menu/dog_cat/kaiinu_toroku.html",
-   "id": "N:54",
-   "city": "泉佐野市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.ginowan.lg.jp/soshiki/keizai/1/1/2/16144.html",
-   "id": "N:55",
-   "city": "宜野湾市",
-   "gid": "list",
+   "url": "https://dccpets.jp/clinictop/dcc-cainz-akishima/",
+   "id": "N:11",
+   "city": "昭島市",
+   "gid": "G51567",
    "noscript": true,
    "follow": "",
    "max": 1
