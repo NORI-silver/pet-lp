@@ -2197,13 +2197,15 @@
    "src_name": "病院の公式サイト",
    "hours": "9:00〜11:30・16:00〜18:30",
    "closed": "水曜・日曜午後",
-   "animals": "",
+   "animals": "犬・猫",
    "services": "",
    "pay": "",
    "hours_src": "https://fujiwara-ah.net/",
    "hours_checked": "2026-12-20",
    "closed_src": "https://fujiwara-ah.net/",
-   "closed_checked": "2026-12-20"
+   "closed_checked": "2026-12-20",
+   "animals_src": "https://fujiwara-ah.net/",
+   "animals_checked": "2026-12-21"
   },
   {
    "id": "G40055",
@@ -3256,13 +3258,15 @@
    "closed": "水曜・日曜・祝日午後",
    "animals": "犬・猫・ウサギ・ハムスター・小鳥",
    "services": "",
-   "pay": "",
+   "pay": "現金・クレジットカード",
    "url": "https://www.tommy-vet.com/",
    "src": "https://www.ibajyuu.com/byoin/01_central.php",
    "checked": "2026-12-04",
    "tel": "029-354-6655",
    "tel_src": "https://www.ibajyuu.com/byoin/01_central.php",
-   "src_name": "茨城県獣医師会の病院案内"
+   "src_name": "茨城県獣医師会の病院案内",
+   "pay_src": "https://www.tommy-vet.com/",
+   "pay_checked": "2026-12-21"
   },
   {
    "id": "G08069",
@@ -4391,11 +4395,15 @@
    "url": "https://www.sugar-ac.com/",
    "src": "https://aomori-jyuishikai.jp/district/hirosaki/",
    "src_name": "青森県獣医師会の会員動物病院紹介",
-   "hours": "",
-   "closed": "",
+   "hours": "受付 9:00〜11:30・16:00〜18:30（土曜午後は17:30まで、12:00〜16:00は手術）",
+   "closed": "木曜・日曜・祝日",
    "animals": "",
    "services": "",
-   "pay": ""
+   "pay": "",
+   "hours_src": "https://www.sugar-ac.com/",
+   "hours_checked": "2026-12-21",
+   "closed_src": "https://www.sugar-ac.com/",
+   "closed_checked": "2026-12-21"
   },
   {
    "id": "G13502",
@@ -21708,7 +21716,7 @@
    "src_name": "西尾市の犬の登録・狂犬病予防注射の委託動物病院の一覧",
    "hours": "9:00〜12:00・16:00〜20:00（13:00〜16:00は往診、日曜・祝日は予約診療）",
    "closed": "木曜",
-   "animals": "",
+   "animals": "犬・猫（子犬・子猫も可）・ウサギ・フェレット",
    "services": "日曜・祝日も診療・夜間は外来のみ（事前に電話）・往診・皮膚科・腫瘍の手術・入院・セカンドオピニオン・しつけ相談・ペットホテル・トリミング",
    "pay": "クレジットカード（VISA・Master・Amex・JCB）・電子マネー・QRコード決済",
    "svc_src": "https://ai-vet.jp/",
@@ -21716,7 +21724,9 @@
    "pay_src": "https://ai-vet.jp/",
    "pay_checked": "2026-12-19",
    "hours_src": "https://ai-vet.jp/",
-   "hours_checked": "2026-12-19"
+   "hours_checked": "2026-12-19",
+   "animals_src": "https://ai-vet.jp/",
+   "animals_checked": "2026-12-21"
   },
   {
    "id": "G51662",
@@ -22675,7 +22685,7 @@
    "city": "昭島市",
    "addr": "東京都昭島市中神町1260",
    "hours": "9:30〜12:00・16:00〜19:00（日曜午後は予約診療）",
-   "closed": "",
+   "closed": "年中無休（年末年始を除く）",
    "animals": "イヌ・ネコ・トリ・ウサギ・ハムスター・モルモット・フェレット・爬虫類・両生類",
    "services": "駐車場10台・トリミング",
    "pay": "クレジットカード",
@@ -22685,7 +22695,9 @@
    "tel": "042-541-2510",
    "tel_src": "https://tvma.or.jp/clinic/昭島動物病院/",
    "pay_src": "http://www.aaho.jp/",
-   "pay_checked": "2026-12-20"
+   "pay_checked": "2026-12-20",
+   "closed_src": "http://www.aaho.jp/",
+   "closed_checked": "2026-12-21"
   },
   {
    "id": "G40174",
@@ -25165,13 +25177,15 @@
    "src_name": "青森県獣医師会の会員動物病院紹介",
    "hours": "9:00〜12:00・16:00〜19:00（土曜午後は手術のみ）",
    "closed": "",
-   "animals": "",
+   "animals": "犬・猫",
    "services": "",
    "pay": "クレジットカード",
    "hours_src": "https://www.yoshi-ah.com/",
    "hours_checked": "2026-12-21",
    "pay_src": "https://www.yoshi-ah.com/",
-   "pay_checked": "2026-12-21"
+   "pay_checked": "2026-12-21",
+   "animals_src": "https://www.yoshi-ah.com/",
+   "animals_checked": "2026-12-21"
   },
   {
    "id": "G50511",
@@ -27506,12 +27520,14 @@
    "closed": "木曜日",
    "animals": "イヌ・ネコ・ウサギ・ハムスター・モルモット・フェレット",
    "services": "駐車場4台・ペットホテル・トリミング",
-   "pay": "",
+   "pay": "クレジットカード",
    "url": "http://rikyu-ah.com/",
    "src": "https://tvma.or.jp/clinic/りきゅう動物病院/",
    "checked": "2026-11-15",
    "tel": "042-549-7637",
-   "tel_src": "https://tvma.or.jp/clinic/りきゅう動物病院/"
+   "tel_src": "https://tvma.or.jp/clinic/りきゅう動物病院/",
+   "pay_src": "http://rikyu-ah.com/",
+   "pay_checked": "2026-12-21"
   },
   {
    "id": "G13331",
@@ -27523,12 +27539,14 @@
    "closed": "木曜日・祝日",
    "animals": "イヌ・ネコ・トリ・ウサギ・ハムスター・モルモット・フェレット・爬虫類・両生類",
    "services": "駐車場4台",
-   "pay": "",
+   "pay": "クレジットカード",
    "url": "https://adachi-ah.jp/",
    "src": "https://tvma.or.jp/clinic/あだち動物病院/",
    "checked": "2026-11-15",
    "tel": "042-508-5025",
-   "tel_src": "https://tvma.or.jp/clinic/あだち動物病院/"
+   "tel_src": "https://tvma.or.jp/clinic/あだち動物病院/",
+   "pay_src": "https://adachi-ah.jp/",
+   "pay_checked": "2026-12-21"
   },
   {
    "id": "G13334",
@@ -31538,10 +31556,14 @@
    "src": "https://www.saitama-vma.org/hospital/%e6%96%b0%e5%ba%a7%e5%8b%95%e7%89%a9%e7%b7%8f%e5%90%88%e5%8c%bb%e7%99%82%e3%82%bb%e3%83%b3%e3%82%bf%e3%83%bc/",
    "src_name": "埼玉県獣医師会の会員病院検索",
    "hours": "午前：10:00〜12:30・午後：16:00〜18:30／変則：／【平日】／ 10:00-12:30(Web受付8:30〜11:30)・16:00-18:30(Web受付 8:30〜18:00)／【土日祝】／ 10:00-12:30(Web受付 8:30〜11:30)・16:00-17:30(Web受付 8:30〜17:00)／【手術・検査・専門治療】／13:00-16:00",
-   "closed": "",
+   "closed": "年中無休",
    "animals": "イヌ・ネコ・トリ・ウサギ・ハムスター・モルモット・フェレット",
    "services": "",
-   "pay": ""
+   "pay": "クレジットカード",
+   "closed_src": "https://n-agmc.com/",
+   "closed_checked": "2026-12-21",
+   "pay_src": "https://n-agmc.com/",
+   "pay_checked": "2026-12-21"
   },
   {
    "id": "G50851",
@@ -33812,14 +33834,16 @@
    "hours": "9:00〜12:00・15:00〜18:30",
    "closed": "水曜・日曜・祝日午後",
    "animals": "犬・猫・ウサギ・フェレット・鳥など",
-   "services": "",
+   "services": "駐車場あり・予約優先",
    "pay": "",
    "url": "https://www.isobe-ac.com/",
    "src": "https://www.ibajyuu.com/byoin/04_west.php",
    "checked": "2026-12-04",
    "tel": "0280-23-1022",
    "tel_src": "https://www.ibajyuu.com/byoin/04_west.php",
-   "src_name": "茨城県獣医師会の病院案内"
+   "src_name": "茨城県獣医師会の病院案内",
+   "svc_src": "https://www.isobe-ac.com/",
+   "svc_checked": "2026-12-21"
   },
   {
    "id": "G08133",
@@ -33830,14 +33854,16 @@
    "hours": "9:00〜12:00・14:30〜18:30",
    "closed": "日曜・祝日・第3土曜午後",
    "animals": "犬・猫・小動物",
-   "services": "",
+   "services": "循環器・心臓の相談・腫瘍科（しこり・腫瘤の相談）",
    "pay": "",
    "url": "https://endo-ah.com/",
    "src": "https://www.ibajyuu.com/byoin/04_west.php",
    "checked": "2026-12-04",
    "tel": "0280-32-0530",
    "tel_src": "https://www.ibajyuu.com/byoin/04_west.php",
-   "src_name": "茨城県獣医師会の病院案内"
+   "src_name": "茨城県獣医師会の病院案内",
+   "svc_src": "https://endo-ah.com/",
+   "svc_checked": "2026-12-21"
   },
   {
    "id": "G08135",
@@ -33848,14 +33874,18 @@
    "hours": "9:00〜11:30・15:30〜18:30",
    "closed": "水曜・祝日・日曜午後・7月～3月の第3火曜",
    "animals": "犬・猫",
-   "services": "",
-   "pay": "",
+   "services": "受付順の診察（予約診療なし）・アニコム・アイペットの窓口精算・駐車場5台",
+   "pay": "現金のみ",
    "url": "https://yuasa-ah.com/",
    "src": "https://www.ibajyuu.com/byoin/04_west.php",
    "checked": "2026-12-04",
    "tel": "0280-77-1688",
    "tel_src": "https://www.ibajyuu.com/byoin/04_west.php",
-   "src_name": "茨城県獣医師会の病院案内"
+   "src_name": "茨城県獣医師会の病院案内",
+   "pay_src": "https://yuasa-ah.com/",
+   "pay_checked": "2026-12-21",
+   "svc_src": "https://yuasa-ah.com/faq",
+   "svc_checked": "2026-12-21"
   },
   {
    "id": "G08136",
@@ -39126,9 +39156,9 @@
    "addr": "島根県出雲市渡橋町819-1",
    "hours": "9:00〜12:00・16:00〜19:00",
    "closed": "火曜",
-   "animals": "",
+   "animals": "犬・猫",
    "services": "駐車場4台",
-   "pay": "",
+   "pay": "現金・クレジットカード・PayPay",
    "url": "https://kukuna-ac.com/",
    "src": "https://s-va.or.jp/hospital/",
    "checked": "2026-12-06",
@@ -39136,7 +39166,11 @@
    "tel_src": "https://s-va.or.jp/hospital/",
    "hours_src": "https://kukuna-ac.com/",
    "hours_checked": "2026-12-06",
-   "src_name": "島根県獣医師会の動物病院一覧"
+   "src_name": "島根県獣医師会の動物病院一覧",
+   "animals_src": "https://kukuna-ac.com/",
+   "animals_checked": "2026-12-21",
+   "pay_src": "https://kukuna-ac.com/",
+   "pay_checked": "2026-12-21"
   },
   {
    "id": "G32017",
@@ -50316,15 +50350,19 @@
    "city": "守口市",
    "addr": "大阪府守口市馬場町1-4-16",
    "hours": "9:00〜12:00・17:00〜20:00（土曜・日曜は9:00〜13:00、祝日は9:00〜12:00）",
-   "closed": "",
+   "closed": "土曜午後・日曜午後・祝日午後",
    "animals": "犬・猫・ウサギ・フェレット・ハムスター・鳥",
    "services": "駐車場8台",
-   "pay": "",
+   "pay": "現金・クレジットカード・QRコード決済",
    "url": "https://www.barney.co.jp/",
    "src": "https://www.osakafuju.or.jp/search/kitakawachi/details/031.html",
    "checked": "2026-11-15",
    "tel": "06-6997-3612",
-   "tel_src": "https://www.osakafuju.or.jp/search/kitakawachi/details/031.html"
+   "tel_src": "https://www.osakafuju.or.jp/search/kitakawachi/details/031.html",
+   "closed_src": "https://www.barney.co.jp/",
+   "closed_checked": "2026-12-21",
+   "pay_src": "https://www.barney.co.jp/",
+   "pay_checked": "2026-12-21"
   },
   {
    "id": "G27133",
@@ -80992,13 +81030,15 @@
    "closed": "木曜・日曜午後・祝日午後",
    "animals": "犬・猫",
    "services": "往診・ペットホテル（毎年予防している方）・13:00〜16:00は予約診療・診療料金表を公開・駐車場10台",
-   "pay": "",
+   "pay": "現金のみ",
    "svc_src": "https://www.miwa-ah.com/",
    "svc_checked": "2026-12-19",
    "animals_src": "https://www.miwa-ah.com/",
    "animals_checked": "2026-12-19",
    "hours_src": "https://www.miwa-ah.com/",
-   "hours_checked": "2026-12-19"
+   "hours_checked": "2026-12-19",
+   "pay_src": "https://www.miwa-ah.com/",
+   "pay_checked": "2026-12-21"
   },
   {
    "id": "G51168",
@@ -82938,7 +82978,7 @@
    "src_name": "立川市の犬の登録・狂犬病予防注射の委託動物病院の一覧",
    "hours": "",
    "closed": "木曜・月曜午後・金曜午後",
-   "animals": "",
+   "animals": "犬・猫",
    "services": "夜間診療",
    "pay": "現金・クレジットカード・PayPay",
    "closed_src": "https://tamachuo-ah.com/",
@@ -82946,7 +82986,9 @@
    "pay_src": "https://tamachuo-ah.com/",
    "pay_checked": "2026-12-20",
    "svc_src": "https://tamachuo-ah.com/",
-   "svc_checked": "2026-12-20"
+   "svc_checked": "2026-12-20",
+   "animals_src": "https://tamachuo-ah.com/",
+   "animals_checked": "2026-12-21"
   },
   {
    "id": "G51905",
@@ -84904,13 +84946,19 @@
    "url": "https://akari-ah.com/",
    "src": "https://www.city.asaka.lg.jp/soshiki/14/kyoukenbyou.html",
    "src_name": "朝霞市の犬の登録・狂犬病予防注射の委託動物病院の一覧",
-   "hours": "",
-   "closed": "",
-   "animals": "",
+   "hours": "9:00〜11:30・16:00〜18:30（日祝は9:00〜12:30のみ）",
+   "closed": "木曜",
+   "animals": "犬・猫・フェレット・うさぎ・ハムスター",
    "services": "",
    "pay": "クレジットカード・PayPay",
    "pay_src": "https://akari-ah.com/",
-   "pay_checked": "2026-12-21"
+   "pay_checked": "2026-12-21",
+   "hours_src": "https://akari-ah.com/",
+   "hours_checked": "2026-12-21",
+   "closed_src": "https://akari-ah.com/",
+   "closed_checked": "2026-12-21",
+   "animals_src": "https://akari-ah.com/",
+   "animals_checked": "2026-12-21"
   },
   {
    "id": "G52126",
@@ -85192,13 +85240,15 @@
    "closed": "月曜・祝日・日曜午後",
    "animals": "",
    "services": "",
-   "pay": "",
+   "pay": "クレジットカード",
    "hours_src": "https://arpa-ac.net/",
    "hours_checked": "2026-12-21",
    "closed_src": "https://arpa-ac.net/",
    "closed_checked": "2026-12-21",
    "tel": "0853-20-2662",
-   "tel_src": "https://arpa-ac.net/"
+   "tel_src": "https://arpa-ac.net/",
+   "pay_src": "https://arpa-ac.net/",
+   "pay_checked": "2026-12-21"
   },
   {
    "id": "G52145",
@@ -85210,15 +85260,21 @@
    "src": "https://www.jill-ah.com/",
    "checked": "2026-12-21",
    "src_name": "ジル動物病院の公式サイト",
-   "hours": "",
-   "closed": "",
-   "animals": "",
+   "hours": "9:00〜12:00・16:00〜19:00",
+   "closed": "火曜・日曜・祝日",
+   "animals": "犬・猫",
    "services": "",
    "pay": "現金・VISA・MASTER・JCB・AMEX・PayPay",
    "pay_src": "https://www.jill-ah.com/",
    "pay_checked": "2026-12-21",
    "tel": "0853-27-0150",
-   "tel_src": "https://www.jill-ah.com/"
+   "tel_src": "https://www.jill-ah.com/",
+   "hours_src": "https://www.jill-ah.com/",
+   "hours_checked": "2026-12-21",
+   "closed_src": "https://www.jill-ah.com/",
+   "closed_checked": "2026-12-21",
+   "animals_src": "https://www.jill-ah.com/",
+   "animals_checked": "2026-12-21"
   },
   {
    "id": "G52148",
@@ -85447,15 +85503,21 @@
    "url": "https://www.shin-animal-hp.com/",
    "src": "https://www.tori-vet.jp/list.html",
    "src_name": " 鳥取県獣医師会の動物病院一覧",
-   "hours": "",
+   "hours": "月〜土 9:00〜12:00・16:00〜18:30",
    "closed": "日曜・祝日",
-   "animals": "",
-   "services": "",
+   "animals": "犬・猫",
+   "services": "往診（希望の方は連絡）",
    "pay": "クレジットカード",
    "closed_src": "https://www.shin-animal-hp.com/",
    "closed_checked": "2026-12-21",
    "pay_src": "https://www.shin-animal-hp.com/",
-   "pay_checked": "2026-12-21"
+   "pay_checked": "2026-12-21",
+   "hours_src": "https://www.shin-animal-hp.com/",
+   "hours_checked": "2026-12-21",
+   "animals_src": "https://www.shin-animal-hp.com/",
+   "animals_checked": "2026-12-21",
+   "svc_src": "https://www.shin-animal-hp.com/",
+   "svc_checked": "2026-12-21"
   },
   {
    "id": "G51441",
@@ -85469,13 +85531,17 @@
    "url": "https://piccolo-ah.jp/",
    "src": "https://www.tori-vet.jp/list.html",
    "src_name": " 鳥取県獣医師会の動物病院一覧",
-   "hours": "",
-   "closed": "",
+   "hours": "日曜は午前のみ（9:00〜12:00）",
+   "closed": "木曜・祝日",
    "animals": "",
    "services": "",
    "pay": "クレジットカード（VISA・Mastercard・AMEX・JCB・Diners・DISCOVER）",
    "pay_src": "https://piccolo-ah.jp/",
-   "pay_checked": "2026-12-21"
+   "pay_checked": "2026-12-21",
+   "hours_src": "https://piccolo-ah.jp/",
+   "hours_checked": "2026-12-21",
+   "closed_src": "https://piccolo-ah.jp/",
+   "closed_checked": "2026-12-21"
   },
   {
    "id": "G51443",
@@ -85491,13 +85557,15 @@
    "src_name": " 鳥取県獣医師会の動物病院一覧",
    "hours": "9:00〜12:00・16:00〜19:00",
    "closed": "日曜・祝日",
-   "animals": "",
+   "animals": "犬・猫",
    "services": "",
    "pay": "",
    "hours_src": "https://www.yamasaki-animalhp.com/",
    "hours_checked": "2026-12-21",
    "closed_src": "https://www.yamasaki-animalhp.com/",
-   "closed_checked": "2026-12-21"
+   "closed_checked": "2026-12-21",
+   "animals_src": "https://www.yamasaki-animalhp.com/",
+   "animals_checked": "2026-12-21"
   },
   {
    "id": "G51907",
@@ -85575,8 +85643,8 @@
    "src": "https://www.kuu-ac.com/",
    "checked": "2026-12-21",
    "src_name": "くう動物病院の公式サイト",
-   "hours": "",
-   "closed": "",
+   "hours": "9:00〜12:00・15:00〜18:30（木曜は9:00〜13:30）",
+   "closed": "祝日午後",
    "animals": "犬・猫・うさぎ・フェレット・ハムスター",
    "services": "",
    "pay": "クレジットカード",
@@ -85585,7 +85653,11 @@
    "pay_src": "https://www.kuu-ac.com/",
    "pay_checked": "2026-12-21",
    "tel": "042-403-2670",
-   "tel_src": "https://www.kuu-ac.com/"
+   "tel_src": "https://www.kuu-ac.com/",
+   "hours_src": "https://www.kuu-ac.com/",
+   "hours_checked": "2026-12-21",
+   "closed_src": "https://www.kuu-ac.com/",
+   "closed_checked": "2026-12-21"
   },
   {
    "id": "G52154",
@@ -85597,7 +85669,7 @@
    "src": "https://higashimurayama-ah.jp/",
    "checked": "2026-12-21",
    "src_name": "東村山どうぶつ病院の公式サイト",
-   "hours": "",
+   "hours": "9:00〜12:00・15:00〜19:00（土日祝の午後は13:00〜17:00）",
    "closed": "水曜",
    "animals": "",
    "services": "",
@@ -85607,7 +85679,9 @@
    "pay_src": "https://higashimurayama-ah.jp/",
    "pay_checked": "2026-12-21",
    "tel": "042-396-1122",
-   "tel_src": "https://higashimurayama-ah.jp/"
+   "tel_src": "https://higashimurayama-ah.jp/",
+   "hours_src": "https://higashimurayama-ah.jp/",
+   "hours_checked": "2026-12-21"
   },
   {
    "id": "G52158",
@@ -85725,15 +85799,21 @@
    "src": "https://horie-ah.com/",
    "checked": "2026-12-21",
    "src_name": "堀江動物病院の公式サイト",
-   "hours": "",
-   "closed": "",
+   "hours": "9:00〜12:00・16:00〜19:00",
+   "closed": "水曜・祝日・日曜午後",
    "animals": "",
-   "services": "",
+   "services": "鍼灸治療・漢方薬・リハビリテーション・再生医療・トリミング",
    "pay": "クレジットカード",
    "pay_src": "https://horie-ah.com/",
    "pay_checked": "2026-12-21",
    "tel": "0280-48-7111",
-   "tel_src": "https://horie-ah.com/"
+   "tel_src": "https://horie-ah.com/",
+   "hours_src": "https://horie-ah.com/",
+   "hours_checked": "2026-12-21",
+   "closed_src": "https://horie-ah.com/",
+   "closed_checked": "2026-12-21",
+   "svc_src": "https://horie-ah.com/",
+   "svc_checked": "2026-12-21"
   },
   {
    "id": "G52170",
@@ -113305,11 +113385,15 @@
    "url": "https://mm-tan2tatatan123.wixsite.com/ishizawa",
    "src": "https://aomori-jyuishikai.jp/district/hirosaki/",
    "src_name": "青森県獣医師会の会員動物病院紹介",
-   "hours": "",
+   "hours": "9:30〜12:00・17:00〜19:00",
    "closed": "",
-   "animals": "",
+   "animals": "犬・猫・ウサギ・鳥類（セキセイインコ・オカメインコ）・エキゾチック（ハムスター・デグー・チンチラ・ハリネズミ・フェレット・爬虫類）",
    "services": "",
-   "pay": ""
+   "pay": "",
+   "hours_src": "https://mm-tan2tatatan123.wixsite.com/ishizawa",
+   "hours_checked": "2026-12-21",
+   "animals_src": "https://mm-tan2tatatan123.wixsite.com/ishizawa",
+   "animals_checked": "2026-12-21"
   },
   {
    "id": "G02045",
@@ -113323,11 +113407,15 @@
    "url": "https://izumino.pet/",
    "src": "https://aomori-jyuishikai.jp/district/hirosaki/",
    "src_name": "青森県獣医師会の会員動物病院紹介",
-   "hours": "",
-   "closed": "",
+   "hours": "9:00〜11:30・16:00〜18:00（月曜・水曜の午後は手術・検査のみ）",
+   "closed": "日曜・祝日",
    "animals": "",
    "services": "",
-   "pay": ""
+   "pay": "",
+   "hours_src": "https://izumino.pet/",
+   "hours_checked": "2026-12-21",
+   "closed_src": "https://izumino.pet/",
+   "closed_checked": "2026-12-21"
   },
   {
    "id": "G02046",
@@ -113341,11 +113429,17 @@
    "url": "",
    "src": "https://aomori-jyuishikai.jp/district/hirosaki/",
    "src_name": "青森県獣医師会の会員動物病院紹介",
-   "hours": "",
-   "closed": "",
-   "animals": "",
+   "hours": "9:00〜12:00・15:00〜19:00",
+   "closed": "日曜・祝日",
+   "animals": "犬・猫・他小動物",
    "services": "",
-   "pay": ""
+   "pay": "",
+   "hours_src": "https://aomori-jyuishikai.jp/clinic/hirosaki/122/",
+   "hours_checked": "2026-12-21",
+   "closed_src": "https://aomori-jyuishikai.jp/clinic/hirosaki/122/",
+   "closed_checked": "2026-12-21",
+   "animals_src": "https://aomori-jyuishikai.jp/clinic/hirosaki/122/",
+   "animals_checked": "2026-12-21"
   },
   {
    "id": "G02047",
@@ -113359,11 +113453,17 @@
    "url": "",
    "src": "https://aomori-jyuishikai.jp/district/hirosaki/",
    "src_name": "青森県獣医師会の会員動物病院紹介",
-   "hours": "",
-   "closed": "",
-   "animals": "",
+   "hours": "9:00〜12:00・16:00〜19:00",
+   "closed": "日曜・祝日",
+   "animals": "犬・猫",
    "services": "",
-   "pay": ""
+   "pay": "",
+   "hours_src": "https://aomori-jyuishikai.jp/clinic/hirosaki/123/",
+   "hours_checked": "2026-12-21",
+   "closed_src": "https://aomori-jyuishikai.jp/clinic/hirosaki/123/",
+   "closed_checked": "2026-12-21",
+   "animals_src": "https://aomori-jyuishikai.jp/clinic/hirosaki/123/",
+   "animals_checked": "2026-12-21"
   },
   {
    "id": "G02051",
@@ -113395,11 +113495,17 @@
    "url": "",
    "src": "https://aomori-jyuishikai.jp/district/hirosaki/",
    "src_name": "青森県獣医師会の会員動物病院紹介",
-   "hours": "",
-   "closed": "",
-   "animals": "",
+   "hours": "9:00〜11:00・15:30〜17:00（火曜・日曜は9:00〜11:00）",
+   "closed": "水曜",
+   "animals": "犬・猫",
    "services": "",
-   "pay": ""
+   "pay": "",
+   "hours_src": "https://aomori-jyuishikai.jp/clinic/hirosaki/4434/",
+   "hours_checked": "2026-12-21",
+   "closed_src": "https://aomori-jyuishikai.jp/clinic/hirosaki/4434/",
+   "closed_checked": "2026-12-21",
+   "animals_src": "https://aomori-jyuishikai.jp/clinic/hirosaki/4434/",
+   "animals_checked": "2026-12-21"
   },
   {
    "id": "G02054",
@@ -141702,13 +141808,17 @@
    "src": "https://www.city.moriguchi.osaka.jp/kakukanoannai/kankyougesuidoubu/kankyoutaisakuka/inu/2966.html",
    "checked": "2026-12-20",
    "src_name": "守口市委託動物病院一覧",
-   "hours": "",
+   "hours": "受付 8:55〜11:30・15:55〜18:30",
    "closed": "",
    "animals": "",
    "services": "",
-   "pay": "",
+   "pay": "現金・各種クレジットカード",
    "tel": "06-6900-1551",
-   "tel_src": "https://www.city.moriguchi.osaka.jp/kakukanoannai/kankyougesuidoubu/kankyoutaisakuka/inu/2966.html"
+   "tel_src": "https://www.city.moriguchi.osaka.jp/kakukanoannai/kankyougesuidoubu/kankyoutaisakuka/inu/2966.html",
+   "hours_src": "https://welina-ah.com/",
+   "hours_checked": "2026-12-21",
+   "pay_src": "https://welina-ah.com/",
+   "pay_checked": "2026-12-21"
   },
   {
    "id": "G51998",
@@ -141788,11 +141898,15 @@
    "src": "https://www.niiza-enomoto-ah.net/",
    "checked": "2026-12-20",
    "src_name": "病院の公式サイト",
-   "hours": "",
+   "hours": "9:30〜12:30・16:00〜19:00（日祝の午後は14:30〜17:30）",
    "closed": "",
    "animals": "",
    "services": "",
-   "pay": ""
+   "pay": "クレジットカード（VISA・Master・JCB・AMERICAN EXPRESS・Diners Club）",
+   "hours_src": "https://www.niiza-enomoto-ah.net/",
+   "hours_checked": "2026-12-21",
+   "pay_src": "https://www.niiza-enomoto-ah.net/",
+   "pay_checked": "2026-12-21"
   },
   {
    "id": "G52017",
@@ -141804,13 +141918,17 @@
    "src": "https://www.samvet.jp/index.html",
    "checked": "2026-12-20",
    "src_name": "病院の公式サイト",
-   "hours": "",
+   "hours": "9:00〜12:00・16:00〜19:00",
    "closed": "木曜",
-   "animals": "",
+   "animals": "犬・猫",
    "services": "",
    "pay": "",
    "closed_src": "https://www.samvet.jp/index.html",
-   "closed_checked": "2026-12-20"
+   "closed_checked": "2026-12-20",
+   "hours_src": "https://www.samvet.jp/index.html",
+   "hours_checked": "2026-12-21",
+   "animals_src": "https://www.samvet.jp/index.html",
+   "animals_checked": "2026-12-21"
   },
   {
    "id": "G52018",
@@ -141938,11 +142056,19 @@
    "src": "https://takamine-animal-clinic.com/",
    "checked": "2026-12-20",
    "src_name": "病院の公式サイト",
-   "hours": "",
-   "closed": "",
-   "animals": "",
+   "hours": "9:00〜12:00・16:00〜19:00",
+   "closed": "月曜・日曜祝日の午後",
+   "animals": "犬・猫",
    "services": "",
-   "pay": ""
+   "pay": "クレジットカード",
+   "hours_src": "https://takamine-animal-clinic.com/",
+   "hours_checked": "2026-12-21",
+   "closed_src": "https://takamine-animal-clinic.com/",
+   "closed_checked": "2026-12-21",
+   "animals_src": "https://takamine-animal-clinic.com/",
+   "animals_checked": "2026-12-21",
+   "pay_src": "https://takamine-animal-clinic.com/",
+   "pay_checked": "2026-12-21"
   },
   {
    "id": "G52053",
@@ -142470,7 +142596,7 @@
    "pref": "茨城県",
    "city": "ひたちなか市",
    "addr": "茨城県ひたちなか市松戸町1-13-1",
-   "url": "",
+   "url": "https://www.sorapet.net/",
    "src": "https://www.city.hitachinaka.lg.jp/kurashi/pet/1005656.html",
    "checked": "2026-12-21",
    "src_name": "ひたちなか市の犬の登録・注射済票の交付ができる動物病院の一覧",
@@ -142478,9 +142604,11 @@
    "closed": "",
    "animals": "",
    "services": "",
-   "pay": "",
+   "pay": "現金・クレジットカード・電子マネー",
    "tel": "029-354-6567",
-   "tel_src": "https://www.city.hitachinaka.lg.jp/kurashi/pet/1005656.html"
+   "tel_src": "https://www.city.hitachinaka.lg.jp/kurashi/pet/1005656.html",
+   "pay_src": "https://www.sorapet.net/",
+   "pay_checked": "2026-12-21"
   },
   {
    "id": "G52150",
@@ -142566,15 +142694,21 @@
    "src": "https://www.yotsuba-ac.com/",
    "checked": "2026-12-21",
    "src_name": "よつばアニマルクリニックの公式サイト",
-   "hours": "",
-   "closed": "",
+   "hours": "9:00〜12:00・15:00〜19:00",
+   "closed": "木曜・第2第4日曜",
    "animals": "犬・猫",
-   "services": "",
+   "services": "ネット診療予約",
    "pay": "",
    "animals_src": "https://www.yotsuba-ac.com/",
    "animals_checked": "2026-12-21",
    "tel": "0280-33-7878",
-   "tel_src": "https://www.yotsuba-ac.com/"
+   "tel_src": "https://www.yotsuba-ac.com/",
+   "hours_src": "https://www.yotsuba-ac.com/",
+   "hours_checked": "2026-12-21",
+   "closed_src": "https://www.yotsuba-ac.com/",
+   "closed_checked": "2026-12-21",
+   "svc_src": "https://www.yotsuba-ac.com/",
+   "svc_checked": "2026-12-21"
   },
   {
    "id": "G52172",
@@ -142608,11 +142742,15 @@
    "src_name": "古河花桃どうぶつ病院の公式サイト",
    "hours": "",
    "closed": "",
-   "animals": "",
-   "services": "",
+   "animals": "犬・猫・ウサギ・フェレット等",
+   "services": "平日22時まで診察・土日も診察・時間外の救急診療・駐車場8台（駐車場にドッグラン）",
    "pay": "",
    "tel": "0280-23-6630",
-   "tel_src": "https://kogahanamomo.com/"
+   "tel_src": "https://kogahanamomo.com/",
+   "animals_src": "https://kogahanamomo.com/",
+   "animals_checked": "2026-12-21",
+   "svc_src": "https://kogahanamomo.com/",
+   "svc_checked": "2026-12-21"
   }
  ]
 }
