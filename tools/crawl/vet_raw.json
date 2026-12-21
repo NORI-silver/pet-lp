@@ -1,257 +1,101 @@
 {
- "_note": "batch232",
+ "_note": "batch233",
  "search": [
   {
    "pref": "",
-   "q": "新座市 動物病院 新堀",
-   "id": "S:新座市:0"
+   "q": "吉良町 動物病院",
+   "id": "S:西尾市:0"
   },
   {
    "pref": "",
-   "q": "新座市 動物病院 片山",
-   "id": "S:新座市:1"
+   "q": "一色町 動物病院 西尾市",
+   "id": "S:西尾市:1"
   },
   {
    "pref": "",
-   "q": "出雲市 動物病院 平田",
-   "id": "S:出雲市:2"
+   "q": "幡豆 動物病院 西尾市",
+   "id": "S:西尾市:2"
   },
   {
    "pref": "",
-   "q": "出雲市 動物病院 斐川町",
-   "id": "S:出雲市:3"
+   "q": "新座市 動物病院 野火止",
+   "id": "S:新座市:3"
   },
   {
    "pref": "",
-   "q": "昭島市 動物病院 拝島",
-   "id": "S:昭島市:4"
+   "q": "新座市 動物病院 片山 栗原",
+   "id": "S:新座市:4"
   },
   {
    "pref": "",
-   "q": "半田市 動物病院 乙川",
-   "id": "S:半田市:5"
+   "q": "新座駅 動物病院",
+   "id": "S:新座市:5"
   },
   {
    "pref": "",
-   "q": "米子市 動物病院 皆生",
-   "id": "S:米子市:6"
+   "q": "斐川町 動物病院",
+   "id": "S:出雲市:6"
   },
   {
    "pref": "",
-   "q": "弘前市 動物病院 城東",
-   "id": "S:弘前市:7"
+   "q": "大社町 動物病院",
+   "id": "S:出雲市:7"
   },
   {
    "pref": "",
-   "q": "西尾市 動物病院 一色",
-   "id": "S:西尾市:8"
+   "q": "出雲市 平田町 動物病院",
+   "id": "S:出雲市:8"
   },
   {
    "pref": "",
-   "q": "ひたちなか市 動物病院 那珂湊",
-   "id": "S:ひたちなか市:9"
+   "q": "中神 動物病院",
+   "id": "S:昭島市:9"
+  },
+  {
+   "pref": "",
+   "q": "拝島駅 動物病院 昭島",
+   "id": "S:昭島市:10"
+  },
+  {
+   "pref": "",
+   "q": "那珂湊 動物病院",
+   "id": "S:ひたちなか市:11"
+  },
+  {
+   "pref": "",
+   "q": "勝田駅 動物病院",
+   "id": "S:ひたちなか市:12"
+  },
+  {
+   "pref": "",
+   "q": "半田市 動物病院 青山",
+   "id": "S:半田市:13"
+  },
+  {
+   "pref": "",
+   "q": "知多半田駅 動物病院",
+   "id": "S:半田市:14"
+  },
+  {
+   "pref": "",
+   "q": "米子市 動物病院 皆生 角盤町",
+   "id": "S:米子市:15"
+  },
+  {
+   "pref": "",
+   "q": "米子 動物病院 夜間",
+   "id": "S:米子市:16"
+  },
+  {
+   "pref": "",
+   "q": "弘前市 動物病院 岩木",
+   "id": "S:弘前市:17"
+  },
+  {
+   "pref": "",
+   "q": "弘前市 動物病院 城東中央",
+   "id": "S:弘前市:18"
   }
  ],
- "fetch": [
-  {
-   "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/poporo-ah.html",
-   "id": "N:0",
-   "city": "半田市",
-   "gid": "G50463",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/itou-v.html",
-   "id": "N:1",
-   "city": "半田市",
-   "gid": "G51132",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/sakakibara-vc.html",
-   "id": "N:2",
-   "city": "半田市",
-   "gid": "G51163",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/oguri-vh.html",
-   "id": "N:3",
-   "city": "半田市",
-   "gid": "G51176",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/city-list/chita/handa/handa-list.html",
-   "id": "N:4",
-   "city": "半田市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://aichi-vet.or.jp/clinic/hazu-pc.html",
-   "id": "N:5",
-   "city": "西尾市",
-   "gid": "G50520",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.jsava.org/hospital_search/2115",
-   "id": "N:6",
-   "city": "西尾市",
-   "gid": "G50764",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "http://aomori-jyuishikai.jp/district/hirosaki/",
-   "id": "N:7",
-   "city": "弘前市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://aomori-jyuishikai.jp/clinic/hirosaki/122/",
-   "id": "N:8",
-   "city": "弘前市",
-   "gid": "G02046",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://aomori-jyuishikai.jp/clinic/hirosaki/123/",
-   "id": "N:9",
-   "city": "弘前市",
-   "gid": "G02047",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://aomori-jyuishikai.jp/clinic/hirosaki/4434/",
-   "id": "N:10",
-   "city": "弘前市",
-   "gid": "G02052",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://s-va.or.jp/hospital/",
-   "id": "N:11",
-   "city": "出雲市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://tvma.or.jp/area/%E6%98%AD%E5%B3%B6%E5%B8%82/",
-   "id": "N:12",
-   "city": "昭島市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.ibajyuu.com/byoin/04_west.php",
-   "id": "N:13",
-   "city": "古河市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.ibajyuu.com/byoin/01_central.php",
-   "id": "N:14",
-   "city": "ひたちなか市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.shisa-animalclinic.com/",
-   "id": "N:15",
-   "city": "新座市",
-   "gid": "G51550",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 5
-  },
-  {
-   "pref": "",
-   "url": "https://dccpets.jp/clinictop/dcc-cainz-akishima/",
-   "id": "N:16",
-   "city": "昭島市",
-   "gid": "G51567",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 5
-  },
-  {
-   "pref": "",
-   "url": "https://fujii-animal-clinic.com/",
-   "id": "N:17",
-   "city": "米子市",
-   "gid": "G51442",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 5
-  },
-  {
-   "pref": "",
-   "url": "https://ah-yamamoto.amebaownd.com/",
-   "id": "N:18",
-   "city": "米子市",
-   "gid": "G51444",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 5
-  },
-  {
-   "pref": "",
-   "url": "https://petitvibgyor.wixsite.com/cocoro",
-   "id": "N:19",
-   "city": "西尾市",
-   "gid": "G51664",
-   "noscript": true,
-   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
-   "max": 5
-  }
- ]
+ "fetch": []
 }
