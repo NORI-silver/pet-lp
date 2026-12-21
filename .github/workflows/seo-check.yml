@@ -23,6 +23,8 @@ jobs:
           python3 tools/gen_areas.py .
           rm -rf tools/__pycache__
           git diff --stat --exit-code || (echo "tools/ を直したら python3 tools/gen_areas.py . を実行して、生成ファイルもコミットしてください"; exit 1)
+      - name: ドメインは tools/siteconf.py の1か所か（新ドメインへの移行の準備。docs/domain-move.md）
+        run: python3 tools/domain.py check
       - name: SEO と文言のチェック
         run: python3 tools/seo_check.py .
       - name: 品質の決まりの点検（使わない言葉・◯◯・消した部品・集計・都道府県のボタン・長い前置き・さがす欄が先か。AGENTS.md「品質の決まり」）

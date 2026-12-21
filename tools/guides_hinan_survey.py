@@ -3,6 +3,7 @@
 # 数字はすべて tools/hinan.json（各自治体の公式サイトの情報と、自治体にメールでたずねた回答）から、生成のたびに数える。手で数字を書かない。
 # 自治体を責める書き方にしない（「案内がない」ではなく「公式サイトで読める・読めない」。県の案内を使う市町村もある）。
 import json, os, re
+from siteconf import HOST as _HOST, SITE as _SITE
 from prefs import PREFS
 
 _H = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hinan.json"), encoding="utf-8"))
@@ -46,7 +47,7 @@ for s, n, *_ in PREFS:
     _pref_bars.append((n, a / (a + b), _pct(a, a + b)))
 _pref_bars.sort(key=lambda r: -r[1])
 
-CITE = "ペットのくらし窓口「全国ペット同行避難しらべ（2026年11月）」https://pet.shiokonbu.com/guide/pet-evacuation-survey/"
+CITE = "ペットのくらし窓口「全国ペット同行避難しらべ（2026年11月）」" + _SITE + "/guide/pet-evacuation-survey/"
 NOTE = ("数は、各自治体の公式サイトの情報と、自治体にメールでたずねた回答をもとにしています。"
         "書いていないことは「書いていない」として数えていて、「受け入れない」という意味ではありません。避難所ごとに決まりが違うこともあります。")
 

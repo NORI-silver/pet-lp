@@ -9,6 +9,7 @@
 #   どちらも公式サイトの文（facts）から決めたもの。古い宿は下の OLD に書いた。
 # 守ること：順位・おすすめ・電話番号は書かない。数はデータから数える（手で書かない）。宿の予約は受け付けない（公式サイトへのリンクだけ）。
 import json, os, re
+from siteconf import HOST as _HOST, SITE as _SITE
 from urllib.parse import quote
 import gen_dogrun
 import visual as V
@@ -140,7 +141,7 @@ def _jdate(iso):
 
 
 def _utm(u, camp):
-    return u + ("&" if "?" in u else "?") + f"utm_source=pet.shiokonbu.com&utm_medium=referral&utm_campaign={camp}"
+    return u + ("&" if "?" in u else "?") + f"utm_source={_HOST}&utm_medium=referral&utm_campaign={camp}"
 
 
 def size_text(x):
