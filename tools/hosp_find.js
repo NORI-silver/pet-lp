@@ -48,17 +48,24 @@
   }
   // どこで：選んだ場所（県・市区町村・駅。いくつでも）のどれかに合えばよい。往診は来てくれる地域で見る（Nori 2026-11-16）
   function typed(){ return pick && !(pick.open && pick.open()) ? (pick.text() || "").trim() : ""; }
+  // 往診は来てくれる地域の文に、その市区町村（名前か「入間」のような語。「入間郡」は別）・県全体・23区が書いてあるときだけ合う（入間市に入間郡などの往診が数えられていた。2026-12-20）
+  function inAr(r, c){
+    var a = r.ar || "", p = r._p, s = c.replace(/[市区町村]$/, ""), m = c.match(/^(.+?市).+区$/), i;
+    if (r.y.indexOf("visit") < 0) return false;
+    if (RegExp(p + "(内|全域|と|、|（|$)").test(a) || a.indexOf(c) >= 0 || (p == "東京都" && /区$/.test(c) && a.indexOf("23区") >= 0) || (m && a.indexOf(m[1]) >= 0 && a.indexOf(m[1] + "の一部") < 0)) return true;
+    for (i = a.indexOf(s); s.length > 1 && i >= 0; i = a.indexOf(s, i + 1)) if ((!i || "・、，,（(／/ ".indexOf(a[i - 1]) >= 0) && a[i + s.length] != "郡") return true;
+    return false;
+  }
   function placeOk(r, p){
-    var visitOk = function(x){ return r.y.indexOf("visit") >= 0 && (r.vz || (r.ar || "").indexOf(x) >= 0); };
     if (r._p !== p.p) return false;
-    if (p.c) return r.c === p.c || r.c.indexOf(p.c) === 0 || visitOk(p.c);
+    if (p.c) return r.c === p.c || r.c.indexOf(p.c) === 0 || inAr(r, p.c);
     if (p.s) { var b = p.s.replace(/駅$/, ""); return (r.st || "").indexOf(p.s) >= 0 || (r.ad || "").indexOf(b) >= 0; }
     return true;
   }
   function place(r){
     var t = typed();
     if (places.length && !places.some(function(p){ return placeOk(r, p); })) return false;
-    if (t) { var hay = [r.n, r.c, r.ad, r.st, r.ar].join(" "); if (hay.indexOf(t) < 0 && !(r.y.indexOf("visit") >= 0 && (r.vz || (r.ar || "").indexOf(t) >= 0))) return false; }
+    if (t && [r.n, r.c, r.ad, r.st].join(" ").indexOf(t) < 0 && !inAr(r, t)) return false;
     return true;
   }
   function plabel(){ return places.map(PlacePick.label).join("・"); }

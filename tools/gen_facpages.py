@@ -30,6 +30,7 @@ HF = _load("night_hospital_facts.json")
 INN = _load("inns.json")
 CAFE = _load("cafes.json")
 HOTELJ = _load("hotels.json")
+HOTEL_FAQ_EVIDENCE_DATES = _load("hotel_faq_evidence_dates.json").get("facilities", {})
 
 
 def _ok(x): return x.get("ok", True) and not x.get("closed") and len(x.get("facts", [])) >= MIN_FACTS
@@ -237,6 +238,10 @@ _NIGHT_QUICK = {
 }
 
 
+# 正式名とちがう呼び名で検索されている夜間の病院（GSC で5回以上の検索がある呼び名だけ）
+_NIGHT_ALIAS = {"H080": "りんくうの夜間動物病院", "H059": "稲荷山どうぶつ病院内"}  # H059：所在地の facts「稲荷山どうぶつ病院内」。「稲荷山 動物病院 夜間」13表示
+
+
 def render_hosp(ctx, x):
     e, SITE = ctx["e"], ctx["SITE"]
     pf, slug, nm = x["pref"], PSLUG[x["pref"]], x["name"]
@@ -351,6 +356,10 @@ def render_hosp(ctx, x):
         while _ans and len(f"{nm_t}{_city}｜{'・'.join(_ans)}") > 60: _ans.pop()
         if any(re.search(r"\d", w) for w in _ans): title = f"{nm_t}{_city}｜{'・'.join(_ans)}"
     if quick.get("title"): title = quick["title"]  # 手で書いた題名（_NIGHT_QUICK）を優先する
+    # [B] 2026-12-21 GSC（12/7〜20）：「りんくう 夜間動物病院」47表示・4.3位、「りんくう動物病院 夜間」28表示、「りんくう夜間動物病院」15表示。
+    # 正式名（りんくう動物救急医療協会）と検索される呼び名がちがう病院は、呼び名を題名の答えの先頭に足す（正式名と、前からの言葉は残す）。
+    _alias = _NIGHT_ALIAS.get(x["id"])
+    if _alias and _alias not in title and pf != "静岡県": title = title.replace("｜", f"｜{_alias}・", 1)
     if hours:
         _fee_all = fact(x, "夜間の料金").rstrip("。") if fact(x, "夜間の料金") else ""
         # [B] 2026-12-20 title_guard：12/16 の書きかえで説明文から「動物病院」が消え、「◯◯ 動物病院 夜間」の検索の言葉が落ちた。名前にないときは先に書く。
@@ -494,6 +503,29 @@ def render_cafe(ctx, x):
 P_KEYS = ["所在地", "料金", "営業・受付時間", "定休日", "対象の動物", "送迎", "駐車場", "予約のしかた", "お支払い", "用意するもの", "受け入れの注意", "受け入れ条件", "預かり期間", "対応エリア", "予約"]
 
 
+# These records opt into answer-specific evidence dates; parent answers are retained
+# only when the full question, exact text and cited evidence still match.
+def _hotel_faq_date(x, question, body, tail, keys, legacy):
+    scope = HOTEL_FAQ_EVIDENCE_DATES
+    if x["id"] not in scope:
+        return legacy
+    facts = []
+    for key in keys:
+        f = next((v for v in x.get("facts", []) if v.get("k") == key), None)
+        if f and f.get("v"):
+            facts.append([key, f["v"], f.get("src", ""), f.get("checked", "")])
+    if not facts or any(not v[2] or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v[3]) for v in facts):
+        return ""
+    dates = {v[3] for v in facts}
+    if len(dates) != 1:  # a single date would wrongly attest more than one check
+        return ""
+    only, = dates
+    import hashlib
+    signature = json.dumps([x["id"], question, body, tail, facts], ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    prior = scope[x["id"]].get(hashlib.sha256(signature.encode()).hexdigest())
+    return _jdate(prior if prior and prior <= only else only)
+
+
 def render_hotel(ctx, x):
     e, SITE = ctx["e"], ctx["SITE"]
     pf, slug, nm = x["pref"], PSLUG[x["pref"]], x["name"]
@@ -546,19 +578,30 @@ def render_hotel(ctx, x):
            f'<thead><tr><th>名前</th><th>市区町村</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
            f'<p class="emg-tips-note">条件は各ホテルの公式サイトの情報です。空欄は公式サイトに載っていないもの（「しない」という意味ではありません）。並びは順位ではありません。</p></div>') if len(same) >= 2 else ""
     faq = []
-    if fact(x, "料金"): faq.append((f"{nm}の料金はいくらですか？", f"{nm}の公式サイトには「{fact(x, '料金').rstrip('。')}」と書いてあります（{ck}に確認）。体の大きさ・泊まる日数・季節で変わるので、預ける前に公式サイトで確かめてください。"))
-    if fact(x, "営業・受付時間"): faq.append((f"{nm}の受付時間は？", f"{nm}の公式サイトには「{fact(x, '営業・受付時間').rstrip('。')}」と書いてあります（{ck}に確認）。"))
-    if fact(x, "用意するもの"): faq.append((f"{nm}に預けるときに必要なものは？", f"{nm}の公式サイトには「{fact(x, '用意するもの').rstrip('。')}」と書いてあります（{ck}に確認）。"))
-    if fact(x, "受け入れの注意") or fact(x, "受け入れ条件"):
-        a = "".join(f"「{fact(x, k).rstrip('。')}」" for k in ("受け入れの注意", "受け入れ条件") if fact(x, k))
-        faq.append((f"{nm}に預けられない子はいますか？", f"{nm}の公式サイトには{a}と書いてあります（{ck}に確認）。"))
-    if fact(x, "送迎"): faq.append((f"{nm}に送迎はありますか？", f"{nm}の公式サイトには「{fact(x, '送迎').rstrip('。')}」と書いてあります（{ck}に確認）。"))
+
+    def add_dated(question, keys, tail="。"):
+        quoted = "".join(f"「{fact(x, k).rstrip('。')}」" for k in keys if fact(x, k))
+        if not quoted:
+            return
+        shown = f"{nm}の公式サイトには{quoted}と書いてあります"
+        d = _hotel_faq_date(x, question, shown, tail, keys, ck)
+        faq.append((question, shown + (f"（{d}に確認）" if d else "") + tail))
+
+    add_dated(f"{nm}の料金はいくらですか？", ("料金",), "。体の大きさ・泊まる日数・季節で変わるので、預ける前に公式サイトで確かめてください。")
+    add_dated(f"{nm}の受付時間は？", ("営業・受付時間",))
+    add_dated(f"{nm}に預けるときに必要なものは？", ("用意するもの",))
+    add_dated(f"{nm}に預けられない子はいますか？", ("受け入れの注意", "受け入れ条件"))
+    add_dated(f"{nm}に送迎はありますか？", ("送迎",))
     if fact(x, "お支払い"): faq.append((f"{nm}の支払い方法は？", f"{nm}の公式サイトには「{fact(x, 'お支払い').rstrip('。')}」と書いてあります。"))
     # [B] 12/3 まとめての直し：公式サイトの印（大型犬・猫・送迎・シニア・夜のスタッフ・カメラ）も「◯◯は△△できますか？」の形で答える
     # （「◯◯ ペットホテル 猫」のような検索に答え、FAQPage にも入る）。印があるものだけ。ないことは書かない。
     _fl = []
     if x.get("large"): _fl.append((f"{nm}は大型犬も預けられますか？", f"{nm}の公式サイトの情報では、大型犬も泊められます" + (f"（{x['max_kg']}kgまで）。" if x.get("max_kg") else "。") + "体重や犬種で条件があることがあるので、予約のときに伝えてください。"))
-    if x.get("cat_only"): _fl.append((f"{nm}は猫を預けられますか？", f"{nm}は猫専用のペットホテルです（{ck}時点の公式サイトの情報）。"))
+    if x.get("cat_only"):
+        q = f"{nm}は猫を預けられますか？"
+        answer = f"{nm}は猫専用のペットホテルです"
+        d = _hotel_faq_date(x, q, answer, "。", (), ck)
+        _fl.append((q, answer + (f"（{d}時点の公式サイトの情報）" if d else "") + "。"))
     elif x.get("separate"): _fl.append((f"{nm}は猫も預けられますか？", f"{nm}の公式サイトの情報では、猫は犬とは別の場所で預かります。"))
     elif x.get("cat"): _fl.append((f"{nm}は猫も預けられますか？", f"{nm}の公式サイトの情報では、猫も泊められます。"))
     if x.get("pickup") and not fact(x, "送迎"): _fl.append((f"{nm}に送迎はありますか？", f"{nm}の公式サイトの情報では、送迎があります。地域と料金は予約のときに確かめてください。"))
