@@ -145303,6 +145303,65 @@
    "cat": true,
    "facts": [],
    "checked": "2026-12-16"
+  },
+  {
+   "id": "PHtdmachida",
+   "name": "東京DOGS-町田-",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "町田市",
+   "url": "https://tokyo-dogs.com/store/machida/",
+   "services": "ペットホテル、しつけ",
+   "pickup": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "9:00〜13:00／15:00〜19:00",
+     "src": "https://tokyo-dogs.com/store/machida/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "アクセス",
+     "v": "今井谷戸バス停から徒歩約1分、町田駅からバス約17分",
+     "src": "https://tokyo-dogs.com/store/machida/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "動物取扱業",
+     "v": "第一種動物取扱業（保管 26東京都保第103906号・訓練 26東京都訓第103906号）",
+     "src": "https://tokyo-dogs.com/store/machida/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "狂犬病・混合ワクチン接種証明書",
+     "src": "https://tokyo-dogs.com/service-information/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "料金",
+     "v": "1日あたり・税別：TINY（3kg未満）4,930円・SMALL（3〜6kg）5,460円・MEDIUM（6〜18kg）6,170円・LARGE（18〜35kg）7,560円・VERY LARGE（35kg以上）8,400円。泊まった日数分",
+     "src": "https://tokyo-dogs.com/service/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 4930
+    },
+    {
+     "k": "送迎",
+     "v": "店から10km未満まで（車の道のりで0〜5km未満500円・5〜10km未満1,000円、1回・税込）。送迎スタッフの状況で受けられないことがある。",
+     "src": "https://tokyo-dogs.com/service/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "addr": "東京都町田市本町田2973-7",
+   "src": "https://tokyo-dogs.com/store/machida/",
+   "checked": "2026-12-20"
   }
  ],
  "unpublished_hotels": [
