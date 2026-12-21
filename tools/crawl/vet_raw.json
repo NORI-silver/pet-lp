@@ -1,66 +1,44 @@
 {
- "_note": "batch219",
+ "_note": "batch220",
  "search": [
   {
    "pref": "",
-   "q": "春日市 動物病院",
-   "id": "S:春日市1"
-  },
-  {
-   "pref": "",
-   "q": "春日市 動物病院 犬 猫 診療時間",
-   "id": "S:春日市2"
-  },
-  {
-   "pref": "",
-   "q": "春日市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:春日市3"
-  },
-  {
-   "pref": "",
-   "q": "福岡県 春日市 どうぶつ病院 クリニック",
-   "id": "S:春日市4"
-  },
-  {
-   "pref": "",
-   "q": "大野城市 動物病院",
-   "id": "S:大野城市1"
-  },
-  {
-   "pref": "",
-   "q": "大野城市 動物病院 犬 猫 診療時間",
-   "id": "S:大野城市2"
-  },
-  {
-   "pref": "",
-   "q": "大野城市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:大野城市3"
-  },
-  {
-   "pref": "",
-   "q": "福岡県 大野城市 どうぶつ病院 クリニック",
-   "id": "S:大野城市4"
-  },
-  {
-   "pref": "",
-   "q": "飯塚市 動物病院",
-   "id": "S:飯塚市1"
-  },
-  {
-   "pref": "",
-   "q": "飯塚市 動物病院 犬 猫 診療時間",
-   "id": "S:飯塚市2"
-  },
-  {
-   "pref": "",
-   "q": "飯塚市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:飯塚市3"
-  },
-  {
-   "pref": "",
-   "q": "福岡県 飯塚市 どうぶつ病院 クリニック",
-   "id": "S:飯塚市4"
+   "q": "飯塚市 狂犬病予防注射 動物病院 委託",
+   "id": "S:iiz"
   }
  ],
- "fetch": []
+ "fetch": [
+  {
+   "pref": "",
+   "url": "https://www.city.kasuga.fukuoka.jp/kurashi/pet/1017947/1001268.html",
+   "id": "L:kas",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.onojo.fukuoka.jp/kiji0036360/index.html",
+   "id": "L:ono",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
+  },
+  {
+   "pref": "",
+   "url": "https://www.city.onojo.fukuoka.jp/kiji0036370/index.html",
+   "id": "L:ono2",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
+  },
+  {
+   "pref": "",
+   "url": "https://www.hippo-ah.co.jp/",
+   "id": "G28178",
+   "noscript": true,
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 3
+  }
+ ]
 }
