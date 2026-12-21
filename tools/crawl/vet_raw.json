@@ -1,246 +1,190 @@
 {
- "_note": "batch222",
- "search": [
+ "_note": "batch223",
+ "search": [],
+ "fetch": [
   {
    "pref": "",
-   "q": "東京都北区 狂犬病予防注射 動物病院 一覧",
-   "id": "S:北区:1"
+   "url": "https://tvma.or.jp/area/%E5%8C%97%E5%8C%BA/",
+   "id": "T:北区",
+   "noscript": true,
+   "follow": "tvma\\.or\\.jp/clinic/%",
+   "max": 40
   },
   {
    "pref": "",
-   "q": "北区 獣医師会 会員 動物病院",
-   "id": "S:北区:2"
+   "url": "https://tvma.or.jp/area/%E5%B0%8F%E5%B9%B3%E5%B8%82/",
+   "id": "T:小平市",
+   "noscript": true,
+   "follow": "tvma\\.or\\.jp/clinic/%",
+   "max": 40
   },
   {
    "pref": "",
-   "q": "東京都北区 動物病院",
-   "id": "S:北区:3"
+   "url": "https://tvma.or.jp/area/%E4%B8%AD%E5%A4%AE%E5%8C%BA/",
+   "id": "T:中央区",
+   "noscript": true,
+   "follow": "tvma\\.or\\.jp/clinic/%",
+   "max": 40
   },
   {
    "pref": "",
-   "q": "東京都小平市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:小平市:1"
+   "url": "https://tvma.or.jp/area/%E6%9D%B1%E6%9D%91%E5%B1%B1%E5%B8%82/",
+   "id": "T:東村山市",
+   "noscript": true,
+   "follow": "tvma\\.or\\.jp/clinic/%",
+   "max": 40
   },
   {
    "pref": "",
-   "q": "小平市 獣医師会 会員 動物病院",
-   "id": "S:小平市:2"
+   "url": "https://tvma.or.jp/area/%E5%9B%BD%E5%88%86%E5%AF%BA%E5%B8%82/",
+   "id": "T:国分寺市",
+   "noscript": true,
+   "follow": "tvma\\.or\\.jp/clinic/%",
+   "max": 40
   },
   {
    "pref": "",
-   "q": "東京都小平市 動物病院",
-   "id": "S:小平市:3"
+   "url": "https://www.city.kita.lg.jp/living/animal/1002139/1002142.html",
+   "id": "L:kita",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "東京都中央区 狂犬病予防注射 動物病院 一覧",
-   "id": "S:中央区:1"
+   "url": "https://www.city.kodaira.tokyo.jp/kurashi/013/013511.html",
+   "id": "L:kodaira",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "中央区 獣医師会 会員 動物病院",
-   "id": "S:中央区:2"
+   "url": "https://www.city.chuo.lg.jp/a0030/kurashi/pettodobutu/doubutsuaigo/kyokenyobo.html",
+   "id": "L:chuo",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "東京都中央区 動物病院",
-   "id": "S:中央区:3"
+   "url": "https://www.city.higashimurayama.tokyo.jp/kurashi/sumai/pet/syomu3.html",
+   "id": "L:higamura",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "静岡県沼津市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:沼津市:1"
+   "url": "https://www.shizujyu.com/pages/14/",
+   "id": "L:sunto",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "沼津市 獣医師会 会員 動物病院",
-   "id": "S:沼津市:2"
+   "url": "https://www.sunto-vma.com/kaigyo.html",
+   "id": "L:sunto2",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "静岡県沼津市 動物病院",
-   "id": "S:沼津市:3"
+   "url": "https://s-va.or.jp/hospital/",
+   "id": "L:shimane",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "島根県出雲市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:出雲市:1"
+   "url": "https://www.city.nishio.aichi.jp/kurashi/pet/1001408/1001994.html",
+   "id": "L:nishio",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "出雲市 獣医師会 会員 動物病院",
-   "id": "S:出雲市:2"
+   "url": "https://www.tochigi-vet.or.jp/hospital/ichiran.html",
+   "id": "L:tochigi",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "島根県出雲市 動物病院",
-   "id": "S:出雲市:3"
+   "url": "https://www.tochigi-vet.or.jp/activity/kansen/oyama.html",
+   "id": "L:oyama",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "愛知県西尾市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:西尾市:1"
+   "url": "https://www.city.niiza.lg.jp/soshiki/15/dogonestop.html",
+   "id": "L:niiza",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "西尾市 獣医師会 会員 動物病院",
-   "id": "S:西尾市:2"
+   "url": "https://www.shizujyu.com/pages/20/",
+   "id": "L:banshu",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "愛知県西尾市 動物病院",
-   "id": "S:西尾市:3"
+   "url": "https://miyazaki-vet.com/pages/51/",
+   "id": "L:miyazaki",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "栃木県小山市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:小山市:1"
+   "url": "https://www.toyamavet.or.jp/vet_10_takaokatiku.html",
+   "id": "L:takaoka",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "小山市 獣医師会 会員 動物病院",
-   "id": "S:小山市:2"
+   "url": "http://aomori-jyuishikai.jp/district/hirosaki/",
+   "id": "L:hirosaki",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "栃木県小山市 動物病院",
-   "id": "S:小山市:3"
+   "url": "https://www.city.hitachinaka.lg.jp/kurashi/pet/1005656.html",
+   "id": "L:hitachinaka",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "埼玉県新座市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:新座市:1"
+   "url": "https://www.city.miyakonojo.miyazaki.jp/soshiki/9/2203.html",
+   "id": "L:miyakonojo",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   },
   {
    "pref": "",
-   "q": "新座市 獣医師会 会員 動物病院",
-   "id": "S:新座市:2"
-  },
-  {
-   "pref": "",
-   "q": "埼玉県新座市 動物病院",
-   "id": "S:新座市:3"
-  },
-  {
-   "pref": "",
-   "q": "静岡県磐田市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:磐田市:1"
-  },
-  {
-   "pref": "",
-   "q": "磐田市 獣医師会 会員 動物病院",
-   "id": "S:磐田市:2"
-  },
-  {
-   "pref": "",
-   "q": "静岡県磐田市 動物病院",
-   "id": "S:磐田市:3"
-  },
-  {
-   "pref": "",
-   "q": "宮崎県都城市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:都城市:1"
-  },
-  {
-   "pref": "",
-   "q": "都城市 獣医師会 会員 動物病院",
-   "id": "S:都城市:2"
-  },
-  {
-   "pref": "",
-   "q": "宮崎県都城市 動物病院",
-   "id": "S:都城市:3"
-  },
-  {
-   "pref": "",
-   "q": "富山県高岡市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:高岡市:1"
-  },
-  {
-   "pref": "",
-   "q": "高岡市 獣医師会 会員 動物病院",
-   "id": "S:高岡市:2"
-  },
-  {
-   "pref": "",
-   "q": "富山県高岡市 動物病院",
-   "id": "S:高岡市:3"
-  },
-  {
-   "pref": "",
-   "q": "青森県弘前市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:弘前市:1"
-  },
-  {
-   "pref": "",
-   "q": "弘前市 獣医師会 会員 動物病院",
-   "id": "S:弘前市:2"
-  },
-  {
-   "pref": "",
-   "q": "青森県弘前市 動物病院",
-   "id": "S:弘前市:3"
-  },
-  {
-   "pref": "",
-   "q": "東京都東村山市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:東村山市:1"
-  },
-  {
-   "pref": "",
-   "q": "東村山市 獣医師会 会員 動物病院",
-   "id": "S:東村山市:2"
-  },
-  {
-   "pref": "",
-   "q": "東京都東村山市 動物病院",
-   "id": "S:東村山市:3"
-  },
-  {
-   "pref": "",
-   "q": "茨城県ひたちなか市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:ひたちなか市:1"
-  },
-  {
-   "pref": "",
-   "q": "ひたちなか市 獣医師会 会員 動物病院",
-   "id": "S:ひたちなか市:2"
-  },
-  {
-   "pref": "",
-   "q": "茨城県ひたちなか市 動物病院",
-   "id": "S:ひたちなか市:3"
-  },
-  {
-   "pref": "",
-   "q": "北海道釧路市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:釧路市:1"
-  },
-  {
-   "pref": "",
-   "q": "釧路市 獣医師会 会員 動物病院",
-   "id": "S:釧路市:2"
-  },
-  {
-   "pref": "",
-   "q": "北海道釧路市 動物病院",
-   "id": "S:釧路市:3"
-  },
-  {
-   "pref": "",
-   "q": "栃木県栃木市 狂犬病予防注射 動物病院 一覧",
-   "id": "S:栃木市:1"
-  },
-  {
-   "pref": "",
-   "q": "栃木市 獣医師会 会員 動物病院",
-   "id": "S:栃木市:2"
-  },
-  {
-   "pref": "",
-   "q": "栃木県栃木市 動物病院",
-   "id": "S:栃木市:3"
+   "url": "https://www.pref.shimane.lg.jp/infra/nature/animal/animal_protection/kyoukenbyo.html",
+   "id": "L:izumo",
+   "noscript": true,
+   "follow": "\\.pdf$",
+   "max": 4
   }
- ],
- "fetch": []
+ ]
 }
