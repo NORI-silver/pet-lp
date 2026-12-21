@@ -37,6 +37,38 @@ def price_html(slug):
 
 def _esc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
+# [B] 2026-12-21 票 20261221-pet-02（「出張トリミング」20.7位）：全国の /trimming/ の料金の目安に、
+# トリミングカーと家の中での施術のちがい・出張費・駐車場を足す。数字は grooming.json の公式サイトの文だけから数える（hub_price と同じ読み方）。
+def trim_extra():
+    G = hub_price._all()["G"]
+    b = hub_price.BAD_COMMON + r'|爪|耳|肛門|歯|パック|オプション|ハーブ|炭酸|部分|顔|足裏|ホテル|1泊|出張料|出張費'
+    w = r'シャンプー|カット|トリミング|コース|小型|トイ|チワワ|プードル'
+    hub_price.MIN_N = 12
+    car = hub_price._stat(hub_price._pick([g for g in G if g.get("car")], w, b, 3000, 25000))
+    home = hub_price._stat(hub_price._pick([g for g in G if g.get("in_home")], w, b, 3000, 25000))
+    if not (car and home): return ""
+    visit = [g for g in G if not g.get("shop") or g.get("car") or g.get("in_home")]
+    fee = [f["v"] for g in visit for f in g.get("facts", []) if f.get("k") == "出張費" and f.get("v")]
+    km = r'km|ｋｍ|㎞|㌔|キロ|距離|\d+\s*分|時間'
+    fr = r'無料|込み|込の|こみ|含まれ|(?<![\d,])0円|かからない'
+    n_free = sum(1 for v in fee if re.search(fr, v))
+    n_km = sum(1 for v in fee if re.search(km, v))
+    n_fix = sum(1 for v in fee if not re.search(fr, v) and not re.search(km, v) and re.search(r'[\d０-９][\d,０-９]*\s*円|[¥￥]', v))
+    pk = [f["v"] for g in visit for f in g.get("facts", []) if f.get("k") == "駐車場" and f.get("v")]
+    n_pay = sum(1 for v in pk if re.search(r'パーキング|駐車料金|駐車代|実費|有料駐車', v))
+    n_space = sum(1 for v in pk if re.search(r'スペース|停め|止め|とめ|車高|高さ|お借り', v))
+    r = lambda s: f"{_yen(s['mid'])}（{_yen(s['lo'])}〜{_yen(s['hi'])}）"
+    return (f'<h3>トリミングカーと、家の中での施術のちがい</h3>'
+            f'<div class="tbl"><table class="hp-tbl"><thead><tr><th>形</th><th>どこで</th><th>いちばん安いコースのまん中（多い幅）</th><th>家で用意すること</th></tr></thead><tbody>'
+            f'<tr><td>トリミングカー</td><td>家の前に停めた車の中（台・浴槽・ドライヤーつき）</td><td>{r(car)}</td><td>車を停める場所（車の高さも）</td></tr>'
+            f'<tr><td>家の中での施術</td><td>トリマーさんが道具を持って来て、浴室などで</td><td>{r(home)}</td><td>浴室の広さ・水回り</td></tr></tbody></table></div>'
+            f'<p>金額は、公式サイトに料金を書いているトリミングカーの{car["n"]}件・家の中で施術する{home["n"]}件の、それぞれのいちばん安いコース（小型犬のシャンプーなど）です（公式サイトの文、2026年11月〜12月に確認）。'
+            f'中型犬・大型犬、毛の長い犬種、毛玉が多いときはこれより上がります。大型犬の料金を書いている出張の店は少ないので、体重と犬種を伝えて見積もりをもらいます。</p>'
+            f'<h3>出張費と駐車場</h3><ul>'
+            f'<li>出張費を公式サイトに書いている{len(fee)}件のうち、決まった範囲は無料・料金にこみの店が{n_free}件、距離や時間で足す店が{n_km}件、決まった金額を足す店が{n_fix}件でした（重なりあり）</li>'
+            f'<li>駐車場について書いている{len(pk)}件のうち、コインパーキングの代金などを飼い主が払う店が{n_pay}件、家の前や駐車場に車を停める場所（車の高さ）を先に確かめる店が{n_space}件でした</li>'
+            f'<li>トリミングカーは家の前に停められるか、家の中での施術は浴室を使えるかで選ぶと、当日あわてずにすみます</li></ul>')
+
 def apply(ROOT):
     n = 0
     for slug, h in HUBS.items():
@@ -45,6 +77,8 @@ def apply(ROOT):
         t0 = t = open(f, encoding="utf-8").read()
         sec, ans = price_html(slug)
         if not sec: continue
+        if slug == "trimming":
+            sec = sec.replace('<p class="emg-tips-note">確定の料金は', trim_extra() + '<p class="emg-tips-note">確定の料金は', 1)
         t, k = re.subn(r'<!--hub-price-->.*?<!--/hub-price-->', lambda m: sec, t, count=1, flags=re.S)  # 前の回の分はその場で置きかえる
         # 1) 集計の箱 → 料金の目安
         if not k: t, k = re.subn(r'<div class="emg-tips"><h4>全国の[^<]*のデータ</h4><dl>.*?</dl>(?:<p class="emg-tips-note">.*?</p>)?</div>', lambda m: sec, t, count=1, flags=re.S)
