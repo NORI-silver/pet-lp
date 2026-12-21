@@ -226,6 +226,29 @@ def _night_fact_table(e, pf, rs):
             f'<details><summary>出どころの公式サイト</summary><ul>{srcs}</ul></details></div>')
 
 
+# [B] 2026-12-21 薄い県のページを濃くする（coordinator 経由の Nori の方針）：病院ごとに、公式サイトの事実のうち
+# 受付時間・来院前の連絡・持ち物・行き方・診療の内容をカードで出す（データにある文だけ。出典・確認日は出さない）
+_HOW = [("受付時間", "clock"), ("来院前の連絡", "phone"), ("持ち物", "bag"), ("行き方", "pin"), ("診療の内容", "plus")]
+_HOW_SVG = {"clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+            "bag": '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>', "pin": '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+            "plus": '<path d="M12 5v14M5 12h14"/>'}
+_HOW_CSS = ('<style>.nh-list{display:grid;gap:10px;margin:10px 0 0}.nh-c{background:var(--bg,#fff);border:1px solid var(--line,#efe9e3);border-radius:14px;padding:12px 14px}'
+            '.nh-c>b{display:block;font-size:15px;margin-bottom:6px}.nh-c dl{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;margin:0;font-size:13.5px;line-height:1.6}'
+            '.nh-c dt{display:flex;align-items:flex-start;gap:4px;color:var(--ink-2,#5b5650);white-space:nowrap}.nh-c dt svg{width:16px;height:16px;flex:none;margin-top:3px;fill:none;stroke:var(--o-d,#e2560a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
+            '.nh-c dd{margin:0;color:var(--ink,#1c1a18)}</style>')
+def _night_how(e, pf, rs):
+    cards = []
+    for h in rs:
+        # 近くの県の病院は出さない（同じ文が何県ものページに出て、1院のページの字数が減るため）
+        if _far(h): continue
+        rows = [(k, ic, f["v"]) for k, ic in _HOW for f in [_hf(h, k)] if f and f.get("v")]
+        if not rows: continue
+        cards.append(f'<div class="nh-c"><b>{e(h["name"])}</b><dl>' + "".join(
+            f'<dt><svg viewBox="0 0 24 24" aria-hidden="true">{_HOW_SVG[ic]}</svg>{e(k)}</dt><dd>{e(v)}</dd>' for k, ic, v in rows) + '</dl></div>')
+    if not cards: return ""
+    return (f'{_HOW_CSS}<div class="emg-tips"><h4>{e(pf)}の夜間の病院に行く前に（病院ごと）</h4>'
+            f'<div class="nh-list">{"".join(cards)}</div></div>')
+
 # [B] 2026-11-14 薄いページをなくす：県の中に夜間の病院がない県は、県庁所在地からいちばん近い夜間の病院までの直線の距離を出す
 import math as _m
 _JIS47 = ("北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 "
@@ -255,7 +278,7 @@ def _night_extra(e, pf):
     from urllib.parse import quote
     rs = [h for h in _HOS if pf in h["prefs"]]
     hc = _hours_counts(rs)
-    out = _far_box(e, pf, rs) + _night_fact_table(e, pf, rs)
+    out = _far_box(e, pf, rs) + _night_fact_table(e, pf, rs) + _night_how(e, pf, rs)
     # ① 受付時間
     out += (f'<div class="emg-tips" style="margin-top:0"><h4>{e(pf)}の病院の受付時間を数えると</h4><ul class="pp-facts">'
             f'<li>24時間受け付けると書いている病院：{hc["all"]}院</li>'
