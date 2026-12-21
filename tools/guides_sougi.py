@@ -63,6 +63,56 @@ N_FIRE_NOU = sum(1 for f in _FAC if "火葬" in f["kinds"] and "納骨" in f["se
 N_FIRE = N_KD["火葬"]
 C_BACK_NAMES = "・".join(c["city"] for c in C_BACK)
 
+# [B] 2026-12-21 票 20261221-pet-01（「ペット 火葬 費用」）：体重×火葬の種類の料金の真ん中。
+# 施設の料金の文（price）から「体重の区分＋種類＋金額」を読み、その体重に当てはまる区分の金額だけを数える。
+# 体重ごとの料金表を写した施設（guides_breed.CREMATION）はその表を使う。区分の下限が書いていない「◯kgまで」は、
+# その体重が区分の上の方（上限の6割以上）にあるときだけ数える（もっと細かい区分があるかもしれないため）。
+# 5施設より少ないところは真ん中を出さない（数が少なすぎて目安にならない）。新しい数字は作らない。
+_WN = r"(\d+(?:\.\d+)?)"
+def _wrange(seg):
+    m = _re.search(_WN + r"\s*(?:kg)?\s*(?:〜|～|から|-)\s*" + _WN + r"\s*kg", seg)
+    if m: return float(m.group(1)), float(m.group(2))
+    m = _re.search(_WN + r"\s*kg\s*以上\s*" + _WN + r"\s*kg", seg)
+    if m: return float(m.group(1)), float(m.group(2))
+    m = _re.search(_WN + r"\s*kg\s*(?:以上|超|をこえる)", seg)
+    if m: return float(m.group(1)), 999.0
+    m = _re.search(r"[〜～]\s*" + _WN + r"\s*kg", seg)
+    if m: return None, float(m.group(1))
+    m = _re.search(_WN + r"\s*kg\s*(?:未満|まで|以下|の区分)", seg)
+    if m: return None, float(m.group(1))
+    return None if "kg" in seg else "keep"
+def _wtiers(p):
+    out, cur = [], None
+    for seg in _re.split(r"[・、，/／。]", p or ""):
+        r = _wrange(seg)
+        if r != "keep": cur = r
+        if "火葬" not in seg and _re.search(r"石塔|墓|納骨|埋葬|供養", seg): continue
+        if _re.search(r"[市町村区]の方|市民|町民|をたす|加算|[\d,]+円?\s*[〜～]\s*[\d,]+円", seg): continue
+        m = _re.search(r"([\d,]{4,})円", seg); t = _typ(seg)
+        if m and t and cur: out.append((t, cur, int(m.group(1).replace(",", ""))))
+    return out
+def _whit(r, w):
+    lo, hi = r
+    return lo <= w <= hi if lo is not None else (hi * 0.6 <= w <= hi)
+WEIGHT_ROWS = [("〜5kg（猫・小型犬）", 4.5), ("5〜10kg（小型犬・中型犬）", 9.5), ("15〜20kg（中型犬）", 19.5), ("35〜40kg（大型犬）", 39.5)]
+WEIGHT_TYPES = [("goudou", "合同火葬"), ("kobetsu", "個別火葬（おまかせ）"), ("tachiai", "立ち会い火葬")]
+W_MIN_N = 5
+def _wcell(w, t):
+    v = {}
+    for f in _CMP:
+        got = [y for tt, r, y in _wtiers(f.get("price")) if tt == t and _whit(r, w)]
+        if got: v[f["name"]] = min(got)
+    for n, kind, _u, tiers in _GB.CREMATION:
+        y = _GB._price(tiers, w)
+        if y and ("tachiai" if "立" in kind else "kobetsu") == t: v[n.split("（")[0]] = y
+    vals = sorted(v.values())
+    return dict(n=len(vals), med=(_yen(_st.median(vals)) if len(vals) >= W_MIN_N else None))
+WEIGHT = {(w, t): _wcell(w, t) for _l, w in WEIGHT_ROWS for t, _n in WEIGHT_TYPES}
+def _wtxt(c): return f"{c['med']}（{c['n']}施設）" if c["med"] else (f"—（{c['n']}施設）" if c["n"] else "—")
+W_TABLE = [["体重"] + [n for _t, n in WEIGHT_TYPES]] + [[l] + [_wtxt(WEIGHT[(w, t)]) for t, _n in WEIGHT_TYPES] for l, w in WEIGHT_ROWS]
+W5 = {t: WEIGHT[(4.5, t)] for t, _n in WEIGHT_TYPES}
+W_N5 = max(c["n"] for c in W5.values())
+
 ENV_CHIP = ("環境省「犬と猫のマイクロチップ情報登録に関するQ&A」", "https://www.env.go.jp/nature/dobutsu/aigo/pickup/chip_qa.html")
 MITO = ("水戸市「犬の死亡届」（30日以内・窓口・郵送・電子申請）", "https://www.city.mito.lg.jp/site/doubutsuaigo/2764.html")
 KUMAMOTO = ("熊本市「犬の死亡届」", "https://www.city.kumamoto.jp/doubutuaigo/kiji00341110/index.html")
@@ -156,18 +206,20 @@ dict(slug="pet-died-first",
  related=["pet-cremation-types", "pet-cremation-city", "pet-death-procedures"]),
 
 dict(slug="pet-cremation-types",
- title=f"ペットの火葬の種類と料金：民間の施設の公式サイトに書いてあった合同・個別・立ち会いの差",
- seo_title=f"ペット火葬の種類と料金｜公式サイトに料金がある{N_MED}施設の合同・個別・立ち会い火葬の相場と差、自治体とのちがい",
- desc=f"ペットの火葬の種類（合同・個別・立ち会い・訪問火葬）のちがいと料金。全国{N_MED}施設の公式サイトの料金を並べると、小さな子の個別火葬は真ん中が{SK['med']}、同じ施設で合同から個別にすると{D_GK}、立ち会いにすると{D_KT}上がりました。自治体とのちがい、見積もりで確かめることもまとめました。",
- lede="ペットの火葬には、ほかの子と一緒に火葬する方法から、家族でお骨を拾う方法まで、いくつかの種類があります。何がちがうのかを知っておくと、あとで「こうすればよかった」と思うことが少なくなります。",
+ title=f"ペット火葬の費用（料金）の相場｜犬・猫の体重別、{N_MED}施設の公式料金",
+ seo_title=f"ペット火葬の費用（料金）の相場｜犬・猫の体重別、{N_MED}施設の公式料金",
+ desc=f"ペット火葬の費用（料金）の相場を犬・猫の体重別に。全国{N_MED}施設の公式サイトの料金を集め、猫・小型犬（5kgまで）の真ん中は合同火葬{W5['goudou']['med']}・個別火葬{W5['kobetsu']['med']}・立ち会い火葬{W5['tachiai']['med']}。10kg・20kg・40kgの子、合同・個別・立ち会い・訪問火葬のちがい、自治体とのちがいもまとめました。",
+ lede="ペットの火葬の費用は、体重と火葬の種類（合同・個別・立ち会い）で大きく変わります。全国の民間の施設が公式サイトに書いている料金から、うちの子の体重のときの相場をまとめました。",
  img="senior.jpg", img_alt="やわらかいマットの上でブランケットをかけて休むシニア犬",
- published="2026-11-02", modified="2026-11-14", category="procedure",
+ published="2026-11-02", modified="2026-12-21", category="procedure",
  sections=[
-  ("先に答え：お骨を返してほしいなら個別火葬、家族で拾いたいなら立ち会い火葬、費用をおさえるなら合同火葬", [
-   ("bars", {"title": f"火葬の料金のまんなか（全国{N_MED}施設の公式サイトの料金から）", "rows": [("合同火葬", int(SG["med"].replace(",", "").replace("円", "")), SG["med"]), ("個別火葬（おまかせ）", int(SK["med"].replace(",", "").replace("円", "")), SK["med"]), ("立ち会い火葬", int(ST["med"].replace(",", "").replace("円", "")), ST["med"])], "note": "施設ごとに税の表示や体重の区分がちがうので、目安です。くわしい幅は下の表。"}),
-   ("table", [["方法", "お骨", "立ち会い"], ["合同火葬", "返らない", "できない"], ["個別火葬（おまかせ）", "骨つぼで返ってくる", "できないことが多い"], ["立ち会い火葬", "家族で拾って持ち帰る", "できる"], ["訪問火葬（火葬の車）", "選べることが多い", "できることが多い"]]),
-   ("ul", [f"料金を書いていた{N_PRICED}施設のうち{N_KG}施設は体重で料金を分けていた。大きな子ほど上がる",
-           "見積もりは書いたもので。火葬・骨つぼ・お迎え・休日の料金が含まれるかを確かめる"]),
+  (f"先に答え：ペット火葬の費用の真ん中は、猫・小型犬（5kgまで）で合同{W5['goudou']['med']}・個別{W5['kobetsu']['med']}・立ち会い{W5['tachiai']['med']}。体重が重いほど上がります", [
+   ("table", W_TABLE),
+   ("ul", ["数字は、全国の民間のペット火葬場・霊園が公式サイトに書いている料金（2026年11月に確認）のうち、その体重に当てはまる区分の金額の真ん中です。かっこの中は数えた施設の数",
+           f"「—」は、その体重の料金を書いている施設が{W_MIN_N}施設より少なく、目安にならないので出していません。大型犬は下の記事に施設ごとの料金をのせています",
+           "合同火葬はお骨が返らない、個別火葬（おまかせ）はお骨が骨つぼで返る、立ち会い火葬は家族でお骨を拾う、のちがいです",
+           "多くは「〜から」の金額です。見積もりは書いたもので。骨つぼ・お迎え・休日の料金が含まれるかを確かめます"]),
+   ("links", [("猫の火葬の料金と選び方", "/guide/pet-cremation-cat/"), ("大型犬・超大型犬の火葬（40kg・50kgをこえる子）", "/guide/pet-cremation-large-dog/")]),
   ]),
   ("4つの火葬のちがい", [
    ("table", [["", "お骨", "立ち会い", "費用"],
