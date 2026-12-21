@@ -721,6 +721,11 @@ function extMailHtml_(cat, t, id, fv, due) {
 }
 
 // kind=ext_ask：飼い主さまからの問い合わせを受ける
+// 住所を町名までにする（郵便番号・番地・号・建物を外す。「（市）」の書き足しは残す）
+function extTownS_(a) {
+  var m = String(a || '').match(/^(.*?)(（[^（）]*）)?$/), x = m[1].replace(/〒?\s*\d{3}[-‐ー−]?\d{4}\s*/, '').replace(/[0-9０-９].*$/, '').replace(/[一二三四五六七八九十〇]+(丁目|番地?|号).*$/, '').replace(/付近$/, '').trim();
+  return x + (m[2] || '');
+}
 function extAsk_(p) {
   var cat = clip_(p.cat, 20), fid = clip_(p.fid, 40), name = clip_(p.name, 60).trim(), email = clip_(p.email, 120).trim(), tel = clip_(p.tel, 20).replace(/[^\d-]/g, '');
   PAGE_BRAND = extBrand_(cat);
@@ -728,6 +733,7 @@ function extAsk_(p) {
   if (cat !== 'taxi' && extIsPartner_(cat, fid)) return facAsk_(p); // 提携している施設は今までの流れ
   if (cat === 'taxi' && extIsPartner_(cat, fid)) return { ok: false, error: 'partner' }; // 提携しているタクシーは、ふつうの問い合わせ（フォームの送信）で
   var fv = facFields_(p), t = extTarget_(cat, fid, cat === 'taxi' ? '' : p.fname);
+  if (cat === 'taxi') ['from', 'to'].forEach(function (k) { if (fv[k]) fv[k] = extTownS_(fv[k]); }); // 会社には町名まで（番地は送らない）
   if (!t) return { ok: false, error: 'no_route' };
   t.fid = fid;
   var alts = String(p.alts || '').split(',').map(function (x) { return clip_(x, 40).trim(); }).filter(function (x) { return x && x !== fid; }).slice(0, 6);
@@ -740,6 +746,21 @@ function extDayDue_(d) {
   var day = new Date(d.getTime() + (h >= 21 ? 24 * 3600e3 : 0));
   var ten = new Date(Utilities.formatDate(day, 'Asia/Tokyo', "yyyy-MM-dd'T'10:00:00+09:00"));
   return ten > d ? ten : d;
+}
+// 2回続けて返事のない提携していない会社（extCreate_ がもう送らない会社）。候補カードでは後ろに回す（2026-12-21 策）
+function extMutedIds_(cat) {
+  var ck = 'xmute_' + cat, c = CacheService.getScriptCache(), hit = c.get(ck);
+  if (hit) return JSON.parse(hit);
+  var by = {};
+  xrows_(xreqSheet_()).rows.forEach(function (r) {
+    if (r['分野'] !== cat || r['テスト'] === '○') return;
+    var id = String(r['会社ID']), b = by[id] || (by[id] = { none: 0, replied: false });
+    if (r['結果'] === XREQ_ST.NONE) b.none++;
+    if ([XREQ_ST.YES, XREQ_ST.NO, XREQ_ST.DONE].indexOf(r['結果']) >= 0) b.replied = true;
+  });
+  var ids = Object.keys(by).filter(function (id) { return !by[id].replied && by[id].none >= EXT_NOREPLY_MAX; });
+  c.put(ck, JSON.stringify(ids), 600);
+  return ids;
 }
 function extCreate_(cat, fid, t, o) {
   var test = /^\s*テスト/.test(o.name) || o.email.toLowerCase() === String(adminEmail_()).toLowerCase();
@@ -754,6 +775,7 @@ function extCreate_(cat, fid, t, o) {
   if (cat === 'taxi' && o.pickupAt) { // タクシーはお迎えの1時間前には返事がそろうように。間に合わないときは送らない
     var lim = new Date(o.pickupAt - 3600e3);
     if (sendAt.getTime() + lag + 30 * 60e3 > lim.getTime()) return { ok: false, error: 'too_late', send_at: extFmt_(sendAt) };
+    if (o.pickupAt - sendAt.getTime() > 26 * 3600e3) due = extDayDue_(new Date(sendAt.getTime() + lag + 24 * 3600e3)); // お迎えが先の日なら1日待つ（2026-12-19 5日後の依頼が2時間で切れた）
     if (due > lim) due = lim;
   }
   var sentToday = x.rows.filter(function (r) { return r['送信日時'] && Utilities.formatDate(new Date(r['送信日時']), 'Asia/Tokyo', 'yyyyMMdd') === today && r['テスト'] !== '○'; }).length;
@@ -4817,7 +4839,8 @@ function displayCards_(r, p, kasukabePreview) {
   var kindText = kinds.map(function(k) { return ANIMAL_LABEL[k]; }).join('・');
   var rd = {};
   try { rd = JSON.parse((p || {}).route_details || '{}') || {}; from = rd.from; } catch (e) {}
-  var opened = openDisplayIds_();
+  var opened = openDisplayIds_(), muted = [];
+  try { muted = extMutedIds_('taxi'); } catch (e) {}
   var list = DISPLAY_COMPANIES.filter(function(c) {
     var preview = kasukabePreview && c.id === KASUKABE_DISPLAY_ID;
     return !publicPaused_(c.id) && (preview || NO_ASK.indexOf(c.id) < 0) && (preview || opened.indexOf(c.id) < 0) && // 申し込めない会社は出さない（Nori 2026-12-03）
@@ -4833,6 +4856,7 @@ function displayCards_(r, p, kasukabePreview) {
       car:'所在地：' + c.pref + (c.area_text ? '。対応エリア：' + c.area_text + '（公式サイトの記載）' : '（対応エリアは確認中です）') + (c.car_type ? '。車：' + c.car_type + '（公式サイトの記載・会社の回答より）。' : '。車の詳細はまだ確認中です。') + unsure,
       payment:c.pay ? 'お支払い：' + c.pay + '（公式サイトの記載）' : 'お支払い方法はまだ確認中です',
       price:price, review:null, check:[] };
+    if (muted.indexOf(c.id) >= 0) card.ext_muted = true; // 2回続けて返事なし：このサイトからは送れないので後ろへ
     if (kasukabePreview && c.id === KASUKABE_DISPLAY_ID) {
       // Avoid anonCard_ (its demo branch would set display_only=false). This branch never carries a signature.
       var maxKm = Math.max(Number(rd.km) || 0, Number(rd.highKm) || 0,
