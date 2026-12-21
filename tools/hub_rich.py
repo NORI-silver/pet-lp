@@ -46,7 +46,7 @@ def trim_extra():
     hub_price.MIN_N = 12
     car = hub_price._stat(hub_price._pick([g for g in G if g.get("car")], w, b, 3000, 25000))
     home = hub_price._stat(hub_price._pick([g for g in G if g.get("in_home")], w, b, 3000, 25000))
-    if not (car and home): return ""
+    if not (car and home): return "", ""
     visit = [g for g in G if not g.get("shop") or g.get("car") or g.get("in_home")]
     fee = [f["v"] for g in visit for f in g.get("facts", []) if f.get("k") == "出張費" and f.get("v")]
     km = r'km|ｋｍ|㎞|㌔|キロ|距離|\d+\s*分|時間'
@@ -56,18 +56,31 @@ def trim_extra():
     n_fix = sum(1 for v in fee if not re.search(fr, v) and not re.search(km, v) and re.search(r'[\d０-９][\d,０-９]*\s*円|[¥￥]', v))
     pk = [f["v"] for g in visit for f in g.get("facts", []) if f.get("k") == "駐車場" and f.get("v")]
     n_pay = sum(1 for v in pk if re.search(r'パーキング|駐車料金|駐車代|実費|有料駐車', v))
-    n_space = sum(1 for v in pk if re.search(r'スペース|停め|止め|とめ|車高|高さ|お借り', v))
+    n_space = sum(1 for v in pk if re.search(r'スペース|停め|止め|車高|高さ|お借り', v))  # 「とめ」は「まとめ」などにも当たるので使わない（批判係 consider）
     r = lambda s: f"{_yen(s['mid'])}（{_yen(s['lo'])}〜{_yen(s['hi'])}）"
-    return (f'<h3>トリミングカーと、家の中での施術のちがい</h3>'
+    # 出張費・駐車場は件数を見せず、答えの形で書く（批判係 12/21 must1・A2）。決まった金額だけの文は12件に足りないので、金額のまん中は出さない。
+    # 駐車場の「多い」は、数えた中でいちばん多い形のときだけ（データが変わって外れたら、その文は出さない）。
+    fee_li = fee_ans = ""
+    if fee and n_free and n_km:
+        fee_li = ('<li><b>出張費</b>：店から近い決まった範囲は無料（料金にこみ）で、その外は距離（1kmごと・5kmごとなど）や地域で数百円〜数千円を足す形がよくあります。はじめから決まった金額を足す店もあります。'
+                  '地域ごとに金額が変わる店や、夜は割増の店もあるので、住所と時間を伝えて先に聞きます</li>')
+        fee_ans = "出張費は、店から近い決まった範囲は無料（料金にこみ）で、その外は距離や地域で数百円〜数千円を足す形がよくあります。"
+    park_li = ""
+    if pk and n_pay >= n_space:
+        park_li = '<li><b>駐車場</b>：車を停める場所がないときのコインパーキング代は、飼い主が払う店が多いです。トリミングカーは車の高さもあるので、家の前や駐車場に停められるかを先に伝えます</li>'
+    return fee_ans, (f'<h3>トリミングカーと、家の中での施術のちがい</h3>'
             f'<div class="tbl"><table class="hp-tbl"><thead><tr><th>形</th><th>どこで</th><th>いちばん安いコースのまん中（多い幅）</th><th>家で用意すること</th></tr></thead><tbody>'
             f'<tr><td>トリミングカー</td><td>家の前に停めた車の中（台・浴槽・ドライヤーつき）</td><td>{r(car)}</td><td>車を停める場所（車の高さも）</td></tr>'
             f'<tr><td>家の中での施術</td><td>トリマーさんが道具を持って来て、浴室などで</td><td>{r(home)}</td><td>浴室の広さ・水回り</td></tr></tbody></table></div>'
-            f'<p>金額は、公式サイトに料金を書いているトリミングカーの{car["n"]}件・家の中で施術する{home["n"]}件の、それぞれのいちばん安いコース（小型犬のシャンプーなど）です（公式サイトの文、2026年11月〜12月に確認）。'
+            f'<p>金額は、2026年11〜12月時点の公式サイトの情報をもとにした、それぞれのいちばん安いコース（小型犬のシャンプーなど）です。水・電気を家から借りるかも店ごとにちがいます。'
             f'中型犬・大型犬、毛の長い犬種、毛玉が多いときはこれより上がります。大型犬の料金を書いている出張の店は少ないので、体重と犬種を伝えて見積もりをもらいます。</p>'
-            f'<h3>出張費と駐車場</h3><ul>'
-            f'<li>出張費を公式サイトに書いている{len(fee)}件のうち、決まった範囲は無料・料金にこみの店が{n_free}件、距離や時間で足す店が{n_km}件、決まった金額を足す店が{n_fix}件でした（重なりあり）</li>'
-            f'<li>駐車場について書いている{len(pk)}件のうち、コインパーキングの代金などを飼い主が払う店が{n_pay}件、家の前や駐車場に車を停める場所（車の高さ）を先に確かめる店が{n_space}件でした</li>'
+            f'<h3>出張費と駐車場</h3><ul>{fee_li}{park_li}'
             f'<li>トリミングカーは家の前に停められるか、家の中での施術は浴室を使えるかで選ぶと、当日あわてずにすみます</li></ul>')
+
+# 全国のトリミングのページだけ：h1 の下に料金の目安への1行（批判係 12/21 must2。題名で料金を約束しているので、上から行けるように）。
+TRIM_JUMP = '<p class="hub-jump" style="margin:6px 0 0;font-size:14px"><a href="#soba">料金の目安・出張費・トリミングカーと家の中のちがい ↓</a></p>'
+# 「頼む前に確かめること」の同じ説明は、料金の目安の表にまとめたので外す（批判係 12/21 should2）。
+TRIM_DUP = re.compile(r'<dt>トリミングカーと家の中での施術</dt><dd>.*?</dd>', re.S)
 
 def apply(ROOT):
     n = 0
@@ -78,7 +91,12 @@ def apply(ROOT):
         sec, ans = price_html(slug)
         if not sec: continue
         if slug == "trimming":
-            sec = sec.replace('<p class="emg-tips-note">確定の料金は', trim_extra() + '<p class="emg-tips-note">確定の料金は', 1)
+            fee_ans, extra = trim_extra()
+            sec = sec.replace('<p class="emg-tips-note">確定の料金は', extra + '<p class="emg-tips-note">確定の料金は', 1)
+            ans += fee_ans  # よくある質問の答え（見える文と構造化データ）にも出張費を（批判係 consider）
+            if 'class="hub-jump"' not in t:
+                t = re.sub(r'(<h1>[^<]*</h1>)', lambda m: m.group(1) + TRIM_JUMP, t, count=1)
+            t = TRIM_DUP.sub("", t)
         t, k = re.subn(r'<!--hub-price-->.*?<!--/hub-price-->', lambda m: sec, t, count=1, flags=re.S)  # 前の回の分はその場で置きかえる
         # 1) 集計の箱 → 料金の目安
         if not k: t, k = re.subn(r'<div class="emg-tips"><h4>全国の[^<]*のデータ</h4><dl>.*?</dl>(?:<p class="emg-tips-note">.*?</p>)?</div>', lambda m: sec, t, count=1, flags=re.S)
