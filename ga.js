@@ -53,6 +53,25 @@
   function args(){ return arguments; }
   window.gtag = function(){
     var a = arguments;
+    // 受付失敗の集計は登録済みのイベント名で原因を分ける。サーバーの自由文は解析へ送らない。
+    if (a[0] === "event" && (a[1] === "inquiry_fail" || a[1] === "ext_fail")) {
+      var failure = a[2] || {}, external = a[1] === "ext_fail";
+      var reason = String(failure.reason || failure.why || ""), category = "other";
+      if (reason.indexOf("selection_") === 0) category = "selection";
+      else if (["missing", "area", "datetime", "network", "too_late", "unknown"].indexOf(reason) !== -1) category = reason;
+      var failureInfo = {cat: failure.cat || "taxi", from: failure.from || (external ? "ext" : "partner"), reason: category};
+      if (external) failureInfo.why = category;
+      if (failure.id) failureInfo.id = failure.id;
+      dataLayer.push(args("event", a[1] + "_" + category, failureInfo));
+      a = args("event", a[1], failureInfo);
+    }
+    if (a[0] === "event" && (a[1] === "inquiry_submit" || a[1] === "generate_lead") && a[2] && !a[2].cat && typeof a[2].companies === "number") {
+      var taxiInfo = {}, key;
+      for (key in a[2]) taxiInfo[key] = a[2][key];
+      taxiInfo.cat = "taxi";
+      taxiInfo.from = "partner";
+      a = args("event", a[1], taxiInfo);
+    }
     if (a[0] === "event" && a[1] === "generate_lead") {
       var now = Date.now(), at = 0, n = 0, p = {}, k;
       try { at = +localStorage.getItem("petLeadAt") || 0; n = +localStorage.getItem("petLeadN") || 0; } catch (e) {}
