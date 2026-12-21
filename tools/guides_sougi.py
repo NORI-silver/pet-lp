@@ -69,7 +69,7 @@ C_BACK_NAMES = "・".join(c["city"] for c in C_BACK)
 # その体重が区分の上の方（上限の6割以上）にあるときだけ数える（もっと細かい区分があるかもしれないため）。
 # 5施設より少ないところは真ん中を出さない（数が少なすぎて目安にならない）。新しい数字は作らない。
 _WN = r"(\d+(?:\.\d+)?)"
-def _wrange(seg):
+def _wrange(seg, bare=False):
     m = _re.search(_WN + r"\s*(?:kg)?\s*(?:〜|～|から|-)\s*" + _WN + r"\s*kg", seg)
     if m: return float(m.group(1)), float(m.group(2))
     m = _re.search(_WN + r"\s*kg\s*以上\s*" + _WN + r"\s*kg", seg)
@@ -80,10 +80,14 @@ def _wrange(seg):
     if m: return None, float(m.group(1))
     m = _re.search(_WN + r"\s*kg\s*(?:未満|まで|以下|の区分)", seg)
     if m: return None, float(m.group(1))
+    if bare:  # 体重ごとの表の「2kg 16,500円、5kg 22,000円」は、その体重までの区分
+        m = _re.search(_WN + r"\s*kg(?![\d.])", seg)
+        if m: return None, float(m.group(1))
     return None if "kg" in seg else "keep"
 def _wtiers(p):
     out, cur = [], None
     for seg in _re.split(r"[・、，/／。]", p or ""):
+        seg = _re.sub(r"円\s*（[^）]*）", "円", seg)  # 金額のあとのかっこの中の kg は区分にしない（批判係 12/21 consider）
         r = _wrange(seg)
         if r != "keep": cur = r
         if "火葬" not in seg and _re.search(r"石塔|墓|納骨|埋葬|供養", seg): continue
@@ -91,16 +95,64 @@ def _wtiers(p):
         m = _re.search(r"([\d,]{4,})円", seg); t = _typ(seg)
         if m and t and cur: out.append((t, cur, int(m.group(1).replace(",", ""))))
     return out
+# 批判係 12/21 must1：料金の1行（price）だけでなく、more の「体重ごとの料金」の表も読む。
+# 形は「(列の種類 A／B／C)：区分 X円／Y円／Z円、区分 …」。列の種類は項目名のかっこか、文の頭の「…：」から決める。
+# 区分のない金額の並び（「同じ順」）は、すぐ前の文の区分と数が同じときだけ順に当てる。読めない行は数えない（作らない）。
+_MORE_K = _re.compile(r"体重|重さ|大きさ|体格|火葬（|火葬$|区分")
+_AMT = _re.compile(r"(\d{1,3}(?:,\d{3})+|\d{4,})\s*円?")
+def _cols(label):
+    parts = [x for x in _re.split(r"／|/", label) if x.strip()]
+    return ["kobetsu" if _re.search(r"立ち?会い?なし|立会なし", x) else _typ(x) for x in parts]
+def _more_tiers(f):
+    out = []
+    for m in f.get("more") or []:
+        k, v = m.get("k", ""), m.get("v", "")
+        if not _MORE_K.search(k) or "kg" not in v or "円" not in v or "別にかかる" in k: continue
+        kc = _re.search(r"（([^）]*)）", k)
+        key_cols = _cols(kc.group(1)) if kc and "／" in kc.group(1) else ([_typ(k)] if _typ(k) else None)
+        prev = None
+        for sent in _re.split(r"。|(?<=円)／(?=[^／、。]{1,24}：)", v):
+            cols = key_cols
+            h = _re.match(r"\s*([^：、。]{1,40})：", sent)
+            if h and not _re.search(r"\d", h.group(1)):
+                c = _cols(h.group(1))
+                if any(c): cols = c
+                sent = sent[h.end():]
+            items = [x for x in _re.split(r"、|，|(?<=円)・|(?<=円)\s+(?=\S*\d)", sent) if x.strip()]
+            rows = []
+            for it in items:
+                if _re.search(r"[\d,]+円?\s*[〜～]\s*[\d,]+円", it) or _re.search(r"たす|足す|加算|相談|ごとに", it): rows.append((None, [])); continue
+                r = _wrange(it, bare=True)
+                body = _re.sub(r"[\d.]+\s*(?:kg|ｋｇ|g|cm)", "", it)
+                cells = [c for c in _re.split(r"／|/", body)]
+                amts = []
+                for c in cells:
+                    a = _AMT.findall(c)
+                    amts.append(int(a[-1].replace(",", "")) if a else None)
+                rows.append((r if isinstance(r, tuple) else None, amts, it))
+            if prev and rows and all(x[0] is None for x in rows) and len(rows) == len(prev):
+                rows = [(pr, x[1], x[2] if len(x) > 2 else "") for pr, x in zip(prev, rows)]
+            for x in rows:
+                if len(x) < 3 or not x[0]: continue
+                r, amts, it = x
+                if cols and len(amts) == len(cols):
+                    for t, y in zip(cols, amts):
+                        if t and y: out.append((t, r, y))
+                elif len(amts) == 1 and amts[0] and (_typ(it) or (cols and len(cols) == 1 and cols[0])):
+                    out.append((_typ(it) or cols[0], r, amts[0]))
+            rr = [x[0] for x in rows if len(x) > 2]
+            if rr and any(rr): prev = rr
+    return out
 def _whit(r, w):
     lo, hi = r
     return lo <= w <= hi if lo is not None else (hi * 0.6 <= w <= hi)
-WEIGHT_ROWS = [("〜5kg（猫・小型犬）", 4.5), ("5〜10kg（小型犬・中型犬）", 9.5), ("15〜20kg（中型犬）", 19.5), ("35〜40kg（大型犬）", 39.5)]
+WEIGHT_ROWS = [("5kgほど（猫・小型犬）", 4.5), ("10kgほど（小型犬・中型犬）", 9.5), ("20kgほど（中型犬）", 19.5), ("40kgほど（大型犬）", 39.5)]  # 批判係 12/21 should1：その体重の子の料金
 WEIGHT_TYPES = [("goudou", "合同火葬"), ("kobetsu", "個別火葬（おまかせ）"), ("tachiai", "立ち会い火葬")]
 W_MIN_N = 5
 def _wcell(w, t):
     v = {}
     for f in _CMP:
-        got = [y for tt, r, y in _wtiers(f.get("price")) if tt == t and _whit(r, w)]
+        got = [y for tt, r, y in _wtiers(f.get("price")) + _more_tiers(f) if tt == t and _whit(r, w)]
         if got: v[f["name"]] = min(got)
     for n, kind, _u, tiers in _GB.CREMATION:
         y = _GB._price(tiers, w)
@@ -108,10 +160,11 @@ def _wcell(w, t):
     vals = sorted(v.values())
     return dict(n=len(vals), med=(_yen(_st.median(vals)) if len(vals) >= W_MIN_N else None))
 WEIGHT = {(w, t): _wcell(w, t) for _l, w in WEIGHT_ROWS for t, _n in WEIGHT_TYPES}
-def _wtxt(c): return f"{c['med']}（{c['n']}施設）" if c["med"] else (f"—（{c['n']}施設）" if c["n"] else "—")
+def _wtxt(c): return c["med"] or "—"  # マスは金額だけ。数えた施設の数は表の下の注に（批判係 12/21 should3・A2）
 W_TABLE = [["体重"] + [n for _t, n in WEIGHT_TYPES]] + [[l] + [_wtxt(WEIGHT[(w, t)]) for t, _n in WEIGHT_TYPES] for l, w in WEIGHT_ROWS]
 W5 = {t: WEIGHT[(4.5, t)] for t, _n in WEIGHT_TYPES}
 W_N5 = max(c["n"] for c in W5.values())
+W_NLO, W_NHI = min(c["n"] for c in WEIGHT.values()), max(c["n"] for c in WEIGHT.values())
 
 ENV_CHIP = ("環境省「犬と猫のマイクロチップ情報登録に関するQ&A」", "https://www.env.go.jp/nature/dobutsu/aigo/pickup/chip_qa.html")
 MITO = ("水戸市「犬の死亡届」（30日以内・窓口・郵送・電子申請）", "https://www.city.mito.lg.jp/site/doubutsuaigo/2764.html")
@@ -207,16 +260,17 @@ dict(slug="pet-died-first",
 
 dict(slug="pet-cremation-types",
  title=f"ペット火葬の費用（料金）の相場｜犬・猫の体重別、{N_MED}施設の公式料金",
- seo_title=f"ペット火葬の費用（料金）の相場｜犬・猫の体重別、{N_MED}施設の公式料金",
- desc=f"ペット火葬の費用（料金）の相場を犬・猫の体重別に。全国{N_MED}施設の公式サイトの料金を集め、猫・小型犬（5kgまで）の真ん中は合同火葬{W5['goudou']['med']}・個別火葬{W5['kobetsu']['med']}・立ち会い火葬{W5['tachiai']['med']}。10kg・20kg・40kgの子、合同・個別・立ち会い・訪問火葬のちがい、自治体とのちがいもまとめました。",
+ seo_title="ペット火葬の費用（料金）の相場｜犬・猫の体重別",  # 検索結果で切れないように短く。施設の数は説明文に（批判係 12/21 consider）
+ desc=f"ペット火葬の費用（料金）の相場を犬・猫の体重別に。全国{N_MED}施設の公式サイトの料金を集め、5kgほどの猫・小型犬の真ん中は合同火葬{W5['goudou']['med']}・個別火葬{W5['kobetsu']['med']}・立ち会い火葬{W5['tachiai']['med']}。10kg・20kg・40kgの子、合同・個別・立ち会い・訪問火葬のちがい、自治体とのちがいもまとめました。",
  lede="ペットの火葬の費用は、体重と火葬の種類（合同・個別・立ち会い）で大きく変わります。全国の民間の施設が公式サイトに書いている料金から、うちの子の体重のときの相場をまとめました。",
  img="senior.jpg", img_alt="やわらかいマットの上でブランケットをかけて休むシニア犬",
  published="2026-11-02", modified="2026-12-21", category="procedure",
  sections=[
-  (f"先に答え：ペット火葬の費用の真ん中は、猫・小型犬（5kgまで）で合同{W5['goudou']['med']}・個別{W5['kobetsu']['med']}・立ち会い{W5['tachiai']['med']}。体重が重いほど上がります", [
+  (f"先に答え：ペット火葬の費用の真ん中は、5kgほどの猫・小型犬で合同{W5['goudou']['med']}・個別{W5['kobetsu']['med']}・立ち会い{W5['tachiai']['med']}。体重が重いほど上がります", [
    ("table", W_TABLE),
-   ("ul", ["数字は、全国の民間のペット火葬場・霊園が公式サイトに書いている料金（2026年11月に確認）のうち、その体重に当てはまる区分の金額の真ん中です。かっこの中は数えた施設の数",
-           f"「—」は、その体重の料金を書いている施設が{W_MIN_N}施設より少なく、目安にならないので出していません。大型犬は下の記事に施設ごとの料金をのせています",
+   ("ul", ["それぞれの体重の子の料金です。軽い子はこれより安いことが多いです",
+           f"数字は、全国の民間のペット火葬場・霊園が公式サイトに書いている料金（2026年11月時点）のうち、その体重に当てはまる区分の金額の真ん中です。数えた施設は1つの欄につき{W_NLO}〜{W_NHI}施設",
+           *([f"「—」は、その体重の料金を書いている施設が{W_MIN_N}施設より少なく、目安にならないので出していません"] if any(not c["med"] for c in WEIGHT.values()) else []),
            "合同火葬はお骨が返らない、個別火葬（おまかせ）はお骨が骨つぼで返る、立ち会い火葬は家族でお骨を拾う、のちがいです",
            "多くは「〜から」の金額です。見積もりは書いたもので。骨つぼ・お迎え・休日の料金が含まれるかを確かめます"]),
    ("links", [("猫の火葬の料金と選び方", "/guide/pet-cremation-cat/"), ("大型犬・超大型犬の火葬（40kg・50kgをこえる子）", "/guide/pet-cremation-large-dog/")]),
@@ -230,7 +284,7 @@ dict(slug="pet-cremation-types",
    "会社によって呼び方がちがいます（「一任個別火葬」「家族立ち会い火葬」「お別れ火葬」など）。名前ではなく、お骨が返るか、立ち会えるかで比べてください。",
   ]),
   (f"料金の相場：{N_MED}施設の公式サイトの料金を並べると", [
-   f"当サイトの「ペットが亡くなったら」の一覧の民間のペット火葬場・霊園のうち、公式サイトに料金が書いてあると記録している施設のうち、料金の区分がそろう{N_MED}施設の料金を（料金が分からない施設と、料金が「例」だけの施設は入れていません）、火葬の種類ごとに並べました。体重の区分があるときは、いちばん小さい区分（猫・小型犬など）の料金です。",
+   f"全国の{N_MED}施設が公式サイトに書いている料金から、火葬の種類ごとに並べました。体重を問わず、いちばん小さい区分（ハムスター・小鳥などをふくむ）の料金なので、上の体重別の表とは物差しがちがいます。",
    ("table", [["種類", "料金を書いていた施設", "安いほうから4分の1", "真ん中", "高いほうから4分の1", "いちばん安い〜高い"],
               ["合同火葬", f"{SG['n']}施設", SG["q1"], SG["med"], SG["q3"], f"{SG['lo']}〜{SG['hi']}"],
               ["個別火葬（おまかせ）", f"{SK['n']}施設", SK["q1"], SK["med"], SK["q3"], f"{SK['lo']}〜{SK['hi']}"],
