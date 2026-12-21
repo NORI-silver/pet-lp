@@ -1,66 +1,32 @@
 {
- "_note": "batch235",
- "search": [],
+ "_note": "batch236",
+ "search": [
+  {
+   "pref": "",
+   "q": "こうの動物病院 出雲市 塩冶町",
+   "id": "S:出雲市:0"
+  },
+  {
+   "pref": "",
+   "q": "斐川動物医療センター",
+   "id": "S:出雲市:1"
+  },
+  {
+   "pref": "",
+   "q": "ふくま獣医科医院 出雲市 湖陵町",
+   "id": "S:出雲市:2"
+  }
+ ],
  "fetch": [
   {
    "pref": "",
-   "url": "https://www.city.handa.lg.jp/machi/dobutsu/1006883/1005531/1003227.html",
+   "url": "https://kounodoubutubyouin.com/",
    "id": "N:0",
-   "city": "半田市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.yonago.lg.jp/29827.htm",
-   "id": "N:1",
-   "city": "米子市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.hirosaki.aomori.jp/kurashi/kankyo/2023-0405-1302-49.html",
-   "id": "N:2",
-   "city": "弘前市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.niiza.lg.jp/soshiki/15/dogonestop.html",
-   "id": "N:3",
-   "city": "新座市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.akishima.lg.jp/kurashi/seikatsu/1002559/1002565.html",
-   "id": "N:4",
-   "city": "昭島市",
-   "gid": "list",
-   "noscript": true,
-   "follow": "",
-   "max": 1
-  },
-  {
-   "pref": "",
-   "url": "https://www.city.izumo.shimane.jp/www/contents/1640225354625/index.html",
-   "id": "N:5",
    "city": "出雲市",
-   "gid": "list",
+   "gid": "new",
    "noscript": true,
-   "follow": "",
-   "max": 1
+   "follow": "^(?!.*(wp-json|/api/|rest_route|/feed|feed/|\\.css|\\.js|xmlrpc|oembed|\\.jpg|\\.jpeg|\\.png|\\.gif|\\.pdf|/tag/|/category/|/20\\d\\d/|blog|news|recruit|staff)).*(?i:access|info|about|clinic|guide|hour|time|annai|shinryo|sinryou|sinryo|medical|service|menu|price|ryokin|fee|hospital|outline|gaiyo|byoin|byouin|first|beginner|faq|qa|question|feature|exotic|診療|案内|アクセス|よくある|料金|概要|初めて|はじめて)",
+   "max": 5
   }
  ]
 }
