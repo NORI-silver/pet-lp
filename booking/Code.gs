@@ -879,7 +879,7 @@ function extReceipt_(r, fv, status, due, t) {
       body: r['お名前'] + ' 様\n\n' + intro + '\nこれは予約確定ではありません。お申し込みを選ぶまで、お名前とご連絡先はお相手にお伝えしません。\n\n' +
         extRows_(cat, fv, false).map(function (x) { return '■ ' + x[1] + '：' + x[2]; }).join('\n') + '\n\n' + next +
         '\n■ 受付番号：' + r['受付番号'] + '\n\n――――――――――\nこのメールへのご返信は、' + b + 'の運営者に届きます。\n' + b + '　https://pet.shiokonbu.com/' });
-  } catch (e) { try { notifyAdmin_('[受付メールの送信未確認]', r['受付番号']); } catch (_) {} }
+  } catch (e) { alts = 0; try { notifyAdmin_('[受付メールの送信未確認]', r['受付番号']); } catch (_) {} }
   return alts;
 }
 function extSendCompany_(cat, t, id, fv, due, test) {
