@@ -151,7 +151,7 @@ assert.ok(!ownerMail().some(m=>/ご連絡先をお伝えしました/.test(m.sub
 assert.match(ownerMail().at(-1).subject,/連絡先の送信を確認できません/);
 
 reset([form()]); post(); r=rows[0]; page('xans',r,{v:'yes'}); page('xchoose',r);
-assert.match(page('xformng',r).title,/正しくありません/);
+assert.match(page('xformng',r).title,/変更していません/);
 assert.match(page('xformfail',r,{go:''}).title,/送信未確認を記録/);
 assert.match(page('xformfail',r).title,/記録しました/);
 assert.equal(r['結果'],c.XREQ_ST.CHOICE_UNKNOWN);
