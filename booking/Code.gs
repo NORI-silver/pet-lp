@@ -844,9 +844,9 @@ function extCreateLocked_(cat, fid, t, o) {
   var r = { _row: sh.getLastRow() };
   XREQ_COLS.forEach(function (h, i) { r[h] = data[i]; });
   var status = queue ? 'queued' : extDispatch_(sh, x.head, r, t, o.fv, due);
-  extReceipt_(r, o.fv, status, due);
+  var alts = extReceipt_(r, o.fv, status, due, t);
   try { notifyAdmin_((test ? '[テスト] ' : '') + '[提携していない会社への問い合わせ] ' + t.name, id + ' ' + EXT_CATS[cat] + ' / ' + o.name + ' 様' + '\n\n' + o.text); } catch (err) {}
-  return { ok: true, id: id, status: status, queued: status !== 'sent', send_at: status === 'sent' ? extFmt_(now) : null, due: status === 'sent' ? extFmt_(due) : null };
+  return { ok: true, id: id, status: status, slow: !!t.find && status !== 'sent', alts: alts || 0, queued: status !== 'sent', send_at: status === 'sent' ? extFmt_(now) : null, due: status === 'sent' ? extFmt_(due) : null };
 }
 function extDispatch_(sh, head, r, t, fv, due) {
   // MailApp成功と記録の間で中断しても、未確認行を再送しない。
@@ -863,11 +863,15 @@ function extRecordSent_(sh, head, r, source) {
   xset_(sh, head, r._row, '送信確認', source);
   xset_(sh, head, r._row, '結果', XREQ_ST.WAIT);
 }
-function extReceipt_(r, fv, status, due) {
-  var cat = r['分野'], b = extBrand_(cat), test = r['テスト'] === '○', sent = status === 'sent';
+function extReceipt_(r, fv, status, due, t) {
+  var cat = r['分野'], b = extBrand_(cat), test = r['テスト'] === '○', sent = status === 'sent', w = cat === 'taxi' ? '会社' : '施設', alts = 0;
   var intro = sent ? r['会社'] + ' にお問い合わせをお送りしました。' : 'お問い合わせを受け付けました。' +
     (status === 'unknown' || status === 'preview' ? '施設・会社に送信できたことは確認できていません。' : '施設・会社への送信が確認できたら、メールでお知らせします。');
   var next = sent ? '■ このあと\n・' + extFmt_(due) + 'ごろまでにお返事がないときは、ほかの候補をご案内します。\n・「お受けできる」とお返事があったら、このメールアドレスにお知らせします。\n'
+    : t && t.find ? (function () { // 送り先をまだ確認中の会社：受付の時点で、ほかの候補を出す（2026-12-21 当日の依頼が、送れないと分かるまで9時間かかった）
+        var alt = extAltText_(r, false); alts = (alt.match(/a=xmore/g) || []).length;
+        return '\n■ ' + r['会社'] + ' について\n送り先を確認しているため、届くまで時間がかかることや、お送りできないことがあります。お急ぎのときは、ほかの' + w + 'にもあわせて聞いてみてください。\n' + alt + '\n';
+      })()
     : (cat === 'hotel' ? '\nお急ぎの場合は、このメールの後の連絡を待たず、ほかの施設もお探しください。\n' + extAltText_(r, true) + '\n' : '');
   try {
     MailApp.sendEmail({ to: test ? adminEmail_() : r['メール'], name: b,
@@ -876,6 +880,7 @@ function extReceipt_(r, fv, status, due) {
         extRows_(cat, fv, false).map(function (x) { return '■ ' + x[1] + '：' + x[2]; }).join('\n') + '\n\n' + next +
         '\n■ 受付番号：' + r['受付番号'] + '\n\n――――――――――\nこのメールへのご返信は、' + b + 'の運営者に届きます。\n' + b + '　https://pet.shiokonbu.com/' });
   } catch (e) { try { notifyAdmin_('[受付メールの送信未確認]', r['受付番号']); } catch (_) {} }
+  return alts;
 }
 function extSendCompany_(cat, t, id, fv, due, test) {
   var live = EXT_LIVE && !test, b = extBrand_(cat);
@@ -1027,7 +1032,7 @@ function extAltText_(r, onlyBrowse) {
   var back = extBackUrl_(cat);
   if (onlyBrowse || extUseTimePassed_(r, Date.now()) || (cat === 'taxi' && !extStoredUseTime_(r, Date.now()))) list = [];
   if (!list.length) return '\nほかの' + w + 'は、こちらからお探しいただけます。\n' + back;
-  return '\n同じ内容で、ほかの' + w + 'にも聞けます（押すとすぐにお問い合わせします。お名前とご連絡先は、申し込むまでお伝えしません）。\n' +
+  return '\n同じ内容で、ほかの' + w + 'にも聞けます（押すと確認の画面が開き、そこで「問い合わせる」を押したときだけお送りします。お名前とご連絡先は、申し込むまでお伝えしません）。\n' +
     list.map(function (x) { return '▼ ' + x[1] + ' にも聞く\n' + xUrl_('xmore', r['受付番号'], '&f=' + encodeURIComponent(x[0])); }).join('\n') + '\n\nほかの' + w + 'も、こちらからお探しいただけます。\n' + back;
 }
 function extBackUrl_(cat) {
@@ -1058,9 +1063,12 @@ function extMorePage_(q) {
   if (dup) return page_('受け付け済みです', '<p>' + esc_(dup['会社']) + ' へのお問い合わせは受け付け済みです（受付番号 ' + esc_(dup['受付番号']) + '）。</p>');
   var t = extTarget_(cat, f);
   if (!t) return page_('お問い合わせできません', '<p>この' + (cat === 'taxi' ? '会社' : '施設') + 'には、いまこのサイトからお問い合わせできません。</p>');
+  // 開いただけでは送らない（メールのリンクの自動チェックでも送られないように）。押したときだけ送る
+  if (q.go !== '1') return page_(t.name + ' にも聞く', '<p>' + esc_(t.name) + ' に、同じ内容でお問い合わせします。お名前とご連絡先は、申し込むまでお伝えしません。</p>' +
+    '<form method="get" action="' + esc_(linkBase_()) + '" target="_top">' + hidden_('a', 'xmore') + hidden_('id', q.id) + hidden_('f', f) + hidden_('k', q.k) + hidden_('go', '1') + '<button type="submit">問い合わせる</button></form>');
   t.fid = f;
   var fv = {}; try { fv = JSON.parse(r['項目JSON'] || '{}'); } catch (e) {}
-  var res = extCreate_(cat, f, t, { name: r['お名前'], email: r['メール'], tel: r['電話'], text: r['内容'], page: r['ページ'], fv: fv, alts: String(r['ほかの候補'] || '').split(',').filter(Boolean), from: root, pickupAt: cat === 'taxi' ? extStoredUseTime_(r, Date.now()) : 0,
+  var res = extCreateLocked_(cat, f, t, { name: r['お名前'], email: r['メール'], tel: r['電話'], text: r['内容'], page: r['ページ'], fv: fv, alts: String(r['ほかの候補'] || '').split(',').filter(Boolean), from: root, pickupAt: cat === 'taxi' ? extStoredUseTime_(r, Date.now()) : 0,
     useAt: cat === 'hotel' ? extStoredUseTime_(r, Date.now()) : 0 });
   if (!res.ok) return page_('お問い合わせできませんでした', '<p>' + (res.error === 'no_reply_company' ? 'この' + (cat === 'taxi' ? '会社' : '施設') + 'は、しばらくお返事がないため、いまはお問い合わせしていません。' : 'もう一度お試しください。') + '</p>');
   return page_('お問い合わせを受け付けました', '<p>' + (res.status === 'sent' ? 'お送りしました。' : 'この画面は受付のご案内で、施設・会社への送信や予約の確定をお知らせするものではありません。') + 'お名前とご連絡先は、申し込むまでお伝えしません。</p>');
@@ -1995,7 +2003,7 @@ function doGet(e) {
     if (q.a === 'freply' || q.a === 'fchoose') { PAGE_BRAND = FAC_SITE_NAME; return q.a === 'freply' ? facReplyPage_(q) : facChoosePage_(q); }
     if (q.a === 'xans') return extWithLock_(function () { return extAnsPage_(q); });
     if (q.a === 'xchoose') return extWithLock_(function () { return extChoosePage_(q); });
-    if (q.a === 'xmore') return extMorePage_(q);
+    if (q.a === 'xmore') return q.go === '1' ? extWithLock_(function () { return extMorePage_(q); }) : extMorePage_(q); // 重なりの判定と送信を1つのロックの中で
     if (q.a === 'xopt') return extOptPage_(q);
     if (q.a === 'xformng') return extWithLock_(function () { return extFormNgPage_(q); });
     if (q.a === 'xformsent') return extFormSentPage_(q);

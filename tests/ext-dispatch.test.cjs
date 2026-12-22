@@ -225,3 +225,32 @@ advance(1);
 assert.match(post().id,/^X\d{11}$/);
 assert.equal(c.extBackUrl_('sougi'), 'https://pet.shiokonbu.com/sougi/');
 console.log('Nonpartner dispatch, cutoff, legacy and choice regression checks passed.');
+
+// 送り先をまだ確認中の施設：受付の時点で、ほかの候補を出す。候補のリンクは開いただけでは送らない（2026-12-22 鏡・関）
+reset([ok('PHother')]);
+res=c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHnew',fname:'送り先なし施設',name:'飼い主',email:owner,fields:JSON.stringify([['days','12月21日 18時〜12月22日']]),page:'/pet-hotel/aichi/x/',alts:'PHother'}});
+assert.equal(res.status,'manual'); assert.equal(res.slow,true); assert.equal(res.alts,1);
+assert.match(ownerMail()[0].body,/送り先を確認しているため/);
+assert.match(ownerMail()[0].body,/a=xmore/);
+assert.match(ownerMail()[0].body,/確認の画面が開き/);
+assert.equal(providerMail().length,0);
+{
+  const id=rows[0]['受付番号'], f='PHother', k=c.sign_(id+':xmore&f='+encodeURIComponent(f));
+  let n=rows.length, pm=providerMail().length;
+  let pg=c.doGet({parameter:{a:'xmore',id,f,k}});
+  assert.match(pg.html,/問い合わせる<\/button>/);
+  assert.equal(rows.length,n); assert.equal(providerMail().length,pm);
+  c.doGet({parameter:{a:'xmore',id,f,k,go:'1'}});
+  assert.equal(rows.length,n+1); assert.equal(providerMail().length,pm+1);
+  c.doGet({parameter:{a:'xmore',id,f,k,go:'1'}});
+  assert.equal(rows.length,n+1); assert.equal(providerMail().length,pm+1);
+}
+// 送り先がある施設では、候補のリンクを出さない文のまま（slow ではない）
+reset([ok(),ok('PHother')]); res=post(); assert.equal(res.slow,false);
+{
+  const r0=rows[0]; r0['ほかの候補']='PHother'; const count=providerMail().length;
+  const f='PHother', id=r0['受付番号'], k=c.sign_(id+':xmore&f='+f);
+  c.doGet({parameter:{a:'xmore',id,f,k}});
+  assert.equal(providerMail().length,count);
+}
+console.log('Nonpartner find-route alternatives and xmore confirmation checks passed.');
