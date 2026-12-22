@@ -127947,47 +127947,6 @@
    ]
   },
   {
-   "id": "PHtf279a4f",
-   "name": "キャットシッタ-Loop",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "横浜市保土ケ谷区",
-   "url": "https://www.cs-loop.com/",
-   "services": "ペットホテル、ペットシッター",
-   "facts": [
-    {
-     "k": "対応エリア",
-     "v": "神奈川区（一部）・泉区（一部）・瀬谷区（一部）などの 近郊地域または相鉄線鶴ヶ峰駅より片道45分程度が対象サービスエリアになります。 現在、大和・ゆめが丘・湘南台駅には訪問していません 。",
-     "src": "https://www.cs-loop.com/area.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "お支払い方法は、「横浜銀行 振り込み」または「現金」のみです。",
-     "src": "https://www.cs-loop.com/rate.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "30分以内エリアのみ、1日2回の訪問 5,800円にてシッティング可能です。",
-     "src": "https://www.cs-loop.com/rate.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "様子の報告",
-     "v": "また、写真が撮れなかった場合はレポートのみの対応になります。",
-     "src": "https://www.cs-loop.com/info.html",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PHta17dba2",
    "name": "アンドペット",
    "prefs": [
@@ -128143,48 +128102,6 @@
      "checked": "2026-11-30"
     }
    ]
-  },
-  {
-   "id": "PHt8ec1c3b",
-   "name": "DogRelaxing高島平教室",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "板橋区",
-   "url": "https://dogrelaxing.com/",
-   "services": "ペットホテル、しつけ",
-   "facts": [
-    {
-     "k": "定休日",
-     "v": "10:00-17:00（不定休）",
-     "src": "https://dogrelaxing.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "パピーは、ワクチンを2回接種してから2週間たっていれば通えます。",
-     "src": "https://dogrelaxing.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "送迎は、行きが9:00〜10:00、帰りが17:00〜18:00です（教室から7km圏内が目安）。",
-     "src": "https://dogrelaxing.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "※クレジットカードのみのお支払いとなります。",
-     "src": "https://dogrelaxing.com/flow/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23",
-   "pickup": true
   },
   {
    "id": "PH011",
@@ -129710,42 +129627,6 @@
      "k": "定休日",
      "v": "休 日 ・1月1日~3日 ・トリミング定休日:不定休",
      "src": "https://www.tonton.ne.jp/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
-   "id": "PH-HT031",
-   "name": "PINOキャットシッターサービス",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://www.pinocatsitter.com/",
-   "city": "札幌市",
-   "services": "ペットホテル",
-   "addr": "北海道札幌市豊平区西岡3条11丁目12-13-2F",
-   "cat": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 9：00～21：00",
-     "src": "https://www.pinocatsitter.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "※1 1回の滞在時間は駐車場との往復時間を含め60分まで。お世話内容や猫ちゃんの状況等により前後いたします。",
-     "src": "https://www.pinocatsitter.com/menu",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "ワクチン接種証明書ご提示のお願い",
-     "src": "https://www.pinocatsitter.com/",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -145311,6 +145192,143 @@
     "src": "https://tokyo-owl.cafe.to/page/hotel",
     "checked": "2026-12-22",
     "note": "フクロウ宿泊は公式確認済み。犬猫向けホテル一覧が未指定の施設を犬に適合と判定するため、犬猫宿泊の確認または鳥向け検索対応まで掲載保留。閉業ではない。"
+   }
+  },
+  {
+   "id": "PHtf279a4f",
+   "name": "キャットシッタ-Loop",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "横浜市保土ケ谷区",
+   "url": "https://www.cs-loop.com/",
+   "services": "ペットホテル、ペットシッター",
+   "facts": [
+    {
+     "k": "対応エリア",
+     "v": "神奈川区（一部）・泉区（一部）・瀬谷区（一部）などの 近郊地域または相鉄線鶴ヶ峰駅より片道45分程度が対象サービスエリアになります。 現在、大和・ゆめが丘・湘南台駅には訪問していません 。",
+     "src": "https://www.cs-loop.com/area.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "お支払い方法は、「横浜銀行 振り込み」または「現金」のみです。",
+     "src": "https://www.cs-loop.com/rate.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "30分以内エリアのみ、1日2回の訪問 5,800円にてシッティング可能です。",
+     "src": "https://www.cs-loop.com/rate.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "様子の報告",
+     "v": "また、写真が撮れなかった場合はレポートのみの対応になります。",
+     "src": "https://www.cs-loop.com/info.html",
+     "by": "site",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-23",
+   "unpublished_status": {
+    "state": "not_lodging_at_this_location",
+    "src": "https://www.cs-loop.com/rate.html",
+    "checked": "2026-12-22",
+    "note": "公式案内は飼い主宅への訪問シッティング。料金は飼い主宅までの所要時間と訪問回数に基づくため、ホテルの宿泊扱いから除外。サービス終了の判断ではない。"
+   }
+  },
+  {
+   "id": "PHt8ec1c3b",
+   "name": "DogRelaxing高島平教室",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "板橋区",
+   "url": "https://dogrelaxing.com/",
+   "services": "ペットホテル、しつけ",
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "10:00-17:00（不定休）",
+     "src": "https://dogrelaxing.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "パピーは、ワクチンを2回接種してから2週間たっていれば通えます。",
+     "src": "https://dogrelaxing.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "送迎は、行きが9:00〜10:00、帰りが17:00〜18:00です（教室から7km圏内が目安）。",
+     "src": "https://dogrelaxing.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "※クレジットカードのみのお支払いとなります。",
+     "src": "https://dogrelaxing.com/flow/",
+     "by": "site",
+     "checked": "2026-11-23"
+    }
+   ],
+   "checked": "2026-11-23",
+   "pickup": true,
+   "unpublished_status": {
+    "state": "not_lodging_at_this_location",
+    "src": "https://dogrelaxing.com/wellness/",
+    "checked": "2026-12-22",
+    "note": "デイスクール利用家庭向けの一時的な預かりサポートを事業者がペットホテルではないと明記。ホテル一覧から除外。教室やサポートの営業終了を示すものではない。"
+   }
+  },
+  {
+   "id": "PH-HT031",
+   "name": "PINOキャットシッターサービス",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://www.pinocatsitter.com/",
+   "city": "札幌市",
+   "services": "ペットホテル",
+   "addr": "北海道札幌市豊平区西岡3条11丁目12-13-2F",
+   "cat": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 9：00～21：00",
+     "src": "https://www.pinocatsitter.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "※1 1回の滞在時間は駐車場との往復時間を含め60分まで。お世話内容や猫ちゃんの状況等により前後いたします。",
+     "src": "https://www.pinocatsitter.com/menu",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "ワクチン接種証明書ご提示のお願い",
+     "src": "https://www.pinocatsitter.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    }
+   ],
+   "unpublished_status": {
+    "state": "not_lodging_at_this_location",
+    "src": "https://www.pinocatsitter.com/",
+    "checked": "2026-12-22",
+    "note": "公式案内は猫が留守番する飼い主宅への訪問シッティング。事務所での宿泊サービスではないためホテル一覧から除外。サービス終了の判断ではない。"
    }
   }
  ]
