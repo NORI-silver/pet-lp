@@ -1,0 +1,154 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = process.env.EXT_TEST_SOURCE === 'stdin' ? fs.readFileSync(0, 'utf8') : fs.readFileSync(require('node:path').join(__dirname, '../booking/Code.gs'), 'utf8');
+const NativeDate = Date;
+let millis, quota, sends, rows, routes, failsProvider, adminEvents;
+const address = 'operator@example.test', owner = 'owner@example.test', provider = 'provider@example.test';
+const c = { Date: class extends Date { constructor(...a) { super(...(a.length ? a : [millis])); } static now() { return millis; } },
+  Utilities: { getUuid: () => 'fake-uid-123', formatDate: (d, tz, fmt) => {
+    assert.equal(tz, 'Asia/Tokyo'); const f = new NativeDate(+d + 9 * 3600e3).toISOString();
+    const [y,m,day,h,min,sec] = f.match(/\d+/g);
+    if (fmt === 'yyyyMMdd') return y+m+day;
+    if (fmt === 'MMddHHmmss') return m+day+h+min+sec;
+    if (fmt === 'H') return '' + Number(h);
+    if (fmt === 'M月d日 H:mm') return Number(m)+'月'+Number(day)+'日 '+Number(h)+':'+min;
+    if (fmt === 'yyyy-MM-dd') return y+'-'+m+'-'+day;
+    if (fmt === "yyyy-MM-dd'T'10:00:00+09:00") return y+'-'+m+'-'+day+'T10:00:00+09:00';
+    throw Error(fmt);
+  }},
+  SpreadsheetApp: {flush() {}, getActive() {return {};}},
+  LockService: {getScriptLock: () => ({waitLock(){}, releaseLock(){}})},
+  MailApp: {
+    sendEmail(e) { if (e.to === provider && failsProvider) throw Error('fake send error'); sends.push(e); },
+    getRemainingDailyQuota() {return quota;}
+  }
+};
+vm.createContext(c);
+vm.runInContext(source, c, {filename: 'Code.gs'});
+const req = {
+  appendRow(values) { rows.push(Object.fromEntries(c.XREQ_COLS.map((h,i)=>[h,values[i]]))); rows.at(-1)._row = rows.length+1; },
+  getLastRow() {return rows.length+1;},
+  getRange(row,col) { return {setValue(v){ rows[row-2][c.XREQ_COLS[col-1]]=v; }}; }
+};
+const routeSheet = {};
+Object.assign(c, {
+  adminEmail_: () => address, notifyAdmin_: (...a) => adminEvents.push(a), json_: x=>x, log_: e => { throw Error(e); },
+  extIsPartner_: () => false, sign_: s => 'signed-'+s, linkBase_: () => 'https://example.test/',
+  page_: (title,html) => ({title,html}), xlistSheet_ : () => routeSheet, xreqSheet_: () => req,
+  xrows_: sh => sh === req ? {head:c.XREQ_COLS,rows:rows.map(r=>({...r}))} : {head:c.XLIST_COLS,rows:routes.map(r=>({...r}))}
+});
+const ok = (fid='PHtest') => ({'分野':'hotel','ID':fid,'名前':'試験施設','メール':provider,'受け取り':'受け取る'});
+const form = () => ({...ok(), 'メール':'', 'フォーム':'https://provider.example.test/request'});
+const ownerMail = () => sends.filter(m=>m.to===owner);
+const providerMail = () => sends.filter(m=>m.to===provider);
+function reset(nextRoutes) {
+  millis = NativeDate.parse('2026-12-21T05:33:00Z'); quota=100; sends=[]; rows=[]; routes=nextRoutes; failsProvider=false; adminEvents=[]; c.EXT_LIVE=true;
+}
+function post({fid='PHtest', days='12月21日 18時〜12月22日', cat='hotel', pickup_at='', name='飼い主'}={}) {
+  return c.doPost({parameter:{kind:'ext_ask',cat,fid,fname:'試験施設',name,email:owner,fields:JSON.stringify([['days',days]]),page:'/pet-hotel/aichi/facility/anything/',pickup_at}});
+}
+function page(action, row, extras={}) {
+  const q = {a:action,id:row['受付番号'],go:'1',...extras};
+  q.k = 'signed-'+q.id+':'+action+(action==='xans'?'&v='+q.v:'');
+  return c.doGet({parameter:q});
+}
+function advance(minutes){ millis += minutes * 60e3; }
+function checkNoReply() { assert.ok(!ownerMail().some(m=>/から、お返事がありません|からお返事がありません/.test(m.subject+'\n'+m.body))); }
+
+reset([]);
+let res=post(), r=rows[0];
+assert.equal(res.status,'manual');
+assert.equal(r['結果'],c.XREQ_ST.MANUAL);
+assert.equal(r['送信日時'],'');
+assert.equal(res.due,null);
+assert.equal(ownerMail().length,1);
+assert.match(ownerMail()[0].subject,/受け付けました/);
+assert.match(ownerMail()[0].body,/https:\/\/pet\.shiokonbu\.com\/pet-hotel\/\s*$/m);
+assert.doesNotMatch(ownerMail()[0].body,/facility\/anything|をお送りしました/);
+assert.equal(providerMail().length,0);
+assert.equal(sends.filter(m=>m.to===address).length,1);
+assert.match(sends.find(m=>m.to===address).body,/xformsent/);
+advance(125); c.extTick();
+assert.equal(r['結果'],c.XREQ_ST.SKIP);
+assert.match(ownerMail().at(-1).subject,/送信を確認できません/);
+checkNoReply();
+
+reset([form()]);
+res=post(); r=rows[0]; advance(20);
+assert.match(c.doGet({parameter:{a:'xformsent',id:r['受付番号'],k:'false',go:'1'}}).title,/正しくありません/);
+assert.equal(r['送信日時'],'');
+assert.match(page('xformsent', r,{go:''}).title,/送信を記録/);
+assert.equal(r['送信日時'],'');
+assert.match(page('xformsent', r).title,/記録しました/);
+assert.equal(r['送信確認'],'manual');
+assert.equal(+r['送信日時'],millis);
+assert.match(page('xformsent', r).title,/変更していません/);
+assert.equal(ownerMail().length,2);
+advance(120); c.extTick(); c.extTick();
+assert.equal(r['結果'],c.XREQ_ST.NONE);
+assert.equal(ownerMail().filter(m=>/からお返事がありません/.test(m.subject)).length,1);
+
+reset([ok()]);
+res=post(); r=rows[0];
+assert.equal(res.status,'sent'); assert.equal(r['送信確認'],'email'); assert.equal(providerMail().length,1);
+assert.match(ownerMail()[0].subject,/お送りしました/);
+assert.equal(+r['返事の期限'],millis+2*3600e3);
+assert.equal(page('xans',r,{v:'yes'}).title,'お返事をお送りしました');
+assert.match(page('xchoose',r).title,/お伝えしました/);
+assert.equal(r['結果'],c.XREQ_ST.DONE);
+assert.equal(providerMail().length,2);
+assert.match(ownerMail().at(-1).body,/予約の確定はまだ/);
+
+reset([form()]); post(); r=rows[0];
+page('xans',r,{v:'yes'});
+assert.match(page('xchoose',r).title,/受け付けました/);
+const manualCount=sends.filter(m=>m.to===address).length;
+assert.match(page('xchoose',r).title,/受け付け済み/);
+assert.equal(sends.filter(m=>m.to===address).length,manualCount);
+assert.equal(r['結果'],c.XREQ_ST.CHOICE_PENDING);
+assert.ok(!ownerMail().some(m=>/ご連絡先をお伝えしました/.test(m.subject)));
+assert.match(page('xformdone',r).title,/記録しました/);
+assert.equal(r['結果'],c.XREQ_ST.DONE);
+assert.match(ownerMail().at(-1).subject,/ご連絡先をお伝えしました/);
+
+reset([ok()]); post(); r=rows[0]; page('xans',r,{v:'yes'}); failsProvider=true;
+assert.match(page('xchoose',r).html,/送信は確認できていません/);
+assert.equal(r['結果'],c.XREQ_ST.CHOICE_PENDING);
+assert.ok(!ownerMail().some(m=>/ご連絡先をお伝えしました/.test(m.subject)));
+
+reset([ok()]);
+failsProvider=true; res=post(); r=rows[0];
+assert.equal(res.status,'unknown'); assert.equal(r['結果'],c.XREQ_ST.UNKNOWN);
+advance(130); c.extTick(); checkNoReply();
+assert.equal(r['送信日時'],'');
+reset([ok()]); c.EXT_LIVE=false; res=post();
+assert.equal(res.status,'preview'); assert.equal(providerMail().length,0); assert.equal(rows[0]['送信日時'],'');
+assert.equal(sends.find(m=>m.to===address).subject.includes('まだ送っていません'), true);
+
+reset([ok()]); quota=0; res=post(); assert.equal(res.status,'queued'); assert.equal(providerMail().length,0);
+assert.equal(ownerMail().length,1);
+quota=100; advance(20); c.extTick();
+assert.equal(providerMail().length,1); assert.equal(rows[0]['送信確認'],'email');
+assert.equal(ownerMail().length,2);
+
+reset([ok()]); quota=0; post(); quota=100;
+advance(125); c.extTick();
+assert.equal(providerMail().length,0); assert.equal(rows[0]['結果'],c.XREQ_ST.SKIP); checkNoReply();
+
+reset([ok()]); quota=0; post(); r=rows[0]; quota=100;
+r['送信日時']=new c.Date(); r['結果']=c.XREQ_ST.WAIT; advance(125); c.extTick();
+assert.equal(r['結果'],c.XREQ_ST.UNKNOWN); assert.equal(ownerMail().length,1); checkNoReply();
+
+reset([{...ok(), '分野':'taxi','ID':'Dtest'}]);
+res=post({cat:'taxi',fid:'Dtest',pickup_at:String(millis+6*3600e3)});
+assert.equal(res.status,'sent'); assert.equal(rows[0]['送信確認'],'email');
+assert.equal(+rows[0]['返事の期限'],millis+2*3600e3);
+
+reset([ok('PHccea927')]); res=post({fid:'PHccea927'});
+assert.equal(res.error,'no_route'); assert.equal(rows.length,0); assert.equal(sends.length,0);
+res=post({fid:'phccea927'});
+assert.equal(res.error,'no_route'); assert.equal(rows.length,0);
+reset([ok()]); res=post({days:'今日15時'}); assert.equal(res.error,'too_late'); assert.equal(rows.length,0);
+reset([ok()]); res=post({days:'日程は未定'}); assert.equal(res.status,'sent'); assert.equal(+rows[0]['返事の期限'],millis+2*3600e3);
+console.log('Nonpartner dispatch, cutoff, legacy and choice regression checks passed.');

@@ -281,8 +281,13 @@ var b = new URLSearchParams({kind: partner ? "fac_ask" : "ext_ask", alts: alts.j
 var tp = {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"};
 track("inquiry_submit", tp);
 fetch(GAS, {method: "POST", body: b}).then(function(r){ return r.json(); }).then(function(j){
-if (j && j.ok) { ms.textContent = (j.queued ? j.send_at + "にお送りします。" : "お送りしました。") + "お返事が届いたらメールでお知らせします。" + (j.due ? j.due + "ごろまでにお返事がなければ、ほかの施設をご案内します。" : "その内容で申し込むまで、確定しません。"); track("generate_lead", {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"}); }
-else { track("inquiry_fail", {cat: cat, id: tp.id, from: "facility", reason: String(j && j.error || "unknown").slice(0, 40)}); sd.disabled = false; ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; }
+if (j && j.ok) {
+ms.textContent = partner ? "お送りしました。お返事が届いたらメールでお知らせします。その内容で申し込むまで、確定しません。"
+  : j.status === "sent" ? "施設にお問い合わせをお送りしました。予約はまだ確定していません。"
+  : "お問い合わせを受け付けました。施設への送信や予約の確定をお知らせするものではありません。" + (cat === "hotel" ? "お急ぎの場合は、ほかの施設もお探しください。" : "");
+track("generate_lead", {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"});
+}
+else { track("inquiry_fail", {cat: cat, id: tp.id, from: "facility", reason: String(j && j.error || "unknown").slice(0, 40)}); sd.disabled = false; ms.textContent = j && j.error === "too_late" ? "希望の日時までにお返事が間に合わないため、この施設には送れません。ほかの施設もお探しください。" : "送れませんでした。時間をおいて、もう一度お試しください。"; }
 }).catch(function(){ track("inquiry_fail", {cat: cat, id: tp.id, from: "facility", reason: "network"}); sd.disabled = false; ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
 });
 output.appendChild(sb);
