@@ -97,6 +97,10 @@ assert.equal(+r['返事の期限'],millis+2*3600e3);
 assert.equal(page('xans',r,{v:'yes'}).title,'お返事をお送りしました');
 assert.match(page('xchoose',r).title,/お伝えしました/);
 assert.equal(r['結果'],c.XREQ_ST.DONE);
+assert.equal(r['連絡先送信確認'],'email');
+assert.match(page('xchoose',r).html,/ご連絡先をお伝えしています/);
+r['連絡先送信確認']='';
+assert.match(page('xchoose',r).html,/この画面では確認できません/);
 assert.equal(providerMail().length,2);
 assert.match(ownerMail().at(-1).body,/予約の確定はまだ/);
 
@@ -110,12 +114,23 @@ assert.equal(r['結果'],c.XREQ_ST.CHOICE_PENDING);
 assert.ok(!ownerMail().some(m=>/ご連絡先をお伝えしました/.test(m.subject)));
 assert.match(page('xformdone',r).title,/記録しました/);
 assert.equal(r['結果'],c.XREQ_ST.DONE);
+assert.equal(r['連絡先送信確認'],'manual');
 assert.match(ownerMail().at(-1).subject,/ご連絡先をお伝えしました/);
 
 reset([ok()]); post(); r=rows[0]; page('xans',r,{v:'yes'}); failsProvider=true;
 assert.match(page('xchoose',r).html,/送信は確認できていません/);
-assert.equal(r['結果'],c.XREQ_ST.CHOICE_PENDING);
+assert.equal(r['結果'],c.XREQ_ST.CHOICE_UNKNOWN);
 assert.ok(!ownerMail().some(m=>/ご連絡先をお伝えしました/.test(m.subject)));
+assert.match(ownerMail().at(-1).subject,/連絡先の送信を確認できません/);
+
+reset([form()]); post(); r=rows[0]; page('xans',r,{v:'yes'}); page('xchoose',r);
+assert.match(page('xformng',r).title,/変更していません/);
+assert.match(page('xformfail',r,{go:''}).title,/送信未確認を記録/);
+assert.match(page('xformfail',r).title,/記録しました/);
+assert.equal(r['結果'],c.XREQ_ST.CHOICE_UNKNOWN);
+assert.notEqual(routes[0]['受け取り'],'フォーム不可');
+assert.match(ownerMail().at(-1).body,/最初のお問い合わせへのお返事は受け取っています/);
+assert.match(page('xformfail',r).title,/変更していません/);
 
 reset([ok()]);
 failsProvider=true; res=post(); r=rows[0];
