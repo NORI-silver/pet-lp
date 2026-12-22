@@ -673,7 +673,7 @@ function xset_(sh, head, row, col, val) { var k = head.indexOf(col); if (k >= 0)
 var EXT_NEVER_HOSTS = ['bande.jellybean.jp']; // 連絡しない相手のドメイン（別の名前の店でも、宛先・フォームがここなら送らない。2026-12-04 goodone 船橋習志野店）
 function extNeverHost_(addr) { var h = String(addr || '').toLowerCase().replace(/^.*@/, '').replace(/^https?:\/\//, '').replace(/[\/:?#].*$/, '').replace(/^www\./, ''); return !!h && EXT_NEVER_HOSTS.some(function (n) { return h === n || h.slice(-n.length - 1) === '.' + n; }); }
 // 間違った店舗・サービスを参照していたホテルの古い掲載ID。別分野・公式サイトのドメインは止めない。
-function extWrongHotel_(fid) { return ['phccea927', 'phce14fb8', 'phcfc42e2', 'phd1e7fdf7', 'phta952280', 'pht70cf5c2', 'pht0efd859', 'pht56123ee', 'pht8ae2b58', 'phc205', 'pht59996aa', 'pht5c5c0f2', 'ph-ht194', 'phdef64e94', 'ph-st0282', 'ph-st0918', 'phc040', 'phc100'].indexOf(String(fid).toLowerCase()) >= 0; }
+function extWrongHotel_(fid) { return ['phccea927', 'phce14fb8', 'phcfc42e2', 'phd1e7fdf7', 'phta952280', 'pht70cf5c2', 'pht0efd859', 'pht56123ee', 'pht8ae2b58', 'phc205', 'pht59996aa', 'pht5c5c0f2', 'ph-ht194', 'phdef64e94', 'ph-st0282', 'ph-st0918', 'phc040', 'phc100', 'phk9f7ffa', 'phtc7dce6a', 'phtf279a4f', 'pht8ec1c3b', 'ph-ht031', 'ph-ht276', 'phnk067', 'phke6d40d', 'phnk099', 'phk8160b0', 'phkbbf1db'].indexOf(String(fid).toLowerCase()) >= 0; }
 function extNever_(cat, fid, name, mail, form) { return (cat === 'hotel' && extWrongHotel_(fid)) || extNeverHost_(mail) || extNeverHost_(form) || EXT_NEVER.some(function (x) { return x === fid || String(name || '').indexOf(x) >= 0; }); }
 // 送り先：提携していない会社のメール（止めた会社・連絡しない相手は null）
 // fname を渡したときは、送り先のタブにまだ行のない会社も「送り先をさがして送る」（find）で返す（Nori 2026-12-04「全部出して」）。
