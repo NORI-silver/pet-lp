@@ -664,6 +664,33 @@
    "why": "公式サイトは訪問するペットシッター・散歩代行だけで、店で預かるホテルがない（2026-12-20）"
   },
   {
+   "id": "PHccea927",
+   "name": "ドッグサロン フルフル（豊橋市）",
+   "cat": "hotel",
+   "why": "2026-12-22：愛知県登録簿（動東第181号）は豊橋市の事業所。同名の furu-furu.net は名古屋市内の別事業所。豊橋の宿泊条件・事業者公式の問い合わせ先を確認できないため掲載を止める。",
+   "registry": "https://www.pref.aichi.jp/uploaded/attachment/602391.pdf#page=60",
+   "mismatch_source": "https://furu-furu.net/about",
+   "block_inquiry": true,
+   "legacy_path": "/pet-hotel/aichi/phccea927/",
+   "replacement": "/pet-hotel/aichi/toyohashi-shi/"
+  },
+  {
+   "id": "PHce14fb8",
+   "name": "ドッグサロン アニマルアース 豊橋花園店",
+   "cat": "hotel",
+   "why": "2026-12-22：公式サイトでは宿泊の提供は豊川市の一宮店のみ。花園店のトリミング掲載や一宮店のサービスは別扱い。",
+   "mismatch_source": "https://animal-earth.com/service/pet-hotel/",
+   "block_inquiry": true
+  },
+  {
+   "id": "PHcfc42e2",
+   "name": "ペットシッター Ci（ホテル掲載のみ）",
+   "cat": "hotel",
+   "why": "2026-12-22：施設に預けるホテルではなく、飼い主宅への訪問サービス。訪問シッター掲載は残す。",
+   "mismatch_source": "https://petsitter-ci.com/",
+   "block_inquiry": true
+  },
+  {
    "id": "PHnk067",
    "name": "One Piece",
    "cat": "hotel",
