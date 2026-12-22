@@ -685,7 +685,7 @@ function extTarget_(cat, fid, fname) {
     if (String(r['分野']).trim() !== cat || String(r['ID']).trim() !== fid) continue;
     hit = true;
     var mail = String(r['メール']).trim(), form = String(r['フォーム'] || '').trim(), okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail), okForm = /^https?:\/\/\S+$/.test(form);
-    if ((!okMail && !okForm) || /^(止める|フォーム不可)$/.test(String(r['受け取り']).trim()) || extNever_(cat, fid, r['名前'], mail, form)) return null;
+    if ((!okMail && !okForm) || /^(止める|フォーム不可|×)$/.test(String(r['受け取り']).trim()) || extNever_(cat, fid, r['名前'], mail, form)) return null;
     return { name: String(r['名前']).trim(), email: okMail ? mail : '', form: okMail ? '' : form, keep: String(r['受け取り']).trim() === '受け取る', row: r._row, version: String(r['変えた日時'] || '') };
   }
   if (!hit && fname && !extNever_(cat, fid, fname)) return { name: clip_(fname, 80).trim() || fid, email: '', form: '', find: true, keep: false, row: 0 };
@@ -951,8 +951,11 @@ function extFormNgPage_(q) {
   var sh = xreqSheet_(), x = xrows_(sh), r = x.rows.filter(function (y) { return y['受付番号'] === q.id; })[0];
   if (!r) return page_('見つかりません', '<p>この受付番号は見つかりませんでした。</p>');
   if (q.r) {
-    var fid = String(r['会社ID']), t = extTarget_(r['分野'], fid, r['会社']);
-    if (!EXT_LIVE || r['結果'] !== XREQ_ST.MANUAL || !t || q.r !== extRouteProof_(r['分野'], fid, t))
+    var fid = String(r['会社ID']);
+    var t = !extIsPartner_(r['分野'], fid) && extTarget_(r['分野'], fid, r['会社']);
+    if (!EXT_LIVE || r['テスト'] === '○' || r['結果'] !== XREQ_ST.MANUAL ||
+        !(new Date(r['返事の期限']).getTime() > Date.now()) ||
+        !t || !(t.form || t.find) || q.r !== extRouteProof_(r['分野'], fid, t))
       return page_('変更していません', '<p>現在の送り先には変更を加えていません。</p>');
   }
   if (q.go !== '1') return page_('フォームで送れなかったことにします', '<p>' + esc_(r['会社']) + '（' + esc_(r['受付番号']) + '）を送り先から外し、飼い主さまにほかの候補をご案内します。</p>' +
