@@ -176,6 +176,70 @@
     if (document.getElementById("petForm") || a.closest(".emg-item")) return;
     gtag("event", "outbound_link", {cat: cat || "top", host: a.hostname, from: "page", transport_type: "beacon"});
   }, true);
+  // 問い合わせ画面のどの項目で止まるか（2026-12-22 デザイン係・票 20261222-pet-01）。画面を開いた合図（open_inquiry）から送信（inquiry_submit）までを外から見るだけで、画面と送信のしくみは変えない。
+  // ask_field＝その項目を人が最初に入れたとき／ask_error＝足りなくて止まった項目ごと（どちらも画面を1回開くごとに各項目1回）／
+  // ask_abandon＝送らずに閉じた・ほかの会社を開いた・ページを離れたとき1回（field_name＝最後に入れた項目。prefilled＝先に入っていた内容のまま、none＝何も入っていない）／
+  // ask_return＝ask_abandon のあと、同じ画面に戻って送ったとき（やめた数＝ask_abandon−ask_return）。
+  // 送るのは項目の名前（field_name）・分野（cat）・施設のID だけ。入力した中身は送らない。ask_error は inquiry_invalid・ext_invalid の内訳なので足し合わせない
+  /*ASK*/(function(){
+    var ask = null, base = window.gtag, MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    function send(ev, name){ base("event", ev, {field_name: name, cat: ask.cat, id: ask.id, from: ask.from, transport_type: "beacon"}); }
+    function inputs(){ return [].slice.call(ask.root.querySelectorAll("input,select,textarea")); }
+    function key(el){
+      var m = /^fac_(.+?)(_choices)?$/.exec(el.id || "");
+      return m ? m[1] : el.type === "email" ? "email" : el.tagName === "TEXTAREA" ? "text" : el.tagName === "INPUT" ? "name" : "";
+    }
+    function once(ev, name){ if (name && !ask.done[ev + name]) { ask.done[ev + name] = 1; send(ev, name); } }
+    function leave(){
+      if (!ask || ask.left) return;
+      ask.left = true;
+      send("ask_abandon", ask.last || (inputs().some(function(x){ return x.tagName !== "TEXTAREA" && x.value; }) ? "prefilled" : "none"));
+    }
+    function check(){ if (ask && (!ask.root.isConnected || (ask.root.tagName === "DIALOG" ? !ask.root.open : ask.root.hidden))) { leave(); ask = null; } }
+    function touched(name){ if (name) { ask.last = name; once("ask_field", name); } }
+    function open(p){
+      leave(); ask = null;
+      var root = null;
+      if (p.from === "ext") [].forEach.call(document.querySelectorAll("[data-ext-id]"), function(c){ var b = c.querySelector(".ext-box"); if (!root && b && !b.hidden && c.getAttribute("data-ext-id") === p.id) root = b; });
+      else root = document.querySelector("dialog.fac-dlg[open]");
+      if (root) ask = {root: root, cat: p.cat || "", id: p.id || "", from: p.from || "facility", done: {}, last: "", left: false};
+    }
+    function stopped(why){
+      if (why === "contact") inputs().forEach(function(x){
+        var k = key(x), v = x.value.trim();
+        if (k === "name" && !v) once("ask_error", k);
+        if (k === "email" && !MAIL.test(v)) once("ask_error", v ? "email_format" : k);
+      });
+      else if (why === "step1") [].forEach.call(ask.root.querySelectorAll(".fac-err"), function(x){ var q = x.closest("[data-question]"); once("ask_error", q ? q.getAttribute("data-question") : ""); });
+      else if (why === "when") {
+        var f = document.getElementById("petForm"), no = f && f.elements.pickup && !f.elements.pickup.value.trim();
+        if (no) once("ask_error", "pickup");
+        if (!no || !f.elements.date || !f.elements.date.value) once("ask_error", "date");
+      }
+    }
+    window.gtag = function(){
+      base.apply(this, arguments);
+      if (arguments[0] !== "event") return;
+      try {
+        var ev = arguments[1], p = arguments[2] || {};
+        if (ev === "open_inquiry") open(p);
+        else if (ask && (ev === "inquiry_invalid" || ev === "ext_invalid")) stopped(p.why);
+        else if (ask && ev === "inquiry_submit") { if (ask.left) send("ask_return", ask.last || "none"); ask = null; }
+      } catch (x) {} // 計測の失敗で問い合わせを止めない
+    };
+    // 人が入れたときだけ（さがす欄の内容を apply.js が写した分は isTrusted が false なので数えない）
+    function typed(e){ if (ask && e.isTrusted && ask.root.contains(e.target) && e.target.value) touched(key(e.target)); }
+    document.addEventListener("input", typed, true);
+    document.addEventListener("change", typed, true);
+    document.addEventListener("click", function(e){
+      var c = ask && e.isTrusted && e.target.closest && e.target.closest("[data-choice]"), l = c && ask.root.contains(c) && c.closest(".fac-choice-list");
+      if (l) touched(key(l));
+      check();
+    });
+    document.addEventListener("close", check, true); // 画面を Esc・戻るで閉じたとき
+    document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") leave(); });
+    window.addEventListener("pagehide", leave);
+  })();/*ASK-END*/
 })();
 
 // AIエージェント向けの道具（WebMCP、webmcp.js）。対応したブラウザのときだけ読み込む。見るだけで、どこにも送らない。
