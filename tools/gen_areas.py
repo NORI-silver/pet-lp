@@ -1172,6 +1172,10 @@ from guides_topics44 import HUBS44 as _TOPIC_HUBS44
 _TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS44}
 from guides_topics46 import HUBS46 as _TOPIC_HUBS46
 _TOPIC_HUBS = {**_TOPIC_HUBS, **_TOPIC_HUBS46}
+from guides_gaps import HUBS_GAPS as _GAP_HUBS
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_GAP_HUBS}
+from guides_gaps2 import HUBS_GAPS2 as _GAP_HUBS2
+_TOPIC_HUBS = {**_TOPIC_HUBS, **_GAP_HUBS2}
 from guides_links import REL_FIRST
 def _rel_slug(r):
     """related は slug か ("名前", "/guide/<slug>/") の形。記事でないリンクは None"""
@@ -3123,7 +3127,7 @@ import nosite
 print("nosite", nosite.build(ROOT), "files")
 # このサイトから問い合わせを届けられる、提携していない会社・施設のID（メールは入れない。元は pet-db の tools/ext_sendlist.py → tools/ext_ids.json）
 _ext = json.load(open(os.path.join(ROOT, "tools", "ext_ids.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "tools", "ext_ids.json")) else {"on": False, "ids": {}}
-open(os.path.join(ROOT, "ext-ids.json"), "w", encoding="utf-8").write(json.dumps({"on": bool(_ext.get("on")), "all": bool(_ext.get("all")), "no": _ext.get("no", []), "ids": _ext.get("ids", {})}, ensure_ascii=False, separators=(",", ":")) + "\n")
+open(os.path.join(ROOT, "ext-ids.json"), "w", encoding="utf-8").write(json.dumps({"on": bool(_ext.get("on")), "all": bool(_ext.get("all")), "no": list(dict.fromkeys([*_ext.get("no", []), *gen_hotels.BLOCKED_INQUIRIES])), "ids": _ext.get("ids", {})}, ensure_ascii=False, separators=(",", ":")) + "\n")
 # 各分野の入口にキービジュアル（気持ちに合う写真＋解決の1行。tools/keyvisual.py、Nori 2026-11-16「各カテゴリでキービジュアルいれて」）
 import keyvisual
 print("keyvisual", keyvisual.build(ROOT), "pages")
@@ -3174,6 +3178,11 @@ print("noindex", len(NOINDEX), "pages")
 _mv_f = os.path.join(ROOT, "tools", "moved.json")
 try: _MOVED = json.load(open(_mv_f, encoding="utf-8"))
 except Exception: _MOVED = {"_note": "gen_areas.py が作る。前の公開にあって、いまはない（まとめた）ページのURLと、移す先。手で直さない", "pages": {}}
+# 誤結合などで掲載を止めた個別ページからは、残る同じ市区町村の候補へ案内する。
+_current_hotel_lists = set(gen_prefpages.urls(SITE, gen_hotels.CAT))
+for _old_hotel, _hotel_list in gen_hotels.WITHDRAWN_DETAIL_REPLACEMENTS.items():
+  if SITE + _hotel_list in _current_hotel_lists:
+    _MOVED["pages"][_old_hotel] = _hotel_list
 for _u in _OLD_URLS:
   if _u.endswith("/") and not paused.is_paused(_u) and not os.path.exists(os.path.join(ROOT, _u.strip("/"), "index.html")) and _u not in _MOVED["pages"]:
     _to = _u.rstrip("/").rsplit("/", 1)[0] + "/"

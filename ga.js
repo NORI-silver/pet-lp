@@ -213,9 +213,11 @@
       });
       else if (why === "step1") [].forEach.call(ask.root.querySelectorAll(".fac-err"), function(x){ var q = x.closest("[data-question]"); once("ask_error", q ? q.getAttribute("data-question") : ""); });
       else if (why === "when") {
-        var f = document.getElementById("petForm"), no = f && f.elements.pickup && !f.elements.pickup.value.trim();
-        if (no) once("ask_error", "pickup");
-        if (!no || !f.elements.date || !f.elements.date.value) once("ask_error", "date");
+        var f = document.getElementById("petForm");
+        if (!f || !f.elements) return;
+        function missing(n){ return !f.elements[n] || !String(f.elements[n].value || "").trim(); }
+        if (missing("pickup")) once("ask_error", "pickup");
+        if (missing("date") || missing("hour")) once("ask_error", "date");
       }
     }
     window.gtag = function(){
@@ -225,7 +227,7 @@
         var ev = arguments[1], p = arguments[2] || {};
         if (ev === "open_inquiry") open(p);
         else if (ask && (ev === "inquiry_invalid" || ev === "ext_invalid")) stopped(p.why);
-        else if (ask && ev === "inquiry_submit") { if (ask.left) send("ask_return", ask.abandonedField); ask = null; }
+        else if (ask && ev === "inquiry_submit" && p.id === ask.id && (p.from || "facility") === ask.from && p.cat === ask.cat) { if (ask.left) send("ask_return", ask.abandonedField); ask = null; }
       } catch (x) {} // 計測の失敗で問い合わせを止めない
     };
     // 人が入れたときだけ（さがす欄の内容を apply.js が写した分は isTrusted が false なので数えない）

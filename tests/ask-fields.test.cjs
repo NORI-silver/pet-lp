@@ -75,7 +75,7 @@ const OPEN = { cat: 'hotel', id: 'PH1' };
   const other = Object.assign({}, box, { hidden: true });
   const card = (id, x) => ({ getAttribute: () => id, querySelector: () => x });
   t.state.cards = [card('D0', other), card('D1', box)];
-  t.state.form = { elements: { pickup: { value: '' }, date: { value: '' } } };
+  t.state.form = { elements: { pickup: { value: '' }, date: { value: '' }, hour: { value: '' } } };
   t.track('open_inquiry', { cat: 'taxi', id: 'D1', from: 'ext' });
   t.track('ext_invalid', { why: 'contact' });
   nm.value = SECRET; t.fire('input', { target: nm }); em.value = SECRET; t.fire('input', { target: em });
@@ -87,5 +87,21 @@ const OPEN = { cat: 'hotel', id: 'PH1' };
 { // 画面を開いていないときは何も数えない。計測が失敗しても元のイベントは送られる
   const t = run(); t.pagehide(); t.track('open_inquiry', OPEN); t.pagehide(); t.track('inquiry_submit', OPEN);
   assert.deepEqual(t.ask(), []); assert.equal(t.log.length, 2);
+}
+{ // 別の問い合わせを送っても、この画面の計測を完了させない。
+  const t = run(); t.state.dialog = dialog([input('fac_days', '未定')]);
+  t.track('open_inquiry', OPEN); t.hide();
+  t.track('inquiry_submit', {cat:'taxi', id:'D2', from:'ext'});
+  t.track('inquiry_submit', OPEN);
+  assert.deepEqual(t.ask(), ['ask_abandon:prefilled', 'ask_return:prefilled']);
+}
+{ // 日時は日付と時刻の両方が必要。迎え先だけ足りない場合は日付エラーにしない。
+  const t = run(), box = {tagName:'DIV',hidden:false,isConnected:true,querySelectorAll:()=>[]};
+  t.state.cards = [{ getAttribute:()=> 'D1', querySelector:()=>box }];
+  t.state.form = {elements:{pickup:{value:''},date:{value:'2026-12-23'},hour:{value:'10'}}};
+  t.track('open_inquiry',{cat:'taxi',id:'D1',from:'ext'}); t.track('ext_invalid',{why:'when'});
+  assert.deepEqual(t.ask(), ['ask_error:pickup']);
+  t.state.form.elements.hour.value=''; t.track('ext_invalid',{why:'when'});
+  assert.deepEqual(t.ask(), ['ask_error:pickup','ask_error:date']);
 }
 console.log('Inquiry field tracking: field, error, abandon and return are counted once; typed text is never sent.');

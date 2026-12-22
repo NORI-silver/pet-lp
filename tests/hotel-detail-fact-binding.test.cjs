@@ -19,3 +19,41 @@ with patch('cardpolicy.card',side_effect=lambda html,h,*args: h['facts'][0]['v']
 `],{encoding:'utf8',env:{...process.env,PYTHONPATH:['tools',process.env.PYTHONPATH].filter(Boolean).join(require('node:path').delimiter)}});
   assert.equal(r.status,0,r.stderr || String(r.error||''));
 });
+
+test('withdrawn Toyohashi listing cannot return from stale data or accept an inquiry from a cached card', () => {
+  const r = spawnSync('python3', ['-c', `
+import json
+from pathlib import Path
+from gen_hotels import BLOCKED_INQUIRIES, _DELISTED, check_delisted
+id = 'PHccea927'
+withdrawn = {id, 'PHce14fb8', 'PHcfc42e2'}
+assert withdrawn <= set(BLOCKED_INQUIRIES)
+assert withdrawn <= set(json.loads(Path('ext-ids.json').read_text())['no'])
+from gen_hotels import CAT, WITHDRAWN_DETAIL_REPLACEMENTS
+from gen_prefpages import by_pref, split_pref
+legacy = '/pet-hotel/aichi/phccea927/'
+destination = '/pet-hotel/aichi/toyohashi-shi/'
+assert WITHDRAWN_DETAIL_REPLACEMENTS[legacy] == destination
+cities, _ = split_pref(CAT, '愛知県', by_pref(CAT)['愛知県'])
+assert {'PHd33ba001', 'PHd2524ce9'} <= {x['id'] for x in cities['豊橋市']}
+assert not withdrawn & {x['id'] for x in cities['豊橋市']}
+old_page = Path(legacy.strip('/'), 'index.html').read_text()
+city_page = Path(destination.strip('/'), 'index.html').read_text()
+assert 'noindex,follow' in old_page and f'content="0; url={destination}"' in old_page
+assert not any(x in city_page for x in withdrawn) and 'furu-furu.net' not in city_page
+assert '<loc>https://pet.shiokonbu.com' + legacy + '</loc>' not in Path('sitemap.xml').read_text()
+assert not any(x in Path('find-data/pet-hotel/aichi.json').read_text() for x in withdrawn)
+assert id not in Path('rv/6.json').read_text()
+for path, group in (('hotels.json', 'hotels'), ('chubu_add.json', 'hotels'),
+                    ('photos.json', 'items'), ('photo_permits.json', 'permits')):
+    rows = json.loads((Path('tools') / path).read_text())[group]
+    assert all(row['id'].casefold() != id.casefold() for row in rows), path
+try:
+    check_delisted([{'id': id.lower()}], _DELISTED['removed'])
+except ValueError as exc:
+    assert id.lower() in str(exc)
+else:
+    raise AssertionError('delisted hotel accepted')
+`], {encoding:'utf8', env:{...process.env,PYTHONPATH:['tools',process.env.PYTHONPATH].filter(Boolean).join(require('node:path').delimiter)}});
+  assert.equal(r.status, 0, r.stderr || String(r.error||''));
+});

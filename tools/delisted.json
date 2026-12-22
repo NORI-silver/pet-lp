@@ -662,6 +662,75 @@
    "name": "ペットシッターアニマルドア",
    "cat": "hotel",
    "why": "公式サイトは訪問するペットシッター・散歩代行だけで、店で預かるホテルがない（2026-12-20）"
+  },
+  {
+   "id": "PHccea927",
+   "name": "ドッグサロン フルフル（豊橋市）",
+   "cat": "hotel",
+   "why": "2026-12-22：愛知県登録簿（動東第181号）は豊橋市の事業所。同名の furu-furu.net は名古屋市内の別事業所。豊橋の宿泊条件・事業者公式の問い合わせ先を確認できないため掲載を止める。",
+   "registry": "https://www.pref.aichi.jp/uploaded/attachment/602391.pdf#page=60",
+   "mismatch_source": "https://furu-furu.net/about",
+   "block_inquiry": true,
+   "legacy_path": "/pet-hotel/aichi/phccea927/",
+   "replacement": "/pet-hotel/aichi/toyohashi-shi/"
+  },
+  {
+   "id": "PHce14fb8",
+   "name": "ドッグサロン アニマルアース 豊橋花園店",
+   "cat": "hotel",
+   "why": "2026-12-22：公式サイトでは宿泊の提供は豊川市の一宮店のみ。花園店のトリミング掲載や一宮店のサービスは別扱い。",
+   "mismatch_source": "https://animal-earth.com/service/pet-hotel/",
+   "block_inquiry": true
+  },
+  {
+   "id": "PHcfc42e2",
+   "name": "ペットシッター Ci（ホテル掲載のみ）",
+   "cat": "hotel",
+   "why": "2026-12-22：施設に預けるホテルではなく、飼い主宅への訪問サービス。訪問シッター掲載は残す。",
+   "mismatch_source": "https://petsitter-ci.com/",
+   "block_inquiry": true
+  },
+  {
+   "id": "PH-HT194",
+   "name": "ペッツワン白河モール店",
+   "cat": "hotel",
+   "why": "運営元（ペットショップ）の店舗ページで動物取扱業の保管（ホテル）の登録番号が空欄で、ホテルを今も営業していることを確認できない（2026-12-22）"
+  },
+  {
+   "id": "PHdef64e94",
+   "name": "DOG SALON COCO",
+   "cat": "hotel",
+   "why": "公式サイトが見つからず、地域の店の紹介サイトのページしかない（2026-12-20）"
+  },
+  {
+   "id": "PHnk067",
+   "name": "One Piece",
+   "cat": "hotel",
+   "why": "公式サイトのペットホテルのページに「ご新規様のご予約は承っておりません」とある（新規受付停止、2026-12-20）"
+  },
+  {
+   "id": "PHke6d40d",
+   "name": "Pet's Party ペッツパーティ",
+   "cat": "hotel",
+   "why": "公式サイトが見つからず、地域の金融機関の取引先紹介サイトのページしかない（2026-12-20）"
+  },
+  {
+   "id": "PHnk099",
+   "name": "DOG GROOMING CHAMPU",
+   "cat": "hotel",
+   "why": "公式サイトのペットホテルの欄に「只今新規の受付をストップしております」とある（新規受付停止、2026-12-20）"
+  },
+  {
+   "id": "PHk8160b0",
+   "name": "ペットシッター猫まみれ",
+   "cat": "hotel",
+   "why": "公式サイト https://petsitter-nekomamire.com/ は訪問型ペットシッターの案内。施設宿泊を確認できないためホテル掲載のみ除外（2026-12-22）。"
+  },
+  {
+   "id": "PHkbbf1db",
+   "name": "ドッグサロン&ホテル ゆ~ヤ",
+   "cat": "hotel",
+   "why": "登録のURLが設計事務所の施工例のページで、公式サイトが見つからない（2026-12-20）"
   }
  ],
  "url_removed": []
