@@ -179,7 +179,7 @@
   // 問い合わせ画面のどの項目で止まるか（2026-12-22 デザイン係・票 20261222-pet-01）。画面を開いた合図（open_inquiry）から送信（inquiry_submit）までを外から見るだけで、画面と送信のしくみは変えない。
   // ask_field＝その項目を人が最初に入れたとき／ask_error＝足りなくて止まった項目ごと（どちらも画面を1回開くごとに各項目1回）／
   // ask_abandon＝送らずに閉じた・ほかの会社を開いた・ページを離れたとき1回（field_name＝最後に入れた項目。prefilled＝先に入っていた内容のまま、none＝何も入っていない）／
-  // ask_return＝ask_abandon のあと、同じ画面に戻って送ったとき（やめた数＝ask_abandon−ask_return）。
+  // ask_return＝ask_abandon のあと、同じ画面に戻って送ったとき（同一項目のイベント数で ask_abandon−ask_return を集計。ユーザー数の差ではない）。
   // 送るのは項目の名前（field_name）・分野（cat）・施設のID だけ。入力した中身は送らない。ask_error は inquiry_invalid・ext_invalid の内訳なので足し合わせない
   /*ASK*/(function(){
     var ask = null, base = window.gtag, MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -193,7 +193,8 @@
     function leave(){
       if (!ask || ask.left) return;
       ask.left = true;
-      send("ask_abandon", ask.last || (inputs().some(function(x){ return x.tagName !== "TEXTAREA" && x.value; }) ? "prefilled" : "none"));
+      ask.abandonedField = ask.last || (inputs().some(function(x){ return x.tagName !== "TEXTAREA" && x.value; }) ? "prefilled" : "none");
+      send("ask_abandon", ask.abandonedField);
     }
     function check(){ if (ask && (!ask.root.isConnected || (ask.root.tagName === "DIALOG" ? !ask.root.open : ask.root.hidden))) { leave(); ask = null; } }
     function touched(name){ if (name) { ask.last = name; once("ask_field", name); } }
@@ -224,7 +225,7 @@
         var ev = arguments[1], p = arguments[2] || {};
         if (ev === "open_inquiry") open(p);
         else if (ask && (ev === "inquiry_invalid" || ev === "ext_invalid")) stopped(p.why);
-        else if (ask && ev === "inquiry_submit") { if (ask.left) send("ask_return", ask.last || "none"); ask = null; }
+        else if (ask && ev === "inquiry_submit") { if (ask.left) send("ask_return", ask.abandonedField); ask = null; }
       } catch (x) {} // 計測の失敗で問い合わせを止めない
     };
     // 人が入れたときだけ（さがす欄の内容を apply.js が写した分は isTrusted が false なので数えない）
