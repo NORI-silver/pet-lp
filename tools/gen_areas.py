@@ -3180,6 +3180,9 @@ try: _MOVED = json.load(open(_mv_f, encoding="utf-8"))
 except Exception: _MOVED = {"_note": "gen_areas.py が作る。前の公開にあって、いまはない（まとめた）ページのURLと、移す先。手で直さない", "pages": {}}
 # 誤結合などで掲載を止めた個別ページからは、残る同じ市区町村の候補へ案内する。
 _current_hotel_lists = set(gen_prefpages.urls(SITE, gen_hotels.CAT))
+import hotel_orphans
+_hotel_orphans = hotel_orphans.withdrawn_pages(ROOT, SITE, _current_hotel_lists, gen_hotels.J.get("unpublished_hotels", []))
+_MOVED["pages"].update(_hotel_orphans)
 for _old_hotel, _hotel_list in gen_hotels.WITHDRAWN_DETAIL_REPLACEMENTS.items():
   if SITE + _hotel_list in _current_hotel_lists:
     _MOVED["pages"][_old_hotel] = _hotel_list
@@ -3192,7 +3195,7 @@ _MOVED["pages"] = {_u: _to for _u, _to in _MOVED["pages"].items() if not paused.
 _nm = 0
 for _u, _to in sorted(_MOVED["pages"].items()):
   _f = os.path.join(ROOT, _u.strip("/"), "index.html")
-  if os.path.exists(_f) and "http-equiv=\"refresh\"" not in open(_f, encoding="utf-8").read(): continue  # ページが戻った
+  if _u not in _hotel_orphans and os.path.exists(_f) and "http-equiv=\"refresh\"" not in open(_f, encoding="utf-8").read(): continue  # ページが戻った
   os.makedirs(os.path.dirname(_f), exist_ok=True)
   open(_f, "w", encoding="utf-8").write(f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}{_to}"><meta http-equiv="refresh" content="0; url={_to}"><title>移動しました</title></head><body><p><a href="{_to}">こちらのページにまとめました</a></p></body></html>\n')
   _nm += 1
