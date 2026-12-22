@@ -111978,40 +111978,6 @@
    "checked": "2026-12-20"
   },
   {
-   "id": "PHtc7dce6a",
-   "name": "ふくろう茶房",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "府中市",
-   "url": "https://tokyo-owl.cafe.to/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "通常営業時間：13:00~18:00",
-     "src": "https://tokyo-owl.cafe.to/info",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車スペースはございません。",
-     "src": "https://tokyo-owl.cafe.to/info",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "不定休",
-     "src": "https://tokyo-owl.cafe.to/info",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PHcecbe3e",
    "name": "ほたるハウス",
    "prefs": [
@@ -145291,6 +145257,60 @@
      ],
      "as_of": "2026-09-30"
     }
+   }
+  },
+  {
+   "id": "PHtc7dce6a",
+   "name": "ふくろう茶房",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "府中市",
+   "url": "https://tokyo-owl.cafe.to/",
+   "services": "フクロウ中心のペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "ホテル受付11:00〜18:00。時間外は別料金",
+     "src": "https://tokyo-owl.cafe.to/page/hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車スペースはございません。",
+     "src": "https://tokyo-owl.cafe.to/info",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休",
+     "src": "https://tokyo-owl.cafe.to/info",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象動物",
+     "v": "公式案内はフクロウ中心。犬・猫の宿泊は確認できない",
+     "src": "https://tokyo-owl.cafe.to/page/hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "フクロウ宿泊料金",
+     "v": "1泊あたり小型種3,800円・中型種4,400円・大型種5,500円・超大型種6,600円",
+     "src": "https://tokyo-owl.cafe.to/page/hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    }
+   ],
+   "checked": "2026-11-23",
+   "unpublished_status": {
+    "state": "dog_cat_lodging_unverified",
+    "src": "https://tokyo-owl.cafe.to/page/hotel",
+    "checked": "2026-12-22",
+    "note": "フクロウ宿泊は公式確認済み。犬猫向けホテル一覧が未指定の施設を犬に適合と判定するため、犬猫宿泊の確認または鳥向け検索対応まで掲載保留。閉業ではない。"
    }
   }
  ]
