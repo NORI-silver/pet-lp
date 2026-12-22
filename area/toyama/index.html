@@ -1760,7 +1760,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     $("contactBox").hidden = !shown;
     if (shown && !prefOpen()) $("openNote").hidden = true; // ほかの県の会社が、お迎えか行き先の近くにいるとき
     var none = $("contactNone");
-    var extAsk = quoteCards.some(function(c){ return c.display_only && extOk("taxi", c.id); }); // 提携していない会社にもカードのボタンから送れる（2026-12-07 本番で「問い合わせできる会社がない」と矛盾）
+    var extAsk = quoteCards.some(function(c){ return c.display_only && extOk("taxi", c.id) && !c.ext_muted; }); // 提携していない会社にもカードのボタンから送れる（2026-12-07 本番で「問い合わせできる会社がない」と矛盾）
     if (extAsk) $("openNote").hidden = true;
     if (!bookable && !extAsk && quotesLoaded) {
       if (!none) { none = document.createElement("p"); none.id = "contactNone"; none.className = "contact-none"; $("contactBox").parentNode.insertBefore(none, $("contactBox")); }
@@ -1858,6 +1858,8 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
   var EXT = {on: false, ids: {}};
   try { fetch("/ext-ids.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ids) { EXT = j; if (typeof quoteCards !== "undefined" && quoteCards.length) drawCards(); syncOpenNote(); } }).catch(function(){}); } catch (e) {}
   function extOk(cat, id){ var staff = false; try { staff = localStorage.getItem("petStaff") === "1"; } catch (e) {} return (EXT.on || staff) && (EXT.ids[cat] || []).indexOf(id) >= 0; }
+  // 会社への1通目は町名まで（番地・建物は送らない）。「久米1635-1（所沢市）」→「久米（所沢市）」。2026-12-19 番地のまま送っていたのを直した
+  function extPlace(a){ var m = String(a || "").match(/^(.*?)(（[^（）]*）)?$/); var t = extTown(m[1]); return (t || m[1].replace(/[0-9０-９].*$/, "")).trim() + (m[2] || ""); }
   function extTown(a){ return String(a || "").replace(/〒?\s*\d{3}[-‐ー−]?\d{4}\s*/, "").replace(/[0-9０-９].*$/, "").replace(/[一二三四五六七八九十〇]+(丁目|番地?|号).*$/, "").trim(); }
   function extFields(){
     var fd = new FormData(form), v = function(n){ return String(fd.get(n) || "").trim(); };
@@ -1868,7 +1870,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     }).filter(Boolean);
     var cage = Array.prototype.map.call(form.querySelectorAll("input[name$=_cage]:checked"), function(x){ return x.value; }).filter(function(x){ return x !== "どれでも"; });
     var trip = v("trip") === "往復" ? "往復" + (v("ret_date") && v("ret_hour") ? "（帰り " + v("ret_date").replace(/^\d{4}-0?(\d+)-0?(\d+)$/, "$1月$2日") + " " + v("ret_hour") + ":" + (v("ret_minute") || "00").padStart(2, "0") + "）" : "") : "片道";
-    var f = [["when", at], ["from", v("pickup")], ["to", v("dropoff")], ["trip", trip], ["pets", pets.join("・")], ["riders", v("riders")], ["cage", [cage.length ? "ケージ：" + cage.join("・") : "", v("luggage") ? "荷物：" + v("luggage") : ""].filter(Boolean).join("／")], ["memo", v("notes").slice(0, 200)]];
+    var f = [["when", at], ["from", extPlace(v("pickup"))], ["to", extPlace(v("dropoff"))], ["trip", trip], ["pets", pets.join("・")], ["riders", v("riders")], ["cage", [cage.length ? "ケージ：" + cage.join("・") : "", v("luggage") ? "荷物：" + v("luggage") : ""].filter(Boolean).join("／")], ["memo", v("notes").slice(0, 200)]];
     var ts = 0; if (v("date") && v("hour")) { var d = new Date(v("date") + "T" + String(v("hour")).padStart(2, "0") + ":" + (v("minute") || "00").padStart(2, "0") + ":00+09:00"); ts = d.getTime() || 0; }
     return {f: f, ts: ts};
   }
@@ -1894,7 +1896,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
         text: x.f.filter(function(r){ return r[1]; }).map(function(r){ return r[0] + "：" + r[1]; }).join("\n")});
       track("inquiry_submit", {cat: "taxi", id: card.id, from: "ext"});
       fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
-        if (j && j.ok) { ms.textContent = (j.queued ? j.send_at + "にお送りします。" : "お送りしました。") + j.due + "ごろまでにお返事がなければ、ほかの会社をメールでご案内します。"; track("generate_lead", {cat: "taxi", id: card.id, from: "ext"}); }
+        if (j && j.ok) { ms.textContent = j.status === "sent" ? "会社にお問い合わせをお送りしました。予約はまだ確定していません。" : "お問い合わせを受け付けました。会社への送信や予約の確定をお知らせするものではありません。"; track("generate_lead", {cat: "taxi", id: card.id, from: "ext"}); }
         else { sd.disabled = false; track("ext_fail", {why: String(j && j.error || "x").slice(0, 30)}); ms.textContent = j && j.error === "too_late" ? "お迎えの時刻までにお返事が間に合わないため、この会社には送れません。ほかの会社をお選びください。" : "送れませんでした。時間をおいて、もう一度お試しください。"; }
       }).catch(function(){ sd.disabled = false; track("ext_fail", {why: "network"}); ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
     });
@@ -1986,14 +1988,15 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     if (km === undefined) return true; // 道のりを調べている途中の会社はまだ外さない
     return km != null && km <= max; // お店の場所が分からない・道のりが取れない会社は外す
   }
-  function canAsk(c){ return !c.display_only || extOk("taxi", c.id); }
+  function canAsk(c){ return !c.display_only || (extOk("taxi", c.id) && !c.ext_muted); }
+  function askRank(c){ return !c.display_only ? 0 : canAsk(c) ? 1 : 2; } // 受付中の提携先 → 提携していない会社（送り先あり） → そのほか（2026-12-21 策：提携外の会社が返事をしない）
   function sortCards(list, leg){
     var mode = $("partnerSort").value || "dist_asc";
     var key = function(c){ return mode.indexOf("price") === 0 ? (c.price && c.price.amount != null ? c.price.amount : null) : mode.indexOf("dist") === 0 ? (roadOf(c, leg) != null ? roadOf(c, leg) : null) : (c.review && c.review.rating > 0 ? c.review.rating : null); };
     list = list.filter(function(c){ return distOk(c, leg); });
     var down = /_desc$/.test(mode);
     return list.map(withScore).map(function(c, i){ return {c: c, i: i, k: key(c)}; }).sort(function(a, b){
-      var sa = canAsk(a.c) ? 0 : 1, sb = canAsk(b.c) ? 0 : 1; if (sa !== sb) return sa - sb; // このサイトから問い合わせできる会社（提携先と、送り先のある提携していない会社）を先に。2026-12-07 Nori「全然問い合わせ増えない」：近くの会社が提携していないだけで「ほかの◯社」に隠れ、遠くて高い提携先が上に出ていた
+      var sa = askRank(a.c), sb = askRank(b.c); if (sa !== sb) return sa - sb; // このサイトから問い合わせできる会社（提携先と、送り先のある提携していない会社）を先に。2026-12-07 Nori「全然問い合わせ増えない」：近くの会社が提携していないだけで「ほかの◯社」に隠れ、遠くて高い提携先が上に出ていた
       if ((a.k == null) !== (b.k == null)) return a.k == null ? 1 : -1;
       if (a.k != null && a.k !== b.k) return down ? b.k - a.k : a.k - b.k;
       if (a.k == null && mode.indexOf("dist") === 0) { var pa = a.c.price && a.c.price.amount, pb = b.c.price && b.c.price.amount; if (pa != null && pb != null && pa !== pb) return pa - pb; if ((pa == null) !== (pb == null)) return pa == null ? 1 : -1; } // 道のりがまだ分からないあいだは安い順
@@ -2271,7 +2274,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
         }
         // 提携していない会社も、このサイトから当サイトのメールで問い合わせる（Nori 2026-12-02「そうしよう！」「公式サイトへの動線はなくして、裏側では持っておいて」）。
         // 公式サイトへのリンクは出さない。会社への最初のメールは条件だけ（町名まで）、お名前と連絡先は会社を選んだときだけ伝える（booking/Code.gs の extAsk_）
-        if (extOk("taxi", card.id)) { article.setAttribute("data-ext-id", card.id); extTaxiBox(article, card); }
+        if (extOk("taxi", card.id) && !card.ext_muted) { article.setAttribute("data-ext-id", card.id); extTaxiBox(article, card); }
         else text("p", "このサイトからは、まだ問い合わせできません", "partner-later-note"); // 大きな灰色のボタンはやめて1行に（2026-11-08 レビュー #2）
         return article;
       }
