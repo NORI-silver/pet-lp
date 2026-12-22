@@ -283,7 +283,7 @@ fetch(GAS, {method: "POST", body: b}).then(function(r){ return r.json(); }).then
 if (j && j.ok) {
 ms.textContent = partner ? "送信しました。お返事はメールでお知らせします。申込みまでは確定しません。"
 : j.status === "sent" ? "施設へ送信しました。予約は未確定です。"
-: "受け付けました。施設への送信は未確認です。予約は未確定です。" + (cat === "hotel" ? "お急ぎならほかの施設もご検討ください。" : "");
+: "受け付けました。施設への送信は未確認です。予約は未確定です。" + (j.slow && j.alts ? "ほかの候補もメールでお知らせしました。" : cat === "hotel" ? "お急ぎならほかの施設もご検討ください。" : "");
 track("generate_lead", {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"});
 }
 else { track("inquiry_fail", {cat: cat, id: tp.id, from: "facility", reason: String(j && j.error || "unknown").slice(0, 40)}); sd.disabled = false; ms.textContent = j && j.error === "too_late" ? "希望日時までに間に合わないため送れません。ほかの施設もご検討ください。" : sendError; }
