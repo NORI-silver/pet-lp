@@ -236,7 +236,8 @@ def hotel_fields(h):
     if h.get("run"): eq.append("ドッグラン：あり")
     if tv.get("v"): eq.append("獣医・病院：" + tv["v"])
     acc = " ".join(x for x in (_txt(animal), _txt(cond), ("大型犬 " + str(h["max_kg"]) + "kgまで") if h.get("large") and h.get("max_kg") else "", "") if x)
-    off = _fact(h, "定休日")
+    # 入居先の休業日と連動する場合は、曜日が確定した定休日とは区別する。
+    off = _fact(h, "定休日", "施設の休業日")
     hr = " ".join(x for x in (_txt(hours), ("定休日：" + _txt(off)) if off and "定休日" not in _txt(off) else _txt(off), _txt(stay), ("予約：" + _txt(resv)) if resv else "") if x)
     # Nori 2026-11-30「最低限の項目をそろえて」：料金・受け入れ・受付時間・休み・送迎・駐車場の5行（設備・体制は写真の上の強みと「詳しく見る」へ）
     park = _fact(h, "駐車場")
@@ -442,6 +443,24 @@ def _taxi_ok(h):
 _FLAG_SENT = ("大型犬を泊められる", "猫専用のホテル", "猫も泊められる", "動物病院が併設・運営", "送迎がある", "シニア・介護・投薬の子を受ける", "夜もスタッフがいる", "カメラで様子を見られる", "ドッグランがある")
 
 
+# 先頭のお断りの言葉と、否定文の助詞だけを許す。近隣・有料・送迎などの併記は対象外。
+_NO_PARKING = re.compile(r"(?:(?:大変|誠に)?恐れ入(?:る|ります)が[、, ]+)?(?:当店(?:に|には)?|当施設は|当サロンは)?(?:専用)?駐車(?:場|スペース)[ ：:]*(?:[はが]\s*)?(?:なし|無し|ありません|ございません)[。]?")
+
+
+def _without_negative_parking(tag, fields):
+    """固定行が駐車場なしとだけ書くカードは、駐車場ありで絞り込まない。併記の条件はそのまま。"""
+    if not any(lab in ("送迎・駐車場", "駐車場・送迎") and val and _NO_PARKING.fullmatch(val)
+               for _, lab, val, _ in fields):
+        return tag
+    def keep(m):
+        tags = html.unescape(m.group(1)).split("|")
+        if "駐車場" not in tags:
+            return m.group(0)
+        tags = [x for x in tags if x != "駐車場"]
+        return f' data-ft="{E("|".join(tags))}"' if tags else ""
+    return re.sub(r' data-ft="([^"]+)"', keep, tag, count=1)
+
+
 def card(blk, h, cat, more=None, compact=False):
     fields, overlay, detail = SPEC[cat]
     if cat == "sitter" and not h.get("animals"):  # 対応する動物：項目がなければ、一覧の絞り込みに使っている「対応する動物」（data-fit の at）を使う
@@ -485,6 +504,8 @@ def card(blk, h, cat, more=None, compact=False):
                     _full.append(("料金（全文）", val, f.get("src"), f.get("checked")))
     from cardtext import tidy as _tidy  # 写したままの印・区切り・かっこ・ほかの分野の文を取る（Nori 2026-11-30 のスクショ）
     fl = [(i_, l_, _hl[k_] if k_ in _hl else (_tidy(v_, l_, cat) if isinstance(v_, str) else v_), f_) for k_, (i_, l_, v_, f_) in enumerate(fl)]
+    if cat in ("hotel", "trim"):
+        ot = _without_negative_parking(ot, fl)
     loc = "" if any(v == locv or (cat in ("trainer", "trim") and v and locv in v) for _, _, v, _ in fl) else f'<p class="pc-loc pin"><span>{E(locv)}</span></p>'  # 同じ文を2回出さない
     cl = h.get("closed")  # いま受け入れを休止（公式サイトの表示）。JSなしでも見える札と、さがす箱(find.js)が読む目印
     if cl: ot = ot[:-1] + ' data-closed="1">'

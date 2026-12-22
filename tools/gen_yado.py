@@ -206,9 +206,12 @@ def fit_keys(x):
     return k
 
 
+_BLANK = ' target="_blank" rel="noopener"'  # Python 3.9：f-string の中に同じ引用符・\ を入れない
+
+
 def table(e, xs):
     rows = "".join(
-        f'<tr><td><a href="{e(link(x))}"{"" if x["page"] else ' target="_blank" rel="noopener"'}>{e(x["name"])}</a><br><small>{e(x.get("city", "") or x["pref"])}</small></td><td>{e(size_text(x) or "―")}</td>'
+        f'<tr><td><a href="{e(link(x))}"{"" if x["page"] else _BLANK}>{e(x["name"])}</a><br><small>{e(x.get("city", "") or x["pref"])}</small></td><td>{e(size_text(x) or "―")}</td>'
         f'<td>{e(_cut(fact(x, "犬の頭数"), 30) or "―")}</td><td>{e(_cut(fact(x, "犬の宿泊料金"), 34) or "―")}</td><td>{"○" if _run(x) else ""}</td>'
         f'<td>{e("・".join(AN_NAME[k] for k in x["animals"] if k in AN_NAME))}</td></tr>' for x in xs)
     return ('<div class="tbl"><table class="pp-tbl yd-tbl"><thead><tr><th>宿</th><th>犬の大きさ</th><th>頭数</th><th>犬の料金</th><th>ドッグラン</th><th>犬以外</th></tr></thead>'

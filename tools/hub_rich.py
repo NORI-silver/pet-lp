@@ -53,21 +53,21 @@ def trim_extra():
     fr = r'無料|込み|込の|こみ|含まれ|(?<![\d,])0円|かからない'
     n_free = sum(1 for v in fee if re.search(fr, v))
     n_km = sum(1 for v in fee if re.search(km, v))
-    n_fix = sum(1 for v in fee if not re.search(fr, v) and not re.search(km, v) and re.search(r'[\d０-９][\d,０-９]*\s*円|[¥￥]', v))
     pk = [f["v"] for g in visit for f in g.get("facts", []) if f.get("k") == "駐車場" and f.get("v")]
-    n_pay = sum(1 for v in pk if re.search(r'パーキング|駐車料金|駐車代|実費|有料駐車', v))
-    n_space = sum(1 for v in pk if re.search(r'スペース|停め|止め|車高|高さ|お借り', v))  # 「とめ」は「まとめ」などにも当たるので使わない（批判係 consider）
+    n_pay = sum(1 for v in pk if re.search(r'自己負担|お客様.{0,8}負担|別途|実費|ご負担', v) and not re.search(r'当店負担|無料', v))
+    n_shop_pay = sum(1 for v in pk if re.search(r'当店負担|駐車料金は無料', v))
     r = lambda s: f"{_yen(s['mid'])}（{_yen(s['lo'])}〜{_yen(s['hi'])}）"
     # 出張費・駐車場は件数を見せず、答えの形で書く（批判係 12/21 must1・A2）。決まった金額だけの文は12件に足りないので、金額のまん中は出さない。
-    # 駐車場の「多い」は、数えた中でいちばん多い形のときだけ（データが変わって外れたら、その文は出さない）。
+    # 駐車場の費用は、飼い主負担と店負担の記載を区別する。
     fee_li = fee_ans = ""
     if fee and n_free and n_km:
-        fee_li = ('<li><b>出張費</b>：店から近い決まった範囲は無料（料金にこみ）で、その外は距離（1kmごと・5kmごとなど）や地域で数百円〜数千円を足す形がよくあります。はじめから決まった金額を足す店もあります。'
+        fee_li = ('<li><b>出張費</b>：近い範囲は無料（料金にこみ）とする店や、距離（1kmごと・5kmごとなど）・地域で数百円〜数千円を足す店があります。はじめから決まった金額を足す店もあります。'
                   '地域ごとに金額が変わる店や、夜は割増の店もあるので、住所と時間を伝えて先に聞きます</li>')
-        fee_ans = "出張費は、店から近い決まった範囲は無料（料金にこみ）で、その外は距離や地域で数百円〜数千円を足す形がよくあります。"
+        fee_ans = "出張費は、近い範囲は無料（料金にこみ）とする店や、距離・地域で数百円〜数千円を足す店があります。"
     park_li = ""
-    if pk and n_pay >= n_space:
-        park_li = '<li><b>駐車場</b>：車を停める場所がないときのコインパーキング代は、飼い主が払う店が多いです。トリミングカーは車の高さもあるので、家の前や駐車場に停められるかを先に伝えます</li>'
+    if n_pay:
+        shop_note = '店が費用を負担するところもあります。' if n_shop_pay else ''
+        park_li = '<li><b>駐車場</b>：車を停める場所がないとき、コインパーキング代が別にかかる店があります。' + shop_note + '車の高さもあるので、家の前や駐車場に停められるかを先に伝えます</li>'
     return fee_ans, (f'<h3>トリミングカーと、家の中での施術のちがい</h3>'
             f'<div class="tbl"><table class="hp-tbl"><thead><tr><th>形</th><th>どこで</th><th>いちばん安いコースのまん中（多い幅）</th><th>家で用意すること</th></tr></thead><tbody>'
             f'<tr><td>トリミングカー</td><td>家の前に停めた車の中（台・浴槽・ドライヤーつき）</td><td>{r(car)}</td><td>車を停める場所（車の高さも）</td></tr>'
@@ -96,7 +96,7 @@ def apply(ROOT):
             ans += fee_ans  # よくある質問の答え（見える文と構造化データ）にも出張費を（批判係 consider）
             if 'class="hub-jump"' not in t:
                 t = re.sub(r'(<h1>[^<]*</h1>)', lambda m: m.group(1) + TRIM_JUMP, t, count=1)
-            t = TRIM_DUP.sub("", t)
+            if extra: t = TRIM_DUP.sub("", t)
         t, k = re.subn(r'<!--hub-price-->.*?<!--/hub-price-->', lambda m: sec, t, count=1, flags=re.S)  # 前の回の分はその場で置きかえる
         # 1) 集計の箱 → 料金の目安
         if not k: t, k = re.subn(r'<div class="emg-tips"><h4>全国の[^<]*のデータ</h4><dl>.*?</dl>(?:<p class="emg-tips-note">.*?</p>)?</div>', lambda m: sec, t, count=1, flags=re.S)

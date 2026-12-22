@@ -44,7 +44,46 @@
   IDS = IDS.filter(function(x){ return x; });
   if (!IDS.length || location.hostname !== "pet.shiokonbu.com") return;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function(){ dataLayer.push(arguments); };
+  // 問い合わせ（generate_lead）は「1人1回」で数える（2026-12-20 デザイン係・票 20261217-pet-02）。同じ端末から最初の問い合わせのあと
+  // 24時間以内に送られた分は generate_lead_repeat に名前を変えて送る（中身は同じ）。キーイベントの数が同じ人の連打でふくらまないように。
+  // 端末に覚えるのは最初に送った時刻と回数だけ（petLeadAt・petLeadN。お名前・連絡先・入力内容は覚えない・送らない）。lead_n＝その24時間の中で何回目か
+  // 数字を見る係へ：このコードが公開された日から generate_lead は「1台24時間で1回」。前と比べるときは人数（totalUsers）で比べる。
+  // 分野別（cat）・会社別の件数は generate_lead＋generate_lead_repeat の合計で見る（24時間以内に2つ目の分野へ送った人は repeat に入るため）
+  var LEAD_GAP = 864e5;
+  function args(){ return arguments; }
+  window.gtag = function(){
+    var a = arguments;
+    // 受付失敗の集計は登録済みのイベント名で原因を分ける。サーバーの自由文は解析へ送らない。
+    if (a[0] === "event" && (a[1] === "inquiry_fail" || a[1] === "ext_fail")) {
+      var failure = a[2] || {}, external = a[1] === "ext_fail";
+      var reason = String(failure.reason || failure.why || ""), category = "other";
+      if (reason.indexOf("selection_") === 0) category = "selection";
+      else if (["missing", "area", "datetime", "network", "too_late", "unknown"].indexOf(reason) !== -1) category = reason;
+      var failureInfo = {cat: failure.cat || "taxi", from: failure.from || (external ? "ext" : "partner"), reason: category};
+      if (external) failureInfo.why = category;
+      if (failure.id) failureInfo.id = failure.id;
+      dataLayer.push(args("event", a[1] + "_" + category, failureInfo));
+      a = args("event", a[1], failureInfo);
+    }
+    if (a[0] === "event" && (a[1] === "inquiry_submit" || a[1] === "generate_lead") && a[2] && !a[2].cat && typeof a[2].companies === "number") {
+      var taxiInfo = {}, key;
+      for (key in a[2]) taxiInfo[key] = a[2][key];
+      taxiInfo.cat = "taxi";
+      taxiInfo.from = "partner";
+      a = args("event", a[1], taxiInfo);
+    }
+    if (a[0] === "event" && a[1] === "generate_lead") {
+      var now = Date.now(), at = 0, n = 0, p = {}, k;
+      try { at = +localStorage.getItem("petLeadAt") || 0; n = +localStorage.getItem("petLeadN") || 0; } catch (e) {}
+      if (!at || now - at >= LEAD_GAP) { at = now; n = 0; }
+      n++;
+      try { localStorage.setItem("petLeadAt", String(at)); localStorage.setItem("petLeadN", String(n)); } catch (e) {}
+      for (k in (a[2] || {})) p[k] = a[2][k];
+      p.lead_n = n;
+      a = args("event", n > 1 ? "generate_lead_repeat" : "generate_lead", p);
+    }
+    dataLayer.push(a);
+  };
   gtag("js", new Date());
   // URL の受付番号・署名・見本のリンクなどは送らない。広告の印（utm_…・gclid）だけ残す（2026-11-08）
   function clean(u){
