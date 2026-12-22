@@ -151,4 +151,5 @@ res=post({fid:'phccea927'});
 assert.equal(res.error,'no_route'); assert.equal(rows.length,0);
 reset([ok()]); res=post({days:'今日15時'}); assert.equal(res.error,'too_late'); assert.equal(rows.length,0);
 reset([ok()]); res=post({days:'日程は未定'}); assert.equal(res.status,'sent'); assert.equal(+rows[0]['返事の期限'],millis+2*3600e3);
+assert.equal(c.extBackUrl_('sougi'), 'https://pet.shiokonbu.com/sougi/');
 console.log('Nonpartner dispatch, cutoff, legacy and choice regression checks passed.');

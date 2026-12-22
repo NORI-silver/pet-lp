@@ -997,7 +997,7 @@ function extAltText_(r, onlyBrowse) {
     list.map(function (x) { return '▼ ' + x[1] + ' にも聞く\n' + xUrl_('xmore', r['受付番号'], '&f=' + encodeURIComponent(x[0])); }).join('\n') + '\n\nほかの' + w + 'も、こちらからお探しいただけます。\n' + back;
 }
 function extBackUrl_(cat) {
-  return 'https://pet.shiokonbu.com' + ({ hotel: '/pet-hotel/', rojin: '/rojin-home/', trainer: '/dog-trainer/', sitter: '/pet-sitter/', trim: '/trimming/', detective: '/pet-detective/', sougi: '/pet-sougi/' }[cat] || '/');
+  return 'https://pet.shiokonbu.com' + ({ hotel: '/pet-hotel/', rojin: '/rojin-home/', trainer: '/dog-trainer/', sitter: '/pet-sitter/', trim: '/trimming/', detective: '/pet-detective/', sougi: '/sougi/' }[cat] || '/');
 }
 function extUseTimePassed_(r, now) {
   var use = r['利用開始時刻'] ? new Date(r['利用開始時刻']).getTime() : 0;
