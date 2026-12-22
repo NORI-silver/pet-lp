@@ -84388,40 +84388,6 @@
    "large": true
   },
   {
-   "id": "PHt514aef1",
-   "name": "ミーアキャットカフェgoogoo",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "武蔵野市",
-   "url": "https://meer.cafe/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間内 11:00〜19:00",
-     "src": "https://meer.cafe/services/private-charter?from=top",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場はありますか。",
-     "src": "https://meer.cafe/blog/ikikata?from=top",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "様子の報告",
-     "v": "ミーアキャット専用の環境・写真と動画の報告無料",
-     "src": "https://meer.cafe/",
-     "by": "site",
-     "checked": "2026-11-30"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "PHk8c1f80",
    "name": "Dog Support B.B",
    "prefs": [
@@ -146793,6 +146759,68 @@
     "src": "https://www.rabbit-house-naia.com/pethotel",
     "checked": "2026-12-22",
     "note": "湯沢店のうさぎ宿泊は公式確認済み。犬猫の宿泊確認または小動物向け検索対応まで犬猫ホテル一覧への掲載を保留。閉業ではない。"
+   }
+  },
+  {
+   "id": "PHt514aef1",
+   "name": "ミーアキャットカフェgoogoo",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "武蔵野市",
+   "url": "https://meer.cafe/services/azukari-hotel",
+   "services": "ミーアキャット専門ペットホテル",
+   "facts": [
+    {
+     "k": "対象動物",
+     "v": "ミーアキャット専門。犬猫の宿泊サービスは未確認",
+     "src": "https://meer.cafe/services/azukari-hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "ミーアキャット宿泊料金",
+     "v": "1頭1泊2日8,800円（税込）、日帰り1日4,400円（税込）",
+     "src": "https://meer.cafe/services/azukari-hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "初回面談後に予約、卒園生は予約フォームから直接予約。持病・投薬は面談で確認",
+     "src": "https://meer.cafe/services/azukari-hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "様子の報告",
+     "v": "滞在中の写真・動画の報告は無料",
+     "src": "https://meer.cafe/services/azukari-hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場なし",
+     "src": "https://meer.cafe/blog/ikikata?from=top",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "動物取扱業",
+     "v": "保管登録 26東京都保第103430号、2026年7月1日〜2031年6月30日",
+     "src": "https://meer.cafe/services/azukari-hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    }
+   ],
+   "checked": "2026-12-22",
+   "addr": "東京都武蔵野市吉祥寺南町1-5-4 大庄吉祥寺ビル3F",
+   "unpublished_status": {
+    "state": "dog_cat_lodging_unverified",
+    "src": "https://meer.cafe/services/azukari-hotel",
+    "checked": "2026-12-22",
+    "note": "ミーアキャット専門の宿泊サービスを公式確認。犬猫対応を確認できず、現行の犬猫検索で誤適合するため専門動物の検索対応まで保留。閉業ではない。"
    }
   }
  ]
