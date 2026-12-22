@@ -63,7 +63,7 @@ var formModule;
 function openAsk(card, button){
 if (button.disabled) return;
 button.disabled = true;
-if (!formModule) formModule = import("/facility-form.js?v=3");
+if (!formModule) formModule = import("/facility-form.js?v=4");
 formModule.then(function(m){
 m.openAsk(card, {CONF: CONF, NOSITE: NOSITE, extOk: extOk, canSend: canSend,
   track: track, siteUrl: siteUrl, hostOf: hostOf, prefOf: prefOf, el: el});
