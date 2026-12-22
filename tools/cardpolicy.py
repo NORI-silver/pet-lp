@@ -236,7 +236,8 @@ def hotel_fields(h):
     if h.get("run"): eq.append("ドッグラン：あり")
     if tv.get("v"): eq.append("獣医・病院：" + tv["v"])
     acc = " ".join(x for x in (_txt(animal), _txt(cond), ("大型犬 " + str(h["max_kg"]) + "kgまで") if h.get("large") and h.get("max_kg") else "", "") if x)
-    off = _fact(h, "定休日")
+    # 入居先の休業日と連動する場合は、曜日が確定した定休日とは区別する。
+    off = _fact(h, "定休日", "施設の休業日")
     hr = " ".join(x for x in (_txt(hours), ("定休日：" + _txt(off)) if off and "定休日" not in _txt(off) else _txt(off), _txt(stay), ("予約：" + _txt(resv)) if resv else "") if x)
     # Nori 2026-11-30「最低限の項目をそろえて」：料金・受け入れ・受付時間・休み・送迎・駐車場の5行（設備・体制は写真の上の強みと「詳しく見る」へ）
     park = _fact(h, "駐車場")
