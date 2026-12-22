@@ -8,6 +8,7 @@ facts は公式サイトの文のまま、出どころ src と確認日つき）
 """
 import json, os, re
 from urllib.parse import urlparse
+from hotel_archive import archived_ids
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = {"hotels": "hotels.json", "trainers": "trainers.json", "sitters": "sitters.json",
@@ -43,7 +44,7 @@ def main():
         path = os.path.join(HERE, fn)
         d = json.load(open(path, encoding="utf-8"))
         L = d[k]
-        ids = {r["id"] for r in L}
+        ids = {r["id"] for r in L} | archived_ids(d, k)
         keys = {key(r.get("url", "")) for r in L}
         names = {re.sub(r"\s", "", r["name"]) for r in L}
         n = 0
