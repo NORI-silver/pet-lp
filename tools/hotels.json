@@ -131359,55 +131359,6 @@
    "checked": "2026-12-20"
   },
   {
-   "id": "PHnk091",
-   "name": "Lolly",
-   "prefs": [
-    "栃木県"
-   ],
-   "city": "小山市",
-   "url": "https://lolly.crayonsite.net/",
-   "services": "フクロモモンガの販売・小動物のペットホテル",
-   "small": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1泊2,000円から（同じケージの2匹目から500円）。繁忙期は1泊500円増し。はじめてのカルテ作成1,000円",
-     "src": "https://lolly.crayonsite.net/p/2/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "前払い・現金のみ",
-     "src": "https://lolly.crayonsite.net/p/2/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "受け入れ条件",
-     "v": "エキゾチックアニマル専門。フクロモモンガが中心で、ほかの小動物は要相談。来店時は本人確認書類と利用規約への署名が必要。",
-     "label": "公式サイト",
-     "src": "https://lolly.crayonsite.net/p/2/",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "預け入れ・お迎えは営業時間内で、それぞれ時間予約が必要。急な事情は要相談。対応できない場合や追加料金あり。",
-     "label": "公式サイト",
-     "src": "https://lolly.crayonsite.net/p/2/",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "登録",
-     "v": "動物取扱業（保管）栃木県24保第035号",
-     "src": "https://lolly.crayonsite.net/",
-     "by": "site",
-     "checked": "2026-12-22"
-    }
-   ],
-   "checked": "2026-12-22"
-  },
-  {
    "id": "PHnk033",
    "name": "USSHIY's Doggy Care 犬のしつけ&ホテル",
    "prefs": [
@@ -149857,6 +149808,144 @@
     "src": "https://houseofowl.stars.ne.jp/faq/",
     "checked": "2026-12-22",
     "note": "公式はフクロウ宿泊の会員制サポート。犬猫宿泊未確認。専門動物向け検索対応まで掲載保留。閉業ではない。"
+   }
+  },
+  {
+   "id": "PHnk037",
+   "name": "ペットサロン chou chou",
+   "prefs": [
+    "茨城県"
+   ],
+   "city": "常陸大宮市",
+   "url": "https://maa20080406maa.wixsite.com/chouchou",
+   "services": "ペットサロン（トリミング）・ペットホテル",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1日料金 小型犬2,500円・中型犬3,500円（時間で変わる）",
+     "src": "https://maa20080406maa.wixsite.com/chouchou/blank-2",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "店舗は水曜・第2日曜・第4日曜定休。",
+     "src": "https://maa20080406maa.wixsite.com/chouchou",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "店舗営業時間9:00〜18:00。",
+     "src": "https://maa20080406maa.wixsite.com/chouchou",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "unpublished_status": {
+    "state": "new_customer_acceptance_unverified",
+    "src": "https://maa20080406maa.wixsite.com/chouchou",
+    "checked": "2026-12-23",
+    "note": "公式トップに当面新規利用停止の告知。再開確認まで非掲載。閉業ではない。"
+   }
+  },
+  {
+   "id": "PH-HT178",
+   "name": "たろう動物病院",
+   "prefs": [
+    "宮城県"
+   ],
+   "url": "https://www.tarou-animal.com/",
+   "city": "仙台市",
+   "services": "ペットホテル、トリミング、動物病院",
+   "addr": "宮城県仙台市宮城野区高砂一丁目19-11",
+   "cat": true,
+   "vet": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車場完備、電車でお越しの場合： 仙石線「陸前高砂駅」下車徒歩5分",
+     "src": "https://www.tarou-animal.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊2日：犬（4.9kgまで）2,860円・犬（5〜14.9kg）3,300円から（体重で変わる）",
+     "src": "https://www.tarou-animal.com/pethotel.html",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 2860
+    },
+    {
+     "k": "対象の動物",
+     "v": "大切な愛犬・愛猫を 快適な環境でお預かりします。",
+     "src": "https://www.tarou-animal.com/",
+     "by": "site",
+     "checked": "2026-12-09"
+    }
+   ],
+   "unpublished_status": {
+    "state": "new_customer_acceptance_unverified",
+    "src": "https://www.tarou-animal.com/",
+    "checked": "2026-12-23",
+    "note": "公式トップに新規受付停止。ホテルは予防・治療で通院している方限定。再開・条件確認まで非掲載。閉業ではない。"
+   }
+  },
+  {
+   "id": "PHnk091",
+   "name": "Lolly",
+   "prefs": [
+    "栃木県"
+   ],
+   "city": "小山市",
+   "url": "https://lolly.crayonsite.net/",
+   "services": "フクロモモンガの販売・小動物のペットホテル",
+   "small": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊2,000円から（同じケージの2匹目から500円）。繁忙期は1泊500円増し。はじめてのカルテ作成1,000円",
+     "src": "https://lolly.crayonsite.net/p/2/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "前払い・現金のみ",
+     "src": "https://lolly.crayonsite.net/p/2/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "エキゾチックアニマル専門。フクロモモンガが中心で、ほかの小動物は要相談。来店時は本人確認書類と利用規約への署名が必要。",
+     "label": "公式サイト",
+     "src": "https://lolly.crayonsite.net/p/2/",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "預け入れ・お迎えは営業時間内で、それぞれ時間予約が必要。急な事情は要相談。対応できない場合や追加料金あり。",
+     "label": "公式サイト",
+     "src": "https://lolly.crayonsite.net/p/2/",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）栃木県24保第035号",
+     "src": "https://lolly.crayonsite.net/",
+     "by": "site",
+     "checked": "2026-12-22"
+    }
+   ],
+   "checked": "2026-12-22",
+   "unpublished_status": {
+    "state": "dog_cat_lodging_unverified",
+    "src": "https://lolly.crayonsite.net/p/2/",
+    "checked": "2026-12-23",
+    "note": "既存の公式記録はエキゾチックアニマル・小動物専門。犬猫宿泊の一次情報が確認できず、専門動物検索対応まで保留。閉業ではない。"
    }
   }
  ]
