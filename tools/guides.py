@@ -893,6 +893,9 @@ GUIDES.extend(TOPIC_GUIDES45)
 # 第46弾：毎日の世話（散歩の時間・留守番の時間・猫の多頭飼い）。2026-12-17
 from guides_topics46 import TOPIC_GUIDES46
 GUIDES.extend(TOPIC_GUIDES46)
+# GSC のすき間ガイド 第1弾：24時間の動物病院・都立公園のドッグラン登録・預ける場所・夜も人がいるペットホテル・貸切ドッグラン（2026-12-21）
+from guides_gaps import GAP_GUIDES
+GUIDES.extend(GAP_GUIDES)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
