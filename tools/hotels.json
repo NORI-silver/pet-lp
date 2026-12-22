@@ -146712,6 +146712,77 @@
         "checked": "2026-12-22",
         "note": "フクロウ宿泊は公式確認済み。犬猫向けホテル一覧が未指定の施設を犬に適合と判定するため、犬猫宿泊の確認または鳥向け検索対応まで掲載保留。閉業ではない。"
       }
+    },
+    {
+      "id": "PH-HT276",
+      "name": "ラビットハウスナイア",
+      "prefs": [
+        "秋田県"
+      ],
+      "url": "https://www.rabbit-house-naia.com/pethotel",
+      "city": "湯沢市",
+      "services": "うさぎ専門のペットホテル",
+      "addr": "秋田県湯沢市字下二井田4-2",
+      "checked": "2026-12-20",
+      "facts": [
+        {
+          "k": "料金",
+          "v": "​1泊 2,000円",
+          "src": "https://www.rabbit-house-naia.com/pethotel",
+          "by": "site",
+          "checked": "2026-11-23",
+          "yen": 2000
+        },
+        {
+          "k": "料金",
+          "v": "​当店出身うさぎさん1泊 1,500円",
+          "src": "https://www.rabbit-house-naia.com/pethotel",
+          "by": "site",
+          "checked": "2026-11-23",
+          "yen": 1500
+        },
+        {
+          "k": "定休日",
+          "v": "定休日のご利用は基本的に不可となります。",
+          "src": "https://www.rabbit-house-naia.com/pethotel",
+          "by": "site",
+          "checked": "2026-11-23"
+        },
+        {
+          "k": "預かる店",
+          "v": "うさぎは湯沢店で預かる。秋田店の営業日に合えば秋田店でも受け渡しできる",
+          "src": "https://www.rabbit-house-naia.com/pethotel",
+          "by": "site",
+          "checked": "2026-12-20"
+        },
+        {
+          "k": "持ち物",
+          "v": "トイレ（30×30cm以下）・給餌皿・給水器・ペレット（1食ずつ小分け）・牧草。ごはんを用意できなければ1日100円",
+          "src": "https://www.rabbit-house-naia.com/pethotel",
+          "by": "site",
+          "checked": "2026-12-20"
+        },
+        {
+          "k": "受け入れの注意",
+          "v": "持病のあるうさぎは預からない",
+          "src": "https://www.rabbit-house-naia.com/pethotel",
+          "by": "site",
+          "checked": "2026-12-20"
+        },
+        {
+          "k": "休みの日",
+          "v": "定休日は基本的に預からない（受けられるときは1,100円を足す）",
+          "src": "https://www.rabbit-house-naia.com/pethotel",
+          "by": "site",
+          "checked": "2026-12-20"
+        }
+      ],
+      "unpublished_status": {
+        "state": "dog_cat_lodging_unverified",
+        "src": "https://www.rabbit-house-naia.com/pethotel",
+        "checked": "2026-12-22",
+        "note": "湯沢店のうさぎ宿泊は公式確認済み。犬猫の宿泊確認または小動物向け検索対応まで犬猫ホテル一覧への掲載を保留。閉業ではない。"
+      }
     }
   ]
 }
