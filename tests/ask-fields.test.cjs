@@ -67,7 +67,7 @@ const OPEN = { cat: 'hotel', id: 'PH1' };
   t.track('open_inquiry', OPEN); t.fire('input', { target: days }); t.track('inquiry_submit', OPEN); t.pagehide();
   assert.deepEqual(t.ask(), ['ask_field:days']);
   t.track('open_inquiry', OPEN); t.hide(); t.hide(); t.track('inquiry_submit', OPEN); t.pagehide();
-  assert.deepEqual(t.ask().slice(1), ['ask_abandon:prefilled', 'ask_return:none']);
+  assert.deepEqual(t.ask().slice(1), ['ask_abandon:prefilled', 'ask_return:prefilled']);
 }
 { // 提携していないタクシー会社の箱
   const t = run(), nm = input('', ''), em = input('', '', 'email');
