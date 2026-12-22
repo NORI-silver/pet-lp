@@ -31380,6 +31380,50 @@
    "large_basis": "文"
   },
   {
+   "id": "PHta2d7ded",
+   "name": "アトール",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "横浜市神奈川区",
+   "url": "https://www.pet-atoll.com/menu",
+   "services": "ペットホテル",
+   "cat": true,
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "水曜定休から年中無休になりました。",
+     "src": "https://www.pet-atoll.com/hotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "1泊：4,700円（税込）",
+     "src": "https://www.pet-atoll.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-22",
+     "yen": 4700,
+     "tax": "込"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00~18:00",
+     "src": "https://www.pet-atoll.com/salon/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫・小動物の宿泊に対応。小動物は対応する種類を要確認。",
+     "src": "https://www.pet-atoll.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHte8e48eb",
    "name": "Trimming & Care Mane (トリミングアンドケアー マーヌ)",
    "prefs": [
@@ -32267,41 +32311,6 @@
      "by": "site",
      "checked": "2026-11-29",
      "yen": 4950
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHta2d7ded",
-   "name": "アトール",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "横浜市神奈川区",
-   "url": "https://www.pet-atoll.com/menu",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "定休日",
-     "v": "水曜定休から年中無休になりました。",
-     "src": "https://www.pet-atoll.com/hotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "1泊：4,700円",
-     "src": "https://www.pet-atoll.com/hotel/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 4700
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00~18:00",
-     "src": "https://www.pet-atoll.com/salon/",
-     "by": "site",
-     "checked": "2026-11-29"
     }
    ],
    "checked": "2026-11-23"
@@ -37705,6 +37714,59 @@
     }
    ],
    "checked": "2026-12-20"
+  },
+  {
+   "id": "PHt7250ecb",
+   "name": "アニメラホテル",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "練馬区",
+   "url": "https://animerahotel.net/",
+   "services": "ペットホテル",
+   "cat": true,
+   "facts": [
+    {
+     "k": "様子の報告",
+     "v": "心配であれば電話、LINEでのお問い合わせも大丈夫です。LINEだと様子がわかる写真や動画をお送りすることも可能です。",
+     "src": "https://animerahotel.net/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル1泊：小型犬（〜7kg）4,600円・中型犬（7〜15kg）5,800円・大型犬（15kg〜）7,000円・猫（〜5kg）4,300円（税込）",
+     "src": "https://animerahotel.net/",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 4600,
+     "tax": "込"
+    },
+    {
+     "k": "料金",
+     "v": "ホテル1泊（税込）：小型犬（7kgまで）4,600円・中型犬（7〜15kg）5,800円・大型犬（15kg〜）7,000円・猫（5kgまで）4,300円・猫（5kg〜）4,800円・うさぎ・フェレット4,500円",
+     "src": "https://animerahotel.net/",
+     "by": "site",
+     "checked": "2026-12-03",
+     "yen": 4300,
+     "tax": "込"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "施設の営業時間 9:00〜17:00",
+     "src": "https://animerahotel.net/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫・うさぎの宿泊に対応。ほかの動物は要相談。",
+     "src": "https://animerahotel.net/",
+     "by": "site",
+     "checked": "2026-12-22"
+    }
+   ],
+   "checked": "2026-11-23"
   },
   {
    "id": "PH013",
@@ -44305,51 +44367,6 @@
    ],
    "checked": "2026-11-23",
    "cat": true
-  },
-  {
-   "id": "PHt7250ecb",
-   "name": "アニメラホテル",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "練馬区",
-   "url": "https://animerahotel.net/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "様子の報告",
-     "v": "心配であれば電話、LINEでのお問い合わせも大丈夫です。LINEだと様子がわかる写真や動画をお送りすることも可能です。",
-     "src": "https://animerahotel.net/",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "料金",
-     "v": "ホテル1泊：小型犬（〜7kg）4,600円・中型犬（7〜15kg）5,800円・大型犬（15kg〜）7,000円・猫（〜5kg）4,300円（税込）",
-     "src": "https://animerahotel.net/",
-     "by": "site",
-     "checked": "2026-12-05",
-     "yen": 4600,
-     "tax": "込"
-    },
-    {
-     "k": "料金",
-     "v": "ホテル1泊（税込）：小型犬（7kgまで）4,600円・中型犬（7〜15kg）5,800円・大型犬（15kg〜）7,000円・猫（5kgまで）4,300円・猫（5kg〜）4,800円・うさぎ・フェレット4,500円",
-     "src": "https://animerahotel.net/",
-     "by": "site",
-     "checked": "2026-12-03",
-     "yen": 4300,
-     "tax": "込"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "施設の営業時間 9:00〜17:00",
-     "src": "https://animerahotel.net/",
-     "by": "site",
-     "checked": "2026-12-20"
-    }
-   ],
-   "checked": "2026-11-23"
   },
   {
    "id": "PHk3b2ee3",
@@ -103231,6 +103248,49 @@
    "cat": true
   },
   {
+   "id": "PHk760208",
+   "name": "ペットホテル Happy&Lucky",
+   "prefs": [
+    "大阪府"
+   ],
+   "city": "和泉市",
+   "url": "https://happy-lucky.pet/",
+   "services": "ペットホテル、しつけ",
+   "cat": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "宿泊料金（1泊）：小型犬・中型犬4,500円・大型犬5,500円",
+     "src": "https://happy-lucky.pet/stay/",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 4500
+    },
+    {
+     "k": "料金",
+     "v": "ホテル利用料3時間1000円が必要となってきます。",
+     "src": "https://happy-lucky.pet/discipline/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "施設に駐車スペースあり。",
+     "label": "公式サイト",
+     "src": "https://happy-lucky.pet/",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫の宿泊に対応。",
+     "src": "https://happy-lucky.pet/stay/",
+     "by": "site",
+     "checked": "2026-12-22"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PH-ST0314",
    "name": "Dog Salon 本町1丁目",
    "prefs": [
@@ -108613,41 +108673,6 @@
     }
    ],
    "checked": "2026-12-16"
-  },
-  {
-   "id": "PHk760208",
-   "name": "ペットホテル Happy&Lucky",
-   "prefs": [
-    "大阪府"
-   ],
-   "city": "和泉市",
-   "url": "https://happy-lucky.pet/",
-   "services": "ペットホテル、しつけ",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "宿泊料金（1泊）：小型犬・中型犬4,500円・大型犬5,500円",
-     "src": "https://happy-lucky.pet/stay/",
-     "by": "site",
-     "checked": "2026-12-05",
-     "yen": 4500
-    },
-    {
-     "k": "料金",
-     "v": "ホテル利用料3時間1000円が必要となってきます。",
-     "src": "https://happy-lucky.pet/discipline/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "施設に駐車スペースあり。",
-     "label": "公式サイト",
-     "src": "https://happy-lucky.pet/",
-     "checked": "2026-12-20"
-    }
-   ],
-   "checked": "2026-11-23"
   },
   {
    "id": "PH-HT295",
@@ -114233,6 +114258,7 @@
    "city": "豊島区",
    "url": "https://www.petland.cc/",
    "services": "ペットホテル",
+   "cat": true,
    "facts": [
     {
      "k": "営業・受付時間",
