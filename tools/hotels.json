@@ -23710,50 +23710,6 @@
       "checked": "2026-11-23"
     },
     {
-      "id": "PHC205",
-      "name": "ドッグアロマサロン バオバブ",
-      "prefs": [
-        "千葉県"
-      ],
-      "city": "松戸市",
-      "url": "https://baobab-buhobab.com/contact.html",
-      "services": "ペットホテル",
-      "large": true,
-      "large_basis": "文",
-      "facts": [
-        {
-          "k": "営業・受付時間",
-          "v": "営業時間：10:00~19:00",
-          "src": "https://baobab-buhobab.com/about.html",
-          "by": "site",
-          "checked": "2026-11-29"
-        },
-        {
-          "k": "定休日",
-          "v": "毎週火曜日",
-          "src": "https://baobab-buhobab.com/about.html",
-          "by": "site",
-          "checked": "2026-11-29"
-        },
-        {
-          "k": "対象の動物",
-          "v": "中型・大型犬など、ご対応できない犬種もございます。詳しくはお問い合わせください。",
-          "src": "https://baobab-buhobab.com/trimming.html",
-          "by": "site",
-          "checked": "2026-11-29"
-        },
-        {
-          "k": "料金",
-          "v": "ホテル（24時間単位）：4,800円・5,800円・7,800円（大きさで変わる）",
-          "src": "https://baobab-buhobab.com/pethotel.html",
-          "by": "site",
-          "checked": "2026-12-04",
-          "yen": 4800
-        }
-      ],
-      "checked": "2026-11-23"
-    },
-    {
       "id": "PHtc5dc877",
       "name": "熱帯倶楽部 吉祥寺店",
       "prefs": [
@@ -36008,48 +35964,6 @@
         }
       ],
       "checked": "2026-11-22"
-    },
-    {
-      "id": "PHt59996aa",
-      "name": "Komachi Tokyo iidabashi",
-      "prefs": [
-        "東京都"
-      ],
-      "city": "新宿区",
-      "url": "https://komachitokyo.com/",
-      "services": "ペットホテル",
-      "facts": [
-        {
-          "k": "営業・受付時間",
-          "v": "定休日:水・木曜 営業時間10:00〜18:00",
-          "src": "https://komachitokyo.com/salon/",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "定休日",
-          "v": "定休日:水・木曜 営業時間10:00〜18:00",
-          "src": "https://komachitokyo.com/salon/",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "用意するもの",
-          "v": "① 混合ワクチン証明書 必須",
-          "src": "https://komachitokyo.com/guide/",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "料金",
-          "v": "ペットホテル1泊：5kg未満7,500円・5kg以上8,500円・10kg以上9,500円（中型犬まで）",
-          "src": "https://komachitokyo.com/menu/",
-          "by": "site",
-          "checked": "2026-12-04",
-          "yen": 7500
-        }
-      ],
-      "checked": "2026-11-23"
     },
     {
       "id": "PHt6695ca9",
@@ -143915,26 +143829,6 @@
       "checked": "2026-11-23"
     },
     {
-      "id": "PHt5c5c0f2",
-      "name": "More Friends",
-      "prefs": [
-        "東京都"
-      ],
-      "city": "中央区",
-      "url": "https://more-friends.jp/license/",
-      "services": "ペットホテル",
-      "facts": [
-        {
-          "k": "様子の報告",
-          "v": "シッティング中の写真・報告: お世話中にペットさんの様子を細やかに写真や動画で配信します。シッティング終了後2時間以内には、詳細にまとめたレポートもLINEでお送りします。",
-          "src": "https://more-friends.jp/service/",
-          "by": "site",
-          "checked": "2026-11-30"
-        }
-      ],
-      "checked": "2026-11-23"
-    },
-    {
       "id": "PHcd445a8",
       "name": "Prim Rose プリムローズ",
       "prefs": [
@@ -145327,6 +145221,130 @@
         "src": "https://www.petta-tokyo.com/",
         "checked": "2026-12-22",
         "note": "運営元の事業はペットタクシーで、案内する宿泊先は別事業者のためホテル一覧から除外。"
+      }
+    },
+    {
+      "id": "PHC205",
+      "name": "ドッグアロマサロン バオバブ",
+      "prefs": [
+        "千葉県"
+      ],
+      "city": "松戸市",
+      "url": "https://baobab-buhobab.com/contact.html",
+      "services": "ペットホテル",
+      "large": true,
+      "large_basis": "文",
+      "facts": [
+        {
+          "k": "営業・受付時間",
+          "v": "営業時間：10:00~19:00",
+          "src": "https://baobab-buhobab.com/about.html",
+          "by": "site",
+          "checked": "2026-11-29"
+        },
+        {
+          "k": "定休日",
+          "v": "毎週火曜日",
+          "src": "https://baobab-buhobab.com/about.html",
+          "by": "site",
+          "checked": "2026-11-29"
+        },
+        {
+          "k": "対象の動物",
+          "v": "中型・大型犬など、ご対応できない犬種もございます。詳しくはお問い合わせください。",
+          "src": "https://baobab-buhobab.com/trimming.html",
+          "by": "site",
+          "checked": "2026-11-29"
+        },
+        {
+          "k": "料金",
+          "v": "ホテル（24時間単位）：4,800円・5,800円・7,800円（大きさで変わる）",
+          "src": "https://baobab-buhobab.com/pethotel.html",
+          "by": "site",
+          "checked": "2026-12-04",
+          "yen": 4800
+        }
+      ],
+      "checked": "2026-11-23",
+      "unpublished_status": {
+        "state": "lodging_closed",
+        "src": "https://baobab-buhobab.com/pethotel.html",
+        "checked": "2026-12-22",
+        "note": "宿泊施設ブーフブーブは2020年11月30日に閉館。サロンの営業状況は変更しない。"
+      }
+    },
+    {
+      "id": "PHt59996aa",
+      "name": "Komachi Tokyo iidabashi",
+      "prefs": [
+        "東京都"
+      ],
+      "city": "新宿区",
+      "url": "https://komachitokyo.com/",
+      "services": "ペットホテル",
+      "facts": [
+        {
+          "k": "営業・受付時間",
+          "v": "定休日:水・木曜 営業時間10:00〜18:00",
+          "src": "https://komachitokyo.com/salon/",
+          "by": "site",
+          "checked": "2026-11-23"
+        },
+        {
+          "k": "定休日",
+          "v": "定休日:水・木曜 営業時間10:00〜18:00",
+          "src": "https://komachitokyo.com/salon/",
+          "by": "site",
+          "checked": "2026-11-23"
+        },
+        {
+          "k": "用意するもの",
+          "v": "① 混合ワクチン証明書 必須",
+          "src": "https://komachitokyo.com/guide/",
+          "by": "site",
+          "checked": "2026-11-23"
+        },
+        {
+          "k": "料金",
+          "v": "ペットホテル1泊：5kg未満7,500円・5kg以上8,500円・10kg以上9,500円（中型犬まで）",
+          "src": "https://komachitokyo.com/menu/",
+          "by": "site",
+          "checked": "2026-12-04",
+          "yen": 7500
+        }
+      ],
+      "checked": "2026-11-23",
+      "unpublished_status": {
+        "state": "not_lodging_at_this_location",
+        "src": "https://komachitokyo.com/menu/",
+        "checked": "2026-12-22",
+        "note": "宿泊は市ヶ谷店・音羽店限定と明記。飯田橋店はホテル一覧から除外。"
+      }
+    },
+    {
+      "id": "PHt5c5c0f2",
+      "name": "More Friends",
+      "prefs": [
+        "東京都"
+      ],
+      "city": "中央区",
+      "url": "https://more-friends.jp/license/",
+      "services": "ペットホテル",
+      "facts": [
+        {
+          "k": "様子の報告",
+          "v": "シッティング中の写真・報告: お世話中にペットさんの様子を細やかに写真や動画で配信します。シッティング終了後2時間以内には、詳細にまとめたレポートもLINEでお送りします。",
+          "src": "https://more-friends.jp/service/",
+          "by": "site",
+          "checked": "2026-11-30"
+        }
+      ],
+      "checked": "2026-11-23",
+      "unpublished_status": {
+        "state": "not_lodging_at_this_location",
+        "src": "https://more-friends.jp/price-examples/",
+        "checked": "2026-12-22",
+        "note": "飼い主宅への訪問サービスで、施設での宿泊とは別のためホテル一覧から除外。"
       }
     }
   ]
