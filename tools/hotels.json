@@ -31282,7 +31282,7 @@
     "静岡県"
    ],
    "city": "静岡市葵区",
-   "url": "https://ichigomilk-salon.jp/hotel/",
+   "url": "https://ichigomilk-salon.jp/salon-sena/",
    "cat_only": true,
    "services": "猫専用ホテル。他のお宅の犬・猫と接触しない",
    "cat": true,
@@ -31297,34 +31297,6 @@
     }
    },
    "facts": [
-    {
-     "k": "料金",
-     "v": "マーキングする子の場合：追加料金1泊＋￥550",
-     "src": "https://ichigomilk-salon.jp/salon-minamiabe/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "不定休有り",
-     "src": "https://ichigomilk-salon.jp/salon-minamiabe/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "店舗前に広い駐車場5台あります",
-     "src": "https://ichigomilk-salon.jp/salon-minamiabe/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "南安倍店では、以前は店主が一緒に泊まっていましたが、人の気配があると犬が寂しがり眠らない事が分かり夜は無人になります。でも安心してください。アルソックのウェブカメラで、最終は夜間動物病院に間に合う0時にお泊まり中の様子をチェックしています。",
-     "src": "https://ichigomilk-salon.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
     {
      "k": "対象の動物",
      "v": "ねこちゃんが安心してお泊りできる環境を整えています。",
@@ -31347,28 +31319,65 @@
      "checked": "2026-12-20"
     },
     {
-     "k": "夜",
-     "v": "瀬名中央店は警備会社のセキュリティを入れている",
-     "src": "https://ichigomilk-salon.jp/hotel/",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "部屋",
-     "v": "小型犬・猫でも大型犬用のケージで広く泊まれる",
-     "src": "https://ichigomilk-salon.jp/hotel/",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
      "k": "予約",
      "v": "WEBで予約できる",
      "src": "https://ichigomilk-salon.jp/hotel/",
      "by": "site",
      "checked": "2026-12-20"
+    },
+    {
+     "k": "料金",
+     "v": "猫用スタンダードケージ4,600円〜、スイートケージ5,500円〜、スイートルーム6,600円〜（税込）。繁忙期10%増、24時間超は1時間280円。",
+     "src": "https://ichigomilk-salon.jp/salon-sena/",
+     "by": "site",
+     "checked": "2026-12-22",
+     "yen": 4600
+    },
+    {
+     "k": "定休日",
+     "v": "木曜日。不定休あり、公式LINEで営業日を確認。",
+     "src": "https://ichigomilk-salon.jp/salon-sena/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "ホテル9:30〜18:30。17時以降は事前打ち合わせ、19時以降は時間外料金。",
+     "src": "https://ichigomilk-salon.jp/salon-sena/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "駐車場",
+     "v": "2台あり。",
+     "src": "https://ichigomilk-salon.jp/salon-sena/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "お支払い",
+     "v": "現金・クレジットカード・PayPay。",
+     "src": "https://ichigomilk-salon.jp/salon-sena/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "人がストレスになる猫はウェブカメラで様子を確認。警備会社のセキュリティ導入。",
+     "src": "https://ichigomilk-salon.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "部屋",
+     "v": "スタンダードケージ、スイートケージ、スイートルーム。",
+     "src": "https://ichigomilk-salon.jp/salon-sena/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ],
-   "checked": "2026-12-20"
+   "checked": "2026-12-22",
+   "addr": "静岡県静岡市葵区瀬名中央4-2-2"
   },
   {
    "id": "PHte8e48eb",
@@ -103182,10 +103191,11 @@
     },
     {
      "k": "料金",
-     "v": "24時間を単位とする宿泊料金。繁忙期割増なし。部屋サイズごとの料金表あり。",
-     "src": "https://lemonheart.dog/pet-hotel/",
+     "v": "白金台店の一般料金（通園コース未利用、1泊24時間）：M 9,200円、L 10,600円、XL 11,900円、XXL 13,200円（税込）。本入園時の入会金12,000円（税込）別途。繁忙期割増なし。",
+     "src": "https://lemonheart.dog/pet-hotel/hotel-price/",
      "by": "site",
-     "checked": "2026-12-22"
+     "checked": "2026-12-22",
+     "yen": 9200
     },
     {
      "k": "様子の報告",
@@ -103217,7 +103227,9 @@
     }
    ],
    "checked": "2026-12-22",
-   "addr": "東京都港区白金台3-16-36"
+   "addr": "東京都港区白金台3-16-36",
+   "large": true,
+   "large_basis": "料金表"
   },
   {
    "id": "PH-ST0314",
@@ -110061,68 +110073,6 @@
      "k": "登録",
      "v": "動物取扱業（保管）新潟県長保第2402082号",
      "src": "https://figarodetail.com/info",
-     "by": "site",
-     "checked": "2026-12-20"
-    }
-   ],
-   "checked": "2026-12-20"
-  },
-  {
-   "id": "PHnk028",
-   "name": "ふくろうの家",
-   "prefs": [
-    "茨城県"
-   ],
-   "city": "つくば市",
-   "url": "https://houseofowl.stars.ne.jp/",
-   "services": "フクロウカフェ・フクロウの販売。フクロウの預かりも",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "フクロウの預かり：店で餌を定期購入している人1,650円、臨時の人3,300円",
-     "src": "https://houseofowl.stars.ne.jp/faq/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "土日祝の12:00〜16:00",
-     "src": "https://houseofowl.stars.ne.jp/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "月〜金曜日（祝日を除く）",
-     "src": "https://houseofowl.stars.ne.jp/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "無料7台",
-     "src": "https://houseofowl.stars.ne.jp/access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "現金が基本",
-     "src": "https://houseofowl.stars.ne.jp/feed/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "利用の条件",
-     "v": "宿泊は、この店で買ったかどうかや、直近3か月以上のえさの購入状況で条件と料金が変わる",
-     "src": "https://houseofowl.stars.ne.jp/service/",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "営業",
-     "v": "土日祝に営業",
-     "src": "https://houseofowl.stars.ne.jp/service/",
      "by": "site",
      "checked": "2026-12-20"
     }
@@ -148752,6 +148702,74 @@
     "src": "https://mr-trimmer.com/",
     "checked": "2026-12-22",
     "note": "公式ホテル案内は現存。公式トップに2025年5月9日付の新規受付停止告知があり、宿泊新規受付の再開・適用範囲は未確認。掲載保留。閉業ではない。"
+   }
+  },
+  {
+   "id": "PHnk028",
+   "name": "ふくろうの家",
+   "prefs": [
+    "茨城県"
+   ],
+   "city": "つくば市",
+   "url": "https://houseofowl.stars.ne.jp/",
+   "services": "フクロウカフェ・フクロウの販売。フクロウの預かりも",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "土日祝の12:00〜16:00",
+     "src": "https://houseofowl.stars.ne.jp/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "月〜金曜日（祝日を除く）",
+     "src": "https://houseofowl.stars.ne.jp/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "無料7台",
+     "src": "https://houseofowl.stars.ne.jp/access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "現金が基本",
+     "src": "https://houseofowl.stars.ne.jp/feed/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業",
+     "v": "土日祝に営業",
+     "src": "https://houseofowl.stars.ne.jp/service/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "宿泊料金",
+     "v": "1泊2日・餌代込。当店購入個体は小型1100円、中型1650円、大型・最大2200円。餌定期購入の個体は小型1700円、中型2500円、大型3300円、最大4400円。",
+     "src": "https://houseofowl.stars.ne.jp/faq/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "利用の条件",
+     "v": "会員制・完全予約。店で迎えたか餌定期購入の個体で、直近3か月以上の餌購入、過去1か月以内の便検査を含む健康診断書が必要。",
+     "src": "https://houseofowl.stars.ne.jp/faq/",
+     "by": "site",
+     "checked": "2026-12-22"
+    }
+   ],
+   "checked": "2026-12-22",
+   "unpublished_status": {
+    "state": "dog_cat_lodging_unverified",
+    "src": "https://houseofowl.stars.ne.jp/faq/",
+    "checked": "2026-12-22",
+    "note": "公式はフクロウ宿泊の会員制サポート。犬猫宿泊未確認。専門動物向け検索対応まで掲載保留。閉業ではない。"
    }
   }
  ]
