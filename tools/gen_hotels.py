@@ -8,7 +8,24 @@ import visual as _V  # 「見ておく◯つ」は共通の部品（トレーナ
 import json, os, re
 import gen_grooming
 
-J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hotels.json"), encoding="utf-8"))
+_TOOLS = os.path.dirname(os.path.abspath(__file__))
+J = json.load(open(os.path.join(_TOOLS, "hotels.json"), encoding="utf-8"))
+_DELISTED = json.load(open(os.path.join(_TOOLS, "delisted.json"), encoding="utf-8"))
+
+def check_delisted(hotels, removed):
+    """掲載を止めた施設が古いデータから戻ったら、公開用の生成を止める。"""
+    blocked = {item["id"].casefold() for item in removed if item.get("cat") == "hotel" and item.get("id")}
+    stale = sorted(h["id"] for h in hotels if h["id"].casefold() in blocked)
+    if stale:
+        raise ValueError("掲載停止中のホテルが hotels.json に含まれています: " + ", ".join(stale))
+
+check_delisted(J["hotels"], _DELISTED["removed"])
+BLOCKED_INQUIRIES = [item["id"] for item in _DELISTED["removed"]
+                     if item.get("cat") == "hotel" and item.get("id") and item.get("block_inquiry")]
+WITHDRAWN_DETAIL_REPLACEMENTS = {item["legacy_path"]: item["replacement"]
+                                 for item in _DELISTED["removed"]
+                                 if item.get("cat") == "hotel" and item.get("legacy_path") and item.get("replacement")}
+
 # ペットホテルをやめたと公式サイトに書いてある事業者（"ended": true）。記録とお知らせは残すが、ホテルの件数・FAQの数・条件のしぼりこみには入れない。
 ENDED = [h for h in J["hotels"] if h.get("ended")]
 ACT = [h for h in J["hotels"] if not h.get("ended")]
@@ -391,6 +408,8 @@ CAT["near_cities"] = True
 CAT["no_page"] = ()  # 2026-12-06：青森・岐阜・山梨・富山・山形は中身が足りたので外した。2026-12-17 愛媛も13件になったので外した（前は2件で薄かった）
 CAT["split"] = 20  # 2026-12-07：20件より多い県も市のページに分ける（高崎・郡山・和歌山など。薄い市は prefpages_no_city.json）
 CAT["city_min"] = 5  # 2026-12-07：ペットホテルは5件以上の市区町村にページを作る（作り直して薄い市は prefpages_no_city.json で県のページに残す）
+# 既存の豊橋市ページは誤結合を取り除いたあとも、残る候補を比較できる転送先として維持する。
+CAT["retained_city_min"] = {("愛知県", "豊橋市"): 2}
 CAT["fact_cols"] = [("料金", ("料金",)), ("営業・受付時間", ("営業・受付時間",)), ("定休日", ("定休日",)), ("駐車場", ("駐車場",)), ("送迎", ("送迎",))]
 CAT["price_title"] = "料金（公式サイトの表示どおり）"
 CAT["table"] = [("大型犬", lambda h: (f'○（{h["max_kg"]}kgまで）' if h.get("max_kg") else "○") if h.get("large") else ""), ("猫", lambda h: "猫専用" if h.get("cat_only") else ("別室" if h.get("separate") else ("○" if h.get("cat") else ""))), ("病院併設", lambda h: "○" if h.get("vet") else ""), ("送迎", lambda h: h.get("pickup_comparison") or ("○" if h.get("pickup") else "")), ("シニア", lambda h: "○" if h.get("senior") else ""), ("夜のスタッフ", lambda h: "○" if h.get("night_staff") else "")]
