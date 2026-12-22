@@ -22,6 +22,9 @@ def check_delisted(hotels, removed):
 check_delisted(J["hotels"], _DELISTED["removed"])
 BLOCKED_INQUIRIES = [item["id"] for item in _DELISTED["removed"]
                      if item.get("cat") == "hotel" and item.get("id") and item.get("block_inquiry")]
+# 新規受付・犬猫宿泊の確認まで非掲載の3件も旧ページからは受付しない。
+BLOCKED_INQUIRIES += [h["id"] for h in J.get("unpublished_hotels", [])
+                      if h["id"] in {"PHnk037", "PH-HT178", "PHnk091"}]
 WITHDRAWN_DETAIL_REPLACEMENTS = {item["legacy_path"]: item["replacement"]
                                  for item in _DELISTED["removed"]
                                  if item.get("cat") == "hotel" and item.get("legacy_path") and item.get("replacement")}
