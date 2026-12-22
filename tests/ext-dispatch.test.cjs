@@ -164,6 +164,7 @@ reset([ok('PHccea927')]); res=post({fid:'PHccea927'});
 assert.equal(res.error,'no_route'); assert.equal(rows.length,0); assert.equal(sends.length,0);
 res=post({fid:'phccea927'});
 assert.equal(res.error,'no_route'); assert.equal(rows.length,0);
+reset([ok()]); res=post({days:'12月21日（月） 15:00〜'}); assert.equal(res.error,'too_late');
 reset([ok()]); res=post({days:'今日15時'}); assert.equal(res.error,'too_late'); assert.equal(rows.length,0);
 reset([ok()]); res=post({days:'日程は未定'}); assert.equal(res.status,'sent'); assert.equal(+rows[0]['返事の期限'],millis+2*3600e3);
 assert.equal(c.extBackUrl_('sougi'), 'https://pet.shiokonbu.com/sougi/');
