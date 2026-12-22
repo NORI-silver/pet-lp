@@ -1960,7 +1960,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
         text: x.f.filter(function(r){ return r[1]; }).map(function(r){ return r[0] + "：" + r[1]; }).join("\n")});
       track("inquiry_submit", {cat: "taxi", id: card.id, from: "ext"});
       fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
-        if (j && j.ok) { ms.textContent = j.status === "sent" ? "会社にお問い合わせをお送りしました。予約はまだ確定していません。" : "お問い合わせを受け付けました。会社への送信や予約の確定をお知らせするものではありません。" + (j.slow && j.alts ? "ほかの候補もメールでお知らせしました。" : ""); track("generate_lead", {cat: "taxi", id: card.id, from: "ext"}); }
+        if (j && j.ok) { ms.textContent = j.status === "sent" ? "会社にお問い合わせをお送りしました。予約はまだ確定していません。" : "お問い合わせを受け付けました。会社への送信や予約の確定をお知らせするものではありません。"; track("generate_lead", {cat: "taxi", id: card.id, from: "ext"}); }
         else { sd.disabled = false; track("ext_fail", {why: String(j && j.error || "x").slice(0, 30)}); ms.textContent = j && j.error === "too_late" ? "お迎えの時刻までにお返事が間に合わないため、この会社には送れません。ほかの会社をお選びください。" : "送れませんでした。時間をおいて、もう一度お試しください。"; }
       }).catch(function(){ sd.disabled = false; track("ext_fail", {why: "network"}); ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
     });
