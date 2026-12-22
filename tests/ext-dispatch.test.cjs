@@ -50,7 +50,12 @@ function post({fid='PHtest', days='12月21日 18時〜12月22日', cat='hotel', 
 }
 function page(action, row, extras={}) {
   const q = {a:action,id:row['受付番号'],go:'1',...extras};
-  q.k = 'signed-'+q.id+':'+action+(action==='xans'?'&v='+q.v:'');
+  if (action === 'xformsent' || action === 'xformdone' || action === 'xformng') {
+    const pattern = new RegExp('a=' + action + '&id=' + q.id + '&r=([^&]+)&k=');
+    const handoff = sends.map(e=>e.body.match(pattern)).find(Boolean);
+    if (handoff) q.r = decodeURIComponent(handoff[1]);
+  }
+  q.k = 'signed-'+q.id+':'+action+(action==='xans'?'&v='+q.v:q.r?'&r='+encodeURIComponent(q.r):'');
   return c.doGet({parameter:q});
 }
 function advance(minutes){ millis += minutes * 60e3; }
@@ -78,6 +83,7 @@ reset([form()]);
 res=post(); r=rows[0]; advance(20);
 assert.match(c.doGet({parameter:{a:'xformsent',id:r['受付番号'],k:'false',go:'1'}}).title,/正しくありません/);
 assert.equal(r['送信日時'],'');
+assert.match(c.doGet({parameter:{a:'xformsent',id:r['受付番号'],k:'signed-'+r['受付番号']+':xformsent',go:'1'}}).title,/正しくありません/);
 assert.match(page('xformsent', r,{go:''}).title,/送信を記録/);
 assert.equal(r['送信日時'],'');
 assert.match(page('xformsent', r).title,/記録しました/);
@@ -88,6 +94,27 @@ assert.equal(ownerMail().length,2);
 advance(120); c.extTick(); c.extTick();
 assert.equal(r['結果'],c.XREQ_ST.NONE);
 assert.equal(ownerMail().filter(m=>/からお返事がありません/.test(m.subject)).length,1);
+
+reset([]); post(); r=rows[0];
+assert.match(page('xformsent',r,{go:''}).html,/送り先は未登録/);
+assert.match(page('xformsent',r).title,/記録しました/);
+assert.equal(r['送信確認'],'manual');
+
+for (const change of [x => x['受け取り']='止める', x => x['フォーム']='https://provider.example.test/changed']) {
+  reset([form()]); post(); r=rows[0];
+  assert.doesNotMatch(sends.find(m=>m.to===address).body,/https:\/\/provider\.example\.test\/request/);
+  assert.match(page('xformsent',r,{go:''}).html,/provider\.example\.test\/request/);
+  change(routes[0]);
+  assert.doesNotMatch(page('xformsent',r,{go:''}).html,/provider\.example\.test/);
+  assert.match(page('xformsent',r).title,/変更していません/);
+  assert.equal(r['送信日時'],''); assert.equal(r['結果'],c.XREQ_ST.MANUAL);
+  assert.equal(ownerMail().length,1);
+}
+reset([form()]); post(); r=rows[0]; page('xans',r,{v:'yes'}); page('xchoose',r);
+routes[0]['受け取り']='止める';
+assert.match(page('xformdone',r).title,/変更していません/);
+assert.equal(r['結果'],c.XREQ_ST.CHOICE_PENDING);
+assert.ok(!ownerMail().some(m=>/ご連絡先をお伝えしました/.test(m.subject)));
 
 reset([ok()]);
 res=post(); r=rows[0];
@@ -124,7 +151,7 @@ assert.ok(!ownerMail().some(m=>/ご連絡先をお伝えしました/.test(m.sub
 assert.match(ownerMail().at(-1).subject,/連絡先の送信を確認できません/);
 
 reset([form()]); post(); r=rows[0]; page('xans',r,{v:'yes'}); page('xchoose',r);
-assert.match(page('xformng',r).title,/変更していません/);
+assert.match(page('xformng',r).title,/正しくありません/);
 assert.match(page('xformfail',r,{go:''}).title,/送信未確認を記録/);
 assert.match(page('xformfail',r).title,/記録しました/);
 assert.equal(r['結果'],c.XREQ_ST.CHOICE_UNKNOWN);

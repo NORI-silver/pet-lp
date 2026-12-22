@@ -686,7 +686,7 @@ function extTarget_(cat, fid, fname) {
     hit = true;
     var mail = String(r['メール']).trim(), form = String(r['フォーム'] || '').trim(), okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail), okForm = /^https?:\/\/\S+$/.test(form);
     if ((!okMail && !okForm) || /^(止める|フォーム不可)$/.test(String(r['受け取り']).trim()) || extNever_(cat, fid, r['名前'], mail, form)) return null;
-    return { name: String(r['名前']).trim(), email: okMail ? mail : '', form: okMail ? '' : form, keep: String(r['受け取り']).trim() === '受け取る', row: r._row };
+    return { name: String(r['名前']).trim(), email: okMail ? mail : '', form: okMail ? '' : form, keep: String(r['受け取り']).trim() === '受け取る', row: r._row, version: String(r['変えた日時'] || '') };
   }
   if (!hit && fname && !extNever_(cat, fid, fname)) return { name: clip_(fname, 80).trim() || fid, email: '', form: '', find: true, keep: false, row: 0 };
   return null;
@@ -889,43 +889,46 @@ function extSendCompany_(cat, t, id, fv, due, test) {
 }
 
 // フォームだけの会社：運営者に「フォームで送る」を届ける（Mac の AI が入れる。門 tools/mon.py を通す）
+function extRouteProof_(cat, fid, t) {
+  return sign_(JSON.stringify([cat, fid, t.name, t.email || '', t.form || '', !!t.find, t.version || '']));
+}
 function extFormMail_(cat, t, id, subj, body, step, due) {
+  var action = step === 2 ? 'xformdone' : 'xformsent';
+  var extra = '&r=' + encodeURIComponent(extRouteProof_(cat, String(t.fid), t));
   MailApp.sendEmail({ to: adminEmail_(), name: extBrand_(cat),
-    subject: (t.find ? '[送り先をさがして送る' : '[フォームで送る') + (step === 2 ? '・2通目（飼い主さまの連絡先）' : '') + '] ' + t.name + '（' + id + '）',
-    body: (t.find
-      ? t.name + '（' + EXT_CATS[cat] + '・ID ' + (t.fid || '') + '）は、まだ送り先を集めていない施設です。公式サイト（pet-lp の tools/ のデータで ID を引く）からメールの宛先か問い合わせフォームを見つけて送ってください（門 mon.py を通す。メールなら件名と本文をそのまま）。見つけた宛先・フォームは、予約シートの「送り先（提携していない会社）」タブに足してください（次からは自動で送れます）。LINE・電話だけのときも、下のリンクを押してください。'
-      : t.name + ' はメールの宛先がないので、公式サイトのフォームから送ってください（門 mon.py を通す）。') + (step === 2 ? '飼い主さまが選んだので、お名前とご連絡先を伝える2通目です。' : '') + '\n\n' +
-      (step === 1 && due ? '■ 送信期限：' + extFmt_(due) + '（日本時間）。期限を過ぎたら、施設・会社には送らないでください。\n\n' : '') +
-      (t.form ? '■ フォーム\n' + t.form + '\n\n' : '') + '■ 入れるもの\n・お名前：' + extBrand_(cat) + '（人の名前が必須なら、運営のメモの名前）\n・メール：' + CONFIG.FROM_EMAIL + '\n・電話・住所：必須の欄だけ、運営のメモのとおり\n・件名（欄があれば）：' + subj + '\n・本文：下の「ここから」〜「ここまで」をそのまま\n\n' +
-      (step === 2 ? '■ お申し込み情報を施設・会社に届けられなかったときは、下のリンクを開いて確認してください。\n' + xUrl_('xformfail', id) : '■ 画像の確認（ロボット確認）が出た・送れなかったときは、送らずにこのリンクを開いて「送れなかった」を押す\n（この会社を送り先から外し、飼い主さまにほかの候補をご案内します）\n' + xUrl_('xformng', id)) + '\n\n' +
-      (step === 2 ? '■ お申し込み情報を施設・会社へ届けたことを確かめ、門の台帳に残したら、下のリンクを開いて記録してください。\n' + xUrl_('xformdone', id) + '\n\n' : '') +
-      (step === 1 && due ? '■ ' + extFmt_(due) + ' より前に、施設・会社宛てに送信できたことを確認した場合だけ、下のリンクを開いて記録してください。送信の受付番号・完了画面を確かめ、門の台帳に残してから押してください。社内への引き継ぎだけでは押さないでください。\n' + xUrl_('xformsent', id) + '\n\n' : '') +
-      '――――― ここから\n' + body + '\n――――― ここまで' });
+    subject: '[送信先の確認] ' + t.name + '（' + id + '）',
+    body: '送信先や受付状態は変わるため、このメールから直接送らないでください。送信の直前に下のページで現在の送り先を確かめ、門 mon.py を通してください。\n' +
+      xUrl_(action, id, extra) + (due ? '\n送信期限：' + extFmt_(due) : '') + '\n\n件名：' + subj + '\n\n' + body +
+      (step === 2 ? '\n\n送信できなかった場合：\n' + xUrl_('xformfail', id) : '\n\n送信できなかった場合：\n' + xUrl_('xformng', id, extra)) });
 }
-// 運営者の控えにだけ載せる署名付きリンク。開いただけでは記録しない。
-function extFormSentPage_(q) {
-  if (!q.id || q.k !== sign_(q.id + ':xformsent')) return page_('リンクが正しくありません', '<p>運営用メールから開いてください。</p>');
-  if (q.go !== '1') return page_('施設・会社への送信を記録', '<p>施設・会社への送信が成功し、受付番号や送信完了画面を確認した場合だけ押してください。</p>' +
-    '<form method="get" action="' + esc_(linkBase_()) + '" target="_top">' + hidden_('a', 'xformsent') + hidden_('id', q.id) + hidden_('k', q.k) + hidden_('go', '1') + '<button type="submit">送信を確認しました</button></form>');
+function extFormSentPage_(q) { return extFormProofPage_(q, false); }
+function extFormDonePage_(q) { return extFormProofPage_(q, true); }
+function extFormProofPage_(q, choice) {
+  var action = choice ? 'xformdone' : 'xformsent';
+  if (!q.id || !q.r || q.k !== sign_(q.id + ':' + action + '&r=' + encodeURIComponent(q.r)))
+    return page_('リンクが正しくありません', '<p>現在の運営用メールから開いてください。</p>');
   return extWithLock_(function () {
     var sh = xreqSheet_(), x = xrows_(sh), r = x.rows.filter(function (y) { return y['受付番号'] === q.id; })[0];
-    if (!r || !EXT_LIVE || r['テスト'] === '○' || r['結果'] !== XREQ_ST.MANUAL ||
-        extNever_(r['分野'], String(r['会社ID']), r['会社']) || new Date(r['返事の期限']).getTime() <= Date.now())
-      return page_('変更していません', '<p>受付番号・現在の状態・期限をご確認ください。</p>');
-    extRecordSent_(sh, x.head, r, 'manual');
-    extReceipt_(r, extRequestFields_(r), 'sent', new Date(r['返事の期限']));
-    return page_('送信を記録しました', '<p>施設・会社に送信したことを記録しました。</p>');
-  });
-}
-function extFormDonePage_(q) {
-  if (!q.id || q.k !== sign_(q.id + ':xformdone')) return page_('リンクが正しくありません', '<p>運営用メールから開いてください。</p>');
-  if (q.go !== '1') return page_('お申し込み情報の送信を記録', '<p>施設・会社への送信が成功した場合だけ押してください。</p>' +
-    '<form method="get" action="' + esc_(linkBase_()) + '" target="_top">' + hidden_('a', 'xformdone') + hidden_('id', q.id) + hidden_('k', q.k) + hidden_('go', '1') + '<button type="submit">送信を確認しました</button></form>');
-  return extWithLock_(function () {
-    var sh = xreqSheet_(), x = xrows_(sh), r = x.rows.filter(function (y) { return y['受付番号'] === q.id; })[0];
-    if (!r || !EXT_LIVE || r['テスト'] === '○' || r['結果'] !== XREQ_ST.CHOICE_PENDING || extNever_(r['分野'], String(r['会社ID']), r['会社']))
-      return page_('変更していません', '<p>受付番号と現在の状態をご確認ください。</p>');
-    extChoiceDone_(sh, x.head, r, 'manual');
+    var fid = r && String(r['会社ID']);
+    var t = r && !extIsPartner_(r['分野'], fid) && extTarget_(r['分野'], fid, r['会社']);
+    var due = r && new Date(r['返事の期限']).getTime();
+    if (!r || !EXT_LIVE || r['テスト'] === '○' || r['結果'] !== (choice ? XREQ_ST.CHOICE_PENDING : XREQ_ST.MANUAL) ||
+        !t || !(t.form || t.find) || q.r !== extRouteProof_(r['分野'], fid, t) ||
+        (!choice && !(due > Date.now())) || (choice && extUseTimePassed_(r, Date.now() - 3600e3)))
+      return page_('変更していません', '<p>受付状態・送り先・期限が変わった可能性があります。このリンクからは送らないでください。</p>');
+    if (q.go !== '1') {
+      var route = t.form
+        ? '<p>現在のフォーム： <a href="' + esc_(t.form) + '" rel="noopener noreferrer" target="_blank">施設・会社のフォーム</a></p>'
+        : '<p>送り先は未登録です。施設ID ' + esc_(fid) + ' と所在地を公式情報で照合し、門を通せる送り先が見つかった場合だけ送信してください。送り先の登録変更は送信確認のあとに行ってください。</p>';
+      return page_(choice ? 'お申し込み情報の送信を記録' : '施設・会社への送信を記録', route +
+        '<p>送信の直前にこのページを開き直してください。門の台帳に記録し、施設・会社への送信成功を確かめた場合だけ下のボタンを押してください。</p>' +
+        '<form method="get" action="' + esc_(linkBase_()) + '" target="_top">' + hidden_('a', action) + hidden_('id', q.id) + hidden_('r', q.r) + hidden_('k', q.k) + hidden_('go', '1') + '<button type="submit">送信を確認しました</button></form>');
+    }
+    if (choice) extChoiceDone_(sh, x.head, r, 'manual');
+    else {
+      extRecordSent_(sh, x.head, r, 'manual');
+      extReceipt_(r, extRequestFields_(r), 'sent', new Date(due));
+    }
     return page_('送信を記録しました', '<p>施設・会社に送信したことを記録しました。</p>');
   });
 }
@@ -944,11 +947,16 @@ function extFormFailPage_(q) {
 function extRequestFields_(r) { try { return JSON.parse(r['項目JSON'] || '{}'); } catch (e) { return {}; } }
 // a=xformng：フォームで送れなかった（運営者が押す）→ その会社は「フォーム不可」、飼い主さまにはほかの候補
 function extFormNgPage_(q) {
-  if (!q.id || q.k !== sign_(q.id + ':xformng')) return page_('リンクが正しくありません', '<p>届いたメールのリンクから開いてください。</p>');
+  if (!q.id || !q.r || q.k !== sign_(q.id + ':xformng&r=' + encodeURIComponent(q.r))) return page_('リンクが正しくありません', '<p>届いたメールのリンクから開いてください。</p>');
   var sh = xreqSheet_(), x = xrows_(sh), r = x.rows.filter(function (y) { return y['受付番号'] === q.id; })[0];
   if (!r) return page_('見つかりません', '<p>この受付番号は見つかりませんでした。</p>');
+  if (q.r) {
+    var fid = String(r['会社ID']), t = extTarget_(r['分野'], fid, r['会社']);
+    if (!EXT_LIVE || r['結果'] !== XREQ_ST.MANUAL || !t || q.r !== extRouteProof_(r['分野'], fid, t))
+      return page_('変更していません', '<p>現在の送り先には変更を加えていません。</p>');
+  }
   if (q.go !== '1') return page_('フォームで送れなかったことにします', '<p>' + esc_(r['会社']) + '（' + esc_(r['受付番号']) + '）を送り先から外し、飼い主さまにほかの候補をご案内します。</p>' +
-    '<form method="get" action="' + esc_(linkBase_()) + '" target="_top">' + hidden_('a', 'xformng') + hidden_('id', q.id) + hidden_('k', q.k) + hidden_('go', '1') + '<button type="submit">送れなかった</button></form>');
+    '<form method="get" action="' + esc_(linkBase_()) + '" target="_top">' + hidden_('a', 'xformng') + hidden_('id', q.id) + (q.r ? hidden_('r', q.r) : '') + hidden_('k', q.k) + hidden_('go', '1') + '<button type="submit">送れなかった</button></form>');
   if ([XREQ_ST.CHOICE_PENDING, XREQ_ST.CHOICE_UNKNOWN, XREQ_ST.DONE, XREQ_ST.YES, XREQ_ST.NO].indexOf(r['結果']) >= 0 || extHasDispatch_(r))
     return page_('変更していません', '<p>最初のお問い合わせの状態は変更できません。お申し込み情報の場合は、その運営用メールから開いてください。</p>');
   var l = xlistSheet_(), lx = xrows_(l);
