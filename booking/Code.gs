@@ -672,7 +672,9 @@ function xrows_(sh) {
 function xset_(sh, head, row, col, val) { var k = head.indexOf(col); if (k >= 0) sh.getRange(row, k + 1).setValue(val); }
 var EXT_NEVER_HOSTS = ['bande.jellybean.jp']; // 連絡しない相手のドメイン（別の名前の店でも、宛先・フォームがここなら送らない。2026-12-04 goodone 船橋習志野店）
 function extNeverHost_(addr) { var h = String(addr || '').toLowerCase().replace(/^.*@/, '').replace(/^https?:\/\//, '').replace(/[\/:?#].*$/, '').replace(/^www\./, ''); return !!h && EXT_NEVER_HOSTS.some(function (n) { return h === n || h.slice(-n.length - 1) === '.' + n; }); }
-function extNever_(cat, fid, name, mail, form) { return (cat === 'hotel' && /^phccea927$/i.test(String(fid))) || extNeverHost_(mail) || extNeverHost_(form) || EXT_NEVER.some(function (x) { return x === fid || String(name || '').indexOf(x) >= 0; }); }
+// 間違った店舗・サービスを参照していたホテルの古い掲載ID。別分野・公式サイトのドメインは止めない。
+function extWrongHotel_(fid) { return ['phccea927', 'phce14fb8', 'phcfc42e2'].indexOf(String(fid).toLowerCase()) >= 0; }
+function extNever_(cat, fid, name, mail, form) { return (cat === 'hotel' && extWrongHotel_(fid)) || extNeverHost_(mail) || extNeverHost_(form) || EXT_NEVER.some(function (x) { return x === fid || String(name || '').indexOf(x) >= 0; }); }
 // 送り先：提携していない会社のメール（止めた会社・連絡しない相手は null）
 // fname を渡したときは、送り先のタブにまだ行のない会社も「送り先をさがして送る」（find）で返す（Nori 2026-12-04「全部出して」）。
 // その会社には Mac の AI が公式サイトからメールかフォームを見つけて送り、見つけた送り先をタブに足す。
@@ -771,7 +773,7 @@ function extAsk_(p) {
   var cat = clip_(p.cat, 20), fid = clip_(p.fid, 40), name = clip_(p.name, 60).trim(), email = clip_(p.email, 120).trim(), tel = clip_(p.tel, 20).replace(/[^\d-]/g, '');
   PAGE_BRAND = extBrand_(cat);
   if (!EXT_CATS[cat] || !fid || !name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'missing' };
-  if (cat === 'hotel' && /^phccea927$/i.test(fid)) return { ok: false, error: 'no_route' };
+  if (cat === 'hotel' && extWrongHotel_(fid)) return { ok: false, error: 'no_route' };
   if (cat !== 'taxi' && extIsPartner_(cat, fid)) return facAsk_(p); // 提携している施設は今までの流れ
   if (cat === 'taxi' && extIsPartner_(cat, fid)) return { ok: false, error: 'partner' }; // 提携しているタクシーは、ふつうの問い合わせ（フォームの送信）で
   var fv = facFields_(p), t = extTarget_(cat, fid, cat === 'taxi' ? '' : p.fname);
@@ -828,8 +830,13 @@ function extCreateLocked_(cat, fid, t, o) {
   if (useAt) due = new Date(Math.min(due.getTime(), useAt - 3600e3));
   if (due.getTime() < sendAt.getTime() + 30 * 60e3 + (cat === 'taxi' ? lag : 0)) return { ok: false, error: 'too_late' };
   var sentToday = x.rows.filter(function (r) { return extHasDispatch_(r) && Utilities.formatDate(new Date(r['送信日時']), 'Asia/Tokyo', 'yyyyMMdd') === today && r['テスト'] !== '○'; }).length;
-  var id = 'X' + Utilities.formatDate(now, 'Asia/Tokyo', 'MMddHHmmss') + Math.floor(Math.random() * 10);
-  while (x.rows.some(function (r) { return r['受付番号'] === id; })) id = 'X' + Utilities.formatDate(now, 'Asia/Tokyo', 'MMddHHmmss') + Utilities.getUuid().slice(0, 8);
+  var prefix = 'X' + Utilities.formatDate(now, 'Asia/Tokyo', 'MMddHHmmss'), initial = Math.floor(Math.random() * 10), id = '';
+  // 手作業の送信確認・台帳で読める既存の受付番号の形を保つ。枠が埋まったら記録・送信を始めない。
+  for (var i = 0; i < 10; i++) {
+    var candidate = prefix + ((initial + i) % 10);
+    if (!x.rows.some(function (r) { return r['受付番号'] === candidate; })) { id = candidate; break; }
+  }
+  if (!id) return { ok: false, error: 'busy' };
   var queue = !extInHours_(now) || (!test && EXT_DAILY && sentToday >= EXT_DAILY) || !extQuotaOk_();
   var data = [now, id, cat, fid, t.name, o.name, o.email, o.tel, o.text, JSON.stringify(o.fv), o.page, test ? '○' : '', XREQ_ST.QUEUE,
     '', due, '', o.alts.join(','), '', o.from || '', '', useAt ? new Date(useAt) : '', ''];

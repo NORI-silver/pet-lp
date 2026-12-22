@@ -160,12 +160,28 @@ res=post({cat:'taxi',fid:'Dtest',pickup_at:String(millis+6*3600e3)});
 assert.equal(res.status,'sent'); assert.equal(rows[0]['送信確認'],'email');
 assert.equal(+rows[0]['返事の期限'],millis+2*3600e3);
 
-reset([ok('PHccea927')]); res=post({fid:'PHccea927'});
-assert.equal(res.error,'no_route'); assert.equal(rows.length,0); assert.equal(sends.length,0);
-res=post({fid:'phccea927'});
-assert.equal(res.error,'no_route'); assert.equal(rows.length,0);
+for(const fid of ['PHccea927','PHce14fb8','PHcfc42e2']) {
+  reset([ok(fid)]); res=post({fid});
+  assert.equal(res.error,'no_route'); assert.equal(rows.length,0); assert.equal(sends.length,0);
+  res=post({fid:fid.toLowerCase()});
+  assert.equal(res.error,'no_route'); assert.equal(rows.length,0);
+}
+reset([{...ok('PHcfc42e2'), '分野':'sitter'}]);
+assert.equal(post({cat:'sitter',fid:'PHcfc42e2'}).status,'sent');
+reset([{...ok('Scfc42e2'), '分野':'sitter'}]);
+assert.equal(post({cat:'sitter',fid:'Scfc42e2'}).status,'sent');
 reset([ok()]); res=post({days:'12月21日（月） 15:00〜'}); assert.equal(res.error,'too_late');
 reset([ok()]); res=post({days:'今日15時'}); assert.equal(res.error,'too_late'); assert.equal(rows.length,0);
 reset([ok()]); res=post({days:'日程は未定'}); assert.equal(res.status,'sent'); assert.equal(+rows[0]['返事の期限'],millis+2*3600e3);
+reset([ok()]);
+const ids = Array.from({length: 10}, () => post().id);
+assert.equal(new Set(ids).size,10);
+assert.ok(ids.every(id=>/^X\d{11}$/.test(id)));
+const cycleMail=sends.length;
+assert.equal(post().error,'busy');
+assert.equal(rows.length,10);
+assert.equal(sends.length,cycleMail);
+advance(1);
+assert.match(post().id,/^X\d{11}$/);
 assert.equal(c.extBackUrl_('sougi'), 'https://pet.shiokonbu.com/sougi/');
 console.log('Nonpartner dispatch, cutoff, legacy and choice regression checks passed.');
