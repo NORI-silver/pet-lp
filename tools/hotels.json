@@ -15665,7 +15665,7 @@
    "services": "ペットホテル",
    "addr": "宮城県柴田郡大河原町新寺字北１４８-１",
    "pickup": true,
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "facts": [
     {
      "k": "料金",
@@ -15690,6 +15690,20 @@
      "by": "site",
      "checked": "2026-11-23",
      "yen": 4950
+    },
+    {
+     "k": "過ごし方",
+     "v": "大型犬用の犬舎（8m×16m）のほか、小型犬用の犬舎・冷暖房のある犬舎がある",
+     "src": "https://sendai1dog.net/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）第1204121002号",
+     "src": "https://sendai1dog.net/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -25303,7 +25317,7 @@
    "large": true,
    "large_basis": "文",
    "cat": true,
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "facts": [
     {
      "k": "料金",
@@ -25326,6 +25340,48 @@
      "src": "https://www.petshopsato310.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91",
      "by": "site",
      "checked": "2026-11-29"
+    },
+    {
+     "k": "過ごし方",
+     "v": "24時間の換気。散歩つき。預かり中に体調が変わったら提携の獣医で診てもらう（別料金）",
+     "src": "https://www.petshopsato310.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "持ち物",
+     "v": "ごはんは必要な回数ぶん小袋に分けて持っていく",
+     "src": "https://www.petshopsato310.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "割引",
+     "v": "5泊6日以上は10%引き",
+     "src": "https://www.petshopsato310.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "一時預かり",
+     "v": "1時間500円",
+     "src": "https://www.petshopsato310.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "大型犬",
+     "v": "大型犬は相談",
+     "src": "https://www.petshopsato310.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業 第0704521004号",
+     "src": "https://www.petshopsato310.com/%E5%9F%BA%E6%9C%AC%E7%90%86%E5%BF%B5-%E5%BA%97%E8%88%97%E6%83%85%E5%A0%B1",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -26415,7 +26471,7 @@
    "large_basis": "文",
    "cat": true,
    "vet": true,
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "facts": [
     {
      "k": "料金",
@@ -26433,11 +26489,18 @@
      "checked": "2026-11-23"
     },
     {
-     "k": "対象の動物",
-     "v": "地元の多賀城市を中心に、ワンちゃん・ネコちゃんたちを数多くお預かりしております。",
+     "k": "受け入れ条件",
+     "v": "小型〜大型まで、犬・猫の大きさの制限はない",
      "src": "https://www.salt-animal.com/hotel.html",
      "by": "site",
-     "checked": "2026-12-09"
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "予約",
+     "v": "完全予約制。電話か受付で予約し、当日の予約もできる",
+     "src": "https://www.salt-animal.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -33556,9 +33619,23 @@
      "by": "site",
      "checked": "2026-12-05",
      "yen": 4400
+    },
+    {
+     "k": "預かり期間",
+     "v": "泊まりのほか、日帰りの預かりもする",
+     "src": "https://ah-heartland.jp/service/hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "部屋",
+     "v": "猫用のホテルと大型犬用のホテルの部屋がある",
+     "src": "https://ah-heartland.jp/about/shisetsu/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ],
-   "checked": "2026-11-22",
+   "checked": "2026-12-22",
    "trust": {
     "vaccine": {
      "v": "ワクチンの証明が必要",
@@ -43307,7 +43384,7 @@
    "services": "ペットホテル、一時預かり",
    "addr": "宮城県気仙沼市古町2丁目3-29",
    "cat": true,
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "facts": [
     {
      "k": "料金",
@@ -43330,6 +43407,27 @@
      "label": "公式サイト",
      "src": "https://ekiura.crayonsite.com/",
      "checked": "2026-12-20"
+    },
+    {
+     "k": "部屋",
+     "v": "広い2段のケージで預かる。少ない頭数だけなので、にぎやかな場所が苦手な子も預けやすい",
+     "src": "https://ekiura.crayonsite.com/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "対象の動物",
+     "v": "小型犬と猫",
+     "src": "https://ekiura.crayonsite.com/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "見学",
+     "v": "予約の前にホテルの中を見学できる",
+     "src": "https://ekiura.crayonsite.com/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -50802,8 +50900,30 @@
      "src": "https://www.noripet.net/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
      "by": "site",
      "checked": "2026-12-09"
+    },
+    {
+     "k": "過ごし方",
+     "v": "夜もスタッフが家にいる。散歩は2回。獣医師が運営していて、預かり中に体調をくずした子の治療もする",
+     "src": "https://www.noripet.net/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "料金の決まり",
+     "v": "朝に預けて翌日の夜に迎えても1泊の料金",
+     "src": "https://www.noripet.net/%E6%96%99%E9%87%91/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "預かり期間",
+     "v": "1泊から長期まで",
+     "src": "https://www.noripet.net/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PH-HT063",
@@ -58738,7 +58858,7 @@
    "services": "ペットホテル、トリミング",
    "addr": "岩手県紫波郡矢巾町大字又兵エ新田第５地割",
    "cat": true,
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "facts": [
     {
      "k": "料金",
@@ -58761,6 +58881,13 @@
      "src": "https://www.sunpet.jp/store_yahaba/trimming/",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業 盛広保販第00044号",
+     "src": "https://www.sunpet.jp/store_yahaba/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -69311,8 +69438,23 @@
      "src": "https://kashima-dogclub.com/dogrun/",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "一時預かり",
+     "v": "3時間まで990円から",
+     "src": "https://kashima-dogclub.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）茨城県第3152号",
+     "src": "https://kashima-dogclub.com/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PHt2f0ae42",
@@ -70479,9 +70621,23 @@
      "by": "site",
      "checked": "2026-12-01",
      "yen": 3800
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "水曜〜日曜 10:00〜19:00",
+     "src": "https://www.dogsalonchoupinet.com/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "定休日",
+     "v": "月曜・火曜",
+     "src": "https://www.dogsalonchoupinet.com/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ],
-   "checked": "2026-11-23"
+   "checked": "2026-12-22"
   },
   {
    "id": "PHkc49856",
@@ -88978,9 +89134,23 @@
      "src": "http://animalland-rio.com/pethotel.html",
      "by": "site",
      "checked": "2026-11-29"
+    },
+    {
+     "k": "延長",
+     "v": "受け渡しは営業時間内が基本。9:00前と20:00後は1時間800円を足す",
+     "src": "http://animalland-rio.com/pethotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "一時預かり",
+     "v": "泊まりでなく日帰りの日中の預かりも受ける",
+     "src": "http://animalland-rio.com/index.html",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ],
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "large": true
   },
   {
@@ -89045,8 +89215,44 @@
      "checked": "2026-12-02",
      "yen": 3000,
      "tax": "抜"
+    },
+    {
+     "k": "過ごし方",
+     "v": "散歩は1日2回。夜はスタッフの部屋で朝まで一緒に過ごす",
+     "src": "https://t-wan.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "延長",
+     "v": "1時間ごとに小型犬200円・中型犬250円（税別）。営業時間外の預け・迎えは1時間500円（相談）",
+     "src": "https://t-wan.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "一時預かり",
+     "v": "1時間400円（税別）",
+     "src": "https://t-wan.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "予約",
+     "v": "完全予約制",
+     "src": "https://t-wan.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）栃木県動愛セ09保第016号",
+     "src": "https://t-wan.jp/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PHnk074",
@@ -89223,8 +89429,23 @@
      "src": "http://pet.jeez.jp/hotel.html",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "過ごし方",
+     "v": "自宅の一部で預かる。1日中ケージに入れず、部屋やテラスでゆったり過ごす",
+     "src": "http://pet.jeez.jp/hotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）栃木16保第008号",
+     "src": "http://pet.jeez.jp/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PH-HT049",
@@ -92357,39 +92578,6 @@
    "checked": "2026-12-20"
   },
   {
-   "id": "PHnk037",
-   "name": "ペットサロン chou chou",
-   "prefs": [
-    "茨城県"
-   ],
-   "city": "常陸大宮市",
-   "url": "https://maa20080406maa.wixsite.com/chouchou",
-   "services": "ペットサロン（トリミング）・ペットホテル",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1日料金 小型犬2,500円・中型犬3,500円（時間で変わる）",
-     "src": "https://maa20080406maa.wixsite.com/chouchou/blank-2",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "店舗は水曜・第2日曜・第4日曜定休。",
-     "src": "https://maa20080406maa.wixsite.com/chouchou",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "店舗営業時間9:00〜18:00。",
-     "src": "https://maa20080406maa.wixsite.com/chouchou",
-     "by": "site",
-     "checked": "2026-12-20"
-    }
-   ]
-  },
-  {
    "id": "PHdf10de40",
    "name": "東福岡たぬま動物病院",
    "prefs": [
@@ -95209,7 +95397,7 @@
    "services": "ペットホテル、トリミング、動物病院",
    "addr": "宮城県仙台市青葉区霊屋下3-4",
    "cat": true,
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "facts": [
     {
      "k": "料金",
@@ -95233,6 +95421,34 @@
      "src": "http://cutiedog.chu.jp/access.html",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "過ごし方",
+     "v": "冷暖房あり。夜は人がいないが防犯カメラで確かめる。1泊につき散歩2回（広瀬川沿いの遊歩道など30分ほど）",
+     "src": "http://cutiedog.chu.jp/pethotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "持ち物",
+     "v": "ふだんのフードと使い慣れたトイレシーツ",
+     "src": "http://cutiedog.chu.jp/pethotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "預かれる犬の大きさは体高37cm・体長53cmまで",
+     "src": "http://cutiedog.chu.jp/pethotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）第38047号",
+     "src": "http://cutiedog.chu.jp/access.html",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -96596,7 +96812,7 @@
    "services": "ペットホテル、トリミング",
    "addr": "宮城県多賀城市大代6-1-22",
    "cat": true,
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "facts": [
     {
      "k": "営業・受付時間",
@@ -96619,6 +96835,27 @@
      "src": "http://petsalon-kiraboshi.com/hotel/",
      "by": "site",
      "checked": "2026-11-29"
+    },
+    {
+     "k": "過ごし方",
+     "v": "食事の時間は家に近づける。散歩は朝夕2回以上、1頭ずつ。散歩が苦手な子はサロンの中で遊ぶ。時間があればケージから出して遊ばせる",
+     "src": "http://petsalon-kiraboshi.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "料金の決まり",
+     "v": "大きめのケージを使うと料金が上がる。営業時間外は相談",
+     "src": "http://petsalon-kiraboshi.com/hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業 第0704222008号",
+     "src": "http://petsalon-kiraboshi.com/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -99476,44 +99713,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PH-HT178",
-   "name": "たろう動物病院",
-   "prefs": [
-    "宮城県"
-   ],
-   "url": "https://www.tarou-animal.com/",
-   "city": "仙台市",
-   "services": "ペットホテル、トリミング、動物病院",
-   "addr": "宮城県仙台市宮城野区高砂一丁目19-11",
-   "cat": true,
-   "vet": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "駐車場完備、電車でお越しの場合： 仙石線「陸前高砂駅」下車徒歩5分",
-     "src": "https://www.tarou-animal.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "1泊2日：犬（4.9kgまで）2,860円・犬（5〜14.9kg）3,300円から（体重で変わる）",
-     "src": "https://www.tarou-animal.com/pethotel.html",
-     "by": "site",
-     "checked": "2026-12-02",
-     "yen": 2860
-    },
-    {
-     "k": "対象の動物",
-     "v": "大切な愛犬・愛猫を 快適な環境でお預かりします。",
-     "src": "https://www.tarou-animal.com/",
-     "by": "site",
-     "checked": "2026-12-09"
-    }
-   ]
-  },
-  {
    "id": "PH124",
    "name": "CATオアシス",
    "prefs": [
@@ -99636,9 +99835,16 @@
      "by": "site",
      "checked": "2026-12-09",
      "yen": 3300
+    },
+    {
+     "k": "過ごし方",
+     "v": "食事は1日2回用意する（持ってきたフードでもよい）",
+     "src": "https://petplaza.co.jp/hotel",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ],
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "cat": true
   },
   {
@@ -100739,9 +100945,30 @@
      "label": "公式サイト",
      "src": "https://www.pet-onelove.com/hotel/page140.php",
      "checked": "2026-12-19"
+    },
+    {
+     "k": "様子の報告",
+     "v": "希望すれば、泊まっている様子を音声つきの動画メールで送る",
+     "src": "https://www.pet-onelove.com/hotel/page140.php",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "散歩",
+     "v": "散歩は有料で、小・中型犬1回550円・大型犬1回1,100円（税込）",
+     "src": "https://www.pet-onelove.com/hotel/page140.php",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "お支払い",
+     "v": "完全前払い。クレジットカードも使える",
+     "src": "https://www.pet-onelove.com/hotel/page140.php",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ],
-   "checked": "2026-12-16"
+   "checked": "2026-12-22"
   },
   {
    "id": "PHd3937f97",
@@ -106462,8 +106689,23 @@
      "by": "site",
      "checked": "2026-12-02",
      "yen": 2500
+    },
+    {
+     "k": "割引",
+     "v": "ホテルを使う人はトリミングが10%引き。トリミングをしてから返すこともできる",
+     "src": "https://gensdog.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "料金の決まり",
+     "v": "1泊の料金は、預けた時間・迎えた時間に関係なく翌日までで数える",
+     "src": "https://gensdog.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PHte901b89",
@@ -106614,8 +106856,37 @@
      "src": "https://www.humming-ac.com/hotel.html",
      "by": "site",
      "checked": "2026-11-30"
+    },
+    {
+     "k": "部屋",
+     "v": "冷暖房のある清潔な個室ケージ。犬・猫・小動物はそれぞれ専用の部屋",
+     "src": "https://www.humming-ac.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "はじめて",
+     "v": "はじめての子は、預けるときに必要な健康診断を受ける",
+     "src": "https://www.humming-ac.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "犬・猫・フェレットは決められた予防接種を1年以内に受けていることが原則",
+     "src": "https://www.humming-ac.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "散歩",
+     "v": "希望すればドッグランや散歩で軽い運動をする",
+     "src": "https://www.humming-ac.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PHt9928d49",
@@ -106684,9 +106955,23 @@
      "src": "https://5ggbd.crayonsite.info/",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "過ごし方",
+     "v": "近くの吉田公園まで朝夕の散歩つき",
+     "src": "https://5ggbd.crayonsite.info/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "持ち物",
+     "v": "ごはんと、犬のにおいがついた布団。飲み薬・目薬が要る子は相談",
+     "src": "https://5ggbd.crayonsite.info/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ],
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "large": true
   },
   {
@@ -107153,8 +107438,30 @@
      "src": "http://lemontea-pet.com/rule.html",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "予約",
+     "v": "完全予約制。高齢・持病・薬のある子は予約のときに伝える",
+     "src": "http://lemontea-pet.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "延長",
+     "v": "預け・迎えは営業時間内。時間外は30分ごとに300円",
+     "src": "http://lemontea-pet.com/hotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "ケージの大きさにかぎりがあるので体の大きい犬は相談。事故が心配な高齢の子・闘犬・超大型犬は断ることがある",
+     "src": "http://lemontea-pet.com/rule.html",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PHnk086",
@@ -107190,8 +107497,30 @@
      "src": "http://www.sctv.jp/~rirea20/access.html",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "予約",
+     "v": "完全予約制（頭数にかぎりがある）。キャンセルは必ず前に連絡する",
+     "src": "http://www.sctv.jp/~rirea20/doghotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "受け渡し",
+     "v": "10:00〜19:00。時間外は1時間以内で300円を足す",
+     "src": "http://www.sctv.jp/~rirea20/doghotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "はじめて",
+     "v": "はじめての犬は、預ける前に一度いっしょに来店する",
+     "src": "http://www.sctv.jp/~rirea20/doghotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PH-ST0898",
@@ -107582,8 +107911,37 @@
      "src": "http://www.dogsalon-lechien.com/html-file/hotel/index.html",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "部屋",
+     "v": "24時間の空調。体の大きさに合わせた個室のケージ（丸洗いできる）",
+     "src": "http://www.dogsalon-lechien.com/html-file/hotel/index.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "過ごし方",
+     "v": "散歩は朝夕の2回（希望すれば時間を決められる）。ドッグランの自由時間がある",
+     "src": "http://www.dogsalon-lechien.com/html-file/hotel/index.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "持ち物",
+     "v": "泊まる日数分のごはん・おやつ・首輪・リード・おもちゃなど",
+     "src": "http://www.dogsalon-lechien.com/html-file/hotel/index.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）茨城県1527号",
+     "src": "http://www.dogsalon-lechien.com/html-file/shopinfo/index.html",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PHC279",
@@ -110300,9 +110658,51 @@
      "src": "https://ohana-house.co.jp/hotel/",
      "by": "site",
      "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "専用の広場でスタッフやほかの犬と遊ぶ",
+     "src": "https://ohana-house.co.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "はじめて",
+     "v": "はじめて泊まる犬は、無料で慣らしの預かりをする",
+     "src": "https://ohana-house.co.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "1年以内に狂犬病と混合ワクチンを受けていること。ノミ・ダニがいる・体調が悪い子は断る。高齢や介護の要る犬は上西店で預かる",
+     "src": "https://ohana-house.co.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "予約",
+     "v": "完全予約制",
+     "src": "https://ohana-house.co.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "定休日",
+     "v": "火曜",
+     "src": "https://ohana-house.co.jp/about/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）第223323009号",
+     "src": "https://ohana-house.co.jp/access/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ],
-   "checked": "2026-12-16"
+   "checked": "2026-12-22"
   },
   {
    "id": "PHd9a1eaa8",
@@ -113487,7 +113887,7 @@
    "large": true,
    "large_basis": "文",
    "cat": true,
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "facts": [
     {
      "k": "営業・受付時間",
@@ -113509,6 +113909,27 @@
      "src": "https://www.petstationlavie.com/trimming",
      "by": "site",
      "checked": "2026-11-29"
+    },
+    {
+     "k": "持ち物",
+     "v": "いつものフード。いつも使うタオル・毛布・ベッドも持っていける",
+     "src": "https://www.petstationlavie.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "様子の報告",
+     "v": "泊まっているあいだの様子をLINEで届ける（LINEの友だち登録が必要）",
+     "src": "https://www.petstationlavie.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "予約",
+     "v": "電話か公式LINEで予約",
+     "src": "https://www.petstationlavie.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -116871,8 +117292,16 @@
      "src": "https://www.ne.jp/asahi/good-dog/wan/lesson.html",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "ホテル・日帰りの預かりで送迎する。料金は距離・時間で個別に案内",
+     "src": "https://www.ne.jp/asahi/good-dog/wan/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PH-HT233",
@@ -118018,8 +118447,30 @@
      "src": "https://thedog.town/menu-1",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "部屋",
+     "v": "全6部屋の個室",
+     "src": "https://thedog.town/hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "過ごし方",
+     "v": "ドッグランで体を動かす",
+     "src": "https://thedog.town/hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "様子の報告",
+     "v": "預かり中の様子をLINEで届ける",
+     "src": "https://thedog.town/hotel",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PH-HT265",
@@ -118582,21 +119033,42 @@
      "checked": "2026-11-23"
     },
     {
-     "k": "お支払い",
-     "v": "お支払いは現金のみとなっております。",
-     "src": "https://ishiga-dog.com/faq",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
      "k": "受け入れ条件",
      "src": "https://ishiga-dog.com/pet-hotel",
      "by": "site",
      "checked": "2026-12-12",
      "v": "ペットホテル・一時預かりサービスあり。併設の広大なドッグランがあり、狭いゲージに入れず冷暖房完備の施設でトレーナーが体調に配慮して管理。"
+    },
+    {
+     "k": "利用できる犬",
+     "v": "このスクールの生徒の犬と卒業した犬だけ",
+     "src": "https://ishiga-dog.com/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "過ごし方",
+     "v": "冷暖房のある施設で、スクールのトレーナーがみる。併設の広いドッグランがあり、せまいケージに入れっぱなしにしない",
+     "src": "https://ishiga-dog.com/pet-hotel",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "お支払い",
+     "v": "前払い・現金のみ。延長の追加料金は終わるときに払う",
+     "src": "https://ishiga-dog.com/flow",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日はない（都合で休むことがある）",
+     "src": "https://ishiga-dog.com/faq",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ],
-   "checked": "2026-11-23"
+   "checked": "2026-12-22"
   },
   {
    "id": "PHtd96ffd3",
@@ -124149,7 +124621,7 @@
    "city": "仙台市",
    "services": "ペットホテル、トリミング",
    "addr": "宮城県仙台市青葉区旭ヶ丘三丁目7-5",
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "facts": [
     {
      "k": "営業・受付時間",
@@ -124171,6 +124643,13 @@
      "src": "https://www.doggarden-lovelife.com/",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "予約",
+     "v": "完全予約制",
+     "src": "https://www.doggarden-lovelife.com/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -125143,7 +125622,7 @@
    "addr": "宮城県仙台市泉区寺岡四丁目5-2",
    "cat": true,
    "vet": true,
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "facts": [
     {
      "k": "駐車場",
@@ -125165,6 +125644,20 @@
      "label": "公式サイト",
      "src": "https://ahg.jp/sendai/service/pethotel/",
      "checked": "2026-12-20"
+    },
+    {
+     "k": "予約",
+     "v": "トリミング・ホテルは電話かLINEで予約",
+     "src": "https://ahg.jp/sendai/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）第21117004号",
+     "src": "https://ahg.jp/sendai/about/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -134847,8 +135340,16 @@
      "label": "公式サイト",
      "src": "https://lolly.crayonsite.net/p/2/",
      "checked": "2026-12-20"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）栃木県24保第035号",
+     "src": "https://lolly.crayonsite.net/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PH-SK050",
@@ -135657,7 +136158,7 @@
    "city": "仙台市",
    "services": "ペットホテル、トリミング",
    "addr": "宮城県仙台市若林区一本杉町10-34",
-   "checked": "2026-11-23",
+   "checked": "2026-12-22",
    "facts": [
     {
      "k": "営業・受付時間",
@@ -135679,6 +136180,20 @@
      "src": "https://dog-angelique.com/page_id_999.html",
      "by": "site",
      "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "朝夕の散歩も1頭ずつ担当のスタッフが行き、ほかの犬とはふれ合わない。犬が苦手な子も泊まれる",
+     "src": "https://dog-angelique.com/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）仙台市（H22健保動）指令第32027号",
+     "src": "https://dog-angelique.com/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -135762,8 +136277,37 @@
      "src": "https://koishippo0613.jimdofree.com/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/%E3%83%9B%E3%83%86%E3%83%AB/",
      "by": "site",
      "checked": "2026-12-20"
+    },
+    {
+     "k": "持ち物",
+     "v": "いつもの散歩用具。緊張しやすい子・はじめての子は家のにおいがついたもの",
+     "src": "https://koishippo0613.jimdofree.com/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "過ごし方",
+     "v": "ストレスを減らすため店内で遊ばせることがある。散歩のときはパンツをはかせる",
+     "src": "https://koishippo0613.jimdofree.com/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "はじめて",
+     "v": "預けるときに問診票を書き、身分証を見せる",
+     "src": "https://koishippo0613.jimdofree.com/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC/%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業 茨城県第2166号",
+     "src": "https://koishippo0613.jimdofree.com/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PHk9461d5",
@@ -136307,8 +136851,30 @@
      "src": "http://petsalon-nakatani.com/",
      "by": "site",
      "checked": "2026-11-29"
+    },
+    {
+     "k": "過ごし方",
+     "v": "散歩は朝・夕の2回で、食事つき",
+     "src": "https://petsalon-nakatani.com/trimming-top/hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "受け渡し",
+     "v": "チェックイン・アウトは営業時間内",
+     "src": "https://petsalon-nakatani.com/trimming-top/hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "一時預かり",
+     "v": "一時預かりもする",
+     "src": "https://petsalon-nakatani.com/trimming-top/hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PHtb90563f",
@@ -137792,9 +138358,16 @@
      "src": "https://goudougaisha-aoisora.com/",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "過ごし方",
+     "v": "1日3組まで。オーナーの自宅を改装した広い部屋で、1頭に1部屋。家に似た空間で預かる",
+     "src": "https://goudougaisha-aoisora.com/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ],
-   "checked": "2026-11-23"
+   "checked": "2026-12-22"
   },
   {
    "id": "PHk91c3f3",
@@ -138070,8 +138643,23 @@
      "src": "https://www.usshiy.com/hotel-daycare",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "過ごし方",
+     "v": "原則ケージに入れずに預かる。店は自宅もかねていて24時間目が届く。散歩は1日2回（朝・夜）、食事は持ってきたフードを希望どおりに",
+     "src": "https://www.usshiy.com/hotel-daycare",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）茨城県第1865号",
+     "src": "https://www.usshiy.com/about",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PHnk111",
@@ -138139,8 +138727,16 @@
      "src": "http://pet-ribbon.com/hotel/index.html",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "過ごし方",
+     "v": "カメラで24時間みて、スタッフが住んでいる。遊べる部屋がある。泊まっているあいだにトリミングもできる",
+     "src": "http://pet-ribbon.com/hotel/index.html",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PHnk150",
@@ -138173,8 +138769,16 @@
      "src": "http://www.toipu-koi.com/company/",
      "by": "site",
      "checked": "2026-11-23"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）茨城県第2330号",
+     "src": "http://www.toipu-koi.com/company/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PHnk154",
@@ -139212,9 +139816,30 @@
      "src": "https://lick-lips.com/price.html",
      "by": "site",
      "checked": "2026-11-29"
+    },
+    {
+     "k": "料金の決まり",
+     "v": "預かりは時間制で、9:00〜21:00は1時間300円・21:00〜9:00は1時間150円（1匹。2匹目からは半額、いっしょに散歩できない場合は別）",
+     "src": "https://lick-lips.com/price.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "割引",
+     "v": "2〜4泊は2泊目から20%引き、5泊以上は5泊目から30%引き",
+     "src": "https://lick-lips.com/price.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）第0109001",
+     "src": "https://lick-lips.com/Profile/Profile2.html",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ],
-   "checked": "2026-11-23"
+   "checked": "2026-12-22"
   },
   {
    "id": "PHkcd90e2",
@@ -139383,8 +140008,30 @@
      "src": "https://www.amulet-japan.com/shop/?id=1427423075-518634",
      "by": "site",
      "checked": "2026-12-06"
+    },
+    {
+     "k": "受け渡し",
+     "v": "ホテルの最終受付・お迎えは18:00まで",
+     "src": "https://www.amulet-japan.com/shop/?id=1427423075-518634",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "予約",
+     "v": "完全予約制。LINEでも予約できる",
+     "src": "https://www.amulet-japan.com/shop/?id=1427423075-518634",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "はじめては1年以内のワクチンの証明書を見せる",
+     "src": "https://www.amulet-japan.com/shop/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "PH-HT065",
@@ -141008,9 +141655,16 @@
      "by": "site",
      "checked": "2026-12-12",
      "v": "獣医師の自宅内にあるケージフリーのペットホテル。施設内に芝生のドッグラン完備。長期の滞在も可。日帰り・宿泊どちらも可。予約の成立は空き状況による（確保には返金不可の保証金が必要な場合あり）。受け渡し時間は希望に添えない場合あり。防犯・プライバシー保護のため住所は予約時に案内。"
+    },
+    {
+     "k": "過ごし方",
+     "v": "獣医師の自宅の中にあるケージを使わないホテルで、芝生のドッグランがある。オーナーが獣医師なので、いざというときの応急処置もできる",
+     "src": "https://www.petboardingizu.com/",
+     "by": "site",
+     "checked": "2026-12-22"
     }
    ],
-   "checked": "2026-11-23"
+   "checked": "2026-12-22"
   },
   {
    "id": "PHta9c4a01",
