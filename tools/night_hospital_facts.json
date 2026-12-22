@@ -6264,6 +6264,24 @@
      "v": "注意事項を読んで、まずその日の当番病院に電話",
      "src": "https://ehime-vets.jp/",
      "checked": "2026-11-14"
+    },
+    {
+     "k": "休診日",
+     "v": "当番のない日がある（2026年12月は木曜・日曜と29日〜31日）",
+     "src": "https://ehime-vets.jp/",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "当番の病院",
+     "v": "松山市・東温市などの会員病院（アイノア動物病院・むらかみ犬猫病院・松山ほうじょう動物クリニック・らいおん動物病院・かむら動物病院・やまと動物病院・おおず森のどうぶつ病院・ドルチェどうぶつ病院・志摩どうぶつ病院・動物病院 光心堂・いっしき動物病院・はなみずき動物病院など）",
+     "src": "https://ehime-vets.jp/",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "診療の内容",
+     "v": "夜間の応急診療（会員病院が日替わりで当番）",
+     "src": "https://ehime-vets.jp/",
+     "checked": "2026-12-21"
     }
    ]
   },
@@ -7720,6 +7738,118 @@
      "v": "北関東自動車道の水戸南IC、または茨城町東ICから車で7分",
      "src": "https://tsukubayakan.com/access/mito/",
      "checked": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": "H126",
+   "name": "柏木獣医科医院",
+   "pref": "青森県",
+   "city": "八戸市",
+   "url": "https://1yxll-kashi-vet-clinic.crayonsite.com/",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "青森県八戸市鳥屋部町1-4",
+     "src": "https://1yxll-kashi-vet-clinic.crayonsite.com/",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "受付時間",
+     "v": "夜間20:00〜23:00・午前10:00〜12:00（ほかの時間・往診は予約）",
+     "src": "https://1yxll-kashi-vet-clinic.crayonsite.com/",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "休診日",
+     "v": "木曜・毎月1日・15日",
+     "src": "https://1yxll-kashi-vet-clinic.crayonsite.com/p/3/",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "対象の動物",
+     "v": "犬・猫（エキゾチックアニマルは専門外）",
+     "src": "https://1yxll-kashi-vet-clinic.crayonsite.com/",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "夜間料金 20:00〜21:00は1,000円、21:00〜21:30は1,500円、21:30〜22:00は2,000円、22:00〜22:30は2,500円、22:30〜23:00は3,000円、23:00〜は3,500円〜（初診料1,000円などは別）",
+     "src": "https://1yxll-kashi-vet-clinic.crayonsite.com/p/3/",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "駐車場",
+     "v": "となりの八青駐車場に3台分",
+     "src": "https://1yxll-kashi-vet-clinic.crayonsite.com/",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "来院のときの注意",
+     "v": "犬はリードかハーネス、猫はキャリー（洗濯ネットや猫袋も）。初診時に問診票を書き、持病は必ず書く",
+     "src": "https://1yxll-kashi-vet-clinic.crayonsite.com/p/3/",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "往診",
+     "v": "5km以内1,000円・10km以内2,000円・20km以内3,000円",
+     "src": "https://1yxll-kashi-vet-clinic.crayonsite.com/p/3/",
+     "checked": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "H127",
+   "name": "エリー動物病院",
+   "pref": "岐阜県",
+   "city": "中津川市",
+   "url": "https://www.elly-ah.com/emergency",
+   "ok": true,
+   "closed": false,
+   "facts": [
+    {
+     "k": "所在地",
+     "v": "岐阜県中津川市花戸町1-17",
+     "src": "https://www.elly-ah.com/emergency",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "受付時間",
+     "v": "9:00〜12:00・16:00〜18:00。夜間・休診日も可能なかぎり救急患者を診る",
+     "src": "https://www.elly-ah.com/emergency",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "休診日",
+     "v": "月曜・日曜午後・祝日午後",
+     "src": "https://www.elly-ah.com/emergency",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "来院前の連絡",
+     "v": "まず電話。夜間はすぐに出られないことがあるので留守番電話にメッセージを残し、深夜は何度か電話する。電話だけでは判断できないので、原則は来院をすすめる",
+     "src": "https://www.elly-ah.com/emergency",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "夜間の料金",
+     "v": "夜間・休診日の診療は時間外料金が加わる（公式サイトに金額の記載なし）",
+     "src": "https://www.elly-ah.com/emergency",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "診療の内容",
+     "v": "心肺蘇生・誤食・発作・胃拡張捻転・尿道閉塞・熱中症などの救急。入院のあと移動できれば、いつもの病院に戻れる",
+     "src": "https://www.elly-ah.com/emergency",
+     "checked": "2026-12-21"
+    },
+    {
+     "k": "来てよい地域",
+     "v": "中津川市・恵那市・瑞浪市・土岐市・多治見市・下呂市など。愛知県や長野県からも受ける",
+     "src": "https://www.elly-ah.com/emergency",
+     "checked": "2026-12-21"
     }
    ]
   }

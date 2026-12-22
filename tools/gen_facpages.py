@@ -238,6 +238,10 @@ _NIGHT_QUICK = {
 }
 
 
+# 正式名とちがう呼び名で検索されている夜間の病院（GSC で5回以上の検索がある呼び名だけ）
+_NIGHT_ALIAS = {"H080": "りんくうの夜間動物病院", "H059": "稲荷山どうぶつ病院内"}  # H059：所在地の facts「稲荷山どうぶつ病院内」。「稲荷山 動物病院 夜間」13表示
+
+
 def render_hosp(ctx, x):
     e, SITE = ctx["e"], ctx["SITE"]
     pf, slug, nm = x["pref"], PSLUG[x["pref"]], x["name"]
@@ -352,6 +356,10 @@ def render_hosp(ctx, x):
         while _ans and len(f"{nm_t}{_city}｜{'・'.join(_ans)}") > 60: _ans.pop()
         if any(re.search(r"\d", w) for w in _ans): title = f"{nm_t}{_city}｜{'・'.join(_ans)}"
     if quick.get("title"): title = quick["title"]  # 手で書いた題名（_NIGHT_QUICK）を優先する
+    # [B] 2026-12-21 GSC（12/7〜20）：「りんくう 夜間動物病院」47表示・4.3位、「りんくう動物病院 夜間」28表示、「りんくう夜間動物病院」15表示。
+    # 正式名（りんくう動物救急医療協会）と検索される呼び名がちがう病院は、呼び名を題名の答えの先頭に足す（正式名と、前からの言葉は残す）。
+    _alias = _NIGHT_ALIAS.get(x["id"])
+    if _alias and _alias not in title and pf != "静岡県": title = title.replace("｜", f"｜{_alias}・", 1)
     if hours:
         _fee_all = fact(x, "夜間の料金").rstrip("。") if fact(x, "夜間の料金") else ""
         # [B] 2026-12-20 title_guard：12/16 の書きかえで説明文から「動物病院」が消え、「◯◯ 動物病院 夜間」の検索の言葉が落ちた。名前にないときは先に書く。
