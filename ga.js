@@ -182,7 +182,7 @@
   // ask_return＝ask_abandon のあと、同じ画面に戻って送ったとき（同一項目のイベント数で ask_abandon−ask_return を集計。ユーザー数の差ではない）。
   // 送るのは項目の名前（field_name）・分野（cat）・施設のID だけ。入力した中身は送らない。ask_error は inquiry_invalid・ext_invalid の内訳なので足し合わせない
   /*ASK*/(function(){
-    var ask = null, base = window.gtag, MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var ask = null, sessions = [], base = window.gtag, MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     function send(ev, name){ base("event", ev, {field_name: name, cat: ask.cat, id: ask.id, from: ask.from, transport_type: "beacon"}); }
     function inputs(){ return [].slice.call(ask.root.querySelectorAll("input,select,textarea")); }
     function key(el){
@@ -196,14 +196,21 @@
       ask.abandonedField = ask.last || (inputs().some(function(x){ return x.tagName !== "TEXTAREA" && x.value; }) ? "prefilled" : "none");
       send("ask_abandon", ask.abandonedField);
     }
-    function check(){ if (ask && (!ask.root.isConnected || (ask.root.tagName === "DIALOG" ? !ask.root.open : ask.root.hidden))) { leave(); ask = null; } }
+    function closed(s){ return !s.root.isConnected || (s.root.tagName === "DIALOG" ? !s.root.open : s.root.hidden); }
+    function check(){ if (ask && closed(ask)) { leave(); ask = null; } sessions = sessions.filter(function(s){ return !closed(s); }); }
+    function activate(s){ if (s === ask) return; leave(); ask = s; }
+    function select(e){ var s = sessions.find(function(s){ return !closed(s) && s.root.contains(e.target); }); if (s) activate(s); }
     function touched(name){ if (name) { ask.last = name; once("ask_field", name); } }
     function open(p){
       leave(); ask = null;
       var root = null;
       if (p.from === "ext") [].forEach.call(document.querySelectorAll("[data-ext-id]"), function(c){ var b = c.querySelector(".ext-box"); if (!root && b && !b.hidden && c.getAttribute("data-ext-id") === p.id) root = b; });
       else root = document.querySelector("dialog.fac-dlg[open]");
-      if (root) ask = {root: root, cat: p.cat || "", id: p.id || "", from: p.from || "facility", done: {}, last: "", left: false};
+      if (root && (p.from === "ext" || root.querySelector(".fac-send"))) {
+        sessions = sessions.filter(function(s){ return s.root !== root; });
+        ask = {root: root, cat: p.cat || "", id: p.id || "", from: p.from || "facility", done: {}, last: "", left: false};
+        sessions.push(ask);
+      }
     }
     function stopped(why){
       if (why === "contact") inputs().forEach(function(x){
@@ -227,13 +234,17 @@
         var ev = arguments[1], p = arguments[2] || {};
         if (ev === "open_inquiry") open(p);
         else if (ask && (ev === "inquiry_invalid" || ev === "ext_invalid")) stopped(p.why);
-        else if (ask && ev === "inquiry_submit" && p.id === ask.id && (p.from || "facility") === ask.from && p.cat === ask.cat) { if (ask.left) send("ask_return", ask.abandonedField); ask = null; }
+        else if (ev === "inquiry_submit") {
+          var s = sessions.find(function(s){ return p.id === s.id && (p.from || "facility") === s.from && p.cat === s.cat; });
+          if (s) { activate(s); if (ask.left) send("ask_return", ask.abandonedField); sessions = sessions.filter(function(x){ return x !== s; }); ask = null; }
+        }
       } catch (x) {} // 計測の失敗で問い合わせを止めない
     };
     // 人が入れたときだけ（さがす欄の内容を apply.js が写した分は isTrusted が false なので数えない）
-    function typed(e){ if (ask && e.isTrusted && ask.root.contains(e.target) && e.target.value) touched(key(e.target)); }
+    function typed(e){ if (!e.isTrusted) return; select(e); if (ask && ask.root.contains(e.target) && e.target.value) touched(key(e.target)); }
     document.addEventListener("input", typed, true);
     document.addEventListener("change", typed, true);
+    document.addEventListener("click", select, true);
     document.addEventListener("click", function(e){
       var c = ask && e.isTrusted && e.target.closest && e.target.closest("[data-choice]"), l = c && ask.root.contains(c) && c.closest(".fac-choice-list");
       if (l) touched(key(l));

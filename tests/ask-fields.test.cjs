@@ -27,8 +27,9 @@ function run() {
   };
 }
 const input = (id, value = '', type = 'text', tagName = 'INPUT') => ({ id, value, type, tagName, closest: () => null });
-function dialog(els, errs = []) {
+function dialog(els, errs = [], sendable = true) {
   return { tagName: 'DIALOG', open: true, isConnected: true, contains: x => els.includes(x) || !!(x && x.inside),
+    querySelector: s => s === '.fac-send' && sendable ? {} : null,
     querySelectorAll: s => s === '.fac-err' ? errs.map(k => ({ closest: () => ({ getAttribute: () => k }) })) : els };
 }
 const OPEN = { cat: 'hotel', id: 'PH1' };
@@ -103,5 +104,24 @@ const OPEN = { cat: 'hotel', id: 'PH1' };
   assert.deepEqual(t.ask(), ['ask_error:pickup']);
   t.state.form.elements.hour.value=''; t.track('ext_invalid',{why:'when'});
   assert.deepEqual(t.ask(), ['ask_error:pickup','ask_error:date']);
+}
+{ // 同時に開いている2つの未提携タクシー箱を識別。
+  const t = run(), a = input('', 'A'), b = input('', 'B');
+  const box = x => ({tagName:'DIV',hidden:false,isConnected:true,contains:y=>x===y,querySelectorAll:()=>[x]});
+  const A=box(a), B=box(b);
+  t.state.cards=[{getAttribute:()=> 'D1',querySelector:()=>A},{getAttribute:()=> 'D2',querySelector:()=>B}];
+  const p1={cat:'taxi',id:'D1',from:'ext'},p2={cat:'taxi',id:'D2',from:'ext'};
+  t.track('open_inquiry',p1); t.track('open_inquiry',p2);
+  t.fire('input',{target:a}); a.value=''; t.fire('click',{target:a}); t.track('ext_invalid',{why:'contact'});
+  t.track('inquiry_submit',p1);
+  assert.deepEqual(t.log.filter(x=>/^ask_/.test(x[1])).map(x=>[x[1],x[2].id,x[2].field_name]), [
+    ['ask_abandon','D1','prefilled'],['ask_abandon','D2','prefilled'],
+    ['ask_field','D1','name'],['ask_error','D1','name'],['ask_return','D1','prefilled']
+  ]);
+}
+{ // 公式サイトに文をコピーするだけの画面は送信フォームの離脱に数えない。
+  const t=run(); t.state.dialog=dialog([input('fac_days','未定')],[],false);
+  t.track('open_inquiry',OPEN); t.track('copy_inquiry',OPEN); t.pagehide();
+  assert.deepEqual(t.ask(), []);
 }
 console.log('Inquiry field tracking: field, error, abandon and return are counted once; typed text is never sent.');
