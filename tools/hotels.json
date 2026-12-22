@@ -13487,6 +13487,65 @@
       "large": true
     },
     {
+      "id": "PH-HT210",
+      "name": "プレミアドッグホテル郡山",
+      "prefs": [
+        "福島県"
+      ],
+      "url": "https://dog-hotel.net/",
+      "city": "郡山市",
+      "services": "ペットホテル、トリミング",
+      "addr": "福島県郡山市土瓜1丁目76-1 ガレリアアッシュ2F",
+      "checked": "2026-12-22",
+      "facts": [
+        {
+          "k": "料金",
+          "v": "1泊2日：小型犬（7kg未満）プレミアムルーム4,600円から・プレミアムルーム＋6,600円から、中型犬（7〜15kg未満）5,500円から・6,600円から、大型犬（15kg以上）はプレミアムルーム＋6,600円から",
+          "src": "https://dog-hotel.net/",
+          "by": "site",
+          "checked": "2026-12-22",
+          "yen": 4600
+        },
+        {
+          "k": "料金の決まり",
+          "v": "GW・お盆・年末年始は1回の宿泊につき700円（税込）増し",
+          "src": "https://dog-hotel.net/",
+          "by": "site",
+          "checked": "2026-12-22"
+        },
+        {
+          "k": "一時預かり",
+          "v": "日中の預かりは1時間600円から",
+          "src": "https://dog-hotel.net/",
+          "by": "site",
+          "checked": "2026-12-22"
+        },
+        {
+          "k": "営業・受付時間",
+          "v": "10:00〜19:00",
+          "src": "https://dog-hotel.net/",
+          "by": "site",
+          "checked": "2026-12-22"
+        },
+        {
+          "k": "予約",
+          "v": "電話かLINEで予約",
+          "src": "https://dog-hotel.net/",
+          "by": "site",
+          "checked": "2026-12-22"
+        },
+        {
+          "k": "過ごし方",
+          "v": "店内ではマナーウェアをつける",
+          "src": "https://dog-hotel.net/",
+          "by": "site",
+          "checked": "2026-12-22"
+        }
+      ],
+      "large": true,
+      "large_basis": "料金表"
+    },
+    {
       "id": "PH-SK057",
       "name": "Dog and Cat Grooming Salon JJ",
       "prefs": [
@@ -23705,50 +23764,6 @@
           "by": "site",
           "checked": "2026-12-04",
           "yen": 6000
-        }
-      ],
-      "checked": "2026-11-23"
-    },
-    {
-      "id": "PHC205",
-      "name": "ドッグアロマサロン バオバブ",
-      "prefs": [
-        "千葉県"
-      ],
-      "city": "松戸市",
-      "url": "https://baobab-buhobab.com/contact.html",
-      "services": "ペットホテル",
-      "large": true,
-      "large_basis": "文",
-      "facts": [
-        {
-          "k": "営業・受付時間",
-          "v": "営業時間：10:00~19:00",
-          "src": "https://baobab-buhobab.com/about.html",
-          "by": "site",
-          "checked": "2026-11-29"
-        },
-        {
-          "k": "定休日",
-          "v": "毎週火曜日",
-          "src": "https://baobab-buhobab.com/about.html",
-          "by": "site",
-          "checked": "2026-11-29"
-        },
-        {
-          "k": "対象の動物",
-          "v": "中型・大型犬など、ご対応できない犬種もございます。詳しくはお問い合わせください。",
-          "src": "https://baobab-buhobab.com/trimming.html",
-          "by": "site",
-          "checked": "2026-11-29"
-        },
-        {
-          "k": "料金",
-          "v": "ホテル（24時間単位）：4,800円・5,800円・7,800円（大きさで変わる）",
-          "src": "https://baobab-buhobab.com/pethotel.html",
-          "by": "site",
-          "checked": "2026-12-04",
-          "yen": 4800
         }
       ],
       "checked": "2026-11-23"
@@ -36008,48 +36023,6 @@
         }
       ],
       "checked": "2026-11-22"
-    },
-    {
-      "id": "PHt59996aa",
-      "name": "Komachi Tokyo iidabashi",
-      "prefs": [
-        "東京都"
-      ],
-      "city": "新宿区",
-      "url": "https://komachitokyo.com/",
-      "services": "ペットホテル",
-      "facts": [
-        {
-          "k": "営業・受付時間",
-          "v": "定休日:水・木曜 営業時間10:00〜18:00",
-          "src": "https://komachitokyo.com/salon/",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "定休日",
-          "v": "定休日:水・木曜 営業時間10:00〜18:00",
-          "src": "https://komachitokyo.com/salon/",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "用意するもの",
-          "v": "① 混合ワクチン証明書 必須",
-          "src": "https://komachitokyo.com/guide/",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "料金",
-          "v": "ペットホテル1泊：5kg未満7,500円・5kg以上8,500円・10kg以上9,500円（中型犬まで）",
-          "src": "https://komachitokyo.com/menu/",
-          "by": "site",
-          "checked": "2026-12-04",
-          "yen": 7500
-        }
-      ],
-      "checked": "2026-11-23"
     },
     {
       "id": "PHt6695ca9",
@@ -54300,51 +54273,6 @@
       "checked": "2026-11-23"
     },
     {
-      "id": "PH-ST0282",
-      "name": "dog jam",
-      "prefs": [
-        "埼玉県"
-      ],
-      "city": "東松山市",
-      "url": "https://www.dogjam.jp/",
-      "services": "ペットホテル（犬・猫）",
-      "cat": true,
-      "large": true,
-      "large_basis": "公式サイト",
-      "facts": [
-        {
-          "k": "料金",
-          "v": "1泊（期間A）：小型犬・猫（8kgまで）4,400円",
-          "src": "https://www.dogjam.jp/hotel.php",
-          "by": "site",
-          "checked": "2026-12-05",
-          "yen": 4400
-        },
-        {
-          "k": "料金",
-          "v": "ペットホテル料金：小型犬/猫 [~8kg] 4,400円／中型犬I [8~15kg] 5,500円",
-          "src": "https://www.dogjam.jp/hotel.php",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "用意するもの",
-          "v": "初回ご利用の際に、身分証明書(健康保険証もしくは運転免許証)のご提示とワクチン接種の確認を行っております。",
-          "src": "https://www.dogjam.jp/trimming.php",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "送迎",
-          "v": "※送迎可能エリアは直接お問合せください。",
-          "src": "https://www.dogjam.jp/trimming.php",
-          "by": "site",
-          "checked": "2026-11-23"
-        }
-      ],
-      "checked": "2026-11-23"
-    },
-    {
       "id": "PH094",
       "name": "Re:birthDream",
       "prefs": [
@@ -65722,42 +65650,6 @@
       "checked": "2026-11-23"
     },
     {
-      "id": "PHC040",
-      "name": "トリミングサロン シュシュ",
-      "prefs": [
-        "千葉県"
-      ],
-      "city": "市川市",
-      "url": "https://dog-breeder-maomao.com/chouchou/menu/",
-      "services": "ペットホテル",
-      "cat": true,
-      "facts": [
-        {
-          "k": "料金",
-          "v": "宿泊：小型犬 ¥3,300~",
-          "src": "https://dog-breeder-maomao.com/chouchou/menu/",
-          "by": "site",
-          "checked": "2026-11-29",
-          "yen": 3300
-        },
-        {
-          "k": "定休日",
-          "v": "水曜日",
-          "src": "https://dog-breeder-maomao.com/chouchou/",
-          "by": "site",
-          "checked": "2026-11-29"
-        },
-        {
-          "k": "送迎",
-          "v": "A.送迎サービス致します。",
-          "src": "https://dog-breeder-maomao.com/chouchou/",
-          "by": "site",
-          "checked": "2026-11-29"
-        }
-      ],
-      "checked": "2026-11-23"
-    },
-    {
       "id": "PH-ST0454",
       "name": "パピーリボン",
       "prefs": [
@@ -72218,6 +72110,64 @@
       "checked": "2026-12-20"
     },
     {
+      "id": "PHd4acd3e4",
+      "name": "ドッグファンタジー",
+      "prefs": [
+        "広島県"
+      ],
+      "city": "広島市佐伯区",
+      "url": "https://dog-fantasy.jimdoweb.com/%E6%9C%AC%E5%BA%97%E3%81%AE%E7%B4%B9%E4%BB%8B/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB-%E6%9C%AC%E5%BA%97/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91%E8%A1%A8/",
+      "services": "トリミング・ペットショップのペットホテル（小型犬・猫）",
+      "cat": true,
+      "facts": [
+        {
+          "k": "料金",
+          "v": "1泊2日（税込）：小型犬（5kgまでが目安）4,400円・小型犬（5kg以上が目安）5,500円・猫6,600円",
+          "src": "https://dog-fantasy.jimdoweb.com/%E6%9C%AC%E5%BA%97%E3%81%AE%E7%B4%B9%E4%BB%8B/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB-%E6%9C%AC%E5%BA%97/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91%E8%A1%A8/",
+          "by": "site",
+          "checked": "2026-12-22",
+          "yen": 4400
+        },
+        {
+          "k": "一時預かり",
+          "v": "小型犬だけ。1時間まで550円・2時間まで1,100円・3時間まで1,650円・3時間を超えると2,200円（猫は一時預かりなし）",
+          "src": "https://dog-fantasy.jimdoweb.com/%E6%9C%AC%E5%BA%97%E3%81%AE%E7%B4%B9%E4%BB%8B/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB-%E6%9C%AC%E5%BA%97/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91%E8%A1%A8/",
+          "by": "site",
+          "checked": "2026-12-22"
+        },
+        {
+          "k": "長期",
+          "v": "1か月以上の預かりは2か月目から10%引き",
+          "src": "https://dog-fantasy.jimdoweb.com/%E6%9C%AC%E5%BA%97%E3%81%AE%E7%B4%B9%E4%BB%8B/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB-%E6%9C%AC%E5%BA%97/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91%E8%A1%A8/",
+          "by": "site",
+          "checked": "2026-12-22"
+        },
+        {
+          "k": "受け渡し",
+          "v": "チェックイン・チェックアウトは10:00〜18:00",
+          "src": "https://dog-fantasy.jimdoweb.com/%E6%9C%AC%E5%BA%97%E3%81%AE%E7%B4%B9%E4%BB%8B/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB-%E6%9C%AC%E5%BA%97/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91%E8%A1%A8/",
+          "by": "site",
+          "checked": "2026-12-22"
+        },
+        {
+          "k": "予約",
+          "v": "完全予約制で、電話で予約。猫は1日2頭まで",
+          "src": "https://dog-fantasy.jimdoweb.com/%E6%9C%AC%E5%BA%97%E3%81%AE%E7%B4%B9%E4%BB%8B/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB-%E6%9C%AC%E5%BA%97/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91%E8%A1%A8/",
+          "by": "site",
+          "checked": "2026-12-22"
+        },
+        {
+          "k": "休み",
+          "v": "12月31日〜1月5日。ドッグショー・キャットショーで休むこともある",
+          "src": "https://dog-fantasy.jimdoweb.com/%E6%9C%AC%E5%BA%97%E3%81%AE%E7%B4%B9%E4%BB%8B/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB-%E6%9C%AC%E5%BA%97/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E6%96%99%E9%87%91%E8%A1%A8/",
+          "by": "site",
+          "checked": "2026-12-22"
+        }
+      ],
+      "checked": "2026-12-22",
+      "addr": "広島県広島市佐伯区八幡1丁目6-32"
+    },
+    {
       "id": "PH-HT264",
       "name": "ペット&ドッグサロン アイビー",
       "prefs": [
@@ -76786,41 +76736,6 @@
         }
       ],
       "checked": "2026-11-23"
-    },
-    {
-      "id": "PH-HT210",
-      "name": "PREMIER DOG HOTEL",
-      "prefs": [
-        "福島県"
-      ],
-      "url": "https://hapi-suma.jp/company/premier-dog-hotel/",
-      "city": "郡山市",
-      "services": "ペットホテル、トリミング",
-      "addr": "福島県郡山市土瓜一丁目76-1",
-      "checked": "2026-11-23",
-      "facts": [
-        {
-          "k": "駐車場",
-          "v": "建物のお客様駐車場にお停めください",
-          "src": "https://hapi-suma.jp/company/premier-dog-hotel/",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "営業・受付時間",
-          "v": "営業時間：10:00〜19:00",
-          "src": "https://hapi-suma.jp/company/premier-dog-hotel/",
-          "by": "site",
-          "checked": "2026-11-29"
-        },
-        {
-          "k": "定休日",
-          "v": "年中無休",
-          "src": "https://hapi-suma.jp/company/premier-dog-hotel/",
-          "by": "site",
-          "checked": "2026-11-29"
-        }
-      ]
     },
     {
       "id": "PHk0e06ca",
@@ -86114,43 +86029,6 @@
           "yen": 4950
         }
       ]
-    },
-    {
-      "id": "PHC100",
-      "name": "ドッグサロン ルビー",
-      "prefs": [
-        "千葉県"
-      ],
-      "city": "市川市",
-      "url": "https://rubby-red.com/",
-      "services": "ペットホテル",
-      "large": true,
-      "large_basis": "文",
-      "facts": [
-        {
-          "k": "営業・受付時間",
-          "v": "受付時間:10:00~18:00",
-          "src": "https://rubby-red.com/",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "料金",
-          "v": "1泊24時間（お散歩つき）Sサイズ 3,960円から",
-          "src": "https://rubby-red.com/hotel/",
-          "by": "site",
-          "checked": "2026-12-01",
-          "yen": 3960
-        },
-        {
-          "k": "対象の動物",
-          "v": "小型犬から超大型犬までお泊り可能です。詳しい料金は、犬種、大きさ、お部屋のタイプにより異なりますのでお問い合わせください。",
-          "src": "https://rubby-red.com/hotel/",
-          "by": "site",
-          "checked": "2026-12-09"
-        }
-      ],
-      "checked": "2026-11-23"
     },
     {
       "id": "PH-HT067",
@@ -96309,44 +96187,6 @@
       "checked": "2026-11-23"
     },
     {
-      "id": "PHdef64e94",
-      "name": "DOG SALON COCO",
-      "prefs": [
-        "宮崎県"
-      ],
-      "city": "日向市",
-      "url": "https://sunnet-hyuga.com/service-coco.html",
-      "addr": "宮崎県日向市大字日知屋17336-1",
-      "services": "自宅で預かるドッグサロンのペットホテル。24時間安心して預けられる",
-      "night_staff": true,
-      "facts": [
-        {
-          "k": "料金",
-          "v": "ホテル 一泊 2,000円〜",
-          "src": "https://sunnet-hyuga.com/service-coco.html",
-          "by": "site",
-          "checked": "2026-12-16",
-          "yen": 2000,
-          "tax": "込"
-        },
-        {
-          "k": "営業・受付時間",
-          "v": "9:00〜18:00",
-          "src": "https://sunnet-hyuga.com/service-coco.html",
-          "by": "site",
-          "checked": "2026-12-16"
-        },
-        {
-          "k": "定休日",
-          "v": "水曜",
-          "src": "https://sunnet-hyuga.com/service-coco.html",
-          "by": "site",
-          "checked": "2026-12-16"
-        }
-      ],
-      "checked": "2026-12-16"
-    },
-    {
       "id": "PHt31786ed",
       "name": "ペットホテル エイプリル",
       "prefs": [
@@ -102862,41 +102702,6 @@
       ],
       "checked": "2026-11-23",
       "large": true
-    },
-    {
-      "id": "PH-ST0918",
-      "name": "Dog salon Candy",
-      "prefs": [
-        "埼玉県"
-      ],
-      "city": "草加市",
-      "url": "http://www.candysalon.com/salon/index.html",
-      "services": "ペットホテル",
-      "facts": [
-        {
-          "k": "営業・受付時間",
-          "v": "Short Stay 営業時間内預かり (10:00〜19:00)",
-          "src": "http://www.candysalon.com/hotel/index.html",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "定休日",
-          "v": "定休日 水曜日",
-          "src": "http://www.candysalon.com/shopinfo/index.html",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "料金",
-          "v": "ホテル1泊（24時間）：小型犬3,500円・中型犬4,500円",
-          "src": "http://www.candysalon.com/hotel/index.html",
-          "by": "site",
-          "checked": "2026-12-05",
-          "yen": 3500
-        }
-      ],
-      "checked": "2026-11-23"
     },
     {
       "id": "PH-ST1016",
@@ -130298,41 +130103,6 @@
       ]
     },
     {
-      "id": "PH-HT194",
-      "name": "ペッツワン白河モール店",
-      "prefs": [
-        "福島県"
-      ],
-      "url": "https://www.hapiwan.jp/dogrun/%E3%82%AB%E3%82%A4%E3%83%B3%E3%82%BA%E3%83%9B%E3%83%BC%E3%83%A0%E7%99%BD%E6%B2%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%BA%97",
-      "city": "白河市",
-      "services": "ペットホテル",
-      "addr": "福島県白河市転坂１３９－２カインズホーム白河モールペッツワンコーナー",
-      "checked": "2026-11-23",
-      "facts": [
-        {
-          "k": "駐車場",
-          "v": "駐車場あり",
-          "src": "https://www.hapiwan.jp/dogrun/%E3%82%AB%E3%82%A4%E3%83%B3%E3%82%BA%E3%83%9B%E3%83%BC%E3%83%A0%E7%99%BD%E6%B2%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%BA%97",
-          "by": "site",
-          "checked": "2026-11-23"
-        },
-        {
-          "k": "営業・受付時間",
-          "v": "営業時間：9:00 ~ 20:00",
-          "src": "https://www.hapiwan.jp/dogrun/%E3%82%AB%E3%82%A4%E3%83%B3%E3%82%BA%E3%83%9B%E3%83%BC%E3%83%A0%E7%99%BD%E6%B2%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%BA%97",
-          "by": "site",
-          "checked": "2026-11-29"
-        },
-        {
-          "k": "用意するもの",
-          "v": "1年以内のワクチン接種(5種混合以上)の証明書／狂犬病予防接種の証明書",
-          "src": "https://www.hapiwan.jp/dogrun/%E3%82%AB%E3%82%A4%E3%83%B3%E3%82%BA%E3%83%9B%E3%83%BC%E3%83%A0%E7%99%BD%E6%B2%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%BA%97",
-          "by": "site",
-          "checked": "2026-11-29"
-        }
-      ]
-    },
-    {
       "id": "PHtac22225",
       "name": "ペットトライアル 青梅店",
       "prefs": [
@@ -143915,26 +143685,6 @@
       "checked": "2026-11-23"
     },
     {
-      "id": "PHt5c5c0f2",
-      "name": "More Friends",
-      "prefs": [
-        "東京都"
-      ],
-      "city": "中央区",
-      "url": "https://more-friends.jp/license/",
-      "services": "ペットホテル",
-      "facts": [
-        {
-          "k": "様子の報告",
-          "v": "シッティング中の写真・報告: お世話中にペットさんの様子を細やかに写真や動画で配信します。シッティング終了後2時間以内には、詳細にまとめたレポートもLINEでお送りします。",
-          "src": "https://more-friends.jp/service/",
-          "by": "site",
-          "checked": "2026-11-30"
-        }
-      ],
-      "checked": "2026-11-23"
-    },
-    {
       "id": "PHcd445a8",
       "name": "Prim Rose プリムローズ",
       "prefs": [
@@ -145027,19 +144777,6 @@
       "services": "ペットホテル、トリミング",
       "facts": [],
       "checked": "2026-11-29"
-    },
-    {
-      "id": "PHd4acd3e4",
-      "name": "ドッグファンタジー",
-      "prefs": [
-        "広島県"
-      ],
-      "city": "広島市南区",
-      "url": "https://dog-fantasy.jimdoweb.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
-      "services": "トリミング・ペットショップのペットホテル（犬・猫）。当店でトリミングしている人と当店から迎えた犬が対象。猫は1日2頭まで",
-      "cat": true,
-      "facts": [],
-      "checked": "2026-12-16"
     }
   ],
   "unpublished_hotels": [
@@ -145327,6 +145064,241 @@
         "src": "https://www.petta-tokyo.com/",
         "checked": "2026-12-22",
         "note": "運営元の事業はペットタクシーで、案内する宿泊先は別事業者のためホテル一覧から除外。"
+      }
+    },
+    {
+      "id": "PHC205",
+      "name": "ドッグアロマサロン バオバブ",
+      "prefs": [
+        "千葉県"
+      ],
+      "city": "松戸市",
+      "url": "https://baobab-buhobab.com/contact.html",
+      "services": "ペットホテル",
+      "large": true,
+      "large_basis": "文",
+      "facts": [
+        {
+          "k": "営業・受付時間",
+          "v": "営業時間：10:00~19:00",
+          "src": "https://baobab-buhobab.com/about.html",
+          "by": "site",
+          "checked": "2026-11-29"
+        },
+        {
+          "k": "定休日",
+          "v": "毎週火曜日",
+          "src": "https://baobab-buhobab.com/about.html",
+          "by": "site",
+          "checked": "2026-11-29"
+        },
+        {
+          "k": "対象の動物",
+          "v": "中型・大型犬など、ご対応できない犬種もございます。詳しくはお問い合わせください。",
+          "src": "https://baobab-buhobab.com/trimming.html",
+          "by": "site",
+          "checked": "2026-11-29"
+        },
+        {
+          "k": "料金",
+          "v": "ホテル（24時間単位）：4,800円・5,800円・7,800円（大きさで変わる）",
+          "src": "https://baobab-buhobab.com/pethotel.html",
+          "by": "site",
+          "checked": "2026-12-04",
+          "yen": 4800
+        }
+      ],
+      "checked": "2026-11-23",
+      "unpublished_status": {
+        "state": "lodging_closed",
+        "src": "https://baobab-buhobab.com/pethotel.html",
+        "checked": "2026-12-22",
+        "note": "宿泊施設ブーフブーブは2020年11月30日に閉館。サロンの営業状況は変更しない。"
+      }
+    },
+    {
+      "id": "PHt59996aa",
+      "name": "Komachi Tokyo iidabashi",
+      "prefs": [
+        "東京都"
+      ],
+      "city": "新宿区",
+      "url": "https://komachitokyo.com/",
+      "services": "ペットホテル",
+      "facts": [
+        {
+          "k": "営業・受付時間",
+          "v": "定休日:水・木曜 営業時間10:00〜18:00",
+          "src": "https://komachitokyo.com/salon/",
+          "by": "site",
+          "checked": "2026-11-23"
+        },
+        {
+          "k": "定休日",
+          "v": "定休日:水・木曜 営業時間10:00〜18:00",
+          "src": "https://komachitokyo.com/salon/",
+          "by": "site",
+          "checked": "2026-11-23"
+        },
+        {
+          "k": "用意するもの",
+          "v": "① 混合ワクチン証明書 必須",
+          "src": "https://komachitokyo.com/guide/",
+          "by": "site",
+          "checked": "2026-11-23"
+        },
+        {
+          "k": "料金",
+          "v": "ペットホテル1泊：5kg未満7,500円・5kg以上8,500円・10kg以上9,500円（中型犬まで）",
+          "src": "https://komachitokyo.com/menu/",
+          "by": "site",
+          "checked": "2026-12-04",
+          "yen": 7500
+        }
+      ],
+      "checked": "2026-11-23",
+      "unpublished_status": {
+        "state": "not_lodging_at_this_location",
+        "src": "https://komachitokyo.com/menu/",
+        "checked": "2026-12-22",
+        "note": "宿泊は市ヶ谷店・音羽店限定と明記。飯田橋店はホテル一覧から除外。"
+      }
+    },
+    {
+      "id": "PHt5c5c0f2",
+      "name": "More Friends",
+      "prefs": [
+        "東京都"
+      ],
+      "city": "中央区",
+      "url": "https://more-friends.jp/license/",
+      "services": "ペットホテル",
+      "facts": [
+        {
+          "k": "様子の報告",
+          "v": "シッティング中の写真・報告: お世話中にペットさんの様子を細やかに写真や動画で配信します。シッティング終了後2時間以内には、詳細にまとめたレポートもLINEでお送りします。",
+          "src": "https://more-friends.jp/service/",
+          "by": "site",
+          "checked": "2026-11-30"
+        }
+      ],
+      "checked": "2026-11-23",
+      "unpublished_status": {
+        "state": "not_lodging_at_this_location",
+        "src": "https://more-friends.jp/price-examples/",
+        "checked": "2026-12-22",
+        "note": "飼い主宅への訪問サービスで、施設での宿泊とは別のためホテル一覧から除外。"
+      }
+    },
+    {
+      "id": "PH-ST0282",
+      "name": "dog jam",
+      "prefs": [
+        "埼玉県"
+      ],
+      "city": "東松山市",
+      "unpublished_status": {
+        "state": "overnight_unverified",
+        "src": "https://www.pref.saitama.lg.jp/a0706/doubutu-touroku/toriatukaimeibo.html",
+        "checked": "2026-12-22",
+        "note": "埼玉県の第一種動物取扱業者登録簿に犬の販売・保管を確認。保管登録は宿泊サービスの提供を示さないため、東松山市の施設で宿泊の提供が確認できるまでペットホテル一覧への掲載を保留。閉業確認ではない。",
+        "registry_evidence": {
+          "address": "東松山市松山町1-13-29",
+          "animal_listed": "犬",
+          "registrations": [
+            {
+              "kind": "販売",
+              "no": "61-0012",
+              "row": 608
+            },
+            {
+              "kind": "保管",
+              "no": "61-0013",
+              "row": 609
+            }
+          ],
+          "as_of": "2026-10-16",
+          "workbook": "https://www.pref.saitama.lg.jp/documents/58027/list_20261016.xlsx"
+        }
+      }
+    },
+    {
+      "id": "PH-ST0918",
+      "name": "Dog salon Candy",
+      "prefs": [
+        "埼玉県"
+      ],
+      "city": "草加市",
+      "unpublished_status": {
+        "state": "overnight_unverified",
+        "src": "https://www.pref.saitama.lg.jp/a0706/doubutu-touroku/toriatukaimeibo.html",
+        "checked": "2026-12-22",
+        "note": "自治体の第一種動物取扱業者登録簿で事業所と保管登録を確認。保管登録は宿泊サービスの提供を示さないため、この所在地で宿泊の提供が確認できるまでペットホテル一覧への掲載を保留。閉業確認ではない。",
+        "registry_evidence": {
+          "address": "草加市八幡町1005-3",
+          "animal_listed": "犬",
+          "registrations": [
+            {
+              "kind": "保管",
+              "no": "75-0335",
+              "row": 2211
+            }
+          ],
+          "as_of": "2026-10-16",
+          "workbook": "https://www.pref.saitama.lg.jp/documents/58027/list_20261016.xlsx"
+        }
+      }
+    },
+    {
+      "id": "PHC040",
+      "name": "トリミングサロン シュシュ",
+      "prefs": [
+        "千葉県"
+      ],
+      "city": "市川市",
+      "unpublished_status": {
+        "state": "overnight_unverified",
+        "src": "https://www.pref.chiba.lg.jp/eishi/pet/doubutsu/documents/260930-02ichikawa.pdf",
+        "checked": "2026-12-22",
+        "note": "自治体の第一種動物取扱業者登録簿で事業所と保管登録を確認。保管登録は宿泊サービスの提供を示さないため、この所在地で宿泊の提供が確認できるまでペットホテル一覧への掲載を保留。閉業確認ではない。",
+        "registry_evidence": {
+          "address": "市川市香取1-7-24",
+          "animal_listed": "犬・猫",
+          "registrations": [
+            {
+              "kind": "保管",
+              "no": "20-市川健福262-7",
+              "entry": 162
+            }
+          ],
+          "as_of": "2026-09-30"
+        }
+      }
+    },
+    {
+      "id": "PHC100",
+      "name": "ドッグサロン ルビー",
+      "prefs": [
+        "千葉県"
+      ],
+      "city": "市川市",
+      "unpublished_status": {
+        "state": "overnight_unverified",
+        "src": "https://www.pref.chiba.lg.jp/eishi/pet/doubutsu/documents/260930-02ichikawa.pdf",
+        "checked": "2026-12-22",
+        "note": "自治体の第一種動物取扱業者登録簿で事業所と保管登録を確認。保管登録は宿泊サービスの提供を示さないため、この所在地で宿泊の提供が確認できるまでペットホテル一覧への掲載を保留。閉業確認ではない。",
+        "registry_evidence": {
+          "address": "市川市柏井町4-513-84",
+          "animal_listed": "犬",
+          "registrations": [
+            {
+              "kind": "保管",
+              "no": "10-市川健福989-10",
+              "entry": 164
+            }
+          ],
+          "as_of": "2026-09-30"
+        }
       }
     }
   ]
