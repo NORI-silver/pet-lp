@@ -254,3 +254,14 @@ reset([ok(),ok('PHother')]); res=post(); assert.equal(res.slow,false);
   assert.equal(providerMail().length,count);
 }
 console.log('Nonpartner find-route alternatives and xmore confirmation checks passed.');
+
+// 受付メールが送れなかった場合、別候補をメールで案内したと表示しない。
+reset([ok('PHother')]);
+{
+  const sendEmail = c.MailApp.sendEmail;
+  c.MailApp.sendEmail = e => { if (e.to === owner) throw Error('fake receipt failure'); sendEmail(e); };
+  try {
+    res = c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHnew',fname:'送り先なし施設',name:'飼い主',email:owner,fields:JSON.stringify([['days','12月21日 18時〜12月22日']]),page:'/pet-hotel/aichi/x/',alts:'PHother'}});
+    assert.equal(res.status,'manual'); assert.equal(ownerMail().length,0); assert.equal(res.alts,0);
+  } finally { c.MailApp.sendEmail = sendEmail; }
+}
