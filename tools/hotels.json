@@ -92547,6 +92547,51 @@
    "pickup": true
   },
   {
+   "id": "PH-HT287",
+   "name": "Adorable Angel ドッグラン",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://www.adorable-angel.com/menu_dog_run.html",
+   "city": "北広島市",
+   "services": "ペットホテル、トリミング",
+   "addr": "北海道北広島市島松434番地11号",
+   "max_kg": 10,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 4,400 円",
+     "src": "https://www.adorable-angel.com/menu_dog_hotel.html",
+     "by": "site",
+     "checked": "2026-11-23",
+     "yen": 4400
+    },
+    {
+     "k": "料金",
+     "v": "1泊 5,000 円",
+     "src": "https://www.adorable-angel.com/menu_dog_hotel.html",
+     "by": "site",
+     "checked": "2026-11-23",
+     "yen": 5000
+    },
+    {
+     "k": "用意するもの",
+     "v": "◆ 狂犬病・混合ワクチンの接種証明書が必要です（1年以内）",
+     "src": "https://www.adorable-angel.com/menu_dog_run.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "小型犬は5kgまで、中型犬は10kgまで。大型犬は対象外。",
+     "src": "https://www.adorable-angel.com/menu_dog_hotel.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  {
    "id": "PHC189",
    "name": "小谷流の里 ドギーズアイランド",
    "prefs": [
@@ -94290,45 +94335,6 @@
      "k": "駐車場",
      "v": "※駐車場はございませんので予めご了承ください。",
      "src": "http://cutiedog.chu.jp/access.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ]
-  },
-  {
-   "id": "PH-HT287",
-   "name": "Adorable Angel ドッグラン",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://www.adorable-angel.com/menu_dog_run.html",
-   "city": "北広島市",
-   "services": "ペットホテル、トリミング",
-   "addr": "北海道北広島市島松434番地11号",
-   "large": true,
-   "large_basis": "文",
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1泊 4,400 円",
-     "src": "https://www.adorable-angel.com/menu_dog_hotel.html",
-     "by": "site",
-     "checked": "2026-11-23",
-     "yen": 4400
-    },
-    {
-     "k": "料金",
-     "v": "1泊 5,000 円",
-     "src": "https://www.adorable-angel.com/menu_dog_hotel.html",
-     "by": "site",
-     "checked": "2026-11-23",
-     "yen": 5000
-    },
-    {
-     "k": "用意するもの",
-     "v": "◆ 狂犬病・混合ワクチンの接種証明書が必要です（1年以内）",
-     "src": "https://www.adorable-angel.com/menu_dog_run.html",
      "by": "site",
      "checked": "2026-11-23"
     }
