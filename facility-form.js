@@ -1,5 +1,4 @@
 var GAS = "https://script.google.com/macros/s/AKfycbyy-cTvD-t8DFGhEyA2IbFiXWoB50kl_2_97WiVdMlXec8sIbI2NVUkkyn-45VkIMc_5g/exec";
-// Suggestions are optional; the text field is always the value that is sent.
 var EDITABLE_FORMS = {trainer:1, rojin:1, trim:1, sitter:1, hotel:1, detective:1};
 var FORM_SUGGESTIONS = {
 breed: ["柴犬","トイプードル","チワワ","ミニチュアダックスフンド","ラブラドール・レトリーバー","ゴールデン・レトリーバー","セントバーナード","ミックス"],
@@ -20,43 +19,42 @@ date: ["今日の朝","今日の昼","今日の夜","昨日","日時は不明"],
 feature: ["首輪あり","首輪なし","迷子札あり"],
 lostState: ["玄関から外に出た","窓から外に出た","散歩中にはぐれた"]
 };
-// The first step asks only what the facility needs to give a useful answer.
 var FIRST = {
- trainer: ["worry","style","city"],
- rojin: ["stay","when","state"],
- trim: ["menu","dog","when"],
- sitter: ["days","city","care"],
- hotel: ["days","animal","memo"],
- detective: ["date","city","animal"]
+trainer: ["worry","style","city"],
+rojin: ["stay","when","state"],
+trim: ["menu","dog","when"],
+sitter: ["days","city","care"],
+hotel: ["days","animal","memo"],
+detective: ["date","city","animal"]
 };
 var QUESTIONS = {
- trainer: {worry:["どんな場面で困っていますか？","例：散歩中、ほかの犬にほえる"],style:["どんな形で相談したいですか？","例：公園で個別に相談"],city:["訪問先の市区町村","例：千葉県佐倉市"]},
- rojin: {stay:["何を相談したいですか？","例：週末だけ預けたい"],state:["どんな介助が必要ですか？","例：自力で歩けるが、食事と排泄は介助が必要"]},
- trim: {menu:["希望するメニュー","例：シャンプーと足先だけ整えたい"],dog:["犬種と体重","例：トイプードル・4kg"],when:["希望の日時","例：12月の土曜午前"]},
- sitter: {days:["いつ来てほしいですか？","例：12月12日〜14日の朝"],city:["訪問先の市区町村","例：千葉県佐倉市"],care:["何を頼みたいですか？","例：猫2匹のごはんとトイレ"]},
- hotel: {days:["預ける日・お迎えの日","例：12/12 18時〜12/14 10時"],animal:["犬種・体重・頭数","例：柴犬・10kg・1匹"],memo:["投薬・介助など（あれば）","例：夕食後に薬を1回"]},
- detective: {date:["いついなくなりましたか？","例：12月5日 18時ごろ"],city:["どこでいなくなりましたか？","例：佐倉市上座（町名まで）"],animal:["どんな子ですか？","例：茶トラのオス・5歳"] }
+trainer: {worry:["どんな場面で困っていますか？","例：散歩中、ほかの犬にほえる"],style:["どんな形で相談したいですか？","例：公園で個別に相談"],city:["訪問先の市区町村","例：千葉県佐倉市"]},
+rojin: {stay:["何を相談したいですか？","例：週末だけ預けたい"],state:["どんな介助が必要ですか？","例：自力で歩けるが、食事と排泄は介助が必要"]},
+trim: {menu:["希望するメニュー","例：シャンプーと足先だけ整えたい"],dog:["犬種と体重","例：トイプードル・4kg"],when:["希望の日時","例：12月の土曜午前"]},
+sitter: {days:["いつ来てほしいですか？","例：12月12日〜14日の朝"],city:["訪問先の市区町村","例：千葉県佐倉市"],care:["何を頼みたいですか？","例：猫2匹のごはんとトイレ"]},
+hotel: {days:["預ける日・お迎えの日","例：12/12 18時〜12/14 10時"],animal:["犬種・体重・頭数","例：柴犬・10kg・1匹"],memo:["投薬・介助など（あれば）","例：夕食後に薬を1回"]},
+detective: {date:["いついなくなりましたか？","例：12月5日 18時ごろ"],city:["どこでいなくなりましたか？","例：佐倉市上座（町名まで）"],animal:["どんな子ですか？","例：茶トラのオス・5歳"] }
 };
 var PRIORITY_CHOICES = {
- trainer: {worry:["散歩で引っぱる","ほえる","かむ","トイレ","留守番"]},
- rojin: {state:["歩行に介助が必要","食事に介助が必要","排泄に介助が必要"]},
- sitter: {care:["ごはん","トイレのお世話","お散歩","投薬"],days:["1日だけ","数日間","定期的に","未定"]},
- trim: {dog:["トイプードル","柴犬","ミックス"],when:["平日の午前","平日の午後","土日の午前","土日の午後","未定"]},
- hotel: {days:["日程は未定","週末で相談"],animal:["小型犬","中型犬","大型犬","猫"],memo:["投薬あり","介助あり"]},
- detective: {date:["日時は不明"],animal:["犬","猫","小鳥"]}
+trainer: {worry:["散歩で引っぱる","ほえる","かむ","トイレ","留守番"]},
+rojin: {state:["歩行に介助が必要","食事に介助が必要","排泄に介助が必要"]},
+sitter: {care:["ごはん","トイレのお世話","お散歩","投薬"],days:["1日だけ","数日間","定期的に","未定"]},
+trim: {dog:["トイプードル","柴犬","ミックス"],when:["平日の午前","平日の午後","土日の午前","土日の午後","未定"]},
+hotel: {days:["日程は未定","週末で相談"],animal:["小型犬","中型犬","大型犬","猫"],memo:["投薬あり","介助あり"]},
+detective: {date:["日時は不明"],animal:["犬","猫","小鳥"]}
 };
 var SHORT_CHOICES = {
- "家に来てほしい（出張）":"訪問","教室・グループに通いたい":"教室に通う","預かりのトレーニング":"預かり",
- "ずっと預けたい（終生）":"終生で預ける","短い期間だけ":"短期で預ける",
- "見学したい":"見学したい","まだ決めていない":"未定"
+"家に来てほしい（出張）":"訪問","教室・グループに通いたい":"教室に通う","預かりのトレーニング":"預かり",
+"ずっと預けたい（終生）":"終生で預ける","短い期間だけ":"短期で預ける",
+"見学したい":"見学したい","まだ決めていない":"未定"
 };
 var STEP_HELP = {trainer:"困っていることを入力してください。まだうまく言えなければ「相談したい」でも進めます。",rojin:"相談したいことを入力してください。預け方が決まっていなければ「未定」でも進めます。",trim:"メニューと犬種・体重を入力してください。メニューは「相談したい」、わからない情報は「不明」と書けます。",sitter:"希望日とペットの種類を入力してください。日程が決まっていなければ「未定」と書けます。",hotel:"預ける日・お迎えの日と、ペットの情報を入力してください。日程は「未定」、体重は「不明」と書けます。",detective:"いなくなった日時とペットの情報を入力してください。わからないことは「不明」と書けます。"};
 var DATE_ERR = "希望日を入れてください（決まっていなければ「未定」）";
 var REQUIRED = {
- hotel: {days:DATE_ERR, animal:"種類と体重を入れてください（わからなければ「不明」）"},
- trim: {dog:"犬種と体重を入れてください（わからなければ「不明」）", when:DATE_ERR},
- sitter: {days:DATE_ERR},
- detective: {date:"いなくなった日時を入れてください（わからなければ「不明」）", animal:"種類を入れてください（わからなければ「不明」）"}
+hotel: {days:DATE_ERR, animal:"種類と体重を入れてください（わからなければ「不明」）"},
+trim: {dog:"犬種と体重を入れてください（わからなければ「不明」）", when:DATE_ERR},
+sitter: {days:DATE_ERR},
+detective: {date:"いなくなった日時を入れてください（わからなければ「不明」）", animal:"種類を入れてください（わからなければ「不明」）"}
 };
 var MULTI = {trainer:"worry",rojin:"state",sitter:"care",hotel:"memo"};
 function isVisit(){ return /^(見学したい|見学希望|見学のみ|見学)$/.test(fieldValue("rojin","stay")); }
@@ -244,7 +242,7 @@ addField(["weight", "体重（kg）", "text", "例：50"], right);
 row.append(left, right); parent.appendChild(row);
 });
 var need = split && REQUIRED[cat] || {};
-if (split) {  // 必須は、事業者が答えるのに要る欄だけ
+if (split) {
 var AN = "種類と体重を入れてください（わからなければ「不明」）", ONE = "ひとこと入れてください（わからなければ「相談したい」）";
 need = {hotel:{days:DATE_ERR, animal:AN}, trim:{menu:ONE, dog:AN}, sitter:{days:DATE_ERR, animal:"ペットの種類を入れてください"}, detective:REQUIRED.detective}[cat] || (function(o){ o[FIRST[cat][0]] = ONE; return o; })({});
 }
@@ -272,6 +270,7 @@ nl.htmlFor = nm.id; eml.htmlFor = em.id;
 ms.setAttribute("role", "status");
 sb.append(nl, nm, eml, em, al);
 } else sb.append(nm, em, al, sd, ms);
+var sendError = "送れませんでした。時間をおいて、もう一度お試しください。";
 sd.addEventListener("click", function(){
 if (!nm.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { track("inquiry_invalid", {cat: cat, why: "contact"}); ms.textContent = "お名前とメールアドレスを入れてください。"; if (split) (!nm.value.trim() ? nm : em).focus(); return; }
 sd.disabled = true; ms.textContent = "送っています…";
@@ -282,13 +281,13 @@ var tp = {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card),
 track("inquiry_submit", tp);
 fetch(GAS, {method: "POST", body: b}).then(function(r){ return r.json(); }).then(function(j){
 if (j && j.ok) {
-ms.textContent = partner ? "お送りしました。お返事が届いたらメールでお知らせします。その内容で申し込むまで、確定しません。"
-  : j.status === "sent" ? "施設にお問い合わせをお送りしました。予約はまだ確定していません。"
-  : "お問い合わせを受け付けました。施設への送信や予約の確定をお知らせするものではありません。" + (cat === "hotel" ? "お急ぎの場合は、ほかの施設もお探しください。" : "");
+ms.textContent = partner ? "送信しました。お返事はメールでお知らせします。申込みまでは確定しません。"
+: j.status === "sent" ? "施設へ送信しました。予約は未確定です。"
+: "受け付けました。施設への送信は未確認です。予約は未確定です。" + (cat === "hotel" ? "お急ぎならほかの施設もご検討ください。" : "");
 track("generate_lead", {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"});
 }
-else { track("inquiry_fail", {cat: cat, id: tp.id, from: "facility", reason: String(j && j.error || "unknown").slice(0, 40)}); sd.disabled = false; ms.textContent = j && j.error === "too_late" ? "希望の日時までにお返事が間に合わないため、この施設には送れません。ほかの施設もお探しください。" : "送れませんでした。時間をおいて、もう一度お試しください。"; }
-}).catch(function(){ track("inquiry_fail", {cat: cat, id: tp.id, from: "facility", reason: "network"}); sd.disabled = false; ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
+else { track("inquiry_fail", {cat: cat, id: tp.id, from: "facility", reason: String(j && j.error || "unknown").slice(0, 40)}); sd.disabled = false; ms.textContent = j && j.error === "too_late" ? "希望日時までに間に合わないため送れません。ほかの施設もご検討ください。" : sendError; }
+}).catch(function(){ track("inquiry_fail", {cat: cat, id: tp.id, from: "facility", reason: "network"}); sd.disabled = false; ms.textContent = sendError; });
 });
 output.appendChild(sb);
 }
