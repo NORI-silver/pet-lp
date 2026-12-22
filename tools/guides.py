@@ -896,6 +896,9 @@ GUIDES.extend(TOPIC_GUIDES46)
 # GSC のすき間ガイド 第1弾：24時間の動物病院・都立公園のドッグラン登録・預ける場所・夜も人がいるペットホテル・貸切ドッグラン（2026-12-21）
 from guides_gaps import GAP_GUIDES
 GUIDES.extend(GAP_GUIDES)
+# GSC のすき間ガイド 第2弾（夜間の電話相談・ペットの救急車・うさぎの病院・ドッグランの料金・ペットと行ける避難所の探し方）
+from guides_gaps2 import GAP_GUIDES2
+GUIDES.extend(GAP_GUIDES2)
 
 for guide in GUIDES:
     if guide["slug"] == "hospital":
