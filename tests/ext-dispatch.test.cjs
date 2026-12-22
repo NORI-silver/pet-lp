@@ -200,7 +200,7 @@ res=post({cat:'taxi',fid:'Dtest',pickup_at:String(millis+6*3600e3)});
 assert.equal(res.status,'sent'); assert.equal(rows[0]['送信確認'],'email');
 assert.equal(+rows[0]['返事の期限'],millis+2*3600e3);
 
-for(const fid of ['PHccea927','PHce14fb8','PHcfc42e2','PHd1e7fdf7','PHta952280','PHt70cf5c2','PHt0efd859','PHt56123ee','PHt8ae2b58','PHC205','PHt59996aa','PHt5c5c0f2','PH-HT194','PHdef64e94']) {
+for(const fid of ['PHccea927','PHce14fb8','PHcfc42e2','PHd1e7fdf7','PHta952280','PHt70cf5c2','PHt0efd859','PHt56123ee','PHt8ae2b58','PHC205','PHt59996aa','PHt5c5c0f2','PH-HT194','PHdef64e94','PH-ST0282','PH-ST0918','PHC040','PHC100']) {
   reset([ok(fid)]); res=post({fid});
   assert.equal(res.error,'no_route'); assert.equal(rows.length,0); assert.equal(sends.length,0);
   res=post({fid:fid.toLowerCase()});
