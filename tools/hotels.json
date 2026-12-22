@@ -19317,72 +19317,6 @@
    "checked": "2026-12-20"
   },
   {
-   "id": "PH-HT276",
-   "name": "ラビットハウスナイア",
-   "prefs": [
-    "秋田県"
-   ],
-   "url": "https://www.rabbit-house-naia.com/pethotel",
-   "city": "湯沢市",
-   "services": "ペットホテル",
-   "addr": "秋田県湯沢市字下二井田4-2",
-   "cat": true,
-   "checked": "2026-12-20",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "​1泊 2,000円",
-     "src": "https://www.rabbit-house-naia.com/pethotel",
-     "by": "site",
-     "checked": "2026-11-23",
-     "yen": 2000
-    },
-    {
-     "k": "料金",
-     "v": "​当店出身うさぎさん1泊 1,500円",
-     "src": "https://www.rabbit-house-naia.com/pethotel",
-     "by": "site",
-     "checked": "2026-11-23",
-     "yen": 1500
-    },
-    {
-     "k": "定休日",
-     "v": "定休日のご利用は基本的に不可となります。",
-     "src": "https://www.rabbit-house-naia.com/pethotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "預かる店",
-     "v": "うさぎは湯沢店で預かる。秋田店の営業日に合えば秋田店でも受け渡しできる",
-     "src": "https://www.rabbit-house-naia.com/pethotel",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "持ち物",
-     "v": "トイレ（30×30cm以下）・給餌皿・給水器・ペレット（1食ずつ小分け）・牧草。ごはんを用意できなければ1日100円",
-     "src": "https://www.rabbit-house-naia.com/pethotel",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "受け入れの注意",
-     "v": "持病のあるうさぎは預からない",
-     "src": "https://www.rabbit-house-naia.com/pethotel",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "休みの日",
-     "v": "定休日は基本的に預からない（受けられるときは1,100円を足す）",
-     "src": "https://www.rabbit-house-naia.com/pethotel",
-     "by": "site",
-     "checked": "2026-12-20"
-    }
-   ]
-  },
-  {
    "id": "PHt34f5a5e",
    "name": "ドッグヌーク",
    "prefs": [
@@ -122017,6 +121951,63 @@
    "cat": true
   },
   {
+   "id": "PHk4e3f4d",
+   "name": "ペットディーラーHARU",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "四日市市",
+   "url": "https://www.harurun.jp/pethotel/index.html",
+   "services": "ペットホテル、トリミング",
+   "facts": [
+    {
+     "k": "受け入れ条件",
+     "v": "犬・猫。混合ワクチン未接種（1年以内）、寄生虫またはその疑い、噛み癖、妊娠中・老犬・てんかんの症状がある場合は預かり不可。うさぎは当店購入個体に限る",
+     "src": "https://www.harurun.jp/pethotel/index.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "用意するもの",
+     "v": "普段の食事を持参",
+     "src": "https://www.harurun.jp/pethotel/index.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "料金の注意",
+     "v": "1泊2日・1頭あたり。繁忙期は1,000円加算の場合あり",
+     "src": "https://www.harurun.jp/pethotel/index.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "うさぎの料金",
+     "v": "当店購入個体限定、持込3,000円・手ぶら3,500円（1泊2日）",
+     "src": "https://www.harurun.jp/pethotel/index.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "店舗営業時間9:30〜18:00",
+     "src": "https://www.harurun.jp/shopinfo/index.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "定休日",
+     "v": "年中無休",
+     "src": "https://www.harurun.jp/shopinfo/index.html",
+     "by": "site",
+     "checked": "2026-12-22"
+    }
+   ],
+   "checked": "2026-12-22",
+   "addr": "三重県四日市市西日野町1518番1",
+   "cat": true
+  },
+  {
    "id": "PHk76e9e0",
    "name": "Dog salon Pucchi",
    "prefs": [
@@ -146084,6 +146075,51 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHk489281",
+   "name": "ペットアミ明和",
+   "prefs": [
+    "三重県"
+   ],
+   "city": "多気郡",
+   "url": "https://www.later.co.jp/pets/pets_tk_2",
+   "services": "ペットホテル、トリミング",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊（税込）小型犬・猫4,400円、中型犬5,500円、大型犬6,600円",
+     "src": "https://www.later.co.jp/pets/pets_tk_2",
+     "by": "site",
+     "checked": "2026-12-22",
+     "yen": 4400
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "犬・猫、小動物・鳥の宿泊料金表あり。小動物は種類・ケージサイズ別",
+     "src": "https://www.later.co.jp/pets/pets_tk_2",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "店舗営業時間9:00〜19:00（店舗詳細ページ）",
+     "src": "https://www.later.co.jp/pets/pets_tk_2",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "動物取扱業",
+     "v": "販売・保管、登録有効期限2029年6月17日",
+     "src": "https://www.later.co.jp/pets/pets_tk_2",
+     "by": "site",
+     "checked": "2026-12-22"
+    }
+   ],
+   "checked": "2026-12-22",
+   "addr": "三重県多気郡明和町大字有爾中168-1 コメリパワー明和店内",
+   "cat": true,
+   "large": true
+  },
+  {
    "id": "PHnk022",
    "name": "ジョイフル本田 ペッツクローバー荒川沖店",
    "prefs": [
@@ -146663,6 +146699,77 @@
      ],
      "as_of": "2026-09-30"
     }
+   }
+  },
+  {
+   "id": "PH-HT276",
+   "name": "ラビットハウスナイア",
+   "prefs": [
+    "秋田県"
+   ],
+   "url": "https://www.rabbit-house-naia.com/pethotel",
+   "city": "湯沢市",
+   "services": "うさぎ専門のペットホテル",
+   "addr": "秋田県湯沢市字下二井田4-2",
+   "checked": "2026-12-20",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "​1泊 2,000円",
+     "src": "https://www.rabbit-house-naia.com/pethotel",
+     "by": "site",
+     "checked": "2026-11-23",
+     "yen": 2000
+    },
+    {
+     "k": "料金",
+     "v": "​当店出身うさぎさん1泊 1,500円",
+     "src": "https://www.rabbit-house-naia.com/pethotel",
+     "by": "site",
+     "checked": "2026-11-23",
+     "yen": 1500
+    },
+    {
+     "k": "定休日",
+     "v": "定休日のご利用は基本的に不可となります。",
+     "src": "https://www.rabbit-house-naia.com/pethotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "預かる店",
+     "v": "うさぎは湯沢店で預かる。秋田店の営業日に合えば秋田店でも受け渡しできる",
+     "src": "https://www.rabbit-house-naia.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "持ち物",
+     "v": "トイレ（30×30cm以下）・給餌皿・給水器・ペレット（1食ずつ小分け）・牧草。ごはんを用意できなければ1日100円",
+     "src": "https://www.rabbit-house-naia.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "持病のあるうさぎは預からない",
+     "src": "https://www.rabbit-house-naia.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "休みの日",
+     "v": "定休日は基本的に預からない（受けられるときは1,100円を足す）",
+     "src": "https://www.rabbit-house-naia.com/pethotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    }
+   ],
+   "unpublished_status": {
+    "state": "dog_cat_lodging_unverified",
+    "src": "https://www.rabbit-house-naia.com/pethotel",
+    "checked": "2026-12-22",
+    "note": "湯沢店のうさぎ宿泊は公式確認済み。犬猫の宿泊確認または小動物向け検索対応まで犬猫ホテル一覧への掲載を保留。閉業ではない。"
    }
   }
  ]
