@@ -6,7 +6,9 @@ const NativeDate = Date;
 let millis, quota, sends, rows, routes, failsProvider, adminEvents;
 const address = 'operator@example.test', owner = 'owner@example.test', provider = 'provider@example.test';
 const c = { Date: class extends Date { constructor(...a) { super(...(a.length ? a : [millis])); } static now() { return millis; } },
-  Utilities: { getUuid: () => 'fake-uid-123', formatDate: (d, tz, fmt) => {
+  PropertiesService: {getScriptProperties: () => ({getProperty: () => 'fixture-secret'})},
+  Utilities: {computeHmacSha256Signature: (msg,key) => require('node:crypto').createHmac('sha256',key).update(msg).digest(),
+    base64EncodeWebSafe: bytes => Buffer.from(bytes).toString('base64url'), getUuid: () => 'fake-uid-123', formatDate: (d, tz, fmt) => {
     assert.equal(tz, 'Asia/Tokyo'); const f = new NativeDate(+d + 9 * 3600e3).toISOString();
     const [y,m,day,h,min,sec] = f.match(/\d+/g);
     if (fmt === 'yyyyMMdd') return y+m+day;
@@ -34,7 +36,7 @@ const req = {
 const routeSheet = {};
 Object.assign(c, {
   adminEmail_: () => address, notifyAdmin_: (...a) => adminEvents.push(a), json_: x=>x, log_: e => { throw Error(e); },
-  extIsPartner_: () => false, sign_: s => 'signed-'+s, linkBase_: () => 'https://example.test/',
+  extIsPartner_: () => false, linkBase_: () => 'https://example.test/',
   page_: (title,html) => ({title,html}), xlistSheet_ : () => routeSheet, xreqSheet_: () => req,
   xrows_: sh => sh === req ? {head:c.XREQ_COLS,rows:rows.map(r=>({...r}))} : {head:c.XLIST_COLS,rows:routes.map(r=>({...r}))}
 });
@@ -43,7 +45,7 @@ const form = () => ({...ok(), 'メール':'', 'フォーム':'https://provider.e
 const ownerMail = () => sends.filter(m=>m.to===owner);
 const providerMail = () => sends.filter(m=>m.to===provider);
 function reset(nextRoutes) {
-  millis = NativeDate.parse('2026-12-21T05:33:00Z'); quota=100; sends=[]; rows=[]; routes=nextRoutes; failsProvider=false; adminEvents=[]; c.EXT_LIVE=true;
+  millis = NativeDate.parse('2026-12-21T05:33:00Z'); quota=100; sends=[]; rows=[]; routes=nextRoutes; failsProvider=false; adminEvents=[]; c.EXT_LIVE=true; c.extIsPartner_=()=>false;
 }
 function post({fid='PHtest', days='12月21日 18時〜12月22日', cat='hotel', pickup_at='', name='飼い主'}={}) {
   return c.doPost({parameter:{kind:'ext_ask',cat,fid,fname:'試験施設',name,email:owner,fields:JSON.stringify([['days',days]]),page:'/pet-hotel/aichi/facility/anything/',pickup_at}});
@@ -55,7 +57,7 @@ function page(action, row, extras={}) {
     const handoff = sends.map(e=>e.body.match(pattern)).find(Boolean);
     if (handoff) q.r = decodeURIComponent(handoff[1]);
   }
-  q.k = 'signed-'+q.id+':'+action+(action==='xans'?'&v='+q.v:q.r?'&r='+encodeURIComponent(q.r):'');
+  q.k = c.sign_(q.id+':'+action+(action==='xans'?'&v='+q.v:q.r?'&r='+encodeURIComponent(q.r):''));
   return c.doGet({parameter:q});
 }
 function advance(minutes){ millis += minutes * 60e3; }
@@ -83,7 +85,7 @@ reset([form()]);
 res=post(); r=rows[0]; advance(20);
 assert.match(c.doGet({parameter:{a:'xformsent',id:r['受付番号'],k:'false',go:'1'}}).title,/正しくありません/);
 assert.equal(r['送信日時'],'');
-assert.match(c.doGet({parameter:{a:'xformsent',id:r['受付番号'],k:'signed-'+r['受付番号']+':xformsent',go:'1'}}).title,/正しくありません/);
+assert.match(c.doGet({parameter:{a:'xformsent',id:r['受付番号'],k:c.sign_(r['受付番号']+':xformsent'),go:'1'}}).title,/正しくありません/);
 assert.match(page('xformsent', r,{go:''}).title,/送信を記録/);
 assert.equal(r['送信日時'],'');
 assert.match(page('xformsent', r).title,/記録しました/);
@@ -100,7 +102,11 @@ assert.match(page('xformsent',r,{go:''}).html,/送り先は未登録/);
 assert.match(page('xformsent',r).title,/記録しました/);
 assert.equal(r['送信確認'],'manual');
 
-for (const change of [x => x['受け取り']='止める', x => x['フォーム']='https://provider.example.test/changed']) {
+reset([{...ok(), '受け取り':'×'}]);
+assert.equal(post().error,'no_route'); assert.equal(sends.length,0);
+reset([{...form(), '受け取り':'×'}]);
+assert.equal(post().error,'no_route'); assert.equal(sends.length,0);
+for (const change of [x => x['受け取り']='止める', x => x['受け取り']='×', x => x['フォーム']='https://provider.example.test/changed']) {
   reset([form()]); post(); r=rows[0];
   assert.doesNotMatch(sends.find(m=>m.to===address).body,/https:\/\/provider\.example\.test\/request/);
   assert.match(page('xformsent',r,{go:''}).html,/provider\.example\.test\/request/);
@@ -109,6 +115,13 @@ for (const change of [x => x['受け取り']='止める', x => x['フォーム']
   assert.match(page('xformsent',r).title,/変更していません/);
   assert.equal(r['送信日時'],''); assert.equal(r['結果'],c.XREQ_ST.MANUAL);
   assert.equal(ownerMail().length,1);
+}
+for (const change of [() => advance(122), () => { c.extIsPartner_=()=>true; }, () => { rows[0]['テスト']='○'; }]) {
+  reset([form()]); post(); r=rows[0];
+  change();
+  assert.match(page('xformng',r).title,/変更していません/);
+  assert.equal(routes[0]['受け取り'],'受け取る');
+  assert.equal(r['結果'],c.XREQ_ST.MANUAL);
 }
 reset([form()]); post(); r=rows[0]; page('xans',r,{v:'yes'}); page('xchoose',r);
 routes[0]['受け取り']='止める';
