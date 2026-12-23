@@ -2203,6 +2203,13 @@
      "src": "https://cocopal.co/",
      "by": "site",
      "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "土日祝日も犬・猫の宿泊に対応し、土日祝の割増あり。当日利用は空き次第。",
+     "src": "https://cocopal.co/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-23"
     }
    ],
    "checked": "2026-12-20",
@@ -3725,6 +3732,102 @@
    "checked": "2026-12-20"
   },
   {
+   "id": "PH108",
+   "name": "ぷここん家 猫専用ペットホテル",
+   "prefs": [
+    "福岡県"
+   ],
+   "city": "北九州市小倉南区",
+   "url": "https://www.pucocnchi.com/hotel",
+   "cat_only": true,
+   "services": "譲渡型保護猫カフェの猫専用ホテル。シニア猫の受け入れ実績多数。投薬は事前相談（点滴・注射は不可）",
+   "senior": true,
+   "cat": true,
+   "trust": {
+    "report": {
+     "v": "様子を写真で報告",
+     "quote": "毎日の様子を写真や動画で報告",
+     "src": "https://www.pucocnchi.com/hotel",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "2年以内のワクチン接種証明書（原本）",
+     "src": "https://www.pucocnchi.com/hotel",
+     "by": "site",
+     "checked": "2026-11-16"
+    }
+   },
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊1匹：3,600円（税込）",
+     "src": "https://www.pucocnchi.com/hotel",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 3600,
+     "tax": "込"
+    },
+    {
+     "k": "料金",
+     "v": "3,300 円／泊（税込）",
+     "src": "https://www.pucocnchi.com/hotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：昼 12:00〜17:00（毎日）／ 夜 19:00〜21:00（金・土・日・祝）",
+     "src": "https://www.pucocnchi.com/hotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "必要書類は 身分証 と 2年以内のワクチン接種証明書（原本） です。ごはん・衣類・毛布・おもちゃなどの持ち込みもOKです（任意）。",
+     "src": "https://www.pucocnchi.com/hotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "様子の報告",
+     "v": "毎日の様子を写真や動画で報告。",
+     "src": "https://www.pucocnchi.com/hotel",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "定休日",
+     "v": "不定休（定休日の受け渡しは500円増しで相談できる）",
+     "src": "https://www.pucocnchi.com/hotel",
+     "by": "site",
+     "checked": "2026-12-06"
+    },
+    {
+     "k": "対象の動物",
+     "v": "猫専用",
+     "src": "https://www.pucocnchi.com/hotel",
+     "by": "site",
+     "checked": "2026-12-06"
+    },
+    {
+     "k": "部屋",
+     "v": "ケージは2タイプ。巨大ケージ（185cm×185cm。隠れる場所・登る場所を作りやすく、多頭で同じ部屋にも向く）と通常ケージ",
+     "src": "https://www.pucocnchi.com/hotel",
+     "by": "site",
+     "checked": "2026-12-06"
+    },
+    {
+     "k": "駐車場",
+     "v": "店前に無料駐車場4台（斜め区画）。隣のうどん店の駐車場は平日・土曜15:00以降、日曜・祝日は終日利用可。",
+     "src": "https://www.pucocnchi.com/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
    "id": "PHtcdf2e6e",
    "name": "となりのしっぽ",
    "prefs": [
@@ -4118,95 +4221,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PH108",
-   "name": "ぷここん家 猫専用ペットホテル",
-   "prefs": [
-    "福岡県"
-   ],
-   "city": "北九州市小倉南区",
-   "url": "https://www.pucocnchi.com/hotel",
-   "cat_only": true,
-   "services": "譲渡型保護猫カフェの猫専用ホテル。シニア猫の受け入れ実績多数。投薬は事前相談（点滴・注射は不可）",
-   "senior": true,
-   "cat": true,
-   "trust": {
-    "report": {
-     "v": "様子を写真で報告",
-     "quote": "毎日の様子を写真や動画で報告",
-     "src": "https://www.pucocnchi.com/hotel",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "2年以内のワクチン接種証明書（原本）",
-     "src": "https://www.pucocnchi.com/hotel",
-     "by": "site",
-     "checked": "2026-11-16"
-    }
-   },
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1泊1匹：3,600円（税込）",
-     "src": "https://www.pucocnchi.com/hotel",
-     "by": "site",
-     "checked": "2026-12-05",
-     "yen": 3600,
-     "tax": "込"
-    },
-    {
-     "k": "料金",
-     "v": "3,300 円／泊（税込）",
-     "src": "https://www.pucocnchi.com/hotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：昼 12:00〜17:00（毎日）／ 夜 19:00〜21:00（金・土・日・祝）",
-     "src": "https://www.pucocnchi.com/hotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "必要書類は 身分証 と 2年以内のワクチン接種証明書（原本） です。ごはん・衣類・毛布・おもちゃなどの持ち込みもOKです（任意）。",
-     "src": "https://www.pucocnchi.com/hotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "様子の報告",
-     "v": "毎日の様子を写真や動画で報告。",
-     "src": "https://www.pucocnchi.com/hotel",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "定休日",
-     "v": "不定休（定休日の受け渡しは500円増しで相談できる）",
-     "src": "https://www.pucocnchi.com/hotel",
-     "by": "site",
-     "checked": "2026-12-06"
-    },
-    {
-     "k": "対象の動物",
-     "v": "猫専用",
-     "src": "https://www.pucocnchi.com/hotel",
-     "by": "site",
-     "checked": "2026-12-06"
-    },
-    {
-     "k": "部屋",
-     "v": "ケージは2タイプ。巨大ケージ（185cm×185cm。隠れる場所・登る場所を作りやすく、多頭で同じ部屋にも向く）と通常ケージ",
-     "src": "https://www.pucocnchi.com/hotel",
-     "by": "site",
-     "checked": "2026-12-06"
-    }
-   ]
   },
   {
    "id": "PH065",
@@ -8411,6 +8425,70 @@
    "cat": true
   },
   {
+   "id": "PHte735c28",
+   "name": "DOG HARBOR TOYOSU",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "江東区",
+   "url": "https://dog-harbor.jp/",
+   "services": "ペットホテル、しつけ",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：8:00〜20:00（年中無休）",
+     "src": "https://dog-harbor.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "DOG HARBORでは全てのメニューで送迎サービスがご利用いただけます。お店から3km以内まで片道700円、5kmまで片道900円で送迎サービスがご利用可能です。",
+     "src": "https://dog-harbor.jp/toyosu-access/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "当店の専用駐車場はございません。",
+     "src": "https://dog-harbor.jp/chuo-minato-access/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "様子の報告",
+     "v": "当サロン滞在中のわんちゃんの様子をお写真付きでご報告いたします。離れていても、わんちゃんがどのような状態で過ごしているかを把握できます。",
+     "src": "https://dog-harbor.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "1泊（24時間・1頭）：中型犬用クレート6,000円・Cルーム7,300円・Bルーム7,800円・Aルーム8,800円",
+     "src": "https://dog-harbor.jp/price-toyosu/",
+     "by": "site",
+     "checked": "2026-12-04",
+     "yen": 6000
+    },
+    {
+     "k": "部屋",
+     "v": "犬の大きさに合わせて4種類の個室から選ぶ。日中はフリースペースで過ごす。冷暖房あり",
+     "src": "https://dog-harbor.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-06"
+    },
+    {
+     "k": "定休日",
+     "v": "豊洲店は年中無休（8:00〜20:00）。公式ホテル案内は豊洲店の宿泊予約に対応。空き状況は別途確認。",
+     "src": "https://dog-harbor.jp/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-23",
+   "pickup": true
+  },
+  {
    "id": "PHC076",
    "name": "Fairytale",
    "prefs": [
@@ -9225,63 +9303,6 @@
    ],
    "checked": "2026-11-23",
    "cat": true,
-   "pickup": true
-  },
-  {
-   "id": "PHte735c28",
-   "name": "DOG HARBOR TOYOSU",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "江東区",
-   "url": "https://dog-harbor.jp/",
-   "services": "ペットホテル、しつけ",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：8:00〜20:00（年中無休）",
-     "src": "https://dog-harbor.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "DOG HARBORでは全てのメニューで送迎サービスがご利用いただけます。お店から3km以内まで片道700円、5kmまで片道900円で送迎サービスがご利用可能です。",
-     "src": "https://dog-harbor.jp/toyosu-access/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "当店の専用駐車場はございません。",
-     "src": "https://dog-harbor.jp/chuo-minato-access/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "様子の報告",
-     "v": "当サロン滞在中のわんちゃんの様子をお写真付きでご報告いたします。離れていても、わんちゃんがどのような状態で過ごしているかを把握できます。",
-     "src": "https://dog-harbor.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "料金",
-     "v": "1泊（24時間・1頭）：中型犬用クレート6,000円・Cルーム7,300円・Bルーム7,800円・Aルーム8,800円",
-     "src": "https://dog-harbor.jp/price-toyosu/",
-     "by": "site",
-     "checked": "2026-12-04",
-     "yen": 6000
-    },
-    {
-     "k": "部屋",
-     "v": "犬の大きさに合わせて4種類の個室から選ぶ。日中はフリースペースで過ごす。冷暖房あり",
-     "src": "https://dog-harbor.jp/hotel/",
-     "by": "site",
-     "checked": "2026-12-06"
-    }
-   ],
-   "checked": "2026-11-23",
    "pickup": true
   },
   {
@@ -32262,6 +32283,82 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHtcc80571",
+   "name": "ペットサロン La・Mer",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "多摩市",
+   "url": "https://petsalon-lamer.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間： 10:00-19:00",
+     "src": "https://petsalon-lamer.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "駐車場：提携駐車場あり〔駐車場名： ユアパーキング（多摩市関戸2-24） 〕 ※3,000円以上ご利用で1時間無料（割引上限3時間）",
+     "src": "https://petsalon-lamer.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "・混合ワクチンの接種証明書。（1年以内のもの）",
+     "src": "https://petsalon-lamer.com/menu",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "ペットホテル1泊2日：S（8kgまで・猫も）6,600円・M（15kgまで）7,700円・L（25kgまで）9,900円（税込）",
+     "src": "https://petsalon-lamer.com/menu",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 6600,
+     "tax": "込"
+    },
+    {
+     "k": "料金",
+     "v": "1日：¥3,850",
+     "src": "https://petsalon-lamer.com/menu",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3850
+    },
+    {
+     "k": "定休日",
+     "v": "無休",
+     "src": "https://petsalon-lamer.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "内容",
+     "v": "室内ドッグランで自由に過ごせるフリースタイルのホテル。料金（税込）は1泊2日 S（8kgまで・猫も）6,600円・M（15kgまで）7,700円・L（25kgまで）9,900円で、3泊4日以上は1日ごと（S 3,080円×日数など）。ハイシーズンは1日550円を足す。顧問の獣医師の指導のもと、ほかの店で断られる高齢の犬猫も相談できる。聖蹟桜ヶ丘駅から歩いて2分",
+     "src": "https://petsalon-lamer.com/menu",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "犬・猫の宿泊。身分証明書、1年以内の混合ワクチン証明書、年度内有効な狂犬病ワクチン証明書（犬）を用意。3か月未満、猫10歳以上、犬は小型13歳・中型10歳・大型8歳以上、接種状況や体調・持病・投薬・発情・ノミダニなどに該当する場合は事前相談で、預かり不可の場合あり。",
+     "src": "https://petsalon-lamer.com/menu",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-23",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "senior": true
+  },
+  {
    "id": "PHte8e48eb",
    "name": "Trimming & Care Mane (トリミングアンドケアー マーヌ)",
    "prefs": [
@@ -34648,75 +34745,6 @@
    "large": true,
    "large_basis": "料金表",
    "cat": true
-  },
-  {
-   "id": "PHtcc80571",
-   "name": "ペットサロン La・Mer",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "多摩市",
-   "url": "https://petsalon-lamer.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間： 10:00-19:00",
-     "src": "https://petsalon-lamer.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "駐車場",
-     "v": "駐車場：提携駐車場あり〔駐車場名： ユアパーキング（多摩市関戸2-24） 〕 ※3,000円以上ご利用で1時間無料（割引上限3時間）",
-     "src": "https://petsalon-lamer.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "・混合ワクチンの接種証明書。（1年以内のもの）",
-     "src": "https://petsalon-lamer.com/menu",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "ペットホテル1泊2日：S（8kgまで・猫も）6,600円・M（15kgまで）7,700円・L（25kgまで）9,900円（税込）",
-     "src": "https://petsalon-lamer.com/menu",
-     "by": "site",
-     "checked": "2026-12-05",
-     "yen": 6600,
-     "tax": "込"
-    },
-    {
-     "k": "料金",
-     "v": "1日：¥3,850",
-     "src": "https://petsalon-lamer.com/menu",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3850
-    },
-    {
-     "k": "定休日",
-     "v": "無休",
-     "src": "https://petsalon-lamer.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "内容",
-     "v": "室内ドッグランで自由に過ごせるフリースタイルのホテル。料金（税込）は1泊2日 S（8kgまで・猫も）6,600円・M（15kgまで）7,700円・L（25kgまで）9,900円で、3泊4日以上は1日ごと（S 3,080円×日数など）。ハイシーズンは1日550円を足す。顧問の獣医師の指導のもと、ほかの店で断られる高齢の犬猫も相談できる。聖蹟桜ヶ丘駅から歩いて2分",
-     "src": "https://petsalon-lamer.com/menu",
-     "by": "site",
-     "checked": "2026-12-17"
-    }
-   ],
-   "checked": "2026-11-23",
-   "cat": true,
-   "large": true,
-   "large_basis": "料金表",
-   "senior": true
   },
   {
    "id": "PHt130ca54",
@@ -38776,6 +38804,166 @@
     }
    ],
    "checked": "2026-11-23"
+  },
+  {
+   "id": "PHd4b0a7a3",
+   "name": "ONE'S COOL",
+   "prefs": [
+    "大分県"
+   ],
+   "city": "別府市",
+   "url": "https://www.onescool.com/doghotel",
+   "addr": "大分県別府市石垣西5丁目1-35",
+   "services": "ドッグホテルと一時預かり（犬）。大型犬と繁忙期は1泊700円増し。初めての一時預かりは3時間まで",
+   "large": true,
+   "large_basis": "文",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ドッグホテル1泊：シングル（小型犬専用・半畳ほど）5,000円・ツイン（小型〜大型犬）6,000円・トリプル（小型〜大型犬）14,000円",
+     "src": "https://www.onescool.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-20",
+     "yen": 5000
+    },
+    {
+     "k": "料金の決まり",
+     "v": "大型犬と繁忙期は1泊700円増し。一時預かりは1時間700円〜（2時間以上）。迎えは16:00まで、過ぎると別料金",
+     "src": "https://www.onescool.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "部屋",
+     "v": "全5部屋の完全個室",
+     "src": "https://www.onescool.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "1日3回散歩する。ドッグトレーナーでペットシッターの資格を持つスタッフが夜もいて、急な体調の変化のときは動物病院へ運ぶ",
+     "src": "https://www.onescool.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "様子の報告",
+     "v": "散歩のたびに写真つきでLINEで知らせる（公式LINEに登録した人）",
+     "src": "https://www.onescool.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "生後8か月以上。有効な狂犬病予防接種済証と5種以上の混合ワクチン接種証のコピー",
+     "src": "https://www.onescool.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "予約のしかた",
+     "v": "完全予約制。初めての子は電話で予約し、泊まる前のお試し一時預かり（3時間まで）を受ける。予約は利用日の1か月前から",
+     "src": "https://www.onescool.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "送迎",
+     "v": "泊まる宿までの送迎もできる（有料・別府市内のみ）",
+     "src": "https://www.onescool.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "用意するもの",
+     "v": "ふだんのフード（生食は有料で対応できることがある）。送迎のときはクレート",
+     "src": "https://www.onescool.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "ドッグホテル・一時預かりは土日・祝日も営業し、ホテルは無休。通常の店舗定休日とは別。空き確認の電話は水曜・土日祝を除く11:30〜15:30。",
+     "src": "https://www.onescool.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "PHtfdd577c",
+   "name": "犬の保育園 LEMON HEART",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "港区",
+   "url": "https://lemonheart.dog/pet-hotel/",
+   "services": "犬専用ペットホテル、しつけ",
+   "facts": [
+    {
+     "k": "対象の動物",
+     "v": "犬専用。部屋サイズに応じて大型犬も利用可能。",
+     "src": "https://lemonheart.dog/pet-hotel/hotel-price/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "チェックイン・アウトは7:30〜21:30。営業日は公式カレンダーで確認。",
+     "src": "https://lemonheart.dog/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "料金",
+     "v": "白金台店の一般料金（通園コース未利用、1泊24時間）：M 9,200円、L 10,600円、XL 11,900円、XXL 13,200円（税込）。本入園時の入会金12,000円（税込）別途。繁忙期割増なし。",
+     "src": "https://lemonheart.dog/pet-hotel/hotel-price/",
+     "by": "site",
+     "checked": "2026-12-22",
+     "yen": 9200
+    },
+    {
+     "k": "様子の報告",
+     "v": "LINEで就寝時・起床時の写真と日中の動画を1日計3回報告。",
+     "src": "https://lemonheart.dog/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "持ち物",
+     "v": "普段食べているフードを持参。",
+     "src": "https://lemonheart.dog/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "予約",
+     "v": "公式LINEで予約。初回で保育園のトライアル未受講の場合は事前にホテルの2時間トライアルが必要。",
+     "src": "https://lemonheart.dog/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "登録",
+     "v": "白金台店の動物取扱業（保管）25東京都保第008672号。",
+     "src": "https://lemonheart.dog/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-22"
+    },
+    {
+     "k": "定休日",
+     "v": "ホテルは原則金・土・日、祝前日・祝日、大型連休（GW・お盆／夏休み・年末年始）に営業。実際の営業日は月ごとに異なるため、予約前に公式カレンダーを確認。",
+     "src": "https://lemonheart.dog/pet-hotel/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-12-22",
+   "addr": "東京都港区白金台3-16-36",
+   "large": true,
+   "large_basis": "料金表"
   },
   {
    "id": "PH013",
@@ -44901,86 +45089,6 @@
    "checked": "2026-12-20"
   },
   {
-   "id": "PHd4b0a7a3",
-   "name": "ONE'S COOL",
-   "prefs": [
-    "大分県"
-   ],
-   "city": "別府市",
-   "url": "https://www.onescool.com/doghotel",
-   "addr": "大分県別府市石垣西5丁目1-35",
-   "services": "ドッグホテルと一時預かり（犬）。大型犬と繁忙期は1泊700円増し。初めての一時預かりは3時間まで",
-   "large": true,
-   "large_basis": "文",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ドッグホテル1泊：シングル（小型犬専用・半畳ほど）5,000円・ツイン（小型〜大型犬）6,000円・トリプル（小型〜大型犬）14,000円",
-     "src": "https://www.onescool.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-20",
-     "yen": 5000
-    },
-    {
-     "k": "料金の決まり",
-     "v": "大型犬と繁忙期は1泊700円増し。一時預かりは1時間700円〜（2時間以上）。迎えは16:00まで、過ぎると別料金",
-     "src": "https://www.onescool.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "部屋",
-     "v": "全5部屋の完全個室",
-     "src": "https://www.onescool.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "過ごし方",
-     "v": "1日3回散歩する。ドッグトレーナーでペットシッターの資格を持つスタッフが夜もいて、急な体調の変化のときは動物病院へ運ぶ",
-     "src": "https://www.onescool.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "様子の報告",
-     "v": "散歩のたびに写真つきでLINEで知らせる（公式LINEに登録した人）",
-     "src": "https://www.onescool.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "受け入れ条件",
-     "v": "生後8か月以上。有効な狂犬病予防接種済証と5種以上の混合ワクチン接種証のコピー",
-     "src": "https://www.onescool.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "予約のしかた",
-     "v": "完全予約制。初めての子は電話で予約し、泊まる前のお試し一時預かり（3時間まで）を受ける。予約は利用日の1か月前から",
-     "src": "https://www.onescool.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "送迎",
-     "v": "泊まる宿までの送迎もできる（有料・別府市内のみ）",
-     "src": "https://www.onescool.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "用意するもの",
-     "v": "ふだんのフード（生食は有料で対応できることがある）。送迎のときはクレート",
-     "src": "https://www.onescool.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-20"
-    }
-   ],
-   "checked": "2026-12-20"
-  },
-  {
    "id": "PHt96a9bce",
    "name": "BLUE DOG",
    "prefs": [
@@ -48175,72 +48283,6 @@
    "checked": "2026-12-20"
   },
   {
-   "id": "PHtfdd577c",
-   "name": "犬の保育園 LEMON HEART",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "港区",
-   "url": "https://lemonheart.dog/pet-hotel/",
-   "services": "犬専用ペットホテル、しつけ",
-   "facts": [
-    {
-     "k": "対象の動物",
-     "v": "犬専用。部屋サイズに応じて大型犬も利用可能。",
-     "src": "https://lemonheart.dog/pet-hotel/hotel-price/",
-     "by": "site",
-     "checked": "2026-12-22"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "チェックイン・アウトは7:30〜21:30。営業日は公式カレンダーで確認。",
-     "src": "https://lemonheart.dog/pet-hotel/",
-     "by": "site",
-     "checked": "2026-12-22"
-    },
-    {
-     "k": "料金",
-     "v": "白金台店の一般料金（通園コース未利用、1泊24時間）：M 9,200円、L 10,600円、XL 11,900円、XXL 13,200円（税込）。本入園時の入会金12,000円（税込）別途。繁忙期割増なし。",
-     "src": "https://lemonheart.dog/pet-hotel/hotel-price/",
-     "by": "site",
-     "checked": "2026-12-22",
-     "yen": 9200
-    },
-    {
-     "k": "様子の報告",
-     "v": "LINEで就寝時・起床時の写真と日中の動画を1日計3回報告。",
-     "src": "https://lemonheart.dog/pet-hotel/",
-     "by": "site",
-     "checked": "2026-12-22"
-    },
-    {
-     "k": "持ち物",
-     "v": "普段食べているフードを持参。",
-     "src": "https://lemonheart.dog/pet-hotel/",
-     "by": "site",
-     "checked": "2026-12-22"
-    },
-    {
-     "k": "予約",
-     "v": "公式LINEで予約。初回で保育園のトライアル未受講の場合は事前にホテルの2時間トライアルが必要。",
-     "src": "https://lemonheart.dog/pet-hotel/",
-     "by": "site",
-     "checked": "2026-12-22"
-    },
-    {
-     "k": "登録",
-     "v": "白金台店の動物取扱業（保管）25東京都保第008672号。",
-     "src": "https://lemonheart.dog/pet-hotel/",
-     "by": "site",
-     "checked": "2026-12-22"
-    }
-   ],
-   "checked": "2026-12-22",
-   "addr": "東京都港区白金台3-16-36",
-   "large": true,
-   "large_basis": "料金表"
-  },
-  {
    "id": "PH-HT191",
    "name": "ヨシノ動物病院",
    "prefs": [
@@ -48614,6 +48656,45 @@
    "checked": "2026-12-20"
   },
   {
+   "id": "PH-HT183",
+   "name": "Dog-tender CAMBIO",
+   "prefs": [
+    "宮城県"
+   ],
+   "url": "https://dogtender-cambio.com/",
+   "city": "仙台市",
+   "services": "ペットホテル、トリミング",
+   "addr": "宮城県仙台市太白区秋保町湯向25-24",
+   "large": true,
+   "large_basis": "文",
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "送迎",
+     "v": "店舗利用にあたって送迎は行っていますか？",
+     "src": "https://dogtender-cambio.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "宿泊(1泊・税込)：小型犬 ¥3,850～／中型犬 ¥4,950～／大型犬(要相談) ¥5,500～",
+     "src": "https://dogtender-cambio.com/menu/",
+     "by": "site",
+     "checked": "2026-12-10",
+     "yen": 3850
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "要事前予約。初めての犬・子犬・シニア犬も利用可。体調不良や健康上の不安がある場合はスタッフの判断で、激しい吠え癖・破壊行動がある場合も断ることあり。大型犬は要相談。",
+     "src": "https://dogtender-cambio.com/faq/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
    "id": "PHt13e7df8",
    "name": "ペットキャッスル",
    "prefs": [
@@ -48900,38 +48981,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PH-HT183",
-   "name": "Dog-tender CAMBIO",
-   "prefs": [
-    "宮城県"
-   ],
-   "url": "https://dogtender-cambio.com/",
-   "city": "仙台市",
-   "services": "ペットホテル、トリミング",
-   "addr": "宮城県仙台市太白区秋保町湯向25-24",
-   "large": true,
-   "large_basis": "文",
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "送迎",
-     "v": "店舗利用にあたって送迎は行っていますか？",
-     "src": "https://dogtender-cambio.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "宿泊(1泊・税込)：小型犬 ¥3,850～／中型犬 ¥4,950～／大型犬(要相談) ¥5,500～",
-     "src": "https://dogtender-cambio.com/menu/",
-     "by": "site",
-     "checked": "2026-12-10",
-     "yen": 3850
-    }
-   ]
   },
   {
    "id": "PHte1457d9",
@@ -58590,6 +58639,133 @@
    "checked": "2026-12-20"
   },
   {
+   "id": "PH005",
+   "name": "ミュアン",
+   "prefs": [
+    "北海道"
+   ],
+   "city": "札幌市西区",
+   "url": "https://myuan-cat.com/",
+   "cat_only": true,
+   "services": "ケージフリーの完全個室。飼い主にも映像を配信。有料送迎あり。高齢猫向けの低いキャットタワー",
+   "pickup": true,
+   "senior": true,
+   "camera": true,
+   "private_room": true,
+   "cat": true,
+   "trust": {
+    "camera": {
+     "v": "カメラで様子を見られる",
+     "quote": "見守りカメラで",
+     "src": "https://myuan-cat.com/",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "ワクチン接種証明書の提示をお願いします",
+     "src": "https://myuan-cat.com/guide/",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "reg": {
+     "no": "札保動セ登録第2304号",
+     "checked": "2026-11-16",
+     "auth": "札幌市",
+     "by": "site",
+     "src": "https://myuan-cat.com/",
+     "quote": "第一種動物取扱業：札保動セ登録第2304号"
+    }
+   },
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "ワクチン接種証明書の提示をお願いします。",
+     "src": "https://myuan-cat.com/guide",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "見守りカメラ",
+     "v": "見守りカメラで",
+     "src": "https://myuan-cat.com/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "料金",
+     "v": "猫1泊：3,900円・4,900円・5,900円（部屋の広さで変わる。税込）",
+     "src": "https://myuan-cat.com/",
+     "by": "site",
+     "checked": "2026-12-02",
+     "yen": 3900,
+     "tax": "込"
+    },
+    {
+     "k": "対象の動物",
+     "v": "猫専用",
+     "src": "https://myuan-cat.com/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "送迎",
+     "v": "原則は飼い主が送迎。難しい場合は店舗から約15km以内で相談可。2km以内は無料、以遠は片道有料。時間は要相談で、繁忙時やエリアにより対応不可の場合あり。",
+     "src": "https://myuan-cat.com/room#transfer",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "PHt84d0ca8",
+   "name": "Dyplus AZABUDAI",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "港区",
+   "url": "https://azabudai.dyplus-pet.com/",
+   "services": "ペットホテル、しつけ",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "当施設は駐車場がございません。",
+     "src": "https://azabudai.dyplus-pet.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "毎月定められた回数の日中お預かりを、通常価格よりお得にご利用いただけるプランです。 ホテルやトリミングなどのサービスも割引にてご利用いただけます。 お支払いはクレジットカードでのサブスクリプション決済（毎月定額での自動決済）となります。",
+     "src": "https://azabudai.dyplus-pet.com/service/subscription/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "ご利用当日は9:30~11:00にお預けいただき、3時間の方は12:30~14:00、終日",
+     "src": "https://azabudai.dyplus-pet.com/service/trial/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "定休日",
+     "v": "麻布台のホテルは土日祝も営業。公式案内では原則年中無休で、年末年始などの指定期間は割増。臨時休業や空き状況は公式案内を確認。",
+     "src": "https://azabudai.dyplus-pet.com/",
+     "by": "site",
+     "checked": "2026-12-23"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "小型犬・中型犬のスイート利用は原則2頭以上。会員にならず利用する場合はオンラインで事前決済が必要。見学や日中のトライアルを希望する場合は事前に相談。",
+     "src": "https://azabudai.dyplus-pet.com/service/hotel/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHde85cc2f",
    "name": "唐津ケンネル",
    "prefs": [
@@ -67932,78 +68108,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PH005",
-   "name": "ミュアン",
-   "prefs": [
-    "北海道"
-   ],
-   "city": "札幌市西区",
-   "url": "https://myuan-cat.com/",
-   "cat_only": true,
-   "services": "ケージフリーの完全個室。飼い主にも映像を配信。有料送迎あり。高齢猫向けの低いキャットタワー",
-   "pickup": true,
-   "senior": true,
-   "camera": true,
-   "private_room": true,
-   "cat": true,
-   "trust": {
-    "camera": {
-     "v": "カメラで様子を見られる",
-     "quote": "見守りカメラで",
-     "src": "https://myuan-cat.com/",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "ワクチン接種証明書の提示をお願いします",
-     "src": "https://myuan-cat.com/guide/",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "reg": {
-     "no": "札保動セ登録第2304号",
-     "checked": "2026-11-16",
-     "auth": "札幌市",
-     "by": "site",
-     "src": "https://myuan-cat.com/",
-     "quote": "第一種動物取扱業：札保動セ登録第2304号"
-    }
-   },
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "ワクチン接種証明書の提示をお願いします。",
-     "src": "https://myuan-cat.com/guide",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "見守りカメラ",
-     "v": "見守りカメラで",
-     "src": "https://myuan-cat.com/",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "料金",
-     "v": "猫1泊：3,900円・4,900円・5,900円（部屋の広さで変わる。税込）",
-     "src": "https://myuan-cat.com/",
-     "by": "site",
-     "checked": "2026-12-02",
-     "yen": 3900,
-     "tax": "込"
-    },
-    {
-     "k": "対象の動物",
-     "v": "猫専用",
-     "src": "https://myuan-cat.com/",
-     "by": "site",
-     "checked": "2026-12-20"
-    }
-   ]
-  },
-  {
    "id": "PH147",
    "name": "下京ねこの宿",
    "prefs": [
@@ -69506,6 +69610,323 @@
    "checked": "2026-12-20"
   },
   {
+   "id": "PH-ST1062",
+   "name": "39dog",
+   "prefs": [
+    "埼玉県"
+   ],
+   "city": "入間市",
+   "url": "https://39dog.jp/",
+   "services": "ペットホテル（犬・猫）",
+   "cat": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ホテル1泊5,000円・追加1日ごとに4,000円（大きさに関わらず同じ）",
+     "src": "https://39dog.jp/2022/12/30/%e3%83%9b%e3%83%86%e3%83%ab%e3%81%ae%e6%96%99%e9%87%91%e6%94%b9%e5%ae%9a%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
+     "by": "site",
+     "checked": "2026-12-17",
+     "yen": 5000
+    },
+    {
+     "k": "料金",
+     "v": "一泊5000円／追加1日毎4000円",
+     "src": "https://39dog.jp/2022/12/30/%e3%83%9b%e3%83%86%e3%83%ab%e3%81%ae%e6%96%99%e9%87%91%e6%94%b9%e5%ae%9a%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "チェックイン・チェックアウトは営業時間内にお願いします。(10:00〜19:00)(時間外の場合は時間外料金1泊相当分頂戴いたします)",
+     "src": "https://39dog.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "1年以内に狂犬病・混合ワクチンを接種されている子に限ります。",
+     "src": "https://39dog.jp/hotel/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "予約のしかた",
+     "v": "ネット予約一時利用停止します。",
+     "src": "https://39dog.jp/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "内容",
+     "v": "入間市のペットサロンのホテルで、トリミングや日帰り預かりで定期的に通っている犬が基本の対象（ホテルだけの利用はできない）。できるだけ家に近い状態で預かり、ふだんハウスをしない子は無理にハウスに入れない。料金は大きさに関わらず1泊5,000円・追加1日ごとに4,000円で、一度に預かるのは2頭まで。ほかのサロンに通っている子はそのサロンで泊まるのをすすめていて、初めての子は家族と離れて過ごせるかを見てから泊める",
+     "src": "https://39dog.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "決まり",
+     "v": "ケージなしで預かり、男の子はマナーベルトを持参する（猫・マーキングのひどい子・ヒート中・ほかの犬が苦手な子は個室かケージ）。10歳以上の犬のはじめてのお泊りは受けない。最後の利用から6か月を過ぎると1泊1,000円増し、GW・8月11〜15日・12月25日〜1月5日は10%増し（料金は外税）。一度に預かれるのは中型犬2頭まで。キャンセル料は2日前50%・前日80%・当日100%。予定の期間を10日過ぎても連絡がないときは店で扱いを決める。具合が悪くなったら動物病院に連れて行き、診察料は飼い主の負担",
+     "src": "https://39dog.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "初めての店利用は、先にトリミングまたは日帰りで様子を確認。10歳以上の犬は新規宿泊不可。1年以内の狂犬病・混合ワクチン接種が必要。病気や老衰などで健康状態が著しく悪い場合は預かり不可になることあり。猫やほかの犬が苦手な犬などは個室・ケージを使用。",
+     "src": "https://39dog.jp/hotel/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "PH109",
+   "name": "猫専用マアル",
+   "prefs": [
+    "北海道"
+   ],
+   "city": "旭川市",
+   "url": "https://psmaaru.com/cat-hotel/",
+   "services": "猫だけを預かるペットホテル。ペットシッターも",
+   "cat_only": true,
+   "cat": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "1泊 ケージ3,400円・三畳の猫部屋3,900円・四畳4,800円・六畳5,500円（2匹目から1匹2,000円）",
+     "src": "https://psmaaru.com/cat-hotel/",
+     "by": "site",
+     "checked": "2026-12-17",
+     "yen": 3400
+    },
+    {
+     "k": "料金",
+     "v": "1泊3,400円から",
+     "src": "https://psmaaru.com/cat-hotel/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "受付は9時から19時",
+     "src": "https://psmaaru.com/cat-hotel/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "用意するもの",
+     "v": "ご飯・猫トイレ・ワクチン接種証明書・お気に入りの物",
+     "src": "https://psmaaru.com/cat-hotel/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "様子の報告",
+     "v": "ごはんやトイレのこと、猫の過ごし方など、メッセージに写真を添えて、その子らしさがふっと伝わるような報告を目指しています。",
+     "src": "https://psmaaru.com/cat-hotel/",
+     "by": "site",
+     "checked": "2026-11-30"
+    },
+    {
+     "k": "内容",
+     "v": "旭川市の猫専用のペットホテルで、ケージと猫部屋から選べる。1泊は大きめのケージ3,400円、三畳の猫部屋3,900円・四畳4,800円・六畳5,500円で、同じ部屋の2匹目からは1匹2,000円。12月〜3月は暖房費として1日200円、12/30〜1/5は20%増し。チェックイン・チェックアウトは9時〜19時。滞在中はLINEで写真つきの様子を送る。持ち物はいつものフード・猫砂（トイレ）・ワクチン接種の証明書・お気に入りのもの",
+     "src": "https://psmaaru.com/cat-hotel/",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "ワクチン",
+     "v": "1年以内に3種以上の混合ワクチンを打ち、打ってから2週間以上たってから使う（チェックインのときに証明書を見せる）。子猫は決まった回数を打ち終えていること。1年以内に打てないときは、1年以内の健康診断書と抗体検査の証明書の両方があれば預かれることがある（事前に相談）。ご飯は小分けにし、時間や量をメモにする。トイレはふだんの猫砂入りのものをそのまま持ちこむ。予約はフォームかLINEから",
+     "src": "https://psmaaru.com/cat-hotel/",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "猫は1年以内に3種以上の混合ワクチンを接種し、接種後2週間以上経過してから利用。子猫は規定回数を完了。接種証明書は毎回チェックイン時に提示。1年以内の接種が難しい場合、1年以内の健康診断書と獣医師が十分な抗体価を確認した直近の抗体検査結果証明書の両方を用意して事前相談。受け入れは店が状態等を見て判断。",
+     "src": "https://psmaaru.com/cat-hotel/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-22",
+   "trust": {
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "ご飯・猫トイレ・ワクチン接種証明書・お気に入りの物をご用意ください。",
+     "src": "https://psmaaru.com/cat-hotel/",
+     "by": "site",
+     "checked": "2026-11-22"
+    }
+   },
+   "private_room": true
+  },
+  {
+   "id": "PHd9dda763",
+   "name": "晴れたひ動物病院",
+   "prefs": [
+    "香川県"
+   ],
+   "city": "高松市",
+   "url": "https://haretahi.jp/pethotel/",
+   "addr": "香川県高松市多肥上町1215-7",
+   "services": "動物病院のペットホテル（犬・猫）。持病があって投薬が必要な子も預けられる。GW・お盆・年末年始は繁忙期料金",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "vet": true,
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル1泊 猫3,000円・小型犬（〜10kg）4,000円・中型犬（〜20kg）5,000円・大型犬（20kg〜）6,000円",
+     "src": "https://haretahi.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-17",
+     "yen": 3000
+    },
+    {
+     "k": "料金の決まり",
+     "v": "ゴールデンウィーク・お盆・年末年始は繁忙期の料金で、1泊 猫3,600円・小型犬4,800円・中型犬6,000円・大型犬7,000円。半日は猫1,500円・小型犬2,000円・中型犬2,500円・大型犬3,000円。体調が変わって処置や治療をしたときは別料金",
+     "src": "https://haretahi.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受け入れ条件",
+     "v": "この病院の患者さんだけ。3年以内の混合ワクチンと1か月以内のノミ・マダニ予防が必要（預けるときに病院でもできるが、先にしておくのがすすめ）。持病があって薬が要る犬・猫も預けられる。チェックイン・チェックアウトは診察時間内だけ",
+     "src": "https://haretahi.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "過ごし方",
+     "v": "獣医師と動物看護師が預かる。チェックインのときに問診票と同意書を書き、診察室で当日の様子や注意点を伝える。必要な犬は駐車場や周りを散歩する。1泊以上なら院内の様子を報告し、帰りにお預かり日記を渡す。泊まっているあいだに健康診断・スキンケア・検査も頼める",
+     "src": "https://haretahi.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "用意するもの",
+     "v": "診察券、いつものフードやおやつ（なければ病院が無料で用意。アレルギーがあればなるべく持っていく）、名前を書いたタオル・おもちゃ・ハーネス、薬（なければ病院で用意し薬代は別）、ほかの病院で打った予防接種の証明書",
+     "src": "https://haretahi.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "ホテルのチェックイン・チェックアウトは診察時間内。",
+     "src": "https://haretahi.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "定休日",
+     "v": "ホテルの受け渡しは原則診察時間内。日曜・祝日は午前9:00～12:00のみ。木曜は休診。",
+     "src": "https://haretahi.jp/pethotel/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "PH052",
+   "name": "Host family 丸塚本店",
+   "prefs": [
+    "静岡県"
+   ],
+   "city": "浜松市",
+   "url": "https://www.hostfamily2012.com/doghotel",
+   "large": true,
+   "services": "ドッグホテル、専用ドッグラン",
+   "night_staff": true,
+   "run": true,
+   "large_basis": "文",
+   "trust": {
+    "night": {
+     "v": "夜もスタッフがいる",
+     "quote": "丸塚本店は毎日夜もスタッフが専属で常駐しております",
+     "src": "https://www.hostfamily2012.com/doghotel",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "camera": {
+     "v": "カメラで様子を見られる",
+     "quote": "24時間ウェブカメラでにゃんこの様子をお届け中です",
+     "src": "https://www.hostfamily2012.com/",
+     "by": "site",
+     "checked": "2026-11-16"
+    },
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "ワクチン接種が済んでいることが確認できるもの（必須）",
+     "src": "https://www.hostfamily2012.com/doghotel",
+     "by": "site",
+     "checked": "2026-11-16"
+    }
+   },
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ドッグホテル1泊（ハウス）小型犬4,000円・中型犬4,600円・大型犬5,200円（税込・平日）",
+     "src": "https://www.hostfamily2012.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-17",
+     "yen": 4000
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "店舗により営業時間が異なります。（丸塚本店 8:30～20:00 / 薬師店 9：30～19:00）",
+     "src": "https://www.hostfamily2012.com/doghotel",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金の決まり",
+     "v": "土日祝と年末年始・GW・8月はハウスで小型犬4,700円・中型犬5,500円・大型犬6,300円。個室（1畳）は平日小型犬4,600円・中型犬5,200円・大型犬5,900円、個室（2畳）は小型犬5,600円・中型犬6,300円・大型犬6,900円。日帰りはハウスで小型犬2,000円から。超大型犬は大型犬の料金に500円増し。2頭以上は基本料金の10%引き。大型犬・超大型犬のハウスのお泊まりは丸塚本店だけ",
+     "src": "https://www.hostfamily2012.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "部屋",
+     "v": "部屋は犬の性格と飼い主の希望で選ぶ。ハウスはトイレケースを入れられないので外で排泄できる子向け。個室は家のトイレケースやベッドを置けて、外で排泄できない子や緊張しやすい子に向く。2畳の個室は2頭一緒にもできる。部屋のほかに世話専用の場所があり、1日に5〜6回外で遊ぶ",
+     "src": "https://www.hostfamily2012.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "受け渡し",
+     "v": "営業時間内（丸塚本店8:30〜20:00）ならいつでもチェックイン・チェックアウトできる。16:00を過ぎるチェックアウトは延長料金で、16:00〜18:00は1,000円・18:00〜19:00は1,500円・19:00〜20:00は2,000円（1家族あたり）。営業時間外の受け渡しはできない",
+     "src": "https://www.hostfamily2012.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "持ち物",
+     "v": "ワクチン接種と狂犬病予防接種がすんでいると分かるもの（必ず）・回数分の食事（必ず）。おやつ・食器・ハウス・おもちゃ・トイレ用品はあれば",
+     "src": "https://www.hostfamily2012.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-17"
+    },
+    {
+     "k": "定休日",
+     "v": "犬のホテルは土日祝も利用案内あり。受け渡しは営業時間内のみで、営業時間外は不可。",
+     "src": "https://www.hostfamily2012.com/doghotel",
+     "by": "site",
+     "checked": "2026-12-23"
+    },
+    {
+     "k": "駐車場",
+     "v": "丸塚本店はホテルの預け入れ・お迎えに使える駐車場あり。混み合う時間帯は順番での案内。駐車台数と空き状況は事前に確認。",
+     "src": "https://www.hostfamily2012.com/741895.html",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
    "id": "PHt6dae65f",
    "name": "パウ東京",
    "prefs": [
@@ -69716,40 +70137,6 @@
     }
    ],
    "checked": "2026-11-22"
-  },
-  {
-   "id": "PHt84d0ca8",
-   "name": "Dyplus AZABUDAI",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "港区",
-   "url": "https://azabudai.dyplus-pet.com/",
-   "services": "ペットホテル、しつけ",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "当施設は駐車場がございません。",
-     "src": "https://azabudai.dyplus-pet.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "毎月定められた回数の日中お預かりを、通常価格よりお得にご利用いただけるプランです。 ホテルやトリミングなどのサービスも割引にてご利用いただけます。 お支払いはクレジットカードでのサブスクリプション決済（毎月定額での自動決済）となります。",
-     "src": "https://azabudai.dyplus-pet.com/service/subscription/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "ご利用当日は9:30~11:00にお預けいただき、3時間の方は12:30~14:00、終日",
-     "src": "https://azabudai.dyplus-pet.com/service/trial/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
   },
   {
    "id": "PHtd675492",
@@ -72713,145 +73100,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PH-ST1062",
-   "name": "39dog",
-   "prefs": [
-    "埼玉県"
-   ],
-   "city": "入間市",
-   "url": "https://39dog.jp/",
-   "services": "ペットホテル（犬・猫）",
-   "cat": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ホテル1泊5,000円・追加1日ごとに4,000円（大きさに関わらず同じ）",
-     "src": "https://39dog.jp/2022/12/30/%e3%83%9b%e3%83%86%e3%83%ab%e3%81%ae%e6%96%99%e9%87%91%e6%94%b9%e5%ae%9a%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
-     "by": "site",
-     "checked": "2026-12-17",
-     "yen": 5000
-    },
-    {
-     "k": "料金",
-     "v": "一泊5000円／追加1日毎4000円",
-     "src": "https://39dog.jp/2022/12/30/%e3%83%9b%e3%83%86%e3%83%ab%e3%81%ae%e6%96%99%e9%87%91%e6%94%b9%e5%ae%9a%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "チェックイン・チェックアウトは営業時間内にお願いします。(10:00〜19:00)(時間外の場合は時間外料金1泊相当分頂戴いたします)",
-     "src": "https://39dog.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "1年以内に狂犬病・混合ワクチンを接種されている子に限ります。",
-     "src": "https://39dog.jp/hotel/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "予約のしかた",
-     "v": "ネット予約一時利用停止します。",
-     "src": "https://39dog.jp/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "内容",
-     "v": "入間市のペットサロンのホテルで、トリミングや日帰り預かりで定期的に通っている犬が基本の対象（ホテルだけの利用はできない）。できるだけ家に近い状態で預かり、ふだんハウスをしない子は無理にハウスに入れない。料金は大きさに関わらず1泊5,000円・追加1日ごとに4,000円で、一度に預かるのは2頭まで。ほかのサロンに通っている子はそのサロンで泊まるのをすすめていて、初めての子は家族と離れて過ごせるかを見てから泊める",
-     "src": "https://39dog.jp/hotel/",
-     "by": "site",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "決まり",
-     "v": "ケージなしで預かり、男の子はマナーベルトを持参する（猫・マーキングのひどい子・ヒート中・ほかの犬が苦手な子は個室かケージ）。10歳以上の犬のはじめてのお泊りは受けない。最後の利用から6か月を過ぎると1泊1,000円増し、GW・8月11〜15日・12月25日〜1月5日は10%増し（料金は外税）。一度に預かれるのは中型犬2頭まで。キャンセル料は2日前50%・前日80%・当日100%。予定の期間を10日過ぎても連絡がないときは店で扱いを決める。具合が悪くなったら動物病院に連れて行き、診察料は飼い主の負担",
-     "src": "https://39dog.jp/hotel/",
-     "by": "site",
-     "checked": "2026-12-17"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PH109",
-   "name": "猫専用マアル",
-   "prefs": [
-    "北海道"
-   ],
-   "city": "旭川市",
-   "url": "https://psmaaru.com/cat-hotel/",
-   "services": "猫だけを預かるペットホテル。ペットシッターも",
-   "cat_only": true,
-   "cat": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "1泊 ケージ3,400円・三畳の猫部屋3,900円・四畳4,800円・六畳5,500円（2匹目から1匹2,000円）",
-     "src": "https://psmaaru.com/cat-hotel/",
-     "by": "site",
-     "checked": "2026-12-17",
-     "yen": 3400
-    },
-    {
-     "k": "料金",
-     "v": "1泊3,400円から",
-     "src": "https://psmaaru.com/cat-hotel/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "受付は9時から19時",
-     "src": "https://psmaaru.com/cat-hotel/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "用意するもの",
-     "v": "ご飯・猫トイレ・ワクチン接種証明書・お気に入りの物",
-     "src": "https://psmaaru.com/cat-hotel/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "様子の報告",
-     "v": "ごはんやトイレのこと、猫の過ごし方など、メッセージに写真を添えて、その子らしさがふっと伝わるような報告を目指しています。",
-     "src": "https://psmaaru.com/cat-hotel/",
-     "by": "site",
-     "checked": "2026-11-30"
-    },
-    {
-     "k": "内容",
-     "v": "旭川市の猫専用のペットホテルで、ケージと猫部屋から選べる。1泊は大きめのケージ3,400円、三畳の猫部屋3,900円・四畳4,800円・六畳5,500円で、同じ部屋の2匹目からは1匹2,000円。12月〜3月は暖房費として1日200円、12/30〜1/5は20%増し。チェックイン・チェックアウトは9時〜19時。滞在中はLINEで写真つきの様子を送る。持ち物はいつものフード・猫砂（トイレ）・ワクチン接種の証明書・お気に入りのもの",
-     "src": "https://psmaaru.com/cat-hotel/",
-     "by": "site",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "ワクチン",
-     "v": "1年以内に3種以上の混合ワクチンを打ち、打ってから2週間以上たってから使う（チェックインのときに証明書を見せる）。子猫は決まった回数を打ち終えていること。1年以内に打てないときは、1年以内の健康診断書と抗体検査の証明書の両方があれば預かれることがある（事前に相談）。ご飯は小分けにし、時間や量をメモにする。トイレはふだんの猫砂入りのものをそのまま持ちこむ。予約はフォームかLINEから",
-     "src": "https://psmaaru.com/cat-hotel/",
-     "by": "site",
-     "checked": "2026-12-17"
-    }
-   ],
-   "checked": "2026-11-22",
-   "trust": {
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "ご飯・猫トイレ・ワクチン接種証明書・お気に入りの物をご用意ください。",
-     "src": "https://psmaaru.com/cat-hotel/",
-     "by": "site",
-     "checked": "2026-11-22"
-    }
-   },
-   "private_room": true
   },
   {
    "id": "PHc082ac1",
@@ -75985,67 +76233,6 @@
     }
    ],
    "checked": "2026-11-22"
-  },
-  {
-   "id": "PHd9dda763",
-   "name": "晴れたひ動物病院",
-   "prefs": [
-    "香川県"
-   ],
-   "city": "高松市",
-   "url": "https://haretahi.jp/pethotel/",
-   "addr": "香川県高松市多肥上町1215-7",
-   "services": "動物病院のペットホテル（犬・猫）。持病があって投薬が必要な子も預けられる。GW・お盆・年末年始は繁忙期料金",
-   "cat": true,
-   "large": true,
-   "large_basis": "料金表",
-   "vet": true,
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ペットホテル1泊 猫3,000円・小型犬（〜10kg）4,000円・中型犬（〜20kg）5,000円・大型犬（20kg〜）6,000円",
-     "src": "https://haretahi.jp/pethotel/",
-     "by": "site",
-     "checked": "2026-12-17",
-     "yen": 3000
-    },
-    {
-     "k": "料金の決まり",
-     "v": "ゴールデンウィーク・お盆・年末年始は繁忙期の料金で、1泊 猫3,600円・小型犬4,800円・中型犬6,000円・大型犬7,000円。半日は猫1,500円・小型犬2,000円・中型犬2,500円・大型犬3,000円。体調が変わって処置や治療をしたときは別料金",
-     "src": "https://haretahi.jp/pethotel/",
-     "by": "site",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "受け入れ条件",
-     "v": "この病院の患者さんだけ。3年以内の混合ワクチンと1か月以内のノミ・マダニ予防が必要（預けるときに病院でもできるが、先にしておくのがすすめ）。持病があって薬が要る犬・猫も預けられる。チェックイン・チェックアウトは診察時間内だけ",
-     "src": "https://haretahi.jp/pethotel/",
-     "by": "site",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "過ごし方",
-     "v": "獣医師と動物看護師が預かる。チェックインのときに問診票と同意書を書き、診察室で当日の様子や注意点を伝える。必要な犬は駐車場や周りを散歩する。1泊以上なら院内の様子を報告し、帰りにお預かり日記を渡す。泊まっているあいだに健康診断・スキンケア・検査も頼める",
-     "src": "https://haretahi.jp/pethotel/",
-     "by": "site",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "用意するもの",
-     "v": "診察券、いつものフードやおやつ（なければ病院が無料で用意。アレルギーがあればなるべく持っていく）、名前を書いたタオル・おもちゃ・ハーネス、薬（なければ病院で用意し薬代は別）、ほかの病院で打った予防接種の証明書",
-     "src": "https://haretahi.jp/pethotel/",
-     "by": "site",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "ホテルのチェックイン・チェックアウトは診察時間内。",
-     "src": "https://haretahi.jp/pethotel/",
-     "by": "site",
-     "checked": "2026-12-20"
-    }
-   ],
-   "checked": "2026-12-16"
   },
   {
    "id": "PHda906d01",
@@ -79445,6 +79632,189 @@
    "cat": true
   },
   {
+   "id": "PHt00e2b5b",
+   "name": "BLUE WISH",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "世田谷区",
+   "url": "https://bluewish.crayonsite.info/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "世田谷区、渋谷区、目黒区内、送迎無料です。(但し、お預かり時、お返し時、車をご自宅近辺に駐車できない場合は、近隣のコインパーキング等の駐車料金をご負担いただきます。)",
+     "src": "https://bluewish.crayonsite.info/p/2/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "対応エリア",
+     "v": "対応地域  世田谷区",
+     "src": "https://bluewish.crayonsite.info/p/2/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "世田谷区、渋谷区、目黒区内、送迎無料です。(但し、お預かり時、お返し時、車をご自宅近辺に駐車できない場合は、近隣のコインパーキング等の駐車料金をご負担いただきます。)",
+     "src": "https://bluewish.crayonsite.info/p/2/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "小型犬 3000円~/1泊",
+     "src": "https://bluewish.crayonsite.info/p/2/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3000
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "宿泊は小型犬が基本。中型犬、高齢犬、既往症のある犬は事前相談で、高齢や既往症により断る場合あり。咬み癖のある犬は断る場合あり。狂犬病の注射票と鑑札を用意。",
+     "src": "https://bluewish.crayonsite.info/p/2/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-23",
+   "pickup": true
+  },
+  {
+   "id": "PH-HT060",
+   "name": "1/2 hounds",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://one-to-hounds.com/one/one_to/index.html",
+   "city": "札幌市",
+   "services": "ペットホテル、トリミング",
+   "addr": "北海道札幌市南区川沿1条1丁目3-90",
+   "large": true,
+   "large_basis": "文",
+   "pickup": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "送迎",
+     "v": "※引き受け渡し時点よりご利用時間が発生し加算されます。（送迎の際も受け渡しの時点よりご利用時間発生）",
+     "src": "https://one-to-hounds.com/one/service/index.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "月極1泊プラン(月4回)：18,400円",
+     "src": "https://one-to-hounds.com/one/service/index.html",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 18400
+    },
+    {
+     "k": "用意するもの",
+     "v": "狂犬病予防接種・混合ワクチン接種済み証明書",
+     "src": "https://one-to-hounds.com/one/service/index.html",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "犬の宿泊は事前予約制。狂犬病予防接種・混合ワクチンの接種済み証明書、かかりつけ病院の診察券と宿泊中の食事などを持参。マーキング癖のある犬はおむつ持参なしの場合は割増。",
+     "src": "https://one-to-hounds.com/one/service/index.html",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "PH110",
+   "name": "キャットホテル猫八",
+   "prefs": [
+    "青森県"
+   ],
+   "city": "八戸市",
+   "url": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
+   "services": "ねこカフェ猫八の猫専用ホテル",
+   "cat_only": true,
+   "cat": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "10:00〜19:00（最終受付18:30）",
+     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "定休日",
+     "v": "定休日 月曜日・木曜日",
+     "src": "https://www.cafeneko8.com/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9-%E6%96%99%E9%87%91",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "用意するもの",
+     "v": "3種混合ワクチンを1年以内に接種済みで、接種後1週間以上経過していること",
+     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "駐車場",
+     "v": "当店が入っている野々口ビル前に 2台駐車するスペースがあります。",
+     "src": "https://www.cafeneko8.com/%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E3%81%94%E8%B3%AA%E5%95%8F",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "部屋",
+     "v": "ジャンプできる広い3段ケージ。24時間、温度と湿度を管理する",
+     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "過ごし方",
+     "v": "1日に何回かケージから出て運動する（繁忙期は猫どうしの接触を避けて出さない）。猫に合う砂・爪とぎ・食器を選ぶ",
+     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "予約",
+     "v": "予約制だが急な預かりにも対応できることがある。泊まる前に見学できる",
+     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "登録",
+     "v": "動物取扱業（保管）第162015号",
+     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
+     "by": "site",
+     "checked": "2026-12-20"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "宿泊は健康な猫が対象（高齢・投薬治療中は相談）。ケージ外で遊ぶには、1年以内の3種混合ワクチン接種から1週間以上経過し、猫エイズ・白血病がともに検査陰性であることが必要。",
+     "src": "https://en.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-12-20",
+   "trust": {
+    "vaccine": {
+     "v": "ワクチンの証明が必要",
+     "quote": "3種混合ワクチンを1年以内に接種済みで、接種後1週間以上経過していること",
+     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
+     "by": "site",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
    "id": "PHtd4947d8",
    "name": "トリミング イーリオ",
    "prefs": [
@@ -80663,49 +81033,6 @@
    "pickup": true
   },
   {
-   "id": "PHt00e2b5b",
-   "name": "BLUE WISH",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "世田谷区",
-   "url": "https://bluewish.crayonsite.info/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "世田谷区、渋谷区、目黒区内、送迎無料です。(但し、お預かり時、お返し時、車をご自宅近辺に駐車できない場合は、近隣のコインパーキング等の駐車料金をご負担いただきます。)",
-     "src": "https://bluewish.crayonsite.info/p/2/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "対応エリア",
-     "v": "対応地域  世田谷区",
-     "src": "https://bluewish.crayonsite.info/p/2/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "送迎",
-     "v": "世田谷区、渋谷区、目黒区内、送迎無料です。(但し、お預かり時、お返し時、車をご自宅近辺に駐車できない場合は、近隣のコインパーキング等の駐車料金をご負担いただきます。)",
-     "src": "https://bluewish.crayonsite.info/p/2/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "小型犬 3000円~/1泊",
-     "src": "https://bluewish.crayonsite.info/p/2/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3000
-    }
-   ],
-   "checked": "2026-11-23",
-   "pickup": true
-  },
-  {
    "id": "PHk433953",
    "name": "ドッグサロン・トニー",
    "prefs": [
@@ -80952,45 +81279,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PH-HT060",
-   "name": "1/2 hounds",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://one-to-hounds.com/one/one_to/index.html",
-   "city": "札幌市",
-   "services": "ペットホテル、トリミング",
-   "addr": "北海道札幌市南区川沿1条1丁目3-90",
-   "large": true,
-   "large_basis": "文",
-   "pickup": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "送迎",
-     "v": "※引き受け渡し時点よりご利用時間が発生し加算されます。（送迎の際も受け渡しの時点よりご利用時間発生）",
-     "src": "https://one-to-hounds.com/one/service/index.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "月極1泊プラン(月4回)：18,400円",
-     "src": "https://one-to-hounds.com/one/service/index.html",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 18400
-    },
-    {
-     "k": "用意するもの",
-     "v": "狂犬病予防接種・混合ワクチン接種済み証明書",
-     "src": "https://one-to-hounds.com/one/service/index.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
   },
   {
    "id": "PHkadeeda",
@@ -84375,88 +84663,6 @@
    "night_staff": true
   },
   {
-   "id": "PH052",
-   "name": "Host family 丸塚本店",
-   "prefs": [
-    "静岡県"
-   ],
-   "city": "浜松市",
-   "url": "https://www.hostfamily2012.com/doghotel",
-   "large": true,
-   "services": "ドッグホテル、専用ドッグラン",
-   "night_staff": true,
-   "run": true,
-   "large_basis": "文",
-   "trust": {
-    "night": {
-     "v": "夜もスタッフがいる",
-     "quote": "丸塚本店は毎日夜もスタッフが専属で常駐しております",
-     "src": "https://www.hostfamily2012.com/doghotel",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "camera": {
-     "v": "カメラで様子を見られる",
-     "quote": "24時間ウェブカメラでにゃんこの様子をお届け中です",
-     "src": "https://www.hostfamily2012.com/",
-     "by": "site",
-     "checked": "2026-11-16"
-    },
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "ワクチン接種が済んでいることが確認できるもの（必須）",
-     "src": "https://www.hostfamily2012.com/doghotel",
-     "by": "site",
-     "checked": "2026-11-16"
-    }
-   },
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ドッグホテル1泊（ハウス）小型犬4,000円・中型犬4,600円・大型犬5,200円（税込・平日）",
-     "src": "https://www.hostfamily2012.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-17",
-     "yen": 4000
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "店舗により営業時間が異なります。（丸塚本店 8:30～20:00 / 薬師店 9：30～19:00）",
-     "src": "https://www.hostfamily2012.com/doghotel",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金の決まり",
-     "v": "土日祝と年末年始・GW・8月はハウスで小型犬4,700円・中型犬5,500円・大型犬6,300円。個室（1畳）は平日小型犬4,600円・中型犬5,200円・大型犬5,900円、個室（2畳）は小型犬5,600円・中型犬6,300円・大型犬6,900円。日帰りはハウスで小型犬2,000円から。超大型犬は大型犬の料金に500円増し。2頭以上は基本料金の10%引き。大型犬・超大型犬のハウスのお泊まりは丸塚本店だけ",
-     "src": "https://www.hostfamily2012.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "部屋",
-     "v": "部屋は犬の性格と飼い主の希望で選ぶ。ハウスはトイレケースを入れられないので外で排泄できる子向け。個室は家のトイレケースやベッドを置けて、外で排泄できない子や緊張しやすい子に向く。2畳の個室は2頭一緒にもできる。部屋のほかに世話専用の場所があり、1日に5〜6回外で遊ぶ",
-     "src": "https://www.hostfamily2012.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "受け渡し",
-     "v": "営業時間内（丸塚本店8:30〜20:00）ならいつでもチェックイン・チェックアウトできる。16:00を過ぎるチェックアウトは延長料金で、16:00〜18:00は1,000円・18:00〜19:00は1,500円・19:00〜20:00は2,000円（1家族あたり）。営業時間外の受け渡しはできない",
-     "src": "https://www.hostfamily2012.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-17"
-    },
-    {
-     "k": "持ち物",
-     "v": "ワクチン接種と狂犬病予防接種がすんでいると分かるもの（必ず）・回数分の食事（必ず）。おやつ・食器・ハウス・おもちゃ・トイレ用品はあれば",
-     "src": "https://www.hostfamily2012.com/doghotel",
-     "by": "site",
-     "checked": "2026-12-17"
-    }
-   ]
-  },
-  {
    "id": "PH-HT157",
    "name": "オレンジハウスアコ",
    "prefs": [
@@ -87381,86 +87587,6 @@
    ]
   },
   {
-   "id": "PH110",
-   "name": "キャットホテル猫八",
-   "prefs": [
-    "青森県"
-   ],
-   "city": "八戸市",
-   "url": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
-   "services": "ねこカフェ猫八の猫専用ホテル",
-   "cat_only": true,
-   "cat": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "10:00〜19:00（最終受付18:30）",
-     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "定休日",
-     "v": "定休日 月曜日・木曜日",
-     "src": "https://www.cafeneko8.com/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9-%E6%96%99%E9%87%91",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "用意するもの",
-     "v": "3種混合ワクチンを1年以内に接種済みで、接種後1週間以上経過していること",
-     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "駐車場",
-     "v": "当店が入っている野々口ビル前に 2台駐車するスペースがあります。",
-     "src": "https://www.cafeneko8.com/%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E3%81%94%E8%B3%AA%E5%95%8F",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "部屋",
-     "v": "ジャンプできる広い3段ケージ。24時間、温度と湿度を管理する",
-     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "過ごし方",
-     "v": "1日に何回かケージから出て運動する（繁忙期は猫どうしの接触を避けて出さない）。猫に合う砂・爪とぎ・食器を選ぶ",
-     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "予約",
-     "v": "予約制だが急な預かりにも対応できることがある。泊まる前に見学できる",
-     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
-     "by": "site",
-     "checked": "2026-12-20"
-    },
-    {
-     "k": "登録",
-     "v": "動物取扱業（保管）第162015号",
-     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
-     "by": "site",
-     "checked": "2026-12-20"
-    }
-   ],
-   "checked": "2026-12-20",
-   "trust": {
-    "vaccine": {
-     "v": "ワクチンの証明が必要",
-     "quote": "3種混合ワクチンを1年以内に接種済みで、接種後1週間以上経過していること",
-     "src": "https://www.cafeneko8.com/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E7%8C%AB%E5%85%AB",
-     "by": "site",
-     "checked": "2026-11-22"
-    }
-   }
-  },
-  {
    "id": "PHddfd8154",
    "name": "平野動物病院",
    "prefs": [
@@ -89852,6 +89978,47 @@
      "checked": "2026-12-23"
     }
    ]
+  },
+  {
+   "id": "PHt9e25493",
+   "name": "マルワン東日暮里店",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "荒川区",
+   "url": "https://maruone.com/h_nippori/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "専用駐車場も2台分ございますので、お車でのご来店も可能です。",
+     "src": "https://maruone.com/h_nippori/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "用意するもの",
+     "v": "子犬や子猫はとてもデリケートです。生後60〜90日前後までは母親の免疫抗体によってウィルスの感染から身を守っています。マルワンでは入店時に混合ワクチンを接種してから新しいご家族へお渡しさせていただいております。",
+     "src": "https://maruone.com/service/support/",
+     "by": "site",
+     "checked": "2026-11-22"
+    },
+    {
+     "k": "定休日",
+     "v": "ホテルは年中無休、完全予約制。",
+     "src": "https://maruone.com/service/hotel/",
+     "by": "site",
+     "checked": "2026-12-23"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "犬のみ、完全予約制。申込時に飼い主の身分証と1年以内のワクチン接種証明書・狂犬病予防接種証明書を持参。未接種の犬は断る場合あり。新規は10歳まで、1か月以内のノミ・ダニ駆除が必要。",
+     "src": "https://maruone.com/service/hotel/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-22"
   },
   {
    "id": "PHt514aef1",
@@ -95901,6 +96068,55 @@
    "checked": "2026-12-20"
   },
   {
+   "id": "PHt6c37201",
+   "name": "ペットサロン Woof",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "江東区",
+   "url": "https://dog-grooming-woof-kiba.jimdofree.com/",
+   "services": "ペットホテル、ペットシッター",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00～18:00",
+     "src": "https://dog-grooming-woof-kiba.jimdofree.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "・ 初回ご来店時に、ワンちゃんの混合ワクチン、狂犬病ワクチンの接種証明書の確認をさせていただきますのでご持参ください。",
+     "src": "https://dog-grooming-woof-kiba.jimdofree.com/hotel-%E4%B8%80%E6%99%82%E9%A0%90%E3%81%8B%E3%82%8A/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "Woofのペットホテルは24時間見守ります!：¥5,500~/day",
+     "src": "https://dog-grooming-woof-kiba.jimdofree.com/hotel-%E4%B8%80%E6%99%82%E9%A0%90%E3%81%8B%E3%82%8A/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 5500
+    },
+    {
+     "k": "定休日",
+     "v": "毎週火曜日定休",
+     "src": "https://dog-grooming-woof-kiba.jimdofree.com/hotel-%E4%B8%80%E6%99%82%E9%A0%90%E3%81%8B%E3%82%8A/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "初回は混合・狂犬病ワクチン接種証明書を持参。新規の犬は事前に予約して一時預かり等で様子を確認し、繁忙期（GW・8月・年末年始）は事前の一時預かりが必須。高齢、持病、体調、性格などにより当日でも断る場合あり。",
+     "src": "https://dog-grooming-woof-kiba.jimdofree.com/hotel-%E4%B8%80%E6%99%82%E9%A0%90%E3%81%8B%E3%82%8A/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHC189",
    "name": "小谷流の里 ドギーズアイランド",
    "prefs": [
@@ -96458,33 +96674,6 @@
    ],
    "checked": "2026-11-23",
    "large": true
-  },
-  {
-   "id": "PHt9e25493",
-   "name": "マルワン東日暮里店",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "荒川区",
-   "url": "https://maruone.com/h_nippori/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "専用駐車場も2台分ございますので、お車でのご来店も可能です。",
-     "src": "https://maruone.com/h_nippori/",
-     "by": "site",
-     "checked": "2026-11-22"
-    },
-    {
-     "k": "用意するもの",
-     "v": "子犬や子猫はとてもデリケートです。生後60〜90日前後までは母親の免疫抗体によってウィルスの感染から身を守っています。マルワンでは入店時に混合ワクチンを接種してから新しいご家族へお渡しさせていただいております。",
-     "src": "https://maruone.com/service/support/",
-     "by": "site",
-     "checked": "2026-11-22"
-    }
-   ],
-   "checked": "2026-11-22"
   },
   {
    "id": "PHt065d5db",
@@ -98497,48 +98686,6 @@
      "k": "営業・受付時間",
      "v": "営業時間：10:00~19:00",
      "src": "http://lovelydog-an.co.jp/access.html",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHt6c37201",
-   "name": "ペットサロン Woof",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "江東区",
-   "url": "https://dog-grooming-woof-kiba.jimdofree.com/",
-   "services": "ペットホテル、ペットシッター",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00～18:00",
-     "src": "https://dog-grooming-woof-kiba.jimdofree.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "・ 初回ご来店時に、ワンちゃんの混合ワクチン、狂犬病ワクチンの接種証明書の確認をさせていただきますのでご持参ください。",
-     "src": "https://dog-grooming-woof-kiba.jimdofree.com/hotel-%E4%B8%80%E6%99%82%E9%A0%90%E3%81%8B%E3%82%8A/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "Woofのペットホテルは24時間見守ります!：¥5,500~/day",
-     "src": "https://dog-grooming-woof-kiba.jimdofree.com/hotel-%E4%B8%80%E6%99%82%E9%A0%90%E3%81%8B%E3%82%8A/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 5500
-    },
-    {
-     "k": "定休日",
-     "v": "毎週火曜日定休",
-     "src": "https://dog-grooming-woof-kiba.jimdofree.com/hotel-%E4%B8%80%E6%99%82%E9%A0%90%E3%81%8B%E3%82%8A/",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -105954,6 +106101,125 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH-HT216",
+   "name": "愛犬学校 福島警察犬訓練所",
+   "prefs": [
+    "福島県"
+   ],
+   "url": "https://www.fukushima-dogs.com/",
+   "city": "福島市",
+   "services": "ペットホテル",
+   "addr": "福島県福島市平石字上石名坂８－６",
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "用意するもの",
+     "v": "＊ 預託訓練、ペットホテル等でお預かりの場合、６か月以内の混合ワクチン接種証明書の確認をいたします。",
+     "src": "https://www.fukushima-dogs.com/course.html",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "料金",
+     "v": "短期 1泊 3,000円／長期 1泊 2,000円",
+     "src": "https://www.fukushima-dogs.com/course.html",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 2000
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "ペットホテルでは、6か月以内の混合ワクチン接種証明書を確認。6か月を過ぎている場合、混合ワクチンを再接種して1週間後から預かり可。",
+     "src": "https://www.fukushima-dogs.com/course.html",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "PHC055",
+   "name": "老犬・老猫ホーム スマイルフラワー",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "千葉市緑区",
+   "url": "https://roukenhome.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル1泊2日：小型犬4,400円・中型犬4,950円（税込）",
+     "src": "https://roukenhome.com/price/",
+     "by": "site",
+     "checked": "2026-12-05",
+     "yen": 4400,
+     "tax": "込"
+    },
+    {
+     "k": "料金",
+     "v": "老犬ホーム利用時にはお預かり時に初期健診代(30,000円)をいただきます。",
+     "src": "https://roukenhome.com/price/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "受付時間 9:00〜18:00",
+     "src": "https://roukenhome.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "送迎",
+     "v": "飼い主が施設まで連れて行くのが難しい場合は、愛犬の送迎を相談可。東京・埼玉・神奈川を中心に、ほかの地域は要相談。高速料金・燃料費などの費用が別途かかり、引き取り時に支払い。",
+     "src": "https://roukenhome.com/process/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "PHd26cc995",
+   "name": "ペットサロンタビー",
+   "prefs": [
+    "熊本県"
+   ],
+   "city": "熊本市東区",
+   "url": "https://www.petsalon-tabby.com/service",
+   "addr": "熊本県熊本市東区月出7丁目1-6",
+   "services": "トリミングサロンのペットホテル（犬・猫・小鳥・小動物）。朝夕の散歩つき。長期の割引あり",
+   "cat": true,
+   "large": true,
+   "large_basis": "料金表",
+   "small": "小鳥・小動物",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "ペットホテル 小型犬 1泊2日 3,300円",
+     "src": "https://www.petsalon-tabby.com/service",
+     "by": "site",
+     "checked": "2026-12-16",
+     "yen": 3300
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "ホテルは予約制。ノミ・ダニを駆除してから来店し、持病・アレルギーは予約時に申告。ワクチン未接種の犬・猫は不可。高齢や健康状態により断る場合あり。",
+     "src": "https://www.petsalon-tabby.com/service",
+     "by": "site",
+     "checked": "2026-12-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "ホテル案内の営業時間は9:30〜19:00。朝の時間は要相談、19:00以降は有料延長。具体的な預け・迎えの時間は予約時に確認。",
+     "src": "https://www.petsalon-tabby.com/service",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
    "id": "PH-ST0314",
    "name": "Dog Salon 本町1丁目",
    "prefs": [
@@ -107652,35 +107918,6 @@
    ]
   },
   {
-   "id": "PH-HT216",
-   "name": "愛犬学校 福島警察犬訓練所",
-   "prefs": [
-    "福島県"
-   ],
-   "url": "https://www.fukushima-dogs.com/",
-   "city": "福島市",
-   "services": "ペットホテル",
-   "addr": "福島県福島市平石字上石名坂８－６",
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "用意するもの",
-     "v": "＊ 預託訓練、ペットホテル等でお預かりの場合、６か月以内の混合ワクチン接種証明書の確認をいたします。",
-     "src": "https://www.fukushima-dogs.com/course.html",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "料金",
-     "v": "短期 1泊 3,000円／長期 1泊 2,000円",
-     "src": "https://www.fukushima-dogs.com/course.html",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 2000
-    }
-   ]
-  },
-  {
    "id": "PH-HT281",
    "name": "バウワールド",
    "prefs": [
@@ -108562,42 +108799,6 @@
      "k": "営業・受付時間",
      "v": "営業時間:8:30~17:00(予約優先)",
      "src": "https://inunotokoya.com/info/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHC055",
-   "name": "老犬・老猫ホーム スマイルフラワー",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "千葉市緑区",
-   "url": "https://roukenhome.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ペットホテル1泊2日：小型犬4,400円・中型犬4,950円（税込）",
-     "src": "https://roukenhome.com/price/",
-     "by": "site",
-     "checked": "2026-12-05",
-     "yen": 4400,
-     "tax": "込"
-    },
-    {
-     "k": "料金",
-     "v": "老犬ホーム利用時にはお預かり時に初期健診代(30,000円)をいただきます。",
-     "src": "https://roukenhome.com/price/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "受付時間 9:00〜18:00",
-     "src": "https://roukenhome.com/",
      "by": "site",
      "checked": "2026-11-23"
     }
@@ -112707,6 +112908,35 @@
    ]
   },
   {
+   "id": "PH-HT134",
+   "name": "DOG-SPA CHERRY",
+   "prefs": [
+    "北海道"
+   ],
+   "url": "https://dog-spa-cherry.jimdofree.com/",
+   "city": "網走市",
+   "services": "ペットホテル、トリミング",
+   "addr": "北海道網走市駒場南2丁目4番2号",
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "料金",
+     "v": "料 金(1泊)：小ケージ(~3キロ以内) 3,520円",
+     "src": "https://dog-spa-cherry.jimdofree.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-11-29",
+     "yen": 3520
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "狂犬病・混合ワクチンの証明書を持参（コピー可）。日頃の利用客を優先。マーキング癖がある犬はマナーベルトかおむつ、発情中または発情が近い犬はおむつを持参。",
+     "src": "https://dog-spa-cherry.jimdofree.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
    "id": "PHt18ff5bc",
    "name": "with sarada FIELD",
    "prefs": [
@@ -114652,28 +114882,6 @@
    "checked": "2026-11-23"
   },
   {
-   "id": "PH-HT134",
-   "name": "DOG-SPA CHERRY",
-   "prefs": [
-    "北海道"
-   ],
-   "url": "https://dog-spa-cherry.jimdofree.com/",
-   "city": "網走市",
-   "services": "ペットホテル、トリミング",
-   "addr": "北海道網走市駒場南2丁目4番2号",
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "料 金(1泊)：小ケージ(~3キロ以内) 3,520円",
-     "src": "https://dog-spa-cherry.jimdofree.com/%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/",
-     "by": "site",
-     "checked": "2026-11-29",
-     "yen": 3520
-    }
-   ]
-  },
-  {
    "id": "PH-HT279",
    "name": "dog salon Lelien",
    "prefs": [
@@ -115764,32 +115972,6 @@
      "checked": "2026-12-16",
      "yen": 5500,
      "tax": "込"
-    }
-   ],
-   "checked": "2026-12-16"
-  },
-  {
-   "id": "PHd26cc995",
-   "name": "ペットサロンタビー",
-   "prefs": [
-    "熊本県"
-   ],
-   "city": "熊本市東区",
-   "url": "https://www.petsalon-tabby.com/service",
-   "addr": "熊本県熊本市東区月出7丁目1-6",
-   "services": "トリミングサロンのペットホテル（犬・猫・小鳥・小動物）。朝夕の散歩つき。長期の割引あり",
-   "cat": true,
-   "large": true,
-   "large_basis": "料金表",
-   "small": "小鳥・小動物",
-   "facts": [
-    {
-     "k": "料金",
-     "v": "ペットホテル 小型犬 1泊2日 3,300円",
-     "src": "https://www.petsalon-tabby.com/service",
-     "by": "site",
-     "checked": "2026-12-16",
-     "yen": 3300
     }
    ],
    "checked": "2026-12-16"
@@ -123332,6 +123514,54 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PHt47ad379",
+   "name": "ドッグサロン ぽん",
+   "prefs": [
+    "東京都"
+   ],
+   "city": "東村山市",
+   "url": "https://dogsalon-pon.com/",
+   "services": "ペットホテル",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "(受付時間 09:00〜19:00)",
+     "src": "https://dogsalon-pon.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "(受付時間 9：00～18：00) 不定休",
+     "src": "https://dogsalon-pon.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "用意するもの",
+     "v": "・ワクチンを接種していないワンちゃん",
+     "src": "https://dogsalon-pon.com/",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "お支払い",
+     "v": "カード各種、ペイペイがご利用いただけます。",
+     "src": "https://dogsalon-pon.com/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "送迎",
+     "v": "原則は飼い主が送迎。難しい場合は有料送迎を相談可。駐車場は変更・工事の案内があるため、利用前に店舗へ確認。",
+     "src": "https://dogsalon-pon.com/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHt7350764",
    "name": "ペットサロン ふぁみりあ",
    "prefs": [
@@ -124093,47 +124323,6 @@
      "k": "対象の動物",
      "v": "大型犬も宿泊できるWANPARK",
      "src": "https://wanpark-towasky.com/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHt47ad379",
-   "name": "ドッグサロン ぽん",
-   "prefs": [
-    "東京都"
-   ],
-   "city": "東村山市",
-   "url": "https://dogsalon-pon.com/",
-   "services": "ペットホテル",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "(受付時間 09:00〜19:00)",
-     "src": "https://dogsalon-pon.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "(受付時間 9：00～18：00) 不定休",
-     "src": "https://dogsalon-pon.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "用意するもの",
-     "v": "・ワクチンを接種していないワンちゃん",
-     "src": "https://dogsalon-pon.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "お支払い",
-     "v": "カード各種、ペイペイがご利用いただけます。",
-     "src": "https://dogsalon-pon.com/",
      "by": "site",
      "checked": "2026-11-29"
     }
@@ -129029,6 +129218,42 @@
    "checked": "2026-11-23"
   },
   {
+   "id": "PH-HT270",
+   "name": "若松獣医科病院",
+   "prefs": [
+    "秋田県"
+   ],
+   "url": "https://www.wakamatsujui.net/",
+   "city": "大館市",
+   "services": "ペットホテル、トリミング、動物病院",
+   "addr": "秋田県大館市清水一丁目1-58",
+   "cat": true,
+   "checked": "2026-11-23",
+   "facts": [
+    {
+     "k": "駐車場",
+     "v": "駐車場 １０台完備",
+     "src": "https://www.wakamatsujui.net/access",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "営業・受付時間",
+     "v": "​ 営業時間 9:00~18:00 年中無休",
+     "src": "https://www.wakamatsujui.net/blank-2",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "定休日",
+     "v": "病院向かいのホテルは年中無休（9:00～18:00）。病院の木曜・祝日休診とは別。年末年始や連休は混み合うため早めの予約を案内。",
+     "src": "https://www.wakamatsujui.net/blank-2",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
    "id": "PHt6c6e561",
    "name": "dog salon LUCIA",
    "prefs": [
@@ -130681,35 +130906,6 @@
     }
    ],
    "checked": "2026-11-23"
-  },
-  {
-   "id": "PH-HT270",
-   "name": "若松獣医科病院",
-   "prefs": [
-    "秋田県"
-   ],
-   "url": "https://www.wakamatsujui.net/",
-   "city": "大館市",
-   "services": "ペットホテル、トリミング、動物病院",
-   "addr": "秋田県大館市清水一丁目1-58",
-   "cat": true,
-   "checked": "2026-11-23",
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "駐車場 １０台完備",
-     "src": "https://www.wakamatsujui.net/access",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "営業・受付時間",
-     "v": "​ 営業時間 9:00~18:00 年中無休",
-     "src": "https://www.wakamatsujui.net/blank-2",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
   },
   {
    "id": "PHC188",
@@ -144061,6 +144257,74 @@
    "checked": "2026-12-16"
   },
   {
+   "id": "PHnk066",
+   "name": "このみさんちの犬",
+   "prefs": [
+    "群馬県"
+   ],
+   "city": "藤岡市",
+   "url": "https://konomisantinoinu.com/kennel/",
+   "services": "ブリーダー。トリミング・ペットホテルも",
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間：10:00~19:00",
+     "src": "https://konomisantinoinu.com/kennel/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "用意するもの",
+     "v": "1回目ワクチン・・・10/1 6種混合ワクチン接種済",
+     "src": "https://konomisantinoinu.com/puppyinformation/chihuahua-red-male/",
+     "by": "site",
+     "checked": "2026-11-29"
+    },
+    {
+     "k": "駐車場",
+     "v": "来店客専用の駐車場あり。案内写真の土間スペースとカーポート下の空いている場所を利用可。",
+     "src": "https://konomisantinoinu.com/2026/06/17/parking/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "PHC264",
+   "name": "ペットホテル・トリミングサロン麻布十番ダンボ市川店",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "市川市",
+   "url": "https://dumbo-azabu10ban.jp/ichikawa/",
+   "services": "ペットホテル",
+   "cat": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "お電話の受付時間は10:00~19:00 、 メールでのお問合せ、メールフォームでのご予約 なら24時間 受け付けています。",
+     "src": "https://dumbo-azabu10ban.jp/petsitter/contact.php",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "定休日",
+     "v": "市川店は年中無休。ホテルの時間外チェックイン・チェックアウトは1泊分の追加料金で対応。",
+     "src": "https://dumbo-azabu10ban.jp/ichikawa/",
+     "by": "site",
+     "checked": "2026-12-23"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "犬は通年のノミ・マダニ予防が必要。1年以内の狂犬病・混合ワクチン接種（混合は5種以上が目安）、または獣医師発行の1年以内の抗体検査証明書を提示。利用当日に1年以内の証明書を確認できない場合、接種未完了の子犬、治療中で接種不可、ヒート中は無菌ルームで預かり。接種直後のフリースペース利用は獣医師の指示に従い最低1日は不可。クレート室はクレートに慣れている犬のみ。",
+     "src": "https://dumbo-azabu10ban.jp/pdf/hotel-caution_260721.pdf",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PH-HT258",
    "name": "岩手どうぶつ医療センター",
    "prefs": [
@@ -146248,32 +146512,6 @@
    ]
   },
   {
-   "id": "PHnk066",
-   "name": "このみさんちの犬",
-   "prefs": [
-    "群馬県"
-   ],
-   "city": "藤岡市",
-   "url": "https://konomisantinoinu.com/kennel/",
-   "services": "ブリーダー。トリミング・ペットホテルも",
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間：10:00~19:00",
-     "src": "https://konomisantinoinu.com/kennel/",
-     "by": "site",
-     "checked": "2026-11-29"
-    },
-    {
-     "k": "用意するもの",
-     "v": "1回目ワクチン・・・10/1 6種混合ワクチン接種済",
-     "src": "https://konomisantinoinu.com/puppyinformation/chihuahua-red-male/",
-     "by": "site",
-     "checked": "2026-11-29"
-    }
-   ]
-  },
-  {
    "id": "PHk0f3026",
    "name": "ラビットン",
    "prefs": [
@@ -147225,6 +147463,34 @@
    "checked": "2026-11-29"
   },
   {
+   "id": "PHC275",
+   "name": "センチュリーペット新浦安店",
+   "prefs": [
+    "千葉県"
+   ],
+   "city": "浦安市",
+   "url": "https://www.century-pet.co.jp/?action_store_detail=true&str_id=7",
+   "services": "ペットホテル",
+   "cat": true,
+   "facts": [
+    {
+     "k": "営業・受付時間",
+     "v": "営業時間 10:00〜20:00",
+     "src": "https://www.century-pet.co.jp/?action_store_list=true",
+     "by": "site",
+     "checked": "2026-11-23"
+    },
+    {
+     "k": "受け入れの注意",
+     "v": "ホテルは接種証明書を持参し、接種後1週間たってから利用。いつものごはんは1回分ずつ、犬はリードなど、緊急連絡先も用意。12歳以上、発作・てんかん等の持病、噛み癖、発情期などは事前に相談。",
+     "src": "https://www.century-pet.co.jp/?action_hotel=true",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
    "id": "PHk5c5227",
    "name": "ペットショップラブ",
    "prefs": [
@@ -147243,27 +147509,6 @@
     }
    ],
    "checked": "2026-12-20"
-  },
-  {
-   "id": "PHC264",
-   "name": "ペットホテル・トリミングサロン麻布十番ダンボ市川店",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "市川市",
-   "url": "https://dumbo-azabu10ban.jp/ichikawa/",
-   "services": "ペットホテル",
-   "cat": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "お電話の受付時間は10:00~19:00 、 メールでのお問合せ、メールフォームでのご予約 なら24時間 受け付けています。",
-     "src": "https://dumbo-azabu10ban.jp/petsitter/contact.php",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
   },
   {
    "id": "PHk239306",
@@ -147804,27 +148049,6 @@
      "k": "営業・受付時間",
      "v": "受付時間:07:00~23:00",
      "src": "http://wansroom.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
-   "id": "PHC275",
-   "name": "センチュリーペット新浦安店",
-   "prefs": [
-    "千葉県"
-   ],
-   "city": "浦安市",
-   "url": "https://www.century-pet.co.jp/?action_store_detail=true&str_id=7",
-   "services": "ペットホテル",
-   "cat": true,
-   "facts": [
-    {
-     "k": "営業・受付時間",
-     "v": "営業時間 10:00〜20:00",
-     "src": "https://www.century-pet.co.jp/?action_store_list=true",
      "by": "site",
      "checked": "2026-11-23"
     }

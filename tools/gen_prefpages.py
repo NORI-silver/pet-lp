@@ -110,7 +110,33 @@ def _fv(it, k):
         if f["k"] == k: return f
     return None
 def _jd(d): return f"{int(d[:4])}年{int(d[5:7])}月{int(d[8:10])}日" if d and len(d) == 10 else (d or "")
-def fact_table_html(e, cat, pf, rs):
+_PANEL_DATE_BASELINES = None
+
+def _panel_date_baselines():
+    global _PANEL_DATE_BASELINES
+    if _PANEL_DATE_BASELINES is None:
+        path = os.path.join(os.path.dirname(__file__), 'fact_panel_baselines.json')
+        if os.path.exists(path):
+            with open(path, encoding='utf-8') as f:
+                _PANEL_DATE_BASELINES = json.load(f)['panels']
+        else:
+            _PANEL_DATE_BASELINES = {}
+    return _PANEL_DATE_BASELINES
+
+def _panel_evidence_signature(cols, rows, pk, prices):
+    import hashlib
+    keys = sorted({k for _, ks in cols for k in ks})
+    points = sorted((r['id'], f['yen']) for r, f in prices) if len(prices) >= 2 else []
+    pr_ids = {i for i, _ in points}
+    records = []
+    for row in rows:
+        selected = keys + ([pk] if row['id'] in pr_ids and pk not in keys else [])
+        facts = [f for k in selected if (f := _fv(row, k)) and f.get('v')]
+        records.append((row['id'], [[f['k'], f['v'], f.get('src'), f.get('checked')] for f in facts]))
+    effective = [[(label, list(ks)) for label, ks in cols], sorted(records), points]
+    return hashlib.sha256(json.dumps(effective, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+
+def fact_table_html(e, cat, pf, rs, path=None):
     cols = cat.get("fact_cols")
     if not cols: return ""
     hs = [it for it in rs if any(_fv(it, k) for _, ks in cols for k in ks)]  # 表の列にない事実（うちの子に合うかの文など）だけの施設は並べない
@@ -143,8 +169,17 @@ def fact_table_html(e, cat, pf, rs):
         as_of = _jd(max(displayed_dates, default=""))
         date_note = f"掲載項目の最新確認日：{as_of}（確認日の記録がある項目のみ）。" if as_of else ""
     else:
-        dates = sorted({f.get("checked", "") for it in hs for f in it["facts"]})
-        date_note = f"{_jd(dates[-1] if dates else '')}時点の情報です。"
+        baseline = _panel_date_baselines().get(path)
+        if baseline is not None:
+            actual = _panel_evidence_signature(cols, hs, pk, pr)
+            if actual == baseline[0]:
+                date_note = f"{_jd(baseline[1])}時点の情報です。"
+            else:
+                as_of = _jd(max(displayed_dates, default=""))
+                date_note = f"掲載項目の最新確認日：{as_of}（確認日の記録がある項目のみ）。" if as_of else ""
+        else:
+            dates = sorted({f.get("checked", "") for it in hs for f in it["facts"]})
+            date_note = f"{_jd(dates[-1] if dates else '')}時点の情報です。"
     srcs = "".join(f'<li><a href="{e(it["url"])}" target="_blank" rel="noopener">{e(it["name"])}の公式サイト</a></li>' for it in hs)
     out += ('<div class="tbl"><table class="pp-tbl"><thead><tr><th>名前</th>' + "".join(f"<th>{e(lab)}</th>" for lab, _ in cols) +
             f'</tr></thead><tbody>{rows}</tbody></table></div>'
@@ -321,7 +356,7 @@ def render_pref(ctx, cat, pf, rows, city=None):
       {cat["fac_chips"](e, pf) + chr(10) + "      " if cat.get("fac_chips") else ""}<section class="emg-pref" data-pref="{e(pf)}"><h2 style="font-size:1.15em">{e(cat.get("list_h", name))}（{e(place)}・{len(show)}{e(unit)}{'・ほかの市区町村' if cities else ''}）</h2>{cards}</section>
       {near_city_html}{answer_html(e, cat, place, rs, faq, facts)}{__import__('hub_price').box(cat['slug'], rs, place, e)}
       {table_html(e, cat, show)}
-      {fact_table_html(e, cat, place, show)}
+      {fact_table_html(e, cat, place, show, path=url[len(SITE):])}
       {seo["extra_after"](e) + chr(10) + "      " if seo.get("extra_after") else ""}{cat["extra_after"](e, pf) if cat.get("extra_after") else ""}
       {near_html}
       {_before_html(cat, e, pf)}
