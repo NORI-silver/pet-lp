@@ -1,0 +1,21 @@
+# ホテルの公式サイトから公開の問い合わせ先と条件を集める（tools/hotel_ate.py）。何も送らない。結果は暗号化して成果物に置く（連絡先を公開しない）
+name: hotel-ate
+on:
+  push:
+    branches: ['claude/hotel-atesaki']
+    paths: ['tools/crawl/hotel_ate/**', 'tools/hotel_ate.py', '.github/workflows/hotel-ate.yml']
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/hotel_ate.py tools/crawl/hotel_ate/queue.json /tmp/o.json
+      - run: |
+          mkdir out; openssl rand -hex 32 > /tmp/k
+          openssl enc -aes-256-cbc -pbkdf2 -in /tmp/o.json -out out/o.enc -pass file:/tmp/k
+          openssl pkeyutl -encrypt -pubin -inkey tools/crawl/hotel_ate/pub.pem -in /tmp/k -out out/k.enc -pkeyopt rsa_padding_mode:oaep
+      - uses: actions/upload-artifact@v4
+        with: {name: hotel-ate, path: out/, retention-days: 3}
