@@ -219,7 +219,9 @@ if (h) h.after(note); else b.appendChild(note);
 note.hidden = false;
 if (note._value !== value) { note._value = value; note.textContent = "絞り込みに使った条件：" + value; }
 }
+window.ffApply = apply;
 function apply(track){
+items = items.filter(function(it){ return it.isConnected; });
 doSort();
 var ks = on(), pf = places, qs = norm(pick && !(pick.open && pick.open()) ? pick.text() : ""), idle = needPref && !pf.length && !qs;
 var c = [0, 0];
@@ -237,12 +239,12 @@ note.textContent = (it._cl ? "いま受け入れを休止中です。" : "") + (
 } else if (note) note.remove();
 });
 each(qa(".fr, .emg-pref, [data-ffg]"), function(g){
-var vis = [].some.call(g.querySelectorAll("[data-ffi]"), function(it){ return !it.hidden; });
+var vn = [].filter.call(g.querySelectorAll("[data-ffi]"), function(it){ return !it.hidden; }).length, vis = vn > 0;
 g.hidden = !vis;
 var h = g.previousElementSibling;
 if (h && h.hasAttribute("data-ffh")) h.hidden = !vis;
 var sm = g.querySelector(".fr-h small, [data-ffn]");
-if (sm) sm.textContent = [].filter.call(g.querySelectorAll("[data-ffi]"), function(it){ return !it.hidden; }).length + unit;
+if (sm) sm.textContent = vn + unit;
 });
 each(qa("[data-near-h]"), function(h){ h.hidden = !pf.length; });
 each(qa(".emg-region, .ux-region"), function(h){ h.hidden = !!(pf.length || ks.length || qs) || idle; });

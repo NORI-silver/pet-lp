@@ -56,7 +56,7 @@ function el(tag, cls, text){ var x = document.createElement(tag); if (cls) x.cla
 var NOSITE = {sougi: 1, trainer: 1, sitter: 1, trim: 1, detective: 1, rojin: 1, hotel: 1};
 var EXT = {on: false, ids: {}};
 function staff(){ try { return localStorage.getItem("petStaff") === "1"; } catch (e) { return false; } }
-function extOk(cat, fid){ return !!fid && (EXT.on || staff()) && (EXT.no || []).indexOf(fid) < 0 && (EXT.all || (EXT.ids[cat] || []).indexOf(fid) >= 0); }
+function extOk(cat, fid){ return !!fid && (EXT.on || staff()) && (EXT.no || []).indexOf(fid) < 0 && (EXT.off || []).indexOf(fid) < 0 && (EXT.all || (EXT.ids[cat] || []).indexOf(fid) >= 0); }
 function canSend(card){ return card.getAttribute("data-partner") === "1" || extOk(card.getAttribute("data-cat"), card.getAttribute("data-fid")); }
 
 // 申し込みを行き止まりにしない（Nori 2026-12-23「申し込みが受け付けられない状態を撲滅」）：この施設に届けられないときは、同じ内容でほかの施設に1タップで聞ける
@@ -108,7 +108,7 @@ function askBtns(){
 cards.forEach(function(card){
 var cat = card.getAttribute("data-cat");
 // このサイトから申し込めないカードは出さない（Nori 2026-12-23「申し込みが受け付けられない状態を撲滅」）。送り先の一覧を読めたときだけ
-if (extReady && NOSITE[cat] && CONF[cat] && !canSend(card)) { card.hidden = true; card.style.display = "none"; return; }
+if (extReady && NOSITE[cat] && CONF[cat] && !canSend(card)) { var g = card.closest(".fr"); card.remove(); if (g) { var n = g.querySelectorAll("[data-cat]").length, sm = g.querySelector(".fr-h small"); if (!n) g.remove(); else if (sm) sm.textContent = n + "件"; } return; }
 if (!NOSITE[cat] || !CONF[cat] || card.querySelector(".fac-ask") || !canSend(card)) return;
 var slot = card.querySelector(".ux-c-a"), q = el("button", "fac-ask", "このサイトから問い合わせる"); q.type = "button"; { var sm = el("small", "", "1分・無料・電話不要"); sm.style.cssText = "display:block;font-weight:600;font-size:.74rem;opacity:.95;margin-top:2px"; q.appendChild(sm); }
 q.style.cssText = "border:0;border-radius:999px;background:var(--o,#e67e22);color:#fff;font-weight:800;padding:10px 8px;font-size:.88rem;font-family:inherit;cursor:pointer;width:100%";
@@ -118,7 +118,7 @@ else { var r = el("div", "fac-act"); r.appendChild(q); card.appendChild(r); }
 });
 }
 function has(c){ return !!c.querySelector(".fac-ask"); }
-function askDone(){ askBtns(); var ps = []; cards.forEach(function(c){ if (ps.indexOf(c.parentNode) < 0) ps.push(c.parentNode); }); ps.forEach(function(p){ var cs = cards.filter(function(c){ return c.parentNode === p; }), e = cs[cs.length - 1].nextSibling; cs.filter(has).concat(cs.filter(function(c){ return !has(c); })).forEach(function(c){ p.insertBefore(c, e); }); }); }
+function askDone(){ var n0 = cards.length; askBtns(); cards = cards.filter(function(c){ return c.isConnected; }); if (cards.length < n0 && window.ffApply) try { ffApply(false); } catch (e) {} var ps = []; cards.forEach(function(c){ if (ps.indexOf(c.parentNode) < 0) ps.push(c.parentNode); }); ps.forEach(function(p){ var cs = cards.filter(function(c){ return c.parentNode === p; }), e = cs[cs.length - 1].nextSibling; cs.filter(has).concat(cs.filter(function(c){ return !has(c); })).forEach(function(c){ p.insertBefore(c, e); }); }); }
 try { fetch("/ext-ids.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ids) { EXT = j; extReady = !!j.on; } askDone(); }).catch(askDone); } catch (e) { askDone(); }
 var mt; new MutationObserver(function(){ clearTimeout(mt); mt = setTimeout(function(){ var n = Array.prototype.slice.call(document.querySelectorAll(".emg-item[data-cat], .pd-card[data-cat]")); if (n.some(function(c){ return cards.indexOf(c) < 0; })) { cards = n; askDone(); } }, 60); }).observe(document.body, {childList: true, subtree: true});
 cards.forEach(function(card){

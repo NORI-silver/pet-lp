@@ -195,7 +195,10 @@ if (it._cl && ks.length) { if (ks.some(function(k){ return k.indexOf("a:") === 0
     note.hidden = false;
     if (note._value !== value) { note._value = value; note.textContent = "絞り込みに使った条件：" + value; }
   }
+  window.ffApply = apply; // facility.js が申し込めないカードを外したあとに数え直す
   function apply(track){
+    // 申し込めないので外したカード（facility.js）は並べ直し・数えるときに戻さない
+    items = items.filter(function(it){ return it.isConnected; });
     doSort();
     var ks = on(), pf = places, qs = norm(pick && !(pick.open && pick.open()) ? pick.text() : ""), idle = needPref && !pf.length && !qs;
     var c = [0, 0];
@@ -214,13 +217,13 @@ if (it._cl && ks.length) { if (ks.some(function(k){ return k.indexOf("a:") === 0
     });
     // 中身のなくなったまとまり・見出しを隠す
     each(qa(".fr, .emg-pref, [data-ffg]"), function(g){
-      var vis = [].some.call(g.querySelectorAll("[data-ffi]"), function(it){ return !it.hidden; });
+      var vn = [].filter.call(g.querySelectorAll("[data-ffi]"), function(it){ return !it.hidden; }).length, vis = vn > 0;
       g.hidden = !vis;
       var h = g.previousElementSibling;
       if (h && h.hasAttribute("data-ffh")) h.hidden = !vis;
       // 地域の見出しの件数を、いま見えている数に
       var sm = g.querySelector(".fr-h small, [data-ffn]");
-      if (sm) sm.textContent = [].filter.call(g.querySelectorAll("[data-ffi]"), function(it){ return !it.hidden; }).length + unit;
+      if (sm) sm.textContent = vn + unit;
     });
     each(qa("[data-near-h]"), function(h){ h.hidden = !pf.length; });
     each(qa(".emg-region, .ux-region"), function(h){ h.hidden = !!(pf.length || ks.length || qs) || idle; });
