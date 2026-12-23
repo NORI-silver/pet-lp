@@ -85,7 +85,11 @@ if (!cards.length) return;
 function askBtns(){
 cards.forEach(function(card){
 var cat = card.getAttribute("data-cat");
-if (!NOSITE[cat] || !CONF[cat] || card.querySelector(".fac-ask") || !canSend(card)) return;
+if (!NOSITE[cat] || !CONF[cat] || card.querySelector(".fac-ask")) return;
+if (!canSend(card)) { // 届け先が分からないところは、送れるように見せない
+if (EXT.on && !card.querySelector(".fac-noask")) { var no = el("p", "fac-noask", "いま、ここへはこのサイトから問い合わせを届けられません。お名前で検索して、直接ご連絡ください。"); no.style.cssText = "margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#f5f1ea;color:#4a4038;font-size:.84rem;line-height:1.6"; card.appendChild(no); }
+return;
+}
 var slot = card.querySelector(".ux-c-a"), q = el("button", "fac-ask", "このサイトから問い合わせる"); q.type = "button"; { var sm = el("small", "", "1分・無料・電話不要"); sm.style.cssText = "display:block;font-weight:600;font-size:.74rem;opacity:.95;margin-top:2px"; q.appendChild(sm); }
 q.style.cssText = "border:0;border-radius:999px;background:var(--o,#e67e22);color:#fff;font-weight:800;padding:10px 8px;font-size:.88rem;font-family:inherit;cursor:pointer;width:100%";
 q.addEventListener("click", function(){ openAsk(card, this); });
