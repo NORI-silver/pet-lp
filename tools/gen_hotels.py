@@ -411,6 +411,7 @@ CAT["city_min"] = 5  # 2026-12-07：ペットホテルは5件以上の市区町�
 # 既存の豊橋市ページは誤結合を取り除いたあとも、残る候補を比較できる転送先として維持する。
 CAT["retained_city_min"] = {("愛知県", "豊橋市"): 2}
 CAT["fact_cols"] = [("料金", ("料金",)), ("営業・受付時間", ("営業・受付時間",)), ("定休日", ("定休日",)), ("駐車場", ("駐車場",)), ("送迎", ("送迎",))]
+CAT["fact_date_scope"] = "displayed"
 CAT["price_title"] = "料金（公式サイトの表示どおり）"
 CAT["table"] = [("大型犬", lambda h: (f'○（{h["max_kg"]}kgまで）' if h.get("max_kg") else "○") if h.get("large") else ""), ("猫", lambda h: "猫専用" if h.get("cat_only") else ("別室" if h.get("separate") else ("○" if h.get("cat") else ""))), ("病院併設", lambda h: "○" if h.get("vet") else ""), ("送迎", lambda h: h.get("pickup_comparison") or ("○" if h.get("pickup") else "")), ("シニア", lambda h: "○" if h.get("senior") else ""), ("夜のスタッフ", lambda h: "○" if h.get("night_staff") else "")]
 
