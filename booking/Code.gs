@@ -685,7 +685,9 @@ function extTarget_(cat, fid, fname) {
     if (String(r['分野']).trim() !== cat || String(r['ID']).trim() !== fid) continue;
     hit = true;
     var mail = String(r['メール']).trim(), form = String(r['フォーム'] || '').trim(), okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail), okForm = /^https?:\/\/\S+$/.test(form);
-    if ((!okMail && !okForm) || /^(止める|フォーム不可|×)$/.test(String(r['受け取り']).trim()) || extNever_(cat, fid, r['名前'], mail, form)) return null;
+    if (/^(止める|フォーム不可|×)$/.test(String(r['受け取り']).trim()) || extNever_(cat, fid, r['名前'], mail, form)) return null;
+    // 行はあるのに宛先が空の会社も、行き止まりにせず「送り先をさがして送る」に回す（Nori 2026-12-23「申し込みが受け付けられない状態を撲滅」）
+    if (!okMail && !okForm) return { name: String(r['名前']).trim() || clip_(fname || '', 80).trim() || fid, email: '', form: '', find: true, keep: false, row: r._row, version: String(r['変えた日時'] || '') };
     return { name: String(r['名前']).trim(), email: okMail ? mail : '', form: okMail ? '' : form, keep: String(r['受け取り']).trim() === '受け取る', row: r._row, version: String(r['変えた日時'] || '') };
   }
   if (!hit && fname && !extNever_(cat, fid, fname)) return { name: clip_(fname, 80).trim() || fid, email: '', form: '', find: true, keep: false, row: 0 };
@@ -1562,7 +1564,7 @@ function cancelAfterText_(pt) {
 
 /*ROJIN_REVIEWS*/var ROJIN_REVIEW_PLACES = {"R105": {"place": "ChIJ81wI9zmHImARhtAOqSSG7xo", "name": "ペットケアサロンえがお", "addr": "千葉県佐倉市井野1327-2", "tel": "080-1351-9457"}, "R048": {"place": "ChIJHXNDl1lhGGAROzTX8FtPFKk", "name": "まるねこ", "addr": "東京都大田区羽田3-16-10", "tel": ""}};/*/ROJIN_REVIEWS*/
 /*PUBLIC_PAUSE*/var PUBLIC_PAUSE = ["D5598693", "P066"];/*/PUBLIC_PAUSE*/
-/*NO_ASK*/var NO_ASK = ["D0437ae3", "D06b72ea", "D0d1c8b4", "D1132ff9", "D18363bd", "D1e44e13", "D1f53c72", "D2a4caa6", "D3413153", "D3c85024", "D3f74ac5", "D40a4aa0", "D436a86d", "D45d6d56", "D4adf70b", "D5f32b1e", "D6125f28", "D678e01f", "D68f9d95", "D692c9a6", "D6c3b09b", "D713b363", "D72024d3", "D72ab934", "D7847612", "D7922e74", "D7d574bf", "D83f23cc", "D853ae97", "D8da1ced", "D91cc62f", "D9895b9b", "D98b1024", "Da9518d0", "Daed391e", "Db28bc5b", "Db405639", "Db9067d3", "Dbcd4199", "Dbf4a40c", "Dd6859ef", "Ddc3e31e", "De65cb2d", "Dedcfcd2", "Df31960d", "Df997a81", "Dfad4b87", "Dfc6c94f", "Dfcb8480"];/*/NO_ASK*/
+/*NO_ASK*/var NO_ASK = ["D0437ae3", "D06b72ea", "D0d1c8b4", "D1834601", "D18363bd", "D1c2a5e3", "D1e44e13", "D1f53c72", "D2a4caa6", "D3413153", "D3c85024", "D3f74ac5", "D40a4aa0", "D436a86d", "D45d6d56", "D4adf70b", "D5f32b1e", "D6125f28", "D678e01f", "D68f9d95", "D692c9a6", "D6c3b09b", "D713b363", "D72024d3", "D72ab934", "D7847612", "D7922e74", "D7b1113f", "D7c41c5f", "D7d26cb4", "D7d574bf", "D83f23cc", "D853ae97", "D874b316", "D8da1ced", "D91cc62f", "D98b1024", "Da9518d0", "Daed391e", "Daf1e25b", "Db28bc5b", "Db405639", "Db508c4d", "Db9067d3", "Dbcd4199", "Dbf4a40c", "Dc2d8672", "Dd6859ef", "Ddc3e31e", "De3f35f2", "De65cb2d", "Dedcfcd2", "Df31960d", "Df997a81", "Dfad4b87", "Dfc6c94f", "Dfcb8480"];/*/NO_ASK*/
 function publicPaused_(id) { return PUBLIC_PAUSE.indexOf(id) >= 0; }
 
 function pickPartners_(r, stage) {
