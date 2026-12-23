@@ -117,8 +117,12 @@ def fact_table_html(e, cat, pf, rs):
     if not hs: return ""
     if len(hs) > 60: return ""  # 施設が多い県は、カードと同じ中身の表でページが重くなるだけ（info-light の上限。中身は各カードにある）
     import visual as _V
+    displayed_date_scope = cat.get("fact_date_scope") == "displayed"
+    displayed_dates = set()
     def cell(it, ks):
-        vs = [f["v"] for f in (_fv(it, k) for k in ks) if f]
+        facts = [f for f in (_fv(it, k) for k in ks) if f]
+        displayed_dates.update(f["checked"] for f in facts if f["v"] and f.get("checked"))
+        vs = [f["v"] for f in facts]
         return e("／".join(vs)) if vs else "—"
     unit, name = cat["unit"], cat["name"]
     rows = "".join(f'<tr><th scope="row">{e(it["name"])}</th>' + "".join(f"<td>{cell(it, ks)}</td>" for _, ks in cols) + "</tr>" for it in hs)
@@ -128,16 +132,23 @@ def fact_table_html(e, cat, pf, rs):
     out += (f'<p>載せている{len(rs)}{e(unit)}のうち{len(hs)}{e(unit)}について、公式サイトに書いてある料金・交通費・キャンセル料などをまとめました。'
             + (f'1回の料金を書いているのは{len(pr)}{e(unit)}です。' if pr else '') + '</p>')
     if len(pr) >= 2:
+        displayed_dates.update(f["checked"] for _, f in pr if f.get("checked"))
         tax = {"込": "税込", "抜": "税抜"}
         out += _V.bars({"title": cat.get("price_title", "いちばん短いコースの1回の料金（公式サイトの表示どおり）"),
                         "rows": [(it["name"], f["yen"], f'{f["yen"]:,}円' + (f'／{f["min"]}分' if f.get("min") else "") + (f'（{tax[f["tax"]]}）' if f.get("tax") in tax else "") + (f'・{f["what"]}' if f.get("what") else ""))
                                  for it, f in pr],
                         "note": "店ごとにコースの時間・税の表示がちがうので、そのまま並べています。交通費・初回の費用は別です。"})
-    dates = sorted({f.get("checked", "") for it in hs for f in it["facts"]})
+    # Non-displayed facts (e.g. admission details on hotel cards) do not re-date this panel.
+    if displayed_date_scope:
+        as_of = _jd(max(displayed_dates, default=""))
+        date_note = f"掲載項目の最新確認日：{as_of}（確認日の記録がある項目のみ）。" if as_of else ""
+    else:
+        dates = sorted({f.get("checked", "") for it in hs for f in it["facts"]})
+        date_note = f"{_jd(dates[-1] if dates else '')}時点の情報です。"
     srcs = "".join(f'<li><a href="{e(it["url"])}" target="_blank" rel="noopener">{e(it["name"])}の公式サイト</a></li>' for it in hs)
     out += ('<div class="tbl"><table class="pp-tbl"><thead><tr><th>名前</th>' + "".join(f"<th>{e(lab)}</th>" for lab, _ in cols) +
             f'</tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p class="emg-tips-note">「—」は分からなかった項目です（「しない」という意味ではありません）。{_jd(dates[-1] if dates else "")}時点の情報です。料金は変わることがあるので、頼む前に必ず公式サイトでご確認ください。</p>'
+            f'<p class="emg-tips-note">「—」は分からなかった項目です（「しない」という意味ではありません）。{date_note}料金は変わることがあるので、頼む前に必ず公式サイトでご確認ください。</p>'
             f'<details><summary>出どころの公式サイト</summary><ul>{srcs}</ul></details></div>')
     return out
 
