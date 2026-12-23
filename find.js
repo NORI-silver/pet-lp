@@ -219,7 +219,6 @@ if (h) h.after(note); else b.appendChild(note);
 note.hidden = false;
 if (note._value !== value) { note._value = value; note.textContent = "絞り込みに使った条件：" + value; }
 }
-window.ffApply = apply;
 function apply(track){
 items = items.filter(function(it){ return it.isConnected; });
 doSort();
@@ -331,6 +330,7 @@ b.setAttribute("aria-pressed", String(!was)); apply(true); return;
 if (ev.target.closest("#ffGo")) { apply(false); var t = res || document.querySelector("[data-ffi]:not([hidden])"); if (t) t.scrollIntoView({behavior: "smooth", block: "start"}); }
 });
 clr.addEventListener("click", function(){ btns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); }); pick.clearText(); showUnk = false; apply(true); });
+window.ffApply = apply;
 var spot = id("ffPlace"), byPref = {}, fixed = "";
 items.forEach(function(it){ if (it._p) byPref[it._p] = (byPref[it._p] || 0) + 1; });
 if (!sel) { var ks0 = Object.keys(byPref); if (ks0.length === 1) fixed = ks0[0]; }
