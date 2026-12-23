@@ -1,11 +1,11 @@
-# ホテルの公式サイトから公開の問い合わせ先と条件を集める（tools/hotel_ate.py）。何も送らない。結果は暗号化して成果物に置く（連絡先を公開しない）
+# ホテルの公式サイトから公開の問い合わせ先と条件を集める（tools/hotel_ate.py）。何も送らない。結果は暗号化してブランチ crawl-out-hotel-atesaki に置く（連絡先を公開しない）
 name: hotel-ate
 on:
   push:
     branches: ['claude/hotel-atesaki']
     paths: ['tools/crawl/hotel_ate/**', 'tools/hotel_ate.py', '.github/workflows/hotel-ate.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   read:
     runs-on: ubuntu-latest
@@ -17,5 +17,9 @@ jobs:
           mkdir out; openssl rand -hex 32 > /tmp/k
           openssl enc -aes-256-cbc -pbkdf2 -in /tmp/o.json -out out/o.enc -pass file:/tmp/k
           openssl pkeyutl -encrypt -pubin -inkey tools/crawl/hotel_ate/pub.pem -in /tmp/k -out out/k.enc -pkeyopt rsa_padding_mode:oaep
-      - uses: actions/upload-artifact@v4
-        with: {name: hotel-ate, path: out/, retention-days: 3}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv out /tmp/out && git checkout -q --orphan crawl-out-hotel-atesaki
+          git rm -rq --cached . && git clean -fdq
+          cp /tmp/out/* . && git add o.enc k.enc && git commit -qm "読み取りの結果（暗号化） ${GITHUB_SHA::7}" && git push -q -f origin crawl-out-hotel-atesaki
