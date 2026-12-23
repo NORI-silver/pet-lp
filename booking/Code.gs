@@ -2477,10 +2477,30 @@ function purgeOldPersonal_() {
   if (n) log_('古い個人情報を消しました：' + n + '件');
 }
 
+// Mac の作業担当あての合図（「送り先をさがして送る」「フォームで送る」と、提携していない会社への問い合わせの控え）は、
+// 受信箱に残すと Nori さんに届いたように見えるので、ラベル「運営の作業」を付けて受信箱から外す（消さない。検索・ラベルからは見える）。
+// Nori 2026-12-23「全部対応してね。こんなアラートが飛ばなくていいようにしっかり整えてください。」
+var WORK_MAIL_LABEL = '運営の作業';
+var WORK_MAIL_PREFIX = ['[送り先をさがして送る', '[フォームで送る', '[運営] [提携していない会社への問い合わせ]', '[運営] [テスト] [提携していない会社への問い合わせ]'];
+function isWorkMailSubject_(sub) {
+  sub = String(sub || '');
+  return WORK_MAIL_PREFIX.some(function (p) { return sub.indexOf(p) === 0; });
+}
+function quietWorkMail_() {
+  var th = GmailApp.search('in:inbox newer_than:30d (subject:"送り先をさがして送る" OR subject:"フォームで送る" OR subject:"提携していない会社への問い合わせ")', 0, 100)
+    .filter(function (t) { return isWorkMailSubject_(t.getFirstMessageSubject()); });
+  if (!th.length) return 0;
+  var label = GmailApp.getUserLabelByName(WORK_MAIL_LABEL) || GmailApp.createLabel(WORK_MAIL_LABEL);
+  label.addToThreads(th);
+  GmailApp.moveThreadsToArchive(th);
+  return th.length;
+}
+
 /* ───────── 決まらないときの自動対応（5分ごとに実行） ───────── */
 
 function checkPending() {
   try { purgeOldPersonal_(); } catch (err) { log_('個人情報の削除でエラー: ' + err); } // 1日1回だけ動く
+  try { quietWorkMail_(); } catch (err) { log_('作業メールの整理でエラー: ' + err); } // 作業の合図を受信箱から外す
   try { updateSummary_(); } catch (err) { log_('集計でエラー: ' + err); } // 1時間に1回だけ作り直す
   var sh = sheet_(SHEET_REQ);
   try { ensureReqHeaders_(sh); } catch (err) {} // 「送迎確認」の列を先に足しておく（足せなくても rideCheckDue_ が列のない行には送らない）
