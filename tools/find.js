@@ -195,7 +195,8 @@ if (it._cl && ks.length) { if (ks.some(function(k){ return k.indexOf("a:") === 0
     note.hidden = false;
     if (note._value !== value) { note._value = value; note.textContent = "絞り込みに使った条件：" + value; }
   }
-  window.ffApply = apply; // facility.js が申し込めないカードを外したあとに数え直す
+  // facility.js が申し込めないカードを外したあとに数え直す
+  window.ffApply = apply;
   function apply(track){
     // 申し込めないので外したカード（facility.js）は並べ直し・数えるときに戻さない
     items = items.filter(function(it){ return it.isConnected; });
