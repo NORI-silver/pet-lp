@@ -685,7 +685,9 @@ function extTarget_(cat, fid, fname) {
     if (String(r['分野']).trim() !== cat || String(r['ID']).trim() !== fid) continue;
     hit = true;
     var mail = String(r['メール']).trim(), form = String(r['フォーム'] || '').trim(), okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail), okForm = /^https?:\/\/\S+$/.test(form);
-    if ((!okMail && !okForm) || /^(止める|フォーム不可|×)$/.test(String(r['受け取り']).trim()) || extNever_(cat, fid, r['名前'], mail, form)) return null;
+    if (/^(止める|フォーム不可|×)$/.test(String(r['受け取り']).trim()) || extNever_(cat, fid, r['名前'], mail, form)) return null;
+    // 行はあるのに宛先が空の会社も、行き止まりにせず「送り先をさがして送る」に回す（Nori 2026-12-23「申し込みが受け付けられない状態を撲滅」）
+    if (!okMail && !okForm) return { name: String(r['名前']).trim() || clip_(fname || '', 80).trim() || fid, email: '', form: '', find: true, keep: false, row: r._row, version: String(r['変えた日時'] || '') };
     return { name: String(r['名前']).trim(), email: okMail ? mail : '', form: okMail ? '' : form, keep: String(r['受け取り']).trim() === '受け取る', row: r._row, version: String(r['変えた日時'] || '') };
   }
   if (!hit && fname && !extNever_(cat, fid, fname)) return { name: clip_(fname, 80).trim() || fid, email: '', form: '', find: true, keep: false, row: 0 };
