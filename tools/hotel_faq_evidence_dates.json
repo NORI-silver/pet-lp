@@ -5,8 +5,10 @@
     "PH-HT254": {},
     "PH-SK053": {},
     "PH-ST0672": {},
+    "PH-ST1062": {},
     "PH-ST1115": {},
     "PH-ST1176": {},
+    "PH052": {},
     "PH078": {},
     "PH081": {
       "f34be11b6bf7fa9ed81825b8998317b7bb27c6df5cca9a100f9aa4c7f86bde46": "2026-12-06"
@@ -14,12 +16,15 @@
     "PH106": {
       "32f42ea349d4f78021a33426a991857c9b7dfda82682838ca5d70cd90cf1c972": "2026-12-17"
     },
+    "PH108": {},
+    "PH109": {},
     "PH117": {},
     "PHC216": {},
     "PHcad9568": {},
     "PHd0aa4ef9": {},
     "PHd121495d": {},
     "PHd2f4e8c7": {},
+    "PHd4b0a7a3": {},
     "PHd4eacbd6": {},
     "PHd51e25a8": {
       "6d383b3581a36ac0571967595b9e338703f1423c957bef6d00f075c908565d79": "2026-12-17",
@@ -50,14 +55,20 @@
     "PHk5d87c4": {},
     "PHkc84ebd": {
       "a1ca6aa1f90549b694f82efa08668f6cd1c0339f1abe691ee512d23113182ddf": "2026-12-17"
-    }
+    },
+    "PHt7cfc3e9": {},
+    "PHtcc80571": {},
+    "PHte735c28": {}
   },
   "requirements_question_ids": [
     "PH-HT254",
     "PH-SK053",
+    "PH-ST1062",
     "PH-ST1115",
     "PH-ST1176",
+    "PH109",
     "PHC216",
-    "PHcad9568"
+    "PHcad9568",
+    "PHtcc80571"
   ]
 }
