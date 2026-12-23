@@ -1,0 +1,29 @@
+# [E] 送り先がまだない会社・施設の公式サイトで、メール・問い合わせフォームをさがす（送信はしない）。2026-12-23
+# 結果はメールをふくむので age で暗号にしてから orphan ブランチ contact-scan-out-<番号> に置く（読めるのは鍵を持つ運営側だけ）。
+name: contact-scan
+on:
+  push:
+    branches: ['claude/contact-scan-*']
+    paths: ['tools/contactscan/**', '.github/workflows/contact-scan.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q age && npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
+      - run: mkdir -p /tmp/out && SHARD=${{ matrix.shard }} NSHARD=30 timeout 7800 node tools/contactscan/scan.cjs || true
+      - if: always()
+        run: |
+          mkdir -p /tmp/pub && age -r age1a5v6w2sxetjcynpqn9667v7wftftxcd83f7j37a8f40a9ufjyd0q6su2jz -o /tmp/pub/res${{ matrix.shard }}.json.age /tmp/out/res${{ matrix.shard }}.json
+          rm -rf /tmp/out && cd /tmp/pub && git init -q -b contact-scan-out-${{ matrix.shard }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm out
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" contact-scan-out-${{ matrix.shard }}
