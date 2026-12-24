@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "0c7207bf22b69eae9905f3f33be4d48c4892cce1224f42789edffb0741c3d7a1",
+ "evidence_bundle_sha256": "f0efadff82b803ea7bc64e9bde26558c0ece0bbaa70c6db4061cd658b8900a13",
  "rows": [
   {
    "category": "dog-trainer",
@@ -5483,6 +5483,46 @@
      1,
      "bind",
      "4f2bd156c0be40b47848930ed7be7c68564908df8a9b644b8987907112152140"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHcc0beeb",
+   "label": "受け入れ",
+   "value": "猫専用・完全予約制で、1家族1室・3匹まで。基本条件は生後6か月以上12歳までの健康な猫で、去勢・避妊済み、1年以内のワクチン接種、ノミ・ダニ・回虫の対策済み。生後6か月以下、12歳以上、未去勢・未避妊は要相談。治療中、手術前後、妊娠中は断られる場合があります。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/aichi.json",
+     1
+    ],
+    [
+     "pet-hotel/aichi/index.html",
+     1
+    ],
+    [
+     "pet-hotel/aichi/phcc0beeb/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/aichi.json",
+     1,
+     "bind",
+     "57b51eecd943c45024916cd92d78a3f8c9f7625d8f592e3f69a8a0e3d48a31e0"
+    ],
+    [
+     "pet-hotel/aichi/index.html",
+     1,
+     "bind",
+     "57b51eecd943c45024916cd92d78a3f8c9f7625d8f592e3f69a8a0e3d48a31e0"
+    ],
+    [
+     "pet-hotel/aichi/phcc0beeb/index.html",
+     1,
+     "bind",
+     "5140bea7b9c89f8439a0343cf578f4a05c24f292c64361f385eeb103e4948e45"
     ]
    ]
   }
