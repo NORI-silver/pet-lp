@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "5bed36161283cfb1cec638c2329cbede372395d8f51055539dd943851b0bac5a",
+ "evidence_bundle_sha256": "c66ee8f89da50be4489fa34bf08e8fc2d6c67f4884a5d33ef79191ca798f62d5",
  "rows": [
   {
    "category": "dog-trainer",
@@ -4763,6 +4763,286 @@
      1,
      "bind",
      "c343aa65bdd3a20a21fc5d2d4a0439a3d6e53cd46ad959f87a4e2868bbed75d0"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gt55ab379",
+   "label": "駐車場・送迎",
+   "value": "トリミングで来店する際は、港山下ナナイロの有料駐車場を利用できます。料金などは現地の案内をご確認ください。",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "1b789b294e398c78404fed2e37ce16a5a55cad68c35cdd1f5e83a3c04d179795"
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "1b789b294e398c78404fed2e37ce16a5a55cad68c35cdd1f5e83a3c04d179795"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gtcd7852a",
+   "label": "休み",
+   "value": "テリアのプラッキングは水・土・日・祝日（完全予約制）。",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/higashimurayama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "abcd72c22f48c17b14917fc05d39e6bdcbcbedc231979056e0d74abf01fd8e2b"
+    ],
+    [
+     "trimming/tokyo/higashimurayama-shi/index.html",
+     1,
+     "bind",
+     "abcd72c22f48c17b14917fc05d39e6bdcbcbedc231979056e0d74abf01fd8e2b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHnk019",
+   "label": "送迎・駐車場",
+   "value": "お客様用駐車場が3台分あります。",
+   "appearances": [
+    [
+     "pet-hotel/gunma/takasaki-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/gunma/takasaki-shi/index.html",
+     1,
+     "bind",
+     "524b34a9a30740f45eb1c718f8018f741c1c8501930cbc546c23e41e299702e5"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHnk019",
+   "label": "受け入れ",
+   "value": "犬の宿泊・日帰り預かりを案内しています。",
+   "appearances": [
+    [
+     "pet-hotel/gunma/takasaki-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/gunma/takasaki-shi/index.html",
+     1,
+     "bind",
+     "524b34a9a30740f45eb1c718f8018f741c1c8501930cbc546c23e41e299702e5"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S232",
+   "label": "受付時間",
+   "value": "千葉北店PUREの直通携帯への電話受付は9:00〜20:00。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "85d761f9b7a19dee6e9a1fcc901ad1851845c7959eb5b3ab29775c498c69c0a9"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "85d761f9b7a19dee6e9a1fcc901ad1851845c7959eb5b3ab29775c498c69c0a9"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S233",
+   "label": "受付時間",
+   "value": "市川店Luanaの電話受付は9:00〜20:00。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "5d4590d4b4d099557808adeac8c69d58ffb6f333e16e397df3aca63f7fa6943b"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "5d4590d4b4d099557808adeac8c69d58ffb6f333e16e397df3aca63f7fa6943b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S215",
+   "label": "受付時間",
+   "value": "川崎中央店の電話受付は9:00〜20:00。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "4af441ecfa83876a41733d9070adf1f9ae3a6e292037810ea2ac2e27be81ef1b"
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1,
+     "bind",
+     "4af441ecfa83876a41733d9070adf1f9ae3a6e292037810ea2ac2e27be81ef1b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST0800",
+   "label": "保険・登録",
+   "value": "動物取扱業の登録は保管 第74-0339号。事業者の案内では、有効期間の末日は2028年8月8日。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "bd2f0b65b0533d1744542faac930745fbb6e9f4cb7bef72d5f17d480b32b0a0e"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "bd2f0b65b0533d1744542faac930745fbb6e9f4cb7bef72d5f17d480b32b0a0e"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S232",
+   "label": "料金",
+   "value": "訪問シッター1回1時間の基本料金は、小型犬1頭3,300円、中型犬1頭3,600円、大型犬1頭3,900円、猫2匹まで3,300円、小動物1匹3,300円。初回登録料1,000円、交通費や繁忙期の割増などは別途。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "85d761f9b7a19dee6e9a1fcc901ad1851845c7959eb5b3ab29775c498c69c0a9"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "85d761f9b7a19dee6e9a1fcc901ad1851845c7959eb5b3ab29775c498c69c0a9"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S212",
+   "label": "受付時間",
+   "value": "青葉台店bebeteの電話受付は9:00〜20:00。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "9204b361fa750fc6accc43b31c1b64428bad5466ab22b6b7834bfb70e0668b82"
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1,
+     "bind",
+     "9204b361fa750fc6accc43b31c1b64428bad5466ab22b6b7834bfb70e0668b82"
     ]
    ]
   }
