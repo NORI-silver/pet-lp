@@ -1,7 +1,23 @@
 {
   "version": 3,
-  "evidence_bundle_sha256": "20ed75258f89a54b7ae756488654035165c8e888d8848bb9c8ccc8d68b9fd09d",
+  "evidence_bundle_sha256": "5a118847179423f4958d7db4204b31253d6d61241d2ffbfdc74437de49649082",
   "rows": [
+    {
+      "category": "dog-trainer",
+      "id": "T-HT015",
+      "label": "料金",
+      "value": "訪問カウンセリング・体験90分3,000円、オンライン相談90分1,500円。訪問パピー（生後6か月以内）60分3,800円、問題行動改善60分4,000〜7,000円（内容により変動）。契約者向けフォローは60分3,000円・3回まで。税込。訪問交通費は往復3km以内無料、1回800円、往復30km以上は見積もり。有料駐車場を使う場合は実費。",
+      "appearances": [
+        [
+          "dog-trainer/hokkaido/sapporo-shi/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/hokkaido.json",
+          1
+        ]
+      ]
+    },
     {
       "category": "dog-trainer",
       "id": "T-HT028",
@@ -66,6 +82,38 @@
         ],
         [
           "find-data/dog-trainer/fukushima.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "T-ST1090",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：76-0360（埼玉県の2026年10月16日現在の登録簿に掲載）",
+      "appearances": [
+        [
+          "dog-trainer/saitama/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/saitama.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "T-ST1649",
+      "label": "資格・団体",
+      "value": "SOPRA川越店の第一種動物取扱業（訓練）第0339号。登録2022年8月1日、有効期限2027年7月31日。責任者：千吉良綾香。",
+      "appearances": [
+        [
+          "dog-trainer/saitama/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/saitama.json",
           1
         ]
       ]
@@ -184,6 +232,22 @@
     },
     {
       "category": "dog-trainer",
+      "id": "T073",
+      "label": "受付時間",
+      "value": "福岡市西区生の松原の犬舎で行うしつけ教室は土日限定・要予約、1コマ4頭まで、1回1時間。",
+      "appearances": [
+        [
+          "dog-trainer/fukuoka/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/fukuoka.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "T079",
       "label": "受付時間",
       "value": "ようちえんは平日月〜金、サービス9:00〜17:00、お迎えは19:30まで。登園日は予約。早朝預かりや20:00以降の預かり・迎えは別料金",
@@ -198,6 +262,22 @@
         ],
         [
           "find-data/dog-trainer/iwate.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "T094",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：令4山健第147号の1の3（山口県の2026年9月末現在の登録一覧に掲載）",
+      "appearances": [
+        [
+          "dog-trainer/yamaguchi/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/yamaguchi.json",
           1
         ]
       ]
@@ -316,6 +396,30 @@
     },
     {
       "category": "dog-trainer",
+      "id": "T244",
+      "label": "料金",
+      "value": "出張訓練は通常約1時間3,850円〜、カウンセリングのみ1回2,750円〜、通い・待合わせ1回3,300円〜（税込）。訓練時間は状況で変わり、地域により別途交通費。預り訓練は大型犬が半月44,000円〜・1か月71,500円〜、中・小型犬が半月38,500円〜・1か月66,000円〜（税込）。訓練内容で変動・別途料金の場合あり。1年以内のワクチン接種を確認、10か月未満は2回接種が必要。",
+      "appearances": [
+        [
+          "dog-trainer/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "T244",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：41590057（佐賀県の2026年3月31日現在の一覧に掲載、有効期限2027年4月10日）",
+      "appearances": [
+        [
+          "dog-trainer/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "T257",
       "label": "場所・来てくれる地域",
       "value": "出張：wanday Dog Trainingは埼玉県川口市を拠点に出張",
@@ -326,6 +430,34 @@
         ],
         [
           "find-data/dog-trainer/saitama.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "T271",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：第8-02008624号（長野県の2026年10月末現在の一覧に掲載、県データ表記：02008624）",
+      "appearances": [
+        [
+          "dog-trainer/nagano/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/nagano.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "T299",
+      "label": "受付時間",
+      "value": "しつけ・アジリティー教室は土曜・日曜、泗水町グラウンドで開催。月ごとの日程は公式LINEで案内。私有地の詳細は体験予約後に個別案内。",
+      "appearances": [
+        [
+          "dog-trainer/index.html",
           1
         ]
       ]
@@ -383,6 +515,22 @@
       "id": "TC013",
       "label": "場所・来てくれる地域",
       "value": "出張：拠点は千葉市稲毛区稲毛町。出張レッスンは稲毛区・美浜区以外で片道1,100円加算、駐車料金別",
+      "appearances": [
+        [
+          "dog-trainer/chiba/chiba-shi/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/chiba.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "TC021",
+      "label": "受付時間",
+      "value": "ペット行動コンサルタントSENDAの診察時間：平日・土曜10:00〜22:00。",
       "appearances": [
         [
           "dog-trainer/chiba/chiba-shi/index.html",
@@ -524,6 +672,22 @@
     },
     {
       "category": "dog-trainer",
+      "id": "TC063",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：23-野健福2054-3（千葉県の2026年9月30日現在の登録簿に掲載）",
+      "appearances": [
+        [
+          "dog-trainer/chiba/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/chiba.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "TC077",
       "label": "受付時間",
       "value": "オンラインセミナーは毎月第4土曜、約90分。参加者向けの録画あり",
@@ -652,6 +816,38 @@
     },
     {
       "category": "dog-trainer",
+      "id": "Tc0a376d",
+      "label": "料金",
+      "value": "出張訓練（税込、小中型犬／大型犬／超大型犬の順）：1回6,000円／7,000円／8,000円、2回セット11,500円／13,500円／15,500円、4回セット22,000円／26,000円／30,000円。別途交通費：5kmまで500円、以降1kmごと100円。",
+      "appearances": [
+        [
+          "dog-trainer/shizuoka/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/shizuoka.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tc3bd14e",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）長野県 上田保健所司令5第8 - 02219224 号。登録2023年7月5日、有効期限2028年7月4日。責任者：母袋美保乃。",
+      "appearances": [
+        [
+          "dog-trainer/nagano/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/nagano.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "Tc7bced0",
       "label": "受付時間",
       "value": "しつけ方教室は10:00〜19:00、不定休。ようちえんは月〜金9:00〜18:00",
@@ -668,6 +864,22 @@
     },
     {
       "category": "dog-trainer",
+      "id": "Tc9a21a7",
+      "label": "資格・団体",
+      "value": "犬処ケンケン須坂店の第一種動物取扱業（訓練）09020094号。登録2024年3月1日、有効期限2029年2月28日。取扱責任者：北森ちか。",
+      "appearances": [
+        [
+          "dog-trainer/nagano/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/nagano.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "Tca1e073",
       "label": "受付時間",
       "value": "カウンセリングは問い合わせフォームまたはInstagramのDMで予約。朝6:00前・夜21:00以降は時間外料金（1時間1,100円追加）の対象",
@@ -678,6 +890,18 @@
         ],
         [
           "find-data/dog-trainer/shizuoka.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tcd8ffa3",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）富山市訓第009号（富山市の登録簿では「訓9」）。登録の有効期限：2028年1月31日。JKC公認訓練所。",
+      "appearances": [
+        [
+          "dog-trainer/index.html",
           1
         ]
       ]
@@ -716,6 +940,22 @@
     },
     {
       "category": "dog-trainer",
+      "id": "Tk2568b8",
+      "label": "資格・団体",
+      "value": "代表・片岡果純：ジャパンケネルクラブ（JKC）公認訓練士。",
+      "appearances": [
+        [
+          "dog-trainer/osaka/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/osaka.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "Tk686a12",
       "label": "受付時間",
       "value": "メール受付24時間。トレーニング中は電話に出られない場合があり、伝言後に折り返し",
@@ -748,6 +988,22 @@
     },
     {
       "category": "dog-trainer",
+      "id": "Tk9905d8",
+      "label": "受付時間",
+      "value": "トレーニング付きの犬の幼稚園は火・木・金・土に対応。朝預かり、夕方に帰宅。",
+      "appearances": [
+        [
+          "dog-trainer/kyoto/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/kyoto.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "Tkcd45ee",
       "label": "料金",
       "value": "出張訓練は月8回32,000円または12回44,000円。遠方は別途交通費。預かり訓練は月60,000円",
@@ -758,6 +1014,38 @@
         ],
         [
           "find-data/dog-trainer/mie.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tnk005",
+      "label": "資格・団体",
+      "value": "Dog training こむもあの第一種動物取扱業（訓練）高2026‐04‐3。登録2026年9月4日、有効期限2031年9月3日。責任者：髙田明日香。",
+      "appearances": [
+        [
+          "dog-trainer/gunma/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/gunma.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tnk013",
+      "label": "料金",
+      "value": "土浦校の個別レッスン60分5,500円、出張60分6,600円（交通費込み）、いずれも税込。出張はスクールから片道30分以内が原則。初級マナー・ミニスポーツは各60分4,400円（税込）、5回セット10％引き、体験60分2,970円。",
+      "appearances": [
+        [
+          "dog-trainer/ibaraki/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/ibaraki.json",
           1
         ]
       ]
@@ -924,6 +1212,38 @@
     },
     {
       "category": "dog-trainer",
+      "id": "Tsa1aa26",
+      "label": "受付時間",
+      "value": "会員向けパックコントロールセッションは毎週水曜と原則第1日曜（日程変更あり）。初回セッションを終えたA-side CREW会員のフォローアップは電話・メール・LINEで24時間受付。",
+      "appearances": [
+        [
+          "dog-trainer/osaka/osaka-shi/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/osaka.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tsbdd449",
+      "label": "受付時間",
+      "value": "電話での予約・問い合わせ受付は9:00〜18:30、不定休。",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "Tsbdd449",
       "label": "料金",
       "value": "LOVE DOGのノーズワークレッスンは各回5,500円（税込・現金）、約45分（うちマッサージ10分）、第4水曜、開催2週間前までに申込。開始時刻は要問い合わせ",
@@ -972,6 +1292,22 @@
     },
     {
       "category": "dog-trainer",
+      "id": "Tsd39e51",
+      "label": "受付時間",
+      "value": "ホームステイトレーニングのショートステイ利用枠は10:00〜17:00。",
+      "appearances": [
+        [
+          "dog-trainer/saitama/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/saitama.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "Tsd3e2d7",
       "label": "料金",
       "value": "Zoomの「なんで吠えるん？会話塾」ベーシックは1回90〜120分・全6回88,000円（税込）。原則1組ずつ受講",
@@ -1004,9 +1340,73 @@
     },
     {
       "category": "dog-trainer",
+      "id": "Tse00374",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：群動愛第1125-036号（群馬県の2026年12月1日現在の登録簿に掲載）",
+      "appearances": [
+        [
+          "dog-trainer/gunma/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/gunma.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tsfb87dc",
+      "label": "受付時間",
+      "value": "Lab.BLANCは毎週木曜休み、ほか不定休。電話・メールでのトレーニングアドバイスは行っていません。",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/machida-shi/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "Tsfb87dc",
       "label": "料金",
       "value": "町田のLab.BLANCの成犬（生後6か月〜）は60分×8回48,000円、終了後のアフター4回28,000円（税込）。ジュニアは開始時から2歳まで・60分×8回、パピーからの継続は修了後2週間以内に開始した場合41,000円、生後15週〜5か月開始45,000円（税込）。全コースで初回カウンセリング必須（60分3,500円、延長30分ごと2,000円）。",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/machida-shi/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tt0b96c29",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：23東京都訓第008023号（東京都の2026年10月1日現在の登録簿に掲載、有効期限2029年2月19日）",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/meguro-ku/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tt298c3e9",
+      "label": "料金",
+      "value": "基本のしつけを含む犬の保育園：11枚55,000円。1回6時間まで、延長1時間500円。購入3か月後の月末まで有効。完全予約制、土日祝・イベント日は利用不可。訓練内容により追加料金の場合あり。",
       "appearances": [
         [
           "dog-trainer/tokyo/machida-shi/index.html",
@@ -1100,6 +1500,54 @@
     },
     {
       "category": "dog-trainer",
+      "id": "Tt49287f4",
+      "label": "受付時間",
+      "value": "東久留米店：トレーニングのメール問い合わせは24時間受付、公式案内では2営業日以内に返信。完全予約制。",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tt49287f4",
+      "label": "料金",
+      "value": "相談無料。訪問個別レッスンは1回4,500円、7回30,000円、15回55,000円（別途出張交通費1回500円〜、地域別）。預かりグループは1時間3,000円。完全予約制。相談後のレッスンプランによって費用が変わる場合あり。",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tt49287f4",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：24東京都訓第102011号（東京都の登録簿掲載、有効期限2029年9月30日）",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "Tt4c26aa4",
       "label": "受付時間",
       "value": "10〜6月は9:00〜19:00。7〜9月は7:00〜11:00／16:00〜21:00の二部制。木曜・原則日曜休み、不定休あり。月により土日入れ替えの場合あり",
@@ -1132,6 +1580,54 @@
     },
     {
       "category": "dog-trainer",
+      "id": "Tt4e3127d",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：23東京都訓第101808号（東京都の2026年10月1日現在の登録簿に掲載、有効期限2028年6月4日）",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tt56d51ba",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：21東京都訓第001036号（東京都の2026年10月1日現在の登録簿に掲載、有効期限2027年3月1日）",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tt62a0ae6",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：24東京都訓第103614号（東京都の2026年10月1日現在の登録簿に掲載、有効期限2030年1月7日）",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "Tt7045834",
       "label": "受付時間",
       "value": "出張専門。営業時間10:00〜20:00、日曜・年末年始休み",
@@ -1151,6 +1647,22 @@
       "id": "Tt7045834",
       "label": "料金",
       "value": "出張の生後6か月以上は小中型8回30,000円・12回42,000円、大型8回38,000円・12回48,000円。噛みつきは10,000円加算、大型表の超大型は5,000円加算。生後2〜5か月頃のパピーは小中型8回20,000円・12回28,000円、大型8回24,000円・12回34,000円、超大型は5,000円加算。すべて税別。8回は週2で1か月〜、12回は週3で1か月〜。散歩レッスンはワクチン終了後",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/adachi-ku/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tt7045834",
+      "label": "資格・団体",
+      "value": "ケーエムドッグ代表・太田賢：ジャパンケネルクラブ（JKC）公認訓練士。",
       "appearances": [
         [
           "dog-trainer/tokyo/adachi-ku/index.html",
@@ -1228,6 +1740,22 @@
     },
     {
       "category": "dog-trainer",
+      "id": "Tt86b4eaf",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：24東京都訓第006300号（東京都の2026年10月1日現在の登録簿に掲載、有効期限2029年5月26日）",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/shibuya-ku/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "Tt8de12bd",
       "label": "受付時間",
       "value": "9:00〜21:00、日曜・祝日休み",
@@ -1254,6 +1782,22 @@
         ],
         [
           "find-data/dog-trainer/kanagawa.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Tt95533b1",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：24東京都訓第008385号（東京都の2026年10月1日現在の登録簿に掲載、有効期限2029年10月15日）",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/adachi-ku/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
           1
         ]
       ]
@@ -1308,6 +1852,22 @@
     },
     {
       "category": "dog-trainer",
+      "id": "Tta5e60b3",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：24東京都訓第004579号（東京都の2026年10月1日現在の登録簿に掲載、有効期限2030年3月2日）",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "Ttb6e85ae",
       "label": "受付時間",
       "value": "脳トレ講座は基礎が木曜午前・木曜夜・土曜午前、マスターが土曜夜。夏期は対面だと室内のみで、オンライン中心。単発パックウォークは月1回ペース、6〜9月休み",
@@ -1346,6 +1906,22 @@
       "appearances": [
         [
           "dog-trainer/tokyo/setagaya-ku/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
+      "id": "Ttc61283e",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：24東京都訓第004610号（東京都の2026年10月1日現在の登録簿に掲載、有効期限2030年3月2日）",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/minato-ku/index.html",
           1
         ],
         [
@@ -1404,6 +1980,22 @@
     },
     {
       "category": "dog-trainer",
+      "id": "Ttdea6cbb",
+      "label": "資格・団体",
+      "value": "第一種動物取扱業（訓練）：22東京都訓第002061号（東京都の2026年10月1日現在の登録簿に掲載、有効期限2028年4月9日）",
+      "appearances": [
+        [
+          "dog-trainer/tokyo/index.html",
+          1
+        ],
+        [
+          "find-data/dog-trainer/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "dog-trainer",
       "id": "Ttebfba0a",
       "label": "料金",
       "value": "WANCOTTのパピーパーク（社会化プログラム）は1頭3,300円（税込）、月1回・予約制。生後7か月未満が対象（7か月以上は要相談）、狂犬病を含むワクチンプログラム終了・お迎え後2週間経過が条件",
@@ -1414,6 +2006,66 @@
         ],
         [
           "find-data/dog-trainer/kanagawa.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PH-HT027",
+      "label": "受け入れ",
+      "value": "完全予約制。初回は事前カウンセリング。同意書（飼い主ともう1名の署名・捺印、身分証のコピー）と、1年以内の狂犬病・5種以上の混合ワクチンの証明書コピーが必要。接種後2週間未満は不可。獣医師判断の猶予は猶予書コピー可。書類不足、感染症や寄生虫などで断られる場合あり。徘徊・夜泣きは事前申告。1か月以上の長期利用は健康診断書を提示。",
+      "appearances": [
+        [
+          "pet-hotel/hokkaido/sapporo-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PH-HT027",
+      "label": "受付時間",
+      "value": "完全予約制。宿泊の預け・お迎えは24時間対応し、10:00〜18:00以外は時間外料金。時刻変更は事前連絡。予定を過ぎると追加料金がかかり、早まっても返金なし。",
+      "appearances": [
+        [
+          "pet-hotel/hokkaido/sapporo-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PH-HT064",
+      "label": "受け入れ",
+      "value": "犬の宿泊は事前カウンセリングとお試しステイ、同意書が必要。2年以内の混合ワクチン・狂犬病予防接種の証明書を提示し、事前にノミ・ダニを予防。10歳以上は別途契約書を交わします。",
+      "appearances": [
+        [
+          "pet-hotel/hokkaido/sapporo-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PH-HT064",
+      "label": "受付時間",
+      "value": "通常の店舗営業時間は10:00〜19:00。宿泊案内では19:00過ぎに夜間料金がかかり、朝9:00より早い利用は前泊を案内。具体的な預け・迎えの時刻は予約時に確認してください。",
+      "appearances": [
+        [
+          "pet-hotel/hokkaido/sapporo-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PH-ST0292",
+      "label": "送迎・駐車場",
+      "value": "ペットホテルの送迎あり（別料金）。",
+      "appearances": [
+        [
+          "pet-hotel/saitama/higashimatsuyama-shi/index.html",
           1
         ]
       ]
@@ -1436,6 +2088,54 @@
     },
     {
       "category": "pet-hotel",
+      "id": "PH-ST0351",
+      "label": "受け入れ",
+      "value": "ホテルは事前に店舗へ電話で予約。1年以内の混合ワクチン接種証明書を確認し、身分証を提示。未成年者の申込みは不可。高齢または1歳未満の犬・猫、妊娠中のペットは預かれない場合があり、店舗により一部異なります。繁忙期やペット・施設の状況などにより、空室があっても予約できない場合があります。",
+      "appearances": [
+        [
+          "pet-hotel/saitama/higashimatsuyama-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PH-ST0401",
+      "label": "受け入れ",
+      "value": "ホテルは事前に店舗へ電話で予約。1年以内の混合ワクチン接種証明書を確認し、身分証を提示。未成年者の申込みは不可。高齢または1歳未満の犬・猫、妊娠中のペットは預かれない場合があり、店舗により一部異なります。繁忙期やペット・施設の状況などにより、空室があっても予約できない場合があります。",
+      "appearances": [
+        [
+          "pet-hotel/saitama/honjo-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PH-ST0474",
+      "label": "受け入れ",
+      "value": "ホテルは事前に店舗へ電話で予約。1年以内の混合ワクチン接種証明書を確認し、身分証を提示。未成年者の申込みは不可。高齢または1歳未満の犬・猫、妊娠中のペットは預かれない場合があり、店舗により一部異なります。繁忙期やペット・施設の状況などにより、空室があっても予約できない場合があります。",
+      "appearances": [
+        [
+          "pet-hotel/saitama/kumagaya-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PH-ST0474",
+      "label": "送迎・駐車場",
+      "value": "カインズ熊谷籠原店の敷地内に来店者用の共用駐車場があります。",
+      "appearances": [
+        [
+          "pet-hotel/saitama/kumagaya-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
       "id": "PH005",
       "label": "受付時間",
       "value": "ホテルのチェックイン・チェックアウトは8:00〜21:00。チェックイン時はキャリーバッグ必須",
@@ -1448,12 +2148,60 @@
     },
     {
       "category": "pet-hotel",
+      "id": "PH023",
+      "label": "休み",
+      "value": "ホテルの休診日の受け渡しは10:00と17:00。日曜午後の受け渡しは17:00。",
+      "appearances": [
+        [
+          "pet-hotel/chiba/funabashi-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PH023",
+      "label": "受け入れ",
+      "value": "1年以内の接種証明書が必要（犬は混合・狂犬病、猫は混合）。預ける際にノミ・ダニ対策を実施（別料金）。初めての来院は初診料が必要。",
+      "appearances": [
+        [
+          "pet-hotel/chiba/funabashi-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
       "id": "PH050",
       "label": "受付時間",
       "value": "猫ホテルのチェックイン・チェックアウトは9:00〜20:00。予定時刻が15分以上前後する場合は、分かり次第早めに連絡",
       "appearances": [
         [
           "pet-hotel/kanagawa/yokohama-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHC006",
+      "label": "受け入れ",
+      "value": "完全予約制。生後6か月未満を除き避妊・去勢済みの犬のみ。ノミ・ダニの駆除と予防が必要。狂犬病は1年以内、3種以上の混合ワクチンは3年以内の証明書のコピーと飼い主の身分証明書を持参。接種できない場合は事前に相談。強い攻撃性・咬み癖・吠え癖で断る場合あり。",
+      "appearances": [
+        [
+          "pet-hotel/chiba/sakura-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHC006",
+      "label": "送迎・駐車場",
+      "value": "送迎は地図上の直線距離で計算。片道2kmまで無料、以遠は距離に応じて有料。有料道路代は別途実費。目安は朝8:00～9:00、夜19:00～20:00で前後する場合あり。",
+      "appearances": [
+        [
+          "pet-hotel/chiba/sakura-shi/index.html",
           1
         ]
       ]
@@ -1476,6 +2224,34 @@
     },
     {
       "category": "pet-hotel",
+      "id": "PHC190",
+      "label": "受け入れ",
+      "value": "宿泊のお預かりは小型犬のみ。",
+      "appearances": [
+        [
+          "pet-hotel/chiba/index.html",
+          1
+        ],
+        [
+          "find-data/pet-hotel/chiba.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHC273",
+      "label": "送迎・駐車場",
+      "value": "ペッツワン市原店が入るカインズ市原店に、来店者用の共用駐車場があります。",
+      "appearances": [
+        [
+          "pet-hotel/chiba/ichihara-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
       "id": "PHc1c1433",
       "label": "受け入れ",
       "value": "犬のみ、会員または店舗が認めた利用者が対象。1年以内の狂犬病・混合ワクチン接種とノミ・ダニ・フィラリア予防が必要。接種済み票を提示。初回は現住所が分かる身分証も提示。3か月未満・10歳以上は性格や健康状態などにより預かれない場合あり。治療中・治癒直後・持病・噛み癖などの条件に当てはまる場合は利用不可。中型犬は要問い合わせ、事前予約制",
@@ -1486,6 +2262,22 @@
         ],
         [
           "find-data/pet-hotel/yamanashi.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHc4e18d4",
+      "label": "送迎・駐車場",
+      "value": "ディスワン瀬戸店が入るアピタ瀬戸店に、来店者用の共用駐車場があります。",
+      "appearances": [
+        [
+          "pet-hotel/aichi/index.html",
+          1
+        ],
+        [
+          "find-data/pet-hotel/aichi.json",
           1
         ]
       ]
@@ -1516,6 +2308,90 @@
     },
     {
       "category": "pet-hotel",
+      "id": "PHd11bc73a",
+      "label": "受け入れ",
+      "appearances": [
+        [
+          "pet-hotel/miyazaki/index.html",
+          1
+        ],
+        [
+          "find-data/pet-hotel/miyazaki.json",
+          1
+        ]
+      ],
+      "value": "ワンラブのホテル案内では、初回は身分証のコピー、申込時は接種から1年以内の混合ワクチン証明書（犬は5種以上、猫は3種）が必要。未接種や病気の場合は断られることがあり、老犬は原則不可。1か月以上の長期利用は、親族によるお迎え・支払いの保証が必要。長期利用の預け入れ時は飼い主本人と親族が来店し、両名の身分証のコピーと署名・捺印が必要。子犬・子猫は当店購入なら別料金で翌日から、他店購入は生後120日以上、展示即売会等での購入は生後180日以上。"
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHd7ad6c4f",
+      "label": "受付時間",
+      "value": "警固店の案内では、21:00〜翌10:00はチェックイン・アウト不可。21:00ちょうどの可否は予約時に確認。店舗の通常営業時間は10:00〜19:00。",
+      "appearances": [
+        [
+          "pet-hotel/fukuoka/fukuoka-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHd9dda763",
+      "label": "送迎・駐車場",
+      "value": "晴れたひ動物病院の入口付近に、病院の駐車スペースが8台分あります。",
+      "appearances": [
+        [
+          "pet-hotel/kagawa/index.html",
+          1
+        ],
+        [
+          "pet-hotel/kagawa/phd9dda763/index.html",
+          1
+        ],
+        [
+          "find-data/pet-hotel/kagawa.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHk2e7064",
+      "label": "受け入れ",
+      "value": "生後4か月以上の犬が対象で、大型犬は要相談。混合・狂犬病ワクチンの証明書と飼い主の身分証を持参。発情中は断る場合あり。事前の一時預かりや美容利用は推奨。",
+      "appearances": [
+        [
+          "pet-hotel/osaka/osaka-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHk32f019",
+      "label": "受け入れ",
+      "value": "狂犬病・混合ワクチン接種済みの犬のみ。飼い主の身分証のコピーが必要。初回は1か月前から申し込み、3～6時間の試し預かり後に予約確定。最近の健康状態や注意事項は事前申告。",
+      "appearances": [
+        [
+          "pet-hotel/kyoto/uji-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHk57a48d",
+      "label": "受け入れ",
+      "value": "初回利用では、飼い主不在でのお試し預かりが必要です（トリミングなどで利用済みの場合を除く）。結果によって宿泊不可の場合あり。狂犬病・混合ワクチンの接種を確認し、本人確認書類を提示。ヒート中・妊娠中は不可。病気・体調不良・高齢の場合、預かれないことがあります。",
+      "appearances": [
+        [
+          "pet-hotel/hyogo/kobe-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
       "id": "PHk8b0c0a",
       "label": "受付時間",
       "value": "18:00を過ぎるお迎えは連絡必須で、1時間ごとに追加料金。最終お迎えは20:00で、それ以降は翌日のお迎え",
@@ -1526,6 +2402,50 @@
         ],
         [
           "pet-hotel/hyogo/phk8b0c0a/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHkbc4c4d",
+      "label": "受け入れ",
+      "value": "宿泊は生後7か月から9歳までの犬・猫が対象。チェックイン時に混合ワクチン（1年以内、犬は5種以上・猫は3種）の接種証明書を提示し、接種から7日以上空けてください。接種できない事情がある場合は抗体価検査結果や医師の診断書などを持参。通院・投薬などの健康状態、攻撃性・強い吠え・強い不安によってはお断りまたは利用中止となる場合があります。",
+      "appearances": [
+        [
+          "pet-hotel/osaka/suita-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHkcca692",
+      "label": "受け入れ",
+      "value": "混合・狂犬病ワクチンの証明書を持参。健康な犬は両ワクチンを1年前後に接種していない場合は預かり不可。高齢犬や以前に副作用が出た犬、ヒート中の犬は事前相談。吠え癖・噛み癖の程度によってはお断りする場合があります。",
+      "appearances": [
+        [
+          "pet-hotel/kyoto/kyoto-shi/index.html",
+          1
+        ],
+        [
+          "pet-hotel/kyoto/phkcca692/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHke673ae",
+      "label": "受け入れ",
+      "value": "狂犬病・混合ワクチンの接種証明書を持参。年齢や持病などで接種できない場合は要相談。",
+      "appearances": [
+        [
+          "pet-hotel/kyoto/index.html",
+          1
+        ],
+        [
+          "find-data/pet-hotel/kyoto.json",
           1
         ]
       ]
@@ -1560,9 +2480,73 @@
     },
     {
       "category": "pet-hotel",
+      "id": "PHnk153",
+      "label": "送迎・駐車場",
+      "value": "ペッツファースト土浦店が入るイオンモール土浦に、来館者用の無料駐車場があります。",
+      "appearances": [
+        [
+          "pet-hotel/ibaraki/tsuchiura-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHt0b253eb",
+      "label": "受け入れ",
+      "value": "混合ワクチン・狂犬病予防接種は預かり日の1年前から1週間前までに済ませ、証明書を持参。ボルデテラ予防ワクチンも接種を案内。伝染病や噛み癖がある犬は預かり不可。",
+      "appearances": [
+        [
+          "pet-hotel/kanagawa/yokohama-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHt0b253eb",
+      "label": "送迎・駐車場",
+      "value": "ホテルのお預け・お迎え時に有料の送迎あり。現在の対象はドッグスクール近辺。",
+      "appearances": [
+        [
+          "pet-hotel/kanagawa/yokohama-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
       "id": "PHt115b794",
       "label": "受け入れ",
       "value": "犬のみ、完全予約制。申込時に飼い主の身分証と1年以内のワクチン接種証明書・狂犬病予防接種証明書を持参。未接種の犬は断る場合あり。新規は10歳まで、1か月以内のノミ・ダニ駆除が必要",
+      "appearances": [
+        [
+          "pet-hotel/kanagawa/yokohama-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHt31fd87e",
+      "label": "送迎・駐車場",
+      "value": "ららぽーと豊洲1に共用駐車場があります。ペット同伴の場合はノースポートの指定区画に駐車し、P6エレベーターをご利用ください。",
+      "appearances": [
+        [
+          "pet-hotel/tokyo/koto-ku/index.html",
+          1
+        ],
+        [
+          "pet-hotel/tokyo/pht31fd87e/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHt3a3f06f",
+      "label": "送迎・駐車場",
+      "value": "店舗が入るMARINE & WALK YOKOHAMAに来館者用の有料駐車場があります。ペット同伴で車から向かう際は、施設案内に従ってエレベーター脇の階段をご利用ください。",
       "appearances": [
         [
           "pet-hotel/kanagawa/yokohama-shi/index.html",
@@ -1584,12 +2568,96 @@
     },
     {
       "category": "pet-hotel",
+      "id": "PHt4aca6b9",
+      "label": "受け入れ",
+      "value": "猫は3種混合ワクチンを定期的に接種し、接種後1週間以上経過していること。接種日と証明書類の写真を送付（初回登録後は次の接種まで有効）。初回は身分証明書を持参。",
+      "appearances": [
+        [
+          "pet-hotel/tokyo/machida-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHt4aca6b9",
+      "label": "送迎・駐車場",
+      "value": "猫ホテルに有料の往復送迎あり。距離で料金が変わり、高速代は別途の場合あり。掲載範囲外は要相談。",
+      "appearances": [
+        [
+          "pet-hotel/tokyo/machida-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
       "id": "PHt55ab379",
       "label": "受け入れ",
       "value": "犬のみ、完全予約制。申込時に飼い主の身分証と1年以内のワクチン接種証明書・狂犬病予防接種証明書を持参。未接種の犬は断る場合あり。新規は10歳まで、1か月以内のノミ・ダニ駆除が必要",
       "appearances": [
         [
           "pet-hotel/kanagawa/yokohama-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHt55ab379",
+      "label": "送迎・駐車場",
+      "value": "店舗が入る港山下ナナイロに、来館者向けの有料駐車場（タイムズ港山下ナナイロ）があります。",
+      "appearances": [
+        [
+          "pet-hotel/kanagawa/yokohama-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHt7da8a38",
+      "label": "送迎・駐車場",
+      "value": "向台町の1号店はドッグホテルの送迎あり（有料、時間は要調整）。他の送迎や出張トレーニングと重なる場合は、希望の時間に対応できないことがあります。",
+      "appearances": [
+        [
+          "pet-hotel/tokyo/nishitokyo-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHt85e54f5",
+      "label": "受け入れ",
+      "value": "1年以内の6種以上の混合ワクチン・狂犬病接種証明が必要。ノミ・ダニがいないこととノミ・ダニ・フィラリアの投薬が条件。初回は犬同伴の面談と身分証持参。健康状態により断る場合あり。未避妊は子犬を除き受け入れ停止中。子犬も発情中（出血開始から止血後2～3週間まで）は不可。",
+      "appearances": [
+        [
+          "pet-hotel/kanagawa/ebina-shi/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHt8bc7ea1",
+      "label": "受け入れ",
+      "value": "狂犬病予防接種・混合ワクチン接種の証明書（1年以内）を持参。",
+      "appearances": [
+        [
+          "pet-hotel/tokyo/meguro-ku/index.html",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-hotel",
+      "id": "PHt8bc7ea1",
+      "label": "受付時間",
+      "value": "ホテルは24時間を1泊とし、チェックイン・チェックアウトは8:00～20:00。",
+      "appearances": [
+        [
+          "pet-hotel/tokyo/meguro-ku/index.html",
           1
         ]
       ]
@@ -1640,9 +2708,73 @@
     },
     {
       "category": "pet-sitter",
+      "id": "S-ST0256",
+      "label": "受け入れ",
+      "value": "犬・猫の訪問シッター。初回はお世話日までに自宅での事前打ち合わせが必要。空き状況は日程によります。",
+      "appearances": [
+        [
+          "pet-sitter/saitama/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/saitama.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
+      "id": "S-ST1190",
+      "label": "保険・登録",
+      "value": "動物取扱業：事業者公式プロフィール掲載の標識に「保管 第76-0630号」、有効期間の末日は令和12年9月28日と記載。",
+      "appearances": [
+        [
+          "pet-sitter/saitama/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/saitama.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
       "id": "Sc455524",
       "label": "受け入れ",
       "value": "犬・猫の訪問シッター。初回は打ち合わせと書面契約が必要。短時間コースのお世話は時間内で行える内容に限る",
+      "appearances": [
+        [
+          "pet-sitter/aichi/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/aichi.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
+      "id": "Sc5cbe04",
+      "label": "受け入れ",
+      "value": "犬・猫の訪問シッター。混合ワクチン接種必須、初回対面で可否判断。30kg以上の犬は要相談、断る場合あり。駐車場が必要。",
+      "appearances": [
+        [
+          "pet-sitter/shizuoka/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/shizuoka.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
+      "id": "Sc9182be",
+      "label": "受け入れ",
+      "value": "犬・猫の訪問シッター。初回のお世話までに訪問カウンセリングとカルテ作成。",
       "appearances": [
         [
           "pet-sitter/aichi/index.html",
@@ -1672,12 +2804,144 @@
     },
     {
       "category": "pet-sitter",
+      "id": "Skcf0931",
+      "label": "受け入れ",
+      "value": "猫の訪問シッター。初回は事前訪問、打ち合わせとカルテ作成が必要。希望日の1週間前までの申し込みを案内。",
+      "appearances": [
+        [
+          "pet-sitter/index.html",
+          1
+        ],
+        [
+          "pet-sitter/kyoto/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/kyoto.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
+      "id": "Snk006",
+      "label": "受け入れ",
+      "value": "犬・猫・小動物の訪問シッター。猫は基本枠が2匹までで、3匹目から追加料金。伝染病にかかっている場合や、人に危害を加える恐れがある場合は依頼不可。",
+      "appearances": [
+        [
+          "pet-sitter/ibaraki/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/ibaraki.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
+      "id": "Snk012",
+      "label": "受け入れ",
+      "value": "犬・猫・小動物の訪問シッター。訪問前の打ち合わせで内容を確認。小動物は希望するお世話を相談。大型犬（20kg以上）は追加料金。",
+      "appearances": [
+        [
+          "pet-sitter/ibaraki/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/ibaraki.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
+      "id": "Snk025",
+      "label": "保険・登録",
+      "value": "動物取扱業：事業者公式ページの動物取扱業登録欄に「栃木県動愛セ 11保第017号」と記載。",
+      "appearances": [
+        [
+          "pet-sitter/tochigi/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/tochigi.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
+      "id": "St0751398",
+      "label": "受け入れ",
+      "value": "介護サポートでは猫の訪問または短時間預かりを案内。",
+      "appearances": [
+        [
+          "pet-sitter/tokyo/shibuya-ku/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
+      "id": "St1bf91d9",
+      "label": "保険・登録",
+      "value": "動物取扱業：事業者公式サイトに「保管 21東京都保第007353号」と記載。",
+      "appearances": [
+        [
+          "pet-sitter/tokyo/minato-ku/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
       "id": "St38e92eb",
       "label": "受け入れ",
       "value": "訪問ペットシッターは小型犬・中型犬を案内",
       "appearances": [
         [
           "pet-sitter/tokyo/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
+      "id": "St5842f42",
+      "label": "受付時間",
+      "value": "公式問い合わせページの固定電話は13:00〜18:00。出られない場合があると案内。",
+      "appearances": [
+        [
+          "pet-sitter/tokyo/setagaya-ku/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
+      "id": "St64ae9d2",
+      "label": "受付時間",
+      "value": "訪問開始を6:00〜8:00または20:00〜21:00に指定する場合は早朝・夜間の追加料金がかかります。通常の営業時間や空き状況を示す案内ではありません。",
+      "appearances": [
+        [
+          "pet-sitter/tokyo/chuo-ku/index.html",
           1
         ],
         [
@@ -1736,12 +3000,44 @@
     },
     {
       "category": "pet-sitter",
+      "id": "Stb41e586",
+      "label": "受け入れ",
+      "value": "訪問シッターは小型犬・大型犬の例を案内。事前訪問で顔合わせとカルテ作成。",
+      "appearances": [
+        [
+          "pet-sitter/kanagawa/kawasaki-shi/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/kanagawa.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
       "id": "Stcfa7546",
       "label": "受け入れ",
       "value": "大型・中型・小型犬、猫、小動物の訪問ケアを案内。犬猫は丸一日以上空ける世話を原則不可（猫は自動給餌機・自動トイレがある場合を除く）。鳥や小動物をケージ等から出す世話は不可",
       "appearances": [
         [
           "pet-sitter/kanagawa/yokohama-shi/index.html",
+          1
+        ],
+        [
+          "find-data/pet-sitter/kanagawa.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "pet-sitter",
+      "id": "Ste9ecf89",
+      "label": "受け入れ",
+      "value": "猫の訪問シッター。訪問エリアは七里ガ浜東・稲村ガ崎のみ。",
+      "appearances": [
+        [
+          "pet-sitter/kanagawa/kamakura-shi/index.html",
           1
         ],
         [
@@ -1778,6 +3074,34 @@
         ],
         [
           "find-data/trimming/hokkaido.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "trimming",
+      "id": "G016",
+      "label": "受付時間",
+      "value": "出張トリミングの営業時間9:00〜18:00（時間外も対応可能と公式案内。予約枠は要確認）",
+      "appearances": [
+        [
+          "trimming/chiba/index.html",
+          1
+        ],
+        [
+          "trimming/index.html",
+          1
+        ],
+        [
+          "trimming/tokyo/index.html",
+          1
+        ],
+        [
+          "find-data/trimming/chiba.json",
+          1
+        ],
+        [
+          "find-data/trimming/tokyo.json",
           1
         ]
       ]
@@ -2056,9 +3380,57 @@
     },
     {
       "category": "trimming",
+      "id": "Gstf2b0c62",
+      "label": "休み",
+      "value": "日曜、第1・第3木曜定休",
+      "appearances": [
+        [
+          "trimming/tokyo/setagaya-ku/index.html",
+          1
+        ],
+        [
+          "find-data/trimming/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "trimming",
+      "id": "Gstf2b0c62",
+      "label": "受付時間",
+      "value": "サロン営業時間10:00〜19:00（最終トリミング受付の時刻は公式案内なし）",
+      "appearances": [
+        [
+          "trimming/tokyo/setagaya-ku/index.html",
+          1
+        ],
+        [
+          "find-data/trimming/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "trimming",
       "id": "Gt115b794",
       "label": "受付時間",
       "value": "当日トリミング予約の受付は12:00まで（空きがある場合のみ、事前予約制）",
+      "appearances": [
+        [
+          "trimming/kanagawa/yokohama-shi/index.html",
+          1
+        ],
+        [
+          "find-data/trimming/kanagawa.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "trimming",
+      "id": "Gt115b794",
+      "label": "駐車場・送迎",
+      "value": "白楽店の公式トリミング案内から、近隣の駐車場案内を確認できます。",
       "appearances": [
         [
           "trimming/kanagawa/yokohama-shi/index.html",
@@ -2152,6 +3524,70 @@
     },
     {
       "category": "trimming",
+      "id": "Gt55ab379",
+      "label": "受付時間",
+      "value": "当日トリミング予約の受付は12:00まで（空きがある場合のみ、事前予約制）",
+      "appearances": [
+        [
+          "trimming/kanagawa/yokohama-shi/index.html",
+          1
+        ],
+        [
+          "find-data/trimming/kanagawa.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "trimming",
+      "id": "Gt56b32d9",
+      "label": "休み",
+      "value": "不定休（営業日は公式案内を確認）",
+      "appearances": [
+        [
+          "trimming/tokyo/kodaira-shi/index.html",
+          1
+        ],
+        [
+          "find-data/trimming/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "trimming",
+      "id": "Gt65e33dc",
+      "label": "休み",
+      "value": "不定休",
+      "appearances": [
+        [
+          "trimming/kanagawa/fujisawa-shi/index.html",
+          1
+        ],
+        [
+          "find-data/trimming/kanagawa.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "trimming",
+      "id": "Gt65e33dc",
+      "label": "受付時間",
+      "value": "サロン営業時間は9:00〜18:00。完全予約制。最終受付時刻は掲載されていません。",
+      "appearances": [
+        [
+          "trimming/kanagawa/fujisawa-shi/index.html",
+          1
+        ],
+        [
+          "find-data/trimming/kanagawa.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "trimming",
       "id": "Gt81e87ee",
       "label": "駐車場・送迎",
       "value": "トリミングの送迎は有料。地域・距離により料金が変わり、対応できない場合あり",
@@ -2184,16 +3620,48 @@
     },
     {
       "category": "trimming",
-      "id": "Gt55ab379",
-      "label": "受付時間",
-      "value": "当日トリミング予約の受付は12:00まで（空きがある場合のみ、事前予約制）",
+      "id": "Gtb77b10f",
+      "label": "休み",
+      "value": "不定休（訪問トリミングの休みは公式カレンダー参照）",
       "appearances": [
         [
-          "trimming/kanagawa/yokohama-shi/index.html",
+          "trimming/kanagawa/kawasaki-shi/index.html",
           1
         ],
         [
           "find-data/trimming/kanagawa.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "trimming",
+      "id": "Gte0d4b5b",
+      "label": "休み",
+      "value": "トリマーの来店施術は月に数回。実施日は園にご確認ください。",
+      "appearances": [
+        [
+          "trimming/tokyo/hino-shi/index.html",
+          1
+        ],
+        [
+          "find-data/trimming/tokyo.json",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "trimming",
+      "id": "Gtea8d192",
+      "label": "駐車場・送迎",
+      "value": "店舗の駐車案内図では、コインパーキングの1番を案内しています。料金・利用条件は現地の案内をご確認ください。",
+      "appearances": [
+        [
+          "trimming/tokyo/higashimurayama-shi/index.html",
+          1
+        ],
+        [
+          "find-data/trimming/tokyo.json",
           1
         ]
       ]
