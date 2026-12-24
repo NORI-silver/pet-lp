@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "c66ee8f89da50be4489fa34bf08e8fc2d6c67f4884a5d33ef79191ca798f62d5",
+ "evidence_bundle_sha256": "6af32cf3b09674e6f925c0bd8d0438123345fe429e706c9310a7004fecaa9e38",
  "rows": [
   {
    "category": "dog-trainer",
@@ -5045,12 +5045,458 @@
      "9204b361fa750fc6accc43b31c1b64428bad5466ab22b6b7834bfb70e0668b82"
     ]
    ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gnk056",
+   "label": "駐車場・送迎",
+   "value": "カインズ龍ヶ崎店内の店舗に駐車場があります。",
+   "appearances": [
+    [
+     "find-data/trimming/ibaraki.json",
+     1
+    ],
+    [
+     "trimming/ibaraki/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/ibaraki.json",
+     1,
+     "bind",
+     "0be924fe6a2629a05cb2c96974c56c052e6b05870f091b09c72f42b5611ab686"
+    ],
+    [
+     "trimming/ibaraki/index.html",
+     1,
+     "bind",
+     "0be924fe6a2629a05cb2c96974c56c052e6b05870f091b09c72f42b5611ab686"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "GC002",
+   "label": "受付時間",
+   "value": "出張トリミングの営業時間は9:00〜18:00。",
+   "appearances": [
+    [
+     "find-data/trimming/chiba.json",
+     1
+    ],
+    [
+     "trimming/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/chiba.json",
+     1,
+     "bind",
+     "eb948f7a5c19932233bfbd0bb684c20d7c332b13ed17fb90afadcc700296d0c2"
+    ],
+    [
+     "trimming/chiba/index.html",
+     1,
+     "bind",
+     "eb948f7a5c19932233bfbd0bb684c20d7c332b13ed17fb90afadcc700296d0c2"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "GC002",
+   "label": "駐車場・送迎",
+   "value": "出張トリミング車の駐車場所を自宅や近くで確保できない場合、柏市内の提携ペットホテルの駐車場を手配できる場合があります。予約時に相談。手配料500円〜（出張料金とは別）。",
+   "appearances": [
+    [
+     "find-data/trimming/chiba.json",
+     1
+    ],
+    [
+     "trimming/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/chiba.json",
+     1,
+     "bind",
+     "eb948f7a5c19932233bfbd0bb684c20d7c332b13ed17fb90afadcc700296d0c2"
+    ],
+    [
+     "trimming/chiba/index.html",
+     1,
+     "bind",
+     "eb948f7a5c19932233bfbd0bb684c20d7c332b13ed17fb90afadcc700296d0c2"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "SC012",
+   "label": "保険・登録",
+   "value": "事業者の案内では、動物取扱業の保管登録は千葉市保指第20467号（有効期限：令和9年3月22日）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "26960d463bc80e2d78a1ec4d0727d15eac30622ad5bf53b150f6c1eb37b06403"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "26960d463bc80e2d78a1ec4d0727d15eac30622ad5bf53b150f6c1eb37b06403"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "SC002",
+   "label": "保険・登録",
+   "value": "事業者の案内では、動物取扱業の保管登録は20－野健福1371-5（有効期限：令和13年3月30日）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "97c77704efd3f35f83781c78f67ddb0d4a1583e55f551c3b52b8a3c993ac0e33"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "97c77704efd3f35f83781c78f67ddb0d4a1583e55f551c3b52b8a3c993ac0e33"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk039",
+   "label": "保険・登録",
+   "value": "事業者の案内では、動物取扱業の保管登録は茨城県3366号（有効期限：令和12年4月13日）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1,
+     "bind",
+     "34a6df67f33c510f64a21615a5af06225dbfb0986d081dfb2b0851a34fe2f627"
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1,
+     "bind",
+     "34a6df67f33c510f64a21615a5af06225dbfb0986d081dfb2b0851a34fe2f627"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk037",
+   "label": "保険・登録",
+   "value": "前橋市の登録簿では動物取扱業の保管登録は010000-21-20。事業者の案内では、有効期限は令和13年8月25日。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/gunma.json",
+     1
+    ],
+    [
+     "pet-sitter/gunma/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/gunma.json",
+     1,
+     "bind",
+     "e80666b0e4739c36941c08907e76f3e8c11bfbe5972dda998da412d0d1b74e6a"
+    ],
+    [
+     "pet-sitter/gunma/index.html",
+     1,
+     "bind",
+     "e80666b0e4739c36941c08907e76f3e8c11bfbe5972dda998da412d0d1b74e6a"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gsta7e99fe",
+   "label": "受付時間",
+   "value": "共通の電話問い合わせ受付は10:00〜19:00（店休日を除く）。トリミングは完全予約制で、予約は公式LINEから。",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/itabashi-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "f08ee99074fe5be75b40ccc08a911fa3572cef4df470fa41ed97642ee341313c"
+    ],
+    [
+     "trimming/tokyo/itabashi-ku/index.html",
+     1,
+     "bind",
+     "f08ee99074fe5be75b40ccc08a911fa3572cef4df470fa41ed97642ee341313c"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT022",
+   "label": "受付時間",
+   "value": "電話での予約受付は平日・土日祝とも8:00〜21:00。平日は折り返しの案内があります。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "15cd67714129c1028722b276b84634814f9340484f6d619123f76e208b3f0d33"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "15cd67714129c1028722b276b84634814f9340484f6d619123f76e208b3f0d33"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT022",
+   "label": "保険・登録",
+   "value": "動物取扱業の保管登録は北海道第012320494号。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "15cd67714129c1028722b276b84634814f9340484f6d619123f76e208b3f0d33"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "15cd67714129c1028722b276b84634814f9340484f6d619123f76e208b3f0d33"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk030",
+   "label": "受付時間",
+   "value": "訪問シッターの営業時間は6:00〜10:00、15:00〜19:00。電話で問い合わせる場合は録音メッセージを残し、折り返しを待つよう案内しています。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tochigi.json",
+     1
+    ],
+    [
+     "pet-sitter/tochigi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tochigi.json",
+     1,
+     "bind",
+     "a682e83bcabe665a274f884d54f68adfd9e668f760967828c2ee72eff859915a"
+    ],
+    [
+     "pet-sitter/tochigi/index.html",
+     1,
+     "bind",
+     "a682e83bcabe665a274f884d54f68adfd9e668f760967828c2ee72eff859915a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH074",
+   "label": "料金",
+   "value": "ホテル料金表の1泊は猫・小型犬（8kgまで）3,850円、中型犬（8.1〜20kg）4,400円、大型犬（20.1kg〜）5,500円〜。お盆は別料金、年末年始は利用できません。食事を持参しない場合は別料金です。",
+   "appearances": [
+    [
+     "pet-hotel/osaka/sakai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/osaka/sakai-shi/index.html",
+     1,
+     "bind",
+     "e29a14d401a633ee6c3dbee76f39986d079d62cb944805ca5588d7fb18193fc1"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH074",
+   "label": "受け入れ",
+   "value": "猫と犬の宿泊・半日預かりは電話で事前予約が必要です。混合ワクチン・狂犬病ワクチン接種とノミ・マダニ予防について案内があります。年末年始は実施していません。",
+   "appearances": [
+    [
+     "pet-hotel/osaka/sakai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/osaka/sakai-shi/index.html",
+     1,
+     "bind",
+     "e29a14d401a633ee6c3dbee76f39986d079d62cb944805ca5588d7fb18193fc1"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC005",
+   "label": "受け入れ",
+   "value": "犬の宿泊・一時預かりの料金表は体重30kg未満までの区分を案内。お泊まりには、1年以内の狂犬病予防注射済証と混合ワクチン接種証明（混合は1年以内の抗体検査結果でも可）が必要です。重い持病や歩行困難などで介護が必要な犬は対象外。10歳以上は健康状態を確認のうえ電話で相談。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/matsudo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/matsudo-shi/index.html",
+     1,
+     "bind",
+     "78f856b90bf78ed60e7c34e08b4b835ae86a05b49d6fef07ae91ae66904708fc"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHc8fcb1a",
+   "label": "休み",
+   "value": "ホテルは年中無休と案内されています。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/yamanashi.json",
+     1
+    ],
+    [
+     "pet-hotel/yamanashi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/yamanashi.json",
+     1,
+     "bind",
+     "850efa1322f0c9cef5ed1ec933090f33db2487fa1040a7adff61971a6a39c348"
+    ],
+    [
+     "pet-hotel/yamanashi/index.html",
+     1,
+     "bind",
+     "850efa1322f0c9cef5ed1ec933090f33db2487fa1040a7adff61971a6a39c348"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt764c0f2",
+   "label": "料金",
+   "value": "公式のお泊り料金表は小型犬5,000円、中型犬5,500円、大型犬6,500円。会員は20％引き（単品メニュー・オプションを除く）。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/itabashi-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/itabashi-ku/index.html",
+     1,
+     "bind",
+     "4f2bd156c0be40b47848930ed7be7c68564908df8a9b644b8987907112152140"
+    ]
+   ]
   }
  ],
  "compact": [
   [
    "pet-hotel",
    "PHc1c1433",
+   "pet-hotel/index.html",
+   1
+  ],
+  [
+   "pet-hotel",
+   "PHc8fcb1a",
    "pet-hotel/index.html",
    1
   ]
