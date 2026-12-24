@@ -3208,3 +3208,7 @@ print("orphan_labels", orphan_labels.normalize(ROOT), "pages")
 # tools/rules_baseline.json から消す（いちばん最後。新しい違反で止めるのは seo-check.yml の rules_check.py）
 import rules_check
 print("rules_check 直って消した", rules_check.prune(ROOT))
+
+# 最後に固定行を表示する。旧クライアントは旧データを読む。
+import fixedcard_rows
+print("fixedcard_rows", fixedcard_rows.build(ROOT), "static/finder")
