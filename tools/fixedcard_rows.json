@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "f0efadff82b803ea7bc64e9bde26558c0ece0bbaa70c6db4061cd658b8900a13",
+ "evidence_bundle_sha256": "85acf47033706f4e754ed4dc8a98a161cb143520e61e1039cf046751dbb593d9",
  "rows": [
   {
    "category": "dog-trainer",
@@ -5525,6 +5525,236 @@
      "5140bea7b9c89f8439a0343cf578f4a05c24f292c64361f385eeb103e4948e45"
     ]
    ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHc3bd14e",
+   "label": "休み",
+   "value": "店舗の営業案内では不定休です。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/nagano.json",
+     1
+    ],
+    [
+     "pet-hotel/nagano/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/nagano.json",
+     1,
+     "bind",
+     "6cae9fde61014bbe8173aa45225de126f22c7ef1fdce2b9c8f158b2c27cc8fb7"
+    ],
+    [
+     "pet-hotel/nagano/index.html",
+     1,
+     "bind",
+     "6cae9fde61014bbe8173aa45225de126f22c7ef1fdce2b9c8f158b2c27cc8fb7"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHc3bd14e",
+   "label": "受け入れ",
+   "value": "ドッグホテルは小型犬・中型犬・大型犬の日帰りと宿泊（最大7泊）を案内しています。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/nagano.json",
+     1
+    ],
+    [
+     "pet-hotel/nagano/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/nagano.json",
+     1,
+     "bind",
+     "6cae9fde61014bbe8173aa45225de126f22c7ef1fdce2b9c8f158b2c27cc8fb7"
+    ],
+    [
+     "pet-hotel/nagano/index.html",
+     1,
+     "bind",
+     "6cae9fde61014bbe8173aa45225de126f22c7ef1fdce2b9c8f158b2c27cc8fb7"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHd5c90da1",
+   "label": "休み",
+   "value": "ペットホテルは年中無休です。店舗の定休日は月曜日です。",
+   "appearances": [
+    [
+     "pet-hotel/hiroshima/hiroshima-shi/index.html",
+     1
+    ],
+    [
+     "pet-hotel/hiroshima/phd5c90da1/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/hiroshima/hiroshima-shi/index.html",
+     1,
+     "bind",
+     "51fe32e0bf0a9695dbdf34c8e5da574868d6ce8854432f35a313dab10fb3b20d"
+    ],
+    [
+     "pet-hotel/hiroshima/phd5c90da1/index.html",
+     1,
+     "bind",
+     "ee45315625735428b2662a48c5df3ad976c84a3b48bbdeb1741a61d2a4841f35"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHd31677bc",
+   "label": "休み",
+   "value": "ペットホテルは無休です。店舗の定休日は火曜日です。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/oita.json",
+     1
+    ],
+    [
+     "pet-hotel/oita/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/oita.json",
+     1,
+     "bind",
+     "1cbe6a2fc1c75e5c08337b48ace6aa562976f130edcf9ad627f689eaa6b4f146"
+    ],
+    [
+     "pet-hotel/oita/index.html",
+     1,
+     "bind",
+     "1cbe6a2fc1c75e5c08337b48ace6aa562976f130edcf9ad627f689eaa6b4f146"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHd31677bc",
+   "label": "受け入れ",
+   "value": "犬（小型犬・中型犬・大型犬・超大型犬）と猫を預かります。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/oita.json",
+     1
+    ],
+    [
+     "pet-hotel/oita/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/oita.json",
+     1,
+     "bind",
+     "1cbe6a2fc1c75e5c08337b48ace6aa562976f130edcf9ad627f689eaa6b4f146"
+    ],
+    [
+     "pet-hotel/oita/index.html",
+     1,
+     "bind",
+     "1cbe6a2fc1c75e5c08337b48ace6aa562976f130edcf9ad627f689eaa6b4f146"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH074",
+   "label": "休み",
+   "value": "年末年始はペットホテルを実施していません。",
+   "appearances": [
+    [
+     "pet-hotel/osaka/sakai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/osaka/sakai-shi/index.html",
+     1,
+     "bind",
+     "e29a14d401a633ee6c3dbee76f39986d079d62cb944805ca5588d7fb18193fc1"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH074",
+   "label": "受付時間",
+   "value": "ペットホテルのお預け・お迎えは診察時間内にお願いします。",
+   "appearances": [
+    [
+     "pet-hotel/osaka/sakai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/osaka/sakai-shi/index.html",
+     1,
+     "bind",
+     "e29a14d401a633ee6c3dbee76f39986d079d62cb944805ca5588d7fb18193fc1"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHde85cc2f",
+   "label": "送迎・駐車場",
+   "value": "唐津本店の駐車場は30台分あります。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/saga.json",
+     1
+    ],
+    [
+     "pet-hotel/saga/index.html",
+     1
+    ],
+    [
+     "pet-hotel/saga/phde85cc2f/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/saga.json",
+     1,
+     "bind",
+     "5a3ac2adee375f1ed648ab45b6cc6659ea75645cd29edb93eb09f356ffc57663"
+    ],
+    [
+     "pet-hotel/saga/index.html",
+     1,
+     "bind",
+     "5a3ac2adee375f1ed648ab45b6cc6659ea75645cd29edb93eb09f356ffc57663"
+    ],
+    [
+     "pet-hotel/saga/phde85cc2f/index.html",
+     1,
+     "bind",
+     "feb317f12fb3ec898ac997a7cfb7e4999951dd3dd0622e35fb00499ee15e0787"
+    ]
+   ]
   }
  ],
  "compact": [
@@ -5537,6 +5767,12 @@
   [
    "pet-hotel",
    "PHc8fcb1a",
+   "pet-hotel/index.html",
+   1
+  ],
+  [
+   "pet-hotel",
+   "PHc3bd14e",
    "pet-hotel/index.html",
    1
   ]
