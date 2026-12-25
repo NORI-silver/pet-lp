@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "54447a34afeee5bbfca7aeb381fa4a729f5ebdd0d2c3920f5be74a6545197fb7",
+ "evidence_bundle_sha256": "06d3590f93bd3e1c46de8e433e5155b5fe6ee65f90fdcf3e27e7bbce373eb82c",
  "rows": [
   {
    "category": "dog-trainer",
@@ -8923,6 +8923,136 @@
      1,
      "bind",
      "7510957ef58be1c606d2d8fe1b08cde3ff1c269b8c9b578bce63a09ac4dc4747"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-HT157",
+   "label": "休み",
+   "value": "木曜定休です。ペットホテルは臨時休業日もあるため、予約時にご確認ください。",
+   "appearances": [
+    [
+     "pet-hotel/miyagi/ph-ht157/index.html",
+     1
+    ],
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/miyagi/ph-ht157/index.html",
+     1,
+     "bind",
+     "56d54a7f6457ea2dd54d3b2fddc00c98c1b3dc617acb3288e91a5870e27a51a0"
+    ],
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1,
+     "bind",
+     "e08a740acdb118224f483a507424b40a7c055fc773e3895acbd4f8569ad3e41a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-HT157",
+   "label": "受付時間",
+   "value": "店舗の営業時間は9:00〜18:00です。",
+   "appearances": [
+    [
+     "pet-hotel/miyagi/ph-ht157/index.html",
+     1
+    ],
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/miyagi/ph-ht157/index.html",
+     1,
+     "bind",
+     "56d54a7f6457ea2dd54d3b2fddc00c98c1b3dc617acb3288e91a5870e27a51a0"
+    ],
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1,
+     "bind",
+     "e08a740acdb118224f483a507424b40a7c055fc773e3895acbd4f8569ad3e41a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-HT115",
+   "label": "休み",
+   "value": "施設は年末年始に休業します。その他の休業日は施設にご確認ください。",
+   "appearances": [
+    [
+     "pet-hotel/hokkaido/hakodate-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/hokkaido/hakodate-shi/index.html",
+     1,
+     "bind",
+     "cedce21ef3252d80d8a6feff4e9150f541b40c641934c18523e99b3e9b821da8"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt83f2b6b",
+   "label": "休み",
+   "value": "通常の定休日（火曜・木曜）はチェックイン・チェックアウトができません。定休日をまたぐ宿泊には休業日料金がかかります。臨時休業は公式のお知らせをご確認ください。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/hachioji-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/hachioji-shi/index.html",
+     1,
+     "bind",
+     "db8b330803851256b4e882298c152ebe6da5d6170fb6ade89f641f92b9849a73"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHk3b2ee3",
+   "label": "休み",
+   "value": "施設は不定休です。",
+   "appearances": [
+    [
+     "pet-hotel/kyoto/kyoto-shi/index.html",
+     1
+    ],
+    [
+     "pet-hotel/kyoto/phk3b2ee3/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kyoto/kyoto-shi/index.html",
+     1,
+     "bind",
+     "7a1be4a6a1c7b180af93b0ed298cee9109fdb08f7147cb3555248f613eca3a31"
+    ],
+    [
+     "pet-hotel/kyoto/phk3b2ee3/index.html",
+     1,
+     "bind",
+     "5b5974fd429bb7492015beec9c52d1a4084507e3b2f507074f0e9fdac65579d8"
     ]
    ]
   }
