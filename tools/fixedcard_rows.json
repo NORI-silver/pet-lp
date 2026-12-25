@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "5a107362a9100d543b9daabc0accc51a3233eef2c82dfb1fdf2d04003bc42882",
+ "evidence_bundle_sha256": "5e017b86b9724ccca6a62d3d89c6abd253a65a61c3ad7190dcc0ef13bde65447",
  "rows": [
   {
    "category": "dog-trainer",
@@ -10103,6 +10103,46 @@
      1,
      "bind",
      "935ffd5139587c5585bc1e58713f4e576cbc59c5c3102e643612ffadeeda6630"
+    ]
+   ]
+  },
+  {
+   "category": "dog-trainer",
+   "id": "T-HT015",
+   "label": "受付時間",
+   "value": "毎日8:00〜22:00（事業者公式LINE掲載の営業時間。レッスンの予約枠は要確認）",
+   "appearances": [
+    [
+     "dog-trainer/hokkaido/sapporo-shi/index.html",
+     1
+    ],
+    [
+     "find-data/dog-trainer/hokkaido.json",
+     1
+    ]
+   ]
+  },
+  {
+   "category": "dog-trainer",
+   "id": "T120",
+   "label": "受付時間",
+   "value": "毎日9:00〜18:00（事業者公式LINE掲載の営業時間。レッスンの予約枠は要確認）",
+   "appearances": [
+    [
+     "dog-trainer/kanagawa/index.html",
+     1
+    ],
+    [
+     "dog-trainer/tokyo/index.html",
+     1
+    ],
+    [
+     "find-data/dog-trainer/kanagawa.json",
+     1
+    ],
+    [
+     "find-data/dog-trainer/tokyo.json",
+     1
     ]
    ]
   }
