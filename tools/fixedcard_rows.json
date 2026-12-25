@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "5e017b86b9724ccca6a62d3d89c6abd253a65a61c3ad7190dcc0ef13bde65447",
+ "evidence_bundle_sha256": "c1de3dbc9bedc9c9655ec5db12668bf56ad97cf462f122147f7cdc4e72fb4aa8",
  "rows": [
   {
    "category": "dog-trainer",
@@ -10143,6 +10143,186 @@
     [
      "find-data/dog-trainer/tokyo.json",
      1
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt9d68ca4",
+   "label": "受け入れ",
+   "value": "事前登録と有料カウンセリングが必要です。カウンセリングは利用予定の3週間前までに受けるよう案内されています。終了後に予約を受け付けます。犬の状況によってはお断りする場合があります。初回はGW・7/20〜8/31・12/28〜1/3の利用・予約はできません。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/machida-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/machida-shi/index.html",
+     1,
+     "bind",
+     "ff222fb99e86b5b43b74ad80f2a95ff90eb2fca9ce6a731ca59c9d8a95aefe41"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt30bcad5",
+   "label": "受け入れ",
+   "value": "ペットホテルは予約制です。混合ワクチン・狂犬病予防接種とノミ・ダニ駆除への協力をお願いしています。かかりつけがある場合は持病・既往歴・投薬歴を申告してください。必要に応じ、診察のうえ利用を中止・延期する場合があります。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/machida-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/machida-shi/index.html",
+     1,
+     "bind",
+     "c27b241dac65a96b76665d8e1de9d31d48151e73cd46864cf62fff382ca249fd"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt8be7009",
+   "label": "受付時間",
+   "value": "定休日（月曜・木曜）のホテルのお預かり・お迎えは、10:00〜11:00または17:00〜18:00です。お預かり・お迎えそれぞれに1,100円かかります。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/tokyo.json",
+     1
+    ],
+    [
+     "pet-hotel/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/tokyo.json",
+     1,
+     "bind",
+     "2660d892d1ae936f2cf677bf83aba243014a60887fcbe0356c9ea7a3223e3b94"
+    ],
+    [
+     "pet-hotel/tokyo/index.html",
+     1,
+     "bind",
+     "2660d892d1ae936f2cf677bf83aba243014a60887fcbe0356c9ea7a3223e3b94"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt8be7009",
+   "label": "送迎・駐車場",
+   "value": "お客様専用の駐車場があります。②・③・⑦・⑧の区画をご利用ください。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/tokyo.json",
+     1
+    ],
+    [
+     "pet-hotel/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/tokyo.json",
+     1,
+     "bind",
+     "2660d892d1ae936f2cf677bf83aba243014a60887fcbe0356c9ea7a3223e3b94"
+    ],
+    [
+     "pet-hotel/tokyo/index.html",
+     1,
+     "bind",
+     "2660d892d1ae936f2cf677bf83aba243014a60887fcbe0356c9ea7a3223e3b94"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt43137f6",
+   "label": "送迎・駐車場",
+   "value": "ホテル利用時に提携のDoogo送迎を利用できます。片道・往復に対応しています。施設の初回利用時は来店が必要で、送迎を利用できるのは施設利用の2回目以降です。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/meguro-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/meguro-ku/index.html",
+     1,
+     "bind",
+     "25c9d81ecf8b1ceed87e963b280d567d8863cc7a67c55920b521c7f07408bee6"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHk05fec8",
+   "label": "受け入れ",
+   "value": "堺市の動物取扱業登録簿には、保管業の内容として犬のホテルが記載されています。",
+   "appearances": [
+    [
+     "pet-hotel/osaka/sakai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/osaka/sakai-shi/index.html",
+     1,
+     "bind",
+     "2c1af1e4f05b9459367291193b91f4a7e237cd70e18d3103399626c510b14a9c"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHcc0beeb",
+   "label": "休み",
+   "value": "公式案内の通常営業時間は月曜〜日曜の9:00〜17:00です。臨時休業の有無は予約時にご確認ください。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/aichi.json",
+     1
+    ],
+    [
+     "pet-hotel/aichi/index.html",
+     1
+    ],
+    [
+     "pet-hotel/aichi/phcc0beeb/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/aichi.json",
+     1,
+     "bind",
+     "57b51eecd943c45024916cd92d78a3f8c9f7625d8f592e3f69a8a0e3d48a31e0"
+    ],
+    [
+     "pet-hotel/aichi/index.html",
+     1,
+     "bind",
+     "57b51eecd943c45024916cd92d78a3f8c9f7625d8f592e3f69a8a0e3d48a31e0"
+    ],
+    [
+     "pet-hotel/aichi/phcc0beeb/index.html",
+     1,
+     "bind",
+     "5140bea7b9c89f8439a0343cf578f4a05c24f292c64361f385eeb103e4948e45"
     ]
    ]
   }
