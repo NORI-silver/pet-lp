@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "438f10ad89e1d9d63946856378cbf19b51b8830cc4db18b9b5a13bb5bdb900d8",
+ "evidence_bundle_sha256": "bd233ff1ca3c8a421720af2dc29cb8919433c86eabd04b8794808d1c6a789225",
  "rows": [
   {
    "category": "dog-trainer",
@@ -6073,6 +6073,96 @@
      1,
      "bind",
      "feb317f12fb3ec898ac997a7cfb7e4999951dd3dd0622e35fb00499ee15e0787"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC097",
+   "label": "受付時間",
+   "value": "通常の営業時間は9:00〜18:00です。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/sakura-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/sakura-shi/index.html",
+     1,
+     "bind",
+     "74da1771866472777adfbbf765cdbda1bde9845f98c48c869cadee1c0faf32ea"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt01f8cce",
+   "label": "受け入れ",
+   "value": "本年度の予防接種を終えているようお願いしています。持病・体調不良・けが・かみ癖のある犬は預かれない場合があります。高齢犬は健康状態を確認し、預かれない場合があります。預かりは3頭までです。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/ebina-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/ebina-shi/index.html",
+     1,
+     "bind",
+     "fd0ecf0d9c0902d643cd0c39b226939c5e1a5ddc9c9252bd067d6a314e8b9fd5"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gm9c370bf",
+   "label": "休み",
+   "value": "年中無休",
+   "appearances": [
+    [
+     "trimming/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "trimming/index.html",
+     1,
+     "bind",
+     "65f33d56eb43efc87c14419b585368ba5e138c7e55a8871b7cfac47da5c9a83c"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gt05e00b2",
+   "label": "受付時間",
+   "value": "事業者サイト記載の営業時間は10:00〜18:00です。",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "8124ffe9d286372a60120f8be7bce2c2e103a308e4918006f2e5facf14500806"
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "8124ffe9d286372a60120f8be7bce2c2e103a308e4918006f2e5facf14500806"
     ]
    ]
   }
