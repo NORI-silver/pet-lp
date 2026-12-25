@@ -46,7 +46,7 @@ head: "トリミングの予約について教えてください。", tail: "空
 }
 };
 var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.6 3.6 7.4-7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-var st = document.createElement("link"); st.rel = "stylesheet"; st.href = "/facility.css?v=3"; document.head.appendChild(st);
+var st = document.createElement("link"); st.rel = "stylesheet"; st.href = "/facility.css?v=4"; document.head.appendChild(st);
 
 function siteUrl(u, cat){
 try { var x = new URL(u); x.searchParams.set("utm_source", "pet.shiokonbu.com"); x.searchParams.set("utm_medium", "referral"); x.searchParams.set("utm_campaign", CAMP[cat] || "info_cards"); return x.toString(); } catch (e) { return u; }
@@ -66,7 +66,7 @@ var send = function(fid, fname){
 var o = fid !== me, tp = {cat: x.cat, id: fid, pref: prefOf(x.card), from: o ? "facility_alt" : "facility"};
 track("inquiry_submit", tp);
 fetch(x.GAS, {method: "POST", body: new URLSearchParams(x.body(fid, fname, o))}).then(function(r){ return r.json(); }).then(function(j){
-if (j && j.ok) { alt.hidden = true; ms.textContent = x.partner && !o ? "送信しました。お返事はメールでお知らせします。申込みまでは確定しません。" : j.status === "sent" ? (o ? fname : "施設") + "へ送信しました。予約は未確定です。" : (o ? fname + "への問い合わせを" : "") + "受け付けました。施設への送信は未確認です。予約は未確定です。" + (x.cat === "hotel" ? "お急ぎならほかの施設もご検討ください。" : ""); track("generate_lead", tp); return; }
+if (j && j.ok) { alt.hidden = true; ms.textContent = j.results ? j.count + "施設にお問い合わせしました。お返事はメールでお知らせします。予約は未確定です。" : x.partner && !o ? "送信しました。お返事はメールでお知らせします。申込みまでは確定しません。" : j.status === "sent" ? (o ? fname : "施設") + "へ送信しました。予約は未確定です。" : (o ? fname + "への問い合わせを" : "") + "受け付けました。施設への送信は未確認です。予約は未確定です。" + (x.cat === "hotel" ? "お急ぎならほかの施設もご検討ください。" : ""); track("generate_lead", tp); return; }
 var why = String(j && j.error || "unknown").slice(0, 40), nx = x.alts.filter(function(a){ return tried.indexOf(a) < 0; })[0];
 track("inquiry_fail", {cat: x.cat, id: fid, from: tp.from, reason: why});
 if (why === "too_late") { sd.disabled = false; ms.textContent = "希望日時までにお返事が間に合わないため送れません。日時を先にしてお試しください。"; return; }
@@ -84,7 +84,7 @@ var formModule;
 function openAsk(card, button){
 if (button.disabled) return;
 button.disabled = true;
-if (!formModule) formModule = import("/facility-form.js?v=5");
+if (!formModule) formModule = import("/facility-form.js?v=6");
 formModule.then(function(m){
 m.openAsk(card, {CONF: CONF, NOSITE: NOSITE, extOk: extOk, canSend: canSend,
   track: track, siteUrl: siteUrl, hostOf: hostOf, prefOf: prefOf, el: el, askChain: askChain});
