@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "06d3590f93bd3e1c46de8e433e5155b5fe6ee65f90fdcf3e27e7bbce373eb82c",
+ "evidence_bundle_sha256": "5a107362a9100d543b9daabc0accc51a3233eef2c82dfb1fdf2d04003bc42882",
  "rows": [
   {
    "category": "dog-trainer",
@@ -9053,6 +9053,1056 @@
      1,
      "bind",
      "5b5974fd429bb7492015beec9c52d1a4084507e3b2f507074f0e9fdac65579d8"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST0687",
+   "label": "来てくれる地域",
+   "value": "公式サイトで、宮代町・杉戸町・春日部市・久喜市・白岡市のペットシッターとして案内。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "aa1c91a77fe7c746aec9aba3e88c5386d0e4fab3547eb1bb920719b5355329d6"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "aa1c91a77fe7c746aec9aba3e88c5386d0e4fab3547eb1bb920719b5355329d6"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST1371",
+   "label": "受付時間",
+   "value": "電話での問い合わせ：11:00～14:00。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "d4280414fac22a271078149b508d81c7edd2d8b9fab95e53126a495a600922bd"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "d4280414fac22a271078149b508d81c7edd2d8b9fab95e53126a495a600922bd"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST1660",
+   "label": "来てくれる地域",
+   "value": "川越市・ふじみ野市・狭山市などを中心に活動。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "67664a6e6bd3f902eaced0fe49b704b368fb4e814fec3258203a99d26f6be8b8"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "67664a6e6bd3f902eaced0fe49b704b368fb4e814fec3258203a99d26f6be8b8"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST1754",
+   "label": "来てくれる地域",
+   "value": "川口市・元郷・領家、埼玉県内の京浜東北線沿線、埼玉高速鉄道・東京メトロ南北線沿線を公式サイトに掲載。その他の地域は要相談。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "ce54421a92903771e3ecd4567a46b6520bce776f943fd9e22bfebf955cc44c31"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "ce54421a92903771e3ecd4567a46b6520bce776f943fd9e22bfebf955cc44c31"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S070",
+   "label": "保険・登録",
+   "value": "湘南西エリアの公式ページに、所属店「平塚・茅ヶ崎北店」の動物取扱業（保管）として動愛第230238号、有効期限2028年11月6日と掲載。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "2e8b340933053e702072b005af7df8b6de2f5046f7afd9daceaccb4e234a7a96"
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1,
+     "bind",
+     "2e8b340933053e702072b005af7df8b6de2f5046f7afd9daceaccb4e234a7a96"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk028",
+   "label": "保険・登録",
+   "value": "公式サイトに動物取扱業（保管）：茨城県第1677号、有効期限2029年3月2日と掲載。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1,
+     "bind",
+     "71611c3dc329fdf27f9a9b6b0cdfdf6d5af19d210dad32970ce60e7c61792782"
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1,
+     "bind",
+     "71611c3dc329fdf27f9a9b6b0cdfdf6d5af19d210dad32970ce60e7c61792782"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St0268419",
+   "label": "保険・登録",
+   "value": "公式サイトに動物取扱業（保管）：51-0193、有効期限2030年8月24日と掲載。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "e6b0ca48913995d146a3d81b078b5b9111d2901a94dc207734fb9a73e4ef342e"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "e6b0ca48913995d146a3d81b078b5b9111d2901a94dc207734fb9a73e4ef342e"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St0efd859",
+   "label": "保険・登録",
+   "value": "公式サイトに動物取扱業（保管）：川崎市4宮保第3号、有効期限2028年3月7日と掲載。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "9650b54fe1e67a02caf5127d14ac0a383497e6cd35fcefca54166c25de40c29b"
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1,
+     "bind",
+     "9650b54fe1e67a02caf5127d14ac0a383497e6cd35fcefca54166c25de40c29b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St0efd859",
+   "label": "受付時間",
+   "value": "電話9:00～23:00、LINEは24時間受付。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "9650b54fe1e67a02caf5127d14ac0a383497e6cd35fcefca54166c25de40c29b"
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1,
+     "bind",
+     "9650b54fe1e67a02caf5127d14ac0a383497e6cd35fcefca54166c25de40c29b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St245f92c",
+   "label": "保険・登録",
+   "value": "公式サイトに動物取扱業（保管）：10-0258、有効期限2030年7月10日と掲載。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "5500b2dac5132bd2f576a2fcaa809516a36858ca0852dd2e57d370ae79a80ccf"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "5500b2dac5132bd2f576a2fcaa809516a36858ca0852dd2e57d370ae79a80ccf"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St554946a",
+   "label": "保険・登録",
+   "value": "公式サイトに動物取扱業（保管）：第220111号、有効期限2027年5月29日と掲載。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "a8e812f17df98bc833e2ec30ca1fce91fb6d74f003505a6548951e638ca38191"
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1,
+     "bind",
+     "a8e812f17df98bc833e2ec30ca1fce91fb6d74f003505a6548951e638ca38191"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St7d90df2",
+   "label": "保険・登録",
+   "value": "公式サイトに動物取扱業（保管）：82-0149、有効期限2028年11月30日と掲載。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "768e9ae9a95213d409a80105de69a1d58a97443d542909a6bccd7ecab176eb76"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "768e9ae9a95213d409a80105de69a1d58a97443d542909a6bccd7ecab176eb76"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St8341213",
+   "label": "受付時間",
+   "value": "電話：平日8:00～20:00。メール：24時間受付。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "f8c853540d36cb1c37a41d7366ddf9a732f2a2b8fa2c7a8e0cc2ec5dd0a77521"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "f8c853540d36cb1c37a41d7366ddf9a732f2a2b8fa2c7a8e0cc2ec5dd0a77521"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St883d2e6",
+   "label": "受付時間",
+   "value": "電話：8:00～20:00。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "2dd03d1f8796a18fd7317c22507fc549a6aa696c7f60762981339c88f688e08f"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "2dd03d1f8796a18fd7317c22507fc549a6aa696c7f60762981339c88f688e08f"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stcf175af",
+   "label": "保険・登録",
+   "value": "公式サイトに動物取扱業（保管）：動愛第210455号、有効期限2027年2月16日と掲載。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "193ef0e54dcae0bb9ddbfe5b8f9db7b99c61ed3ed2d3f2fd5aff9c3bf4c3c145"
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1,
+     "bind",
+     "193ef0e54dcae0bb9ddbfe5b8f9db7b99c61ed3ed2d3f2fd5aff9c3bf4c3c145"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S188",
+   "label": "受付時間",
+   "value": "日本ペットシッターサービスの西新宿・中野店ページでは、ぽち乃家の電話受付を9:00〜20:00と案内。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "18c2ef152ff45e03c568fe12d02e4e8f0c148377317e42f74c461e7a86c20594"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "18c2ef152ff45e03c568fe12d02e4e8f0c148377317e42f74c461e7a86c20594"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stb41e586",
+   "label": "保険・登録",
+   "value": "川崎市登録台帳（2026年9月30日現在）に動物取扱業（保管）川崎市29麻保第2号と掲載。事業者公式の標識では有効期限2027年10月17日。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "16be8b6d654d6a7e45e49bb04359c44f7cd52fb0e3aa8db1741838ff95240e4e"
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1,
+     "bind",
+     "16be8b6d654d6a7e45e49bb04359c44f7cd52fb0e3aa8db1741838ff95240e4e"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stc2887d1",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：川崎市2多保第8号（川崎市登録台帳、2026年9月30日現在）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "38094f6b9942b184418b0c286034b8aefc51e686a3c73ad2388a2ef773ac04f6"
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1,
+     "bind",
+     "38094f6b9942b184418b0c286034b8aefc51e686a3c73ad2388a2ef773ac04f6"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St140abb7",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：川崎市6高保第1号（川崎市登録台帳、2026年9月30日現在）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "cd9a966f918771084d2a7f12e1ce296c59ed3bc17b64a017284e549813b7eedc"
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1,
+     "bind",
+     "cd9a966f918771084d2a7f12e1ce296c59ed3bc17b64a017284e549813b7eedc"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St77b37bf",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：30-0267（横浜市登録簿、2026年9月25日現在）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "dffa6d21d93e86b264385f6b293e9d1a6641febc30db89065c8c6e7c67f9254b"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "dffa6d21d93e86b264385f6b293e9d1a6641febc30db89065c8c6e7c67f9254b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St5434c89",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：260073（神奈川県登録簿、2026年9月30日現在）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "6f1e7b064d6e1956dbd4f69029b8461a47bfd7e99f7f9617e7bf5c6d97aea655"
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1,
+     "bind",
+     "6f1e7b064d6e1956dbd4f69029b8461a47bfd7e99f7f9617e7bf5c6d97aea655"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stf805da5",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：210329（神奈川県登録簿、2026年9月30日現在）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "9ea93e074c0a960cb4ebeed9911c6f08f99ae3ca4d09d24ab0f4da6dc68ae9df"
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1,
+     "bind",
+     "9ea93e074c0a960cb4ebeed9911c6f08f99ae3ca4d09d24ab0f4da6dc68ae9df"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST0507",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：68-0233（埼玉県登録簿、2026年10月16日現在）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "b575923ee9f38680e1c2644a9bec5186e55bf6f0da5b89e4087b31afa7d7ffc8"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "b575923ee9f38680e1c2644a9bec5186e55bf6f0da5b89e4087b31afa7d7ffc8"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St8ae2b58",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：230072（神奈川県登録簿、2026年9月30日現在）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/kamakura-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "6aa5e8c94a69b207d1bb60f5a35b2ae655b0cc0e804b5d5e466fdeb02ad8e810"
+    ],
+    [
+     "pet-sitter/kanagawa/kamakura-shi/index.html",
+     1,
+     "bind",
+     "6aa5e8c94a69b207d1bb60f5a35b2ae655b0cc0e804b5d5e466fdeb02ad8e810"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St70cf5c2",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：230074（神奈川県登録簿、2026年9月30日現在）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "1248a7e8957d2f539e6b5f34e17ce4d2e84b2e55bfacc93a8c5e3c026e15ca41"
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1,
+     "bind",
+     "1248a7e8957d2f539e6b5f34e17ce4d2e84b2e55bfacc93a8c5e3c026e15ca41"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S225",
+   "label": "保険・登録",
+   "value": "公式の支店標識に動物取扱業（保管）第108号、有効期限2027年1月19日と掲載。担当シッター全員が受託者特約・施設管理者特約付きの賠償責任保険に加入と、同支店が案内。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "72a3c55ec4e18d7fc0456913bc4090985be57d5cfad781c12fb968aea13c845b"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "72a3c55ec4e18d7fc0456913bc4090985be57d5cfad781c12fb968aea13c845b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk010",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：茨城県第2786号（公式掲載）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1,
+     "bind",
+     "c2f4659146ae0e42f2eb6f4a67fd73f2989104e1afcac7d3fdf11c6404c60ab1"
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1,
+     "bind",
+     "c2f4659146ae0e42f2eb6f4a67fd73f2989104e1afcac7d3fdf11c6404c60ab1"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk012",
+   "label": "保険・登録",
+   "value": "日本ペットシッター協会のペットシッター士総合補償制度に加入（公式掲載）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1,
+     "bind",
+     "7f65b108561e9ad5047152d46d99f95bd7638054263b7553e1ff81269c737b36"
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1,
+     "bind",
+     "7f65b108561e9ad5047152d46d99f95bd7638054263b7553e1ff81269c737b36"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St476e739",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：70-0192（横浜市登録簿、2026年9月25日現在）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "1b4b9bb9fb921fa3b6ebda07a8f3acd686413d544fd913537fc562cacaea3d91"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "1b4b9bb9fb921fa3b6ebda07a8f3acd686413d544fd913537fc562cacaea3d91"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST0210",
+   "label": "来てくれる地域",
+   "value": "猫の訪問シッティングは上尾市・桶川市・北本市・伊奈町・蓮田市、さいたま市（大宮区・北区・西区・見沼区）。その他は応相談。新規受付は時期・地域に制限あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "3a65d09a50d46d08921aadc4489a1a454cc3134d7a3af520ffc97940c08a13b0"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "3a65d09a50d46d08921aadc4489a1a454cc3134d7a3af520ffc97940c08a13b0"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stfdc093a",
+   "label": "受付時間",
+   "value": "公式サイトの問い合わせ案内では、電話9:00〜21:00、FAX・メールは24時間受付。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "15e46b39c794e49f5eaa36b412700579765d9b027599db1524a00df6441c10ff"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "15e46b39c794e49f5eaa36b412700579765d9b027599db1524a00df6441c10ff"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST1607",
+   "label": "来てくれる地域",
+   "value": "川越市内。公式サイトの案内では当面、既存のお客様のみ受付。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "9bcad0e6ff9e3fa4f4d5f69404207fc9d1b7daa92955cf5478ce33ced31af573"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "9bcad0e6ff9e3fa4f4d5f69404207fc9d1b7daa92955cf5478ce33ced31af573"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gst695dae2",
+   "label": "駐車場・送迎",
+   "value": "店舗の隣にコインパーキングあり。",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/setagaya-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "567aa94182b7e962eb170ccd7a2c66277da3821c9ae967101a8284963c0ce2e8"
+    ],
+    [
+     "trimming/tokyo/setagaya-ku/index.html",
+     1,
+     "bind",
+     "567aa94182b7e962eb170ccd7a2c66277da3821c9ae967101a8284963c0ce2e8"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gsta7e99fe",
+   "label": "駐車場・送迎",
+   "value": "駐車場はプレミアム会員のみ利用可。2台分、先着順。",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/itabashi-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "f08ee99074fe5be75b40ccc08a911fa3572cef4df470fa41ed97642ee341313c"
+    ],
+    [
+     "trimming/tokyo/itabashi-ku/index.html",
+     1,
+     "bind",
+     "f08ee99074fe5be75b40ccc08a911fa3572cef4df470fa41ed97642ee341313c"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gt57cdc5a",
+   "label": "受付時間",
+   "value": "公式サイトに最終受付15:00と記載。",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "935ffd5139587c5585bc1e58713f4e576cbc59c5c3102e643612ffadeeda6630"
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "935ffd5139587c5585bc1e58713f4e576cbc59c5c3102e643612ffadeeda6630"
     ]
    ]
   }
