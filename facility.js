@@ -46,7 +46,7 @@ head: "トリミングの予約について教えてください。", tail: "空
 }
 };
 var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.6 3.6 7.4-7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-var st = document.createElement("link"); st.rel = "stylesheet"; st.href = "/facility.css?v=3"; document.head.appendChild(st);
+var st = document.createElement("link"); st.rel = "stylesheet"; st.href = "/facility.css?v=4"; document.head.appendChild(st);
 
 function siteUrl(u, cat){
 try { var x = new URL(u); x.searchParams.set("utm_source", "pet.shiokonbu.com"); x.searchParams.set("utm_medium", "referral"); x.searchParams.set("utm_campaign", CAMP[cat] || "info_cards"); return x.toString(); } catch (e) { return u; }
@@ -56,17 +56,38 @@ function el(tag, cls, text){ var x = document.createElement(tag); if (cls) x.cla
 var NOSITE = {sougi: 1, trainer: 1, sitter: 1, trim: 1, detective: 1, rojin: 1, hotel: 1};
 var EXT = {on: false, ids: {}};
 function staff(){ try { return localStorage.getItem("petStaff") === "1"; } catch (e) { return false; } }
-function extOk(cat, fid){ return !!fid && (EXT.on || staff()) && (EXT.no || []).indexOf(fid) < 0 && (EXT.all || (EXT.ids[cat] || []).indexOf(fid) >= 0); }
+function extOk(cat, fid){ return !!fid && (EXT.on || staff()) && (EXT.no || []).indexOf(fid) < 0 && (EXT.off || []).indexOf(fid) < 0 && (EXT.all || (EXT.ids[cat] || []).indexOf(fid) >= 0); }
 function canSend(card){ return card.getAttribute("data-partner") === "1" || extOk(card.getAttribute("data-cat"), card.getAttribute("data-fid")); }
+
+// 申し込みを行き止まりにしない（Nori 2026-12-23「申し込みが受け付けられない状態を撲滅」）：この施設に届けられないときは、同じ内容でほかの施設に1タップで聞ける
+function askChain(x){
+var me = x.card.getAttribute("data-fid") || "", tried = [me], ms = x.ms, sd = x.sd, alt = x.alt;
+var send = function(fid, fname){
+var o = fid !== me, tp = {cat: x.cat, id: fid, pref: prefOf(x.card), from: o ? "facility_alt" : "facility"};
+track("inquiry_submit", tp);
+fetch(x.GAS, {method: "POST", body: new URLSearchParams(x.body(fid, fname, o))}).then(function(r){ return r.json(); }).then(function(j){
+if (j && j.ok) { alt.hidden = true; ms.textContent = j.results ? j.count + "施設にお問い合わせしました。お返事はメールでお知らせします。予約は未確定です。" : x.partner && !o ? "送信しました。お返事はメールでお知らせします。申込みまでは確定しません。" : j.status === "sent" ? (o ? fname : "施設") + "へ送信しました。予約は未確定です。" : (o ? fname + "への問い合わせを" : "") + "受け付けました。施設への送信は未確認です。予約は未確定です。" + (x.cat === "hotel" ? "お急ぎならほかの施設もご検討ください。" : ""); track("generate_lead", tp); return; }
+var why = String(j && j.error || "unknown").slice(0, 40), nx = x.alts.filter(function(a){ return tried.indexOf(a) < 0; })[0];
+track("inquiry_fail", {cat: x.cat, id: fid, from: tp.from, reason: why});
+if (why === "too_late") { sd.disabled = false; ms.textContent = "希望日時までにお返事が間に合わないため送れません。日時を先にしてお試しください。"; return; }
+if (/^(missing|busy|unknown)$/.test(why)) { sd.disabled = false; ms.textContent = x.err; return; }
+if (!nx) { sd.disabled = false; ms.textContent = "このページに、ほかにお届けできる施設がありません。地域や条件を変えてさがしてください。"; return; }
+ms.textContent = fname + "には、いまお届けできません。同じ内容のまま、ほかの施設に聞けます。";
+alt.textContent = "同じ内容で「" + x.names[nx] + "」に問い合わせる（無料）"; alt.hidden = false;
+alt.onclick = function(){ alt.hidden = true; tried.push(nx); ms.textContent = "送っています…"; send(nx, x.names[nx]); };
+}).catch(function(){ track("inquiry_fail", {cat: x.cat, id: fid, from: tp.from, reason: "network"}); sd.disabled = false; ms.textContent = x.err; });
+};
+send(me, x.name);
+}
 
 var formModule;
 function openAsk(card, button){
 if (button.disabled) return;
 button.disabled = true;
-if (!formModule) formModule = import("/facility-form.js?v=4");
+if (!formModule) formModule = import("/facility-form.js?v=6");
 formModule.then(function(m){
 m.openAsk(card, {CONF: CONF, NOSITE: NOSITE, extOk: extOk, canSend: canSend,
-  track: track, siteUrl: siteUrl, hostOf: hostOf, prefOf: prefOf, el: el});
+  track: track, siteUrl: siteUrl, hostOf: hostOf, prefOf: prefOf, el: el, askChain: askChain});
 button.disabled = false;
 }).catch(function(){
 formModule = null;
@@ -82,9 +103,12 @@ button.after(note);
 function hostOf(u){ try { return new URL(u, location.href).hostname; } catch (e) { return ""; } }
 var cards = Array.prototype.slice.call(document.querySelectorAll(".emg-item[data-cat], .pd-card[data-cat]"));
 if (!cards.length) return;
+var extReady = false;
 function askBtns(){
 cards.forEach(function(card){
 var cat = card.getAttribute("data-cat");
+// このサイトから申し込めないカードは出さない（Nori 2026-12-23「申し込みが受け付けられない状態を撲滅」）。送り先の一覧を読めたときだけ
+if (extReady && NOSITE[cat] && CONF[cat] && !canSend(card)) { var g = card.closest(".fr"); card.remove(); if (g) { var n = g.querySelectorAll("[data-cat]").length, sm = g.querySelector(".fr-h small"); if (!n) g.remove(); else if (sm) sm.textContent = n + "件"; } return; }
 if (!NOSITE[cat] || !CONF[cat] || card.querySelector(".fac-ask") || !canSend(card)) return;
 var slot = card.querySelector(".ux-c-a"), q = el("button", "fac-ask", "このサイトから問い合わせる"); q.type = "button"; { var sm = el("small", "", "1分・無料・電話不要"); sm.style.cssText = "display:block;font-weight:600;font-size:.74rem;opacity:.95;margin-top:2px"; q.appendChild(sm); }
 q.style.cssText = "border:0;border-radius:999px;background:var(--o,#e67e22);color:#fff;font-weight:800;padding:10px 8px;font-size:.88rem;font-family:inherit;cursor:pointer;width:100%";
@@ -94,8 +118,8 @@ else { var r = el("div", "fac-act"); r.appendChild(q); card.appendChild(r); }
 });
 }
 function has(c){ return !!c.querySelector(".fac-ask"); }
-function askDone(){ askBtns(); var ps = []; cards.forEach(function(c){ if (ps.indexOf(c.parentNode) < 0) ps.push(c.parentNode); }); ps.forEach(function(p){ var cs = cards.filter(function(c){ return c.parentNode === p; }), e = cs[cs.length - 1].nextSibling; cs.filter(has).concat(cs.filter(function(c){ return !has(c); })).forEach(function(c){ p.insertBefore(c, e); }); }); }
-try { fetch("/ext-ids.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ids) EXT = j; askDone(); }).catch(askDone); } catch (e) { askDone(); }
+function askDone(){ var n0 = cards.length; askBtns(); cards = cards.filter(function(c){ return c.isConnected; }); if (cards.length < n0 && window.ffApply) try { ffApply(false); } catch (e) {} var ps = []; cards.forEach(function(c){ if (ps.indexOf(c.parentNode) < 0) ps.push(c.parentNode); }); ps.forEach(function(p){ var cs = cards.filter(function(c){ return c.parentNode === p; }), e = cs[cs.length - 1].nextSibling; cs.filter(has).concat(cs.filter(function(c){ return !has(c); })).forEach(function(c){ p.insertBefore(c, e); }); }); }
+try { fetch("/ext-ids.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ids) { EXT = j; extReady = !!j.on; } askDone(); }).catch(askDone); } catch (e) { askDone(); }
 var mt; new MutationObserver(function(){ clearTimeout(mt); mt = setTimeout(function(){ var n = Array.prototype.slice.call(document.querySelectorAll(".emg-item[data-cat], .pd-card[data-cat]")); if (n.some(function(c){ return cards.indexOf(c) < 0; })) { cards = n; askDone(); } }, 60); }).observe(document.body, {childList: true, subtree: true});
 cards.forEach(function(card){
 var cat = card.getAttribute("data-cat"), fid = card.getAttribute("data-fid") || "";

@@ -32,9 +32,58 @@ const STATE = i => {
   else { res = [...document.querySelectorAll('[data-ffi]')].filter(e => !e.hidden && !e.closest('[hidden]') && !e.classList.contains('ux-unk')).length; how = 'data-ffi'; }
   return {pressed: b.getAttribute('aria-pressed'), n, res, how};
 };
+// The finder needs the same application row and native prefill with both inquiry clients.
+async function askPrefill(base, b) {
+  const assert = require('node:assert/strict');
+  for (const [pg, client, checkDialog] of [
+    ['/dog-trainer/nagano/', '/facility-fixed-v3.js', false],
+    ['/trimming/osaka/', '/facility.js', true],
+    ['/trimming/chiba/', '/facility-fixed-v3.js', true],
+  ]) {
+    const ctx = await b.newContext({viewport: {width: 390, height: 844}});
+    try {
+      let attemptedWrites = 0;
+      ctx.setDefaultTimeout(5500);
+      await ctx.route('**/*', r => {
+        const q = r.request();
+        if (q.method() !== 'GET') { attemptedWrites++; return r.abort(); }
+        return new URL(q.url()).origin === base ? r.continue() : r.abort();
+      });
+      const p = await ctx.newPage();
+      await p.goto(base + pg);
+      assert.equal(await p.locator(`script[src="${client}"]`).count(), 1, `${pg} selected inquiry client`);
+      assert.equal(await p.locator('script[src="/facility.js"], script[src="/facility-fixed-v3.js"]').count(), 1, `${pg} only one inquiry client`);
+      const conditions = p.locator('[data-ff] .ap-r').filter({hasText: '申込みに使う条件'});
+      await conditions.waitFor({state: 'visible'});
+      assert.match(await conditions.locator('.ap-note').textContent(), /問い合わせのときにそのまま使います/);
+      if (checkDialog) {
+        const kg = p.locator('[data-ff]').getByRole('spinbutton', {name: '体重（kg）'});
+        await kg.fill('8');
+        await kg.press('Tab');
+        const open = p.locator('.fac-ask:visible').first();
+        await open.waitFor({state: 'visible'});
+        const dialog = p.locator('dialog.fac-dlg[open]');
+        // Only the first open loads the native form module. Test the ordinary warm reopen.
+        const close = dialog.getByRole('button', {name: '閉じる', exact: true});
+        for (let i = 0; i < 2; i++) {
+          await open.click();
+          await dialog.waitFor({state: 'visible'});
+          if (i === 1) await p.waitForFunction(() => document.querySelector('dialog.fac-dlg[open] #fac_dog')?.value === '8kg', {}, {timeout: 5500});
+          await close.click();
+          assert.equal(await dialog.count(), 0);
+        }
+      }
+      assert.equal(attemptedWrites, 0, `${pg} no form requests`);
+      console.log(pg, client, checkDialog ? 'application row and warmed dialog prefill passed (no send)' : 'application row passed');
+    } finally { await ctx.close(); }
+  }
+}
 (async () => {
   await new Promise(ok => srv.listen(0, ok));
   const base = 'http://127.0.0.1:' + srv.address().port, b = await chromium.launch(), bad = [];
+  try { await askPrefill(base, b); }
+  catch (err) { console.error(err); await b.close(); srv.close(); process.exit(1); }
+  if (process.env.APPLY_PREFILL_ONLY === '1') { await b.close(); srv.close(); return; }
   let checked = 0;
   for (const pg of PAGES) {
     if (!fs.existsSync(path.join(ROOT, pg, 'index.html'))) { console.log('なし', pg); continue; }
