@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "bd233ff1ca3c8a421720af2dc29cb8919433c86eabd04b8794808d1c6a789225",
+ "evidence_bundle_sha256": "12018350565cc13e233684f65d41a764e042c1b9fff00a0b3ece4627addf296f",
  "rows": [
   {
    "category": "dog-trainer",
@@ -6163,6 +6163,126 @@
      1,
      "bind",
      "8124ffe9d286372a60120f8be7bce2c2e103a308e4918006f2e5facf14500806"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St77fba64",
+   "label": "保険・登録",
+   "value": "事業者公式ページに『保管/24東京保第006648号』、有効期間の末日は令和12年3月18日と記載。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/shibuya-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "d3249570aa559b9169f034164f148d88f843ac7d33dfabb6cf6e9b77271ee4e9"
+    ],
+    [
+     "pet-sitter/tokyo/shibuya-ku/index.html",
+     1,
+     "bind",
+     "d3249570aa559b9169f034164f148d88f843ac7d33dfabb6cf6e9b77271ee4e9"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk022",
+   "label": "保険・登録",
+   "value": "事業者は第一種動物取扱業（保管）の登録証が2026年6月11日付で交付されたと公式に案内。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1
+    ],
+    [
+     "pet-sitter/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1,
+     "bind",
+     "f78c32dfbedd7ed11c16322a4734e7c6d20c5366038c4aa07207b86aeb2c7507"
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1,
+     "bind",
+     "f78c32dfbedd7ed11c16322a4734e7c6d20c5366038c4aa07207b86aeb2c7507"
+    ],
+    [
+     "pet-sitter/index.html",
+     1,
+     "bind",
+     "f78c32dfbedd7ed11c16322a4734e7c6d20c5366038c4aa07207b86aeb2c7507"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHke673ae",
+   "label": "受付時間",
+   "value": "ペットホテルの受付は9:00〜17:00です。時間外のお預け・お迎えは要相談で、時間帯によっては対応できません。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/kyoto.json",
+     1
+    ],
+    [
+     "pet-hotel/kyoto/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/kyoto.json",
+     1,
+     "bind",
+     "14035eae0f80f4153c07e54580191f9a138cf8e31a2fa79c3af447e7abe5f346"
+    ],
+    [
+     "pet-hotel/kyoto/index.html",
+     1,
+     "bind",
+     "14035eae0f80f4153c07e54580191f9a138cf8e31a2fa79c3af447e7abe5f346"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt85e54f5",
+   "label": "休み",
+   "value": "施設は不定休です。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/ebina-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/ebina-shi/index.html",
+     1,
+     "bind",
+     "35d0a0b2a68cd47e81e74ae5e931891a0ce728d703ca25689ede86814e7dc962"
     ]
    ]
   }
