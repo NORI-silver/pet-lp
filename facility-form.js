@@ -262,7 +262,8 @@ if (split) {
 nm.id = "fac-contact-name"; nm.placeholder = ""; nm.autocomplete = "name";
 em.id = "fac-contact-email"; em.placeholder = ""; em.autocomplete = "email";
 } sd.type = "button";
-var al = el("p", "fac-step-help", "下のボタンで、上の条件を " + name + " に送ります（お名前・メールは申込みが決まるまで伝えません）。");
+var al = el("p", "fac-step-help"), SL = sd.textContent, sim = null, up = function(){ var n = sim ? sim.picked().length : 0; al.textContent = "下のボタンで、上の条件を " + name + (n ? " ほか" + n + "施設" : "") + " に送ります（お名前・メールは申込みが決まるまで伝えません）。"; sd.textContent = n ? "同意して" + (n + 1) + "施設に問い合わせる（無料）" : SL; };
+up(); import("/facility-similar.js?v=1").then(function(m){ sim = m.similarBox(card, cat, canSend, el, track, up); if (sim) { al.before(sim.node); up(); } }, function(){});
 sb.appendChild(el("h3", "", "このサイトから問い合わせる（無料）"));
 if (split) {
 var nl = el("label", "", "お名前（必須）"), eml = el("label", "", "メールアドレス（必須）");
@@ -276,8 +277,9 @@ if (!nm.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { t
 sd.disabled = true; ms.textContent = "送っています…";
 var mine = card.closest(".fr,.emg-pref,section") || document, alts = [], names = {};
 [mine, document].forEach(function(root){ Array.prototype.forEach.call(root.querySelectorAll("[data-cat=" + cat + "][data-fid]"), function(x){ var id = x.getAttribute("data-fid"); if (x !== card && alts.length < 6 && alts.indexOf(id) < 0 && canSend(x)) { alts.push(id); names[id] = (x.getAttribute("data-name") || "").slice(0, 60); } }); });
+var pk = sim ? sim.picked() : []; alts = alts.filter(function(a){ return !pk.some(function(x){ return x[0] === a; }); });
 var alt = el("button", "fac-copy"); alt.type = "button"; alt.hidden = true; sb.appendChild(alt);
-askChain({GAS: GAS, card: card, cat: cat, name: name, partner: partner, alts: alts, names: names, ms: ms, sd: sd, alt: alt, err: sendError, body: function(fid, fname, o){ return {kind: partner && !o ? "fac_ask" : "ext_ask", alts: alts.filter(function(a){ return a !== fid; }).join(","), cat: cat, fid: fid, fname: fname, name: nm.value.trim(), email: em.value.trim(), text: ta.value.split(name).join(fname), page: location.pathname, fields: JSON.stringify(c.fields.map(function(x){ return [x[0], fieldValue(cat, x[0])]; }))}; }});
+askChain({GAS: GAS, card: card, cat: cat, name: name, partner: partner, alts: alts, names: names, ms: ms, sd: sd, alt: alt, err: sendError, body: function(fid, fname, o){ return {kind: partner && !o && !pk.length ? "fac_ask" : "ext_ask", also: o || !pk.length ? "" : JSON.stringify(pk), alts: alts.filter(function(a){ return a !== fid; }).join(","), cat: cat, fid: fid, fname: fname, name: nm.value.trim(), email: em.value.trim(), text: ta.value.split(name).join(fname), page: location.pathname, fields: JSON.stringify(c.fields.map(function(x){ return [x[0], fieldValue(cat, x[0])]; }))}; }});
 });
 output.appendChild(sb);
 }
