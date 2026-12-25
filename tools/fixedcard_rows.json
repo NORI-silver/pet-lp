@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "12018350565cc13e233684f65d41a764e042c1b9fff00a0b3ece4627addf296f",
+ "evidence_bundle_sha256": "54447a34afeee5bbfca7aeb381fa4a729f5ebdd0d2c3920f5be74a6545197fb7",
  "rows": [
   {
    "category": "dog-trainer",
@@ -6283,6 +6283,2646 @@
      1,
      "bind",
      "35d0a0b2a68cd47e81e74ae5e931891a0ce728d703ca25689ede86814e7dc962"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "GSk40ffb7",
+   "label": "休み",
+   "value": "火曜定休（臨時休業あり）",
+   "appearances": [
+    [
+     "trimming/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "trimming/index.html",
+     1,
+     "bind",
+     "fcfb08fa30ebfe946fb97bbb375b597aa640601ae74b614ae0a5a9556886162a"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "GSk40ffb7",
+   "label": "受付時間",
+   "value": "営業時間は9:00〜17:00",
+   "appearances": [
+    [
+     "trimming/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "trimming/index.html",
+     1,
+     "bind",
+     "fcfb08fa30ebfe946fb97bbb375b597aa640601ae74b614ae0a5a9556886162a"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "G035",
+   "label": "受付時間",
+   "value": "公式サイト記載の営業時間は10:00〜18:00",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "f25f531f16166f426a9396bcd753f8edd543159671b67a912d20e123ba78fcd2"
+    ],
+    [
+     "trimming/kanagawa/index.html",
+     1,
+     "bind",
+     "f25f531f16166f426a9396bcd753f8edd543159671b67a912d20e123ba78fcd2"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gt9912b8d",
+   "label": "休み",
+   "value": "トリミングは不定休",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "c6f7d6c1add1f44f9518f1a30afd4c51be0072b3fd1d079e8ee9e065558ca174"
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "c6f7d6c1add1f44f9518f1a30afd4c51be0072b3fd1d079e8ee9e065558ca174"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gt9912b8d",
+   "label": "受付時間",
+   "value": "営業時間9:00〜18:00、トリミング最終受付17:30",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "c6f7d6c1add1f44f9518f1a30afd4c51be0072b3fd1d079e8ee9e065558ca174"
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "c6f7d6c1add1f44f9518f1a30afd4c51be0072b3fd1d079e8ee9e065558ca174"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gt4e406c2",
+   "label": "駐車場・送迎",
+   "value": "来店時は車1台まで駐車可。路上駐車はご遠慮ください",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "c0cf2357e31f6c4f97e958537baab6e5e271cdfc07afddb7e26782f86d8cd160"
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "c0cf2357e31f6c4f97e958537baab6e5e271cdfc07afddb7e26782f86d8cd160"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gt96a9bce",
+   "label": "休み",
+   "value": "定休日なし。臨時休業は公式サイトで案内",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "3a6adb83c35f6e84c52b8a8943dd103ae71c0c5e6be652ca69b9fd40b7979a95"
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "3a6adb83c35f6e84c52b8a8943dd103ae71c0c5e6be652ca69b9fd40b7979a95"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gta9c4a01",
+   "label": "受付時間",
+   "value": "トリミング時のお迎えは通常17:00まで（繁忙期を除く）。17:00を過ぎる場合はホテルで1泊と案内。",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "7fe05e389e9c1ca82023f903ed5f53278f5e60c52a06f8eb7025ad00cbf5f284"
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "7fe05e389e9c1ca82023f903ed5f53278f5e60c52a06f8eb7025ad00cbf5f284"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St291e9f0",
+   "label": "保険・登録",
+   "value": "事業者公式の第一種動物取扱業登録証欄に「保管・動愛260211号」と記載。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/index.html",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "a4233140461739d8ddd5fbccc0de21a50ee6198f80d5278c606bbf0eb7f07826"
+    ],
+    [
+     "pet-sitter/index.html",
+     1,
+     "bind",
+     "a4233140461739d8ddd5fbccc0de21a50ee6198f80d5278c606bbf0eb7f07826"
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1,
+     "bind",
+     "a4233140461739d8ddd5fbccc0de21a50ee6198f80d5278c606bbf0eb7f07826"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St9fb1aa9",
+   "label": "受付時間",
+   "value": "電話受付は毎日10:00から。お世話中は電話に出られないため、留守番電話にメッセージを残すよう事業者が案内。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "a5fc5dad74c5b7b6bfd9e3a3cea1e9804ac5f967f9f1feee5b5591f1ecc17b0e"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "a5fc5dad74c5b7b6bfd9e3a3cea1e9804ac5f967f9f1feee5b5591f1ecc17b0e"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "G-HT022",
+   "label": "料金",
+   "value": "チワワ（スムース）シャンプー2,500円／プードル シャンプー4,000円〜・トリミング6,000円〜",
+   "appearances": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1,
+     "bind",
+     "53d0671821109d22690eeb43a30d79bd1bebeed8745e39e1f7745ab1457029d5"
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1,
+     "bind",
+     "53d0671821109d22690eeb43a30d79bd1bebeed8745e39e1f7745ab1457029d5"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "G-HT014",
+   "label": "料金",
+   "value": "チワワ シャンプー2,000円・トリミング2,500円〜／トイプードル シャンプー2,000〜2,500円・トリミング4,000〜5,000円",
+   "appearances": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1,
+     "bind",
+     "d9f430c2a8c38c575afdbbc35925df5a9b1958a687e0af9c317323edf4d5dc2a"
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1,
+     "bind",
+     "d9f430c2a8c38c575afdbbc35925df5a9b1958a687e0af9c317323edf4d5dc2a"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "G-HT027",
+   "label": "料金",
+   "value": "トイ・プードル シャンプー6,600円・トリミング9,900円（税込）",
+   "appearances": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1,
+     "bind",
+     "7de780a0119314f434d26f581c9015260c5d8aa8fdd8e0bd3f67a710379b514c"
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1,
+     "bind",
+     "7de780a0119314f434d26f581c9015260c5d8aa8fdd8e0bd3f67a710379b514c"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "G-HT057",
+   "label": "受付時間",
+   "value": "営業時間 10:00〜19:00",
+   "appearances": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1,
+     "bind",
+     "3951f44df896ea9a2692d3e732f6acbacfcbf2467f5bd069341ec14ad7b3f26f"
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1,
+     "bind",
+     "3951f44df896ea9a2692d3e732f6acbacfcbf2467f5bd069341ec14ad7b3f26f"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "G087",
+   "label": "駐車場・送迎",
+   "value": "出張：近隣に駐車スペースが必要（有料駐車場は実費）",
+   "appearances": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1,
+     "bind",
+     "22f86a4623e68b37b13efe3b6fe8d1b170420f49bc24cb65ccb28cfdc3ccb8f0"
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1,
+     "bind",
+     "22f86a4623e68b37b13efe3b6fe8d1b170420f49bc24cb65ccb28cfdc3ccb8f0"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk0bfea5",
+   "label": "料金",
+   "value": "猫シッティング：初日3,000円（1回約1時間）、2日目以降2,000円。契約時・鍵返却時は各1,000円。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "7e9fcc570af16a2723c8ce4d51527372e100bda0f5739d61ffc3901d9513d644"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "7e9fcc570af16a2723c8ce4d51527372e100bda0f5739d61ffc3901d9513d644"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk397aba",
+   "label": "受け入れ",
+   "value": "猫・小動物、室内小型犬、中型犬。珍しい動物は要相談。犬は狂犬病予防接種が必要。強く引っ張る中型犬以上、繁殖中、健康状態に不安のあるペットは対象外。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "57369e2d4b323e1ebda0ddce5f0719e4b3095ddd392f8d1b1c28677922130d6f"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "57369e2d4b323e1ebda0ddce5f0719e4b3095ddd392f8d1b1c28677922130d6f"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk4f7980",
+   "label": "保険・登録",
+   "value": "公式サイト掲載の第一種動物取扱業（保管）：大阪府第3200-2号。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "19d432a95b55ab82b13d5ed134364cba95f6471b8925aab05c49e92d2260a45b"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "19d432a95b55ab82b13d5ed134364cba95f6471b8925aab05c49e92d2260a45b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk4f7980",
+   "label": "受付時間",
+   "value": "事業者の案内ではメールでの問い合わせを24時間受付。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "19d432a95b55ab82b13d5ed134364cba95f6471b8925aab05c49e92d2260a45b"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "19d432a95b55ab82b13d5ed134364cba95f6471b8925aab05c49e92d2260a45b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk4f7980",
+   "label": "受け入れ",
+   "value": "猫専門。公式サイトに新規依頼受付の休止告知あり（2020年4月1日付）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "19d432a95b55ab82b13d5ed134364cba95f6471b8925aab05c49e92d2260a45b"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "19d432a95b55ab82b13d5ed134364cba95f6471b8925aab05c49e92d2260a45b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk62eb9a",
+   "label": "受け入れ",
+   "value": "小型犬・中型犬・大型犬、猫、小動物（小動物は要相談）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "ca3d1d62ec57c641dead3701646fe2f048f35f8f72c14fe3e8a549421a28ba2a"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "ca3d1d62ec57c641dead3701646fe2f048f35f8f72c14fe3e8a549421a28ba2a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk71be5c",
+   "label": "受け入れ",
+   "value": "猫・小動物・10kgまでの小型犬。基本料金は猫2匹・小動物1ケージまでで、追加は別料金。1日2回のお世話は休止中。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1,
+     "bind",
+     "2d85e017430da24bf2ffcf0925c821a191b2109046c700bb43a35dd59cc800b5"
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1,
+     "bind",
+     "2d85e017430da24bf2ffcf0925c821a191b2109046c700bb43a35dd59cc800b5"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk86076c",
+   "label": "保険・登録",
+   "value": "第一種動物取扱業登録：200032号（公式サイト記載）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1,
+     "bind",
+     "e2cef9e615efbd9137f825723dc6cca865ea2c1c5a2acbe451df1c5d022709bb"
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1,
+     "bind",
+     "e2cef9e615efbd9137f825723dc6cca865ea2c1c5a2acbe451df1c5d022709bb"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk86076c",
+   "label": "受け入れ",
+   "value": "犬・猫・小動物。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1,
+     "bind",
+     "e2cef9e615efbd9137f825723dc6cca865ea2c1c5a2acbe451df1c5d022709bb"
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1,
+     "bind",
+     "e2cef9e615efbd9137f825723dc6cca865ea2c1c5a2acbe451df1c5d022709bb"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk86076c",
+   "label": "受付時間",
+   "value": "電話受付：9:00～20:00（平日・土日祝）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1,
+     "bind",
+     "e2cef9e615efbd9137f825723dc6cca865ea2c1c5a2acbe451df1c5d022709bb"
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1,
+     "bind",
+     "e2cef9e615efbd9137f825723dc6cca865ea2c1c5a2acbe451df1c5d022709bb"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk86076c",
+   "label": "料金",
+   "value": "基本料金：小型犬・猫・小動物2,500円、中型犬3,000円、大型犬4,000円。追加1匹につき1,000円（追加料金欄は上限5匹、大型犬は上限2匹と記載）。交通費別。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1,
+     "bind",
+     "e2cef9e615efbd9137f825723dc6cca865ea2c1c5a2acbe451df1c5d022709bb"
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1,
+     "bind",
+     "e2cef9e615efbd9137f825723dc6cca865ea2c1c5a2acbe451df1c5d022709bb"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Ske673ae",
+   "label": "受け入れ",
+   "value": "8歳以上の犬。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1,
+     "bind",
+     "c1d07ef7be55ded102ee7fc15397b9b9ffeef6e6998038af2ec56047d952f5e3"
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1,
+     "bind",
+     "c1d07ef7be55ded102ee7fc15397b9b9ffeef6e6998038af2ec56047d952f5e3"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Skebee1a",
+   "label": "受け入れ",
+   "value": "犬（ドッグシッター）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "04ba5e941fd7dca80e6e4cd38a8797e1c802d77792c2fa7a61f164d314c57293"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "04ba5e941fd7dca80e6e4cd38a8797e1c802d77792c2fa7a61f164d314c57293"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gst829aba0",
+   "label": "休み",
+   "value": "水曜・木曜定休",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/meguro-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "5ac960c05dab63ac9e53851a162420f717d3aa584a80201842483aab7d6cec4f"
+    ],
+    [
+     "trimming/tokyo/meguro-ku/index.html",
+     1,
+     "bind",
+     "5ac960c05dab63ac9e53851a162420f717d3aa584a80201842483aab7d6cec4f"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gst829aba0",
+   "label": "受付時間",
+   "value": "店舗営業時間10:00〜19:00（トリミング最終受付の記載なし）",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/meguro-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "5ac960c05dab63ac9e53851a162420f717d3aa584a80201842483aab7d6cec4f"
+    ],
+    [
+     "trimming/tokyo/meguro-ku/index.html",
+     1,
+     "bind",
+     "5ac960c05dab63ac9e53851a162420f717d3aa584a80201842483aab7d6cec4f"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gst84d0ca8",
+   "label": "受付時間",
+   "value": "施設営業時間9:30〜19:30。事業者は各サービスについて「営業終了1時間前までの受付」と案内。",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/minato-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "d3544f788e02a526aa6b047b1cb77cd5045fc4df7b1720a5cfa81ff1276a9e68"
+    ],
+    [
+     "trimming/tokyo/minato-ku/index.html",
+     1,
+     "bind",
+     "d3544f788e02a526aa6b047b1cb77cd5045fc4df7b1720a5cfa81ff1276a9e68"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gst9d6d3f1",
+   "label": "駐車場・送迎",
+   "value": "近隣はトリミングの有料送迎あり。予約時に要申込み",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/meguro-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "0300eab360af30b600d58949bc7e6f87928cc69d301b05773a71d85320199c5e"
+    ],
+    [
+     "trimming/tokyo/meguro-ku/index.html",
+     1,
+     "bind",
+     "0300eab360af30b600d58949bc7e6f87928cc69d301b05773a71d85320199c5e"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gt3030a5c",
+   "label": "駐車場・送迎",
+   "value": "トリミングの送り迎え時に使える駐車スペース1台分",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "d4a67b9385c64ea01839773c57840bdb247d398ccb70d6142b213aee61b1f9ec"
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "d4a67b9385c64ea01839773c57840bdb247d398ccb70d6142b213aee61b1f9ec"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gt1ffe380",
+   "label": "駐車場・送迎",
+   "value": "トリミングの送迎サービスなし（駐車場の記載なし）",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "03ee19ba8bd634b61843326aa683c03080bce19a027211802bc52be698e768a9"
+    ],
+    [
+     "trimming/kanagawa/index.html",
+     1,
+     "bind",
+     "03ee19ba8bd634b61843326aa683c03080bce19a027211802bc52be698e768a9"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gstdc14925",
+   "label": "駐車場・送迎",
+   "value": "車で来店する場合は麻布台ヒルズの駐車場を利用",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/minato-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "faa16ec8bc360a99901c85180bb154e0ae0956e1d5185529c2fa28022c684c68"
+    ],
+    [
+     "trimming/tokyo/minato-ku/index.html",
+     1,
+     "bind",
+     "faa16ec8bc360a99901c85180bb154e0ae0956e1d5185529c2fa28022c684c68"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk376d65",
+   "label": "保険・登録",
+   "value": "事業者の案内：第一種動物取扱業（保管）大阪府第4639-2号、有効期限2029年2月25日。ペットシッター賠償責任保険加入。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "dfc63bea2fcaa853d84900f7265b0e0e9c49c62673093a3b8c2b18cb9bc9077b"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "dfc63bea2fcaa853d84900f7265b0e0e9c49c62673093a3b8c2b18cb9bc9077b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk376d65",
+   "label": "受け入れ",
+   "value": "犬・猫・ウサギ。犬は原則、狂犬病予防注射が必要。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "dfc63bea2fcaa853d84900f7265b0e0e9c49c62673093a3b8c2b18cb9bc9077b"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "dfc63bea2fcaa853d84900f7265b0e0e9c49c62673093a3b8c2b18cb9bc9077b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk376d65",
+   "label": "受付時間",
+   "value": "ペットシッターの営業時間：8:00～20:00。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "dfc63bea2fcaa853d84900f7265b0e0e9c49c62673093a3b8c2b18cb9bc9077b"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "dfc63bea2fcaa853d84900f7265b0e0e9c49c62673093a3b8c2b18cb9bc9077b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk376d65",
+   "label": "料金",
+   "value": "犬・猫・ウサギ45分3,000円。犬のお世話＋散歩60分は小中型3,500円・大型4,000円（繁忙期20%増）。 松原市内は交通費無料、市外は距離別の交通費あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "dfc63bea2fcaa853d84900f7265b0e0e9c49c62673093a3b8c2b18cb9bc9077b"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "dfc63bea2fcaa853d84900f7265b0e0e9c49c62673093a3b8c2b18cb9bc9077b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk4ebeb6",
+   "label": "受け入れ",
+   "value": "犬・猫・その他小動物。医療行為や特殊な作業は原則対象外。公式サイトでは新規シッティングの受付を休止中。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "31626f1c5864e88c499ab01ae3346347d64d023df2433ac9623a4a330a3dbf8f"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "31626f1c5864e88c499ab01ae3346347d64d023df2433ac9623a4a330a3dbf8f"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "GSkd14853",
+   "label": "料金",
+   "value": "チワワ シャンプー4,950円〜・全身カット6,600円〜／プードル（〜5kg）シャンプー7,700円〜・全身カット9,900円〜（税込）。毛量・サイズで変動あり。",
+   "appearances": [
+    [
+     "trimming/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "trimming/index.html",
+     1,
+     "bind",
+     "41426bd82eb8eb17ac5df64a2f1e1730338da63405d7de484a22526aa3eed2e3"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "G-HT002",
+   "label": "受付時間",
+   "value": "メール・問い合わせフォームは24時間受付（施術時間は別）",
+   "appearances": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1,
+     "bind",
+     "73fcb6abe43513aa2e05ddd4c256c9e07fd1e074350c6c96245b25edae9b8371"
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1,
+     "bind",
+     "73fcb6abe43513aa2e05ddd4c256c9e07fd1e074350c6c96245b25edae9b8371"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "G-HT057",
+   "label": "休み",
+   "value": "店舗は木曜定休（トリミングの予約受付は年中無休）",
+   "appearances": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/hokkaido.json",
+     1,
+     "bind",
+     "3951f44df896ea9a2692d3e732f6acbacfcbf2467f5bd069341ec14ad7b3f26f"
+    ],
+    [
+     "trimming/hokkaido/sapporo-shi/index.html",
+     1,
+     "bind",
+     "3951f44df896ea9a2692d3e732f6acbacfcbf2467f5bd069341ec14ad7b3f26f"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk0d54e5",
+   "label": "保険・登録",
+   "value": "第一種動物取扱業（保管）：100084B、有効期限2031年2月14日（大阪市の登録簿）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "c355f502a01fae0f4461dc63adf99e7aab234061368cd636d033ed8534f6ccb1"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "c355f502a01fae0f4461dc63adf99e7aab234061368cd636d033ed8534f6ccb1"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk18d2c0",
+   "label": "保険・登録",
+   "value": "第一種動物取扱業（保管）：大阪府第2450-2号（大阪府の2026年10月17日時点の登録一覧）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "b055ed03aa1bc95e9594dd935fc6917f6a362e49f9e5bbd17ab6fe162bd16de5"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "b055ed03aa1bc95e9594dd935fc6917f6a362e49f9e5bbd17ab6fe162bd16de5"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sk62eb9a",
+   "label": "保険・登録",
+   "value": "第一種動物取扱業（保管）：大阪府第2693-2号（大阪府の2026年10月17日時点の登録一覧）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "ca3d1d62ec57c641dead3701646fe2f048f35f8f72c14fe3e8a549421a28ba2a"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "ca3d1d62ec57c641dead3701646fe2f048f35f8f72c14fe3e8a549421a28ba2a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Ske673ae",
+   "label": "保険・登録",
+   "value": "第一種動物取扱業（保管）：京都府登録第020318-2号、有効期限2027年7月14日。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kyoto.json",
+     1,
+     "bind",
+     "c1d07ef7be55ded102ee7fc15397b9b9ffeef6e6998038af2ec56047d952f5e3"
+    ],
+    [
+     "pet-sitter/kyoto/index.html",
+     1,
+     "bind",
+     "c1d07ef7be55ded102ee7fc15397b9b9ffeef6e6998038af2ec56047d952f5e3"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Skebee1a",
+   "label": "保険・登録",
+   "value": "第一種動物取扱業（保管）：堺市指令動指第0562号、有効期限2028年2月12日。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/osaka.json",
+     1,
+     "bind",
+     "04ba5e941fd7dca80e6e4cd38a8797e1c802d77792c2fa7a61f164d314c57293"
+    ],
+    [
+     "pet-sitter/osaka/index.html",
+     1,
+     "bind",
+     "04ba5e941fd7dca80e6e4cd38a8797e1c802d77792c2fa7a61f164d314c57293"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT001",
+   "label": "受け入れ",
+   "value": "小型犬・中型犬・大型犬、猫、小動物。散歩付きの犬のシッティングは現在受付なし。散歩代行コースも休止中。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ],
+    [
+     "pet-sitter/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "0f4d64bef599684d50a0c5a82de75a033f133973afbab4d66494b31b01ea835e"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "0f4d64bef599684d50a0c5a82de75a033f133973afbab4d66494b31b01ea835e"
+    ],
+    [
+     "pet-sitter/index.html",
+     1,
+     "bind",
+     "0f4d64bef599684d50a0c5a82de75a033f133973afbab4d66494b31b01ea835e"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT009",
+   "label": "受け入れ",
+   "value": "犬・猫・ウサギ。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "1b6ad368cf99a306060aa91267b1af89d257482a232cabcc9be68ac5073afd6c"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "1b6ad368cf99a306060aa91267b1af89d257482a232cabcc9be68ac5073afd6c"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT009",
+   "label": "受付時間",
+   "value": "メール・問い合わせフォームは24時間受付。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "1b6ad368cf99a306060aa91267b1af89d257482a232cabcc9be68ac5073afd6c"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "1b6ad368cf99a306060aa91267b1af89d257482a232cabcc9be68ac5073afd6c"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT010",
+   "label": "受け入れ",
+   "value": "犬・猫・小動物。60分コースは猫3匹、小動物3ケージ、散歩なしの犬3匹まで。散歩は1回2匹まで（大型犬は1匹まで）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "b7008beb308380f7abe56e294d37f118d8cb91a85fd1fe15e9d395514c305714"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "b7008beb308380f7abe56e294d37f118d8cb91a85fd1fe15e9d395514c305714"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT016",
+   "label": "受け入れ",
+   "value": "犬・猫。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "1f712991b6e73953e24140511eab8bb8c9f4706d7f0df44c3ec4426d475c8240"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "1f712991b6e73953e24140511eab8bb8c9f4706d7f0df44c3ec4426d475c8240"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT027",
+   "label": "受け入れ",
+   "value": "小型犬・中型犬・大型犬、猫、小動物（ウサギ・鳥など）。噛み癖がある、または強く引っ張る中・大型犬は対象外。強く噛んだり引っかいたりする猫は事前相談。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "78da4ba97123a8527ea95c216075a8e523fc1513ef2d71b31e74718f08fa964c"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "78da4ba97123a8527ea95c216075a8e523fc1513ef2d71b31e74718f08fa964c"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT041",
+   "label": "保険・登録",
+   "value": "事業者の標識：第一種動物取扱業（保管）、北海道第122420334号。有効期限は2029年11月13日と記載。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "7c0bc2c4d738a9c1f62e1ea672ed68b44a43758bdfa46330298df4459b420766"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "7c0bc2c4d738a9c1f62e1ea672ed68b44a43758bdfa46330298df4459b420766"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S318",
+   "label": "保険・登録",
+   "value": "事業者の案内：第一種動物取扱業（保管）、福井市指令生衛第06K007号。有効期限は2031年6月15日と記載。",
+   "appearances": [
+    [
+     "pet-sitter/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-sitter/index.html",
+     1,
+     "bind",
+     "8d1a9655e9831db22aecdc549552b64119de32a353048c6b18ffbcdba0ba79e4"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sc1fa21f",
+   "label": "受け入れ",
+   "value": "猫が対象。小動物・室内犬は例外として相談可。危険性や攻撃性のある動物は対象外。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1,
+     "bind",
+     "71f69418d6d457bd15861991f713a04992cfd37f778a849896d2ac5e2adea1b3"
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1,
+     "bind",
+     "71f69418d6d457bd15861991f713a04992cfd37f778a849896d2ac5e2adea1b3"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Scd95ce7",
+   "label": "受け入れ",
+   "value": "犬・猫。未接種・未予防、噛み癖、病気などは打ち合わせ内容によりお断りする場合あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1,
+     "bind",
+     "7e81e0edc9ed7a1f5fef1cc661488512d8f1cb31c470b6d24619e1d0c5081469"
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1,
+     "bind",
+     "7e81e0edc9ed7a1f5fef1cc661488512d8f1cb31c470b6d24619e1d0c5081469"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sce2b5b9",
+   "label": "受け入れ",
+   "value": "小型犬・中型犬・大型犬、猫、小動物（小鳥・ハムスター・フェレットなど）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1,
+     "bind",
+     "b6f94f8a6a79aae5154ead800972f0dedb1fdb3280b4dc1e588457e6b58d1b4e"
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1,
+     "bind",
+     "b6f94f8a6a79aae5154ead800972f0dedb1fdb3280b4dc1e588457e6b58d1b4e"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Scf277c5",
+   "label": "受け入れ",
+   "value": "犬・猫・ウサギなど哺乳類、鳥類。爬虫類は内容により相談可。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1,
+     "bind",
+     "97cb21b95df4c75ce3b4cc172c81fb08ac2a7b9cc4cbd41b1363e1483590010b"
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1,
+     "bind",
+     "97cb21b95df4c75ce3b4cc172c81fb08ac2a7b9cc4cbd41b1363e1483590010b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Scfb4e90",
+   "label": "受け入れ",
+   "value": "事業者は小動物・エキゾチックの受付を継続し、犬・猫の新規依頼は休止中と案内。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1,
+     "bind",
+     "6c17b653d604dcea0ea48621599f288fbe0703d47a07e9d10d4565d838f2e7f6"
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1,
+     "bind",
+     "6c17b653d604dcea0ea48621599f288fbe0703d47a07e9d10d4565d838f2e7f6"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Scfb4e90",
+   "label": "保険・登録",
+   "value": "事業者の案内：動物取扱業（保管）第227122010号、有効期限2027年5月24日。動物取扱業者賠償責任保険加入。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1,
+     "bind",
+     "6c17b653d604dcea0ea48621599f288fbe0703d47a07e9d10d4565d838f2e7f6"
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1,
+     "bind",
+     "6c17b653d604dcea0ea48621599f288fbe0703d47a07e9d10d4565d838f2e7f6"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Scfc111e",
+   "label": "受付時間",
+   "value": "電話9:00～20:00、メール24時間受付（不定休）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1,
+     "bind",
+     "3ae9f7f44499cf4da90152f051b199b0516d339c9fbc914a7e6be91629351abb"
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1,
+     "bind",
+     "3ae9f7f44499cf4da90152f051b199b0516d339c9fbc914a7e6be91629351abb"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Scfc111e",
+   "label": "保険・登録",
+   "value": "事業者の案内：動物取扱業（保管）第227113004号、有効期限2028年9月29日。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1,
+     "bind",
+     "3ae9f7f44499cf4da90152f051b199b0516d339c9fbc914a7e6be91629351abb"
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1,
+     "bind",
+     "3ae9f7f44499cf4da90152f051b199b0516d339c9fbc914a7e6be91629351abb"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gtfc2df98",
+   "label": "駐車場・送迎",
+   "value": "来店時はオリンピック港北ニュータウン店の共用駐車場を利用可",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "c86600cb59679370142a1aff7962957b317569d48bef72947e733fe9eca19311"
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "c86600cb59679370142a1aff7962957b317569d48bef72947e733fe9eca19311"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT002",
+   "label": "保険・登録",
+   "value": "動物取扱業登録：札保動セ登録第1098号（公式サイト記載）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "d8ecfae5c66de3f4dcfd4ea3dda044b428d594612542985b34ba82aa503adcbb"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "d8ecfae5c66de3f4dcfd4ea3dda044b428d594612542985b34ba82aa503adcbb"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT037",
+   "label": "料金",
+   "value": "訪問シッター45分（基本・税込）：小動物1,980円、猫・小型犬2,640円、中型犬2,750円、大型犬3,300円、超大型犬3,520円。初回登録は1匹1,000円、移動費別。多頭の場合は追加料金あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "5432e4c395a2416af35be193e2cf77534a11732eda09519ce238013a35d53f64"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "5432e4c395a2416af35be193e2cf77534a11732eda09519ce238013a35d53f64"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT041",
+   "label": "受け入れ",
+   "value": "小型犬・中型犬・大型犬、猫、小動物。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "7c0bc2c4d738a9c1f62e1ea672ed68b44a43758bdfa46330298df4459b420766"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "7c0bc2c4d738a9c1f62e1ea672ed68b44a43758bdfa46330298df4459b420766"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT056",
+   "label": "受け入れ",
+   "value": "犬・猫・ミニペット。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "20866591b74f3cf4766ca06f2cf18d9f7f98c7e3982001c789759b032ef9cfa7"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "20866591b74f3cf4766ca06f2cf18d9f7f98c7e3982001c789759b032ef9cfa7"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sc092b10",
+   "label": "受付時間",
+   "value": "携帯電話：毎日10:00～22:00。固定電話：10:00～16:00。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1,
+     "bind",
+     "4b8facbec553b8abb4927e78fc5e8ba344466c507cd55accb1176500c48ce2f5"
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1,
+     "bind",
+     "4b8facbec553b8abb4927e78fc5e8ba344466c507cd55accb1176500c48ce2f5"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sc1fa21f",
+   "label": "料金",
+   "value": "30分2,310円（税込）＋出張料金。延長は30分単位。お盆・年末年始・GWは20%増。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1,
+     "bind",
+     "71f69418d6d457bd15861991f713a04992cfd37f778a849896d2ac5e2adea1b3"
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1,
+     "bind",
+     "71f69418d6d457bd15861991f713a04992cfd37f778a849896d2ac5e2adea1b3"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sc455524",
+   "label": "受付時間",
+   "value": "電話10:00～20:00、メール・フォームは24時間受付。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1,
+     "bind",
+     "ef8e12bbff43634bd1288e046412c1ec743959f8c2260ba1cc2e04b0bb08a851"
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1,
+     "bind",
+     "ef8e12bbff43634bd1288e046412c1ec743959f8c2260ba1cc2e04b0bb08a851"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Scd0bfe2",
+   "label": "受け入れ",
+   "value": "犬・猫・鳥類・ウサギなどの小動物、爬虫類・両生類・昆虫類・魚類。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1,
+     "bind",
+     "7b54c8bb8657438bc98da1c44788707e32a4dbe039368d06e27690c9550154ed"
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1,
+     "bind",
+     "7b54c8bb8657438bc98da1c44788707e32a4dbe039368d06e27690c9550154ed"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Scd0bfe2",
+   "label": "料金",
+   "value": "訪問1回・1匹の基本料金：小型犬3,000円、中型犬4,000円、大型犬6,000円、猫2,500円。2匹目以降は基本料金から20%引き。出張費別。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1,
+     "bind",
+     "7b54c8bb8657438bc98da1c44788707e32a4dbe039368d06e27690c9550154ed"
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1,
+     "bind",
+     "7b54c8bb8657438bc98da1c44788707e32a4dbe039368d06e27690c9550154ed"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sce2b5b9",
+   "label": "保険・登録",
+   "value": "事業者の標識：動物取扱業（保管）、動本第693号。有効期限は2030年3月17日と記載。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1,
+     "bind",
+     "b6f94f8a6a79aae5154ead800972f0dedb1fdb3280b4dc1e588457e6b58d1b4e"
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1,
+     "bind",
+     "b6f94f8a6a79aae5154ead800972f0dedb1fdb3280b4dc1e588457e6b58d1b4e"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Scf277c5",
+   "label": "保険・登録",
+   "value": "事業者の標識：動物取扱業（保管）、動知第357号。有効期限2028年5月27日。ペットシッター保険は家財の破損・対人のけがが対象、ペットのけが等は対象外と案内。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1,
+     "bind",
+     "97cb21b95df4c75ce3b4cc172c81fb08ac2a7b9cc4cbd41b1363e1483590010b"
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1,
+     "bind",
+     "97cb21b95df4c75ce3b4cc172c81fb08ac2a7b9cc4cbd41b1363e1483590010b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT056",
+   "label": "料金",
+   "value": "訪問1日1回のコース料金（税込）：10分2,000円、25分2,500円、45分3,000円。片道5km未満は交通費無料、5km以上は距離別。GW・お盆・年末年始は1回500円加算。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "20866591b74f3cf4766ca06f2cf18d9f7f98c7e3982001c789759b032ef9cfa7"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "20866591b74f3cf4766ca06f2cf18d9f7f98c7e3982001c789759b032ef9cfa7"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Scaed9b0",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：第220116001号（2026年9月30日現在の静岡市公表名簿で確認）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1,
+     "bind",
+     "1ae3178d87d2f72a763347f078af47fc08bc64e4f1406858c30858b705c6a423"
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1,
+     "bind",
+     "1ae3178d87d2f72a763347f078af47fc08bc64e4f1406858c30858b705c6a423"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT025",
+   "label": "受け入れ",
+   "value": "訪問シッター。北海道の登録簿に犬・猫の記載あり。初回の訪問面談で受け入れ可否を確認。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "242dbb754e5daff5952ead1816e97f0727afecad99d147eaf82ebc5e014a2a61"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "242dbb754e5daff5952ead1816e97f0727afecad99d147eaf82ebc5e014a2a61"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT027",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：第101720243号（2026年9月30日現在の北海道登録簿で確認）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "78da4ba97123a8527ea95c216075a8e523fc1513ef2d71b31e74718f08fa964c"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "78da4ba97123a8527ea95c216075a8e523fc1513ef2d71b31e74718f08fa964c"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT029",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：第102220292号（2026年9月30日現在の北海道登録簿で確認）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "24f6b334c28f9cd6e4a42d13438c131817ad6ba86c6c068833f6c83675cd0360"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "24f6b334c28f9cd6e4a42d13438c131817ad6ba86c6c068833f6c83675cd0360"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT039",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：第091920236号（2026年9月30日現在の北海道登録簿で確認）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "f18ec1e2f35d2a655f1653f60e91670fdfe311d819c8089f792b3d52b6635e38"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "f18ec1e2f35d2a655f1653f60e91670fdfe311d819c8089f792b3d52b6635e38"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT058",
+   "label": "受け入れ",
+   "value": "犬・猫（訪問シッター専用プランあり）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "0e164d233848c32f1bb0f1ac8dceac2a606a7fce5cce4a63b67c303d7c1fdb04"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "0e164d233848c32f1bb0f1ac8dceac2a606a7fce5cce4a63b67c303d7c1fdb04"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Sc8095ff",
+   "label": "料金",
+   "value": "訪問1日1回の基本料：猫・小動物4,200円、犬4,600円。初回カルテ登録料2,000円、出張費別。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/aichi.json",
+     1,
+     "bind",
+     "c6292b7fcfcf224b963cace1b899e6e37c05154fde847a3f2806dd18ed621304"
+    ],
+    [
+     "pet-sitter/aichi/index.html",
+     1,
+     "bind",
+     "c6292b7fcfcf224b963cace1b899e6e37c05154fde847a3f2806dd18ed621304"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gnk081",
+   "label": "駐車場・送迎",
+   "value": "トリミング来店用の駐車場あり（3台）",
+   "appearances": [
+    [
+     "find-data/trimming/gunma.json",
+     1
+    ],
+    [
+     "trimming/gunma/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/gunma.json",
+     1,
+     "bind",
+     "5fc407f1a2a22c9d7e4c9c1e90ad78bc86060e18f3990fe3c5d619b3c852df38"
+    ],
+    [
+     "trimming/gunma/index.html",
+     1,
+     "bind",
+     "5fc407f1a2a22c9d7e4c9c1e90ad78bc86060e18f3990fe3c5d619b3c852df38"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-HT018",
+   "label": "受け入れ",
+   "value": "犬（札幌市の保管登録簿で確認）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/hokkaido.json",
+     1,
+     "bind",
+     "0a7ef1ba27d0c64a926d1fc88c303adf7ad7bc2a1ee3370f8d9753225f5d79f0"
+    ],
+    [
+     "pet-sitter/hokkaido/index.html",
+     1,
+     "bind",
+     "0a7ef1ba27d0c64a926d1fc88c303adf7ad7bc2a1ee3370f8d9753225f5d79f0"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Scfb4e90",
+   "label": "料金",
+   "value": "公式掲載の基本料金（サイト更新停止中）：ヤングコース60～90分、猫・ウサギ2,500円、小・中型犬3,000円、大型犬（20kg～）3,500円、小鳥・エキゾチックは内容による。犬・猫の新規受付は休止と案内。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/shizuoka.json",
+     1,
+     "bind",
+     "6c17b653d604dcea0ea48621599f288fbe0703d47a07e9d10d4565d838f2e7f6"
+    ],
+    [
+     "pet-sitter/shizuoka/index.html",
+     1,
+     "bind",
+     "6c17b653d604dcea0ea48621599f288fbe0703d47a07e9d10d4565d838f2e7f6"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "GSkd14853",
+   "label": "駐車場・送迎",
+   "value": "駐車場あり",
+   "appearances": [
+    [
+     "trimming/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "trimming/index.html",
+     1,
+     "bind",
+     "41426bd82eb8eb17ac5df64a2f1e1730338da63405d7de484a22526aa3eed2e3"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gstc44a960",
+   "label": "休み",
+   "value": "通常の定休日なし。臨時休業は別途確認。",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/minato-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "7510957ef58be1c606d2d8fe1b08cde3ff1c269b8c9b578bce63a09ac4dc4747"
+    ],
+    [
+     "trimming/tokyo/minato-ku/index.html",
+     1,
+     "bind",
+     "7510957ef58be1c606d2d8fe1b08cde3ff1c269b8c9b578bce63a09ac4dc4747"
     ]
    ]
   }
