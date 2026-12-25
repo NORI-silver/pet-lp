@@ -83,7 +83,7 @@ function fb(){ try { var ta = document.createElement("textarea"); ta.value = t; 
 if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(fb()); });
 else done(fb());
 }
-export function openAsk(card, {CONF, NOSITE, extOk, canSend, track, siteUrl, hostOf, prefOf, el}){
+export function openAsk(card, {CONF, NOSITE, extOk, canSend, track, siteUrl, hostOf, prefOf, el, askChain}){
 var cat = card.getAttribute("data-cat"), c = CONF[cat]; if (!c) return;
 var name = card.getAttribute("data-name") || "", href = card.getAttribute("data-site") || "";
 if (!dlg) { dlg = el("dialog", "fac-dlg"); document.body.appendChild(dlg); }
@@ -262,7 +262,8 @@ if (split) {
 nm.id = "fac-contact-name"; nm.placeholder = ""; nm.autocomplete = "name";
 em.id = "fac-contact-email"; em.placeholder = ""; em.autocomplete = "email";
 } sd.type = "button";
-var al = el("p", "fac-step-help", "下のボタンで、上の条件を " + name + " に送ります（お名前・メールは申込みが決まるまで伝えません）。");
+var al = el("p", "fac-step-help"), SL = sd.textContent, sim = null, up = function(){ var n = sim ? sim.picked().length : 0; al.textContent = "下のボタンで、上の条件を " + name + (n ? " ほか" + n + "施設" : "") + " に送ります（お名前・メールは申込みが決まるまで伝えません）。"; sd.textContent = n ? "同意して" + (n + 1) + "施設に問い合わせる（無料）" : SL; };
+up(); import("/facility-similar.js?v=1").then(function(m){ sim = m.similarBox(card, cat, canSend, el, track, up); if (sim) { al.before(sim.node); up(); } }, function(){});
 sb.appendChild(el("h3", "", "このサイトから問い合わせる（無料）"));
 if (split) {
 var nl = el("label", "", "お名前（必須）"), eml = el("label", "", "メールアドレス（必須）");
@@ -270,24 +271,15 @@ nl.htmlFor = nm.id; eml.htmlFor = em.id;
 ms.setAttribute("role", "status");
 sb.append(nl, nm, eml, em, al);
 } else sb.append(nm, em, al, sd, ms);
-var sendError = "送れませんでした。時間をおいて、もう一度お試しください。";
+var sendError = "送れませんでした。通信をたしかめて、もう一度押してください。";
 sd.addEventListener("click", function(){
 if (!nm.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { track("inquiry_invalid", {cat: cat, why: "contact"}); ms.textContent = "お名前とメールアドレスを入れてください。"; if (split) (!nm.value.trim() ? nm : em).focus(); return; }
 sd.disabled = true; ms.textContent = "送っています…";
-var mine = card.closest(".fr,.emg-pref,section") || document, alts = [];
-[mine, document].forEach(function(root){ Array.prototype.forEach.call(root.querySelectorAll("[data-cat=" + cat + "][data-fid]"), function(x){ var id = x.getAttribute("data-fid"); if (x !== card && alts.length < 6 && alts.indexOf(id) < 0 && canSend(x)) alts.push(id); }); });
-var b = new URLSearchParams({kind: partner ? "fac_ask" : "ext_ask", alts: alts.join(","), cat: cat, fid: card.getAttribute("data-fid") || "", fname: name, name: nm.value.trim(), email: em.value.trim(), text: ta.value, page: location.pathname, fields: JSON.stringify(c.fields.map(function(x){ return [x[0], fieldValue(cat, x[0])]; }))});
-var tp = {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"};
-track("inquiry_submit", tp);
-fetch(GAS, {method: "POST", body: b}).then(function(r){ return r.json(); }).then(function(j){
-if (j && j.ok) {
-ms.textContent = partner ? "送信しました。お返事はメールでお知らせします。申込みまでは確定しません。"
-: j.status === "sent" ? "施設へ送信しました。予約は未確定です。"
-: "受け付けました。施設への送信は未確認です。予約は未確定です。" + (cat === "hotel" ? "お急ぎならほかの施設もご検討ください。" : "");
-track("generate_lead", {cat: cat, id: card.getAttribute("data-fid") || "", pref: prefOf(card), from: "facility"});
-}
-else { track("inquiry_fail", {cat: cat, id: tp.id, from: "facility", reason: String(j && j.error || "unknown").slice(0, 40)}); sd.disabled = false; ms.textContent = j && j.error === "too_late" ? "希望日時までに間に合わないため送れません。ほかの施設もご検討ください。" : sendError; }
-}).catch(function(){ track("inquiry_fail", {cat: cat, id: tp.id, from: "facility", reason: "network"}); sd.disabled = false; ms.textContent = sendError; });
+var mine = card.closest(".fr,.emg-pref,section") || document, alts = [], names = {};
+[mine, document].forEach(function(root){ Array.prototype.forEach.call(root.querySelectorAll("[data-cat=" + cat + "][data-fid]"), function(x){ var id = x.getAttribute("data-fid"); if (x !== card && alts.length < 6 && alts.indexOf(id) < 0 && canSend(x)) { alts.push(id); names[id] = (x.getAttribute("data-name") || "").slice(0, 60); } }); });
+var pk = sim ? sim.picked() : []; alts = alts.filter(function(a){ return !pk.some(function(x){ return x[0] === a; }); });
+var alt = el("button", "fac-copy"); alt.type = "button"; alt.hidden = true; sb.appendChild(alt);
+askChain({GAS: GAS, card: card, cat: cat, name: name, partner: partner, alts: alts, names: names, ms: ms, sd: sd, alt: alt, err: sendError, body: function(fid, fname, o){ return {kind: partner && !o && !pk.length ? "fac_ask" : "ext_ask", also: o || !pk.length ? "" : JSON.stringify(pk), alts: alts.filter(function(a){ return a !== fid; }).join(","), cat: cat, fid: fid, fname: fname, name: nm.value.trim(), email: em.value.trim(), text: ta.value.split(name).join(fname), page: location.pathname, fields: JSON.stringify(c.fields.map(function(x){ return [x[0], fieldValue(cat, x[0])]; }))}; }});
 });
 output.appendChild(sb);
 }

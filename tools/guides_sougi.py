@@ -75,7 +75,7 @@ def _wrange(seg, bare=False):
     m = _re.search(_WN + r"\s*kg\s*以上\s*" + _WN + r"\s*kg", seg)
     if m: return float(m.group(1)), float(m.group(2))
     m = _re.search(_WN + r"\s*kg\s*(?:以上|超|をこえる)", seg)
-    if m: return float(m.group(1)), 999.0
+    if m: return None  # 上限が不明な区分は比較対象外
     m = _re.search(r"[〜～]\s*" + _WN + r"\s*kg", seg)
     if m: return None, float(m.group(1))
     m = _re.search(_WN + r"\s*kg\s*(?:未満|まで|以下|の区分)", seg)
@@ -84,32 +84,46 @@ def _wrange(seg, bare=False):
         m = _re.search(_WN + r"\s*kg(?![\d.])", seg)
         if m: return None, float(m.group(1))
     return None if "kg" in seg else "keep"
+def _wtype(seg):
+    if _re.search(r"立ち?会い?なし|立会なし", seg): return "kobetsu"
+    if _re.search(r"家族拾骨|家族でお骨拾い", seg): return "tachiai"
+    return _typ(seg)
+
+def _wclean(seg):
+    return _re.sub(r"円\s*[（(][^）)]*[）)]", "円", seg)
+
+def _wlimited(seg):
+    return _re.search(r"猫|ネコ|ねこ|うさぎ|ウサギ|兎|小鳥|ハムスター|フェレット|チワワ|柴犬|コーギー|ビーグル|秋田犬|ラブラドール|ゴールデン|セントバーナード|ピレニーズ|円\s*[〜～]|円\s*から|相談|要見積", seg)
+
 def _wtiers(p):
     out, cur = [], None
     for seg in _re.split(r"[・、，/／。]", p or ""):
-        seg = _re.sub(r"円\s*（[^）]*）", "円", seg)  # 金額のあとのかっこの中の kg は区分にしない（批判係 12/21 consider）
+        seg = _wclean(seg)
+        if _wlimited(seg):
+            cur = None
+            continue
         r = _wrange(seg)
         if r != "keep": cur = r
         if "火葬" not in seg and _re.search(r"石塔|墓|納骨|埋葬|供養", seg): continue
         if _re.search(r"[市町村区]の方|市民|町民|をたす|加算|[\d,]+円?\s*[〜～]\s*[\d,]+円", seg): continue
-        m = _re.search(r"([\d,]{4,})円", seg); t = _typ(seg)
+        m = _re.search(r"([\d,]{4,})円", seg); t = _wtype(seg)
         if m and t and cur: out.append((t, cur, int(m.group(1).replace(",", ""))))
     return out
 # 批判係 12/21 must1：料金の1行（price）だけでなく、more の「体重ごとの料金」の表も読む。
 # 形は「(列の種類 A／B／C)：区分 X円／Y円／Z円、区分 …」。列の種類は項目名のかっこか、文の頭の「…：」から決める。
 # 区分のない金額の並び（「同じ順」）は、すぐ前の文の区分と数が同じときだけ順に当てる。読めない行は数えない（作らない）。
 _MORE_K = _re.compile(r"体重|重さ|大きさ|体格|火葬（|火葬$|区分")
-_AMT = _re.compile(r"(\d{1,3}(?:,\d{3})+|\d{4,})\s*円?")
+_AMT = _re.compile(r"(\d{1,3}(?:,\d{3})+|\d{4,})\s*円")
 def _cols(label):
     parts = [x for x in _re.split(r"／|/", label) if x.strip()]
-    return ["kobetsu" if _re.search(r"立ち?会い?なし|立会なし", x) else _typ(x) for x in parts]
+    return [_wtype(x) for x in parts]
 def _more_tiers(f):
     out = []
     for m in f.get("more") or []:
         k, v = m.get("k", ""), m.get("v", "")
         if not _MORE_K.search(k) or "kg" not in v or "円" not in v or "別にかかる" in k: continue
         kc = _re.search(r"（([^）]*)）", k)
-        key_cols = _cols(kc.group(1)) if kc and "／" in kc.group(1) else ([_typ(k)] if _typ(k) else None)
+        key_cols = _cols(kc.group(1)) if kc and "／" in kc.group(1) else ([_wtype(k)] if _wtype(k) else None)
         prev = None
         for sent in _re.split(r"。|(?<=円)／(?=[^／、。]{1,24}：)", v):
             cols = key_cols
@@ -121,16 +135,17 @@ def _more_tiers(f):
             items = [x for x in _re.split(r"、|，|(?<=円)・|(?<=円)\s+(?=\S*\d)", sent) if x.strip()]
             rows = []
             for it in items:
-                if _re.search(r"[\d,]+円?\s*[〜～]\s*[\d,]+円", it) or _re.search(r"たす|足す|加算|相談|ごとに", it): rows.append((None, [])); continue
+                it = _wclean(it)
+                if _wlimited(it) or _re.search(r"[\d,]+円?\s*[〜～]\s*[\d,]+円", it) or _re.search(r"たす|足す|加算|相談|ごとに", it): rows.append((None, [])); continue
                 r = _wrange(it, bare=True)
                 body = _re.sub(r"[\d.]+\s*(?:kg|ｋｇ|g|cm)", "", it)
                 cells = [c for c in _re.split(r"／|/", body)]
                 amts = []
                 for c in cells:
                     a = _AMT.findall(c)
-                    amts.append(int(a[-1].replace(",", "")) if a else None)
+                    amts.append(int(a[0].replace(",", "")) if len(a) == 1 else None)
                 rows.append((r if isinstance(r, tuple) else None, amts, it))
-            if prev and rows and all(x[0] is None for x in rows) and len(rows) == len(prev):
+            if prev and "同じ順" in sent and rows and all(x[0] is None for x in rows) and len(rows) == len(prev):
                 rows = [(pr, x[1], x[2] if len(x) > 2 else "") for pr, x in zip(prev, rows)]
             for x in rows:
                 if len(x) < 3 or not x[0]: continue
@@ -138,8 +153,8 @@ def _more_tiers(f):
                 if cols and len(amts) == len(cols):
                     for t, y in zip(cols, amts):
                         if t and y: out.append((t, r, y))
-                elif len(amts) == 1 and amts[0] and (_typ(it) or (cols and len(cols) == 1 and cols[0])):
-                    out.append((_typ(it) or cols[0], r, amts[0]))
+                elif len(amts) == 1 and amts[0] and (_wtype(it) or (cols and len(cols) == 1 and cols[0])):
+                    out.append((_wtype(it) or cols[0], r, amts[0]))
             rr = [x[0] for x in rows if len(x) > 2]
             if rr and any(rr): prev = rr
     return out

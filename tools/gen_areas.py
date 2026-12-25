@@ -110,7 +110,8 @@ _DISP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 booking_src = re.sub(r"/\*PUBLIC_PAUSE\*/.*?/\*/PUBLIC_PAUSE\*/", lambda m: "/*PUBLIC_PAUSE*/var PUBLIC_PAUSE = " + json.dumps(_HIDDEN_PUBLIC_IDS) + ";/*/PUBLIC_PAUSE*/", booking_src, count=1, flags=re.S)
 # このサイトから申し込めない会社（LINE・電話だけなど）は、タクシーの候補カードに出さない（Nori 2026-12-03「一旦、LINEとかでしか申し込みできないやつは掲載落としていいよ」「全部出るようにして」）。
 # 出すのは受付中の提携先（OPEN_PARTNERS）と送り先のある会社（tools/ext_ids.json の taxi）だけ。料金のデータは残す（料金表・点検に使う）。送り先に入れば次の生成で戻る
-_ASK = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ext_ids.json"), encoding="utf-8")).get("ids", {}).get("taxi", []))
+_EXT0 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ext_ids.json"), encoding="utf-8"))
+_ASK = set(_EXT0.get("mail" if _EXT0.get("mail_only") else "ids", {}).get("taxi", []))  # mail_only のあいだはメールで届く会社だけ（2026-12-23）
 _om = re.search(r"OPEN_PARTNERS:\s*(\{[^}]*\})", booking_src); _ASK |= set(re.findall(r"'(D[0-9a-f]+)'", _om.group(1))) if _om else set()
 NO_ASK = sorted(c["id"] for c in _DISP if c["id"] not in _ASK) if _ASK else []
 if "/*NO_ASK*/" not in booking_src:
@@ -204,6 +205,8 @@ CITIES = [
     guides=["airport-moving", "jarmec-tokyo-taxi"]),
   dict(slug="funabashi", path="/chiba/funabashi/", pref="千葉県", key="千葉", city="船橋市", stems=["船橋"], parent=("/chiba/", "千葉"),
     wards="船橋駅・西船橋・北習志野・津田沼のまわりなど",
+    # [B] SEO 12/23 Agent D：GSC 11/23〜12/20「ペットタクシー 船橋」25表示・9.4位・0クリック。どの市も同じ題名だったので、船橋の地名を題名に（対応エリアに市の名前を書く会社は1社なので数は出さない）
+    title_tail="船橋駅・西船橋・津田沼から病院・空港への料金の目安（無料）",
     why="船橋市の中の通院のほか、市川・松戸・千葉市や東京都内の専門の動物病院へ通うときに使われます。電車にはキャリーに入る子しか乗れず、大型犬は乗れません。東京の東側への移動が多く、成田空港・羽田空港への送迎や、お引っ越しの移動にも使われます。",
     routes=[("船橋駅 → 千葉駅", 20), ("船橋駅 → 足立区（日本動物高度医療センター東京病院のあたり）", 22), ("船橋駅 → 成田空港", 40)],
     guides=["jarmec-tokyo-taxi", "airport-moving"]),
@@ -3127,7 +3130,7 @@ import nosite
 print("nosite", nosite.build(ROOT), "files")
 # このサイトから問い合わせを届けられる、提携していない会社・施設のID（メールは入れない。元は pet-db の tools/ext_sendlist.py → tools/ext_ids.json）
 _ext = json.load(open(os.path.join(ROOT, "tools", "ext_ids.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "tools", "ext_ids.json")) else {"on": False, "ids": {}}
-open(os.path.join(ROOT, "ext-ids.json"), "w", encoding="utf-8").write(json.dumps({"on": bool(_ext.get("on")), "all": bool(_ext.get("all")), "no": list(dict.fromkeys([*_ext.get("no", []), *gen_hotels.BLOCKED_INQUIRIES])), "ids": _ext.get("ids", {})}, ensure_ascii=False, separators=(",", ":")) + "\n")
+open(os.path.join(ROOT, "ext-ids.json"), "w", encoding="utf-8").write(json.dumps({"on": bool(_ext.get("on")), "all": bool(_ext.get("all")) and not _ext.get("mail_only"), "no": list(dict.fromkeys([*_ext.get("no", []), *gen_hotels.BLOCKED_INQUIRIES])), "off": _ext.get("off", []), "ids": _ext.get("mail" if _ext.get("mail_only") else "ids", {})}, ensure_ascii=False, separators=(",", ":")) + "\n")  # mail_only：店に届く先だけ。off：届けられない先（カードを出さない）
 # 各分野の入口にキービジュアル（気持ちに合う写真＋解決の1行。tools/keyvisual.py、Nori 2026-11-16「各カテゴリでキービジュアルいれて」）
 import keyvisual
 print("keyvisual", keyvisual.build(ROOT), "pages")
@@ -3205,3 +3208,7 @@ print("orphan_labels", orphan_labels.normalize(ROOT), "pages")
 # tools/rules_baseline.json から消す（いちばん最後。新しい違反で止めるのは seo-check.yml の rules_check.py）
 import rules_check
 print("rules_check 直って消した", rules_check.prune(ROOT))
+
+# 最後に固定行を表示する。旧クライアントは旧データを読む。
+import fixedcard_rows
+print("fixedcard_rows", fixedcard_rows.build(ROOT), "static/finder")
