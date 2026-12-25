@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "85acf47033706f4e754ed4dc8a98a161cb143520e61e1039cf046751dbb593d9",
+ "evidence_bundle_sha256": "438f10ad89e1d9d63946856378cbf19b51b8830cc4db18b9b5a13bb5bdb900d8",
  "rows": [
   {
    "category": "dog-trainer",
@@ -5721,6 +5721,326 @@
    "id": "PHde85cc2f",
    "label": "送迎・駐車場",
    "value": "唐津本店の駐車場は30台分あります。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/saga.json",
+     1
+    ],
+    [
+     "pet-hotel/saga/index.html",
+     1
+    ],
+    [
+     "pet-hotel/saga/phde85cc2f/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/saga.json",
+     1,
+     "bind",
+     "5a3ac2adee375f1ed648ab45b6cc6659ea75645cd29edb93eb09f356ffc57663"
+    ],
+    [
+     "pet-hotel/saga/index.html",
+     1,
+     "bind",
+     "5a3ac2adee375f1ed648ab45b6cc6659ea75645cd29edb93eb09f356ffc57663"
+    ],
+    [
+     "pet-hotel/saga/phde85cc2f/index.html",
+     1,
+     "bind",
+     "feb317f12fb3ec898ac997a7cfb7e4999951dd3dd0622e35fb00499ee15e0787"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHcec641b",
+   "label": "受け入れ",
+   "value": "ペットホテルでは小型犬から大型犬まで、ショードッグも預かると案内しています。",
+   "appearances": [
+    [
+     "pet-hotel/niigata/niigata-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/niigata/niigata-shi/index.html",
+     1,
+     "bind",
+     "e538f88aef61cdcb553fd6c136bc9367f1b3b4b15771488ba254d95349282716"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-HT190",
+   "label": "受け入れ",
+   "value": "犬・猫の宿泊を案内しています。ホテルは電話またはLINEで予約します。",
+   "appearances": [
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1,
+     "bind",
+     "c627890ac5fd56becb41f67ca97c83ef34be6b91867b7899c1aac65c14ee8709"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHk981e5d",
+   "label": "受け入れ",
+   "value": "会員向けに犬の宿泊サービスを案内しています。",
+   "appearances": [
+    [
+     "pet-hotel/osaka/osaka-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/osaka/osaka-shi/index.html",
+     1,
+     "bind",
+     "e93c8254ce7fe9cba766ed3eea3a940020ef958c508f4b833e73c66b3489dfa1"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC093",
+   "label": "休み",
+   "value": "年中無休と案内しています。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/chiba.json",
+     1
+    ],
+    [
+     "pet-hotel/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/chiba.json",
+     1,
+     "bind",
+     "41f73d44b18e904a67adc31dc92032a88d7d740178c377fef9b198551d396ff0"
+    ],
+    [
+     "pet-hotel/chiba/index.html",
+     1,
+     "bind",
+     "41f73d44b18e904a67adc31dc92032a88d7d740178c377fef9b198551d396ff0"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHtf29d224",
+   "label": "受付時間",
+   "value": "ホテルの営業時間は9:00〜19:00と案内しています。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/tokyo.json",
+     1
+    ],
+    [
+     "pet-hotel/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/tokyo.json",
+     1,
+     "bind",
+     "a7ec458dfa140475099d655cc220776e61c9853adaca9fb57a1261033d8b39e9"
+    ],
+    [
+     "pet-hotel/tokyo/index.html",
+     1,
+     "bind",
+     "a7ec458dfa140475099d655cc220776e61c9853adaca9fb57a1261033d8b39e9"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt977c839",
+   "label": "休み",
+   "value": "年中無休です（臨時休業あり）。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "897b3806884061a782083da83a3e1e0133a320872267c5928d7f47a1c6253e48"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH050",
+   "label": "受け入れ",
+   "value": "猫専用です。1部屋につき1家族の猫を預かります。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "483a9d8ea0c86eb7fb1f3e257dcd8e785ce4cbbace7b2786077f97bda67fd7a1"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHc8fcb1a",
+   "label": "受け入れ",
+   "value": "ペットホテルは犬を預かります。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/yamanashi.json",
+     1
+    ],
+    [
+     "pet-hotel/yamanashi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/yamanashi.json",
+     1,
+     "bind",
+     "850efa1322f0c9cef5ed1ec933090f33db2487fa1040a7adff61971a6a39c348"
+    ],
+    [
+     "pet-hotel/yamanashi/index.html",
+     1,
+     "bind",
+     "850efa1322f0c9cef5ed1ec933090f33db2487fa1040a7adff61971a6a39c348"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gst37470e2",
+   "label": "駐車場・送迎",
+   "value": "車で来店する場合は近隣のコインパーキングを利用",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/nerima-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "2d203474f817cd94caf72277f5587253f5f5ac65bcad0f18f1e08841063fec43"
+    ],
+    [
+     "trimming/tokyo/nerima-ku/index.html",
+     1,
+     "bind",
+     "2d203474f817cd94caf72277f5587253f5f5ac65bcad0f18f1e08841063fec43"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH004",
+   "label": "受け入れ",
+   "value": "犬のお預かりでは、混合ワクチンの接種を案内しています。ランコースには有効な接種証明書または抗体検査証が必要で、ない場合は犬舎コースになります。治療中や体調のすぐれない犬は原則お預かりできません。",
+   "appearances": [
+    [
+     "pet-hotel/hokkaido/sapporo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/hokkaido/sapporo-shi/index.html",
+     1,
+     "bind",
+     "232b07c33b356eee9fee2f03ec554752afa45bfb23903dca8d946124cc8818d2"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt4e3127d",
+   "label": "送迎・駐車場",
+   "value": "ホテルの送迎があります（毎月第2火曜日と第4水曜日は運休）。車で来店する場合は西東京いこいの森公園駐車場を利用します。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/nishitokyo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/nishitokyo-shi/index.html",
+     1,
+     "bind",
+     "3eaab55ce6c7d280017d851594ecc821b2d7f28571add887ef423438e19b01d0"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHk6a67b0",
+   "label": "受付時間",
+   "value": "通常の営業時間は10:00〜19:00です。予約状況などにより21:00まで対応し、19:00〜21:00のホテル予約には延長料金がかかります。",
+   "appearances": [
+    [
+     "pet-hotel/osaka/osaka-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/osaka/osaka-shi/index.html",
+     1,
+     "bind",
+     "003a0eee830640a2319b3e1aafc34e11c8b7e8e04b5c2e86b505c7a89fd7fc15"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHde85cc2f",
+   "label": "受付時間",
+   "value": "唐津本店の営業時間は10:00〜19:00です。",
    "appearances": [
     [
      "find-data/pet-hotel/saga.json",
