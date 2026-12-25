@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "c1de3dbc9bedc9c9655ec5db12668bf56ad97cf462f122147f7cdc4e72fb4aa8",
+ "evidence_bundle_sha256": "e2df96a961b9594909c7fc1e74a76a92f3e3be29867d2ed7e4dadda247dbf2a8",
  "rows": [
   {
    "category": "dog-trainer",
@@ -10323,6 +10323,166 @@
      1,
      "bind",
      "5140bea7b9c89f8439a0343cf578f4a05c24f292c64361f385eeb103e4948e45"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHk57a48d",
+   "label": "休み",
+   "value": "店舗は年中無休",
+   "appearances": [
+    [
+     "pet-hotel/hyogo/kobe-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/hyogo/kobe-shi/index.html",
+     1,
+     "bind",
+     "165be9f9b6452cf1fe546e6df8e8ada691beda4434fe574194ee7add94c26f61"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHca54410",
+   "label": "料金",
+   "value": "1泊（税込）：超小型犬（体長30cm・体高25cm未満、マンション預かり）4,500円、超小型犬・小型犬5,000円、中型犬5,500円、大型犬6,500円、超大型犬7,500円、猫4,000円。繁忙期（GW・お盆・年末年始）は600円加算。",
+   "appearances": [
+    [
+     "pet-hotel/niigata/niigata-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/niigata/niigata-shi/index.html",
+     1,
+     "bind",
+     "c5592766879ac3f1984cc8d2e3669dbfdc88aeb5105752c466bfa216adfdba1d"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHca54410",
+   "label": "送迎・駐車場",
+   "value": "公式店舗写真では、店舗前に車いすマーク付きの駐車区画が写っています。",
+   "appearances": [
+    [
+     "pet-hotel/niigata/niigata-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/niigata/niigata-shi/index.html",
+     1,
+     "bind",
+     "c5592766879ac3f1984cc8d2e3669dbfdc88aeb5105752c466bfa216adfdba1d"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt6376f28",
+   "label": "送迎・駐車場",
+   "value": "送迎あり（片道料金制）。送迎をお断りする場合あり。",
+   "appearances": [
+    [
+     "find-data/pet-hotel/tokyo.json",
+     1
+    ],
+    [
+     "pet-hotel/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/tokyo.json",
+     1,
+     "bind",
+     "68a1f24fea857efc811a76de7a1e2edb21774664ebbd8173fe9ac2a0795c9099"
+    ],
+    [
+     "pet-hotel/tokyo/index.html",
+     1,
+     "bind",
+     "68a1f24fea857efc811a76de7a1e2edb21774664ebbd8173fe9ac2a0795c9099"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt9902438",
+   "label": "休み",
+   "value": "定休日もペットホテルは運営。預け入れ・お迎えは定休日の前日または翌日。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/itabashi-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/itabashi-ku/index.html",
+     1,
+     "bind",
+     "d1986eca669bef9627a078006c09e5b892d0c7ed59dff7d5a74334d763dd04d1"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt6376f28",
+   "label": "料金",
+   "value": "1泊（税込）：小型犬4,400円～、中型犬4,950円～、大型犬5,500円～、超大型犬7,700円～、猫3,850円～",
+   "appearances": [
+    [
+     "find-data/pet-hotel/tokyo.json",
+     1
+    ],
+    [
+     "pet-hotel/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-hotel/tokyo.json",
+     1,
+     "bind",
+     "68a1f24fea857efc811a76de7a1e2edb21774664ebbd8173fe9ac2a0795c9099"
+    ],
+    [
+     "pet-hotel/tokyo/index.html",
+     1,
+     "bind",
+     "68a1f24fea857efc811a76de7a1e2edb21774664ebbd8173fe9ac2a0795c9099"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHke9a0d4",
+   "label": "料金",
+   "value": "犬1泊：小型4,500円・中型5,500円・大型8,000円。",
+   "appearances": [
+    [
+     "pet-hotel/wakayama/wakayama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/wakayama/wakayama-shi/index.html",
+     1,
+     "bind",
+     "0b6f351bdba39b64b4c9a0f036cea87acfc64596a4e4410dcff07ff1d856b81b"
     ]
    ]
   }
