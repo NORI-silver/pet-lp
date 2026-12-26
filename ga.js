@@ -176,6 +176,84 @@
     if (document.getElementById("petForm") || a.closest(".emg-item")) return;
     gtag("event", "outbound_link", {cat: cat || "top", host: a.hostname, from: "page", transport_type: "beacon"});
   }, true);
+  // 問い合わせ画面のどの項目で止まるか（2026-12-22 デザイン係・票 20261222-pet-01）。画面を開いた合図（open_inquiry）から送信（inquiry_submit）までを外から見るだけで、画面と送信のしくみは変えない。
+  // ask_field＝その項目を人が最初に入れたとき／ask_error＝足りなくて止まった項目ごと（どちらも画面を1回開くごとに各項目1回）／
+  // ask_abandon＝送らずに閉じた・ほかの会社を開いた・ページを離れたとき1回（field_name＝最後に入れた項目。prefilled＝先に入っていた内容のまま、none＝何も入っていない）／
+  // ask_return＝ask_abandon のあと、同じ画面に戻って送ったとき（同一項目のイベント数で ask_abandon−ask_return を集計。ユーザー数の差ではない）。
+  // 送るのは項目の名前（field_name）・分野（cat）・施設のID だけ。入力した中身は送らない。ask_error は inquiry_invalid・ext_invalid の内訳なので足し合わせない
+  /*ASK*/(function(){
+    var ask = null, sessions = [], base = window.gtag, MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    function send(ev, name){ base("event", ev, {field_name: name, cat: ask.cat, id: ask.id, from: ask.from, transport_type: "beacon"}); }
+    function inputs(){ return [].slice.call(ask.root.querySelectorAll("input,select,textarea")); }
+    function key(el){
+      var m = /^fac_(.+?)(_choices)?$/.exec(el.id || "");
+      return m ? m[1] : el.type === "email" ? "email" : el.tagName === "TEXTAREA" ? "text" : el.tagName === "INPUT" ? "name" : "";
+    }
+    function once(ev, name){ if (name && !ask.done[ev + name]) { ask.done[ev + name] = 1; send(ev, name); } }
+    function leave(){
+      if (!ask || ask.left) return;
+      ask.left = true;
+      ask.abandonedField = ask.last || (inputs().some(function(x){ return x.tagName !== "TEXTAREA" && x.value; }) ? "prefilled" : "none");
+      send("ask_abandon", ask.abandonedField);
+    }
+    function closed(s){ return !s.root.isConnected || (s.root.tagName === "DIALOG" ? !s.root.open : s.root.hidden); }
+    function check(){ if (ask && closed(ask)) { leave(); ask = null; } sessions = sessions.filter(function(s){ return !closed(s); }); }
+    function activate(s){ if (s === ask) return; leave(); ask = s; }
+    function select(e){ var s = sessions.find(function(s){ return !closed(s) && s.root.contains(e.target); }); if (s) activate(s); }
+    function touched(name){ if (name) { ask.last = name; once("ask_field", name); } }
+    function open(p){
+      leave(); ask = null;
+      var root = null;
+      if (p.from === "ext") [].forEach.call(document.querySelectorAll("[data-ext-id]"), function(c){ var b = c.querySelector(".ext-box"); if (!root && b && !b.hidden && c.getAttribute("data-ext-id") === p.id) root = b; });
+      else root = document.querySelector("dialog.fac-dlg[open]");
+      if (root && (p.from === "ext" || root.querySelector(".fac-send"))) {
+        sessions = sessions.filter(function(s){ return s.root !== root; });
+        ask = {root: root, cat: p.cat || "", id: p.id || "", from: p.from || "facility", done: {}, last: "", left: false};
+        sessions.push(ask);
+      }
+    }
+    function stopped(why){
+      if (why === "contact") inputs().forEach(function(x){
+        var k = key(x), v = x.value.trim();
+        if (k === "name" && !v) once("ask_error", k);
+        if (k === "email" && !MAIL.test(v)) once("ask_error", v ? "email_format" : k);
+      });
+      else if (why === "step1") [].forEach.call(ask.root.querySelectorAll(".fac-err"), function(x){ var q = x.closest("[data-question]"); once("ask_error", q ? q.getAttribute("data-question") : ""); });
+      else if (why === "when") {
+        var f = document.getElementById("petForm");
+        if (!f || !f.elements) return;
+        function missing(n){ return !f.elements[n] || !String(f.elements[n].value || "").trim(); }
+        if (missing("pickup")) once("ask_error", "pickup");
+        if (missing("date") || missing("hour")) once("ask_error", "date");
+      }
+    }
+    window.gtag = function(){
+      base.apply(this, arguments);
+      if (arguments[0] !== "event") return;
+      try {
+        var ev = arguments[1], p = arguments[2] || {};
+        if (ev === "open_inquiry") open(p);
+        else if (ask && (ev === "inquiry_invalid" || ev === "ext_invalid")) stopped(p.why);
+        else if (ev === "inquiry_submit") {
+          var s = sessions.find(function(s){ return p.id === s.id && (p.from || "facility") === s.from && p.cat === s.cat; });
+          if (s) { activate(s); if (ask.left) send("ask_return", ask.abandonedField); sessions = sessions.filter(function(x){ return x !== s; }); ask = null; }
+        }
+      } catch (x) {} // 計測の失敗で問い合わせを止めない
+    };
+    // 人が入れたときだけ（さがす欄の内容を apply.js が写した分は isTrusted が false なので数えない）
+    function typed(e){ if (!e.isTrusted) return; select(e); if (ask && ask.root.contains(e.target) && e.target.value) touched(key(e.target)); }
+    document.addEventListener("input", typed, true);
+    document.addEventListener("change", typed, true);
+    document.addEventListener("click", select, true);
+    document.addEventListener("click", function(e){
+      var c = ask && e.isTrusted && e.target.closest && e.target.closest("[data-choice]"), l = c && ask.root.contains(c) && c.closest(".fac-choice-list");
+      if (l) touched(key(l));
+      check();
+    });
+    document.addEventListener("close", check, true); // 画面を Esc・戻るで閉じたとき
+    document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") leave(); });
+    window.addEventListener("pagehide", leave);
+  })();/*ASK-END*/
 })();
 
 // AIエージェント向けの道具（WebMCP、webmcp.js）。対応したブラウザのときだけ読み込む。見るだけで、どこにも送らない。
