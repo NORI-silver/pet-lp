@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "0a58b8faa4bd665d67123db30fd2b28b53adbf4b2479dfcdafa408d82ff64ab4",
+ "evidence_bundle_sha256": "8703e4a1c8d4bde69eb958802405d95949b4ba0493bd80e37d0288896d5432a2",
  "rows": [
   {
    "category": "dog-trainer",
@@ -11623,6 +11623,1016 @@
      1,
      "bind",
      "cab1bb8dab0464cb848f38f02e36b13978b04916509f9162295725e4f1f8942b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St065d5db",
+   "label": "料金",
+   "value": "訪問のお世話（約60分）：1匹目4,500円、2匹目から1匹につき＋1,000円。初回カルテ登録は1匹2,000円。土日祝・繁忙期・時間外・遠方は別途加算。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/chuo-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "0628b9d83e165c1fd438036cfb05441db19314fe4dde698ec4ea837bb9f28321"
+    ],
+    [
+     "pet-sitter/tokyo/chuo-ku/index.html",
+     1,
+     "bind",
+     "0628b9d83e165c1fd438036cfb05441db19314fe4dde698ec4ea837bb9f28321"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stb6ceb76",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・うさぎやハムスターなどの小動物。大型犬は散歩不要の室内対応のみ。事前の面談でお世話の内容や相性を確認。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "dce406ebb963706befbc683d59a184253a84d82ab135b9ad9a39916744f0c85b"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "dce406ebb963706befbc683d59a184253a84d82ab135b9ad9a39916744f0c85b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St065d5db",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・小動物・爬虫類・魚類・鳥類。初回は原則自宅で相談。健康状態が安定し、予防接種・ノミ・ダニ予防済みで、シッターとの相性に大きな問題がないことが条件。原則生後6か月以上（健康状態・接種状況により例外あり）。水槽の水換え・清掃は対象外。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/chuo-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "0628b9d83e165c1fd438036cfb05441db19314fe4dde698ec4ea837bb9f28321"
+    ],
+    [
+     "pet-sitter/tokyo/chuo-ku/index.html",
+     1,
+     "bind",
+     "0628b9d83e165c1fd438036cfb05441db19314fe4dde698ec4ea837bb9f28321"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stb6ceb76",
+   "label": "料金",
+   "value": "訪問のお世話：60分は犬1匹4,000円、猫2匹まで・小動物1匹3,800円。40分は犬1匹3,500円、猫2匹まで・小動物1匹3,300円。初回登録2,000円・出張料1回500円。遠方は交通費が別途かかる場合あり。繁忙期・前日／当日の依頼は1訪問につき500円加算。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "dce406ebb963706befbc683d59a184253a84d82ab135b9ad9a39916744f0c85b"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "dce406ebb963706befbc683d59a184253a84d82ab135b9ad9a39916744f0c85b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St0495965",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬（60分の料金表では30kg未満まで）・猫。事前打ち合わせが必要。狂犬病・混合ワクチン未接種、伝染病、人や動物に危害を与える可能性がある場合は引き受け不可と案内。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/setagaya-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "537c6f4e0e2e065814d41c93d28f1229a05327d398e0f4ec6a55528443a8a3d6"
+    ],
+    [
+     "pet-sitter/tokyo/setagaya-ku/index.html",
+     1,
+     "bind",
+     "537c6f4e0e2e065814d41c93d28f1229a05327d398e0f4ec6a55528443a8a3d6"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "SC002",
+   "label": "受け入れ",
+   "value": "訪問シッティング：猫・犬（散歩なしの世話のみ相談）・ケージ飼育の小動物。事前に訪問して世話の方法を確認。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "97c77704efd3f35f83781c78f67ddb0d4a1583e55f551c3b52b8a3c993ac0e33"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "97c77704efd3f35f83781c78f67ddb0d4a1583e55f551c3b52b8a3c993ac0e33"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "SC042",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・小動物・鳥。事前に自宅で打ち合わせ。犬の鑑札・狂犬病予防接種証明、犬・猫のワクチン接種証明を案内。介護が必要な場合は状態を確認のうえ相談。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "88fac52ae839a9e8de5fa87f11d0d4e37131ecf62b28f8e5bc1178534595c3e4"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "88fac52ae839a9e8de5fa87f11d0d4e37131ecf62b28f8e5bc1178534595c3e4"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "SC064",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・ウサギなどの小動物。事前打ち合わせが必要。小動物の世話の内容は打ち合わせで伝え、特殊な飼育方法は要相談。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "7ad8a4a7b1dc1efc7267e031c4163c0dab87ae28bed045a8eb915dee65fc881e"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "7ad8a4a7b1dc1efc7267e031c4163c0dab87ae28bed045a8eb915dee65fc881e"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stcd51d89",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・小動物・小鳥。熱帯魚は給餌など基本のお世話のみ（水槽掃除・水換えなし）。爬虫類は種類により応相談。初回は事前打ち合わせ。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/setagaya-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "b1a319ead36644f1ce6d61ccc03226ff469b512e9ff7916137a5b39b20e26769"
+    ],
+    [
+     "pet-sitter/tokyo/setagaya-ku/index.html",
+     1,
+     "bind",
+     "b1a319ead36644f1ce6d61ccc03226ff469b512e9ff7916137a5b39b20e26769"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "SC059",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・ウサギなどの小動物。初回は自宅で打ち合わせ。噛み癖のあるペットは引き受け不可と案内。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "0c1591fde77888b32443c41b64ff65aec7593728c6e72be1716aea99fb89cf2a"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "0c1591fde77888b32443c41b64ff65aec7593728c6e72be1716aea99fb89cf2a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St69c78c1",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・小動物。事前に自宅で打ち合わせし、ワクチン接種の有無や健康状態を申し出る。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "28a8b8ab67a8b02109818eb08ca81499a6e8137e1abfd4222bd4254057e22d1a"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "28a8b8ab67a8b02109818eb08ca81499a6e8137e1abfd4222bd4254057e22d1a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stc7fdada",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・ウサギやハムスターなどの小動物、インコなどの鳥。初回は事前カウンセリングが必要。犬のお留守番のお世話に散歩を含める場合は60分から。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/chuo-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "1e2d11fcc7cc287b8fa571b3510cd21797e0fc15b900b7213300b36cb8310ab2"
+    ],
+    [
+     "pet-sitter/tokyo/chuo-ku/index.html",
+     1,
+     "bind",
+     "1e2d11fcc7cc287b8fa571b3510cd21797e0fc15b900b7213300b36cb8310ab2"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "SC046",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・小動物。30kg以上の犬は要相談。完全予約制で初回は事前の打ち合わせが必要。お世話の1週間前までの連絡を案内。ペットの健康状態や性格によっては引き受け不可の場合あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ],
+    [
+     "pet-sitter/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "69368a87187c6cc45cb2ccfe4272d686e82b34fdd2bc29bd2ee146d1cdd94e19"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "69368a87187c6cc45cb2ccfe4272d686e82b34fdd2bc29bd2ee146d1cdd94e19"
+    ],
+    [
+     "pet-sitter/index.html",
+     1,
+     "bind",
+     "69368a87187c6cc45cb2ccfe4272d686e82b34fdd2bc29bd2ee146d1cdd94e19"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "SC071",
+   "label": "受け入れ",
+   "value": "市川店（千葉エリア）の訪問シッティング：犬・猫・鳥・その他の小動物。珍しいペットは要問い合わせ。初回はカルテ作成を含むカウンセリングあり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "659d4e40a60031c18e76d57eb33ae39394b80147eb9a3a153e654f0f53737334"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "659d4e40a60031c18e76d57eb33ae39394b80147eb9a3a153e654f0f53737334"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Std557214",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・小動物。犬は料金案内で全犬種を対象と記載。高齢の犬・猫、または持病のあるペットは、症状の詳細を事前に伝える。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "c5969674ea2adfc7116d83a1dbc609281d1a6a08f27889c13a2ede417a14a231"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "c5969674ea2adfc7116d83a1dbc609281d1a6a08f27889c13a2ede417a14a231"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Std557214",
+   "label": "料金",
+   "value": "訪問のお世話（準備から報告まで含めて約45分、税込）：犬1頭または猫・小動物2頭まで3,000円〜。初回打ち合わせ・ファイル作成料2,500円、出張費別。追加の頭数・時間外・繁忙期・直前予約などは別途加算。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "c5969674ea2adfc7116d83a1dbc609281d1a6a08f27889c13a2ede417a14a231"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "c5969674ea2adfc7116d83a1dbc609281d1a6a08f27889c13a2ede417a14a231"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St0d0eb92",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬（大きさの区分なし）・猫・小動物（種類とお世話内容は要相談）。初回は事前面談とカルテ作成があり、2週間前までの連絡を案内。犬の登録や狂犬病予防接種がない場合、人を負傷させたことがある場合などは引き受け不可の場合あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "31cd7f64a6fe4e28f9df4f40d11e328c7a5eb7029f8add6f0587346ceeec77e1"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "31cd7f64a6fe4e28f9df4f40d11e328c7a5eb7029f8add6f0587346ceeec77e1"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St36d82a9",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・鳥・小動物。料金表では30kg以上の犬は要相談。初回は原則として前日までに訪問カウンセリングとカルテ作成。急な依頼で事前面談ができないときは、散歩などを省いた内容で相談可。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/index.html",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "59ebca75281b064ad94ebc184150ae0f3f3161a1489cb35f761b73323eb73875"
+    ],
+    [
+     "pet-sitter/index.html",
+     1,
+     "bind",
+     "28a613f377a4a0ed629814d541e0ed23749bdc8488082dee8c20b91005d3ba0f"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "59ebca75281b064ad94ebc184150ae0f3f3161a1489cb35f761b73323eb73875"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St87f6b9a",
+   "label": "受け入れ",
+   "value": "猫専門の訪問シッティング。初回は事前の訪問打ち合わせとカルテ作成があり、希望日の10日前までの打ち合わせを案内。原則1日1回で、子猫・老猫のケアなどは複数回訪問に対応。隔日などの利用は、その間に友人等の訪問がある場合のみ。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "bb083247aa8bdda4e20e3b4b2fa7c7e6b442ac9e98709bed9ebd6bf545f1b099"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "bb083247aa8bdda4e20e3b4b2fa7c7e6b442ac9e98709bed9ebd6bf545f1b099"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "SC067",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・小動物。お世話の前に飼い主とペットに会い、食事・排泄・犬の散歩コースなどを確認してカルテを作成。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "b8eabbd166e813b5f2fa8d6f2c12a714ff8242e9e20d2ca00e033834a47151ac"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "b8eabbd166e813b5f2fa8d6f2c12a714ff8242e9e20d2ca00e033834a47151ac"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Std44ec06",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・小動物（ウサギ、小鳥、カメなど）。複数の種類を一緒に依頼する場合は要相談。初回は事前打ち合わせとカルテ作成があり、健康状態やしつけなどによっては引き受け不可の場合あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "8bdf4423126029b7eca6667d95b3604b80b90731ab9f34801f901fff77867416"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "8bdf4423126029b7eca6667d95b3604b80b90731ab9f34801f901fff77867416"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stc5d9ada",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・小動物。事前カウンセリングで健康状態や特別なケアの内容を伝え、病気がある場合は要相談。飼育環境やシッターの安全によっては引き受け不可の場合あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/minato-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "a256406ff03dda9886567408738cc8ef904624cb4c4cf26f61072673aba80a50"
+    ],
+    [
+     "pet-sitter/tokyo/minato-ku/index.html",
+     1,
+     "bind",
+     "a256406ff03dda9886567408738cc8ef904624cb4c4cf26f61072673aba80a50"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St7148adc",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・小動物。18kg以上の犬は要相談。事前の訪問打ち合わせあり。長期不在時は、30分コースを1日1回のみの利用は原則不可。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "8ad00f1e2f220592c59bd6c5ce49430010d2e85789cf5ab3e67395d8a7cb0b91"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "8ad00f1e2f220592c59bd6c5ce49430010d2e85789cf5ab3e67395d8a7cb0b91"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St7148adc",
+   "label": "料金",
+   "value": "訪問シッティング基本料金（税別）：30分は犬1頭2,500〜3,500円、猫2匹まで2,500円、小動物1ケージ2,500円。60分は犬1頭3,500〜4,500円、猫2匹まで3,500円。犬の表示料金は体重区分別。18kg以上は要相談。初回打ち合わせ・カルテ作成2,000円、往復交通費別。会員登録は希望者のみ。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "8ad00f1e2f220592c59bd6c5ce49430010d2e85789cf5ab3e67395d8a7cb0b91"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "8ad00f1e2f220592c59bd6c5ce49430010d2e85789cf5ab3e67395d8a7cb0b91"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St1fe0033",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・小動物（ウサギ、フェレット、ハムスターなど）。初回は訪問カウンセリングで健康状態などを確認。ワクチン接種やノミ・ダニの駆虫薬投与の状況により引き受け不可の場合あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "2e7b4bfa1ba9b11a251952cc62914c620711500a62e5c32d7c712f87bb4a46c3"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "2e7b4bfa1ba9b11a251952cc62914c620711500a62e5c32d7c712f87bb4a46c3"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St4614408",
+   "label": "受け入れ",
+   "value": "訪問シッティング：猫、小型犬・中型犬（掲載コース）。事前の訪問打ち合わせは利用予定日の2日前まで。初回は普段の生活やかかりつけの動物病院などを確認し、カルテを作成。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/setagaya-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "00393d493ed5a7ce58d9a96065852343ab0dc97957cf6aaa83be1f325e3c778f"
+    ],
+    [
+     "pet-sitter/tokyo/setagaya-ku/index.html",
+     1,
+     "bind",
+     "00393d493ed5a7ce58d9a96065852343ab0dc97957cf6aaa83be1f325e3c778f"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "SC005",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬のお世話を案内。初回は事前カウンセリングあり。3時間以上は要相談。飼い主が在宅のときのお散歩代行とは別サービス。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/chiba.json",
+     1,
+     "bind",
+     "ef53c1b272473c098f337302fdb5d6bbd08daa10d288116cff53dd3fa9d3656b"
+    ],
+    [
+     "pet-sitter/chiba/index.html",
+     1,
+     "bind",
+     "ef53c1b272473c098f337302fdb5d6bbd08daa10d288116cff53dd3fa9d3656b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St74c406c",
+   "label": "受け入れ",
+   "value": "訪問シッティング：犬・猫・小動物・爬虫類など。初回は訪問で打ち合わせし、カルテを作成。体調や性格によって要相談。高齢の犬・猫や持病のあるペットは症状を詳しく伝え、感染症がある場合などは引き受け不可の場合あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "1d90c7797bbf08f51dbc8d71ba12fce4fe3d7f255220a85185049abc98f90615"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "1d90c7797bbf08f51dbc8d71ba12fce4fe3d7f255220a85185049abc98f90615"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St74c406c",
+   "label": "料金",
+   "value": "訪問シッティング：標準60分3,500円〜（犬1頭、猫・小動物は2頭まで同料金）。散歩なしのショート30分2,300円。初回打ち合わせ・カルテ作成1,100円、交通費別。頭数追加・延長・繁忙期・直前予約などは別途加算。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "1d90c7797bbf08f51dbc8d71ba12fce4fe3d7f255220a85185049abc98f90615"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "1d90c7797bbf08f51dbc8d71ba12fce4fe3d7f255220a85185049abc98f90615"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stdf5583b",
+   "label": "料金",
+   "value": "訪問ドッグシッター（90分、税込）：初回10,000円、2回目以降または他メニュー利用済みの方8,000円。延長30分1,000円、営業時間外は1割増。往復交通費は実費、出張費・登録費はなし。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/setagaya-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "96beb7dbe75cde0d35e4326429c3fa831a1d6a765cfeadc6873489c24b29d81f"
+    ],
+    [
+     "pet-sitter/tokyo/setagaya-ku/index.html",
+     1,
+     "bind",
+     "96beb7dbe75cde0d35e4326429c3fa831a1d6a765cfeadc6873489c24b29d81f"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stbd100f2",
+   "label": "受け入れ",
+   "value": "犬の訪問シッティングを案内。留守中の食事・散歩・トイレなどの日常のお世話で、初回訪問の前に打ち合わせが必要。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "b0be54165c8d05f184eac3ee70f0e15f1272b181d05bdddba67ac8f14c4ef10e"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "b0be54165c8d05f184eac3ee70f0e15f1272b181d05bdddba67ac8f14c4ef10e"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Ste0d4b5b",
+   "label": "受け入れ",
+   "value": "犬のペットシッターを案内。初めて問い合わせる際は、犬種・性別・年齢と、獣医師処方のノミ・ダニ予防薬の投与、狂犬病予防接種・ワクチン接種の有無を伝えるとスムーズ。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "bafee6248bc6777faef432238212398f32483b339a10ffe50868b991f7d57937"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "bafee6248bc6777faef432238212398f32483b339a10ffe50868b991f7d57937"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St63f2fa4",
+   "label": "保険・登録",
+   "value": "動物取扱業（保管）：26東京都保第005060号（東京都登録簿、2026年10月1日時点）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tokyo.json",
+     1,
+     "bind",
+     "c5178335e890beb369cad0514b8cde5d6b283c1e88c03041e243ab6b038f6d02"
+    ],
+    [
+     "pet-sitter/tokyo/index.html",
+     1,
+     "bind",
+     "c5178335e890beb369cad0514b8cde5d6b283c1e88c03041e243ab6b038f6d02"
     ]
    ]
   }
