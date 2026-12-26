@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "aa6d88e6c9dc56d3ae30b965e6923e3d6c4806bff123a834d45ea5452c9e1e10",
+ "evidence_bundle_sha256": "d17adef2ddfd4b487fad833cd4179b115000d52f68643feae9bb1aca01e48e15",
  "rows": [
   {
    "category": "dog-trainer",
@@ -13283,6 +13283,86 @@
      1,
      "bind",
      "28b850c186dd1fca0e411d5b82f6423811827881cbd8f5daca374808c2c6cc18"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC036",
+   "label": "受け入れ",
+   "value": "犬（小型・中型・大型・超大型）と猫。フード持参。無断キャンセルや度重なる当日キャンセルが続いた場合は、キャンセル料が発生し、その後のホテル利用をお断りすることがあります。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/kashiwa-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/kashiwa-shi/index.html",
+     1,
+     "bind",
+     "9f1df7e2ca3f921677268665ac63a6f85731999f4a31a3f0da5eb4e886416d68"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt764c0f2",
+   "label": "受け入れ",
+   "value": "宿泊は小型犬・中型犬・大型犬と猫が対象です。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/itabashi-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/itabashi-ku/index.html",
+     1,
+     "bind",
+     "4f2bd156c0be40b47848930ed7be7c68564908df8a9b644b8987907112152140"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt9902438",
+   "label": "受け入れ",
+   "value": "現在、新規のお客様は受け付けていません。犬と室内飼育の猫が対象の会員制です。トリミングを2か月に1回以上・1年以上、または保育を2か月に1回以上・半年以上利用している方が対象です。以前の定期利用会員は、事前に2回以上の保育で問題なく過ごせることなどが条件です。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/itabashi-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/itabashi-ku/index.html",
+     1,
+     "bind",
+     "d1986eca669bef9627a078006c09e5b892d0c7ed59dff7d5a74334d763dd04d1"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt61d0b58",
+   "label": "受け入れ",
+   "value": "ホテルのみの新規利用は現在受け付けていません。犬・猫が対象で、3か月に1回以上、当店のシャンプーまたはカットを利用していることが条件です。混合ワクチンは犬5種以上・猫3種以上、犬は狂犬病の予防接種も必要です。接種後は少なくとも3日空けてください。ワクチン接種が難しい場合は事前相談です。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/katsushika-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/katsushika-ku/index.html",
+     1,
+     "bind",
+     "641a167800f89031185122ddff7576dc75e99693dc82c806b064778b31371bf8"
     ]
    ]
   }
