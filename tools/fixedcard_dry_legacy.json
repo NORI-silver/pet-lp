@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "normal_ledger_sha256": "44147fe419242fd759afcc5e566f9eab0386375e83bd8a6688872a0ad6ec58f5",
+ "assets": {
+  "find-data/pet-sitter/chiba.json": {
+   "native_sha256": "effadf57c10c9b79606af71e5cdc81cf36604b2a7bb78e9894dd6aab37c39c10",
+   "projection_sha256": "77267902423791d1a7638ad6308071743721d804e42930adb162596579ad76c2"
+  },
+  "find-data/pet-sitter/tokyo.json": {
+   "native_sha256": "c431b044408129ca513d273b3a2035050a4e76cbf9811e7a59634d4dd096a2cb",
+   "projection_sha256": "4d546f204a3887b8c4d55c9d164db762e92eacd5441a2eaf7f568a984ab27311"
+  }
+ }
+}
