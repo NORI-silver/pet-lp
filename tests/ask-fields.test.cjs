@@ -124,12 +124,16 @@ const OPEN = { cat: 'hotel', id: 'PH1' };
   t.track('open_inquiry',OPEN); t.track('copy_inquiry',OPEN); t.pagehide();
   assert.deepEqual(t.ask(), []);
 }
-{ // タクシーの同意チェックは名前の入力でも事前入力でもない。
+{ // タクシーの同意・追加会社の選択は名前の入力でも事前入力でもない。
   const t = run(), consent = input('extAg_D1', 'on', 'checkbox');
-  const box = {tagName:'DIV',hidden:false,isConnected:true,contains:x=>x===consent,querySelectorAll:()=>[consent]};
+  const similar = input('', 'on', 'checkbox');
+  similar.checked = true;
+  const box = {tagName:'DIV',hidden:false,isConnected:true,contains:x=>x===consent || x===similar,querySelectorAll:()=>[consent, similar]};
   t.state.cards = [{getAttribute:()=> 'D1',querySelector:()=>box}];
   t.track('open_inquiry',{cat:'taxi',id:'D1',from:'ext'});
   t.fire('change',{target:consent});
+  similar.checked = false;
+  t.fire('change',{target:similar});
   t.track('ext_invalid',{why:'contact'});
   t.pagehide();
   assert.deepEqual(t.ask(), ['ask_abandon:none']);
