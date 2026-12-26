@@ -101,6 +101,89 @@ def load(path):
     return data, expected, compact, proofs
 
 
+def _load_dry(root):
+    """Suppression is display-only, independent of the verified-fill ledger."""
+    path = root / 'tools' / 'fixedcard_dry.json'
+    by_id, pins = {}, {}
+    if not path.exists():
+        return by_id, pins
+    doc = json.loads(path.read_text(encoding='utf-8'))
+    if set(doc) != {'version', 'review_sha256', 'rows'} or doc['version'] != 1 or not re.fullmatch(r'[0-9a-f]{64}', doc['review_sha256']):
+        raise ValueError('invalid dry suppression ledger schema')
+    for row in doc['rows']:
+        if set(row) != {'category', 'id', 'label', 'appearances'} or row['category'] not in CATEGORIES:
+            raise ValueError('unsupported dry suppression row')
+        c, i, label = (row[k] for k in ('category', 'id', 'label'))
+        if not re.fullmatch(r'[A-Za-z0-9-]{2,24}', i) or not 1 <= len(label) <= 24 or re.search(r'[\x00-\x1f\x7f<>|]',label) or not row['appearances']:
+            raise ValueError('invalid dry suppression key')
+        labels = by_id.setdefault((c,i),set())
+        if label in labels:
+            raise ValueError('duplicate dry suppression key')
+        labels.add(label)
+        for p,n,ranked,digest in row['appearances']:
+            if not re.fullmatch(rf'{c}(?:/[a-z0-9][a-z0-9-]*)*/index\.html|find-data/{c}/[a-z0-9][a-z0-9-]*\.json',p) or type(n) is not int or not 1 <= n <= 100 or type(ranked) is not bool or not re.fullmatch(r'[0-9a-f]{64}',digest):
+                raise ValueError('invalid dry suppression occurrence')
+            k = (c,i,label,p,n)
+            if k in pins:
+                raise ValueError('duplicate dry suppression occurrence')
+            pins[k] = (ranked,digest)
+    return by_id, pins
+
+
+def _load_dry_legacy(root, dry_pins):
+    """Authorize distinct output bytes for only the two existing fallback files."""
+    path = root / 'tools' / 'fixedcard_dry_legacy.json'
+    if not path.exists():
+        if any(k[0] == 'pet-sitter' and k[3].startswith('find-data/') for k in dry_pins):
+            raise ValueError('sitter dry Finder rows require their paired legacy ledger')
+        return {}
+    def unique(pairs):
+        doc = dict(pairs)
+        if len(doc) != len(pairs):
+            raise ValueError('duplicate legacy dry ledger key')
+        return doc
+    doc = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique)
+    scope = {'find-data/pet-sitter/chiba.json': 2, 'find-data/pet-sitter/tokyo.json': 4}
+    normal = root / 'tools' / 'fixedcard_dry.json'
+    if (not isinstance(doc, dict) or set(doc) != {'version', 'normal_ledger_sha256', 'assets'}
+            or type(doc['version']) is not int or doc['version'] != 1 or not normal.is_file()
+            or doc['normal_ledger_sha256'] != sha256(normal.read_bytes()).hexdigest()
+            or not isinstance(doc['assets'], dict) or set(doc['assets']) != set(scope)):
+        raise ValueError('invalid legacy dry ledger schema or normal-ledger binding')
+    if Counter(k[3] for k in dry_pins if k[3].startswith('find-data/')) != scope:
+        raise ValueError('legacy dry occurrence inventory drift')
+    for loc, digests in doc['assets'].items():
+        if (not isinstance(digests, dict) or set(digests) != {'native_sha256', 'projection_sha256'}
+                or any(not isinstance(d, str) or not re.fullmatch(r'[0-9a-f]{64}', d) for d in digests.values())
+                or digests['native_sha256'] == digests['projection_sha256']):
+            raise ValueError(f'invalid legacy dry output pins: {loc}')
+    return doc['assets']
+
+
+def _dry_legacy_projection(text, category, location, pins, digests, gate):
+    """Project only the pinned dry removals, from immutable canonical Finder bytes."""
+    def encode(doc):
+        return json.dumps(doc, ensure_ascii=False, separators=(',', ':'))
+    if gate is None or sha256(text.encode()).hexdigest() != digests['native_sha256']:
+        raise ValueError(f'legacy dry native shard drift: {location}')
+    doc = json.loads(text)
+    if encode(doc) != text:
+        raise ValueError(f'noncanonical legacy dry shard: {location}')
+    pins = {k: v for k, v in pins.items() if k[3] == location}
+    labels = {}
+    for cat, fid, label, _, _ in pins:
+        labels.setdefault((cat, fid), set()).add(label)
+    seen, ctr = set(), Counter()
+    for group in doc['groups']:
+        group[1] = [page(card, category, location, {}, set(), set(), ctr, set(), set(),
+                         visibility=gate, dry_by_id=labels, dry_pins=pins, dry_seen=seen)
+                    for card in group[1]]
+    result = encode(doc)
+    if seen != pins.keys() or sha256(result.encode()).hexdigest() != digests['projection_sha256']:
+        raise ValueError(f'legacy dry output drift: {location}')
+    return result
+
+
 def _visibility(root):
     # Mirror the anonymous visitor send gate only to validate proof states.
     # This does not filter cards, change eligibility or call the inquiry system.
@@ -116,7 +199,9 @@ def _visibility(root):
 
 
 def page(text, category, path, data, expected, compact, counters, seen, skipped,
-         proofs=None, proved=None, visibility=None):
+         proofs=None, proved=None, visibility=None, dry_by_id=None, dry_pins=None, dry_seen=None):
+    dry_by_id = {} if dry_by_id is None else dry_by_id
+    dry_pins = {} if dry_pins is None else dry_pins
     proofs = {} if proofs is None else proofs
     out, pos = [], 0
     for match in _CARD.finditer(text):
@@ -124,8 +209,9 @@ def page(text, category, path, data, expected, compact, counters, seen, skipped,
             continue
         fid = _FID.search(match[0])
         i = unescape(fid[1]) if fid else None
-        labels = data.get((category, i))
-        if not labels:
+        labels = data.get((category, i), {})
+        dry_labels = dry_by_id.get((category, i), set())
+        if not labels and not dry_labels:
             continue
         counters[i] += 1
         n = counters[i]
@@ -134,6 +220,8 @@ def page(text, category, path, data, expected, compact, counters, seen, skipped,
         card = text[match.end():end]
         fields = list(_FIELDS.finditer(card))
         if not fields:
+            if not labels:
+                continue
             if loc not in compact or 'hn' not in match[1].split() or 'class="fc-body hn-b"' not in card:
                 raise ValueError(f'unlisted compact or fixed rows absent: {loc}')
             skipped.add(loc)
@@ -147,9 +235,26 @@ def page(text, category, path, data, expected, compact, counters, seen, skipped,
         def replace(row):
             nonlocal digest
             label = unescape(row[3])
+            k = category, i, label, path, n
+            if label in dry_labels:
+                # Suppression applies only to an exact gray occurrence. Non-gray or
+                # hidden siblings remain intact. The full build sees legacy Finder
+                # source data, then emits the same versioned mount as fixed fills.
+                gray_dry = bool(row[2]) and row[4] == _GREY and ' data-fcr="1"' not in row[0]
+                dry_pin = dry_pins.get(k)
+                vis = visibility is None or visibility(match[0], i)
+                if dry_pin is None:
+                    if gray_dry and vis:
+                        raise ValueError(f'unlisted visible dry gray row: {k}')
+                else:
+                    if digest is None:
+                        digest = sha256(text[match.start():end].encode()).hexdigest()
+                    if not gray_dry or not vis or dry_pin != (ranked,digest) or k in dry_seen or label in labels:
+                        raise ValueError(f'dry suppression occurrence drift: {k}')
+                    dry_seen.add(k)
+                    return ''
             if label not in labels:
                 return row[0]
-            k = category, i, label, path, n
             if label in actual:
                 raise ValueError(f'duplicate fixed row label: {k}')
             actual.add(label)
@@ -245,18 +350,24 @@ def _mounts(root, changes, shards):
 def build(root):
     root = Path(root)
     data, expected, compact, proofs = load(root / 'tools' / 'fixedcard_rows.json')
+    dry_by_id, dry_pins = _load_dry(root)
+    legacy_pins = _load_dry_legacy(root, dry_pins)
+    legacy_changes = {}
+    dry_seen = set()
+    if any(labels & data.get(key, {}).keys() for key, labels in dry_by_id.items()):
+        raise ValueError('dry suppression overlaps verified fixed fill')
     old_variants = _known_variant_paths(root)
     prior_clients = [(root / p.lstrip('/')).is_file() for p in (clients_v3.FIND, clients_v3.FACILITY)]
     if prior_clients[0] != prior_clients[1] or (old_variants and not all(prior_clients)):
         raise ValueError('incomplete previously deployed fixed-card versioned asset set')
-    if not data and not old_variants and not any(prior_clients):
+    if not data and not dry_pins and not old_variants and not any(prior_clients):
         return 0, 0
     changes, seen, skipped, proved, shards = {}, set(), set(), set(), {}
     counts = Counter()
-    visibility = _visibility(root) if proofs else None
+    visibility = _visibility(root) if proofs or dry_pins else None
     def encode(doc):
         return json.dumps(doc, ensure_ascii=False, separators=(',', ':'))
-    for cat in sorted({k[0] for k in data}):
+    for cat in sorted({k[0] for k in data} | {k[0] for k in dry_by_id}):
         for kind, paths in (('static', sorted((root / cat).rglob('index.html'))), ('finder', sorted((root / 'find-data' / cat).glob('*.json')))):
             for path in paths:
                 text = path.read_text(encoding='utf-8')
@@ -264,7 +375,7 @@ def build(root):
                 ctr = Counter()
                 gate = visibility if kind == 'finder' or _FACILITY_SCRIPT.search(text) else None
                 def convert(markup):
-                    return page(markup, cat, location, data, expected, compact, ctr, seen, skipped, proofs, proved, gate)
+                    return page(markup, cat, location, data, expected, compact, ctr, seen, skipped, proofs, proved, gate, dry_by_id, dry_pins, dry_seen)
                 if kind == 'static':
                     result = convert(text)
                 else:
@@ -274,6 +385,11 @@ def build(root):
                     for group in doc['groups']:
                         group[1] = [convert(h) for h in group[1]]
                     result = encode(doc)
+                    if location in legacy_pins:
+                        if path.is_symlink():
+                            raise ValueError(f'legacy dry shard is a symlink: {location}')
+                        legacy_changes[path] = _dry_legacy_projection(
+                            text, cat, location, dry_pins, legacy_pins[location], gate)
                 if result != text:
                     counts[kind] += 1
                     if kind == 'static':
@@ -285,7 +401,12 @@ def build(root):
     if expected != seen or compact != skipped or proofs.keys() != proved:
         raise ValueError(f'fixed-row inventory drift: {sorted(expected - seen)} {sorted(compact - skipped)} '
                          f'{sorted(proofs.keys() - proved)}')
+    if dry_pins.keys() != dry_seen:
+        raise ValueError(f'dry suppression inventory drift: {sorted(dry_pins.keys() - dry_seen)}')
     changes.update(_mounts(root, changes, shards))
+    if {p.relative_to(root).as_posix() for p in legacy_changes} != legacy_pins.keys() or legacy_changes.keys() & changes.keys():
+        raise ValueError('legacy dry output inventory drift or collision')
+    changes.update(legacy_changes)
     for p, text in changes.items():
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding='utf-8')
