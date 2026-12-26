@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "8703e4a1c8d4bde69eb958802405d95949b4ba0493bd80e37d0288896d5432a2",
+ "evidence_bundle_sha256": "e384b8556fd3892da3400d35ddbd2bd15412b2bb125d1170f3aba221593f4b58",
  "rows": [
   {
    "category": "dog-trainer",
@@ -12633,6 +12633,326 @@
      1,
      "bind",
      "c5178335e890beb369cad0514b8cde5d6b283c1e88c03041e243ab6b038f6d02"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-HT157",
+   "label": "送迎・駐車場",
+   "value": "駐車場3台あり。",
+   "appearances": [
+    [
+     "pet-hotel/miyagi/ph-ht157/index.html",
+     1
+    ],
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/miyagi/ph-ht157/index.html",
+     1,
+     "bind",
+     "56d54a7f6457ea2dd54d3b2fddc00c98c1b3dc617acb3288e91a5870e27a51a0"
+    ],
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1,
+     "bind",
+     "e08a740acdb118224f483a507424b40a7c055fc773e3895acbd4f8569ad3e41a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-HT309",
+   "label": "受け入れ",
+   "value": "ワクチン接種済みの犬を受け入れ。利用時は接種証明書を持参。",
+   "appearances": [
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1,
+     "bind",
+     "1cb25b021cba4137a804cba57d7736613da47ac0dc0d4b559a22aef5739d7097"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-ST0588",
+   "label": "受け入れ",
+   "value": "うさぎ専用。飼い主の身分証明書と緊急連絡先が必要です。感染症のおそれがある場合や、体調不良がある・見込まれる場合はお預かりできません。",
+   "appearances": [
+    [
+     "pet-hotel/saitama/kasukabe-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/saitama/kasukabe-shi/index.html",
+     1,
+     "bind",
+     "d0b2439dad6825926685aaabf8ec3a9f505529ba4488d094273322c0864c1d95"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH013",
+   "label": "料金",
+   "value": "1泊2日（税込）：1匹5,000円、2匹（同室）9,500円、3匹（別室）14,500円。",
+   "appearances": [
+    [
+     "pet-hotel/miyagi/ph013/index.html",
+     1
+    ],
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/miyagi/ph013/index.html",
+     1,
+     "bind",
+     "f1cb42b03b36813a509744f60d53d91c2279ab7a233928ecbc317edbd552cce9"
+    ],
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1,
+     "bind",
+     "2c5159ab09d0be7545c461706551089fac4bc5a0f010326b64a1fdd99043a8da"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH052",
+   "label": "受け入れ",
+   "value": "犬が対象です。ワクチン接種と狂犬病予防接種を確認できるもの、および必要な回数分の食餌をご持参ください。",
+   "appearances": [
+    [
+     "pet-hotel/shizuoka/hamamatsu-shi/index.html",
+     1
+    ],
+    [
+     "pet-hotel/shizuoka/ph052/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/shizuoka/hamamatsu-shi/index.html",
+     1,
+     "bind",
+     "806ef66bffd21774d051149f99b4368c8951b8f0b3cb7b8fd0685fb7991ba7f8"
+    ],
+    [
+     "pet-hotel/shizuoka/ph052/index.html",
+     1,
+     "bind",
+     "fa88d0b120407830284435875e934867b66effec6e8c7e6a4c93f95500f34ea1"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH056",
+   "label": "受け入れ",
+   "value": "薬師店の猫専用ホテル。ワクチン接種を確認できるもの、回数分の食餌、普段使用しているトイレと食器が必要です。",
+   "appearances": [
+    [
+     "pet-hotel/shizuoka/hamamatsu-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/shizuoka/hamamatsu-shi/index.html",
+     1,
+     "bind",
+     "5ad056fef9bdd97314d8a196a6c80c4dac968cc2968d99ae42a7e37b488b1d0c"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC015",
+   "label": "受付時間",
+   "value": "9時～19時",
+   "appearances": [
+    [
+     "pet-hotel/chiba/matsudo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/matsudo-shi/index.html",
+     1,
+     "bind",
+     "b30299a0992a6376b3a90401877deea1cd191634a61fa53977e0ca0f6fc3b339"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC112",
+   "label": "休み",
+   "value": "年中無休営業",
+   "appearances": [
+    [
+     "pet-hotel/chiba/narita-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/narita-shi/index.html",
+     1,
+     "bind",
+     "0437270c8abaa68c9c423b52ea2c54d43b15882a0b96d63f372e6ef97edd26fb"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC184",
+   "label": "受け入れ",
+   "value": "犬の宿泊は会員制・予約制。狂犬病接種証明書、5種以上の混合ワクチン接種証明書、マナーウェアをご持参ください。持病などで接種できない場合は接種猶予証明書をご持参ください。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/chiba-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/chiba-shi/index.html",
+     1,
+     "bind",
+     "91f15a691bc5efc1d1eed6bc942ef5bc2e8227aa6ed5066790bccc6f410e29b5"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC215",
+   "label": "受け入れ",
+   "value": "1泊2日は小型犬を受付。中型犬・大型犬の宿泊は受付不可（時間・日中のお預かりは別メニュー）。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/funabashi-shi/index.html",
+     1
+    ],
+    [
+     "pet-hotel/chiba/phc215/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/funabashi-shi/index.html",
+     1,
+     "bind",
+     "bc449a79e0e8bfd361814ee89de4b2665791c0013220469c1f8574f33dc47142"
+    ],
+    [
+     "pet-hotel/chiba/phc215/index.html",
+     1,
+     "bind",
+     "f1c181c0e1b6b48d9d2f4a6c7bd02681565a2b16e56184b0ebed6e2d3b20fa2f"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC256",
+   "label": "料金",
+   "value": "宿泊（税込）：スタンダード6,400円、スイート8,200円。年末年始・お盆・ゴールデンウィークなどのハイシーズンは30％増。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/narashino-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/narashino-shi/index.html",
+     1,
+     "bind",
+     "306a94e03c66a0f5882e482d18ed16a7c68de3b99a8ef4f55d7351f80b7ee777"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt4e3127d",
+   "label": "料金",
+   "value": "1泊（税込）：小型犬4,950円、中型犬7,150円、大型犬8,800円。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/nishitokyo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/nishitokyo-shi/index.html",
+     1,
+     "bind",
+     "3eaab55ce6c7d280017d851594ecc821b2d7f28571add887ef423438e19b01d0"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt6409183",
+   "label": "受け入れ",
+   "value": "普段から当店を利用している小型犬のみお預かりします。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/ota-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/ota-ku/index.html",
+     1,
+     "bind",
+     "da20d6ce09c033924b564a90052f3c99b19da11d55fb0f11c79288d5ca5a7705"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHtafbf505",
+   "label": "受け入れ",
+   "value": "犬のお泊まりは初回90分のカウンセリング必須。初回または前回利用から1年以上の場合は、ワクチン証明書と狂犬病済み票（鑑札）をご提示ください。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/setagaya-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/setagaya-ku/index.html",
+     1,
+     "bind",
+     "69a3673b2510d570fd07845dbd781b1562f50b745285b5de224b2a5e6ec2564d"
     ]
    ]
   }
