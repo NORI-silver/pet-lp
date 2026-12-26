@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "e2df96a961b9594909c7fc1e74a76a92f3e3be29867d2ed7e4dadda247dbf2a8",
+ "evidence_bundle_sha256": "2d2726332d566ba908bdca6e1d4c90b45e9b110de2744538972931ab54af6cf4",
  "rows": [
   {
    "category": "dog-trainer",
@@ -10483,6 +10483,166 @@
      1,
      "bind",
      "0b6f351bdba39b64b4c9a0f036cea87acfc64596a4e4410dcff07ff1d856b81b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt45095a0",
+   "label": "料金",
+   "value": "1泊（24時間まで）：小型犬4,400円、小型犬〜中型犬4,950円、中型犬5,500円、中型犬〜大型犬6,050円、大型犬6,600円、大型犬〜超大型犬7,700円、超大型犬8,800円。夜間個室は5,280円〜。GW・お盆・年末年始は2割増。1泊は24時間。時間超過分は2時間ごとに加算（2時間550円〜1,100円、2時間以内の超過はサービス）。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "489393dd925160ef3357d88b15d6a2be961b536554c520a9d7f7568111fd311b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt84d0ca8",
+   "label": "料金",
+   "value": "1泊24時間（税込）：会員価格はスタンダードルーム 小型犬9,350円・中型犬11,000円、スタンダードルーム2連結 12,100円〜17,050円、スイートルーム 15,950円〜20,900円、スイートルーム2連結 19,800円〜24,750円（犬種サイズ別）。ビジターは会員価格の2割増。ハイシーズン（2026/4/25〜5/11、8/8〜8/16、12/26〜2027/1/11）は2割増。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/minato-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/minato-ku/index.html",
+     1,
+     "bind",
+     "34d1c059557e457dbc175b418bf4e6af1936110f7f98f19425729a14a634fa5b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt55ab379",
+   "label": "料金",
+   "value": "1泊（税込）：Mルーム（65×95×55cm、小型犬〜中型犬）4,840円×泊数、Lルーム（110×65×75cm、中型犬〜大型犬）6,600円×泊数。3泊目以降はMルーム4,290円、Lルーム6,050円×泊数。猫・小動物のお預かりはなし。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "934c4feb67f1b15a16f9cc1278412039114663c1639a1f3ec37b9ee10b36ad23"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt6685f15",
+   "label": "受付時間",
+   "value": "お預かり・お迎えは10:00〜翌日19:00（1泊2日）。1時間単位の利用も可。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/nerima-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/nerima-ku/index.html",
+     1,
+     "bind",
+     "7b83e815784d746b93ddbb88d997cd88dfb06cb40c9fdc05181c0f0ebb5bf661"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt298c3e9",
+   "label": "受付時間",
+   "value": "電話受付は8:00〜20:00。営業時間外のお預かり・お迎えは別途追加料金で対応。不定休。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/machida-shi/index.html",
+     1
+    ],
+    [
+     "pet-hotel/tokyo/pht298c3e9/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/machida-shi/index.html",
+     1,
+     "bind",
+     "a9ade0574e362eb18b66e85e3bacd1fb5a0e17a705ef80fc001a1aec0820b724"
+    ],
+    [
+     "pet-hotel/tokyo/pht298c3e9/index.html",
+     1,
+     "bind",
+     "1731ab0da789de4f272db0449002d64a90e465aef8380a81c763dd95f142512a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH101",
+   "label": "受付時間",
+   "value": "チェックイン・チェックアウトは営業時間内のみ。1泊は最大24時間で、超過は1時間ごと200円/匹。",
+   "appearances": [
+    [
+     "pet-hotel/fukuoka/kitakyushu-shi/index.html",
+     1
+    ],
+    [
+     "pet-hotel/fukuoka/ph101/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/fukuoka/kitakyushu-shi/index.html",
+     1,
+     "bind",
+     "f9d1a2bac44739d273a074d1546871081573b01a43006eb8824301e69255bbba"
+    ],
+    [
+     "pet-hotel/fukuoka/ph101/index.html",
+     1,
+     "bind",
+     "1ca08e79ccfabec79e6feb04a8f0608e8a312b161c1916ae7a625de5cdb81ad3"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHtf240f82",
+   "label": "料金",
+   "value": "当サロンを普段から利用しているお客様限定。1泊2日：小型犬4,400円・中型犬5,500円・大型犬6,600円。GW・店舗指定のお盆前後・年末年始は20%割増。料金は利用する犬舎の大きさにより変わります。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/nerima-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/nerima-ku/index.html",
+     1,
+     "bind",
+     "07f16ae4272ba540e438ba0b4d3c17da63b70a4cc2b09e837307f91f7b3dd11e"
     ]
    ]
   }
