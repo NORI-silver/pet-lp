@@ -445,7 +445,30 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     var ts = 0; if (v("date") && v("hour")) { var d = new Date(v("date") + "T" + String(v("hour")).padStart(2, "0") + ":" + (v("minute") || "00").padStart(2, "0") + ":00+09:00"); ts = d.getTime() || 0; }
     return {f: f, ts: ts};
   }
+  function extLabel(id){ var h = document.querySelector('[data-ext-id="' + id + '"] h4'); return h ? h.textContent.trim() : "ほかの会社"; }
+  // 似た会社にも一緒に問い合わせる（Nori 2026-12-25「スーモみたいに、サブミットする前におすすめ類似事業者をサジェストして、一括で問い合わせ」）。
+  // 同じ候補一覧で、このサイトから届けられるほかの会社を並び順（お店が近い順など）で最大4社、最初からチェック済み。会社には1社ずつ別のメール（booking/Code.gs extAsk_ の also）
+  var EXT_CARDS = {};
+  function extSimilar(card, onChange){
+    var seen = {}, ids = Array.prototype.map.call(document.querySelectorAll("[data-ext-id]"), function(a){ return a.getAttribute("data-ext-id"); })
+      .filter(function(id){ if (id === card.id || seen[id] || !EXT_CARDS[id]) return false; seen[id] = 1; return true; }).slice(0, 4);
+    if (!ids.length) return null;
+    var box = document.createElement("div"), cbs = [];
+    box.className = "ext-sim";
+    box.innerHTML = '<p class="ext-sim-h">似た会社にも一緒に問い合わせませんか？</p><p class="ext-sim-s">同じ条件を、チェックした会社にも1社ずつ送ります。お名前と連絡先は、申し込むまで伝えません。</p>';
+    ids.forEach(function(id, i){
+      var c = EXT_CARDS[id], lab = document.createElement("label"), cb = document.createElement("input"), t = document.createElement("span"), nm = document.createElement("b"), pr = document.createElement("small");
+      lab.className = "ext-sim-i"; cb.type = "checkbox"; cb.checked = true; cbs.push([cb, id]);
+      nm.textContent = c.label || extLabel(id);
+      pr.textContent = c.price && c.price.amount != null ? "料金の目安 " + yen(c.price.amount) + (c.price.incompleteFees ? "〜" : "") + "（確定料金ではありません）" : "料金はお見積もり";
+      t.append(nm, pr); lab.append(cb, t); box.appendChild(lab);
+      cb.addEventListener("change", function(){ track("similar_toggle", {cat: "taxi", id: id, on: cb.checked ? 1 : 0, rank: i + 1}); onChange(); });
+    });
+    track("similar_show", {cat: "taxi", id: card.id, n: ids.length});
+    return {node: box, picked: function(){ return cbs.filter(function(x){ return x[0].checked; }).map(function(x){ return [x[1], (EXT_CARDS[x[1]].label || "").slice(0, 60)]; }); }};
+  }
   function extTaxiBox(article, card){
+    EXT_CARDS[card.id] = card;
     var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "この会社に問い合わせる（無料）";
     var box = document.createElement("div"); box.className = "ext-box"; box.hidden = true;
     var note = document.createElement("p"); note.className = "partner-later-note"; note.textContent = "会社には条件だけ（場所は町名まで）を送ります。お名前と連絡先は、あなたが申し込むときだけお伝えします。お返事がないときは、ほかの会社をメールでご案内します。";
@@ -457,19 +480,33 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     [nm, em].forEach(function(x){ x.style.cssText = "display:block;width:100%;box-sizing:border-box;font-size:16px;padding:10px;margin:6px 0;border:1.5px solid #e6ded6;border-radius:10px"; });
     al.style.cssText = "display:block;font-size:.85rem;margin:6px 0";
     box.append(note, nm, em, al, sd, ms);
-    b.addEventListener("click", function(){ box.hidden = !box.hidden; if (!box.hidden) track("open_inquiry", {cat: "taxi", id: card.id, from: "ext"}); });
+    var sim = null, SL = sd.textContent, AL = al.textContent, up = function(){ var n = sim ? sim.picked().length : 0; sd.textContent = n ? "同意して" + (n + 1) + "社に空き状況を問い合わせる（無料）" : SL; al.textContent = n ? AL.replace(/に送ります。$/, "ほか" + n + "社に送ります。") : AL; };
+    b.addEventListener("click", function(){ box.hidden = !box.hidden; if (!box.hidden) { track("open_inquiry", {cat: "taxi", id: card.id, from: "ext"}); if (!sim && !sd.disabled) { sim = extSimilar(card, up); if (sim) { box.insertBefore(sim.node, al); up(); } } } });
     sd.addEventListener("click", function(){
       if (!nm.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { ms.textContent = "お名前とメールアドレスを入れてください。"; track("ext_invalid", {why: "contact"}); return; }
       var x = extFields(); if (!x.f[0][1] || !x.f[1][1]) { ms.textContent = "お迎えの場所と日時を入れてください。"; track("ext_invalid", {why: "when"}); return; }
-      var alts = Array.prototype.map.call(document.querySelectorAll("[data-ext-id]"), function(a){ return a.getAttribute("data-ext-id"); }).filter(function(id){ return id !== card.id; }).filter(function(id, i, a){ return a.indexOf(id) === i; }).slice(0, 6);
+      var pk = sim ? sim.picked() : [];
+      var alts = Array.prototype.map.call(document.querySelectorAll("[data-ext-id]"), function(a){ return a.getAttribute("data-ext-id"); }).filter(function(id){ return id !== card.id && !pk.some(function(x){ return x[0] === id; }); }).filter(function(id, i, a){ return a.indexOf(id) === i; }).slice(0, 6);
       sd.disabled = true; ms.textContent = "送っています…";
-      var body = new URLSearchParams({kind: "ext_ask", cat: "taxi", fid: card.id, name: nm.value.trim(), email: em.value.trim(), page: location.pathname, fields: JSON.stringify(x.f), pickup_at: String(x.ts), alts: alts.join(","),
-        text: x.f.filter(function(r){ return r[1]; }).map(function(r){ return r[0] + "：" + r[1]; }).join("\n")});
-      track("inquiry_submit", {cat: "taxi", id: card.id, from: "ext"});
-      fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
-        if (j && j.ok) { ms.textContent = j.status === "sent" ? "会社にお問い合わせをお送りしました。予約はまだ確定していません。" : "お問い合わせを受け付けました。会社への送信や予約の確定をお知らせするものではありません。"; track("generate_lead", {cat: "taxi", id: card.id, from: "ext"}); }
-        else { sd.disabled = false; track("ext_fail", {why: String(j && j.error || "x").slice(0, 30)}); ms.textContent = j && j.error === "too_late" ? "お迎えの時刻までにお返事が間に合わないため、この会社には送れません。ほかの会社をお選びください。" : "送れませんでした。時間をおいて、もう一度お試しください。"; }
-      }).catch(function(){ sd.disabled = false; track("ext_fail", {why: "network"}); ms.textContent = "送れませんでした。時間をおいて、もう一度お試しください。"; });
+      var tried = [card.id], alt = document.createElement("button"); alt.type = "button"; alt.className = "btn"; alt.hidden = true; box.appendChild(alt);
+      // 申し込みを行き止まりにしない（Nori 2026-12-23「申し込みが受け付けられない状態を撲滅」）：この会社に届けられないときは、同じ条件でほかの会社に1タップで聞ける
+      var send = function(fid){
+        var body = new URLSearchParams({kind: "ext_ask", cat: "taxi", fid: fid, name: nm.value.trim(), email: em.value.trim(), page: location.pathname, fields: JSON.stringify(x.f), pickup_at: String(x.ts), alts: alts.filter(function(a){ return a !== fid; }).join(","), also: fid === card.id && pk.length ? JSON.stringify(pk) : "",
+          text: x.f.filter(function(r){ return r[1]; }).map(function(r){ return r[0] + "：" + r[1]; }).join("\n")});
+        track("inquiry_submit", {cat: "taxi", id: fid, from: "ext"});
+        fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
+          if (j && j.ok) { alt.hidden = true; ms.textContent = j.results ? j.count + "社にお問い合わせをお送りしました。お返事はメールでお知らせします。予約はまだ確定していません。" : (fid !== card.id ? extLabel(fid) + "に" : "") + (j.status === "sent" ? "お問い合わせをお送りしました。予約はまだ確定していません。" : "お問い合わせを受け付けました。会社への送信や予約の確定をお知らせするものではありません。"); track("generate_lead", {cat: "taxi", id: fid, from: fid !== card.id ? "ext_alt" : "ext"}); return; }
+          var why = String(j && j.error || "x").slice(0, 30); track("ext_fail", {why: why});
+          if (why === "too_late") { sd.disabled = false; ms.textContent = "お迎えの時刻までにお返事が間に合わないため、送れません。お迎えの日時を3時間より先にしてお試しください。"; return; }
+          if (why === "missing" || why === "busy" || why === "x") { sd.disabled = false; ms.textContent = "送れませんでした。もう一度押してください。"; return; }
+          var next = alts.filter(function(a){ return tried.indexOf(a) < 0; })[0];
+          if (!next) { sd.disabled = false; ms.textContent = "いまの条件でお届けできる会社がありませんでした。お迎えの日時か場所を変えて、もう一度さがしてください。"; return; }
+          ms.textContent = extLabel(fid) + "には、いまお届けできません。同じ条件のまま、ほかの会社に聞けます。";
+          alt.textContent = "同じ条件で「" + extLabel(next) + "」に問い合わせる（無料）"; alt.hidden = false;
+          alt.onclick = function(){ alt.hidden = true; tried.push(next); ms.textContent = "送っています…"; send(next); };
+        }).catch(function(){ sd.disabled = false; track("ext_fail", {why: "network"}); ms.textContent = "送れませんでした。通信をたしかめて、もう一度押してください。"; });
+      };
+      send(card.id);
     });
     article.append(b, box);
   }
@@ -565,6 +602,8 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     var mode = $("partnerSort").value || "dist_asc";
     var key = function(c){ return mode.indexOf("price") === 0 ? (c.price && c.price.amount != null ? c.price.amount : null) : mode.indexOf("dist") === 0 ? (roadOf(c, leg) != null ? roadOf(c, leg) : null) : (c.review && c.review.rating > 0 ? c.review.rating : null); };
     list = list.filter(function(c){ return distOk(c, leg); });
+    // このサイトから申し込めない会社（2回続けて返事がない会社など）は出さない（Nori 2026-12-23「申し込みが受け付けられない状態を撲滅」）
+    if (EXT.on) list = list.filter(function(c){ return canAsk(c) || chosenPicks.some(function(x){ return x.id === c.id; }); });
     var down = /_desc$/.test(mode);
     return list.map(withScore).map(function(c, i){ return {c: c, i: i, k: key(c)}; }).sort(function(a, b){
       var sa = askRank(a.c), sb = askRank(b.c); if (sa !== sb) return sa - sb; // このサイトから問い合わせできる会社（提携先と、送り先のある提携していない会社）を先に。2026-12-07 Nori「全然問い合わせ増えない」：近くの会社が提携していないだけで「ほかの◯社」に隠れ、遠くて高い提携先が上に出ていた

@@ -220,6 +220,7 @@ note.hidden = false;
 if (note._value !== value) { note._value = value; note.textContent = "絞り込みに使った条件：" + value; }
 }
 function apply(track){
+items = items.filter(function(it){ return it.isConnected; });
 doSort();
 var ks = on(), pf = places, qs = norm(pick && !(pick.open && pick.open()) ? pick.text() : ""), idle = needPref && !pf.length && !qs;
 var c = [0, 0];
@@ -237,12 +238,12 @@ note.textContent = (it._cl ? "いま受け入れを休止中です。" : "") + (
 } else if (note) note.remove();
 });
 each(qa(".fr, .emg-pref, [data-ffg]"), function(g){
-var vis = [].some.call(g.querySelectorAll("[data-ffi]"), function(it){ return !it.hidden; });
+var vn = [].filter.call(g.querySelectorAll("[data-ffi]"), function(it){ return !it.hidden; }).length, vis = vn > 0;
 g.hidden = !vis;
 var h = g.previousElementSibling;
 if (h && h.hasAttribute("data-ffh")) h.hidden = !vis;
 var sm = g.querySelector(".fr-h small, [data-ffn]");
-if (sm) sm.textContent = [].filter.call(g.querySelectorAll("[data-ffi]"), function(it){ return !it.hidden; }).length + unit;
+if (sm) sm.textContent = vn + unit;
 });
 each(qa("[data-near-h]"), function(h){ h.hidden = !pf.length; });
 each(qa(".emg-region, .ux-region"), function(h){ h.hidden = !!(pf.length || ks.length || qs) || idle; });
@@ -329,6 +330,7 @@ b.setAttribute("aria-pressed", String(!was)); apply(true); return;
 if (ev.target.closest("#ffGo")) { apply(false); var t = res || document.querySelector("[data-ffi]:not([hidden])"); if (t) t.scrollIntoView({behavior: "smooth", block: "start"}); }
 });
 clr.addEventListener("click", function(){ btns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); }); pick.clearText(); showUnk = false; apply(true); });
+window.ffApply = apply;
 var spot = id("ffPlace"), byPref = {}, fixed = "";
 items.forEach(function(it){ if (it._p) byPref[it._p] = (byPref[it._p] || 0) + 1; });
 if (!sel) { var ks0 = Object.keys(byPref); if (ks0.length === 1) fixed = ks0[0]; }
