@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "e384b8556fd3892da3400d35ddbd2bd15412b2bb125d1170f3aba221593f4b58",
+ "evidence_bundle_sha256": "fbd93604e6b5e751b5805bc436ad0261e1dfc06c4bc208f2e64767ea32a5be45",
  "rows": [
   {
    "category": "dog-trainer",
@@ -12955,6 +12955,276 @@
      "69a3673b2510d570fd07845dbd781b1562f50b745285b5de224b2a5e6ec2564d"
     ]
    ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-SK050",
+   "label": "料金",
+   "value": "犬の宿泊（1泊2日・税込）：小型犬（〜5kg）4,950円、中型犬（〜20kg）6,050円、大型犬8,250円。",
+   "appearances": [
+    [
+     "pet-hotel/saitama/koshigaya-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/saitama/koshigaya-shi/index.html",
+     1,
+     "bind",
+     "8781cf14dcd303249258d5dfc37f9c909653429f08b13ff9895f6b168690d091"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH011",
+   "label": "休み",
+   "value": "元旦のみ休業、それ以外は毎日営業",
+   "appearances": [
+    [
+     "pet-hotel/miyagi/ph011/index.html",
+     1
+    ],
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/miyagi/ph011/index.html",
+     1,
+     "bind",
+     "0a60aeaf63a6f386019f3861babcbdbe8cc4663dc4cc65e815b8897f030c8a4a"
+    ],
+    [
+     "pet-hotel/miyagi/sendai-shi/index.html",
+     1,
+     "bind",
+     "0ed0c9e7ea346cecbaaaf3259d321bd5d1f998ca60e5f5c5914ce2ba5d5a55e3"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC013",
+   "label": "受け入れ",
+   "value": "ホテルは、ほいくえんに5回以上通っているか、レッスンを5回以上継続している犬が対象です。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/urayasu-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/urayasu-shi/index.html",
+     1,
+     "bind",
+     "32457215ad2a60a1a1c19fc87631de0e6e14fb235507a11129b46458ca381d2c"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC260",
+   "label": "受け入れ",
+   "value": "ホテルはトリミングを定期的に利用しているお客様に限ります。小型犬に対応し、中型犬は要相談です。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/narita-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/narita-shi/index.html",
+     1,
+     "bind",
+     "6c699f9f88e7f52e8360fe0df6358bf150ff5241cf71408f239f397bae57165f"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC260",
+   "label": "受付時間",
+   "value": "チェックインは営業時間内（9:30〜18:00）。翌日正午12:00までが1泊で、午後のお迎えは追加料金。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/narita-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/narita-shi/index.html",
+     1,
+     "bind",
+     "6c699f9f88e7f52e8360fe0df6358bf150ff5241cf71408f239f397bae57165f"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHcff2497",
+   "label": "受け入れ",
+   "value": "現在、ドッグホテルは保育園生・元保育園生のみ受け付けています。元保育園生は事前練習が必要です。",
+   "appearances": [
+    [
+     "pet-hotel/yamanashi/kofu-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/yamanashi/kofu-shi/index.html",
+     1,
+     "bind",
+     "823d73d48bf598696e55929fa9c22daaa0c0263862f5bf0b462330455a96c468"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHd848b92d",
+   "label": "送迎・駐車場",
+   "value": "イオンタウン西熊本の無料駐車場をご利用いただけます。",
+   "appearances": [
+    [
+     "pet-hotel/kumamoto/kumamoto-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kumamoto/kumamoto-shi/index.html",
+     1,
+     "bind",
+     "34a712228926132dd4341590a934a87ef31ecfa629b378ac95d8e8983a075ce6"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHda577527",
+   "label": "受け入れ",
+   "value": "小型犬・中型犬・大型犬。",
+   "appearances": [
+    [
+     "pet-hotel/shizuoka/hamamatsu-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/shizuoka/hamamatsu-shi/index.html",
+     1,
+     "bind",
+     "1c04f373e60edd61bb25788e8c768cdda65e0c8e1c1850aeb779a72bd9e72259"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHk869e3d",
+   "label": "受け入れ",
+   "value": "宿泊は体重10kg前後までの室内飼いの小型犬と、鳥類・その他の小動物が対象です。犬の新規利用は1日2組まで。小動物は飼育条件によりお預かりできない場合があります。",
+   "appearances": [
+    [
+     "pet-hotel/hyogo/kobe-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/hyogo/kobe-shi/index.html",
+     1,
+     "bind",
+     "d3dd80d297a706f334d51eca094245066f2d0ed307e3bffd9216afd1477ab2bd"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHkdeee67",
+   "label": "受け入れ",
+   "value": "新規の方のお泊まりは受け付けていません。生徒の犬や面識のある犬に限り、短時間の日帰りから始め、体調を確認しながら1泊、次いで2泊以上と進みます。",
+   "appearances": [
+    [
+     "pet-hotel/osaka/osaka-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/osaka/osaka-shi/index.html",
+     1,
+     "bind",
+     "cb82177b2abbe73aff5bb5d05857ad68640e8488bd813ac75c4cfe0d1d43db30"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt9f9d190",
+   "label": "受け入れ",
+   "value": "猫専用です。完全室内飼いで、3種混合以上のワクチンを定期接種している猫が対象です。初回はカルテを作成します。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/yokosuka-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/yokosuka-shi/index.html",
+     1,
+     "bind",
+     "d994ceb5dc7f717ebcce2e5ad9f9b3df801ef30e65e54c849640fd7602f97717"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHta78ba2c",
+   "label": "受付時間",
+   "value": "チェックイン8:30〜／チェックアウト21:00まで。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/kawasaki-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/kawasaki-shi/index.html",
+     1,
+     "bind",
+     "7a50e87a223ea91cd503a0c92008b8bd5cbe7da24576dd39875d53c9ca4b0493"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHtbccb6c6",
+   "label": "受付時間",
+   "value": "宿泊の火曜日の受け渡しは要相談。休日料金がかかります。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/kamakura-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/kamakura-shi/index.html",
+     1,
+     "bind",
+     "6662bcff98af6b70ae8e0c1f5197671c8e68693b4871ead393121398bcc100a2"
+    ]
+   ]
   }
  ],
  "compact": [
@@ -12973,6 +13243,12 @@
   [
    "pet-hotel",
    "PHc3bd14e",
+   "pet-hotel/index.html",
+   1
+  ],
+  [
+   "pet-hotel",
+   "PHcff2497",
    "pet-hotel/index.html",
    1
   ]
