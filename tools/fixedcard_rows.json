@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "2d2726332d566ba908bdca6e1d4c90b45e9b110de2744538972931ab54af6cf4",
+ "evidence_bundle_sha256": "0a58b8faa4bd665d67123db30fd2b28b53adbf4b2479dfcdafa408d82ff64ab4",
  "rows": [
   {
    "category": "dog-trainer",
@@ -10643,6 +10643,986 @@
      1,
      "bind",
      "07f16ae4272ba540e438ba0b4d3c17da63b70a4cc2b09e837307f91f7b3dd11e"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST0210",
+   "label": "料金",
+   "value": "基本：1回約1時間、2匹まで2,800円。3匹目から1匹500円追加。初回カルテ作成は1匹1,000円。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "3a65d09a50d46d08921aadc4489a1a454cc3134d7a3af520ffc97940c08a13b0"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "3a65d09a50d46d08921aadc4489a1a454cc3134d7a3af520ffc97940c08a13b0"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST0687",
+   "label": "受け入れ",
+   "value": "小型犬・中型犬・大型犬・超大型犬、猫、小動物。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "aa1c91a77fe7c746aec9aba3e88c5386d0e4fab3547eb1bb920719b5355329d6"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "aa1c91a77fe7c746aec9aba3e88c5386d0e4fab3547eb1bb920719b5355329d6"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST0687",
+   "label": "料金",
+   "value": "30分の1日1回：小動物1,900円、猫2匹まで・小型犬2,100円、中型犬2,400円、大型犬2,700円、超大型犬3,000円。交通費別、初回登録料1,000円。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "aa1c91a77fe7c746aec9aba3e88c5386d0e4fab3547eb1bb920719b5355329d6"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "aa1c91a77fe7c746aec9aba3e88c5386d0e4fab3547eb1bb920719b5355329d6"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST1607",
+   "label": "料金",
+   "value": "公式案内では当面、初回依頼の受付を停止（既存のお客様は受付）。川越市内は1訪問3,000円、45～60分程度（猫8匹程度まで）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "9bcad0e6ff9e3fa4f4d5f69404207fc9d1b7daa92955cf5478ce33ced31af573"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "9bcad0e6ff9e3fa4f4d5f69404207fc9d1b7daa92955cf5478ce33ced31af573"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST1660",
+   "label": "料金",
+   "value": "通常1頭60分3,300円、延長30分ごと1,100円。初回打ち合わせ2,200円、交通費別。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "67664a6e6bd3f902eaced0fe49b704b368fb4e814fec3258203a99d26f6be8b8"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "67664a6e6bd3f902eaced0fe49b704b368fb4e814fec3258203a99d26f6be8b8"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St051d5f0",
+   "label": "受け入れ",
+   "value": "犬、猫、小動物、爬虫類、熱帯魚など。鳥なども相談可。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "7a7a887e60f2097a32d41e7bf77f2e2e5fd2478bfe6a27a23b93277c3f2e4d9e"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "7a7a887e60f2097a32d41e7bf77f2e2e5fd2478bfe6a27a23b93277c3f2e4d9e"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St140abb7",
+   "label": "受け入れ",
+   "value": "猫、小型犬、うさぎ、その他の小動物。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "cd9a966f918771084d2a7f12e1ce296c59ed3bc17b64a017284e549813b7eedc"
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1,
+     "bind",
+     "cd9a966f918771084d2a7f12e1ce296c59ed3bc17b64a017284e549813b7eedc"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St245f92c",
+   "label": "受け入れ",
+   "value": "犬・猫、ハムスターやウサギなどの小動物、爬虫類など。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "5500b2dac5132bd2f576a2fcaa809516a36858ca0852dd2e57d370ae79a80ccf"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "5500b2dac5132bd2f576a2fcaa809516a36858ca0852dd2e57d370ae79a80ccf"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St3c77088",
+   "label": "受け入れ",
+   "value": "小型犬・猫・小動物。新規依頼の可否は要相談。原則、徒歩または自転車で訪問できる範囲のみ。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/kamakura-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "31db914ac5fc167f6cf3f21c2cbd42aad514c9e8fc0d65655a8959790b473506"
+    ],
+    [
+     "pet-sitter/kanagawa/kamakura-shi/index.html",
+     1,
+     "bind",
+     "31db914ac5fc167f6cf3f21c2cbd42aad514c9e8fc0d65655a8959790b473506"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St5434c89",
+   "label": "受け入れ",
+   "value": "公式案内では2021年4月から猫と小動物のみ。犬のお世話は終了（以前からのお客様は相談可）。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "6f1e7b064d6e1956dbd4f69029b8461a47bfd7e99f7f9617e7bf5c6d97aea655"
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1,
+     "bind",
+     "6f1e7b064d6e1956dbd4f69029b8461a47bfd7e99f7f9617e7bf5c6d97aea655"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St6cc9160",
+   "label": "受け入れ",
+   "value": "犬、猫、うさぎ、ハムスター、モルモット、フェレット。その他は相談。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "39ef2676a8ee9681ae3974ded8e5cee77d3580ab142681deb69f9f943a1081b3"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "39ef2676a8ee9681ae3974ded8e5cee77d3580ab142681deb69f9f943a1081b3"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St73d4e5c",
+   "label": "受け入れ",
+   "value": "犬・猫。小鳥やフクロウなどの猛禽類も相談可。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "ae1a36130a7242d6693b3c8cd14d02e41ec0396702035ab5b431daa99df6c59c"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "ae1a36130a7242d6693b3c8cd14d02e41ec0396702035ab5b431daa99df6c59c"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St73d4e5c",
+   "label": "料金",
+   "value": "基本1時間2,800円（税込）。30分以内は500円引き、1時間超は30分ごと500円追加。交通費等は別途の場合あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "ae1a36130a7242d6693b3c8cd14d02e41ec0396702035ab5b431daa99df6c59c"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "ae1a36130a7242d6693b3c8cd14d02e41ec0396702035ab5b431daa99df6c59c"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stcf175af",
+   "label": "料金",
+   "value": "基本：猫・同種の小動物は4匹まで3,000円。犬1頭は小型2,700円、中型3,300円、大型3,600円。初回打ち合わせ料1,200円別。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "193ef0e54dcae0bb9ddbfe5b8f9db7b99c61ed3ed2d3f2fd5aff9c3bf4c3c145"
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1,
+     "bind",
+     "193ef0e54dcae0bb9ddbfe5b8f9db7b99c61ed3ed2d3f2fd5aff9c3bf4c3c145"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "S-ST0020",
+   "label": "料金",
+   "value": "猫2匹まで（税込）：1日1回は40分2,500円・60分3,500円、1日2回は40分4,700円・60分6,700円。初回登録1,000円、3匹目以降・交通費・駐車料は別途、繁忙期は10％増。新規のお客様はお盆・年末年始の依頼不可。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/saitama.json",
+     1,
+     "bind",
+     "b75def5c57035f1d02790b0ce932bba1cef881f23967d11267597a7b668f9aea"
+    ],
+    [
+     "pet-sitter/saitama/index.html",
+     1,
+     "bind",
+     "b75def5c57035f1d02790b0ce932bba1cef881f23967d11267597a7b668f9aea"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St476e739",
+   "label": "受け入れ",
+   "value": "犬（25kgまで）、猫、うさぎ、フェレット、小鳥、ハムスター、モルモット。散歩は小・中型犬のみ。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "1b4b9bb9fb921fa3b6ebda07a8f3acd686413d544fd913537fc562cacaea3d91"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "1b4b9bb9fb921fa3b6ebda07a8f3acd686413d544fd913537fc562cacaea3d91"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St56f0ac0",
+   "label": "料金",
+   "value": "通常1回・出張費込み（税込）：犬の基本60分7,040円、猫・小動物の基本45分各6,160円。シーズン割増あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "d538036c115128905debaea94d5c97025c18661a871750b06cb35b9dc862aa27"
+    ],
+    [
+     "pet-sitter/kanagawa/kawasaki-shi/index.html",
+     1,
+     "bind",
+     "d538036c115128905debaea94d5c97025c18661a871750b06cb35b9dc862aa27"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St690b989",
+   "label": "受け入れ",
+   "value": "小型犬・中型犬・大型犬、猫。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/index.html",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "aecae06037ea5ca6b18a0c3d067e8be8ca5914c0490176687aa11eb7e274bb79"
+    ],
+    [
+     "pet-sitter/index.html",
+     1,
+     "bind",
+     "aecae06037ea5ca6b18a0c3d067e8be8ca5914c0490176687aa11eb7e274bb79"
+    ],
+    [
+     "pet-sitter/kanagawa/index.html",
+     1,
+     "bind",
+     "aecae06037ea5ca6b18a0c3d067e8be8ca5914c0490176687aa11eb7e274bb79"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stfb29a2d",
+   "label": "受け入れ",
+   "value": "犬・猫、小動物や鳥類（うさぎ、ハムスター、爬虫類、インコ、文鳥など）。その他は相談。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "7edf10d1e812c011aefd38d381c151a689421df779c67dbe81d519ad172e19e9"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "7edf10d1e812c011aefd38d381c151a689421df779c67dbe81d519ad172e19e9"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Stfb29a2d",
+   "label": "料金",
+   "value": "基本シッティング60分5,500円（税込）～。60分・90分は時間指定なしの場合のみ。時間指定は120分から。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "7edf10d1e812c011aefd38d381c151a689421df779c67dbe81d519ad172e19e9"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "7edf10d1e812c011aefd38d381c151a689421df779c67dbe81d519ad172e19e9"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk022",
+   "label": "受付時間",
+   "value": "問い合わせ受付8:00～20:00（土日祝も同じ）。不定休。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1
+    ],
+    [
+     "pet-sitter/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1,
+     "bind",
+     "f78c32dfbedd7ed11c16322a4734e7c6d20c5366038c4aa07207b86aeb2c7507"
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1,
+     "bind",
+     "f78c32dfbedd7ed11c16322a4734e7c6d20c5366038c4aa07207b86aeb2c7507"
+    ],
+    [
+     "pet-sitter/index.html",
+     1,
+     "bind",
+     "f78c32dfbedd7ed11c16322a4734e7c6d20c5366038c4aa07207b86aeb2c7507"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk039",
+   "label": "料金",
+   "value": "基本料金（税込）：小動物1匹から2,200円、猫1匹まで2,750円。犬は15kgまで3,300円、40kgまで4,400円、41kg以上は5kg単位で1,100円加算。初回打ち合わせ1,100円、距離別の出張費、多頭・時間外等の加算あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1,
+     "bind",
+     "34a6df67f33c510f64a21615a5af06225dbfb0986d081dfb2b0851a34fe2f627"
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1,
+     "bind",
+     "34a6df67f33c510f64a21615a5af06225dbfb0986d081dfb2b0851a34fe2f627"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk039",
+   "label": "受け入れ",
+   "value": "犬・猫、小動物（哺乳類・鳥類・爬虫類）。その他のペットや介護が必要な犬、多頭飼いは要相談。初回は事前打ち合わせ・予約が必要。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/ibaraki.json",
+     1,
+     "bind",
+     "34a6df67f33c510f64a21615a5af06225dbfb0986d081dfb2b0851a34fe2f627"
+    ],
+    [
+     "pet-sitter/ibaraki/index.html",
+     1,
+     "bind",
+     "34a6df67f33c510f64a21615a5af06225dbfb0986d081dfb2b0851a34fe2f627"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "St2217bfc",
+   "label": "受け入れ",
+   "value": "犬。ペットシッターの利用は事前のカウンセリングから。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/kanagawa.json",
+     1,
+     "bind",
+     "5b84e5464b97043d5ffa6c4f98e5533e10af7748506bddcfcdde81c4958548aa"
+    ],
+    [
+     "pet-sitter/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "5b84e5464b97043d5ffa6c4f98e5533e10af7748506bddcfcdde81c4958548aa"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk037",
+   "label": "受け入れ",
+   "value": "事前打ち合わせが必要。犬は狂犬病予防接種が必須。噛みつき行動、飼育状況やペットとの相性などによりお断りする場合あり。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/gunma.json",
+     1
+    ],
+    [
+     "pet-sitter/gunma/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/gunma.json",
+     1,
+     "bind",
+     "e80666b0e4739c36941c08907e76f3e8c11bfbe5972dda998da412d0d1b74e6a"
+    ],
+    [
+     "pet-sitter/gunma/index.html",
+     1,
+     "bind",
+     "e80666b0e4739c36941c08907e76f3e8c11bfbe5972dda998da412d0d1b74e6a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk037",
+   "label": "料金",
+   "value": "訪問1回：小型犬3,000円・中型犬3,500円・大型犬4,000円（各1匹60分）、猫1匹2,500円・小動物1ケージ2,000円（各45分）。初回打ち合わせ2,000円（交通費込）。訪問の出張費は1kmにつき100円の往復料金、有料駐車場代は別途。年末年始・GW・お盆は1訪問500円加算。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/gunma.json",
+     1
+    ],
+    [
+     "pet-sitter/gunma/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/gunma.json",
+     1,
+     "bind",
+     "e80666b0e4739c36941c08907e76f3e8c11bfbe5972dda998da412d0d1b74e6a"
+    ],
+    [
+     "pet-sitter/gunma/index.html",
+     1,
+     "bind",
+     "e80666b0e4739c36941c08907e76f3e8c11bfbe5972dda998da412d0d1b74e6a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-sitter",
+   "id": "Snk035",
+   "label": "料金",
+   "value": "訪問1日1回：成犬60分4,000円、老犬介護90分6,000円。1日2回は各6,000円・8,000円。出張費はJR下野大沢駅から25km圏内無料、超過5kmにつき200円×往復分。時間外・定休日（火）は各1回1,000円加算。",
+   "appearances": [
+    [
+     "find-data/pet-sitter/tochigi.json",
+     1
+    ],
+    [
+     "pet-sitter/tochigi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/pet-sitter/tochigi.json",
+     1,
+     "bind",
+     "72b83398aaedb9fe58516f97ff09b9f1c8f38b4740f8071036e0435496a69e9a"
+    ],
+    [
+     "pet-sitter/tochigi/index.html",
+     1,
+     "bind",
+     "72b83398aaedb9fe58516f97ff09b9f1c8f38b4740f8071036e0435496a69e9a"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gt8be7009",
+   "label": "駐車場・送迎",
+   "value": "お客様専用駐車場あり（②・③・⑦・⑧）。",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "878ccd7a4e98a641d5aac0169fd14f2aac518fb428b8b88de089e95954432384"
+    ],
+    [
+     "trimming/tokyo/index.html",
+     1,
+     "bind",
+     "878ccd7a4e98a641d5aac0169fd14f2aac518fb428b8b88de089e95954432384"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gta9c4a01",
+   "label": "休み",
+   "value": "不定休。",
+   "appearances": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/kanagawa.json",
+     1,
+     "bind",
+     "7fe05e389e9c1ca82023f903ed5f53278f5e60c52a06f8eb7025ad00cbf5f284"
+    ],
+    [
+     "trimming/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "7fe05e389e9c1ca82023f903ed5f53278f5e60c52a06f8eb7025ad00cbf5f284"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gst8f12590",
+   "label": "駐車場・送迎",
+   "value": "送迎あり（送迎中は電話に出られない場合あり）。",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/setagaya-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "cd502fd41b42679860eccf8f71362ccfd18c9a20d5af4f0e3b66524de821735a"
+    ],
+    [
+     "trimming/tokyo/setagaya-ku/index.html",
+     1,
+     "bind",
+     "cd502fd41b42679860eccf8f71362ccfd18c9a20d5af4f0e3b66524de821735a"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "Gst588c1ba",
+   "label": "駐車場・送迎",
+   "value": "店舗の公式マップで近隣の主な有料駐車場を案内。",
+   "appearances": [
+    [
+     "find-data/trimming/tokyo.json",
+     1
+    ],
+    [
+     "trimming/tokyo/setagaya-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/tokyo.json",
+     1,
+     "bind",
+     "b79ebd7378231b7b00dc3524f1f2848017bd1cfe87d94ac9bcddac9764b18ae9"
+    ],
+    [
+     "trimming/tokyo/setagaya-ku/index.html",
+     1,
+     "bind",
+     "b79ebd7378231b7b00dc3524f1f2848017bd1cfe87d94ac9bcddac9764b18ae9"
+    ]
+   ]
+  },
+  {
+   "category": "trimming",
+   "id": "GC108",
+   "label": "駐車場・送迎",
+   "value": "店舗前に駐車場4台あり。",
+   "appearances": [
+    [
+     "find-data/trimming/chiba.json",
+     1
+    ],
+    [
+     "trimming/chiba/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "find-data/trimming/chiba.json",
+     1,
+     "bind",
+     "cab1bb8dab0464cb848f38f02e36b13978b04916509f9162295725e4f1f8942b"
+    ],
+    [
+     "trimming/chiba/index.html",
+     1,
+     "bind",
+     "cab1bb8dab0464cb848f38f02e36b13978b04916509f9162295725e4f1f8942b"
     ]
    ]
   }
