@@ -37,6 +37,51 @@ def price_html(slug):
 
 def _esc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
+# [B] 2026-12-21 票 20261221-pet-02（「出張トリミング」20.7位）：全国の /trimming/ の料金の目安に、
+# トリミングカーと家の中での施術のちがい・出張費・駐車場を足す。数字は grooming.json の公式サイトの文だけから数える（hub_price と同じ読み方）。
+def trim_extra():
+    G = hub_price._all()["G"]
+    b = hub_price.BAD_COMMON + r'|爪|耳|肛門|歯|パック|オプション|ハーブ|炭酸|部分|顔|足裏|ホテル|1泊|出張料|出張費'
+    w = r'シャンプー|カット|トリミング|コース|小型|トイ|チワワ|プードル'
+    hub_price.MIN_N = 12
+    car = hub_price._stat(hub_price._pick([g for g in G if g.get("car")], w, b, 3000, 25000))
+    home = hub_price._stat(hub_price._pick([g for g in G if g.get("in_home")], w, b, 3000, 25000))
+    if not (car and home): return "", ""
+    visit = [g for g in G if not g.get("shop") or g.get("car") or g.get("in_home")]
+    fee = [f["v"] for g in visit for f in g.get("facts", []) if f.get("k") == "出張費" and f.get("v")]
+    km = r'km|ｋｍ|㎞|㌔|キロ|距離|\d+\s*分|時間'
+    fr = r'無料|込み|込の|こみ|含まれ|(?<![\d,])0円|かからない'
+    n_free = sum(1 for v in fee if re.search(fr, v))
+    n_km = sum(1 for v in fee if re.search(km, v))
+    pk = [f["v"] for g in visit for f in g.get("facts", []) if f.get("k") == "駐車場" and f.get("v")]
+    n_pay = sum(1 for v in pk if re.search(r'自己負担|お客様.{0,8}負担|別途|実費|ご負担', v) and not re.search(r'当店負担|無料', v))
+    n_shop_pay = sum(1 for v in pk if re.search(r'当店負担|駐車料金は無料', v))
+    r = lambda s: f"{_yen(s['mid'])}（{_yen(s['lo'])}〜{_yen(s['hi'])}）"
+    # 出張費・駐車場は件数を見せず、答えの形で書く（批判係 12/21 must1・A2）。決まった金額だけの文は12件に足りないので、金額のまん中は出さない。
+    # 駐車場の費用は、飼い主負担と店負担の記載を区別する。
+    fee_li = fee_ans = ""
+    if fee and n_free and n_km:
+        fee_li = ('<li><b>出張費</b>：近い範囲は無料（料金にこみ）とする店や、距離（1kmごと・5kmごとなど）・地域で数百円〜数千円を足す店があります。はじめから決まった金額を足す店もあります。'
+                  '地域ごとに金額が変わる店や、夜は割増の店もあるので、住所と時間を伝えて先に聞きます</li>')
+        fee_ans = "出張費は、近い範囲は無料（料金にこみ）とする店や、距離・地域で数百円〜数千円を足す店があります。"
+    park_li = ""
+    if n_pay:
+        shop_note = '店が費用を負担するところもあります。' if n_shop_pay else ''
+        park_li = '<li><b>駐車場</b>：車を停める場所がないとき、コインパーキング代が別にかかる店があります。' + shop_note + '車の高さもあるので、家の前や駐車場に停められるかを先に伝えます</li>'
+    return fee_ans, (f'<h3>トリミングカーと、家の中での施術のちがい</h3>'
+            f'<div class="tbl"><table class="hp-tbl"><thead><tr><th>形</th><th>どこで</th><th>いちばん安いコースのまん中（多い幅）</th><th>家で用意すること</th></tr></thead><tbody>'
+            f'<tr><td>トリミングカー</td><td>家の前に停めた車の中（台・浴槽・ドライヤーつき）</td><td>{r(car)}</td><td>車を停める場所（車の高さも）</td></tr>'
+            f'<tr><td>家の中での施術</td><td>トリマーさんが道具を持って来て、浴室などで</td><td>{r(home)}</td><td>浴室の広さ・水回り</td></tr></tbody></table></div>'
+            f'<p>金額は、2026年11〜12月時点の公式サイトの情報をもとにした、それぞれのいちばん安いコース（小型犬のシャンプーなど）です。水・電気を家から借りるかも店ごとにちがいます。'
+            f'中型犬・大型犬、毛の長い犬種、毛玉が多いときはこれより上がります。大型犬の料金を書いている出張の店は少ないので、体重と犬種を伝えて見積もりをもらいます。</p>'
+            f'<h3>出張費と駐車場</h3><ul>{fee_li}{park_li}'
+            f'<li>トリミングカーは家の前に停められるか、家の中での施術は浴室を使えるかで選ぶと、当日あわてずにすみます</li></ul>')
+
+# 全国のトリミングのページだけ：h1 の下に料金の目安への1行（批判係 12/21 must2。題名で料金を約束しているので、上から行けるように）。
+TRIM_JUMP = '<p class="hub-jump" style="margin:6px 0 0;font-size:14px"><a href="#soba">料金の目安・出張費・トリミングカーと家の中のちがい ↓</a></p>'
+# 「頼む前に確かめること」の同じ説明は、料金の目安の表にまとめたので外す（批判係 12/21 should2）。
+TRIM_DUP = re.compile(r'<dt>トリミングカーと家の中での施術</dt><dd>.*?</dd>', re.S)
+
 def apply(ROOT):
     n = 0
     for slug, h in HUBS.items():
@@ -45,6 +90,13 @@ def apply(ROOT):
         t0 = t = open(f, encoding="utf-8").read()
         sec, ans = price_html(slug)
         if not sec: continue
+        if slug == "trimming":
+            fee_ans, extra = trim_extra()
+            sec = sec.replace('<p class="emg-tips-note">確定の料金は', extra + '<p class="emg-tips-note">確定の料金は', 1)
+            ans += fee_ans  # よくある質問の答え（見える文と構造化データ）にも出張費を（批判係 consider）
+            if 'class="hub-jump"' not in t:
+                t = re.sub(r'(<h1>[^<]*</h1>)', lambda m: m.group(1) + TRIM_JUMP, t, count=1)
+            if extra: t = TRIM_DUP.sub("", t)
         t, k = re.subn(r'<!--hub-price-->.*?<!--/hub-price-->', lambda m: sec, t, count=1, flags=re.S)  # 前の回の分はその場で置きかえる
         # 1) 集計の箱 → 料金の目安
         if not k: t, k = re.subn(r'<div class="emg-tips"><h4>全国の[^<]*のデータ</h4><dl>.*?</dl>(?:<p class="emg-tips-note">.*?</p>)?</div>', lambda m: sec, t, count=1, flags=re.S)
