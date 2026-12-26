@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "fbd93604e6b5e751b5805bc436ad0261e1dfc06c4bc208f2e64767ea32a5be45",
+ "evidence_bundle_sha256": "aa6d88e6c9dc56d3ae30b965e6923e3d6c4806bff123a834d45ea5452c9e1e10",
  "rows": [
   {
    "category": "dog-trainer",
@@ -13223,6 +13223,66 @@
      1,
      "bind",
      "6662bcff98af6b70ae8e0c1f5197671c8e68693b4871ead393121398bcc100a2"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC036",
+   "label": "料金",
+   "value": "柏の葉T-SITE店の1泊基本料金（税込）：小型犬4,400円、中型犬5,500円、大型犬6,600円、超大型犬7,700円、猫4,400円。店舗案内に1,100円（税込）の割増設定あり。対象日は店舗案内をご確認ください。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/kashiwa-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/kashiwa-shi/index.html",
+     1,
+     "bind",
+     "9f1df7e2ca3f921677268665ac63a6f85731999f4a31a3f0da5eb4e886416d68"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHtcde4823",
+   "label": "料金",
+   "value": "学芸大学店のホテル料金（税抜）：スタンダードは〜3kg 4,500円、3kg〜5kg 5,000円、5kg〜 5,500円（店舗表記）。スイートルームは各8,000円。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/meguro-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/meguro-ku/index.html",
+     1,
+     "bind",
+     "3700a09eb9e0b9fe5b0b9413bdb2978994ee0f08d7d3fa824bb295986f696b8b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHtea8d192",
+   "label": "料金",
+   "value": "ホテル1日料金（税込）：スタンダード4,378円、アンバサダー5,478円、ロイヤル8,778円、スイート10,978円。1泊2日は2日分。ハイシーズンは10%増。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/higashimurayama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/higashimurayama-shi/index.html",
+     1,
+     "bind",
+     "28b850c186dd1fca0e411d5b82f6423811827881cbd8f5daca374808c2c6cc18"
     ]
    ]
   }
