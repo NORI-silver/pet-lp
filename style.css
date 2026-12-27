@@ -646,9 +646,27 @@ footer a{color:var(--ink-2)}
 .catbar{background:#fff;border-bottom:1px solid var(--line)}
 .catbar .wrap{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:8px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .catbar .wrap::-webkit-scrollbar{display:none}
-.catbar a{flex:none;font-size:.8rem;font-weight:700;line-height:1.4;color:var(--ink-2);text-decoration:none;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-.catbar a:hover{color:var(--o-d);border-color:var(--o)}
-.catbar a[aria-current]{background:var(--o);border-color:var(--o);color:#fff}
+/* 分野の列はAirbnb風に：アイコンの下に名前、いまの分野は下線（Nori 2026-12-27「airbnbのui/uxをとりいれたい」） */
+.catbar .wrap{gap:2px;padding:6px 14px 0}
+.catbar a{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.74rem;font-weight:700;line-height:1.3;color:#6a6a6a;text-decoration:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:4px 10px 8px}
+.catbar a::before{content:"🐾";font-size:1.35rem;line-height:1;filter:grayscale(.35);opacity:.85}
+.catbar a:hover{color:#222;border-bottom-color:#ddd}
+.catbar a[aria-current]{color:#222;border-bottom-color:#222}
+.catbar a[aria-current]::before{filter:none;opacity:1}
+.catbar a[href="/#form"]::before{content:"🚕"}
+.catbar a[href="/hospital/"]::before{content:"🏥"}
+.catbar a[href="/pet-hotel/"]::before{content:"🏨"}
+.catbar a[href="/pet-sitter/"]::before{content:"🏠"}
+.catbar a[href="/trimming/"]::before{content:"✂️"}
+.catbar a[href="/dog-trainer/"]::before{content:"🦮"}
+.catbar a[href="/rojin-home/"]::before{content:"🤲"}
+.catbar a[href="/dogrun/"]::before{content:"🌳"}
+.catbar a[href="/joto/"]::before{content:"🏡"}
+.catbar a[href="/jichitai/maigo/"]::before{content:"🔍"}
+.catbar a[href="/jichitai/touroku/"]::before{content:"📋"}
+.catbar a[href="/hinan/"]::before{content:"⛑️"}
+.catbar a[href="/sougi/"]::before{content:"🕊️"}
+.catbar a[href="/guide/"]::before{content:"📖"}
 .kurashi{background:var(--cream)}
 .hub{display:grid;gap:22px}
 .hub-g h3{font-size:1rem;font-weight:800;margin:0 0 10px;color:var(--ink)}
