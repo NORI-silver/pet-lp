@@ -72092,34 +72092,6 @@
    "shop": true
   },
   {
-   "id": "Gt977c839",
-   "name": "関内どうぶつサロン Bran",
-   "prefs": [
-    "神奈川県"
-   ],
-   "city": "横浜市中区",
-   "url": "https://bran0601.jimdoweb.com/",
-   "services": "トリミングサロン",
-   "shop": true,
-   "facts": [
-    {
-     "k": "駐車場",
-     "v": "駐車場：敷地内に5台完備",
-     "src": "https://bran0601.jimdoweb.com/",
-     "by": "site",
-     "checked": "2026-11-23"
-    },
-    {
-     "k": "定休日",
-     "v": "年中無休（臨時休業あり）",
-     "src": "https://petsalon-bran.amebaownd.com/pages/8874400/news",
-     "by": "site",
-     "checked": "2026-12-23"
-    }
-   ],
-   "checked": "2026-11-23"
-  },
-  {
    "id": "Gtaf45b18",
    "name": "Aloha Dog Shonan",
    "prefs": [
@@ -72155,6 +72127,27 @@
      "k": "営業・受付時間",
      "v": "月〜金9:00〜18:00、水曜定休。土日祝10:00〜18:00。業務終了次第閉店。",
      "src": "https://aloha-dog-shonan.com/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/",
+     "by": "site",
+     "checked": "2026-12-23"
+    }
+   ],
+   "checked": "2026-11-23"
+  },
+  {
+   "id": "Gt977c839",
+   "name": "関内どうぶつサロン Bran",
+   "prefs": [
+    "神奈川県"
+   ],
+   "city": "横浜市中区",
+   "url": "https://bran0601.jimdoweb.com/",
+   "services": "トリミングサロン",
+   "shop": true,
+   "facts": [
+    {
+     "k": "定休日",
+     "v": "年中無休（臨時休業あり）",
+     "src": "https://petsalon-bran.amebaownd.com/pages/8874400/news",
      "by": "site",
      "checked": "2026-12-23"
     }
