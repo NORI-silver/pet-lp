@@ -308,5 +308,7 @@ body.ux ul.other a,body.ux ul.other li>span{display:inline;background:none!impor
 <script src="/place.js" defer></script><script src="/find-fixed-v3.js" defer></script>
 <script src="/apply.js" defer></script>
 <script>document.addEventListener("toggle",function(v){var d=v.target;if(!d.open||!d.getAttribute||!d.getAttribute("data-more")||d.getAttribute("data-done"))return;d.setAttribute("data-done","1");var b=d.querySelector(".fc-more-b");fetch(d.getAttribute("data-more")).then(function(r){return r.json()}).then(function(j){var k=d.getAttribute("data-mid");if(b&&j[k])b.innerHTML=j[k]}).catch(function(){d.removeAttribute("data-done")})},true);</script>
+<script src="/sheet.js" defer></script>
+<script src="/fav.js" defer></script>
 </body>
 </html>
