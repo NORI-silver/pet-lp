@@ -4,7 +4,7 @@
 // 上限を超えたら、全国のページに全部の施設を並べず、県のページへのリンクにする（施設が増えたとき用）
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict');
 const DIRS=['hospital','dogrun','jichitai','sougi','pet-hotel','pet-sitter','trimming','dog-trainer','rojin-home','inu-yado','pet-yado','inu-cafe','hinan','joto'];
-const ALLOW=new Set(['/ga.js','/cut.js','/reviews.js','/facility.js','/fit.js','/hosp.js','/find.js','/apply.js','/place.js','/jichitai/jc.js','/sheet.js']);  // sheet.js＝スマホのさがす箱を1本のバー＋条件の画面に（tools/sheet.js）  // jichitai/jc.js＝迷子・登録・飼えなくなったときの手順（tools/jichitai.js、tools/gen_maigo.py）  // place.js＝どこでの入力（県をいくつでも・市区町村の候補。tools/place.js）  // find.js＝共通のさがす箱（tools/uikit.py）  // hosp.js＝動物病院を自分の条件でさがす（tools/hosp_find.py）  // fit.js＝うちの子に合うところをさがす（tools/faccard.py）
+const ALLOW=new Set(['/ga.js','/cut.js','/reviews.js','/facility.js','/fit.js','/hosp.js','/find.js','/apply.js','/place.js','/jichitai/jc.js','/sheet.js','/fav.js']);  // sheet.js＝スマホのさがす箱を1本のバー＋条件の画面に（tools/sheet.js）  // jichitai/jc.js＝迷子・登録・飼えなくなったときの手順（tools/jichitai.js、tools/gen_maigo.py）  // place.js＝どこでの入力（県をいくつでも・市区町村の候補。tools/place.js）  // find.js＝共通のさがす箱（tools/uikit.py）  // hosp.js＝動物病院を自分の条件でさがす（tools/hosp_find.py）  // fit.js＝うちの子に合うところをさがす（tools/faccard.py）
 const FIXED_JS=new Set(['/find-fixed-v3.js','/facility-fixed-v3.js']); // The isolated fixed-card clients use the same size and page limits.
 const MAX_GZ=60*1024, MAX_INLINE=24*1024, MAX_JS=24*1024;
 let pages=0, big=[0,''];
