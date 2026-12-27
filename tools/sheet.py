@@ -29,11 +29,14 @@ def build(root):
             continue
         old = h
         h = STY.sub("", h)
+        for t in (TAG, FAV):
+            h = h.replace(t + "\n", "").replace(t, "")
+        add = ""
         if 'class="emg-item emg-co fc' in h or 'class="ux-find"' in h:
-            h = h.replace("</body>", sty + "</body>", 1)
+            add += sty
         if 'class="ux-find"' in h:
-            add = "".join(t + "\n" for t in (TAG, FAV) if t not in h)
-            h = h.replace("</body>", add + "</body>", 1)
+            add += TAG + "\n" + FAV + "\n"
+        h = h.replace("</body>", add + "</body>", 1)
         if h == old:
             continue
         with open(p, "w", encoding="utf-8") as f:
