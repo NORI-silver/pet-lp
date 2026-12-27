@@ -10,7 +10,13 @@
   var CAT = {hotel: "ペットホテル", sitter: "シッター", trim: "トリミング", trainer: "しつけ", rojin: "老犬ホーム", sougi: "葬儀・火葬", detective: "ペット探偵", dogrun: "ドッグラン", hosp: "動物病院"};
   function el(t, c, x){ var e = d.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function read(){ try { var a = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(a) ? a.filter(function(x){ return x && typeof x.id === "string"; }) : []; } catch (e) { return []; } }
-  function write(a){ try { localStorage.setItem(KEY, JSON.stringify(a.slice(0, LIMIT))); } catch (e) {} }
+  function write(a){
+    if (a.length > LIMIT) { window.alert("保存は200件までです。保存した施設を外してからお試しください。"); return false; }
+    try { localStorage.setItem(KEY, JSON.stringify(a)); }
+    catch (e) { window.alert("この端末に保存できませんでした。"); return false; }
+    list = a;
+    return true;
+  }
   var list = read();
   function has(id){ return list.some(function(x){ return x.id === id; }); }
 
@@ -62,8 +68,9 @@
       e.preventDefault(); e.stopPropagation();
       list = read();
       var on = has(id);
-      if (on) list = list.filter(function(x){ return x.id !== id; }); else list.unshift(info(it));
-      write(list); paintBtn(btn, !on);
+      var next = on ? list.filter(function(x){ return x.id !== id; }) : [info(it)].concat(list);
+      if (!write(next)) return;
+      paintBtn(btn, !on);
       btn.classList.remove("fv-pop"); void btn.offsetWidth; if (!on) btn.classList.add("fv-pop");
       fab();
     });
@@ -87,7 +94,8 @@
         a.addEventListener("click", function(){ close(); });
         rm.type = "button";
         rm.addEventListener("click", function(){
-          list = read().filter(function(y){ return y.id !== f.id; }); write(list); row.remove(); fab();
+          if (!write(read().filter(function(y){ return y.id !== f.id; }))) return;
+          row.remove(); fab();
           [].forEach.call(d.querySelectorAll('[data-fid="' + f.id.replace(/"/g, "") + '"] .fv-h'), function(b){ paintBtn(b, false); });
           if (!list.length) close();
         });

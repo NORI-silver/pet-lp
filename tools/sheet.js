@@ -102,7 +102,8 @@
     window.scrollTo(0, y0);
     paint();
     if (!toRes) return;
-    var t = d.querySelector("[data-ffi]:not([hidden])") || d.getElementById("ffRes") || out;
+    var t = [].find.call(d.querySelectorAll("[data-ffi]:not([hidden])"), function(card){ return card.getClientRects().length; });
+    t = t || d.getElementById("ffRes") || out;
     var off = (parseInt(bar.style.top, 10) || 0) + bar.offsetHeight + 8;
     window.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - off), behavior: "smooth"});
   }
