@@ -1,4 +1,3 @@
-// 公開停止した事業者が候補から外れても、既存予約用の参照は失われない。
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
 const ctx = vm.createContext({ Date, JSON, Math, Number, String, Object, Array, isFinite });
 vm.runInContext(fs.readFileSync('booking/Code.gs', 'utf8'), ctx);
@@ -25,7 +24,8 @@ function cards(pref) {
 assert.ok(cards('東京都').some(c => c.id === partner.id && c.token));
 const outside = cards('大阪府');
 assert.ok(!outside.some(c => c.token));
-assert.ok(outside.some(c => c.display_only && !c.token));
+const ext = JSON.parse(fs.readFileSync('tools/ext_ids.json', 'utf8'));
+assert.ok(outside.some(c => c.display_only && !c.token && ext.ids.taxi.includes(c.id)));
 ctx.kyotoIntakeBinding_ = () => binding;
 assert.ok(!cards('大阪府').some(c => c.token));
 assert.ok(cards('京都府').some(c => c.id === kyoto.id && c.token));
