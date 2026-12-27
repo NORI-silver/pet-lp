@@ -62,7 +62,7 @@ export function similarBox(card, cat, canSend, el, track, onChange){
 export function thanks(dlg, el, track, o){
   var res = (o.j && o.j.results) || null, names = [o.name].concat(o.picked.map(function(x){ return x[1]; }));
   if (res && res.length) names = res.filter(function(r){ return r.ok; }).map(function(r){ var x = o.picked.filter(function(p){ return p[0] === r.fid; })[0]; return x ? x[1] : o.name; });
-  var sent = o.j && (o.j.status === "sent" || (o.j.count && o.j.sent === o.j.count));
+  var sent = o.j && (res && res.length ? res.every(function(r){ return !r.ok || r.status === "sent"; }) : o.j.status === "sent");
   var f = el("div", "fac-thx"), ic = el("div", "fac-thx-ic", "✓"), ul = el("ul", "fac-thx-l"), ol = el("ol", "fac-thx-n");
   names.forEach(function(n){ ul.appendChild(el("li", "", n)); });
   [sent ? "施設に、条件だけ（お名前・メールは伏せて）お送りしました。" : "施設への送信を確かめたら、メールでお知らせします。",
@@ -71,6 +71,16 @@ export function thanks(dlg, el, track, o){
    "まだ予約は確定していません。"].forEach(function(t){ ol.appendChild(el("li", "", t)); });
   var cl = el("button", "fac-copy", "閉じる"); cl.type = "button"; cl.addEventListener("click", function(){ dlg.close(); });
   f.append(ic, el("h3", "", "お問い合わせありがとうございました"), el("p", "fac-thx-s", names.length + "つの施設にお問い合わせしました"), ul, el("p", "fac-thx-h", "このあと"), ol, cl);
+  if (res && res.length) {
+    var failed = res.filter(function(r){ return !r.ok; });
+    if (failed.length) {
+      var missing = failed.map(function(r){
+        var item = o.picked.find(function(p){ return p[0] === r.fid; });
+        return item ? item[1] : o.name;
+      });
+      ul.after(el("p", "fac-thx-s", "受け付けられなかった施設：" + missing.join("、")));
+    }
+  }
   dlg.classList.remove("fac-compact"); dlg.replaceChildren(f);
   try { cl.focus({preventScroll: true}); } catch (e) {}
   track("inquiry_thanks", {cat: o.cat, n: names.length});
