@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "97d5b2cffc9e277060709237f2ce0d4a9e4c7d0496bb51f5272be405bc7eb366",
+ "evidence_bundle_sha256": "5876ee004ac492771e01efe6ace262a96512ea58c39a0b56ae7711635adcddb5",
  "rows": [
   {
    "category": "dog-trainer",
@@ -13593,6 +13593,246 @@
      1,
      "bind",
      "96d4f08bb6db5b03b74bb604ad3b53a336f7d367d049d4c69a7871d91e386c39"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt6fc25ae",
+   "label": "受け入れ",
+   "value": "犬・猫。犬は小型犬・中型犬・大型犬用の宿泊区分あり。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/shinjuku-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/shinjuku-ku/index.html",
+     1,
+     "bind",
+     "2165c832de6f79beebe4d58158e1c6801f2ab937836c8f42f0efd800a6fbbeb7"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt1c6c7fe",
+   "label": "受け入れ",
+   "value": "小型犬・中型犬を受け入れ。予約制。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "579c3fda81ccc438e1bbad744b05fb8a30e141e6a6a2cf6f5277939b18c46409"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHk57a48d",
+   "label": "料金",
+   "value": "1泊2日（税込）：小型犬4,400円、中型犬5,500円。",
+   "appearances": [
+    [
+     "pet-hotel/hyogo/kobe-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/hyogo/kobe-shi/index.html",
+     1,
+     "bind",
+     "165be9f9b6452cf1fe546e6df8e8ada691beda4434fe574194ee7add94c26f61"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-HT139",
+   "label": "受け入れ",
+   "value": "毎月または定期的にトリミングをご利用の、スタッフに慣れた犬のみ。1年以内の混合ワクチン・狂犬病ワクチン接種が必要。ケージに慣れていない犬、持病がある犬、体調が悪い犬、ケージで吠える犬はお預かり不可。",
+   "appearances": [
+    [
+     "pet-hotel/hokkaido/obihiro-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/hokkaido/obihiro-shi/index.html",
+     1,
+     "bind",
+     "20db118155e16364a555ec22b3788580261d9541d8dc0003ae79ee2b784c7dc2"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt8641b30",
+   "label": "受け入れ",
+   "value": "犬・猫。完全予約制。1年以内のワクチン証明書が必要。当日体調が悪い場合は預かり不可。空き状況によって預かれない場合あり。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "2d9c967495108def6c78c6e452b5d5a9eddff97faf832d1dbe063b01000c8286"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHkbaa214",
+   "label": "受け入れ",
+   "value": "犬・猫を受け入れ。犬は犬種にかかわらず部屋サイズを選択可能。",
+   "appearances": [
+    [
+     "pet-hotel/kyoto/kyoto-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kyoto/kyoto-shi/index.html",
+     1,
+     "bind",
+     "b0926ec94b9848f0848798665d60231271e21c7145a66064cffcc89141072d80"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHd7ad6c4f",
+   "label": "受け入れ",
+   "value": "犬・猫のほか、鳥類・魚類・爬虫類などの預かり・宿泊にも対応（詳細は要確認）。鳥類等はエサ持参。",
+   "appearances": [
+    [
+     "pet-hotel/fukuoka/fukuoka-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/fukuoka/fukuoka-shi/index.html",
+     1,
+     "bind",
+     "a041423542447f357bb3bf671eb6e73d3499417a7deafa680df236b069e5c7bf"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC228",
+   "label": "料金",
+   "value": "1泊2日（税込）：小型犬（5kg未満）スタンダード3,300円、中型犬デラックス3,850円。GW・お盆・年末年始は割増。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/chiba-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/chiba-shi/index.html",
+     1,
+     "bind",
+     "f7ff8c3598f08b474da91c4e2a9791083fcd5be39cc2f33cba0607a9f0b2c1e8"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHd7ad6c4f",
+   "label": "料金",
+   "value": "宿泊（税込・1頭）：ノーマルルーム5,500円〜（日ごとに変動）、VIPルーム13,200円。年末年始・GW・お盆は表示料金の10%増。",
+   "appearances": [
+    [
+     "pet-hotel/fukuoka/fukuoka-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/fukuoka/fukuoka-shi/index.html",
+     1,
+     "bind",
+     "a041423542447f357bb3bf671eb6e73d3499417a7deafa680df236b069e5c7bf"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHtbf60dd4",
+   "label": "受け入れ",
+   "value": "小型犬（5kgまで）、中型犬（8kgまで）。完全予約制。飼い主の身分証明書を提示（店舗でコピー）し、普段のフードを持参。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/sumida-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/sumida-ku/index.html",
+     1,
+     "bind",
+     "4794121b354e09aaee1bb7af4a6a1250549515556cf25e2df915bd6bf9f3cd60"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-HT027",
+   "label": "休み",
+   "value": "不定休",
+   "appearances": [
+    [
+     "pet-hotel/hokkaido/sapporo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/hokkaido/sapporo-shi/index.html",
+     1,
+     "bind",
+     "e04deb1e6839d5b04948d42bea84e3667aa9efb5575bcbfc4ba8852366a64c73"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHtff75303",
+   "label": "受け入れ",
+   "value": "犬（小型・中型・大型・超大型）、猫、小動物。小動物は普段使っているケージごと持参。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "9156ff53aed90f71fc62a5ee799ac0777b96b4185fa92c34b014e17bb1662876"
     ]
    ]
   }
