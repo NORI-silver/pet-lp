@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "d17adef2ddfd4b487fad833cd4179b115000d52f68643feae9bb1aca01e48e15",
+ "evidence_bundle_sha256": "97d5b2cffc9e277060709237f2ce0d4a9e4c7d0496bb51f5272be405bc7eb366",
  "rows": [
   {
    "category": "dog-trainer",
@@ -13363,6 +13363,236 @@
      1,
      "bind",
      "641a167800f89031185122ddff7576dc75e99693dc82c806b064778b31371bf8"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC055",
+   "label": "受け入れ",
+   "value": "若い犬から介護が必要な犬までお預かりします。持病のある犬や寝たきりの犬も対象です。攻撃性が高くスタッフが安全に対応できない場合は、お預かり後にお迎えをお願いすることがあります。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/chiba-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/chiba-shi/index.html",
+     1,
+     "bind",
+     "eddf8ed5419c9fd03c3845a93e00d8ab16a78790935c928e45d9b0867449002e"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC182",
+   "label": "受け入れ",
+   "value": "超小型犬（〜5kg）・小型犬（〜10kg）・中型犬（〜20kg）・大型犬（〜40kg）。見学は犬同伴・要予約。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/kashiwa-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/kashiwa-shi/index.html",
+     1,
+     "bind",
+     "a07347b18cae8f01e38b1133b2bd21902f7d5686811ed02ce0184dec049b48b0"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC276",
+   "label": "料金",
+   "value": "お泊まり保育（税込）：5kg未満3,500円、5kg以上15kg未満4,200円、15kg以上5,500円（15kg以上は要相談）。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/noda-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/noda-shi/index.html",
+     1,
+     "bind",
+     "54535676ccdb622ca39bff1917e2b4ab246c97cf8c86bcbc4eb40f21fc00c1d6"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHkebee1a",
+   "label": "受け入れ",
+   "value": "小型犬・中型犬・大型犬・超大型犬。",
+   "appearances": [
+    [
+     "pet-hotel/osaka/sakai-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/osaka/sakai-shi/index.html",
+     1,
+     "bind",
+     "5acc5cbc022723887842c022bbe9e108a362757eb1ffe85a847a7cbcc25345d0"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-ST1132",
+   "label": "受け入れ",
+   "value": "小型犬・中型犬・大型犬。",
+   "appearances": [
+    [
+     "pet-hotel/saitama/iruma-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/saitama/iruma-shi/index.html",
+     1,
+     "bind",
+     "b4ec334d7af5a5b445b7895a166609de21378e46dffef83137acd442c81c4e74"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-ST1649",
+   "label": "受け入れ",
+   "value": "犬。ホテルは予約制。1年以内に接種した混合ワクチン・狂犬病の証明書を持参。お預かり当日に同意書へ署名。ノミやダニが多数寄生している場合、極端な噛み癖、心臓病などの持病がある高齢犬、明らかに体調がすぐれない場合はお断りする場合があります。シーズン中の犬は利用できません。",
+   "appearances": [
+    [
+     "pet-hotel/saitama/kawagoe-shi/index.html",
+     1
+    ],
+    [
+     "pet-hotel/saitama/ph-st1649/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/saitama/kawagoe-shi/index.html",
+     1,
+     "bind",
+     "81c471ce81941f88913983fe26c7d337be5b77387d862bbec3513ab7bd3bd27f"
+    ],
+    [
+     "pet-hotel/saitama/ph-st1649/index.html",
+     1,
+     "bind",
+     "732c729d543167be320f565ff19f27a1ee15dc6a71ba6ec193336ae7dc1c3d61"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-ST1289",
+   "label": "受け入れ",
+   "value": "犬・猫。",
+   "appearances": [
+    [
+     "pet-hotel/saitama/saitama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/saitama/saitama-shi/index.html",
+     1,
+     "bind",
+     "f1fbf9289a838a316542e14e3423ee747ca5b667e8bdf17812e7aabef145e55a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PH-ST0882",
+   "label": "料金",
+   "value": "ドッグホテル基本料金（12時間分・税込）：6kg未満3,600円、6kg以上18kg未満4,200円、18kg以上4,800円。追加1時間300円／350円／400円（体重区分の順）。時間外受付は1時間750円（保育園生・出張レッスン生は時間帯により無料〜510円）。",
+   "appearances": [
+    [
+     "pet-hotel/saitama/soka-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/saitama/soka-shi/index.html",
+     1,
+     "bind",
+     "aa6ff8d878b35831875aa8d0431522d2f28fe55277084a8f8f7345a55cdff718"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHc96ee26",
+   "label": "休み",
+   "value": "不定休。",
+   "appearances": [
+    [
+     "pet-hotel/shizuoka/fujieda-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/shizuoka/fujieda-shi/index.html",
+     1,
+     "bind",
+     "54d0a89247e1f328baeb953d86df4c7e5de5165843c2ef1e17fbc5817396e45b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt2e0dd2d",
+   "label": "受け入れ",
+   "value": "犬のお預かり。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/bunkyo-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/bunkyo-ku/index.html",
+     1,
+     "bind",
+     "55ee42f134c2d1653d6cbe335a75a4c4dc2569149b4de34c440ab615d6cd37d5"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt62a0ae6",
+   "label": "受け入れ",
+   "value": "ピースワンコを卒業した保護犬が対象です（西東京ふれあい譲渡センターの卒業犬に限りません）。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/nishitokyo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/nishitokyo-shi/index.html",
+     1,
+     "bind",
+     "96d4f08bb6db5b03b74bb604ad3b53a336f7d367d049d4c69a7871d91e386c39"
     ]
    ]
   }
