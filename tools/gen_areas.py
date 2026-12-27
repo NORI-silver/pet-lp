@@ -3219,3 +3219,7 @@ print("rules_check 直って消した", rules_check.prune(ROOT))
 # 最後に固定行を表示する。旧クライアントは旧データを読む。
 import fixedcard_rows
 print("fixedcard_rows", fixedcard_rows.build(ROOT), "static/finder")
+
+# 送る前にすすめる「似た施設」のデータ（/sim/<分野>.json。tools/gen_similar.py、Nori 2026-12-27「スーモみたいに他の事業者にあわせていらいできなかった」）
+import gen_similar
+print("similar", gen_similar.build(ROOT))
