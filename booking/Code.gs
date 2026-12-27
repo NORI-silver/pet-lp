@@ -4925,7 +4925,13 @@ function legParams_(p, leg) {
 
 function quoteCards_(p) {
   var expires = Date.now()+15*60000, r = selectionRide_(p);
-  var selectable = selectionCandidates_(r).filter(function(pt) { return !isDisplayOnly_(pt.id); }).map(function(pt) {
+  // receive_ の地域制限に合わせ、受付できない提携先には送信用のトークンを出さない。
+  var outsideCore = PREFS.indexOf(r['都府県']) < 0;
+  var kyoto = outsideCore && kyotoIntakeBinding_();
+  var selectable = selectionCandidates_(r).filter(function(pt) {
+    if (isDisplayOnly_(pt.id)) return false;
+    return !outsideCore || !!(kyoto && kyoto.enabled && PREF47.indexOf(r['都府県']) >= 0 && pt.id === kyoto.id);
+  }).map(function(pt) {
     var price = selectionPrice_(pt,p);
     if (!price) return null;
     // 全社準備中のあいだは、提携先の会社も表示だけ（トークンを出さない＝依頼できない）
