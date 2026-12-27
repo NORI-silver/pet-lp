@@ -66,7 +66,6 @@
       write(list); paintBtn(btn, !on);
       btn.classList.remove("fv-pop"); void btn.offsetWidth; if (!on) btn.classList.add("fv-pop");
       fab();
-      if (window.gtag) gtag("event", on ? "fav_remove" : "fav_add", {cat: it.getAttribute("data-cat") || "", id: id});
     });
     host.appendChild(btn); host.classList.add("fv-on");
   }

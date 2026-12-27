@@ -64,7 +64,7 @@
   var head = el("div", "sh-head", "条件をえらぶ"), x = el("button", "sh-x", "×");
   x.type = "button"; x.setAttribute("aria-label", "閉じる");
   head.prepend(x); box.prepend(head);
-  var sf = el("div", "sh-foot"), clr = el("button", "sh-clr", "すべてクリア"), go = el("button", "sh-go");
+  var sf = el("div", "sh-foot"), clr = el("button", "sh-clr", "条件をクリア"), go = el("button", "sh-go");
   clr.type = go.type = "button";
   sf.append(clr, go); d.body.append(sf);
 
@@ -110,7 +110,13 @@
   fil.addEventListener("click", function(){ open(); var dt = box.querySelector(".ux-det"); if (dt) dt.open = true; });
   x.addEventListener("click", function(){ close(false); });
   go.addEventListener("click", function(){ if (window.ffApply) window.ffApply(false); close(true); });
-  clr.addEventListener("click", function(){ var b = d.getElementById("ffClear"); if (b && !b.hidden) b.click(); else { [].forEach.call(box.querySelectorAll('button[data-k][aria-pressed="true"]'), function(b){ b.click(); }); } paint(); });
+  clr.addEventListener("click", function(){
+    var near = d.getElementById("ffNear");
+    if (near && near.value) {
+      near.value = "";
+      near.dispatchEvent(new Event("change", {bubbles:true}));
+    }
+    var b = d.getElementById("ffClear"); if (b && !b.hidden) b.click(); else { [].forEach.call(box.querySelectorAll('button[data-k][aria-pressed="true"]'), function(b){ b.click(); }); } paint(); });
   d.addEventListener("keydown", function(e){ if (e.key === "Escape" && box.classList.contains("sh-on")) close(false); });
 
   // 箱の中が変わったら（件数・場所・条件）バーとボタンの文字を直す
