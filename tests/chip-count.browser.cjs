@@ -32,6 +32,22 @@ const STATE = i => {
   else { res = [...document.querySelectorAll('[data-ffi]')].filter(e => !e.hidden && !e.closest('[hidden]') && !e.classList.contains('ux-unk')).length; how = 'data-ffi'; }
   return {pressed: b.getAttribute('aria-pressed'), n, res, how};
 };
+// 390px ではさがす箱が「1本のバー＋下から出るシート」になっている（sheet.js）。
+// バーが無い・押しても開かない、は飛ばさず失敗にする（開かないと中の行も数も見えない）。
+async function openSheet(p) {
+  // さがす箱そのものが無いページ（病院の3ページ）にはバーもシートも無い。
+  // 箱があるページではバーが必ず出て、押せば開くこと。無い・開かないは失敗。
+  if (!(await p.locator('.ux-find[data-ff]').count())) return;
+  const pill = p.locator('.sh-pill').first();
+  await pill.waitFor({state: 'visible'});
+  await pill.click();
+  await p.locator('.ux-find[data-ff].sh-on').waitFor({state: 'visible'});
+}
+// カードのボタンはシートの下に隠れるので、条件を見たら閉じてから押す。
+async function closeSheet(p) {
+  await p.locator('.ux-find[data-ff].sh-on .sh-x').first().click();
+  await p.locator('.ux-find[data-ff].sh-on').waitFor({state: 'detached'});
+}
 // The finder needs the same application row and native prefill with both inquiry clients.
 async function askPrefill(base, b) {
   const assert = require('node:assert/strict');
@@ -51,6 +67,7 @@ async function askPrefill(base, b) {
       });
       const p = await ctx.newPage();
       await p.goto(base + pg);
+      await openSheet(p);
       assert.equal(await p.locator(`script[src="${client}"]`).count(), 1, `${pg} selected inquiry client`);
       assert.equal(await p.locator('script[src="/facility.js"], script[src="/facility-fixed-v3.js"]').count(), 1, `${pg} only one inquiry client`);
       const conditions = p.locator('[data-ff] .ap-r').filter({hasText: '申込みに使う条件'});
@@ -60,6 +77,7 @@ async function askPrefill(base, b) {
         const kg = p.locator('[data-ff]').getByRole('spinbutton', {name: '体重（kg）'});
         await kg.fill('8');
         await kg.press('Tab');
+        await closeSheet(p);
         const open = p.locator('.fac-ask:visible').first();
         await open.waitFor({state: 'visible'});
         const dialog = p.locator('dialog.fac-dlg[open]');
@@ -89,10 +107,10 @@ async function askPrefill(base, b) {
     if (!fs.existsSync(path.join(ROOT, pg, 'index.html'))) { console.log('なし', pg); continue; }
     const ctx = await b.newContext({viewport: {width: 390, height: 844}}), p = await ctx.newPage();
     await p.route(u => !u.href.startsWith(base), r => r.abort());
-    await p.goto(base + pg); await p.waitForTimeout(800);
+    await p.goto(base + pg); await p.waitForTimeout(800); await openSheet(p);
     const list = (await p.evaluate(SCAN)).slice(0, MAX);
     for (const c of list) {
-      await p.goto(base + pg); await p.waitForTimeout(600); await p.evaluate(SCAN);
+      await p.goto(base + pg); await p.waitForTimeout(600); await openSheet(p); await p.evaluate(SCAN);
       const btn = p.locator('[data-cc="' + c.i + '"]');
       if (!(await btn.count())) continue;
       const was = await btn.getAttribute('aria-pressed');
