@@ -41,7 +41,8 @@ def build(root):
     for cat, d in DIRS.items():
         ok = set(ext.get("ids", {}).get(cat) or []) - skip
         out = {}
-        for base, _, files in os.walk(os.path.join(root, d)):
+        for base, dirs, files in os.walk(os.path.join(root, d)):
+            dirs.sort()  # どの環境でも同じ順に読む（CI と結果をそろえる）
             if "index.html" not in files:
                 continue
             rel = os.path.relpath(base, os.path.join(root, d)).split(os.sep)
@@ -64,6 +65,7 @@ def build(root):
                                     "t": [t for t in attr(tag, "data-ft").split("|") if t][:6], "i": ph.group(1) if ph else ""}
                 if pref and pref not in r["p"]:
                     r["p"].append(pref)
+                    r["p"].sort(key=PREFS.index)
                 if not r["l"] and loc:
                     r["l"] = loc
                 if not r["i"] and ph:
