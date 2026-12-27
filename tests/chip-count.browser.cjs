@@ -53,6 +53,9 @@ async function askPrefill(base, b) {
       await p.goto(base + pg);
       assert.equal(await p.locator(`script[src="${client}"]`).count(), 1, `${pg} selected inquiry client`);
       assert.equal(await p.locator('script[src="/facility.js"], script[src="/facility-fixed-v3.js"]').count(), 1, `${pg} only one inquiry client`);
+      // スマホの幅ではさがす箱が1本のバーにたたまれている（tools/sheet.js）。押して条件の画面を開く
+      const pill = p.locator('.sh-pill');
+      if (await pill.count()) await pill.first().click();
       const conditions = p.locator('[data-ff] .ap-r').filter({hasText: '申込みに使う条件'});
       await conditions.waitFor({state: 'visible'});
       assert.match(await conditions.locator('.ap-note').textContent(), /問い合わせのときにそのまま使います/);
@@ -60,6 +63,8 @@ async function askPrefill(base, b) {
         const kg = p.locator('[data-ff]').getByRole('spinbutton', {name: '体重（kg）'});
         await kg.fill('8');
         await kg.press('Tab');
+        const go = p.locator('.sh-go:visible');
+        if (await go.count()) await go.first().click(); // 「◯件を表示」で条件の画面を閉じて結果へ
         const open = p.locator('.fac-ask:visible').first();
         await open.waitFor({state: 'visible'});
         const dialog = p.locator('dialog.fac-dlg[open]');
@@ -89,10 +94,10 @@ async function askPrefill(base, b) {
     if (!fs.existsSync(path.join(ROOT, pg, 'index.html'))) { console.log('なし', pg); continue; }
     const ctx = await b.newContext({viewport: {width: 390, height: 844}}), p = await ctx.newPage();
     await p.route(u => !u.href.startsWith(base), r => r.abort());
-    await p.goto(base + pg); await p.waitForTimeout(800);
+    await p.goto(base + pg); await p.waitForTimeout(800); await p.evaluate(() => document.querySelector('.sh-pill')?.click()); // スマホのバー（tools/sheet.js）を開く
     const list = (await p.evaluate(SCAN)).slice(0, MAX);
     for (const c of list) {
-      await p.goto(base + pg); await p.waitForTimeout(600); await p.evaluate(SCAN);
+      await p.goto(base + pg); await p.waitForTimeout(600); await p.evaluate(() => document.querySelector('.sh-pill')?.click()); await p.evaluate(SCAN);
       const btn = p.locator('[data-cc="' + c.i + '"]');
       if (!(await btn.count())) continue;
       const was = await btn.getAttribute('aria-pressed');
