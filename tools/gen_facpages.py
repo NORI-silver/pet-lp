@@ -30,7 +30,9 @@ HF = _load("night_hospital_facts.json")
 INN = _load("inns.json")
 CAFE = _load("cafes.json")
 HOTELJ = _load("hotels.json")
-HOTEL_FAQ_EVIDENCE_DATES = _load("hotel_faq_evidence_dates.json").get("facilities", {})
+_HOTEL_FAQ_CONFIG = _load("hotel_faq_evidence_dates.json")
+HOTEL_FAQ_EVIDENCE_DATES = _HOTEL_FAQ_CONFIG.get("facilities", {})
+_HOTEL_REQUIREMENTS_QUESTION_IDS = frozenset(_HOTEL_FAQ_CONFIG.get("requirements_question_ids", ()))
 
 
 def _ok(x): return x.get("ok", True) and not x.get("closed") and len(x.get("facts", [])) >= MIN_FACTS
@@ -607,7 +609,9 @@ def render_hotel(ctx, x):
     add_dated(f"{nm}の料金はいくらですか？", ("料金",), "。体の大きさ・泊まる日数・季節で変わるので、預ける前に公式サイトで確かめてください。")
     add_dated(f"{nm}の受付時間は？", ("営業・受付時間",))
     add_dated(f"{nm}に預けるときに必要なものは？", ("用意するもの",))
-    add_dated(f"{nm}に預けられない子はいますか？", ("受け入れの注意", "受け入れ条件"))
+    # 条件を案内する新しい回答は、お断りの有無を尋ねる形にしない。
+    acceptance_q = f"{nm}に預けるときの条件は？" if x["id"] in _HOTEL_REQUIREMENTS_QUESTION_IDS else f"{nm}に預けられない子はいますか？"
+    add_dated(acceptance_q, ("受け入れの注意", "受け入れ条件"))
     add_dated(f"{nm}に送迎はありますか？", ("送迎",))
     if fact(x, "お支払い"): faq.append((f"{nm}の支払い方法は？", f"{nm}の公式サイトには「{fact(x, 'お支払い').rstrip('。')}」と書いてあります。"))
     # [B] 12/3 まとめての直し：公式サイトの印（大型犬・猫・送迎・シニア・夜のスタッフ・カメラ）も「◯◯は△△できますか？」の形で答える

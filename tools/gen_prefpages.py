@@ -110,15 +110,45 @@ def _fv(it, k):
         if f["k"] == k: return f
     return None
 def _jd(d): return f"{int(d[:4])}年{int(d[5:7])}月{int(d[8:10])}日" if d and len(d) == 10 else (d or "")
-def fact_table_html(e, cat, pf, rs):
+_PANEL_DATE_BASELINES = None
+
+def _panel_date_baselines():
+    global _PANEL_DATE_BASELINES
+    if _PANEL_DATE_BASELINES is None:
+        path = os.path.join(os.path.dirname(__file__), 'fact_panel_baselines.json')
+        if os.path.exists(path):
+            with open(path, encoding='utf-8') as f:
+                _PANEL_DATE_BASELINES = json.load(f)['panels']
+        else:
+            _PANEL_DATE_BASELINES = {}
+    return _PANEL_DATE_BASELINES
+
+def _panel_evidence_signature(cols, rows, pk, prices):
+    import hashlib
+    keys = sorted({k for _, ks in cols for k in ks})
+    points = sorted((r['id'], f['yen']) for r, f in prices) if len(prices) >= 2 else []
+    pr_ids = {i for i, _ in points}
+    records = []
+    for row in rows:
+        selected = keys + ([pk] if row['id'] in pr_ids and pk not in keys else [])
+        facts = [f for k in selected if (f := _fv(row, k)) and f.get('v')]
+        records.append((row['id'], [[f['k'], f['v'], f.get('src'), f.get('checked')] for f in facts]))
+    effective = [[(label, list(ks)) for label, ks in cols], sorted(records), points]
+    return hashlib.sha256(json.dumps(effective, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+
+def fact_table_html(e, cat, pf, rs, path=None):
     cols = cat.get("fact_cols")
     if not cols: return ""
     hs = [it for it in rs if any(_fv(it, k) for _, ks in cols for k in ks)]  # 表の列にない事実（うちの子に合うかの文など）だけの施設は並べない
     if not hs: return ""
     if len(hs) > 60: return ""  # 施設が多い県は、カードと同じ中身の表でページが重くなるだけ（info-light の上限。中身は各カードにある）
     import visual as _V
+    displayed_date_scope = cat.get("fact_date_scope") == "displayed"
+    displayed_dates = set()
     def cell(it, ks):
-        vs = [f["v"] for f in (_fv(it, k) for k in ks) if f]
+        facts = [f for f in (_fv(it, k) for k in ks) if f]
+        displayed_dates.update(f["checked"] for f in facts if f["v"] and f.get("checked"))
+        vs = [f["v"] for f in facts]
         return e("／".join(vs)) if vs else "—"
     unit, name = cat["unit"], cat["name"]
     rows = "".join(f'<tr><th scope="row">{e(it["name"])}</th>' + "".join(f"<td>{cell(it, ks)}</td>" for _, ks in cols) + "</tr>" for it in hs)
@@ -128,16 +158,32 @@ def fact_table_html(e, cat, pf, rs):
     out += (f'<p>載せている{len(rs)}{e(unit)}のうち{len(hs)}{e(unit)}について、公式サイトに書いてある料金・交通費・キャンセル料などをまとめました。'
             + (f'1回の料金を書いているのは{len(pr)}{e(unit)}です。' if pr else '') + '</p>')
     if len(pr) >= 2:
+        displayed_dates.update(f["checked"] for _, f in pr if f.get("checked"))
         tax = {"込": "税込", "抜": "税抜"}
         out += _V.bars({"title": cat.get("price_title", "いちばん短いコースの1回の料金（公式サイトの表示どおり）"),
                         "rows": [(it["name"], f["yen"], f'{f["yen"]:,}円' + (f'／{f["min"]}分' if f.get("min") else "") + (f'（{tax[f["tax"]]}）' if f.get("tax") in tax else "") + (f'・{f["what"]}' if f.get("what") else ""))
                                  for it, f in pr],
                         "note": "店ごとにコースの時間・税の表示がちがうので、そのまま並べています。交通費・初回の費用は別です。"})
-    dates = sorted({f.get("checked", "") for it in hs for f in it["facts"]})
+    # Non-displayed facts (e.g. admission details on hotel cards) do not re-date this panel.
+    if displayed_date_scope:
+        as_of = _jd(max(displayed_dates, default=""))
+        date_note = f"掲載項目の最新確認日：{as_of}（確認日の記録がある項目のみ）。" if as_of else ""
+    else:
+        baseline = _panel_date_baselines().get(path)
+        if baseline is not None:
+            actual = _panel_evidence_signature(cols, hs, pk, pr)
+            if actual == baseline[0]:
+                date_note = f"{_jd(baseline[1])}時点の情報です。"
+            else:
+                as_of = _jd(max(displayed_dates, default=""))
+                date_note = f"掲載項目の最新確認日：{as_of}（確認日の記録がある項目のみ）。" if as_of else ""
+        else:
+            dates = sorted({f.get("checked", "") for it in hs for f in it["facts"]})
+            date_note = f"{_jd(dates[-1] if dates else '')}時点の情報です。"
     srcs = "".join(f'<li><a href="{e(it["url"])}" target="_blank" rel="noopener">{e(it["name"])}の公式サイト</a></li>' for it in hs)
     out += ('<div class="tbl"><table class="pp-tbl"><thead><tr><th>名前</th>' + "".join(f"<th>{e(lab)}</th>" for lab, _ in cols) +
             f'</tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p class="emg-tips-note">「—」は分からなかった項目です（「しない」という意味ではありません）。{_jd(dates[-1] if dates else "")}時点の情報です。料金は変わることがあるので、頼む前に必ず公式サイトでご確認ください。</p>'
+            f'<p class="emg-tips-note">「—」は分からなかった項目です（「しない」という意味ではありません）。{date_note}料金は変わることがあるので、頼む前に必ず公式サイトでご確認ください。</p>'
             f'<details><summary>出どころの公式サイト</summary><ul>{srcs}</ul></details></div>')
     return out
 
@@ -230,9 +276,12 @@ def render_pref(ctx, cat, pf, rows, city=None):
                 near_city_html = (f'<p class="pp-near">{e(city)}の近くの{e(name)}：' + "・".join(f'<a href="{chref(cat, pf, c)}">{e(c)}の{e(name)}</a>' for c in _nb) + '</p>')
     city_links = ""
     if cities:
-        city_links = (f'<div class="emg-tips pp-cities"><h2 style="font-size:1.05em;margin:0 0 6px">市区町村からさがす</h2><p class="pp-nav">' +
-                      " ".join(f'<a href="{chref(cat, pf, c)}">{e(c)}（{len(v)}）</a>' for c, v in cities.items()) +
-                      f'</p><p class="emg-tips-note">上の市区町村は、それぞれのページに載せています。下は{e(pf)}のほかの市区町村です。</p></div>')
+        _cl = " ".join(f'<a href="{chref(cat, pf, c)}">{e(c)}（{len(v)}）</a>' for c, v in cities.items())
+        _note = f'<p class="emg-tips-note">上の市区町村は、それぞれのページに載せています。下は{e(pf)}のほかの市区町村です。</p>'
+        if len(cities) >= 20:  # 20個以上のリンクはたたむ（品質の決まり B5。12/28 東京のホテル・トリミングで結果の前に1画面の箱）
+            city_links = (f'<details class="emg-tips pp-cities pp-fold"><summary><b>市区町村からさがす</b></summary><p class="pp-nav">{_cl}</p>{_note}</details>')
+        else:
+            city_links = (f'<div class="emg-tips pp-cities"><h2 style="font-size:1.05em;margin:0 0 6px">市区町村からさがす</h2><p class="pp-nav">{_cl}</p>{_note}</div>')
     title = cat["title_fn"](place, rs, n) if cat.get("title_fn") else f'{place}の{cat["title_word"]}｜{n}{unit}の一覧（{cat["title_tail"]}）｜ペットタクシー予約窓口'
     desc = cat["desc_fn"](place, rs, n) if cat.get("desc_fn") else f'{place}の{name}を{n}{unit}、公式サイトの情報をもとにまとめた無料の一覧です。' + _with_price(cat, rs)
     import search_meta
@@ -310,7 +359,7 @@ def render_pref(ctx, cat, pf, rows, city=None):
       {cat["fac_chips"](e, pf) + chr(10) + "      " if cat.get("fac_chips") else ""}<section class="emg-pref" data-pref="{e(pf)}"><h2 style="font-size:1.15em">{e(cat.get("list_h", name))}（{e(place)}・{len(show)}{e(unit)}{'・ほかの市区町村' if cities else ''}）</h2>{cards}</section>
       {near_city_html}{answer_html(e, cat, place, rs, faq, facts)}{__import__('hub_price').box(cat['slug'], rs, place, e)}
       {table_html(e, cat, show)}
-      {fact_table_html(e, cat, place, show)}
+      {fact_table_html(e, cat, place, show, path=url[len(SITE):])}
       {seo["extra_after"](e) + chr(10) + "      " if seo.get("extra_after") else ""}{cat["extra_after"](e, pf) if cat.get("extra_after") else ""}
       {near_html}
       {_before_html(cat, e, pf)}
