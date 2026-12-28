@@ -155,8 +155,8 @@ def _more_tiers(f):
                         if t and y: out.append((t, r, y))
                 elif len(amts) == 1 and amts[0] and (_wtype(it) or (cols and len(cols) == 1 and cols[0])):
                     out.append((_wtype(it) or cols[0], r, amts[0]))
-            rr = [x[0] for x in rows if len(x) > 2]
-            if rr and any(rr): prev = rr
+            # 「同じ順」の位置をずらさない。要相談などの行も空欄として残す。
+            prev = [x[0] for x in rows] if any(x[0] for x in rows) else None
     return out
 def _whit(r, w):
     lo, hi = r

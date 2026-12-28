@@ -3152,6 +3152,9 @@ import hub_rich
 print("hub_rich", hub_rich.apply(ROOT), "pages")
 # [E] 比べる表の箱に data-nosnippet（最後に属性だけ足す。nosrc などが表の形を見るので、それより前には入れない）
 print("nosnippet", brand.nosnippet(ROOT), "pages")
+# [B] さがす箱をスマホでは1本のバー＋下から出る条件の画面に（tools/sheet.py、Nori 2026-12-27「airbnbのui/uxをとりいれたい」）
+import sheet
+print("sheet", sheet.build(ROOT), "pages")
 print("ok", len(AREAS), "areas,", len(PREFS), "prefs")
 # [B] 後処理（カードの形・tidy など）で本文が短くなり、薄くなったページも検索に出さない（上で数えたのは後処理の前。
 # 2026-11-23 近畿：三重のシッターのページが後処理のあと 796 字になり、seo_check で止まった）。サイトマップからも外す。
@@ -3216,3 +3219,7 @@ print("rules_check 直って消した", rules_check.prune(ROOT))
 # 最後に固定行を表示する。旧クライアントは旧データを読む。
 import fixedcard_rows
 print("fixedcard_rows", fixedcard_rows.build(ROOT), "static/finder")
+
+# 送る前にすすめる「似た施設」のデータ（/sim/<分野>.json。tools/gen_similar.py、Nori 2026-12-27「スーモみたいに他の事業者にあわせていらいできなかった」）
+import gen_similar
+print("similar", gen_similar.build(ROOT))
