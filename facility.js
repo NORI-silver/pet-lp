@@ -71,6 +71,14 @@ var why = String(j && j.error || "unknown").slice(0, 40), nx = x.alts.filter(fun
 track("inquiry_fail", {cat: x.cat, id: fid, from: tp.from, reason: why});
 if (why === "too_late") { sd.disabled = false; ms.textContent = "希望日時までにお返事が間に合わないため送れません。日時を先にしてお試しください。"; return; }
 if (/^(missing|busy|unknown)$/.test(why)) { sd.disabled = false; ms.textContent = x.err; return; }
+if (x.cat === "trim") {
+sd.disabled = false;
+ms.textContent = fname + "には、いまお届けできません。対応地域・施術場所・体重の条件をご確認ください。";
+var browse = el("a", "", "トリミングの一覧を見る");
+browse.href = "/trimming/";
+ms.appendChild(browse);
+return;
+}
 if (!nx) { sd.disabled = false; ms.textContent = "このページに、ほかにお届けできる施設がありません。地域や条件を変えてさがしてください。"; return; }
 ms.textContent = fname + "には、いまお届けできません。同じ内容のまま、ほかの施設に聞けます。";
 alt.textContent = "同じ内容で「" + x.names[nx] + "」に問い合わせる（無料）"; alt.hidden = false;
