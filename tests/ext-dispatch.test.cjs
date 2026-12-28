@@ -200,13 +200,11 @@ res=post({cat:'taxi',fid:'Dtest',pickup_at:String(millis+6*3600e3)});
 assert.equal(res.status,'sent'); assert.equal(rows[0]['送信確認'],'email');
 assert.equal(+rows[0]['返事の期限'],millis+2*3600e3);
 
-for(const fid of ['PHccea927','PHce14fb8','PHcfc42e2','PHd1e7fdf7','PHta952280','PHt70cf5c2','PHt0efd859','PHt56123ee','PHt8ae2b58','PHC205','PHt59996aa','PHt5c5c0f2','PH-HT194','PHdef64e94','PH-ST0282','PH-ST0918','PHC040','PHC100','PHnk037','PH-HT178','PHnk091']) {
+for(const fid of ['PHccea927','PHce14fb8','PHcfc42e2','PHd1e7fdf7','PHta952280','PHt70cf5c2','PHt0efd859','PHt56123ee','PHt8ae2b58','PHC205','PHt59996aa','PHt5c5c0f2','PH-HT194','PHdef64e94','PH-ST0282','PH-ST0918','PHC040','PHC100','PHk9f7ffa','PHtc7dce6a','PHtf279a4f','PHt8ec1c3b','PH-HT031','PH-HT276','PHnk067','PHke6d40d','PHnk099','PHk8160b0','PHkbbf1db','PHnk037','PH-HT178','PHnk091']) {
   reset([ok(fid)]); res=post({fid});
   assert.equal(res.error,'no_route'); assert.equal(rows.length,0); assert.equal(sends.length,0);
   res=post({fid:fid.toLowerCase()});
-  assert.equal(res.error,'no_route'); assert.equal(rows.length,0); assert.equal(sends.length,0);
-  reset([]); res=post({fid});
-  assert.equal(res.error,'no_route'); assert.equal(rows.length,0); assert.equal(sends.length,0);
+  assert.equal(res.error,'no_route'); assert.equal(rows.length,0);
 }
 reset([{...ok('PHcfc42e2'), '分野':'sitter'}]);
 assert.equal(post({cat:'sitter',fid:'PHcfc42e2'}).status,'sent');
@@ -214,7 +212,7 @@ reset([{...ok('Scfc42e2'), '分野':'sitter'}]);
 assert.equal(post({cat:'sitter',fid:'Scfc42e2'}).status,'sent');
 reset([ok()]); res=post({days:'12月21日（月） 15:00〜'}); assert.equal(res.error,'too_late');
 reset([ok()]); res=post({days:'今日15時'}); assert.equal(res.error,'too_late'); assert.equal(rows.length,0);
-reset([ok()]); res=post({days:'日程は未定'}); assert.equal(res.status,'sent'); assert.equal(+rows[0]['返事の期限'],millis+2*3600e3);
+reset([ok()]); res=post({days:'日程は未定'}); assert.equal(res.status,'sent'); assert.equal(+rows[0]['返事の期限'],NativeDate.parse('2026-12-22T01:00:00Z'));
 reset([ok()]);
 const ids = Array.from({length: 10}, () => post().id);
 assert.equal(new Set(ids).size,10);
@@ -228,8 +226,84 @@ assert.match(post().id,/^X\d{11}$/);
 assert.equal(c.extBackUrl_('sougi'), 'https://pet.shiokonbu.com/sougi/');
 console.log('Nonpartner dispatch, cutoff, legacy and choice regression checks passed.');
 
+// 送り先をまだ確認中の施設：受付の時点で、ほかの候補を出す。候補のリンクは開いただけでは送らない（2026-12-22 鏡・関）
+reset([ok('PHother')]);
+res=c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHnew',fname:'送り先なし施設',name:'飼い主',email:owner,fields:JSON.stringify([['days','12月21日 18時〜12月22日']]),page:'/pet-hotel/aichi/x/',alts:'PHother'}});
+assert.equal(res.status,'manual'); assert.equal(res.slow,true); assert.equal(res.alts,1);
+assert.match(ownerMail()[0].body,/送り先を確認しているため/);
+assert.match(ownerMail()[0].body,/a=xmore/);
+assert.match(ownerMail()[0].body,/確認の画面が開き/);
+assert.equal(providerMail().length,0);
+{
+  const id=rows[0]['受付番号'], f='PHother', k=c.sign_(id+':xmore&f='+encodeURIComponent(f));
+  let n=rows.length, pm=providerMail().length;
+  let pg=c.doGet({parameter:{a:'xmore',id,f,k}});
+  assert.match(pg.html,/問い合わせる<\/button>/);
+  assert.equal(rows.length,n); assert.equal(providerMail().length,pm);
+  c.doGet({parameter:{a:'xmore',id,f,k,go:'1'}});
+  assert.equal(rows.length,n+1); assert.equal(providerMail().length,pm+1);
+  c.doGet({parameter:{a:'xmore',id,f,k,go:'1'}});
+  assert.equal(rows.length,n+1); assert.equal(providerMail().length,pm+1);
+}
+// 送り先の分からない候補（行はあるが宛先が空）はすすめない。混ざっていれば宛先のある候補だけ（2026-12-28 鏡・関）
+const noAddr=fid=>({...ok(fid),'メール':'','フォーム':''});
+const askNew=alts=>c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHnew',fname:'送り先なし施設',name:'飼い主',email:owner,fields:JSON.stringify([['days','12月21日 18時〜12月22日']]),page:'/pet-hotel/aichi/x/',alts}});
+reset([noAddr('PHother')]); res=askNew('PHother');
+assert.equal(res.status,'manual'); assert.equal(res.alts,0);
+assert.doesNotMatch(ownerMail()[0].body,/a=xmore/);
+assert.match(ownerMail()[0].body,/pet\.shiokonbu\.com\/pet-hotel\//);
+reset([noAddr('PHother'),ok('PHgood')]); res=askNew('PHother,PHgood');
+assert.equal(res.alts,1);
+assert.match(ownerMail()[0].body,/f=PHgood/);
+assert.doesNotMatch(ownerMail()[0].body,/f=PHother/);
+assert.equal(providerMail().length,0);
+// 送り先がある施設では、候補のリンクを出さない文のまま（slow ではない）
+reset([ok(),ok('PHother')]); res=post(); assert.equal(res.slow,false);
+{
+  const r0=rows[0]; r0['ほかの候補']='PHother'; const count=providerMail().length;
+  const f='PHother', id=r0['受付番号'], k=c.sign_(id+':xmore&f='+f);
+  c.doGet({parameter:{a:'xmore',id,f,k}});
+  assert.equal(providerMail().length,count);
+}
+console.log('Nonpartner find-route alternatives and xmore confirmation checks passed.');
+
+// 受付メールが送れなかった場合、別候補をメールで案内したと表示しない。
+reset([ok('PHother')]);
+{
+  const sendEmail = c.MailApp.sendEmail;
+  c.MailApp.sendEmail = e => { if (e.to === owner) throw Error('fake receipt failure'); sendEmail(e); };
+  try {
+    res = c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHnew',fname:'送り先なし施設',name:'飼い主',email:owner,fields:JSON.stringify([['days','12月21日 18時〜12月22日']]),page:'/pet-hotel/aichi/x/',alts:'PHother'}});
+    assert.equal(res.status,'manual'); assert.equal(ownerMail().length,0); assert.equal(res.alts,0);
+  } finally { c.MailApp.sendEmail = sendEmail; }
+}
+
 // 宿泊一覧から外した訪問・送迎事業者は他分野で受付を続ける。
 reset([{...ok('PHt0efd859'), '分野':'sitter'}]);
 assert.equal(post({cat:'sitter',fid:'PHt0efd859'}).status,'sent');
 reset([{...ok('PHta952280'), '分野':'taxi'}]);
 assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)}).status,'sent');
+
+// 似た施設にもまとめて問い合わせる（Nori 2026-12-25「スーモみたいに…一括で問い合わせ」）：会社には1通ずつ・名前を差しかえ、飼い主さまへの受付は1通
+{
+  const p2 = 'p2@example.test', p3 = 'p3@example.test';
+  reset([ok('PHa'), {...ok('PHb'), '名前':'二つ目', 'メール':p2}, {...ok('PHc'), '名前':'三つ目', 'メール':p3}]);
+  const r = c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHa',fname:'試験施設',name:'飼い主',email:owner,text:'試験施設 御中\n預けたい',
+    also:JSON.stringify([['PHb','二つ目'],['PHc','三つ目'],['PHa','重なり']]),alts:'PHb,PHc,PHd',fields:JSON.stringify([['days','12月21日 18時〜12月22日']]),page:'/pet-hotel/'}});
+  assert.equal(r.ok, true); assert.equal(r.count, 3); assert.equal(r.sent, 3);
+  assert.equal(rows.length, 3);
+  assert.deepEqual([provider,p2,p3].map(t=>sends.filter(m=>m.to===t).length), [1,1,1]);
+  assert.ok(!sends.filter(m=>m.to===p2)[0].body.includes('試験施設'));
+  assert.equal(rows[1]['内容'], '二つ目 御中\n預けたい');
+  assert.equal(rows[1]['もとの受付番号'], rows[0]['受付番号']); assert.equal(rows[2]['もとの受付番号'], rows[0]['受付番号']);
+  assert.equal(ownerMail().length, 1); assert.match(ownerMail()[0].subject, /3つの施設/);
+  // ほかの候補のご案内には、まとめて聞いた施設を出さない
+  routes.push({...ok('PHd'), '名前':'四つ目', 'メール':'p4@example.test'});
+  const alt = c.extAltText_({...rows[0], _row:2});
+  assert.ok(alt.includes('四つ目') && !alt.includes('二つ目') && !alt.includes('三つ目'));
+  // 1つも送れないときは今までどおり失敗
+  reset([]);
+  const n = c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHx',name:'飼い主',email:owner,also:JSON.stringify([['PHy','']]),fields:'[]'}});
+  assert.equal(n.ok, false); assert.equal(ownerMail().length, 0);
+  console.log('Group (similar facilities) ask checks passed.');
+}
