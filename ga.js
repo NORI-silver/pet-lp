@@ -184,10 +184,10 @@
   /*ASK*/(function(){
     var ask = null, sessions = [], base = window.gtag, MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     function send(ev, name){ base("event", ev, {field_name: name, cat: ask.cat, id: ask.id, from: ask.from, transport_type: "beacon"}); }
-    function inputs(){ return [].slice.call(ask.root.querySelectorAll("input,select,textarea")).filter(function(x){ return !isTaxiCheckbox(x); }); }
-    function isTaxiCheckbox(el){ return ask.from === "ext" && el.type === "checkbox"; }
+    function inputs(){ return [].slice.call(ask.root.querySelectorAll("input,select,textarea")).filter(function(x){ return !isChoiceCheckbox(x); }); }
+    function isChoiceCheckbox(el){ return el.type === "checkbox" && (ask.from === "ext" || !el.id); }
     function key(el){
-      if (isTaxiCheckbox(el)) return "";
+      if (isChoiceCheckbox(el)) return "";
       var m = /^fac_(.+?)(_choices)?$/.exec(el.id || "");
       return m ? m[1] : el.type === "email" ? "email" : el.tagName === "TEXTAREA" ? "text" : el.tagName === "INPUT" ? "name" : "";
     }
