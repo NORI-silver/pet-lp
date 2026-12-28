@@ -307,3 +307,26 @@ assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)
   assert.equal(n.ok, false); assert.equal(ownerMail().length, 0);
   console.log('Group (similar facilities) ask checks passed.');
 }
+
+// トリミングの代替候補は地域・施術形態・体重の適合を確認できないため一覧へ案内する。
+{
+  const route = id => ({...ok(id), '分野':'trim'});
+  reset([route('Gfirst'),route('Gother')]);
+  const info = c.doPost({parameter:{kind:'ext_ask',cat:'trim',fid:'Gfirst',fname:'試験施設',name:'飼い主',email:owner,
+    fields:JSON.stringify([['dog','大型犬 50kg'],['menu','カット']]),page:'/trimming/',alts:'Gother'}});
+  assert.equal(info.ok,true);
+  const r = rows[0], id = r['受付番号'], f = 'Gother', k = c.sign_(id+':xmore&f='+f);
+  const before = providerMail().length;
+  for (const reply of [{ok:false},null]) {
+    c.extTellOwner_(r,reply);
+    const body = ownerMail().at(-1).body;
+    assert.match(body,/pet\.shiokonbu\.com\/trimming\//);
+    assert.doesNotMatch(body,/a=xmore/);
+  }
+  for (const go of ['', '1']) {
+    const pg = c.doGet({parameter:{a:'xmore',id,f,k,go}});
+    assert.match(pg.html,/pet\.shiokonbu\.com\/trimming\//);
+    assert.equal(rows.length,1);
+    assert.equal(providerMail().length,before);
+  }
+}
