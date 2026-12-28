@@ -1079,7 +1079,7 @@ function extAltText_(r, onlyBrowse) {
   var back = extBackUrl_(cat), root = r['もとの受付番号'] || r['受付番号'];
   // まとめて聞いたほかの施設がもう「お受けできる」と返事していれば、さらに別の施設はすすめない
   if (xrows_(xreqSheet_()).rows.some(function (y) { return y['受付番号'] !== r['受付番号'] && (y['受付番号'] === root || y['もとの受付番号'] === root) && [XREQ_ST.YES, XREQ_ST.CHOICE_PENDING, XREQ_ST.DONE].indexOf(y['結果']) >= 0; })) onlyBrowse = true;
-  if (onlyBrowse || extUseTimePassed_(r, Date.now()) || (cat === 'taxi' && !extStoredUseTime_(r, Date.now()))) list = [];
+  if (cat === 'trim' || onlyBrowse || extUseTimePassed_(r, Date.now()) || (cat === 'taxi' && !extStoredUseTime_(r, Date.now()))) list = [];
   if (!list.length) return '\nほかの' + w + 'は、こちらからお探しいただけます。\n' + back;
   return '\n同じ内容で、ほかの' + w + 'にも聞けます（押すと確認の画面が開き、そこで「問い合わせる」を押したときだけお送りします。お名前とご連絡先は、申し込むまでお伝えしません）。\n' +
     list.map(function (x) { return '▼ ' + x[1] + ' にも聞く\n' + xUrl_('xmore', r['受付番号'], '&f=' + encodeURIComponent(x[0])); }).join('\n') + '\n\nほかの' + w + 'も、こちらからお探しいただけます。\n' + back;
@@ -1110,6 +1110,8 @@ function extMorePage_(q) {
   var root = r['もとの受付番号'] || r['受付番号'];
   var dup = x.rows.filter(function (y) { return String(y['会社ID']) === f && (y['もとの受付番号'] === root || y['受付番号'] === root); })[0];
   if (dup) return page_('受け付け済みです', '<p>' + esc_(dup['会社']) + ' へのお問い合わせは受け付け済みです（受付番号 ' + esc_(dup['受付番号']) + '）。</p>');
+  // トリミングは受付情報だけでは地域・施術形態・体重の適合を確認できない。以前の候補リンクも一覧へ案内する。
+  if (cat === 'trim') return page_('条件に合う施設を探す', '<p>対応地域・施術場所・体重の条件をご確認ください。<a href="' + esc_(extBackUrl_(cat)) + '">トリミングの一覧を見る</a></p>');
   var t = extTarget_(cat, f);
   if (!t) return page_('お問い合わせできません', '<p>この' + (cat === 'taxi' ? '会社' : '施設') + 'には、いまこのサイトからお問い合わせできません。</p>');
   // 開いただけでは送らない（メールのリンクの自動チェックでも送られないように）。押したときだけ送る
