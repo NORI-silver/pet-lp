@@ -14,6 +14,8 @@ export function pickSimilar(card, cat, canSend, data){
   var loc = (card.querySelector(".pc-loc") || {}).textContent || "";
   var prefs = (self[1] || []).slice(); [prefOf(card)].concat(Object.keys(PREF_NAMES).filter(function(p){ return loc.indexOf(p) === 0; })).forEach(function(p){ if (p && prefs.indexOf(p) < 0) prefs.push(p); });
   if (!g0 && self[4]) g0 = self[4];
+  var want = prefs.filter(function(p){ return p !== "全国"; });
+  if (!want.length) try { want = JSON.parse(localStorage.getItem("petPlaces") || "[]").map(function(x){ return x && x.p; }).filter(Boolean); } catch (e) {}
   var out = [];
   Object.keys(data).forEach(function(id){
     if (id === me) return;
@@ -21,10 +23,14 @@ export function pickSimilar(card, cat, canSend, data){
     if (!canSend(stub)) return;
     var el = document.querySelector('[data-cat="' + cat + '"][data-fid="' + id + '"]');
     if (el && el.closest("[hidden]")) el = null;
+    if (cat === "detective") { // 探偵は来てくれる地域で：同じ県を先に、全国対応の会社はその後。ほかの地域だけの会社は出さない
+      var d2 = v[1].some(function(p){ return want.indexOf(p) >= 0; }) ? 10 : v[1].indexOf("全国") >= 0 ? 30 : 0;
+      if (!d2) return;
+      out.push({id: id, v: v, el: el, share: [], score: d2 - (el ? 3 : 0)}); return;
+    }
     var sameCity = city && v[2] === city, sharePref = v[1].some(function(p){ return prefs.indexOf(p) >= 0; }), d;
     if (g0 && v[4]) { d = dist(g0, v[4]); if (d > FAR_KM && !sameCity) return; }
     else if (sameCity) d = 3; else if (sharePref) d = 25;
-    else if (cat === "detective" && !v[1].length && !v[4]) d = 45; // ペット探偵は地域を書かず広く動く会社が多い
     else return;
     var share = v[5].filter(function(t){ return mine.indexOf(t) >= 0; });
     out.push({id: id, v: v, el: el, share: share, score: d - share.length * 2 - (sameCity ? 5 : 0) - (el ? 3 : 0)});

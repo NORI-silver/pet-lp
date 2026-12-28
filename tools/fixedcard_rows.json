@@ -1,6 +1,6 @@
 {
  "version": 3,
- "evidence_bundle_sha256": "5876ee004ac492771e01efe6ace262a96512ea58c39a0b56ae7711635adcddb5",
+ "evidence_bundle_sha256": "ff101c0927592d3f3e12b5db2afa49de8c2b0192c79b5efb8b5d2ce7c51e33fa",
  "rows": [
   {
    "category": "dog-trainer",
@@ -5482,7 +5482,7 @@
      "pet-hotel/tokyo/itabashi-ku/index.html",
      1,
      "bind",
-     "4f2bd156c0be40b47848930ed7be7c68564908df8a9b644b8987907112152140"
+     "c6330cd59de0cf4266870f957f7781d9cccb7d1652d0265ce1838b7144c8ecad"
     ]
    ]
   },
@@ -5892,7 +5892,7 @@
      "pet-hotel/kanagawa/yokohama-shi/index.html",
      1,
      "bind",
-     "897b3806884061a782083da83a3e1e0133a320872267c5928d7f47a1c6253e48"
+     "ef4277025d7b81b3126cc35f7a4e2160d2841fae3491ab56aab56eba08fa1459"
     ]
    ]
   },
@@ -13322,7 +13322,7 @@
      "pet-hotel/tokyo/itabashi-ku/index.html",
      1,
      "bind",
-     "4f2bd156c0be40b47848930ed7be7c68564908df8a9b644b8987907112152140"
+     "c6330cd59de0cf4266870f957f7781d9cccb7d1652d0265ce1838b7144c8ecad"
     ]
    ]
   },
@@ -13833,6 +13833,246 @@
      1,
      "bind",
      "9156ff53aed90f71fc62a5ee799ac0777b96b4185fa92c34b014e17bb1662876"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHcc61296",
+   "label": "受け入れ",
+   "value": "生後6ヵ月以上10歳未満で、傷病がなく、1年以内の混合ワクチン接種証明と狂犬病予防ワクチン接種証明があり、宿泊中の食事を持参できる犬（満室時はお断り）",
+   "appearances": [
+    [
+     "pet-hotel/aichi/anjo-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/aichi/anjo-shi/index.html",
+     1,
+     "bind",
+     "1576bb96b9708277028b856178c4a54a9427004218487ac3370e736ab7e8499f"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHkcd45ee",
+   "label": "受け入れ",
+   "value": "当校で訓練をさせて頂いたワンちゃんのみ（犬のみ）",
+   "appearances": [
+    [
+     "pet-hotel/mie/matsusaka-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/mie/matsusaka-shi/index.html",
+     1,
+     "bind",
+     "9030c250bcf3d9d19b8aa9ee4e43399f5191bbd554c13516c6de1169a88d0d9a"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHtcde4823",
+   "label": "受け入れ",
+   "value": "各種ワクチン接種とノミ・ダニ予防をしていて、持病がなければ宿泊可。当日は混合ワクチン・狂犬病予防ワクチンの証明書が必要（提示がない場合はお預かり不可）。",
+   "appearances": [
+    [
+     "pet-hotel/tokyo/meguro-ku/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/tokyo/meguro-ku/index.html",
+     1,
+     "bind",
+     "3700a09eb9e0b9fe5b0b9413bdb2978994ee0f08d7d3fa824bb295986f696b8b"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC112",
+   "label": "受け入れ",
+   "value": "犬・猫。1年以内のワクチン接種証明書と狂犬病予防接種証明書が必要（犬は5種以上の混合、猫は3種混合）。未接種は預かれない場合あり",
+   "appearances": [
+    [
+     "pet-hotel/chiba/narita-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/narita-shi/index.html",
+     1,
+     "bind",
+     "0437270c8abaa68c9c423b52ea2c54d43b15882a0b96d63f372e6ef97edd26fb"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC112",
+   "label": "料金",
+   "value": "一泊 4,000円（税込4,400円・小型犬）／猫 4,500円（税込4,950円）",
+   "appearances": [
+    [
+     "pet-hotel/chiba/narita-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/narita-shi/index.html",
+     1,
+     "bind",
+     "0437270c8abaa68c9c423b52ea2c54d43b15882a0b96d63f372e6ef97edd26fb"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHtf17db70",
+   "label": "受け入れ",
+   "value": "爬虫類・両生類・昆虫などのエキゾチックアニマル。ケージ持ち込みは幅30×奥20×高15まで、ガラスケージなどの重量物は基本不可。7日以上は要相談",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "9a12132d8149f6f76cfa41721a5ccacb9442a6a906af26c2aa8229354b91f197"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHt977c839",
+   "label": "受け入れ",
+   "value": "犬・猫。狂犬病ワクチン（犬のみ）と混合ワクチンを1年以内に接種し、来店時に証明書を提示",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/yokohama-shi/index.html",
+     1,
+     "bind",
+     "ef4277025d7b81b3126cc35f7a4e2160d2841fae3491ab56aab56eba08fa1459"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHk6a67b0",
+   "label": "受け入れ",
+   "value": "小型犬5kgまで、中型犬・猫10kgまで、15kgまで、20kgまでの重量区分でお預かり（老犬・老猫も可）。ノミ・ダニ駆除薬（病院で処方）が必須で、駆除できていない場合はお預かり不可。",
+   "appearances": [
+    [
+     "pet-hotel/osaka/osaka-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/osaka/osaka-shi/index.html",
+     1,
+     "bind",
+     "003a0eee830640a2319b3e1aafc34e11c8b7e8e04b5c2e86b505c7a89fd7fc15"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHtbccb6c6",
+   "label": "受け入れ",
+   "value": "犬・猫／ウサギ・ハムスター・小鳥など小動物もお預かりします。",
+   "appearances": [
+    [
+     "pet-hotel/kanagawa/kamakura-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kanagawa/kamakura-shi/index.html",
+     1,
+     "bind",
+     "6662bcff98af6b70ae8e0c1f5197671c8e68693b4871ead393121398bcc100a2"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHC275",
+   "label": "料金",
+   "value": "1泊2日：小型犬6,000円（税込6,600円）、中型犬8,000円（税込8,800円）、大型犬は応相談。一時預かり：小型犬800円（税込880円）/1時間、中型犬1,000円（税込1,100円）/1時間、大型犬は応相談。ハイシーズンは割増。",
+   "appearances": [
+    [
+     "pet-hotel/chiba/urayasu-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/chiba/urayasu-shi/index.html",
+     1,
+     "bind",
+     "50e73a9fbc6f70a3bf0cec5ec82de0a3ed87c51a9f294ff49c97d04709699527"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHd848b92d",
+   "label": "休み",
+   "value": "年中無休（年末年始は営業時間の変更あり）。",
+   "appearances": [
+    [
+     "pet-hotel/kumamoto/kumamoto-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/kumamoto/kumamoto-shi/index.html",
+     1,
+     "bind",
+     "34a712228926132dd4341590a934a87ef31ecfa629b378ac95d8e8983a075ce6"
+    ]
+   ]
+  },
+  {
+   "category": "pet-hotel",
+   "id": "PHdc5a93c7",
+   "label": "料金",
+   "value": "1泊4,000円（税込）。ウィークリー7泊8日25,000円（税込）、マンスリー20日以上31日以下70,000円（税込）、日帰り2,000円。",
+   "appearances": [
+    [
+     "pet-hotel/okayama/okayama-shi/index.html",
+     1
+    ]
+   ],
+   "occurrence_proof": [
+    [
+     "pet-hotel/okayama/okayama-shi/index.html",
+     1,
+     "bind",
+     "ce454a0dc25a26a5ebbf60e8fc9c3f1a90465100e04c9f4bf4ae50b030f9653a"
     ]
    ]
   }

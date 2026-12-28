@@ -63,6 +63,11 @@ def build(root):
                     r = out[fid] = {"n": attr(tag, "data-name")[:60], "p": [], "c": attr(tag, "data-city"), "l": loc,
                                     "g": [round(float(lat), 4), round(float(lng), 4)] if lat and lng else None,
                                     "t": [t for t in attr(tag, "data-ft").split("|") if t][:6], "i": ph.group(1) if ph else ""}
+                area = attr(tag, "data-area")  # ペット探偵：来てくれる地域（「全国」か県の並び）
+                if cat == "detective" and not r["p"] and area:
+                    r["p"] = ["全国"] if "全国" in area else [a for a in area.split("|") if a in PREFS]
+                    r["l"] = "全国対応" if r["p"] == ["全国"] else "・".join(r["p"][:2]) + ("ほか" if len(r["p"]) > 2 else "")
+                    pref = ""
                 if pref and pref not in r["p"]:
                     r["p"].append(pref)
                     r["p"].sort(key=PREFS.index)
