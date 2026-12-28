@@ -212,7 +212,7 @@ reset([{...ok('Scfc42e2'), '分野':'sitter'}]);
 assert.equal(post({cat:'sitter',fid:'Scfc42e2'}).status,'sent');
 reset([ok()]); res=post({days:'12月21日（月） 15:00〜'}); assert.equal(res.error,'too_late');
 reset([ok()]); res=post({days:'今日15時'}); assert.equal(res.error,'too_late'); assert.equal(rows.length,0);
-reset([ok()]); res=post({days:'日程は未定'}); assert.equal(res.status,'sent'); assert.equal(+rows[0]['返事の期限'],millis+2*3600e3);
+reset([ok()]); res=post({days:'日程は未定'}); assert.equal(res.status,'sent'); assert.equal(+rows[0]['返事の期限'],NativeDate.parse('2026-12-22T01:00:00Z'));
 reset([ok()]);
 const ids = Array.from({length: 10}, () => post().id);
 assert.equal(new Set(ids).size,10);
@@ -271,3 +271,27 @@ reset([{...ok('PHt0efd859'), '分野':'sitter'}]);
 assert.equal(post({cat:'sitter',fid:'PHt0efd859'}).status,'sent');
 reset([{...ok('PHta952280'), '分野':'taxi'}]);
 assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)}).status,'sent');
+
+// 似た施設にもまとめて問い合わせる（Nori 2026-12-25「スーモみたいに…一括で問い合わせ」）：会社には1通ずつ・名前を差しかえ、飼い主さまへの受付は1通
+{
+  const p2 = 'p2@example.test', p3 = 'p3@example.test';
+  reset([ok('PHa'), {...ok('PHb'), '名前':'二つ目', 'メール':p2}, {...ok('PHc'), '名前':'三つ目', 'メール':p3}]);
+  const r = c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHa',fname:'試験施設',name:'飼い主',email:owner,text:'試験施設 御中\n預けたい',
+    also:JSON.stringify([['PHb','二つ目'],['PHc','三つ目'],['PHa','重なり']]),alts:'PHb,PHc,PHd',fields:JSON.stringify([['days','12月21日 18時〜12月22日']]),page:'/pet-hotel/'}});
+  assert.equal(r.ok, true); assert.equal(r.count, 3); assert.equal(r.sent, 3);
+  assert.equal(rows.length, 3);
+  assert.deepEqual([provider,p2,p3].map(t=>sends.filter(m=>m.to===t).length), [1,1,1]);
+  assert.ok(!sends.filter(m=>m.to===p2)[0].body.includes('試験施設'));
+  assert.equal(rows[1]['内容'], '二つ目 御中\n預けたい');
+  assert.equal(rows[1]['もとの受付番号'], rows[0]['受付番号']); assert.equal(rows[2]['もとの受付番号'], rows[0]['受付番号']);
+  assert.equal(ownerMail().length, 1); assert.match(ownerMail()[0].subject, /3つの施設/);
+  // ほかの候補のご案内には、まとめて聞いた施設を出さない
+  routes.push({...ok('PHd'), '名前':'四つ目', 'メール':'p4@example.test'});
+  const alt = c.extAltText_({...rows[0], _row:2});
+  assert.ok(alt.includes('四つ目') && !alt.includes('二つ目') && !alt.includes('三つ目'));
+  // 1つも送れないときは今までどおり失敗
+  reset([]);
+  const n = c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHx',name:'飼い主',email:owner,also:JSON.stringify([['PHy','']]),fields:'[]'}});
+  assert.equal(n.ok, false); assert.equal(ownerMail().length, 0);
+  console.log('Group (similar facilities) ask checks passed.');
+}

@@ -196,6 +196,8 @@ if (it._cl && ks.length) { if (ks.some(function(k){ return k.indexOf("a:") === 0
     if (note._value !== value) { note._value = value; note.textContent = "絞り込みに使った条件：" + value; }
   }
   function apply(track){
+    // 申し込めないので外したカード（facility.js）は並べ直し・数えるときに戻さない
+    items = items.filter(function(it){ return it.isConnected; });
     doSort();
     var ks = on(), pf = places, qs = norm(pick && !(pick.open && pick.open()) ? pick.text() : ""), idle = needPref && !pf.length && !qs;
     var c = [0, 0];
@@ -214,13 +216,13 @@ if (it._cl && ks.length) { if (ks.some(function(k){ return k.indexOf("a:") === 0
     });
     // 中身のなくなったまとまり・見出しを隠す
     each(qa(".fr, .emg-pref, [data-ffg]"), function(g){
-      var vis = [].some.call(g.querySelectorAll("[data-ffi]"), function(it){ return !it.hidden; });
+      var vn = [].filter.call(g.querySelectorAll("[data-ffi]"), function(it){ return !it.hidden; }).length, vis = vn > 0;
       g.hidden = !vis;
       var h = g.previousElementSibling;
       if (h && h.hasAttribute("data-ffh")) h.hidden = !vis;
       // 地域の見出しの件数を、いま見えている数に
       var sm = g.querySelector(".fr-h small, [data-ffn]");
-      if (sm) sm.textContent = [].filter.call(g.querySelectorAll("[data-ffi]"), function(it){ return !it.hidden; }).length + unit;
+      if (sm) sm.textContent = vn + unit;
     });
     each(qa("[data-near-h]"), function(h){ h.hidden = !pf.length; });
     each(qa(".emg-region, .ux-region"), function(h){ h.hidden = !!(pf.length || ks.length || qs) || idle; });
@@ -314,6 +316,8 @@ if (it._cl && ks.length) { if (ks.some(function(k){ return k.indexOf("a:") === 0
     if (ev.target.closest("#ffGo")) { apply(false); var t = res || document.querySelector("[data-ffi]:not([hidden])"); if (t) t.scrollIntoView({behavior: "smooth", block: "start"}); }
   });
   clr.addEventListener("click", function(){ btns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); }); pick.clearText(); showUnk = false; apply(true); });
+  // facility.js が申し込めないカードを外したあとに数え直す
+  window.ffApply = apply;
   // どこで：県のボックス（いくつでも）と市区町村のボックスの2つ（/place.js。2026-11-24 Nori「県と市町村は分けた方がいい」）
   var spot = id("ffPlace"), byPref = {}, fixed = "";
   items.forEach(function(it){ if (it._p) byPref[it._p] = (byPref[it._p] || 0) + 1; });

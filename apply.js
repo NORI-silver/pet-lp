@@ -12,7 +12,7 @@ var CONF = {
 "pet-hotel": [["pet", "kg", "n"], [["range", "預ける日〜迎える日"]]]
 };
 var c = CONF[cat]; if (!c) return;
-var ASK = !!document.querySelector('script[src="/facility.js"]') && !!document.querySelector(".emg-item[data-cat]");
+var ASK = !!document.querySelector('script[src="/facility.js"], script[src="/facility-fixed-v3.js"]') && !!document.querySelector(".emg-item[data-cat]");
 var KEY = "petApply", st = {};
 try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (x) { st = {}; }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (x) {} }
