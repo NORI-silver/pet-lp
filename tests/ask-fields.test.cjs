@@ -139,3 +139,12 @@ const OPEN = { cat: 'hotel', id: 'PH1' };
   assert.deepEqual(t.ask(), ['ask_abandon:none']);
 }
 console.log('Inquiry field tracking: field, error, abandon and return are counted once; typed text is never sent.');
+
+{ // 追加施設の選択は、名前の入力にも事前入力にも数えない。
+  const t = run(), choice = input('', 'on', 'checkbox');
+  t.state.dialog = dialog([choice]);
+  t.track('open_inquiry', OPEN);
+  t.fire('change', {target: choice});
+  t.pagehide();
+  assert.deepEqual(t.ask(), ['ask_abandon:none']);
+}
