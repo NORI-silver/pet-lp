@@ -1075,7 +1075,7 @@ function extTellOwner_(r, rep, reason) {
 // ほかの候補（同じページで一緒に出ていた会社）。1タップで同じ内容を聞ける
 function extAltText_(r, onlyBrowse) {
   var cat = r['分野'], w = cat === 'taxi' ? '会社' : '施設', asked = xrows_(xreqSheet_()).rows.filter(function (y) { return y['受付番号'] === r['受付番号'] || y['もとの受付番号'] === (r['もとの受付番号'] || r['受付番号']); }).map(function (y) { return String(y['会社ID']); });
-  var list = String(r['ほかの候補'] || '').split(',').filter(Boolean).filter(function (f) { return asked.indexOf(f) < 0; }).map(function (f) { var t = extTarget_(cat, f); return t ? [f, t.name] : null; }).filter(Boolean).slice(0, 3);
+  var list = String(r['ほかの候補'] || '').split(',').filter(Boolean).filter(function (f) { return asked.indexOf(f) < 0; }).map(function (f) { var t = extTarget_(cat, f); return t && !t.find ? [f, t.name] : null; }).filter(Boolean).slice(0, 3);
   var back = extBackUrl_(cat), root = r['もとの受付番号'] || r['受付番号'];
   // まとめて聞いたほかの施設がもう「お受けできる」と返事していれば、さらに別の施設はすすめない
   if (xrows_(xreqSheet_()).rows.some(function (y) { return y['受付番号'] !== r['受付番号'] && (y['受付番号'] === root || y['もとの受付番号'] === root) && [XREQ_ST.YES, XREQ_ST.CHOICE_PENDING, XREQ_ST.DONE].indexOf(y['結果']) >= 0; })) onlyBrowse = true;
