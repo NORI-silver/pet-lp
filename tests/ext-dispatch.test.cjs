@@ -227,6 +227,16 @@ assert.equal(c.extBackUrl_('sougi'), 'https://pet.shiokonbu.com/sougi/');
 console.log('Nonpartner dispatch, cutoff, legacy and choice regression checks passed.');
 
 // 送り先をまだ確認中の施設：受付の時点で、ほかの候補を出す。候補のリンクは開いただけでは送らない（2026-12-22 鏡・関）
+reset([{...ok('PHother'),'メール':'','フォーム':''}]);
+res=c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHnew',fname:'送り先なし施設',name:'飼い主',email:owner,fields:JSON.stringify([['days','12月21日 18時〜12月22日']]),page:'/pet-hotel/aichi/x/',alts:'PHother'}});
+assert.equal(res.alts,0);
+assert.doesNotMatch(ownerMail()[0].body,/a=xmore/);
+assert.match(ownerMail()[0].body,/pet-hotel\//);
+reset([{...ok('PHmissing'),'メール':'','フォーム':''},ok('PHother')]);
+res=c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHnew',fname:'送り先なし施設',name:'飼い主',email:owner,fields:JSON.stringify([['days','12月21日 18時〜12月22日']]),page:'/pet-hotel/aichi/x/',alts:'PHmissing,PHother'}});
+assert.equal(res.alts,1);
+assert.match(ownerMail()[0].body,/PHother/);
+assert.doesNotMatch(ownerMail()[0].body,/PHmissing/);
 reset([ok('PHother')]);
 res=c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHnew',fname:'送り先なし施設',name:'飼い主',email:owner,fields:JSON.stringify([['days','12月21日 18時〜12月22日']]),page:'/pet-hotel/aichi/x/',alts:'PHother'}});
 assert.equal(res.status,'manual'); assert.equal(res.slow,true); assert.equal(res.alts,1);
