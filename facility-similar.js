@@ -9,6 +9,7 @@ function load(cat){ return DATA[cat] || (DATA[cat] = fetch("/sim/" + cat + ".jso
 function geo(c){ var a = +c.getAttribute("data-lat"), b = +c.getAttribute("data-lng"); return a && b ? [a, b] : null; }
 function dist(a, b){ var r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) * r / 2), y = (b[0] - a[0]) * r; return Math.sqrt(x * x + y * y) * 6371; }
 // 分野の全ページから集めた「届けられる施設」（/sim/<分野>.json、tools/gen_similar.py）から選ぶ。全国の一覧のように、同じ画面に近くの施設がなくても出す
+var TRIM_MODES = ["トリミングカー", "家の中で", "お店で（サロン）"];
 export function pickSimilar(card, cat, canSend, data){
   var me = card.getAttribute("data-fid"), mine = tags(card), city = card.getAttribute("data-city") || "", g0 = geo(card), self = data[me] || [];
   var loc = (card.querySelector(".pc-loc") || {}).textContent || "";
@@ -16,6 +17,7 @@ export function pickSimilar(card, cat, canSend, data){
   if (!g0 && self[4]) g0 = self[4];
   var want = prefs.filter(function(p){ return p !== "全国"; });
   if (!want.length) try { want = JSON.parse(localStorage.getItem("petPlaces") || "[]").map(function(x){ return x && x.p; }).filter(Boolean); } catch (e) {}
+  var modes = cat === "trim" ? TRIM_MODES.filter(function(t){ return mine.indexOf(t) >= 0; }) : [];
   var out = [];
   Object.keys(data).forEach(function(id){
     if (id === me) return;
@@ -32,6 +34,10 @@ export function pickSimilar(card, cat, canSend, data){
     if (g0 && v[4]) { d = dist(g0, v[4]); if (d > FAR_KM && !sameCity) return; }
     else if (sameCity) d = 3; else if (sharePref) d = 25;
     else return;
+    if (cat === "trim") {
+      if (modes.length && !modes.some(function(t){ return v[5].indexOf(t) >= 0; })) return;
+      if (mine.indexOf("大型犬OK") >= 0 && v[5].indexOf("大型犬OK") < 0) return;
+    }
     var share = v[5].filter(function(t){ return mine.indexOf(t) >= 0; });
     out.push({id: id, v: v, el: el, share: share, score: d - share.length * 2 - (sameCity ? 5 : 0) - (el ? 3 : 0)});
   });
