@@ -276,9 +276,12 @@ def render_pref(ctx, cat, pf, rows, city=None):
                 near_city_html = (f'<p class="pp-near">{e(city)}の近くの{e(name)}：' + "・".join(f'<a href="{chref(cat, pf, c)}">{e(c)}の{e(name)}</a>' for c in _nb) + '</p>')
     city_links = ""
     if cities:
-        city_links = (f'<div class="emg-tips pp-cities"><h2 style="font-size:1.05em;margin:0 0 6px">市区町村からさがす</h2><p class="pp-nav">' +
-                      " ".join(f'<a href="{chref(cat, pf, c)}">{e(c)}（{len(v)}）</a>' for c, v in cities.items()) +
-                      f'</p><p class="emg-tips-note">上の市区町村は、それぞれのページに載せています。下は{e(pf)}のほかの市区町村です。</p></div>')
+        _cl = " ".join(f'<a href="{chref(cat, pf, c)}">{e(c)}（{len(v)}）</a>' for c, v in cities.items())
+        _note = f'<p class="emg-tips-note">上の市区町村は、それぞれのページに載せています。下は{e(pf)}のほかの市区町村です。</p>'
+        if len(cities) >= 20:  # 20個以上のリンクはたたむ（品質の決まり B5。12/28 東京のホテル・トリミングで結果の前に1画面の箱）
+            city_links = (f'<details class="emg-tips pp-cities pp-fold"><summary><b>市区町村からさがす</b></summary><p class="pp-nav">{_cl}</p>{_note}</details>')
+        else:
+            city_links = (f'<div class="emg-tips pp-cities"><h2 style="font-size:1.05em;margin:0 0 6px">市区町村からさがす</h2><p class="pp-nav">{_cl}</p>{_note}</div>')
     title = cat["title_fn"](place, rs, n) if cat.get("title_fn") else f'{place}の{cat["title_word"]}｜{n}{unit}の一覧（{cat["title_tail"]}）｜ペットタクシー予約窓口'
     desc = cat["desc_fn"](place, rs, n) if cat.get("desc_fn") else f'{place}の{name}を{n}{unit}、公式サイトの情報をもとにまとめた無料の一覧です。' + _with_price(cat, rs)
     import search_meta
