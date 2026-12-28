@@ -245,6 +245,18 @@ assert.equal(providerMail().length,0);
   c.doGet({parameter:{a:'xmore',id,f,k,go:'1'}});
   assert.equal(rows.length,n+1); assert.equal(providerMail().length,pm+1);
 }
+// 送り先の分からない候補（行はあるが宛先が空）はすすめない。混ざっていれば宛先のある候補だけ（2026-12-28 鏡・関）
+const noAddr=fid=>({...ok(fid),'メール':'','フォーム':''});
+const askNew=alts=>c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHnew',fname:'送り先なし施設',name:'飼い主',email:owner,fields:JSON.stringify([['days','12月21日 18時〜12月22日']]),page:'/pet-hotel/aichi/x/',alts}});
+reset([noAddr('PHother')]); res=askNew('PHother');
+assert.equal(res.status,'manual'); assert.equal(res.alts,0);
+assert.doesNotMatch(ownerMail()[0].body,/a=xmore/);
+assert.match(ownerMail()[0].body,/pet\.shiokonbu\.com\/pet-hotel\//);
+reset([noAddr('PHother'),ok('PHgood')]); res=askNew('PHother,PHgood');
+assert.equal(res.alts,1);
+assert.match(ownerMail()[0].body,/f=PHgood/);
+assert.doesNotMatch(ownerMail()[0].body,/f=PHother/);
+assert.equal(providerMail().length,0);
 // 送り先がある施設では、候補のリンクを出さない文のまま（slow ではない）
 reset([ok(),ok('PHother')]); res=post(); assert.equal(res.slow,false);
 {
