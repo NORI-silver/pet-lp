@@ -241,6 +241,8 @@ CITIES = [
     guides=["trva-yakan-taxi", "airport-moving", "large-dog"]),
   dict(slug="sagamihara", path="/kanagawa/sagamihara/", pref="神奈川県", key="神奈川", city="相模原市", stems=["相模原"], parent=("/kanagawa/", "神奈川"),
     wards="緑区・中央区・南区の3区（橋本・相模原・相模大野のまわりなど）",
+    # [B] SEO 12/30 #1596 の題名を料金表の区間に合わせる
+    title_tail="相模原駅から町田・川崎・横浜への料金の目安",
     why="相模原市は神奈川県の北にある政令市で、緑区の山あいから南区の住宅地まで広い市です。横浜市や川崎市の専門の動物病院・夜間の病院へ行くと25〜35kmになります。電車やバスにはキャリーに入る子しか乗れず、大型犬は乗れません。お隣の東京都町田市や八王子市への移動、お引っ越しにも使われます。",
     routes=[("相模原駅 → 町田駅", 12), ("相模原駅 → 川崎市高津区（日本動物高度医療センター川崎本院のあたり）", 25), ("相模原駅 → 横浜駅西口（DVMsどうぶつ医療センター横浜のあたり）", 35)],
     guides=["jarmec-kawasaki-taxi", "dvms-yokohama-taxi", "large-dog"]),
