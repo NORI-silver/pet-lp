@@ -156,7 +156,10 @@ def _more_tiers(f):
                 elif len(amts) == 1 and amts[0] and (_wtype(it) or (cols and len(cols) == 1 and cols[0])):
                     out.append((_wtype(it) or cols[0], r, amts[0]))
             # 「同じ順」の位置をずらさない。要相談などの行も空欄として残す。
-            prev = [x[0] for x in rows] if any(x[0] for x in rows) else None
+            if any(x[0] for x in rows):
+                prev = [x[0] for x in rows]
+            elif not rows or any("kg" in x for x in items) or not any(x[1] for x in rows):
+                prev = None
     return out
 def _whit(r, w):
     lo, hi = r
