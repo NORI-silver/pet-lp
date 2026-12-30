@@ -241,6 +241,8 @@ CITIES = [
     guides=["trva-yakan-taxi", "airport-moving", "large-dog"]),
   dict(slug="sagamihara", path="/kanagawa/sagamihara/", pref="神奈川県", key="神奈川", city="相模原市", stems=["相模原"], parent=("/kanagawa/", "神奈川"),
     wards="緑区・中央区・南区の3区（橋本・相模原・相模大野のまわりなど）",
+    # [B] SEO 12/30 #1596 の題名を料金表の区間に合わせる
+    title_tail="相模原駅から町田・川崎・横浜への料金の目安",
     why="相模原市は神奈川県の北にある政令市で、緑区の山あいから南区の住宅地まで広い市です。横浜市や川崎市の専門の動物病院・夜間の病院へ行くと25〜35kmになります。電車やバスにはキャリーに入る子しか乗れず、大型犬は乗れません。お隣の東京都町田市や八王子市への移動、お引っ越しにも使われます。",
     routes=[("相模原駅 → 町田駅", 12), ("相模原駅 → 川崎市高津区（日本動物高度医療センター川崎本院のあたり）", 25), ("相模原駅 → 横浜駅西口（DVMsどうぶつ医療センター横浜のあたり）", 35)],
     guides=["jarmec-kawasaki-taxi", "dvms-yokohama-taxi", "large-dog"]),
@@ -3152,6 +3154,9 @@ import hub_rich
 print("hub_rich", hub_rich.apply(ROOT), "pages")
 # [E] 比べる表の箱に data-nosnippet（最後に属性だけ足す。nosrc などが表の形を見るので、それより前には入れない）
 print("nosnippet", brand.nosnippet(ROOT), "pages")
+# [B] さがす箱をスマホでは1本のバー＋下から出る条件の画面に（tools/sheet.py、Nori 2026-12-27「airbnbのui/uxをとりいれたい」）
+import sheet
+print("sheet", sheet.build(ROOT), "pages")
 print("ok", len(AREAS), "areas,", len(PREFS), "prefs")
 # [B] 後処理（カードの形・tidy など）で本文が短くなり、薄くなったページも検索に出さない（上で数えたのは後処理の前。
 # 2026-11-23 近畿：三重のシッターのページが後処理のあと 796 字になり、seo_check で止まった）。サイトマップからも外す。
@@ -3216,3 +3221,7 @@ print("rules_check 直って消した", rules_check.prune(ROOT))
 # 最後に固定行を表示する。旧クライアントは旧データを読む。
 import fixedcard_rows
 print("fixedcard_rows", fixedcard_rows.build(ROOT), "static/finder")
+
+# 送る前にすすめる「似た施設」のデータ（/sim/<分野>.json。tools/gen_similar.py、Nori 2026-12-27「スーモみたいに他の事業者にあわせていらいできなかった」）
+import gen_similar
+print("similar", gen_similar.build(ROOT))

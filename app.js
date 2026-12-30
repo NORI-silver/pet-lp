@@ -467,6 +467,18 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
     track("similar_show", {cat: "taxi", id: card.id, n: ids.length});
     return {node: box, picked: function(){ return cbs.filter(function(x){ return x[0].checked; }).map(function(x){ return [x[1], (EXT_CARDS[x[1]].label || "").slice(0, 60)]; }); }};
   }
+  // 送ったあとの「ありがとうございました」（Nori 2026-12-27「サブミットしたら、有難うございましたとかのthankyouページにしたら？」）
+  function extThanks(box, j, names, mail){
+    if (j.results && !j.results[0].ok) names = names.slice(1);
+    var d = document.createElement("div"), sent = j.status === "sent" || (j.count && j.sent === j.count);
+    d.className = "ext-thx";
+    d.innerHTML = '<div class="ext-thx-ic">✓</div><h4>お問い合わせありがとうございました</h4><p class="ext-thx-s"></p><ul></ul><p class="ext-thx-h">このあと</p><ol></ol>';
+    d.querySelector(".ext-thx-s").textContent = names.length + "社にお問い合わせしました";
+    names.forEach(function(n){ var li = document.createElement("li"); li.textContent = n; d.querySelector("ul").appendChild(li); });
+    [sent ? "会社に、条件だけ（場所は町名まで・お名前と連絡先は伏せて）お送りしました。" : "会社への送信を確かめたら、メールでお知らせします。", "お返事は " + (mail || "ご入力のメールアドレス") + " にお届けします。", "お返事を見くらべて、申し込む会社を1つ選んでください。お名前と連絡先は、そのときだけお伝えします。", "まだ予約は確定していません。"]
+      .forEach(function(t){ var li = document.createElement("li"); li.textContent = t; d.querySelector("ol").appendChild(li); });
+    box.replaceChildren(d); box.hidden = false; track("inquiry_thanks", {cat: "taxi", n: names.length});
+  }
   function extTaxiBox(article, card){
     EXT_CARDS[card.id] = card;
     var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "この会社に問い合わせる（無料）";
@@ -495,7 +507,7 @@ var SAVE_KEY = "petReq"; // 以前の版の保存先（読み込み時に消す�
           text: x.f.filter(function(r){ return r[1]; }).map(function(r){ return r[0] + "：" + r[1]; }).join("\n")});
         track("inquiry_submit", {cat: "taxi", id: fid, from: "ext"});
         fetch(GAS_URL, {method: "POST", body: body}).then(function(r){ return r.json(); }).then(function(j){
-          if (j && j.ok) { alt.hidden = true; ms.textContent = j.results ? j.count + "社にお問い合わせをお送りしました。お返事はメールでお知らせします。予約はまだ確定していません。" : (fid !== card.id ? extLabel(fid) + "に" : "") + (j.status === "sent" ? "お問い合わせをお送りしました。予約はまだ確定していません。" : "お問い合わせを受け付けました。会社への送信や予約の確定をお知らせするものではありません。"); track("generate_lead", {cat: "taxi", id: fid, from: fid !== card.id ? "ext_alt" : "ext"}); return; }
+          if (j && j.ok) { alt.hidden = true; ms.textContent = j.results ? j.count + "社にお問い合わせをお送りしました。お返事はメールでお知らせします。予約はまだ確定していません。" : (fid !== card.id ? extLabel(fid) + "に" : "") + (j.status === "sent" ? "お問い合わせをお送りしました。予約はまだ確定していません。" : "お問い合わせを受け付けました。会社への送信や予約の確定をお知らせするものではありません。"); track("generate_lead", {cat: "taxi", id: fid, from: fid !== card.id ? "ext_alt" : "ext"}); extThanks(box, j, fid !== card.id ? [extLabel(fid)] : [card.label || extLabel(card.id)].concat(pk.filter(function(x){ return !j.results || j.results.some(function(r){ return r.ok && r.fid === x[0]; }); }).map(function(x){ return x[1]; })), em.value.trim()); return; }
           var why = String(j && j.error || "x").slice(0, 30); track("ext_fail", {why: why});
           if (why === "too_late") { sd.disabled = false; ms.textContent = "お迎えの時刻までにお返事が間に合わないため、送れません。お迎えの日時を3時間より先にしてお試しください。"; return; }
           if (why === "missing" || why === "busy" || why === "x") { sd.disabled = false; ms.textContent = "送れませんでした。もう一度押してください。"; return; }
