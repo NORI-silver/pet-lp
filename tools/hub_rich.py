@@ -91,6 +91,8 @@ def apply(ROOT):
         sec, ans = price_html(slug)
         if not sec: continue
         if slug == "trimming":
+            # 固定ヘッダーの下に料金表の見出しが見える位置まで移動する。
+            sec = sec.replace('id="soba"', 'id="soba" style="scroll-margin-top:90px"', 1)
             fee_ans, extra = trim_extra()
             sec = sec.replace('<p class="emg-tips-note">確定の料金は', extra + '<p class="emg-tips-note">確定の料金は', 1)
             ans += fee_ans  # よくある質問の答え（見える文と構造化データ）にも出張費を（批判係 consider）
