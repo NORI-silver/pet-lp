@@ -3217,9 +3217,14 @@ import rules_check
 print("rules_check 直って消した", rules_check.prune(ROOT))
 
 # 最後に固定行を表示する。旧クライアントは旧データを読む。
+import askbadge  # 見える札の文を中の目印（未確認）に戻してから固定行を当てる（tools/askbadge.py）
+print("askbadge restore", askbadge.restore(ROOT))
 import fixedcard_rows
 print("fixedcard_rows", fixedcard_rows.build(ROOT), "static/finder")
 
 # 送る前にすすめる「似た施設」のデータ（/sim/<分野>.json。tools/gen_similar.py、Nori 2026-12-27「スーモみたいに他の事業者にあわせていらいできなかった」）
 import gen_similar
 print("similar", gen_similar.build(ROOT))
+
+# 空いている項目の灰色の札は「事業者に問い合わせ」で見せる（いちばん最後。Nori 2026-12-06・AGENTS.md。tools/askbadge.py）
+print("askbadge", askbadge.apply(ROOT), "files")

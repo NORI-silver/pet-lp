@@ -10,7 +10,7 @@ const expect=new Map();
 if(fs.existsSync('tools/fixedcard_rows.json')) for(const r of load('tools/fixedcard_rows.json').rows) for(const [f] of r.appearances) if(f.startsWith('find-data/')) expect.set(f.replace('find-data/','find-data-v3/'),1+(expect.get(f.replace('find-data/','find-data-v3/'))||0));
 const slugs=JSON.parse(original.match(/^var SLUG = (\{[^\n]*\});$/m)[1]);
 const got=new Set();
-const reverse=m=>m.replace(/<li class="([a-z]+)"><b>([^<]*)<\/b><span data-fcr="1">[^<]*<\/span><\/li>/g, '<li class="$1 uc"><b>$2</b><span><em>未確認</em></span></li>');
+const reverse=m=>m.replace(/<li class="([a-z]+)"><b>([^<]*)<\/b><span data-fcr="1">[^<]*<\/span><\/li>/g, '<li class="$1 uc"><b>$2</b><span><em>事業者に問い合わせ</em></span></li>');  // 見える札の文（tools/askbadge.py）
 for(const cat of dirs){
   const national=read(cat+'/index.html');
   for(const m of national.matchAll(/<section class="emg-pref" data-pref="([^"]+)" data-fcr-lazy="([^"]+)"[^>]*>/g)){
