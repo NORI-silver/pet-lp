@@ -277,9 +277,9 @@ dict(slug="pet-died-first",
  related=["pet-cremation-types", "pet-cremation-city", "pet-death-procedures"]),
 
 dict(slug="pet-cremation-types",
- title=f"ペット火葬の費用（料金）の相場｜犬・猫の体重別、{N_MED}施設の公式料金",
- seo_title=f"ペット火葬の費用相場｜犬・猫の体重別、{N_MED}施設",  # 検索結果の題名にも料金集計の対象数を正しく示す。
- desc=f"ペット火葬の費用（料金）の相場を犬・猫の体重別に。全国{N_MED}施設の公式サイトの料金を集め、5kgほどの猫・小型犬の真ん中は合同火葬{W5['goudou']['med']}・個別火葬{W5['kobetsu']['med']}・立ち会い火葬{W5['tachiai']['med']}。10kg・20kg・40kgの子、合同・個別・立ち会い・訪問火葬のちがい、自治体とのちがいもまとめました。",
+ title=f"ペット火葬の費用（料金）の相場｜犬・猫の体重別の目安と{N_MED}施設の料金比較",
+ seo_title=f"ペット火葬の費用相場｜犬・猫の体重別に{W_NLO}〜{W_NHI}施設を比較",
+ desc=f"ペット火葬の費用（料金）の相場を犬・猫の体重別に。体重別の表は1欄につき{W_NLO}〜{W_NHI}施設の公式料金を集計。5kgほどの猫・小型犬の真ん中は合同火葬{W5['goudou']['med']}・個別火葬{W5['kobetsu']['med']}・立ち会い火葬{W5['tachiai']['med']}。10kg・20kg・40kgの子、合同・個別・立ち会い・訪問火葬のちがい、自治体とのちがいもまとめました。",
  lede="ペットの火葬の費用は、体重と火葬の種類（合同・個別・立ち会い）で大きく変わります。全国の民間の施設が公式サイトに書いている料金から、うちの子の体重のときの相場をまとめました。",
  img="senior.jpg", img_alt="やわらかいマットの上でブランケットをかけて休むシニア犬",
  published="2026-11-02", modified="2026-12-21", category="procedure",
