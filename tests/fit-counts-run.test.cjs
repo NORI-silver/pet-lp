@@ -14,6 +14,11 @@ class El{
   get nextSibling(){const p=this.parentNode;if(!p)return null;return p.children[p.children.indexOf(this)+1]||null;}
   insertBefore(n,ref){const p=this;const i0=p.children.indexOf(n);if(i0>=0)p.children.splice(i0,1);const i=ref?p.children.indexOf(ref):-1;if(i<0)p.children.push(n);else p.children.splice(i,0,n);n.parentNode=p;}
   closest(sel){let e=this;while(e){if(sel===".fp-btns button"&&e.tag==='button'&&e.parentNode&&e.parentNode.cls.has('fp-btns'))return e;if(sel===".emg-pref[hidden]"&&e.cls.has('emg-pref')&&e.hidden)return e;if(sel===".emg-pref"&&e.cls.has('emg-pref'))return e;e=e.parentNode;}return null;}
+  get isConnected(){
+    let root=this;
+    while(root.parentNode)root=root.parentNode;
+    return root.tag==='body';
+  }
   get offsetParent(){let e=this;while(e){if(e.cls.has('fc-off')||e.cls.has('fc-hid')||e.cls.has('fr-empty')||e.hidden)return null;e=e.parentNode;}return {};}
   addEventListener(t,f){(this.listeners[t]=this.listeners[t]||[]).push(f);}
   click(){const ev={target:this};for(let e=this;e;e=e.parentNode)(e.listeners.click||[]).forEach(f=>f(ev));}
@@ -87,4 +92,15 @@ test('a region emptied by an earlier click is un-hidden before counting (toggle 
   assert.equal(t.sumN(),4,'合う件数 after toggling back must count region C again (A1,A2,B1,C1 are ok; B2 is 5kg)');
   assert.equal(+t.btn('夜も').getAttribute('data-n'),3,'after toggling back, 夜も label must count region C again');
   t.btn('夜も').click(); assert.equal(t.sumN(),3,'summary after click');
+});
+
+test('受付対象外として取り除いたカードを再集計しない', ()=>{
+  const t=build(SPEC,['big']);
+  const removed=t.cards[0];
+  const parent=removed.parentNode;
+  parent.children.splice(parent.children.indexOf(removed),1);
+  removed.parentNode=null;
+  t.xb('big').click();
+  assert.equal(t.sumN(),3);
+  assert.equal(+t.btn('夜も').getAttribute('data-n'),2);
 });
