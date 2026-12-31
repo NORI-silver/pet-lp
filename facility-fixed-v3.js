@@ -130,6 +130,14 @@ info = el("p", "hotel-ask-count");
 heading.after(info);
 }
 info.textContent = "見出しは掲載総数です。このサイトから問い合わせできるホテルは " + count + " 件です。";
+if (!count) {
+var region = document.querySelector('.crumb a[href^="/pet-hotel/"]:last-of-type');
+if (region) {
+var link = el("a", "", region.textContent + "のホテルを探す");
+link.href = region.href;
+info.append(" ", link);
+}
+}
 });
 }
 function askDone(){ var n0 = cards.length; askBtns(); showHotelAvailability(); cards = cards.filter(function(c){ return c.isConnected; }); if (cards.length < n0 && window.ffApply) try { ffApply(false); } catch (e) {} var ps = []; cards.forEach(function(c){ if (ps.indexOf(c.parentNode) < 0) ps.push(c.parentNode); }); ps.forEach(function(p){ var cs = cards.filter(function(c){ return c.parentNode === p; }), e = cs[cs.length - 1].nextSibling; cs.filter(has).concat(cs.filter(function(c){ return !has(c); })).forEach(function(c){ p.insertBefore(c, e); }); }); }
