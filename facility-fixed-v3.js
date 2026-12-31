@@ -125,15 +125,17 @@ var heading = section.querySelector("h2");
 if (!heading) return;
 var count = section.querySelectorAll('.emg-item[data-cat="hotel"] .fac-ask').length;
 var info = section.querySelector(".hotel-ask-count");
+if (!info && section.previousElementSibling && section.previousElementSibling.matches(".hotel-ask-count")) info = section.previousElementSibling;
 if (!info) {
 info = el("p", "hotel-ask-count");
-heading.after(info);
 }
-info.textContent = "見出しは掲載総数です。このサイトから問い合わせできるホテルは " + count + " 件です。";
+if (count) heading.after(info);
+else section.before(info);
+info.textContent = (count ? "見出しは掲載総数です。" : "") + "このサイトから問い合わせできるホテルは " + count + " 件です。";
 if (!count) {
 var region = document.querySelector('.crumb a[href^="/pet-hotel/"]:last-of-type');
 if (region) {
-var link = el("a", "", region.textContent + "のホテルを探す");
+var link = el("a", "", region.textContent + (region.pathname === "/pet-hotel/" ? "を探す" : "のホテルを探す"));
 link.href = region.href;
 info.append(" ", link);
 }
