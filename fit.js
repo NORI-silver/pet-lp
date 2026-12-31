@@ -49,6 +49,8 @@
   }
   var RANK = {ok: 0, unk: 1, ng: 2};
   function run(track){
+    // 受付対象外として一覧から外れたカードは、集計と並べ替えからも外す。
+    cards = cards.filter(function(c){ return c.isConnected; });
     box.querySelectorAll(".fp-btns button").forEach(function(b){
       var g = b.parentNode.getAttribute("data-g"), v = b.getAttribute("data-v");
       b.setAttribute("aria-pressed", String(g === "a" ? st.a === v : g === "f" ? ftOn.indexOf(v) >= 0 : g === "d" ? dpOn === v : st.x.indexOf(v) >= 0));
