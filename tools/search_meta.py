@@ -28,9 +28,18 @@ LISTINGS = {
                           "ペットの世話を続けにくくなったとき、短期の預け先や老犬ホーム、自治体の相談窓口と、相談前にできることを確認できます。"),
 }
 
+# 全国のページだけの題名・説明文（県・市のページは LISTINGS のまま）。
+# [B] 2026-12-21 票 20261221-pet-02：「出張トリミング」で全国のページが20.7位・表示14（GSC 11/21〜12/18）。料金の目安を足した。探せることを先に、料金をあとに（批判係 12/21 should1）。
+NATIONAL = {
+    "trimming": ("出張トリミング｜全国のトリミングカー・訪問トリミングと料金の目安",
+                 "出張トリミングを都道府県ごとに探せます。いちばん安いコースの料金の目安、トリミングカーと家の中での施術のちがい、出張費・駐車場を公式サイトの料金からまとめました。店舗のサロンや、大型犬・シニア犬・猫の条件でも探せます。"),
+}
+
 def listing(slug, place=None):
     if slug not in LISTINGS:
         return None
+    if not place and slug in NATIONAL:
+        return NATIONAL[slug][0] + BRAND_SUFFIX, NATIONAL[slug][1]
     name, points, answer = LISTINGS[slug]
     if slug in ("jichitai/maigo", "jichitai/tebanasu", "hinan") and not place:
         return f"{name}｜{points}{BRAND_SUFFIX}", answer
