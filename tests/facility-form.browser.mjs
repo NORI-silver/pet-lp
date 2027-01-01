@@ -29,9 +29,11 @@ try {
   for(const width of [360,412,1100]){
    const ctx=await b.newContext({viewport:{width,height:width===1100?850:720},locale:'ja-JP',isMobile:width<500,hasTouch:width<500});
    const posts=[];let moduleLoads=0;
+   // 受付だけの応答と施設への送信済み応答を、別々のケースで検証する。
+   const sent = cat !== 'hotel';
    await ctx.route('**/*',async r=>{
     const req=r.request(),u=new URL(req.url()),p=u.pathname;
-    if(req.method()==='POST'&&u.hostname==='script.google.com'){ posts.push(new URLSearchParams(req.postData()));return r.fulfill({json:{ok:true},headers:{'access-control-allow-origin':'*'}}); }
+    if(req.method()==='POST'&&u.hostname==='script.google.com'){ posts.push(new URLSearchParams(req.postData()));return r.fulfill({json:sent ? {ok:true,status:'sent'} : {ok:true},headers:{'access-control-allow-origin':'*'}}); }
     if(req.method()!=='GET'||u.hostname!=='pet-form.invalid')return r.abort();
     if(p==='/facility-form.js')moduleLoads++;
     if(p==='/ext-ids.json')return r.fulfill({json:{on:true,ids:{[cat]:[fid]}}});
@@ -131,7 +133,16 @@ try {
    await send.click();assert.equal(posts.length,0);assert.equal(await page.evaluate(()=>document.activeElement.id),'fac-contact-name');
    await d.getByLabel('お名前（必須）').fill('テスト表示');await d.getByLabel('メールアドレス（必須）').fill('test@example.invalid');
    await bounds(send);await send.click();
-   await d.getByRole('status').filter({hasText:'お送りしました'}).waitFor();
+   const thanks=d.locator('.fac-thx');
+   await thanks.waitFor();
+   const message=await thanks.innerText();
+   assert.match(message, /まだ予約は確定していません/);
+   if (sent) {
+    assert.match(message, /お送りしました/);
+   } else {
+    assert.match(message, /施設への送信を確かめたら/);
+    assert.doesNotMatch(message, /お送りしました/);
+   }
    assert.equal(posts.length,1);assert.equal(posts[0].get('kind'),'ext_ask');assert.equal(posts[0].get('fid'),fid);
    const fv=Object.fromEntries(JSON.parse(posts[0].get('fields')));
    assert.deepEqual(Object.keys(fv),keys);assert.equal(fv[key],custom);assert(posts[0].get('text').includes(custom));
