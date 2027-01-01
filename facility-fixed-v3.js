@@ -121,7 +121,7 @@ function has(c){ return !!c.querySelector(".fac-ask"); }
 function showHotelAvailability(){
 if (!extReady || !location.pathname.startsWith("/pet-hotel/")) return;
 document.querySelectorAll(".emg-pref").forEach(function(section){
-var heading = section.querySelector("h2");
+var heading = section.querySelector("h2, h4");
 if (!heading) return;
 var count = section.querySelectorAll('.emg-item[data-cat="hotel"] .fac-ask').length;
 var info = section.querySelector(".hotel-ask-count");
@@ -129,10 +129,10 @@ if (!info && section.previousElementSibling && section.previousElementSibling.ma
 if (!info) {
 info = el("p", "hotel-ask-count");
 }
-if (count) heading.after(info);
+if (count || heading.tagName === "H4") heading.after(info);
 else section.before(info);
 info.textContent = (count ? "見出しは掲載総数です。" : "") + "このサイトから問い合わせできるホテルは " + count + " 件です。";
-if (!count) {
+if (!count && heading.tagName !== "H4") {
 var region = document.querySelector('.crumb a[href^="/pet-hotel/"]:last-of-type');
 if (region) {
 var link = el("a", "", region.textContent + (region.pathname === "/pet-hotel/" ? "を探す" : "のホテルを探す"));
