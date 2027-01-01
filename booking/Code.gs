@@ -1107,6 +1107,12 @@ function extReadReplies_() {
     if (/mailer-daemon|postmaster/i.test(from) || /Undeliver|Delivery Status|配信不能|送信できませんでした/i.test(sub)) { try { notifyAdmin_('[事業所へのメールが届きませんでした] ' + r['会社'], r['受付番号']); } catch (e) {} return; }
     if (/自動(返信|応答|送信)|auto.?reply|out of office|受付(完了|いたしました)|お問い合わせありがとうございま/i.test(sub + '\n' + body.slice(0, 300))) return;
     if ([XREQ_ST.WAIT, XREQ_ST.NONE].indexOf(r['結果']) < 0) return;
+    // 期限後は受付状態を上書きせず、飼い主へ受諾を案内しない。
+    var now = Date.now(), due = new Date(r['返事の期限']).getTime();
+    if (!(due > now) || extUseTimePassed_(r, now) || r['結果'] === XREQ_ST.NONE) {
+      try { notifyAdmin_('[期限後の事業所返信を確認してください] ' + r['会社'], r['受付番号']); } catch (e) {}
+      return;
+    }
     var text = extReplyText_(body), p = extReplyParse_(text);
     if (p.ok === null) {
       try { notifyAdmin_('[事業所の返事を確かめてください] ' + r['会社'], r['受付番号'] + '\n' + clip_(text, 600) +

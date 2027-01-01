@@ -354,6 +354,19 @@ assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)
     assert.equal(rows[0]['結果'], c.XREQ_ST.WAIT);
     assert.ok(adminEvents.some(a => /確かめてください/.test(a[0])));
   }
+  // 期限切れの返信は受諾に変えず、飼い主に案内を送らない。
+  for (const state of [c.XREQ_ST.WAIT, c.XREQ_ST.NONE]) {
+    reset([ok()]); post();
+    const inquiry = providerMail()[0];
+    rows[0]['結果'] = state;
+    advance(180);
+    const before = ownerMail().length;
+    threads = [thread(msg(provider, 'Re: ' + inquiry.subject, '○ 4500円'))];
+    c.extReadReplies_();
+    assert.equal(rows[0]['結果'], state);
+    assert.equal(ownerMail().length, before);
+    assert.ok(adminEvents.some(a => /期限後/.test(a[0])));
+  }
   // 自動返信は読まない
   reset([ok()]); post(); const m4 = providerMail()[0];
   threads = [thread(msg(provider, '【自動返信】' + m4.subject, '○ 受け付けました'))];
