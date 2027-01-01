@@ -1074,8 +1074,12 @@ function extReplyParse_(text) {
   // 確認中や条件付きの回答は、飼い主に受諾と伝える前に運営者が確認する。
   var pending = /[?？]|確認中|確認(して|いたし|します)|検討中|折り返|返事待ち|(?:できる|可能|対応できる)か|(?:できます|可能です|大丈夫です)(?:か|でしょうか|が|けれど)|(?:なら|でしたら|であれば|場合は|次第|条件付き)/.test(text);
   var ok = pending ? null : yes && !no ? true : no && !yes ? false : null;
-  var fee = ''; var m = text.normalize('NFKC').match(/([\d,]{3,9})\s*円/); if (m) fee = frYen_(m[1]);
-  var msg = clip_(text.split('\n').filter(function (l) { return l.trim() && !freqContactIn_(l); }).join(' ').replace(/\s+/g, ' '), 200).trim();
+  // 単一の明示額だけを料金欄へ。内訳・幅・税別などは元の回答文で伝える。
+  var lines = text.split('\n').filter(function (l) { return l.trim() && !freqContactIn_(l); });
+  var normalized = lines.join('\n').normalize('NFKC');
+  var m = normalized.match(/^\s*[○〇◯⭕]\s*(\d{1,9}|\d{1,3}(?:,\d{3}){1,2})\s*円(?:です)?(?:[。.]|$)/);
+  var fee = m && !/\d|[+＋]|税別|別途|追加|から|以上|未満|前後|程度/.test(normalized.slice(m[0].length)) ? frYen_(m[1]) : '';
+  var msg = clip_(lines.join(' ').replace(/\s+/g, ' '), 200).trim();
   return { ok: ok, fee: fee, msg: msg };
 }
 function extReadReplies_() {

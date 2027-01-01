@@ -367,6 +367,16 @@ assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)
     assert.equal(ownerMail().length, before);
     assert.ok(adminEvents.some(a => /期限後/.test(a[0])));
   }
+  // 複数の金額や下限を単一料金として表示しない。
+  for (const body of ['○ 4,500円＋送迎1,000円', '○ 4,500円から', '○ 4,500〜6,000円', '○ 4,500円（税別）']) {
+    reset([ok()]); post();
+    const inquiry = providerMail()[0];
+    threads = [thread(msg(provider, 'Re: ' + inquiry.subject, body))];
+    c.extReadReplies_();
+    assert.equal(rows[0]['結果'], c.XREQ_ST.YES);
+    assert.equal(JSON.parse(rows[0]['返事JSON']).fee, '');
+    assert.ok(ownerMail().at(-1).body.includes(body));
+  }
   // 自動返信は読まない
   reset([ok()]); post(); const m4 = providerMail()[0];
   threads = [thread(msg(provider, '【自動返信】' + m4.subject, '○ 受け付けました'))];
