@@ -49,14 +49,7 @@ var SHORT_CHOICES = {
 "見学したい":"見学したい","まだ決めていない":"未定"
 };
 var STEP_HELP = {trainer:"困っていることを入力してください。まだうまく言えなければ「相談したい」でも進めます。",rojin:"相談したいことを入力してください。預け方が決まっていなければ「未定」でも進めます。",trim:"メニューと犬種・体重を入力してください。メニューは「相談したい」、わからない情報は「不明」と書けます。",sitter:"希望日とペットの種類を入力してください。",hotel:"預ける日・お迎えの日と、ペットの情報を入力してください。体重は「不明」と書けます。",detective:"いなくなった日時とペットの情報を入力してください。わからないことは「不明」と書けます。"};
-function validCalendarDate(raw) {
-  var match = raw.match(/^(?:(\d{4})[年/.-])?(\d{1,2})[月/.-](\d{1,2})/);
-  if (!match) return true;
-  var month = Number(match[2]), day = Number(match[3]);
-  // 年が未指定なら、うるう年の2月29日も候補に残す。
-  var last = new Date(Date.UTC(Number(match[1] || 2000), month, 0)).getUTCDate();
-  return month >= 1 && month <= 12 && day >= 1 && day <= last;
-}
+function dateOk(v){v=v.normalize("NFKC");var m=v.match(/^(?:(\d{4})[年/.-])?(\d{1,2})[月/.-](\d{1,2})/);return DATE_OK.test(v)&&(!m||m[2]>0&&m[2]<13&&m[3]>0&&m[3]<=new Date(m[1]||2000,m[2],0).getDate())}
 var DATE_ERR = "希望日を入れてください（例：明日、来週の土曜）", DATE_OK = /(?:\d{1,2}[月/.-]\d{1,2}|(?:^|[^\d泊])\d{1,2}日(?!間)|[月火水木金土日]曜|今日|本日|明日|あす|明後日|今週|来週)/;
 var REQUIRED = {
 hotel: {days:DATE_ERR, animal:"種類と体重を入れてください（わからなければ「不明」）"},
@@ -314,7 +307,7 @@ next.addEventListener("click", () => {
 var first = null;
 Object.keys(need).forEach(function(k){
 var blk = blocks[k], old = blk.querySelector(".fac-err"); if (old) old.remove();
-var fv = fieldValue(cat, k); if (fv && !(k === "days" && (cat === "hotel" || cat === "sitter") && (!DATE_OK.test(fv.normalize("NFKC")) || !validCalendarDate(fv.normalize("NFKC"))))) return;
+var fv = fieldValue(cat, k); if (fv && (k != "days" || dateOk(fv))) return;
 var m = el("p", "fac-err", need[k]); m.setAttribute("role", "alert"); m.style.cssText = "color:#b3261e;font-size:.85rem;margin:4px 0"; blk.appendChild(m);
 if (!first) first = blk.querySelector("input,select");
 });
