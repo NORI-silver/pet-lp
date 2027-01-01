@@ -768,6 +768,8 @@ function extTownS_(a) {
 // まとめた行は「もとの受付番号」に最初の行の番号を入れ、ほかの候補のご案内で同じ会社を二度出さない。飼い主さまへの受付のメールは1通にまとめる。
 var EXT_ALSO_MAX = 4;
 function validCalendarDate(raw) {
+  // 月を省いた日付も確認する。泊数や「日間」の表記は対象外。
+  if (/(?:^|[^\d泊])(?:00?|3[2-9]|[4-9]\d)日(?!間)/.test(raw)) return false;
   for (var match of raw.matchAll(/(?:(\d{4})[年/.-])?(\d{1,2})[月/.-](\d{1,2})/g)) {
     var month = Number(match[2]), day = Number(match[3]);
     // 年が未指定なら、うるう年の2月29日も候補に残す。
