@@ -133,12 +133,13 @@ if (count || heading.tagName === "H4") heading.after(info);
 else section.before(info);
 info.textContent = (count ? "見出しは掲載総数です。" : "") + "このサイトから問い合わせできるホテルは " + count + " 件です。";
 if (!count && heading.tagName !== "H4") {
-var region = document.querySelector('.crumb a[href^="/pet-hotel/"]:last-of-type');
-if (region) {
+// 市区町村と都道府県の両方で受付が0件でも、全国一覧へ直接進める。
+var regions = document.querySelectorAll('.crumb a[href^="/pet-hotel/"]');
+Array.from(regions).reverse().forEach(function(region){
 var link = el("a", "", region.textContent + (region.pathname === "/pet-hotel/" ? "を探す" : "のホテルを探す"));
 link.href = region.href;
 info.append(" ", link);
-}
+});
 }
 });
 }
