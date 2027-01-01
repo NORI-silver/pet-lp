@@ -221,3 +221,4 @@
 - 2026-12-06 [E] カードの料金・受け入れが空のとき「事業者に問い合わせ」を出す（cardpolicy.py）・写真の種類ラベル（老犬ホーム66件分、photo_kinds.json）を alt に（cardphoto.py）。Nori「1」。
 - 2026-12-20 / Claude（デザイン係 形） / [E] 計測：generate_lead を同じ端末24時間で1回に（2回目からは generate_lead_repeat、lead_n つき。ga.js）/ #1418 / 数え方が変わる：マージした日から generate_lead は1台24時間で1回なので、週次の数字（weekly-kpi）は前より下がって見える。前と比べるときは人数（totalUsers）、分野別・会社別の件数は generate_lead＋generate_lead_repeat の合計で見る / 次：問い合わせ画面の止まる項目の計測（ask_field）と「メールだけで送れる」案は hq/design/2026-12-20-pet.md（司令塔の判断待ち）。
 - 2026-12-28 / Claude（問い合わせ） / [E] 送り先の分からない会社への問い合わせ：受付の時点でほかの候補（宛先のある先だけ）をメールで出す・日付「未定」のホテルは翌朝10時まで待つ / #1507 #1589 / 本番 Apps Script @194（main bc211ea）
+- 2027-01-01 / Claude（結・返事の率） / [E] 提携していない事業所へのメールを文字だけ・返信で「○／×」に（extMailText_・extReadReplies_）、返事の期限をのばす（EXT_WAIT_H）、日にち未定のホテル・シッターは送らない（facility-form.js・extAsk1_） / PR（この行のPR） / Apps Script への貼り直しが要る。本番の版の番号をここに足して完了。Nori 12/30「受理返答率が異様に低い」→ 決定カード「A〜D全部やる」

@@ -12,7 +12,7 @@ const cases = [
  ['rojin','/rojin-home/','R166',['stay','when','state'],'stay','見学したい','週末だけ預かりの相談',['dog','state','stay','when','city','memo']],
  ['trim','/trimming/','G003',['menu','dog','when'],'menu','シャンプー','シャンプーと足先だけ整えたい',['dog','menu','when','memo']],
  ['sitter','/pet-sitter/','S320',['days','animal','city','care'],'care','ごはん','朝のごはんとトイレ',['animal','days','times','care','city','meet','memo']],
- ['hotel','/pet-hotel/','PH110',['days','animal','memo'],'days','日程は未定','金曜18時から土曜の午後まで',['animal','days','memo']],
+ ['hotel','/pet-hotel/','PH110',['days','animal','memo'],'days','今週末','金曜18時から土曜の午後まで',['animal','days','memo']],
  ['detective','/pet-detective/','PDbcfce1',['date','city','animal'],'animal','猫','茶トラのオス・5歳',['animal','feature','city','date','state','memo']],
 ];
 // Exercise the examples before contact and the stubbed submit path.
@@ -20,8 +20,8 @@ const stepHelp = {
  trainer: [/困っていること.*相談したい/, {worry:'相談したい'}],
  rojin: [/相談したいこと.*未定/, {stay:'未定'}],
  trim: [/メニュー.*犬種・体重.*不明/, {menu:'相談したい',dog:'犬種・体重不明'}],
- sitter: [/希望日.*ペットの種類.*未定/, {days:'未定',animal:'猫2匹'}],
- hotel: [/預ける日.*ペットの情報.*体重.*不明/, {days:'未定',animal:'犬・体重不明'}],
+ sitter: [/希望日.*ペットの種類/, {days:'明日から',animal:'猫2匹'}],
+ hotel: [/預ける日.*ペットの情報.*体重.*不明/, {days:'1月5日〜6日',animal:'犬・体重不明'}],
  detective: [/いなくなった日時.*ペットの情報.*不明/, {date:'不明',animal:'猫・年齢不明'}],
 };
 try {
