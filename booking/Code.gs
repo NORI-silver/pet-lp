@@ -1071,7 +1071,9 @@ function extReplyText_(body) {
 }
 function extReplyParse_(text) {
   var yes = EXT_YES_RE.test(text), no = EXT_NO_RE.test(text);
-  var ok = yes && !no ? true : no && !yes ? false : null;
+  // 確認中や条件付きの回答は、飼い主に受諾と伝える前に運営者が確認する。
+  var pending = /[?？]|確認中|確認(して|いたし|します)|検討中|折り返|返事待ち|(?:できる|可能|対応できる)か|(?:できます|可能です|大丈夫です)(?:か|でしょうか|が|けれど)|(?:なら|でしたら|であれば|場合は|次第|条件付き)/.test(text);
+  var ok = pending ? null : yes && !no ? true : no && !yes ? false : null;
   var fee = ''; var m = text.normalize('NFKC').match(/([\d,]{3,9})\s*円/); if (m) fee = frYen_(m[1]);
   var msg = clip_(text.split('\n').filter(function (l) { return l.trim() && !freqContactIn_(l); }).join(' ').replace(/\s+/g, ' '), 200).trim();
   return { ok: ok, fee: fee, msg: msg };
