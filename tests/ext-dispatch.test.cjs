@@ -213,6 +213,15 @@ assert.equal(post({cat:'sitter',fid:'Scfc42e2'}).status,'sent');
 reset([ok()]); res=post({days:'12月21日（月） 15:00〜'}); assert.equal(res.error,'too_late');
 reset([ok()]); res=post({days:'今日15時'}); assert.equal(res.error,'too_late'); assert.equal(rows.length,0);
 reset([ok()]); res=post({days:'日程は未定'}); assert.equal(res.error,'missing'); assert.equal(rows.length,0); // 日にち未定は送らない（2026-12-30）
+for (const cat of ['hotel', 'sitter']) {
+  for (const days of ['1泊2日', '18時から', '3日間', '日程未定・２泊']) {
+    reset([ok()]);
+    const result = post({cat, days});
+    assert.equal(result.error, 'missing', cat + ' ' + days);
+    assert.equal(rows.length, 0);
+    assert.equal(providerMail().length, 0);
+  }
+}
 reset([ok()]);
 const ids = Array.from({length: 10}, () => post().id);
 assert.equal(new Set(ids).size,10);

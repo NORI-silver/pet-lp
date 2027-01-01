@@ -767,7 +767,7 @@ function extTownS_(a) {
 // also＝[[会社ID, 名前], …]（最大 EXT_ALSO_MAX）。1社ずつ別の行・別のメール（会社には1通ずつ、ほかの会社の名前は出さない）。
 // まとめた行は「もとの受付番号」に最初の行の番号を入れ、ほかの候補のご案内で同じ会社を二度出さない。飼い主さまへの受付のメールは1通にまとめる。
 var EXT_ALSO_MAX = 4;
-var EXT_DATE_RE = /\d|今日|本日|明日|あす|明後日|今週|来週/;
+var EXT_DATE_RE = /(?:\d{1,2}[月/.-]\d{1,2}|(?:^|[^\d泊])\d{1,2}日(?!間)|[月火水木金土日]曜|今日|本日|明日|あす|明後日|今週|来週)/;
 function extAsk_(p) {
   var also = [];
   try { also = JSON.parse(String(p.also || '[]')); } catch (e) { also = []; }
