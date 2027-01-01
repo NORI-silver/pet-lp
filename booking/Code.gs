@@ -767,6 +767,14 @@ function extTownS_(a) {
 // also＝[[会社ID, 名前], …]（最大 EXT_ALSO_MAX）。1社ずつ別の行・別のメール（会社には1通ずつ、ほかの会社の名前は出さない）。
 // まとめた行は「もとの受付番号」に最初の行の番号を入れ、ほかの候補のご案内で同じ会社を二度出さない。飼い主さまへの受付のメールは1通にまとめる。
 var EXT_ALSO_MAX = 4;
+function validCalendarDate(raw) {
+  var match = raw.match(/^(?:(\d{4})[年/.-])?(\d{1,2})[月/.-](\d{1,2})/);
+  if (!match) return true;
+  var month = Number(match[2]), day = Number(match[3]);
+  // 年が未指定なら、うるう年の2月29日も候補に残す。
+  var last = new Date(Date.UTC(Number(match[1] || 2000), month, 0)).getUTCDate();
+  return month >= 1 && month <= 12 && day >= 1 && day <= last;
+}
 var EXT_DATE_RE = /(?:\d{1,2}[月/.-]\d{1,2}|(?:^|[^\d泊])\d{1,2}日(?!間)|[月火水木金土日]曜|今日|本日|明日|あす|明後日|今週|来週)/;
 function extAsk_(p) {
   var also = [];
@@ -798,7 +806,7 @@ function extAsk1_(p, group) {
   if (cat === 'taxi' && extIsPartner_(cat, fid)) return { ok: false, error: 'partner' }; // 提携しているタクシーは、ふつうの問い合わせ（フォームの送信）で
   var fv = facFields_(p), t = extTarget_(cat, fid, cat === 'taxi' ? '' : p.fname);
   // 日にちが「未定」「年末年始」のままでは会社が答えられないので送らない（2026-12-30 決定カード「A〜D全部やる」。画面の facility-form.js でも止める）
-  if ((cat === 'hotel' || cat === 'sitter') && !EXT_DATE_RE.test(String(fv.days || '').normalize('NFKC'))) return { ok: false, error: 'missing' };
+  if ((cat === 'hotel' || cat === 'sitter') && (!EXT_DATE_RE.test(String(fv.days || '').normalize('NFKC')) || !validCalendarDate(String(fv.days || '').normalize('NFKC')))) return { ok: false, error: 'missing' };
   if (cat === 'taxi') ['from', 'to'].forEach(function (k) { if (fv[k]) fv[k] = extTownS_(fv[k]); }); // 会社には町名まで（番地は送らない）
   if (!t) return { ok: false, error: 'no_route' };
   t.fid = fid;
