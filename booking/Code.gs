@@ -1090,7 +1090,13 @@ function extReadReplies_() {
     if (!r) return;
     // 飼い主さまが受付のメールに返信したものは会社の答えにしない（会社のメールが分かれば、その差出人だけを見る）
     var owner = String(r['メール'] || '').toLowerCase(), tgt = extTarget_(r['分野'], String(r['会社ID']), r['会社']), co = tgt && tgt.email ? String(tgt.email).toLowerCase() : '';
-    var theirs = msgs.filter(function (mm) { var f = String(mm.getFrom() || '').toLowerCase(); return co ? f.indexOf(co) >= 0 : !me.concat([owner]).some(function (a) { return a && f.indexOf(a) >= 0; }); });
+    if (!co) return;
+    var theirs = msgs.filter(function (mm) {
+      var from = String(mm.getFrom() || '').trim().toLowerCase();
+      var match = from.match(/<([^<>]+)>$/);
+      var email = match ? match[1].trim() : from;
+      return email === co && email !== owner && me.indexOf(email) < 0;
+    });
     if (!theirs.length) return;
     var last = theirs[theirs.length - 1], key = 'xrep:' + t.getId(), mid = last.getId ? last.getId() : String(theirs.length);
     if (props.getProperty(key) === mid) return;

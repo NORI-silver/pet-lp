@@ -325,6 +325,12 @@ assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)
   // 飼い主さまの返信は会社の答えにしない
   threads = [thread(sent, msg(owner, 'Re: ' + m.subject, '○ お願いします\n\n> ' + r['受付番号']))];
   c.extReadReplies_(); assert.equal(rows[0]['結果'], c.XREQ_ST.WAIT);
+  // 表示名や別のアドレスに登録先が含まれても、事業所の回答にはしない。
+  for (const from of [provider + ' <other@example.test>', 'other-' + provider]) {
+    threads = [thread(sent, msg(from, 'Re: ' + m.subject, '○ 4500円'))];
+    c.extReadReplies_();
+    assert.equal(rows[0]['結果'], c.XREQ_ST.WAIT);
+  }
   // 会社の「○ 4,500円」
   threads = [thread(sent, msg('試験施設 <' + provider + '>', 'Re: ' + m.subject, '○ 4500円です。ケージはこちらで用意します。\n090-1234-5678\n\n2026年12月21日 14:33 ペットのくらし窓口 <x@y>:\n> 試験施設 ご担当者さま\n> × 難しい'))];
   c.extReadReplies_();
