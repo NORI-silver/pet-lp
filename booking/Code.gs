@@ -769,7 +769,7 @@ function extTownS_(a) {
 var EXT_ALSO_MAX = 4;
 function validCalendarDate(raw) {
   // 月を省いた日付も確認する。泊数や「日間」の表記は対象外。
-  if (/(?:^|[^\d泊])(?:00?|3[2-9]|[4-9]\d)日(?!間)/.test(raw)) return false;
+  if (/(?:^|[^\d泊])(?:00?|3[2-9]|[4-9]\d)日(?!間|ほど|程度|[くぐ]らい)/.test(raw)) return false;
   for (var match of raw.matchAll(/(?:(\d{4})[年/.-])?(\d{1,2})[月/.-](\d{1,2})/g)) {
     var month = Number(match[2]), day = Number(match[3]);
     // 年が未指定なら、うるう年の2月29日も候補に残す。
@@ -778,7 +778,7 @@ function validCalendarDate(raw) {
   }
   return true;
 }
-var EXT_DATE_RE = /(?:\d{1,2}[月/.-]\d{1,2}|(?:^|[^\d泊])\d{1,2}日(?!間)|[月火水木金土日]曜|今日|本日|明日|あす|明後日|今週|来週)/;
+var EXT_DATE_RE = /(?:\d{1,2}[月/.-]\d{1,2}|(?:^|[^\d泊])\d{1,2}日(?!間|ほど|程度|[くぐ]らい)|[月火水木金土日]曜|今日|本日|明日|あす|明後日|今週|来週)/;
 function extAsk_(p) {
   var also = [];
   try { also = JSON.parse(String(p.also || '[]')); } catch (e) { also = []; }
