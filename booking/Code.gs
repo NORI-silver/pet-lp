@@ -1118,6 +1118,13 @@ function extReadReplies_() {
     var last = theirs[theirs.length - 1], key = 'xrep:' + t.getId(), mid = last.getId ? last.getId() : String(theirs.length);
     if (props.getProperty(key) === mid) return;
     props.setProperty(key, mid);
+    // 同じスレッドの別依頼に返信を誤って紐づけない。件名の番号を優先し、曖昧な場合は運営確認へ。
+    var replyIds = String(last.getSubject() || '').match(/X\d{11}/g) ||
+      String(last.getPlainBody() || '').match(/X\d{11}/g) || [];
+    if (replyIds.some(function (id) { return id !== r['受付番号']; })) {
+      try { notifyAdmin_('返信の受付番号を確認してください', r['受付番号']); } catch (e) {}
+      return;
+    }
     var sub = String(last.getSubject() || ''), from = String(last.getFrom() || ''), body = String(last.getPlainBody() || '');
     if (/mailer-daemon|postmaster/i.test(from) || /Undeliver|Delivery Status|配信不能|送信できませんでした/i.test(sub)) { try { notifyAdmin_('[事業所へのメールが届きませんでした] ' + r['会社'], r['受付番号']); } catch (e) {} return; }
     if (/自動(返信|応答|送信)|auto.?reply|out of office|受付(完了|いたしました)|お問い合わせありがとうございま/i.test(sub + '\n' + body.slice(0, 300))) return;
