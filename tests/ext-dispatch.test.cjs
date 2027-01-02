@@ -400,12 +400,14 @@ assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)
   console.log('Plain-text company mail and mail-reply reading checks passed.');
 
   // 同じ事業所の別依頼が一つのスレッドに混ざっても誤って受諾しない。
-  reset([ok()]); post(); post();
-  const [first, second] = providerMail();
-  threads = [thread(msg('operator@example.test', first.subject, first.body),
-    msg(provider, 'Re: ' + second.subject, '○ 4500円'))];
-  c.extReadReplies_(); c.extReadReplies_();
-  assert.ok(rows.every(row => row['結果'] === c.XREQ_ST.WAIT));
-  assert.equal(ownerMail().length, 2);
-  assert.equal(adminEvents.filter(a => /返信の受付番号/.test(a[0])).length, 1);
+  for (const withNumber of [true, false]) {
+    reset([ok()]); post(); post();
+    const [first, second] = providerMail();
+    threads = [thread(msg('operator@example.test', first.subject, first.body),
+      msg(provider, withNumber ? 'Re: ' + second.subject : 'Re: ご相談', '○ 4500円'))];
+    c.extReadReplies_(); c.extReadReplies_();
+    assert.ok(rows.every(row => row['結果'] === c.XREQ_ST.WAIT));
+    assert.equal(ownerMail().length, 2);
+    assert.equal(adminEvents.filter(a => /返信の受付番号/.test(a[0])).length, 1);
+  }
 }

@@ -1118,10 +1118,13 @@ function extReadReplies_() {
     var last = theirs[theirs.length - 1], key = 'xrep:' + t.getId(), mid = last.getId ? last.getId() : String(theirs.length);
     if (props.getProperty(key) === mid) return;
     props.setProperty(key, mid);
-    // 同じスレッドの別依頼に返信を誤って紐づけない。件名の番号を優先し、曖昧な場合は運営確認へ。
-    var replyIds = String(last.getSubject() || '').match(/X\d{11}/g) ||
-      String(last.getPlainBody() || '').match(/X\d{11}/g) || [];
-    if (replyIds.some(function (id) { return id !== r['受付番号']; })) {
+    // 複数の依頼が混在するスレッドは、返信に番号がない場合も運営確認へ回す。
+    var mixedRequests = msgs.some(function (message) {
+      var ids = (message.getSubject() + '\n' + message.getPlainBody()).match(/X\d{11}/g) || [];
+      return ids.some(function (id) { return id !== r['受付番号']; });
+    });
+    var replyId = (last.getSubject() + '\n' + last.getPlainBody()).match(/X\d{11}/);
+    if (mixedRequests || !replyId) {
       try { notifyAdmin_('返信の受付番号を確認してください', r['受付番号']); } catch (e) {}
       return;
     }
