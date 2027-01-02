@@ -307,3 +307,93 @@ assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)
   assert.equal(n.ok, false); assert.equal(ownerMail().length, 0);
   console.log('Group (similar facilities) ask checks passed.');
 }
+
+// 同じ依頼の期限切れは1通。別の依頼や送信未確認の行は混ぜない。
+{
+  const ids = ['PHa','PHb','PHc','PHd','PHe'];
+  function group() {
+    return c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:ids[0],fname:ids[0],name:'飼い主',email:owner,
+      also:JSON.stringify(ids.slice(1).map(id=>[id,id])),fields:JSON.stringify([['days','12月23日 18時〜12月24日']]),page:'/pet-hotel/'}});
+  }
+  reset(ids.map(id=>({...ok(id),'名前':id,'メール':id+'@example.test'})));
+  assert.equal(group().sent,5);
+  assert.equal(ownerMail().length,1);
+  advance(1500);
+  c.extTick();
+  assert.equal(rows.filter(row=>row['結果']===c.XREQ_ST.NONE).length,5);
+  assert.equal(ownerMail().length,2);
+  for (const id of ids) assert.ok(ownerMail()[1].body.includes(id));
+  c.extTick();
+  assert.equal(ownerMail().length,2);
+}
+for (const staggered of [false,true]) {
+  const ids = ['PHx','PHy','PHz'];
+  reset(ids.map(id=>({...ok(id),'名前':id,'メール':id+'@example.test'})));
+  for (let i=0;i<2;i++) {
+    const reply = c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:ids[0],fname:ids[0],name:'飼い主',email:owner,
+      also:JSON.stringify(ids.slice(1).map(id=>[id,id])),fields:JSON.stringify([['days','12月23日 18時〜12月24日']]),page:'/pet-hotel/'}});
+    assert.equal(reply.sent,3);
+  }
+  rows[3]['結果']=c.XREQ_ST.YES;
+  if (staggered) rows[5]['返事の期限']=new c.Date(millis+30*3600e3);
+  rows[1]['送信確認']='';
+  rows[2]['返事の期限']=new c.Date(millis+30*3600e3);
+  advance(1500);
+  c.extTick();
+  assert.equal(rows[1]['結果'],c.XREQ_ST.UNKNOWN);
+  assert.equal(rows[2]['結果'],c.XREQ_ST.WAIT);
+  assert.equal(ownerMail().length,4);
+  assert.doesNotMatch(ownerMail()[2].body,/PHy|PHz/);
+  assert.match(ownerMail()[3].body,/PHy/);
+  assert.equal(ownerMail()[3].body.includes('PHz'), !staggered);
+  assert.doesNotMatch(ownerMail()[3].body,/PHx|ほかの施設/);
+  assert.match(ownerMail()[3].body,/別のご案内/);
+  assert.notEqual(ownerMail()[2].subject,ownerMail()[3].subject);
+}
+// A provider already said yes and the owner accepted, but contact delivery is unverified.
+// Do not steer the owner to a new facility as if all providers had declined.
+{
+  const ids=['PHx','PHy'];
+  reset(ids.map(id=>({...ok(id),'名前':id,'メール':id+'@example.test'})));
+  const reply=c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:ids[0],fname:ids[0],name:'飼い主',email:owner,
+    also:JSON.stringify([[ids[1],ids[1]]]),fields:JSON.stringify([['days','12月23日 18時〜12月24日']]),page:'/pet-hotel/'}});
+  assert.equal(reply.sent,2);
+  rows[0]['結果']=c.XREQ_ST.CHOICE_UNKNOWN;
+  rows[0]['返事JSON']=JSON.stringify({ok:true,fee:4500});
+  advance(1500); c.extTick();
+  assert.equal(rows[0]['結果'],c.XREQ_ST.CHOICE_UNKNOWN);
+  assert.equal(rows[1]['結果'],c.XREQ_ST.NONE);
+  assert.equal(ownerMail().length,2);
+  assert.match(ownerMail()[1].body,/別のご案内/);
+  assert.match(ownerMail()[1].body,/連絡先の送信は確認できていません/);
+  assert.match(ownerMail()[1].body,/予約は確定していません/);
+  assert.doesNotMatch(ownerMail()[1].body,/ほかの施設|予約が確定/);
+  c.extTick(); assert.equal(ownerMail().length,2);
+}
+// An ambiguous grouped-notice send is reported to operations, not retried,
+// and does not block the notice for another request.
+{
+  const ids=['PHa','PHb','PHc','PHd','PHe'];
+  reset(ids.map(id=>({...ok(id),'名前':id,'メール':id+'@example.test'})));
+  for(let i=0;i<2;i++) {
+    const reply=c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:ids[0],fname:ids[0],name:'飼い主',email:owner,
+      also:JSON.stringify(ids.slice(1).map(id=>[id,id])),fields:JSON.stringify([['days','12月23日 18時〜12月24日']]),page:'/pet-hotel/'}});
+    assert.equal(reply.sent,5);
+  }
+  const original=c.MailApp.sendEmail; let attempts=0;
+  c.MailApp.sendEmail=function(e) {
+    if(e.to===owner && /期限まで/.test(e.body)) {
+      attempts++;
+      if(attempts===1) throw Error('synthetic ambiguous send');
+    }
+    return original.call(this,e);
+  };
+  try {
+    advance(1500); c.extTick();
+    assert.equal(rows.filter(row=>row['結果']===c.XREQ_ST.NONE).length,10);
+    assert.equal(attempts,2);
+    assert.equal(ownerMail().length,3);
+    assert.equal(adminEvents.filter(e=>String(e[0]).includes('無回答通知の送信を確認できません')).length,1);
+    c.extTick(); assert.equal(attempts,2);assert.equal(ownerMail().length,3);
+  } finally {c.MailApp.sendEmail=original}
+}
