@@ -67514,10 +67514,18 @@
    "facts": [
     {
      "k": "料金",
-     "v": "<p>・シャンプーコース：10,000円</p。<p>・シャンプーカットコース：13,000円</p",
-     "src": "https://bouquet.pet/feed.rss",
+     "v": "犬5kgまで（税抜）：シャンプー10,000円、シャンプーカット13,000円",
+     "src": "https://bouquet.pet/free/menu",
      "by": "site",
-     "checked": "2026-11-23"
+     "checked": "2027-01-01"
+    },
+    {
+     "k": "出張費",
+     "v": "1家族2,000円",
+     "src": "https://bouquet.pet/free/menu",
+     "by": "site",
+     "checked": "2027-01-01",
+     "extra": true
     },
     {
      "k": "定休日",
