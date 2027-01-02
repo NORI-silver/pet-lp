@@ -359,7 +359,7 @@ assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)
   threads = [thread(msg(provider, 'Re: ' + m3.subject, '詳しく教えてください。'))];
   c.extReadReplies_(); assert.equal(rows[0]['結果'], c.XREQ_ST.WAIT); assert.ok(adminEvents.some(a => /確かめてください/.test(a[0]) && /a=xans/.test(a[1])));
   // 確認中や条件付きの回答を受諾と確定しない。
-  for (const body of ['対応できるか確認中です。', '○ 時間変更なら可能です。', '対応可能でしょうか？']) {
+  for (const body of ['対応できるか確認中です。', '○ 時間変更なら可能です。', '対応可能でしょうか？', '対応できないです', '対応できそうにありません', '対応可能ではありません']) {
     reset([ok()]); post();
     const inquiry = providerMail()[0];
     threads = [thread(msg(provider, 'Re: ' + inquiry.subject, body))];

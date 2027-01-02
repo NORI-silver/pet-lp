@@ -1083,7 +1083,7 @@ function extReplyText_(body) {
 function extReplyParse_(text) {
   var yes = EXT_YES_RE.test(text), no = EXT_NO_RE.test(text);
   // 確認中や条件付きの回答は、飼い主に受諾と伝える前に運営者が確認する。
-  var pending = /[?？]|確認中|確認(して|いたし|します)|検討中|折り返|返事待ち|(?:できる|可能|対応できる)か|(?:できます|可能です|大丈夫です)(?:か|でしょうか|が|けれど)|(?:なら|でしたら|であれば|場合は|次第|条件付き)/.test(text);
+  var pending = /[?？]|対応(?:でき(?:ない|そうに(?:ない|ありません))|可能(?:では|じゃ)(?:ない|ありません))|確認中|確認(して|いたし|します)|検討中|折り返|返事待ち|(?:できる|可能|対応できる)か|(?:できます|可能です|大丈夫です)(?:か|でしょうか|が|けれど)|(?:なら|でしたら|であれば|場合は|次第|条件付き)/.test(text);
   var ok = pending ? null : yes && !no ? true : no && !yes ? false : null;
   // 単一の明示額だけを料金欄へ。内訳・幅・税別などは元の回答文で伝える。
   var lines = text.split('\n').filter(function (l) { return l.trim() && !freqContactIn_(l); });
