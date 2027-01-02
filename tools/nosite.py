@@ -1,4 +1,4 @@
-# [E][F] 公式サイトへの動線をなくす（Nori 2026-12-02「しつけもシッターも霊園も探偵もトリミングも全部そうして。公式サイトへの動線はなくして、裏側では持っておいて」）。
+# [E][F] 公式サイトへの動線をなくす（運営者 2026-12-02「しつけもシッターも霊園も探偵もトリミングも全部そうして。公式サイトへの動線はなくして、裏側では持っておいて」）。
 # しつけ・シッター・火葬／霊園・ペット探偵・トリミングの事業者の公式サイトへのリンク（カードの名前・「公式サイト ↗」のボタン・施設ページのボタン）を、
 # サイトのどのページからも外す。URL はデータ（tools/*.json の url）にだけ残す（裏側で持つ）。かわりにカードには facility.js が
 # 「このサイトから問い合わせる」を出す（送り先のメールがある事業者だけ。/ext-ids.json、booking/Code.gs の extAsk_）。
@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # 分野 → そのデータ（事業者の url を集める）
-DATA = {"sougi": "sougi_facilities.json", "trainer": "trainers.json", "sitter": "sitters.json", "trim": "grooming.json", "detective": "maigo_private.json", "rojin": "rojin.json", "hotel": "hotels.json"}  # 老犬ホーム・ペットホテルも（Nori 2026-12-04「全部出して」）
+DATA = {"sougi": "sougi_facilities.json", "trainer": "trainers.json", "sitter": "sitters.json", "trim": "grooming.json", "detective": "maigo_private.json", "rojin": "rojin.json", "hotel": "hotels.json"}  # 老犬ホーム・ペットホテルも（運営者 2026-12-04「全部出して」）
 CATS = set(DATA)
 GOV = re.compile(r"(\.lg\.jp|\.go\.jp|\.ed\.jp)$|^(www\.)?(city|town|vill|pref)\.")
 KEEP = re.compile(r"(^|\.)(google\.[a-z.]+|goo\.gl|shiokonbu\.com)$")
@@ -51,7 +51,7 @@ def hosts():
     return hs - ALLOW
 
 
-# 事業者から店のページへのリンクを頼まれ、Nori さんが「その会社だけ出す」と決めた会社（例外。2026-12-14 東京DOGS、決定カード）
+# 事業者から店のページへのリンクを頼まれ、運営者が「その会社だけ出す」と決めた会社（例外。2026-12-14 東京DOGS、決定カード）
 ALLOW = {"tokyo-dogs.com"}
 
 

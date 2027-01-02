@@ -142,7 +142,7 @@
       }).catch(function(){ btn.disabled = false; msg.textContent = "うまく送れませんでした。時間をおいてもう一度お試しください。"; });
     });
   }
-  // ご利用後のアンケート（Nori 2026-11-15「読み込みが少し長いので早くできるように」）：
+  // ご利用後のアンケート（運営者 2026-11-15「読み込みが少し長いので早くできるように」）：
   // メールの「はい、送迎してもらいました」（a=ride&ans=done、アンケートの鍵 sk つき）は、受付の仕組みの返事を待たずにこのページで星の画面を出し、
   // 「送る」で答えを裏で送ってすぐお礼を出す（記録は受付の仕組みの a=survey&ride=done。鍵が合わなければ記録されない）
   function esc(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -159,7 +159,7 @@
     if (f) f.addEventListener("submit", function(e){ e.preventDefault(); sendSurvey(f); });
   }
   if (q.get("a") === "ride" && q.get("ans") === "done" && q.get("sk") && q.get("id") && !q.get("go")) {
-    // 星とえらぶ欄（booking/Code.gs の surveyForm_ と同じ形。Nori 2026-11-15 サイトの使いやすさ、11-16 載せることは利用規約の第9条で）
+    // 星とえらぶ欄（booking/Code.gs の surveyForm_ と同じ形。運営者 2026-11-15 サイトの使いやすさ、11-16 載せることは利用規約の第9条で）
     var stars = function(key, label){
       var t = '<p class="sq">' + label + '</p><div class="stars" role="radiogroup" aria-label="' + label + '">';
       for (var n = 5; n >= 1; n--) t += '<input type="radio" name="' + key + '" value="' + n + '" id="sv_' + key + n + '"><label for="sv_' + key + n + '" aria-label="星' + n + 'つ">★</label>';
@@ -183,7 +183,7 @@
     return;
   }
   // 掲載情報のページ（a=pinfo のログインのあと・a=pinfo_view）は、前に開いたときの画面をこの端末に24時間だけ控えておき、
-  // 開いたらすぐそれを見せて、受付の仕組みの返事が来たら最新に置きかえる（それまでは押せない。Nori 2026-11-15「サイトの読み込みが遅いので早くして」）
+  // 開いたらすぐそれを見せて、受付の仕組みの返事が来たら最新に置きかえる（それまでは押せない。運営者 2026-11-15「サイトの読み込みが遅いので早くして」）
   var CK = "", stale = false;
   if (!q.get("go") && ((q.get("a") === "pinfo" && q.get("s")) || (q.get("a") === "pinfo_view" && q.get("k")))) CK = "go:" + q.get("a") + ":" + (q.get("s") || q.get("k"));
   function show(r){

@@ -1,4 +1,4 @@
-// 表示だけの会社（tools/display_companies.json）はカードに出るが、予約の依頼は送れない（Nori 2026-10-31）
+// 表示だけの会社（tools/display_companies.json）はカードに出るが、予約の依頼は送れない（運営者 2026-10-31）
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
@@ -27,10 +27,10 @@ assert.equal(cards[0].id,'P002');
 assert.ok(cards[0].display_only); assert.equal(cards[0].token,undefined); assert.equal(cards[0].price.amount,4000);
 assert.ok(cards.every(c=>c.display_only && c.token===undefined));
 const shown=cards.filter(c=>c.id!=='P002');
-// お迎えの都道府県に対応している会社だけ（Nori 2026-10-31「大阪の住所で全国の会社が出た」）。お店が遠すぎる会社も外す
+// お迎えの都道府県に対応している会社だけ（運営者 2026-10-31「大阪の住所で全国の会社が出た」）。お店が遠すぎる会社も外す
 const inT=c=>{const d=disp.find(d=>d.id===c.id); return d.areas.includes('東京')||(d.far||[]).includes('東京');};  // お迎えの範囲に上限のない会社（anywhere）は far に入る（tools/display_companies.py の apply_provider）
 assert.ok(shown.length>0 && shown.every(inT));
-// 申し込めない会社（NO_ASK）は出さない（Nori 2026-12-03）
+// 申し込めない会社（NO_ASK）は出さない（運営者 2026-12-03）
 assert.ok(shown.every(c=>!ctx.NO_ASK.includes(c.id)));
 assert.equal(shown.length, disp.filter(c=>!ctx.NO_ASK.includes(c.id)&&!ctx.openDisplayIds_().includes(c.id)&&ctx.displayServes_(c,'東京',point)&&ctx.displayInTime_(c,ctx.selectionRide_(p)['希望日時'],new Date())).length);
 shown.forEach(c=>{ assert.equal(c.token,undefined); assert.equal(c.review,null); });
@@ -54,7 +54,7 @@ assert.deepEqual(call('pickPartners_',r,2).map(x=>x.id),[]);
 // 往復の行き・帰りを別の会社にする候補は出さない
 const round={...p,trip:'往復',return_datetime:when.replace('12:00','15:00'),return_pickup:p.dropoff,return_dropoff:p.pickup};
 assert.equal(call('selectionQuotes_',round).legs,undefined);
-// 大阪のお迎えでは大阪に対応している会社だけ。料金も出る（Nori 2026-10-31）
+// 大阪のお迎えでは大阪に対応している会社だけ。料金も出る（運営者 2026-10-31）
 const sakai={lat:34.573,lng:135.483}, umeda={lat:34.702,lng:135.496};
 const osaka=call('selectionQuotes_',{...p,pref:'大阪府',pickup:'堺市堺区',dropoff:'大阪市北区',route_details:JSON.stringify({km:16,backKm:16,from:sakai,to:umeda,backFrom:umeda,backTo:sakai})});
 assert.ok(osaka.ok && osaka.cards.length>0 && osaka.cards.every(c=>c.display_only));
@@ -79,7 +79,7 @@ assert.equal(pr.local.pickup,Math.ceil(ctx.kmBetween_(shopPt,far)*1.3)*165);
 const tx={id:'X',fare:{base:[2000,5],tiers:[[6,null,200]],tax:'税抜'}};
 pr=call('displayPrice_',tx,{...p,route_details:rd(10)});
 assert.equal(pr.local.ride,Math.ceil(3000*1.1)); assert.ok(/税抜/.test(pr.planNote));
-// 会社ごとの式（Nori 2026-10-31「全ての事業所で違う計算式でもいい」）
+// 会社ごとの式（運営者 2026-10-31「全ての事業所で違う計算式でもいい」）
 // 2026-11-01 にサイトから外した会社（電話・LINEだけ）は、計算の確認用に写しを使う
 const FIX=JSON.parse(fs.readFileSync('tests/fixtures/excluded-companies.json','utf8'));
 const byId=id=>disp.find(c=>c.id===id)||FIX.find(c=>c.id===id);
@@ -124,12 +124,12 @@ const hk=byId('D7847612'), hkp={lat:hk.shop[0],lng:hk.shop[1]};
 assert.equal(call('displayPrice_',hk,{...p,route_details:rd2(7,hkp,hkp)}).local.ride,3310);
 // 料金表がない会社はお見積もり
 assert.equal(ctx.displayPrice_({id:'Y'},p),null);
-// 営業時間・当日予約でしぼる（Nori 2026-10-31）。日本時間で日時を作る
+// 営業時間・当日予約でしぼる（運営者 2026-10-31）。日本時間で日時を作る
 const J=(d,h)=>new Date(Date.UTC(2026,10,d,h-9,0)); // 2026-11-d h時（11/2は月曜）
 const T=(o)=>({hours:'',flex:false,closed:[],lead_days:null,cut:null,...o});
 const f=(c,at,now)=>ctx.displayInTime_(T(c),at,now);
 assert.equal(f({},J(3,12),J(2,8)),true); // 明日以降：分からない会社は出す
-assert.equal(f({},J(2,12),J(2,8)),false); // 当日：当日も受けるとはっきり書いてある会社だけ（Nori 2026-11-02）
+assert.equal(f({},J(2,12),J(2,8)),false); // 当日：当日も受けるとはっきり書いてある会社だけ（運営者 2026-11-02）
 assert.equal(f({lead_days:0},J(2,12),J(2,8)),true);
 assert.equal(f({hours:'8-20'},J(3,21),J(2,8)),false); // お迎えが営業時間の外
 assert.equal(f({hours:'8-20',flex:true},J(3,21),J(2,8)),true); // 時間外も相談できる会社は出す

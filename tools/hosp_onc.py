@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """[E] 動物病院の公式サイトから、腫瘍の診療・細胞診・CT・二次診療・セカンドオピニオンを書いている文だけを tools/hosp_onc.json に入れる
-（Nori 2026-11-30「8歳ラブの後頭部に親指大の固いしこり」→ 症状から病院をしぼれるようにする）。
+（運営者 2026-11-30「8歳ラブの後頭部に親指大の固いしこり」→ 症状から病院をしぼれるようにする）。
 使い方：python3 tools/hosp_onc.py <site_snap の snap-hosp-onc.json> [確認日]
   site_snap.py（.github/workflows/site-snap.yml）が tools/crawl/done_hosp_onc.json（読み直すときは queue-hosp-onc.json に名前を戻す）の
   病院の公式サイトを読んだ結果から、hosp_find.onc_lines が印をつけた行だけを、出どころのURLと確認日つきで残す。

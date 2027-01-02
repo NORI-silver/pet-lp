@@ -1,4 +1,4 @@
-// 事業者カードの決まり（Nori 2026-11-27 00:05）：老犬ホーム・ペットホテルの変換済みカードを、作られたHTMLで調べる。
+// 事業者カードの決まり（運営者 2026-11-27 00:05）：老犬ホーム・ペットホテルの変換済みカードを、作られたHTMLで調べる。
 const fs = require('fs'), path = require('path'), assert = require('assert');
 function walk(d, out) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p, out); else if (e.name === 'index.html') out.push(p); } return out; }
 const root = path.join(__dirname, '..');
@@ -13,14 +13,14 @@ for (const top of ['rojin-home', 'pet-hotel', 'pet-sitter']) {
       const id = f + ' ' + (b.match(/<b>(.*?)<\/b>/) || [])[1];
       assert(!/<details class="pc-d" open/.test(b), id + ': 「詳しく見る」は閉じたまま');
       assert(!/fc-a-star|google\.com\/maps|emg-score/.test(b), id + ': 外部の口コミリンク・押して読み込む口コミは置かない');
-      const allow = /href="https?:\/\/(www\.)?tokyo-dogs\.com\//.test(b);  // 店のページのリンクを頼まれ Nori が「その会社だけ出す」と決めた会社（2026-12-14、tools/nosite.py の ALLOW）
-      if ((top === 'pet-sitter' || top === 'pet-hotel' || top === 'rojin-home') && !allow) assert(!/class="pc-n" href="https?:/.test(b) && !/>公式サイト ↗</.test(b), id + ': シッター・ホテル・老犬ホームは公式サイトへのリンクを出さない（Nori 2026-12-02・12-04）');
+      const allow = /href="https?:\/\/(www\.)?tokyo-dogs\.com\//.test(b);  // 店のページのリンクを頼まれ 運営者 が「その会社だけ出す」と決めた会社（2026-12-14、tools/nosite.py の ALLOW）
+      if ((top === 'pet-sitter' || top === 'pet-hotel' || top === 'rojin-home') && !allow) assert(!/class="pc-n" href="https?:/.test(b) && !/>公式サイト ↗</.test(b), id + ': シッター・ホテル・老犬ホームは公式サイトへのリンクを出さない（運営者 2026-12-02・12-04）');
       else if (!allow) assert(/class="pc-n" href="https?:[^"]+"/.test(b) && />公式サイト ↗</.test(b), id + ': 公式サイトのボタン');
-      // ペットタクシーの料金のリンクは行き先があるときだけ。行き先のない料金ページにはつながない（Nori 2026-11-29）
+      // ペットタクシーの料金のリンクは行き先があるときだけ。行き先のない料金ページにはつながない（運営者 2026-11-29）
       assert(!/class="l" href="\/#form"/.test(b), id + ': 行き先のないタクシー料金リンクは出さない');
       if (top === 'pet-sitter') assert(!/href="\/\?to=/.test(b), id + ': 出張型シッターにはタクシー料金リンクを出さない');
       const head = b.split('pc-d')[0].replace(/<li class="[a-z]+ uc"><b>[^<]*<\/b><span><em>事業者に問い合わせ<\/em><\/span><\/li>/g, '');
-      assert(!/未確認/.test(b.split('pc-d')[0]), id + ': カードに「未確認」は出さない（Nori 2026-12-06・AGENTS.md）');
+      assert(!/未確認/.test(b.split('pc-d')[0]), id + ': カードに「未確認」は出さない（運営者 2026-12-06・AGENTS.md）');
       assert(!/事業者に問い合わせ/.test(head), id + ': 「事業者に問い合わせ」は灰色の札（uc）の形だけで出す');
       const nli = (b.match(/<li class="[a-z]+"><b>/g) || []).length; assert(nli <= 5, id + ': 判断の項目は5つまで（書いていない項目は出さない）');
       if (!/県のページで詳しく見る/.test(b) && /pc-d/.test(b)) assert(/<summary>詳しく見る<\/summary>/.test(b), id + ': 詳しく見る');
@@ -33,11 +33,11 @@ for (const top of ['rojin-home', 'pet-hotel', 'pet-sitter']) {
     }
   }
 }
-// 延長・時間外だけの料金（シッター）は「料金」に出さない。基本料金が分からないときは固定の行に灰色の「未確認」の札を出す（Nori 2026-12-10 方針案）。出典と確認日は詳細が空でも見られる。登録番号の有効期限と空の（・）
+// 延長・時間外だけの料金（シッター）は「料金」に出さない。基本料金が分からないときは固定の行に灰色の「未確認」の札を出す（運営者 2026-12-10 方針案）。出典と確認日は詳細が空でも見られる。登録番号の有効期限と空の（・）
 {
   const fs = require("fs");
   const ak = fs.readFileSync("pet-sitter/akita/index.html", "utf8"), i = ak.indexOf('data-fid="S249"');
-  if (i >= 0) { const b = ak.slice(i, i + 6000); const hd = b.split('pc-d')[0].replace(/<li class="[a-z]+ uc"><b>[^<]*<\/b><span><em>事業者に問い合わせ<\/em><\/span><\/li>/g, ''); assert(!/<b>料金<\/b><span>延長(?!・追加料金など：)/.test(b) && !/未確認/.test(hd) && !/出典：/.test(b), "S249: 延長料金だけを料金に出さない・出典はカードに出さない（Nori 11/30）"); }
+  if (i >= 0) { const b = ak.slice(i, i + 6000); const hd = b.split('pc-d')[0].replace(/<li class="[a-z]+ uc"><b>[^<]*<\/b><span><em>事業者に問い合わせ<\/em><\/span><\/li>/g, ''); assert(!/<b>料金<\/b><span>延長(?!・追加料金など：)/.test(b) && !/未確認/.test(hd) && !/出典：/.test(b), "S249: 延長料金だけを料金に出さない・出典はカードに出さない（運営者 11/30）"); }
   const ai = fs.readFileSync("pet-hotel/aichi/index.html", "utf8");
   assert(!/（・）/.test(ai), "登録番号に空の（・）を出さない");
   if (/第031132号/.test(ai)) assert(/第031132号[^<]{0,12}有効期限：2027-02-23/.test(ai), "登録番号の有効期限を残す");
@@ -71,7 +71,7 @@ for (const top of ['rojin-home', 'pet-hotel', 'pet-sitter']) {
 assert(rojin > 100 && hotels > 1000 && sitters > 500, `変換されたカードが少ない rojin=${rojin} hotel=${hotels} sitter=${sitters}`);
 console.log(`card-policy OK cards=${cards} rojin=${rojin} hotel=${hotels} sitter=${sitters}`);
 
-// 出典と確認日はデータにだけ持ち、カードの「詳しく見る」には出さない（Nori 2026-11-30「出典公式サイトとかは裏側で持っておいて。表には出さないで」）
+// 出典と確認日はデータにだけ持ち、カードの「詳しく見る」には出さない（運営者 2026-11-30「出典公式サイトとかは裏側で持っておいて。表には出さないで」）
 {
   const fs2 = require("fs"), path2 = require("path");
   const bare = [];
@@ -96,7 +96,7 @@ console.log(`card-policy OK cards=${cards} rojin=${rojin} hotel=${hotels} sitter
   assert(!blk.includes("老犬ホーム・老猫ホーム"), "R-HT003 の古い記載が残っている");
 }
 
-// R-HT003：「現在休止中」は公式サイトのトップで 2026-11-27 に確かめた記載。カードには記載だけ出し、出典URLと確認日はデータに持つ（Nori 11/30）。
+// R-HT003：「現在休止中」は公式サイトのトップで 2026-11-27 に確かめた記載。カードには記載だけ出し、出典URLと確認日はデータに持つ（運営者 11/30）。
 {
   const f2 = require("fs"), p2 = require("path");
   const t3 = f2.readFileSync(p2.join(__dirname, "..", "rojin-home", "iwate", "index.html"), "utf8");  // 2026-11-30 岩手のページができ、くわしい中身は県のページのカードにある

@@ -1,6 +1,6 @@
 # お金を取らない情報ページ「ペットが亡くなったら（火葬・葬儀・霊園）」（/sougi/）。gen_areas.py が読み込んで使う。
-# Nori 2026-11-02「葬儀・霊園のページを作る」→ 同日「びっくりするくらい薄い」で本文を充実。
-# 守ること：順位・おすすめなし。電話番号なし。民間の火葬場・霊園・納骨堂は Nori 2026-11-02「供養場？火葬場？この辺りも紹介できた方がいい」で
+# 運営者 2026-11-02「葬儀・霊園のページを作る」→ 同日「びっくりするくらい薄い」で本文を充実。
+# 守ること：順位・おすすめなし。電話番号なし。民間の火葬場・霊園・納骨堂は 運営者 2026-11-02「供養場？火葬場？この辺りも紹介できた方がいい」で
 # 載せる（tools/sougi_facilities.json、公式サイトに書いてある名前・市区町村・できること・公式サイトに書いてある料金だけ。並びは市区町村順）。
 # 言い方はやさしく（「死体」などのことばは自分の文では使わない。ペットは家族）。
 # 料金の数字は、自治体（tools/sougi.json）と民間の施設（tools/sougi_facilities.json）の公式ページに書いてある数字だけを使う。
@@ -34,7 +34,7 @@ def _card(e, c):
         lines += f'<small><b class="sg-k">お骨</b>{e(c["bone"])}</small>'
     tag = f'<span class="sg-tag sg-{e(c.get("k", "unk"))}">{e(KIND.get(c.get("k"), ""))}</span>' if c.get("k") else ""
     return (f'<div class="emg-item emg-co"><a href="{e(c["u"])}" target="_blank" rel="noopener"><b>{e(c["city"])}：{e(c["t"])}</b></a>'
-            f'{tag}{lines}</div>')  # 出典・確認日はデータにだけ（Nori 2026-11-30「表には出さないで」）
+            f'{tag}{lines}</div>')  # 出典・確認日はデータにだけ（運営者 2026-11-30「表には出さないで」）
 
 
 def _fcard(e, f):
@@ -46,11 +46,11 @@ def _fcard(e, f):
     import gen_sougi_fac  # 施設ページ（試しの30施設）があれば、カードからつなぐ
     more = f'<a class="emg-taxi" href="{gen_sougi_fac.href(f)}">{e(f["name"])}のくわしい情報（できること・料金の比較）→</a>' if f["id"] in gen_sougi_fac.IDS else ""
     # 施設ページのない施設も、公式サイトに書いてあるくわしい項目（more）をカードの中に出す（県のページを濃くする。2026-11-15）
-    # 来てくれる地域・受付・受ける動物は、カードの行（🚗・🕒・🐾）に出して、さがす欄の「どこで」「いつ」で使う（Nori 2026-11-22「マッチング精度を上げられるように」）
+    # 来てくれる地域・受付・受ける動物は、カードの行（🚗・🕒・🐾）に出して、さがす欄の「どこで」「いつ」で使う（運営者 2026-11-22「マッチング精度を上げられるように」）
     rows, rest = "", []
     for x in f.get("more", []):
         k = x["k"]
-        if k.endswith("出典") or str(x.get("v", "")).startswith("http"): continue  # 出典はデータにだけ持ち、カードには出さない（Nori 2026-11-30）
+        if k.endswith("出典") or str(x.get("v", "")).startswith("http"): continue  # 出典はデータにだけ持ち、カードには出さない（運営者 2026-11-30）
         if re.search(r"来てくれる|対応エリア|訪問エリア|お迎えの地域|出張エリア", k): lab = "来てくれる地域"
         elif re.fullmatch(r"受付(時間)?|受付・(営業|休み)|営業(時間)?|いつ", k):
             if f.get("reception"): continue  # 受付時間（reception）があればそちらを出す
@@ -329,7 +329,7 @@ def render(ctx):
 
 
 def review_rows():
-    """口コミの場所を探すことば（booking/Code.gs の EMG_REVIEWS に足す）。Nori 2026-11-08「グーグルのやつ、つけといて。各社のね」"""
+    """口コミの場所を探すことば（booking/Code.gs の EMG_REVIEWS に足す）。運営者 2026-11-08「グーグルのやつ、つけといて。各社のね」"""
     return [f for f in F["facilities"] if f.get("review_query")]
 
 

@@ -1,4 +1,4 @@
-// 会社がお返事を取り下げると、お客さまはその内容で予約できなくなる（Nori 2026-11-08）
+// 会社がお返事を取り下げると、お客さまはその内容で予約できなくなる（運営者 2026-11-08）
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const sent=[],rows={};
 const ctx=vm.createContext({Date,JSON,Math,Number,String,Object,Array,isFinite,isNaN,

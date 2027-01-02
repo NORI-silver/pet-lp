@@ -1,4 +1,4 @@
-/* 施設カードを Airbnb 風に（Nori 2026-12-27「事業者のカードとかは」）：枠と影をなくし、写真は角の丸い大きな1枚、
+/* 施設カードを Airbnb 風に（運営者 2026-12-27「事業者のカードとかは」）：枠と影をなくし、写真は角の丸い大きな1枚、
    名前は太字・場所は灰色、行は灰色の小さな見出し＋値、料金は太字。中身（行・ボタン・リンク）は変えない。tools/sheet.py が入れる */
 body .fc.cs{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
 body .fc.cs .cs-ph,body .fc.cs .cs-ph0{margin:0 0 2px;border-radius:14px;overflow:hidden}

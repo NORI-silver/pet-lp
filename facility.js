@@ -59,7 +59,7 @@ function staff(){ try { return localStorage.getItem("petStaff") === "1"; } catch
 function extOk(cat, fid){ return !!fid && (EXT.on || staff()) && (EXT.no || []).indexOf(fid) < 0 && (EXT.off || []).indexOf(fid) < 0 && (EXT.all || (EXT.ids[cat] || []).indexOf(fid) >= 0); }
 function canSend(card){ return card.getAttribute("data-partner") === "1" || extOk(card.getAttribute("data-cat"), card.getAttribute("data-fid")); }
 
-// 申し込みを行き止まりにしない（Nori 2026-12-23「申し込みが受け付けられない状態を撲滅」）：この施設に届けられないときは、同じ内容でほかの施設に1タップで聞ける
+// 申し込みを行き止まりにしない（運営者 2026-12-23「申し込みが受け付けられない状態を撲滅」）：この施設に届けられないときは、同じ内容でほかの施設に1タップで聞ける
 function askChain(x){
 var me = x.card.getAttribute("data-fid") || "", tried = [me], ms = x.ms, sd = x.sd, alt = x.alt;
 var send = function(fid, fname){
@@ -107,7 +107,7 @@ var extReady = false;
 function askBtns(){
 cards.forEach(function(card){
 var cat = card.getAttribute("data-cat");
-// このサイトから申し込めないカードは出さない（Nori 2026-12-23「申し込みが受け付けられない状態を撲滅」）。送り先の一覧を読めたときだけ
+// このサイトから申し込めないカードは出さない（運営者 2026-12-23「申し込みが受け付けられない状態を撲滅」）。送り先の一覧を読めたときだけ
 if (extReady && NOSITE[cat] && CONF[cat] && !canSend(card)) { var g = card.closest(".fr"); card.remove(); if (g) { var n = g.querySelectorAll("[data-cat]").length, sm = g.querySelector(".fr-h small"); if (!n) g.remove(); else if (sm) sm.textContent = n + "件"; } return; }
 if (!NOSITE[cat] || !CONF[cat] || card.querySelector(".fac-ask") || !canSend(card)) return;
 var slot = card.querySelector(".ux-c-a"), q = el("button", "fac-ask", "このサイトから問い合わせる"); q.type = "button"; { var sm = el("small", "", "1分・無料・電話不要"); sm.style.cssText = "display:block;font-weight:600;font-size:.74rem;opacity:.95;margin-top:2px"; q.appendChild(sm); }

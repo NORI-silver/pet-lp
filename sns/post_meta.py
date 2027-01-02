@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Instagram と Threads に、毎日1本ずつ出す（ペットのくらし窓口：Instagram pet.kurashi・Threads）。
 
-[B] SNS。2026-11-13 Nori「無料枠でやって」→ Meta の公式のしくみ（無料）で自動にする。
+[B] SNS。2026-11-13 運営者「無料枠でやって」→ Meta の公式のしくみ（無料）で自動にする。
 - sns/posts.json の投稿を、まだ出していない順に1本出す（Xとは別に数える）。記録は sns/state.json の "ig"・"threads"。
-- 写真はサイトの写真（https://pet.shiokonbu.com/<photo>）。文字やロゴ入りの画像は使わない（Nori 2026-11-02）。
-- リンクは貼らない（Nori 2026-11-02）。文の決まりは schedule_x.py の BAN で確かめる。
+- 写真はサイトの写真（https://pet.shiokonbu.com/<photo>）。文字やロゴ入りの画像は使わない（運営者 2026-11-02）。
+- リンクは貼らない（運営者 2026-11-02）。文の決まりは schedule_x.py の BAN で確かめる。
 - キーは GitHub の Secret（META_IG_TOKEN・META_THREADS_TOKEN）。ないときは何もしないで終わる。
 - Instagram と Threads は予約ができないので、毎日20時に GitHub Actions がその場で出す（.github/workflows/sns-meta.yml）。
 
@@ -88,7 +88,7 @@ def post_threads(token, p):
         sys.exit(f"Threads のアカウントが違います: {me.get('username')}")
     text = text_threads(p)
     check(text)
-    # 写真か動画は必ず入れる（Nori 2026-11-15「写真か動画は絶対いれて」）
+    # 写真か動画は必ず入れる（運営者 2026-11-15「写真か動画は絶対いれて」）
     if not p.get("photo"):
         sys.exit(f"投稿{p['no']}に写真がありません")
     args = {"media_type": "IMAGE", "image_url": SITE + p["photo"], "text": text, "alt_text": p.get("alt") or p["tag"]}

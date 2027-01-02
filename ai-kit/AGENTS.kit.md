@@ -1,7 +1,7 @@
 <!-- AI-KIT:START（ai-kit/install.py が入れる。直すときは pet-lp の ai-kit/AGENTS.kit.md を直して入れ直す） -->
 ## AIチームの共通の決まり（AI-KIT。{{OWNER}} さんのどの事業でも同じ）
 
-このリポジトリでは、Claude・ChatGPT（Codex）・Gemini のどれも、次の決まりと体制で動きます（Nori 2026-11-22「カタナとかほかのサービスでもこの体制撮れるようにしてくれる」）。体制図は `docs/ai/framework/org-chart.md`、型は `docs/ai/framework/README.md`、この事業での記入は `docs/ai/operating.md`、設定は `ai-kit.json`。
+このリポジトリでは、Claude・ChatGPT（Codex）・Gemini のどれも、次の決まりと体制で動きます（運営者 2026-11-22「カタナとかほかのサービスでもこの体制撮れるようにしてくれる」）。体制図は `docs/ai/framework/org-chart.md`、型は `docs/ai/framework/README.md`、この事業での記入は `docs/ai/operating.md`、設定は `ai-kit.json`。
 
 ### 判断の土台
 いちばん先に `docs/ai/vision.md`（{{OWNER}} さんのビジョンと共通方針。原文のまま、全事業共通）を読む。決まりにない場面は、この方針から考える。

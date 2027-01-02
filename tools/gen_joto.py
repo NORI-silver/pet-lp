@@ -1,5 +1,5 @@
 # [B] お金を取らない情報ページ「保護犬・保護猫を迎える（譲渡・里親）」（/joto/ と /joto/<県>/）。gen_areas.py が読み込んで使う。
-# Nori 2026-11-14「そうしよう」（保護シェルター・譲渡のページと都道府県ごとのページ）。
+# 運営者 2026-11-14「そうしよう」（保護シェルター・譲渡のページと都道府県ごとのページ）。
 # 検索：「犬の里親」月12,100・「保護犬 譲渡会」「保護猫 譲渡会」月6,600・「犬 シェルター」月720・「保護犬 条件」月320（キーワードプランナー 2026-11-14）。
 # 読みに来る人が知りたいこと：どこで迎えられるか（県・市の動物愛護センター＝公的なシェルター）、条件（年齢・住まい・家族・講習）、費用、譲渡会。
 # 守ること：都道府県・政令市の公式ページの情報だけ（tools/joto.json、項目ごとに公式ページのリンク）。書いていないことは書かない。
@@ -23,12 +23,12 @@ ITEMS = [dict(c, prefs=[c["pref"]]) for c in J["centers"]]
 def _kind(c):
     return f'{c["city"]}（{c.get("kind") or "政令指定都市"}）' if c.get("city") else f'{c["pref"]}（都道府県）'
 
-# 市のページ（/joto/<県>/<市>/）。条件が5つ以上書いてある市だけ（薄いページは作らない。Nori 2026-11-14）。
+# 市のページ（/joto/<県>/<市>/）。条件が5つ以上書いてある市だけ（薄いページは作らない。運営者 2026-11-14）。
 import gen_dogrun
 PSLUG = gen_dogrun.PSLUG
 _MUNI = {(m["pref"], m["name"]): m["slug"] for m in json.load(open(os.path.join(_D, "municipalities.json"), encoding="utf-8"))}
 CITY_MIN = 5
-# 市のページは「そのページだけの字数」（tools/thin_gate.py と同じ数え方）が足りるときだけ作る（Nori 2026-11-14「そもそも薄い記事作らないで」）。
+# 市のページは「そのページだけの字数」（tools/thin_gate.py と同じ数え方）が足りるときだけ作る（運営者 2026-11-14「そもそも薄い記事作らないで」）。
 # 足りない市は tools/joto_city_fold.json に入れ、県のページのカードにだけ載せる（前にあったURLは県のページへ移す案内だけ）。
 CITY_MIN_CHARS = 1000  # サイト全体ではひな形の文がもっと多いので、900字より少し余裕をみる
 _FOLD_F = os.path.join(_D, "joto_city_fold.json")
@@ -99,7 +99,7 @@ def card(e, c):
             + icon_rows(e, c["conds"])
             + (f'<p class="jt-h">あわせて見る</p><ul class="jt-l">{links}</ul>' if links else "")
             + (f'<p class="jt-more"><a href="{city_href(c)}">{e(c["city"])}で迎えるときの条件をくわしく見る →</a></p>' if city_href(c) and not c.get("_nolink") else "")
-            + '</div>')  # 確認日はデータにだけ（Nori 2026-11-30）
+            + '</div>')  # 確認日はデータにだけ（運営者 2026-11-30）
 
 CSS = """<style>
 .jt-card .jt-h{font-size:.76rem;font-weight:700;color:var(--ink-2);margin:10px 0 2px}

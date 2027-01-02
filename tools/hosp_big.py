@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""[E] 動物病院の公式サイトから、大型犬の受け入れ・設備を書いている文だけを tools/hosp_big.json に入れる（Nori 2026-11-30「動物病院のフィルターに大型犬可をいれたい。25kg-35kg. 35-45kg, 45以上とか」）。
+"""[E] 動物病院の公式サイトから、大型犬の受け入れ・設備を書いている文だけを tools/hosp_big.json に入れる（運営者 2026-11-30「動物病院のフィルターに大型犬可をいれたい。25kg-35kg. 35-45kg, 45以上とか」）。
 使い方：python3 tools/hosp_big.py <site_snap の snap-hosp-large.json> [確認日]
   site_snap.py（.github/workflows/site-snap.yml）が tools/crawl/done_hosp_large.json（読み直すときは queue-hosp-large.json に名前を戻す）の病院の公式サイトを読んだ結果から、
   hosp_find.big_lines が受け入れの文と見た行（料金・病気・ホテルの行は外す）だけを、出どころのURLと確認日つきで残す。

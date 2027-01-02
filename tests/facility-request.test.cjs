@@ -1,4 +1,4 @@
-// 施設もタクシーと同じ形（Nori 2026-11-29 決定カード）：問い合わせでは施設にお名前・メールを伝えず、施設の返事 → 飼い主さまが申し込んだ時点で確定して伝える
+// 施設もタクシーと同じ形（運営者 2026-11-29 決定カード）：問い合わせでは施設にお名前・メールを伝えず、施設の返事 → 飼い主さまが申し込んだ時点で確定して伝える
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const sheets={};
 function sheet(name,head){ if(!sheets[name]) sheets[name]={rows:[head]}; const S=sheets[name];

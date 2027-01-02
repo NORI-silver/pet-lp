@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""[B] 登録一覧の事業者の公式サイトをさがす（Nori 2026-11-22「漏れ一切なくね」）。
+"""[B] 登録一覧の事業者の公式サイトをさがす（運営者 2026-11-22「漏れ一切なくね」）。
 tools/crawl/search_*.json（[{"id","q"}...]）を、シャード（argv[2]/argv[3]）ごとに1件ずつ検索して、見出しとURLを out/search_<shard>.json に書く。
 何も送らない。結果のどれが公式サイトかは人（AI）が決める。.github/workflows/reg-search.yml から動かす。
 """

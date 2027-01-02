@@ -1,4 +1,4 @@
-// 送迎のあとの確認（Nori 2026-11-01「キャンセルを直接事業者に伝えられたら、こっちは判断できない」）
+// 送迎のあとの確認（運営者 2026-11-01「キャンセルを直接事業者に伝えられたら、こっちは判断できない」）
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');

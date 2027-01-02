@@ -1,17 +1,17 @@
-# [C] 事業者カードに写真を出す（Nori 2026-11-16「事業者カードへの写真表示 実装指示」）。gen_areas.py の最後（cardskin.py のあと）に動く。
+# [C] 事業者カードに写真を出す（運営者 2026-11-16「事業者カードへの写真表示 実装指示」）。gen_areas.py の最後（cardskin.py のあと）に動く。
 #
 # 写真の元は tools/photos.json だけ（使ってよいと確かめた写真。手で写さない：tools/photo_import.py が入れる）。並び順は
 #   1. owner   … 事業者が自分で登録した写真（掲載情報のページ・メールで受け取ったもの）
 #   2. permit  … 事業者が「サイトの写真を使ってよい」と言ってくれた（tools/photo_permits.json に記録）→ 公式サイトから取ってきた写真
 #   3. license … 公式サイトの決まりで転載を許している（CC BY・政府標準利用規約など）。出どころの表示（写真：◯◯）を付ける
-# 写真のないカードは、共通の枠（足あとのアイコンだけ。汎用の「イメージ」写真は使わない）を出す（Nori 同日「掲載可能な写真がない場合は共通のプレースホルダー」）。
+# 写真のないカードは、共通の枠（足あとのアイコンだけ。汎用の「イメージ」写真は使わない）を出す（運営者 同日「掲載可能な写真がない場合は共通のプレースホルダー」）。
 # 写真は 全体を縮めた webp（1枚 20〜40KB）、loading="lazy"。横にスワイプで切りかえ（CSS だけ、JSなし）。何度動かしても同じ（cp の印）。
 import json, os, re, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKIP_DIRS = ("hinan", "tools", "img", "lib", "node_modules", "jichitai", "guide", "terms", "partner", "contact", "go", "sns")
 ORDER = {"owner": 0, "permit": 1, "license": 2}
-PLACEHOLDER_ON = True  # 写真のないカードに共通の枠を出す（Nori 2026-11-16 の指示4）。やめるときは False
+PLACEHOLDER_ON = True  # 写真のないカードに共通の枠を出す（運営者 2026-11-16 の指示4）。やめるときは False
 
 PAW = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23e3cdb9'%3E"
        "%3Cellipse cx='32' cy='42' rx='13' ry='11'/%3E%3Cellipse cx='16' cy='28' rx='5.5' ry='7'/%3E%3Cellipse cx='48' cy='28' rx='5.5' ry='7'/%3E"
@@ -51,7 +51,7 @@ CK_JS = '<script src="/cut.js" defer></script>'
 
 _KINDS = None
 def kind_label(path):
-    """写真1枚の種類の言葉（外観・室内…）。tools/photo_kinds.json にあるものだけ。なければ空（Nori 2026-12-06：外観・室内・居室などを見て選びたい）。"""
+    """写真1枚の種類の言葉（外観・室内…）。tools/photo_kinds.json にあるものだけ。なければ空（運営者 2026-12-06：外観・室内・居室などを見て選びたい）。"""
     global _KINDS
     if _KINDS is None:
         try:
@@ -179,7 +179,7 @@ def front(h):
 
 def _front(h, pat, key):
     """写真のあるカード・情報の多いカードを、同じ並び（横スワイプの列・一覧）の先頭へ。
-    Nori 2026-11-22「写真付きとかの事業者は一番前に動かしてね」。同じなら元の順（安定な並べかえ）。"""
+    運営者 2026-11-22「写真付きとかの事業者は一番前に動かしてね」。同じなら元の順（安定な並べかえ）。"""
     blks = []
     for m in pat.finditer(h):
         if blks and m.start() < blks[-1][1]: continue

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""[D] サイト・データ・提携先の食い違いの自動点検（Nori 2026-11-14「こんごこのようなことがないようにたいさくしてください」）。
+"""[D] サイト・データ・提携先の食い違いの自動点検（運営者 2026-11-14「こんごこのようなことがないようにたいさくしてください」）。
 
 2026-11-14 の全体点検で見つかった食い違いが、もう一度起きたら止める。PRごとに .github/workflows/seo-check.yml で動く。
 何も送らない・何も書き換えない。NG が1件でもあれば終了コード1。
@@ -9,9 +9,9 @@
 見ること：
  1. 受付中の提携先（booking/Code.gs の OPEN_PARTNERS）が、候補カードのデータ（display_companies.json）にあり、
     料金表に税込・税別が入っていて（料金表があるとき）、お店の場所があり、
-    運送の届出（黒ナンバー・緑ナンバー）が licenses.json に入っている（白ナンバーとは提携しない。Nori 2026-11-12）
+    運送の届出（黒ナンバー・緑ナンバー）が licenses.json に入っている（白ナンバーとは提携しない。運営者 2026-11-12）
  2. 申し込みで答えてもらったお迎えの範囲（display_companies.py の PROVIDER の radius_km）と、お迎えの都道府県（areas）が合っている
-    （お店の県でもなく、県庁所在地がお店から 範囲＋60km より遠い県は届かない県として NG。PROVIDER の areas_ok に入れた県は、Nori さんの判断待ちなどで見送る）
+    （お店の県でもなく、県庁所在地がお店から 範囲＋60km より遠い県は届かない県として NG。PROVIDER の areas_ok に入れた県は、運営者の判断待ちなどで見送る）
  3. ページの「全国◯社」「◯社のうち」の社数が、いまのデータの数とずれていない（手で書いた社数が古くなるのを止める）
  4. 迎えに行ける会社が1社もない県（トップの選択欄から消える県）の県ページに、「上のフォームでさがせます」と書いていない
  5. 提携先の候補カード（CO_SITE・CREDS）に、受付中の提携先の届出が入っている
@@ -72,7 +72,7 @@ for did, pv in PROVIDER.items():
         if a == home or a in pv.get("areas_ok", []) or a not in CAP: continue
         d = km(c["shop"], CAP[a])
         if d > r + 60:
-            NG.append(f"{c['name']}：お迎えは{r}kmまでなのに、お迎えの都道府県に{a}が入っている（県庁まで{d:.0f}km）。届かない県は外すか、Noriさんに確かめて areas_ok に入れる")
+            NG.append(f"{c['name']}：お迎えは{r}kmまでなのに、お迎えの都道府県に{a}が入っている（県庁まで{d:.0f}km）。届かない県は外すか、運営者に確かめて areas_ok に入れる")
 for pid, did in OPEN.items():
     if did in DI and not (PROVIDER.get(did) or {}).get("radius_km"):
         WARN.append(f"{DI[did]['name']}：申し込みのお迎えの範囲（km）が PROVIDER の radius_km に入っていない")
