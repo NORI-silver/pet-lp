@@ -19,7 +19,7 @@ test('rojin cards: review box only for verified place ids, explicit unknown othe
    cards++;had=true;
    const box=seg.includes(`<div class="emg-score" data-id="${id}" data-rg="1"></div>`);
    if(ok.has(id)){assert.ok(box,`${f} ${id} verified: needs box`);boxes++;}
-   else{assert.ok(!box,`${f} ${id} not verified: no box`);assert.ok(!seg.replace(/<li class="[a-z]+ uc"><b>[^<]*<\/b><span><em>未確認<\/em><\/span><\/li>/g,'').includes('未確認'),`${f} ${id} must not say 未確認 outside the field chips`);unk++;}
+   else{assert.ok(!box,`${f} ${id} not verified: no box`);assert.ok(!seg.replace(/<li class="[a-z]+ uc"><b>[^<]*<\/b><span><em>事業者に問い合わせ<\/em><\/span><\/li>/g,'').includes('未確認'),`${f} ${id} must not say 未確認 outside the field chips`);unk++;}
    assert.ok(!/google\.com\/maps/.test(seg),`${f} ${id} has no outside map link`);
   });
   if(had&&boxes)assert.ok(/<script src="\/reviews\.js"/.test(s)||!seg_has_box(s),f+' loads reviews.js');
