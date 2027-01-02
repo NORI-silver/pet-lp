@@ -1,4 +1,4 @@
-"""[B] Nori 2026-11-16「具体的な避難場所の情報ないし」：全国の指定避難所を市区町村ごとの小さなJSONにする。
+"""[B] 運営者 2026-11-16「具体的な避難場所の情報ないし」：全国の指定避難所を市区町村ごとの小さなJSONにする。
 元は国土地理院「指定緊急避難場所・指定避難所データ」（https://www.gsi.go.jp/bousaichiri/hinanbasho.html）。
 団体コードごとに分けた写し（github.com/motohasystem/jp-shelter-api、MIT）の docs/api/v0/evacuation を読む。
 使い方：python3 tools/build_hinan_shelters.py <jp-shelter-api のフォルダ> .

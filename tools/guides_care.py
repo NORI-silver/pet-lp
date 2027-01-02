@@ -1,5 +1,5 @@
 # 老犬ホーム・ドッグトレーナー・ペットシッターの「えらび方・頼み方」の記事（/rojin-home/・/dog-trainer/・/pet-sitter/ の一覧と対になる、お金を取らない情報の記事）。
-# Nori 2026-11-02「一覧表は一覧でいいけど、記事も拡充してね」。
+# 運営者 2026-11-02「一覧表は一覧でいいけど、記事も拡充してね」。
 # 守ること：法律・自治体・協会・各グループの公式サイトの情報だけ。料金の金額・順位・おすすめ・電話番号は書かない。
 # 旅行業法の言葉（手配・取り次ぎ・代理）は使わない。写真は今ある写真を借りている（まとめて画像を頼むときに入れる）。
 
@@ -26,7 +26,7 @@ AVSAB = ("American Veterinary Society of Animal Behavior「Humane Dog Training P
 AVSAB_DOM = ("American Veterinary Society of Animal Behavior「Position Statement on the Use of Dominance Theory」", "https://avsab.org/wp-content/uploads/2019/01/Dominance_Position_Statement-download.pdf")
 YOKOHAMA_TRAIN = ("横浜市「第一種動物取扱業」（訓練の業の内容）", "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/pet-dobutsu/aigo/tokutei/handling.html")
 
-# [B] 2026-11-03 Nori「ユニーク性と内容のリッチさを追求」→ 一覧のデータ（tools/rojin.json・trainers.json・sitters.json）を数えて分かったことを記事に入れる。
+# [B] 2026-11-03 運営者「ユニーク性と内容のリッチさを追求」→ 一覧のデータ（tools/rojin.json・trainers.json・sitters.json）を数えて分かったことを記事に入れる。
 # 施設の名前・料金は出さず、数だけ（数字は生成のたびにデータから自動）。
 import json as _json, os as _os, re as _re
 import guides_breed as _GB  # 犬種・体重の「うちの子で見る」（2026-11-14）

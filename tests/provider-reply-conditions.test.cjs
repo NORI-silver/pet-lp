@@ -16,20 +16,20 @@ test('oppotoは公式サイトの記載だけを出し、送迎・しつけの�
   assert.ok(!/しつけ/.test(h.services));
   const page = read('pet-hotel/shiga/index.html');
   assert.ok(!/chatgpt\.site/.test(page) && !/chatgpt\.site/.test(read('find-data/pet-hotel/shiga.json')) && !/chatgpt\.site/.test(read('webmcp/data.json')));
-  const from = page.indexOf('dogsalon oppoto</b></span><p class="pc-loc pin">');  // 公式サイトへのリンクは外した（Nori 2026-12-04「全部出して」・tools/nosite.py）
+  const from = page.indexOf('dogsalon oppoto</b></span><p class="pc-loc pin">');  // 公式サイトへのリンクは外した（運営者 2026-12-04「全部出して」・tools/nosite.py）
   assert.ok(from > 0, 'oppotoのカードが見つかる');
   const card = page.slice(from, page.indexOf('ここまでペットタクシーで行く', from));
   const txt = card.replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(txt, /10km|月曜|しつけ|無料送迎/);
   assert.match(txt, /1泊5,500円〜/);  // ¥ は「円」にそろえる（書き方の決まり 2026-11-30）
-  assert.doesNotMatch(txt, /送迎\s*未確認/); // 書いていない項目は行ごと出さない（Nori 2026-11-29）
+  assert.doesNotMatch(txt, /送迎\s*未確認/); // 書いていない項目は行ごと出さない（運営者 2026-11-29）
 });
 test('青森のわんぷろは公式サイトの1件にだけ施設写真を掲載する', () => {
   const result = cards('find-data/dog-trainer/aomori.json').filter(x => x.includes('わんぷろ'));
   assert.equal(result.length, 1);
   assert.match(result[0], /data-fid="T006"/);
   assert.match(result[0], /\/img\/fac\/trainer\/T006_1\.webp/);
-  assert.doesNotMatch(result[0], /href="https:\/\/wanpro-dog\.jp\//); // 公式サイトへのリンクは出さない（Nori 2026-12-02）
+  assert.doesNotMatch(result[0], /href="https:\/\/wanpro-dog\.jp\//); // 公式サイトへのリンクは出さない（運営者 2026-12-02）
 });
 test('ひまわりはカメラ設置なしを表示し、ライブ視聴には含めない', () => {
   const card = cards('find-data/rojin-home/ibaraki.json').find(x => x.includes('data-fid="R004"'));

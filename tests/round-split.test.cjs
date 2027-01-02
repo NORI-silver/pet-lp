@@ -1,4 +1,4 @@
-// 往復を行きと帰りで別の会社に頼む（Nori 2026-10-31「往復はそれぞれ別の会社に頼めるようにして」）
+// 往復を行きと帰りで別の会社に頼む（運営者 2026-10-31「往復はそれぞれ別の会社に頼めるようにして」）
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');

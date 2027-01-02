@@ -1,5 +1,5 @@
 // 公式ページに料金が書かれていないドッグランを「無料」にしない（不在は無料の根拠にならない）。
-// 書いていない項目は行ごと出さない（「未確認」「不明」とは出さない。Nori 2026-11-29、AGENTS.md の [unknown]）
+// 書いていない項目は行ごと出さない（「未確認」「不明」とは出さない。運営者 2026-11-29、AGENTS.md の [unknown]）
 const fs = require('fs'), assert = require('assert');
 const d = JSON.parse(fs.readFileSync('tools/dogrun.json', 'utf8'));
 const L = Array.isArray(d) ? d : Object.values(d).find(Array.isArray);

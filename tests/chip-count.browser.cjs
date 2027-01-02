@@ -1,5 +1,5 @@
 // 押した条件のボタンの（N件）＝そのとき出ている結果の数、を全部の分野のページで実際にブラウザで押して確かめる。
-// Nori 2026-11-30「選択すると件数がかわるのはなぜ？」「他のカテゴリも全部確認して」。前は押したボタンだけ「外したときの数」を出していた。
+// 運営者 2026-11-30「選択すると件数がかわるのはなぜ？」「他のカテゴリも全部確認して」。前は押したボタンだけ「外したときの数」を出していた。
 // 使い方：node tests/chip-count.browser.cjs（playwright と chromium が要る。CI では seo-check.yml が入れて動かす）
 const http = require('http'), fs = require('fs'), path = require('path');
 let chromium; try { ({chromium} = require('playwright')); } catch (e) { console.log('skip: playwright がない'); process.exit(0); }

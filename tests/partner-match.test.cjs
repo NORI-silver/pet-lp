@@ -28,7 +28,7 @@ assert.equal(ck(nerima, req({ '_route': { from:{ lat:35.70, lng:139.70 } } })).n
 assert.ok(ck({ via:false }, req({ '経由地':'渋谷駅' })).ng.includes('途中で寄る'));
 assert.ok(ck({}, req({ '経由地':'渋谷駅' })).ask[0].includes('渋谷駅'));
 assert.equal(ck({ via:true }, req({ '経由地':'渋谷駅' })).ask.length, 0);
-// 組み合わせ：大型犬4頭＋大人2人は、4頭のときの大人の人数で決める（Nori 2026-11-10）
+// 組み合わせ：大型犬4頭＋大人2人は、4頭のときの大人の人数で決める（運営者 2026-11-10）
 const bigs = (k, riders, o = {}) => req({ 'ペット数':k, '体重kg':30, '同乗人数': riders + '人', 'ペットJSON': pets(Array(k).fill({ species:'犬', weight:'30' })), ...o });
 const van4 = { pets:5, maxBig:9, combo:[2, 2, 2, 1, 0] };
 assert.ok(ck(van4, bigs(4, 2)).ng.some(x => x.includes('大型犬4頭と大人2人')));
@@ -52,7 +52,7 @@ assert.ok(ck(able, care(12, ['酸素や点滴などの医療機器がある'])).
 assert.ok(ck({ ...able, careTools:'介護用マット・クッション' }, care(12, ['酸素や点滴などの医療機器がある'])).ask.some(x => x.includes('酸素ボンベ')));
 assert.ok(ck({ ...able, careKg:Infinity, careStaff:1 }, care(32, ['歩けない（抱っこで運ぶ）'])).ask.some(x => x.includes('1人で')));
 assert.ok(ck({ careTri:false }, care(5, [])).ng.includes('介護が必要な子'));
-// 新しい申し込み：介護は大型犬（30kg以上）を運べるかだけで決める。小さい子は飼い主さんが抱っこできるので問わない（Nori 2026-11-10）
+// 新しい申し込み：介護は大型犬（30kg以上）を運べるかだけで決める。小さい子は飼い主さんが抱っこできるので問わない（運営者 2026-11-10）
 assert.equal(ck({ careTri:true, careBigSet:true, careBig:false }, care(8, ['寝たきり（担架やマットで運ぶ）'])).ng.filter(x => /介護/.test(x)).length, 0);
 assert.ok(ck({ careTri:true, careBigSet:true, careBig:false }, care(32, ['歩けない（抱っこで運ぶ）'])).ng[0].includes('介護が必要な大型犬'));
 assert.ok(ck({ careTri:true, careBigSet:true, careBig:null }, care(32, [])).ask[0].includes('32kg'));

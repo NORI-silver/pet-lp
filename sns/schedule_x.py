@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Xの予約投稿（ペットのくらし窓口。旧 @pettaxi_yoyaku）。
 
-Nori 2026-11-02「僕の作業はゼロにしたい」「無料でもう1つ（週2回）」。
+運営者 2026-11-02「僕の作業はゼロにしたい」「無料でもう1つ（週2回）」。
 sns/posts.json の投稿を、まだ予約していない順に、火曜と金曜の20時（日本時間）へ予約する。
 予約したものは sns/state.json に記録し、同じ投稿を二度入れない。
 予約先はペットタクシー用の無料 Typefully（APIキーは GitHub の Secret TYPEFULLY_API_KEY）。
@@ -26,7 +26,7 @@ BAN = ["http", "www.", "手配", "取り次", "取次", "代理", "代わって"
 
 
 INFO = ("dogrun:", "night:", "survey:dog")  # タクシーの話ではない施設・調べものの投稿
-FEED_KINDS = ["aru", "quiz", "howto", "data"]  # あるある・クイズ・実用ワザ・調べた数字（Nori 2026-11-15「1〜4を日がわりで全部」）
+FEED_KINDS = ["aru", "quiz", "howto", "data"]  # あるある・クイズ・実用ワザ・調べた数字（運営者 2026-11-15「1〜4を日がわりで全部」）
 
 
 def pick(posts, done, n=1):
@@ -149,7 +149,7 @@ def main():
     sid = social_set(key)
 
     for p, t in zip(todo, slots):
-        # 画像は文字やロゴを入れない写真だけ（Nori 2026-11-02「コマーシャル感強い」）
+        # 画像は文字やロゴを入れない写真だけ（運営者 2026-11-02「コマーシャル感強い」）
         img = os.path.join(ROOT, p["photo"])
         up = req("POST", f"/social-sets/{sid}/media/upload", key,
                  {"file_name": os.path.basename(img), "alt_text": p.get("alt") or p["head"].replace("\n", "")})

@@ -1,4 +1,4 @@
-// 送る前に、似た施設にも一緒に問い合わせる（Nori 2026-12-25「スーモみたいに、フォーマット入力後でサブミットする前におすすめ類似事業者をサジェストして、一括で問い合わせできるように」）
+// 送る前に、似た施設にも一緒に問い合わせる（運営者 2026-12-25「スーモみたいに、フォーマット入力後でサブミットする前におすすめ類似事業者をサジェストして、一括で問い合わせできるように」）
 // 同じ分野・このサイトから届けられる施設を、近い順（同じ市区町村・同じ都道府県・同じ特長が多い・いまの条件で表示されているほど前）に最大4つ。
 // 最初からチェック済み。外せば送らない。送るのは1施設ずつ別のメール（会社にはほかの施設の名前は出さない。booking/Code.gs の extAsk_ の also）。
 var MAX = 4, FAR_KM = 40;
@@ -64,7 +64,7 @@ export function similarBox(card, cat, canSend, el, track, onChange){
   });
   return {node: box, picked: function(){ return boxes.filter(function(b){ return b[0].checked; }).map(function(b){ return [b[1], b[2]]; }); }};
 }
-// 送ったあとの「ありがとうございました」の画面（Nori 2026-12-27「サブミットしたら、有難うございましたとかのthankyouページにしたら？」）
+// 送ったあとの「ありがとうございました」の画面（運営者 2026-12-27「サブミットしたら、有難うございましたとかのthankyouページにしたら？」）
 export function thanks(dlg, el, track, o){
   var res = (o.j && o.j.results) || null, names = [o.name].concat(o.picked.map(function(x){ return x[1]; }));
   if (res && res.length) names = res.filter(function(r){ return r.ok; }).map(function(r){ var x = o.picked.filter(function(p){ return p[0] === r.fid; })[0]; return x ? x[1] : o.name; });

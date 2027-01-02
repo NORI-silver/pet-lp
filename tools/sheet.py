@@ -1,4 +1,4 @@
-# [B][E] さがす箱をスマホでは「1本のバー＋下から出る条件の画面」にする（Nori 2026-12-27「airbnbのui/uxをとりいれたい」）。
+# [B][E] さがす箱をスマホでは「1本のバー＋下から出る条件の画面」にする（運営者 2026-12-27「airbnbのui/uxをとりいれたい」）。
 # tools/sheet.js・tools/fav.js（施設カードの ♡）を /sheet.js・/fav.js に写し、さがす箱（class="ux-find"）のあるページにだけ読み込ませる。
 # find.js の後ろに defer で読み込む（find.js が箱を作り終えてから動く）。gen_areas.py の最後に動く。何度動かしても同じ結果になる。
 import os, re, shutil
@@ -6,7 +6,7 @@ import os, re, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAG = '<script src="/sheet.js" defer></script>'
 FAV = '<script src="/fav.js" defer></script>'  # 施設カードの ♡（tools/fav.js）
-ABN = os.path.join(HERE, "abn.css")  # 施設カードの Airbnb 風の見た目（Nori 2026-12-27「事業者のカードとかは」）
+ABN = os.path.join(HERE, "abn.css")  # 施設カードの Airbnb 風の見た目（運営者 2026-12-27「事業者のカードとかは」）
 STY = re.compile(r'<style id="abn">.*?</style>\n?', re.S)
 SKIP = {".git", "node_modules", "tools", "tests", "lib", "img", "booking", "docs"}
 

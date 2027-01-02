@@ -96,7 +96,7 @@ def main():
         if 'groomers' in cats and not re.search(r'出張|訪問|移動|トリミングカー|トリミング車', head):
             cats.remove('groomers')
         if os.environ.get('SALON'):
-            # 店舗のトリミングサロン（Nori 11/23「載せる」）：出張でなく、題か名前かページにトリミング・グルーミングと書いてあるお店
+            # 店舗のトリミングサロン（運営者 11/23「載せる」）：出張でなく、題か名前かページにトリミング・グルーミングと書いてあるお店
             if 'groomers' in cats or not re.search(r'トリミング|グルーミング|ドッグサロン|ペットサロン|ペットビューティー|犬の美容|ペット美容', head + ' ' + text):
                 continue
             if re.search(r'動物病院|クリニック', x['name']):

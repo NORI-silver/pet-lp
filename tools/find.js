@@ -36,13 +36,13 @@ it._cl = it.hasAttribute("data-closed");
     it._near = it.hasAttribute("data-near") || !!it.closest("[data-near]");
     it._yen = +(at(it,"data-yen") || 0) || null;
     it._ll = it.hasAttribute("data-lat") ? [+at(it,"data-lat"), +at(it,"data-lng")] : null;
-    // 来てくれる地域（🚗 の行）。出張・訪問の施設は、所在地ではなくこの地域でしぼる（Nori 2026-11-16）
+    // 来てくれる地域（🚗 の行）。出張・訪問の施設は、所在地ではなくこの地域でしぼる（運営者 2026-11-16）
     it._area = "";
     each(it.querySelectorAll(".ux-c-l"), function(r){ var i = r.querySelector("i"); if (i && i.textContent.indexOf("🚗") >= 0) it._area = r.textContent.replace("🚗", "").trim(); });
     if (!it._area && it.getAttribute("data-ar")) it._area = it.getAttribute("data-ar");  // 共通のカード（tools/cardpolicy.py）は来てくれる地域を data-ar に持つ
   }
   items.forEach(initItem);
-  // 表示順（Nori 2026-11-25）：標準は生成時の並び（情報が多い順）。グループ（市区町村）の中だけで並べかえる
+  // 表示順（運営者 2026-11-25）：標準は生成時の並び（情報が多い順）。グループ（市区町村）の中だけで並べかえる
   var sortSel = id("ffSort");
   function doSort(){
     var mode = sortSel?.value || "", active = new Set(items);
@@ -84,7 +84,7 @@ it._cl = it.hasAttribute("data-closed");
   });
   // カードのイメージ写真（無料の写真素材。本物の施設の写真ではないので「イメージ」と出し、alt は空）。となりが同じにならないよう順番に回す
   var showUnk = false;
-  // 県を選んだら、その県の施設を全部その場に出す（県のページへのリンクで逃がさない。Nori 2026-11-24）。
+  // 県を選んだら、その県の施設を全部その場に出す（県のページへのリンクで逃がさない。運営者 2026-11-24）。
   // 全国のページは県ごとに数件だけなので、県ページ・市区町村ページから作った /find-data/ を読み、
   // その県のまとまりを全部のカード（市区町村ごとの見出しつき）に置きかえる。
   var fullState = {};
@@ -272,7 +272,7 @@ if (it._cl && ks.length) { if (ks.some(function(k){ return k.indexOf("a:") === 0
     if (idle) { sum.append(el("b", "", "都道府県を選ぶか、市区町村の名前を入れると並びます")); }
     else {
       sum.append(el("b", "", "条件に合う掲載先 " + c[0] + unit));
-      // 「どこで」と「うちの子」を分けて、飼い主さんの言い方で（Nori 2026-11-17「自分の子にあてはまるものを探してる」）
+      // 「どこで」と「うちの子」を分けて、飼い主さんの言い方で（運営者 2026-11-17「自分の子にあてはまるものを探してる」）
       var where = pf.map(PlacePick.label).concat(qs ? ["「" + qs + "」"] : []).filter(Boolean).join("・");
       var mine = ks.map(function(k){ return LBL[k] ? "「" + LBL[k] + "」" : ""; }).filter(Boolean).join("");
       if (where || mine) sum.append(el("small", "", (where ? where + (mine ? "で、" : "") : "") + (mine ? mine + "に合うところ（公式サイトの情報をもとに）" : "")));
@@ -318,7 +318,7 @@ if (it._cl && ks.length) { if (ks.some(function(k){ return k.indexOf("a:") === 0
   clr.addEventListener("click", function(){ btns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); }); pick.clearText(); showUnk = false; apply(true); });
   // facility.js が申し込めないカードを外したあとに数え直す
   window.ffApply = apply;
-  // どこで：県のボックス（いくつでも）と市区町村のボックスの2つ（/place.js。2026-11-24 Nori「県と市町村は分けた方がいい」）
+  // どこで：県のボックス（いくつでも）と市区町村のボックスの2つ（/place.js。2026-11-24 運営者「県と市町村は分けた方がいい」）
   var spot = id("ffPlace"), byPref = {}, fixed = "";
   items.forEach(function(it){ if (it._p) byPref[it._p] = (byPref[it._p] || 0) + 1; });
   if (!sel) { var ks0 = Object.keys(byPref); if (ks0.length === 1) fixed = ks0[0]; }

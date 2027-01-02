@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// マッチング検査（Nori 2026-10-31「全事業者であらゆる組み合わせの入力があった時に絞り込めないポイントを事業者ごとにまとめて」）
+// マッチング検査（運営者 2026-10-31「全事業者であらゆる組み合わせの入力があった時に絞り込めないポイントを事業者ごとにまとめて」）
 //
 // 予約フォームで入れられる組み合わせを全部つくり、全国の事業者に当てて、
 //   ・正しく外せる（ng）／会社が引き受けるときに確かめる（ask）
@@ -31,7 +31,7 @@ const ctx = vm.createContext({ console, Date, JSON, Math, Number, String, Object
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'booking/Code.gs'), 'utf8'), ctx);
 const fares = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/fares.json'), 'utf8')).companies;
 
-/* ───────── サイトに出すかどうか（Nori 2026-10-31） ─────────
+/* ───────── サイトに出すかどうか（運営者 2026-10-31） ─────────
    除外：閉鎖・運営していない／公式サイトなし／会員制／ホテル・サロンの送迎だけ／重複の行
    輸送のときだけ：赤帽などペットの輸送をする会社（引っ越し・長距離など目的が輸送のときだけ出す）
    緊急タブだけ：救急搬送・往診（予約の候補には出さない） */

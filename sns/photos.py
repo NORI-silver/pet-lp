@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SNS の投稿に合う写真の候補を集める（GitHub Actions の sns-photos で動かす）。
 
-[B] SNS。2026-11-15 Nori「写真か動画は絶対いれて」。サイトの写真の使い回しはしない。
+[B] SNS。2026-11-15 運営者「写真か動画は絶対いれて」。サイトの写真の使い回しはしない。
 - posts.json の photo_q（英語のことば）で、無料で使える写真をさがす：
   Unsplash（Unsplash ライセンス・有料の Unsplash+ は除く）→ Wikimedia Commons（CC0・パブリックドメインだけ）→ Openverse（CC0・パブリックドメイン）。
 - 投稿ごとに候補を6枚まで、長い辺1080pxにして sns/cand/<名前>_<番号>.jpg に置き、出どころを sns/cand/<名前>.json に書く。

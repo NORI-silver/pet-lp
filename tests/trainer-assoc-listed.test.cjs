@@ -1,4 +1,4 @@
-// 協会の一覧に名前あり：公式の一覧ページで確認できた施設だけ、その旨の文にする（会員・認定の確認とは書かない）。確認日はデータにだけ持ち、カードには出さない（Nori 2026-11-30）
+// 協会の一覧に名前あり：公式の一覧ページで確認できた施設だけ、その旨の文にする（会員・認定の確認とは書かない）。確認日はデータにだけ持ち、カードには出さない（運営者 2026-11-30）
 const fs = require('fs'), assert = require('assert');
 const d = JSON.parse(fs.readFileSync('tools/trainers.json', 'utf8')).trainers;
 const lst = d.filter(t => t.assoc_listed);

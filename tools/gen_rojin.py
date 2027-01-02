@@ -1,5 +1,5 @@
 # お金を取らない情報ページ「全国の老犬ホーム・老猫ホーム」（/rojin-home/）。gen_areas.py が読み込んで使う。
-# Nori 2026-11-02「老犬ホーム、トレーナー、シッター」「今どんどん拡大していってよ」（拡充の1つめ）。
+# 運営者 2026-11-02「老犬ホーム、トレーナー、シッター」「今どんどん拡大していってよ」（拡充の1つめ）。
 # 守ること：施設からお金をもらわない。順位・おすすめをつけない。電話番号を載せない。料金は県のページで、公式サイトに書いてある金額だけ（2026-11-14、出どころと確認日つき）。
 # 公式サイトの情報だけ書く（受け入れる動物・見学・登録番号・所在地）。データ：tools/rojin.json。
 # 口コミの星は動物病院のページと同じしくみ（/reviews.js → booking/Code.gs の EMG_REVIEWS）。
@@ -26,7 +26,7 @@ BEFORE = [
  ("費用の見方", "料金の例は、公式サイトに掲載している施設だけ載せています。入所のときの費用、月ごとの費用、医療費・消耗品、終生の一括払いの組み合わせで決まり、犬の大きさや介護の度合いで変わります。見積もりで何を確かめるかは、記事「老犬ホームの費用のしくみ」にまとめました。"),
 ]
 
-# 一覧に載せる条件（Nori 2026-11-10「それの条件とかもサイトに書いといてね」）。全国のページと県のページの両方に出す。
+# 一覧に載せる条件（運営者 2026-11-10「それの条件とかもサイトに書いといてね」）。全国のページと県のページの両方に出す。
 CRITERIA = [
  "シニアの犬・猫の介護つきのお預かり（日帰りのデイケア・数日のショートステイ・月ごと・終生）か、老犬・老猫の訪問介護をしていることを、施設の公式サイトに今も書いていること。",
  "県の中に施設が少ない県では、近くの県の施設も同じ欄に出しています（所在地の県はカードに書いています）。",
@@ -36,7 +36,7 @@ CRITERIA = [
  "施設からお金はもらっていません。載っていない施設もあるので、見つけしだい足します。",
 ]
 def criteria_html(e, pf=None):
-    # 運営側の決まりは読む人の役に立たないので、小さく折りたたむ（AGENTS.md「品質の決まり」A2、Nori 2026-11-16）
+    # 運営側の決まりは読む人の役に立たないので、小さく折りたたむ（AGENTS.md「品質の決まり」A2、運営者 2026-11-16）
     return ('<details class="emg-tips pp-fold"><summary>この一覧について</summary><ul>'
             + "".join(f"<li>{e(t)}</li>" for t in CRITERIA) + "</ul></details>")
 
@@ -47,7 +47,7 @@ def _card(e, h):
     if h.get("intro"): extra += f'<small class="emg-intro">{e(h["intro"])}</small>'
     if h.get("spec"): extra += f'<small class="emg-spec">{e(h["spec"])}</small>'
     extra += f'<small>受け入れる動物：{e(h["animals"])}</small>'
-    # うちの子に合うか（公式サイトの文から。Nori 2026-11-17「自分の子にあてはまるものを探してる」）
+    # うちの子に合うか（公式サイトの文から。運営者 2026-11-17「自分の子にあてはまるものを探してる」）
     import ownerfit
     ok = [ownerfit.SHORT[k] for k in ("bed", "night", "med", "big") if k in ownerfit.keys("rojin-home", h["url"])[0]]
     if ok: extra += f'<small>こんな子も相談できる：{e("・".join(ok))}</small>'
@@ -55,7 +55,7 @@ def _card(e, h):
     if h.get("reg"): extra += f'<small>動物取扱業の登録（公式サイトより）：{e(h["reg"])}</small>'
     if h.get("addr"):
         extra += f'<small>所在地：{e(h["addr"])}</small>'
-    # [B] 2026-11-22 Nori「他のサイトにいって追加で調べることがないように」：公式サイトに書いてある料金・条件・時間などもカードに
+    # [B] 2026-11-22 運営者「他のサイトにいって追加で調べることがないように」：公式サイトに書いてある料金・条件・時間などもカードに
     for f in h.get("facts", []):
         if (f["k"] in ("料金", "ふくまれるお世話", "別料金", "受け入れ条件", "見学・面会", "病院", "用意するもの", "営業・受付時間", "お支払い", "部屋", "お世話", "1泊・日帰り", "定休日", "駐車場") and not (f["k"] == "見学・面会" and h.get("visit"))) or (f.get("show") and not (f["k"] in ("見学", "面会") and h.get("visit"))):
             extra += f'<small>{e("追加でかかるお金" if f.get("extra") else f["k"])}：{e(f["sum"] if f["k"] == "料金" and f.get("cardsum") and f.get("sum") else f["v"])}</small>'  # 長い条件つきの料金（cardsum: true の施設）：一覧のもとのカードには要約。全文（出典つき）は tools/cardpolicy.py が rojin.json から県のページのカードの「料金（全文）」に置く
@@ -66,7 +66,7 @@ def _card(e, h):
     if not review and h["id"] in _RV_OK:
         review = f'<div class="emg-score" data-id="{e(h["id"])}" data-rg="1"></div>'
     elif not review:
-        review = '<small class="rv-unk" hidden></small>'  # 「未確認」の文字は出さない（Nori 2026-11-29）  # 確かめ済みの場所IDがない施設。カードの形（faccard の「そのほか」）を保つ役目もある
+        review = '<small class="rv-unk" hidden></small>'  # 「未確認」の文字は出さない（運営者 2026-11-29）  # 確かめ済みの場所IDがない施設。カードの形（faccard の「そのほか」）を保つ役目もある
     return (f'<div class="emg-item emg-co"{decisionfit.attrs("rojin-home", h)}{fa}><a href="{e(h["url"])}" target="_blank" rel="noopener"><b>{e(h["name"])}</b></a>'
             f'<small>{e(h["city"])}</small>{extra}'
             + review + "</div>")

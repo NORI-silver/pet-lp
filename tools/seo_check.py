@@ -9,13 +9,13 @@ from html.parser import HTMLParser
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 SITE = "https://pet.shiokonbu.com"
 # 画面に出してはいけない言葉（AGENTS.md）。「Google Maps」は口コミ・候補の出どころ表示として例外。
-# 「公式サイトで確かめた」のような、当サイトが確かめたと言う書き方はしない（Nori 2026-11-15「公式サイトで確かめたっていう文言もなし。これはサイトの中もそう」）。
+# 「公式サイトで確かめた」のような、当サイトが確かめたと言う書き方はしない（運営者 2026-11-15「公式サイトで確かめたっていう文言もなし。これはサイトの中もそう」）。
 # お客さまへの「公式サイトでご確認ください」「確かめてください」はよい。日付は「◯年◯月◯日時点」と書く。
-# サイト名（Nori 2026-12-04「ペットシッターで検索してるのにタイトルにペットタクシーってなんで記載するの？」）：
+# サイト名（運営者 2026-12-04「ペットシッターで検索してるのにタイトルにペットタクシーってなんで記載するの？」）：
 # タクシー以外のページは「ペットタクシー（予約窓口）」「SHIOKONBU」を名乗らない（tools/portal.py・tests/sitename.test.cjs）
 SITENAME = re.compile(r'<meta property="og:(?:site_name|title)" content="[^"]*(?:タクシー|SHIOKONBU)[^"]*"|<p>ペットのくらし窓口（ペットタクシー[^<]*</p>|"name":\s*"(?:ペットタクシー予約窓口|SHIOKONBU)"', re.I)
 VERIFY_CLAIM = re.compile(r"公式(?:サイト|ページ)[^。]{0,8}(?:で|を)(?:確かめ|たしかめ)(?:た|まし|られ)|公式(?:サイト|ページ)(?:など)?で確認(?:した|しまし|）)|に(?:各)?公式(?:サイト|ページ)で確認|公式情報の確認|ひとつずつ確かめ|確かめた公式サイト")
-# 「公式サイトに書いてある」「公式ページによると」も出さない（Nori 2026-11-16。tools/nosrc.py が取る。/joto/ は担当のスレッドが直す）
+# 「公式サイトに書いてある」「公式ページによると」も出さない（運営者 2026-11-16。tools/nosrc.py が取る。/joto/ は担当のスレッドが直す）
 SRC_PHRASE = re.compile(r"公式(?:サイト|ページ)(?:に書いてある|によると)")
 BAN = ["Gmail", "スプレッドシート", "Apps Script", "まるっと", "代理予約", "代理人", "取り次", "お取次", "手配", "お客さまに代わって", "に代わって探", "代わりに探す", "予約をお手伝い", "空いている車をさがす", "空いている車をお探し"]
 TEL_OK = ("emergency/", "area/")  # 緊急の搬送会社の電話だけ例外（tools/emergency.json の tel）
@@ -53,7 +53,7 @@ def main():
             ng.append(f"{u}: sitemap にあるのにファイルがない"); continue
         raw = open(f, encoding="utf-8").read()
         p = P(); p.feed(raw)
-        # 記事の写真は、その記事だけのもの（tools/page_images.py。Nori 2026-11-13「使いまわしが気になる」）
+        # 記事の写真は、その記事だけのもの（tools/page_images.py。運営者 2026-11-13「使いまわしが気になる」）
         if rel.startswith("guide/") and rel != "guide/":
             for src in re.findall(r'class="art-img"><picture><source srcset="[^"]*" type="image/webp"><img src="([^"]+)"', raw):
                 if src != f"/img/guide/{rel.split('/')[1]}.jpg": ng.append(f"{u}: ほかの記事の写真 {src} を使っている（写真は img/guide/<この記事>.jpg だけ）")
@@ -82,7 +82,7 @@ def main():
         if not rel.startswith(TEL_OK):
             if p.tel: ng.append(f"{u}: 電話リンク {p.tel[:2]}")
             if PHONE.search(body): ng.append(f"{u}: 電話番号らしき文字 {PHONE.search(body).group()}")
-    # 薄いページを検索に出さない（tools/thin_gate.py。Nori 2026-11-14）。サイトマップにある情報ページは、そのページだけの字数が基準を超えているか、
+    # 薄いページを検索に出さない（tools/thin_gate.py。運営者 2026-11-14）。サイトマップにある情報ページは、そのページだけの字数が基準を超えているか、
     # thin_keep.json に理由つきで入っていること。gen_areas.py を通せば自動で外れるので、ここで止まるのは手で作ったページかサイトマップの直し忘れ
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import thin_gate
@@ -92,7 +92,7 @@ def main():
     for _p, _c in _n.items():
         if thin_gate.target(_p) and _p not in _keep and _c < thin_gate.MIN_CHARS * 0.9:  # 作るときと数える時点が少し違うので1割の幅
             ng.append(f"{SITE}{_p}: そのページだけの字数が {_c} 字で薄いのにサイトマップにある（tools/thin_gate.py）")
-    # 薄いページは作らない（Nori 2026-11-14「そもそも薄い記事作らないで」）。noindex でも、新しい薄いページがあれば止める。
+    # 薄いページは作らない（運営者 2026-11-14「そもそも薄い記事作らないで」）。noindex でも、新しい薄いページがあれば止める。
     # 中身を足して基準を超えるか、作らない（生成のスクリプトで条件を満たすページだけ作る）。thin_baseline.json に足して逃げない。
     for _p, _c in thin_gate.new_thin(ROOT).items():
         ng.append(f"{SITE}{_p}: 新しい薄いページ（そのページだけの字数 {_c} 字・{thin_gate.MIN_CHARS} 字が基準）。作らないか、中身を足す（tools/thin_gate.py）")

@@ -1,5 +1,5 @@
 # お金を取らない情報ページ「条件でさがす動物病院」（/hospital/）。gen_areas.py が読み込んで使う。
-# Nori 2026-11-02「病院は？全部マネタイズじゃなくていい。SEO的なコンテンツでもいい」「全国で」「口コミもつけて」。
+# 運営者 2026-11-02「病院は？全部マネタイズじゃなくていい。SEO的なコンテンツでもいい」「全国で」「口コミもつけて」。
 # 守ること：病院からお金をもらわない。順位や「おすすめ」をつけない。電話番号は載せない。公式サイトの情報だけ書く。
 # データ：夜間・救急＝tools/emergency.json（緊急タブと同じ）、往診・猫専門・エキゾチック・大型犬の設備＝tools/hospitals.json。
 import json, os, re
@@ -130,7 +130,7 @@ def _taxi(h):
     return f'<a class="emg-taxi" href="/?to={quote(h["addr"])}#form">この病院までのペットタクシーの料金をくらべる →</a>'
 
 def _night_answer(e, rows):
-    """[C] 2026-11-14 Nori「動物病院の内容うすすぎ」：夜間の一覧のいちばん上に答えの箱（数は公式サイトに書いてある事実から数える）。"""
+    """[C] 2026-11-14 運営者「動物病院の内容うすすぎ」：夜間の一覧のいちばん上に答えの箱（数は公式サイトに書いてある事実から数える）。"""
     import visual as _V, guides_hospital as _G
     hs = {h["id"]: h for v in rows.values() for h in v}
     hf = {x["id"]: x for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "night_hospital_facts.json"), encoding="utf-8"))["items"]
@@ -384,7 +384,7 @@ def render_hub(ctx):
     matrix = (f'<div class="sh" style="margin-top:28px"><h2>都道府県ごとの病院の数</h2></div>{summary}'
               '<div class="tbl"><table><thead><tr><th>都道府県</th>' + ''.join(f'<th>{e(c["short"])}</th>' for c in CONDS) + f'</tr></thead><tbody>{trs}</tbody></table></div>'
               '<p class="emg-note">数字は、この一覧に載せている病院の数です。0（—）でも、その県に病院がないとは限りません。夜間・救急の数には、県の中に見つからないときに載せている近くの県の病院をふくみます。</p>')
-    # [B] 2026-11-15 Nori「このページひどすぎ」「自分の条件で探せるようにして」：
+    # [B] 2026-11-15 運営者「このページひどすぎ」「自分の条件で探せるようにして」：
     # いちばん上で「どこで（県）」と「どんな病院」を選ぶと、その県の一覧へ。数の表は下にたたむ。
     import gen_vetclinics
     VB = gen_vetclinics.by_pref()

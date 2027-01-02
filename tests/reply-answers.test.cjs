@@ -1,5 +1,5 @@
 // 会社から返事が来た確定料金（tools/reply_answers.json）を、候補カードと同じ式で計算して ±tol 円に入るかを見る。
-// 入らない答えがあると止まる＝公開できない（Nori 2026-11-29「ずれる要因を特定して今後の試算でずれないようにしておいて」）。
+// 入らない答えがあると止まる＝公開できない（運営者 2026-11-29「ずれる要因を特定して今後の試算でずれないようにしておいて」）。
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
 const ctx = vm.createContext({ console, Date, JSON, Math, Number, String, Object, Array, isFinite,
   PropertiesService: { getScriptProperties: () => ({ getProperty: () => null }) } });
