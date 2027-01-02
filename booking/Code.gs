@@ -1252,12 +1252,19 @@ function extTick() {
       try {
         if (group.length === 1) return extTellOwner_(first, null);
         var brand = extBrand_(first['分野']);
+        var root = first['もとの受付番号'] || first['受付番号'];
+        var accepted = x.rows.some(function (row) {
+          return (row['もとの受付番号'] || row['受付番号']) === root &&
+            row['分野'] === first['分野'] && row['メール'] === first['メール'] &&
+            [XREQ_ST.YES, XREQ_ST.CHOICE_PENDING, XREQ_ST.DONE].indexOf(row['結果']) >= 0;
+        });
+        var next = accepted ? '\nお受けできると回答した施設については、別のご案内をご確認ください。' : extAltText_(first, true);
         var names = group.map(function (row) { return '・' + row['会社']; }).join('\n');
         MailApp.sendEmail({
           to: first['メール'], name: brand,
-          subject: '【' + brand + '】' + group.length + '件のお問い合わせにお返事がありません（' + (first['もとの受付番号'] || first['受付番号']) + '）',
+          subject: '【' + brand + '】' + group.length + '件のお問い合わせにお返事がありません（' + root + '）',
           body: first['お名前'] + ' 様\n\n以下の問い合わせ先から、期限までにお返事がありませんでした。\n' + names + '\n' +
-            extAltText_(first, true) + '\n\nこのメールへのご返信は、' + brand + 'の運営者に届きます。'
+            next + '\n\nこのメールへのご返信は、' + brand + 'の運営者に届きます。'
         });
       } catch (error) {
         // 送信結果が不明な場合は自動再送せず、運営者の確認に回す。

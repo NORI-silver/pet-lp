@@ -334,6 +334,7 @@ assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)
       also:JSON.stringify(ids.slice(1).map(id=>[id,id])),fields:JSON.stringify([['days','12月23日 18時〜12月24日']]),page:'/pet-hotel/'}});
     assert.equal(reply.sent,3);
   }
+  rows[3]['結果']=c.XREQ_ST.YES;
   rows[1]['送信確認']='';
   rows[2]['返事の期限']=new c.Date(millis+30*3600e3);
   advance(1500);
@@ -343,5 +344,7 @@ assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)
   assert.equal(ownerMail().length,4);
   assert.doesNotMatch(ownerMail()[2].body,/PHy|PHz/);
   assert.match(ownerMail()[3].body,/PHy/);
+  assert.doesNotMatch(ownerMail()[3].body,/PHx|ほかの施設/);
+  assert.match(ownerMail()[3].body,/別のご案内/);
   assert.notEqual(ownerMail()[2].subject,ownerMail()[3].subject);
 }
