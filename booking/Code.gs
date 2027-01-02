@@ -1216,6 +1216,8 @@ function extTick() {
     if (!x.rows.length) return;
     var today = Utilities.formatDate(now, 'Asia/Tokyo', 'yyyyMMdd');
     var sent = x.rows.filter(function (r) { return extHasDispatch_(r) && Utilities.formatDate(new Date(r['送信日時']), 'Asia/Tokyo', 'yyyyMMdd') === today && r['テスト'] !== '○'; }).length;
+    // 同じ巡回で期限を迎えた送信確認済みの行だけを、依頼ごとにまとめる。
+    var expired = new Map();
     x.rows.forEach(function (r) {
       var cat = r['分野'], state = r['結果'], due = new Date(r['返事の期限']), fv = extRequestFields_(r);
       if (state === XREQ_ST.QUEUE || state === XREQ_ST.MANUAL) {
@@ -1235,9 +1237,31 @@ function extTick() {
         // 旧版の日時だけでは、施設・会社への送信は確認できない。再送・未返信案内・実績加算をしない。
         var confirmed = extHasDispatch_(r);
         xset_(sh, x.head, r._row, '結果', confirmed ? XREQ_ST.NONE : XREQ_ST.UNKNOWN);
-        if (confirmed) extTellOwner_(r, null);
+        if (confirmed && r['テスト'] !== '○') {
+          var root = r['もとの受付番号'] || r['受付番号'];
+          var key = JSON.stringify([root, r['分野'], r['メール']]);
+          if (!expired.has(key)) expired.set(key, []);
+          expired.get(key).push(r);
+        }
       } else if (state === XREQ_ST.SENDING) {
         xset_(sh, x.head, r._row, '結果', XREQ_ST.UNKNOWN); // 中断後の自動再送はしない
+      }
+    });
+    expired.forEach(function (group) {
+      var first = group[0];
+      try {
+        if (group.length === 1) return extTellOwner_(first, null);
+        var brand = extBrand_(first['分野']);
+        var names = group.map(function (row) { return '・' + row['会社']; }).join('\n');
+        MailApp.sendEmail({
+          to: first['メール'], name: brand,
+          subject: '【' + brand + '】' + group.length + '件のお問い合わせにお返事がありません（' + (first['もとの受付番号'] || first['受付番号']) + '）',
+          body: first['お名前'] + ' 様\n\n以下の問い合わせ先から、期限までにお返事がありませんでした。\n' + names + '\n' +
+            extAltText_(first, true) + '\n\nこのメールへのご返信は、' + brand + 'の運営者に届きます。'
+        });
+      } catch (error) {
+        // 送信結果が不明な場合は自動再送せず、運営者の確認に回す。
+        try { notifyAdmin_('無回答通知の送信を確認できません', first['受付番号']); } catch (ignored) {}
       }
     });
   });

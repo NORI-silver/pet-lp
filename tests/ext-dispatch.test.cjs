@@ -307,3 +307,41 @@ assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)
   assert.equal(n.ok, false); assert.equal(ownerMail().length, 0);
   console.log('Group (similar facilities) ask checks passed.');
 }
+
+// 同じ依頼の期限切れは1通。別の依頼や送信未確認の行は混ぜない。
+{
+  const ids = ['PHa','PHb','PHc','PHd','PHe'];
+  function group() {
+    return c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:ids[0],fname:ids[0],name:'飼い主',email:owner,
+      also:JSON.stringify(ids.slice(1).map(id=>[id,id])),fields:JSON.stringify([['days','12月23日 18時〜12月24日']]),page:'/pet-hotel/'}});
+  }
+  reset(ids.map(id=>({...ok(id),'名前':id,'メール':id+'@example.test'})));
+  assert.equal(group().sent,5);
+  assert.equal(ownerMail().length,1);
+  advance(1500);
+  c.extTick();
+  assert.equal(rows.filter(row=>row['結果']===c.XREQ_ST.NONE).length,5);
+  assert.equal(ownerMail().length,2);
+  for (const id of ids) assert.ok(ownerMail()[1].body.includes(id));
+  c.extTick();
+  assert.equal(ownerMail().length,2);
+}
+{
+  const ids = ['PHx','PHy','PHz'];
+  reset(ids.map(id=>({...ok(id),'名前':id,'メール':id+'@example.test'})));
+  for (let i=0;i<2;i++) {
+    const reply = c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:ids[0],fname:ids[0],name:'飼い主',email:owner,
+      also:JSON.stringify(ids.slice(1).map(id=>[id,id])),fields:JSON.stringify([['days','12月23日 18時〜12月24日']]),page:'/pet-hotel/'}});
+    assert.equal(reply.sent,3);
+  }
+  rows[1]['送信確認']='';
+  rows[2]['返事の期限']=new c.Date(millis+30*3600e3);
+  advance(1500);
+  c.extTick();
+  assert.equal(rows[1]['結果'],c.XREQ_ST.UNKNOWN);
+  assert.equal(rows[2]['結果'],c.XREQ_ST.WAIT);
+  assert.equal(ownerMail().length,4);
+  assert.doesNotMatch(ownerMail()[2].body,/PHy|PHz/);
+  assert.match(ownerMail()[3].body,/PHy/);
+  assert.notEqual(ownerMail()[2].subject,ownerMail()[3].subject);
+}
