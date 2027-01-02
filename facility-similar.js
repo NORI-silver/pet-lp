@@ -1,6 +1,6 @@
 // 送る前に、似た施設にも一緒に問い合わせる（Nori 2026-12-25「スーモみたいに、フォーマット入力後でサブミットする前におすすめ類似事業者をサジェストして、一括で問い合わせできるように」）
 // 同じ分野・このサイトから届けられる施設を、近い順（同じ市区町村・同じ都道府県・同じ特長が多い・いまの条件で表示されているほど前）に最大4つ。
-// 最初からチェック済み。外せば送らない。送るのは1施設ずつ別のメール（会社にはほかの施設の名前は出さない。booking/Code.gs の extAsk_ の also）。
+// トリミングは条件を確認して選ぶ。他の分野は最初からチェック済み。外せば送らない。送るのは1施設ずつ別のメール（会社にはほかの施設の名前は出さない。booking/Code.gs の extAsk_ の also）。
 var MAX = 4, FAR_KM = 40;
 function tags(c){ return (c.getAttribute("data-ft") || "").split("|").filter(Boolean); }
 function prefOf(c){ var s = c.closest("[data-pref]"); return s ? s.getAttribute("data-pref") : ""; }
@@ -9,6 +9,7 @@ function load(cat){ return DATA[cat] || (DATA[cat] = fetch("/sim/" + cat + ".jso
 function geo(c){ var a = +c.getAttribute("data-lat"), b = +c.getAttribute("data-lng"); return a && b ? [a, b] : null; }
 function dist(a, b){ var r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) * r / 2), y = (b[0] - a[0]) * r; return Math.sqrt(x * x + y * y) * 6371; }
 // 分野の全ページから集めた「届けられる施設」（/sim/<分野>.json、tools/gen_similar.py）から選ぶ。全国の一覧のように、同じ画面に近くの施設がなくても出す
+var TRIM_MODES = ["トリミングカー", "家の中で", "お店で（サロン）"];
 export function pickSimilar(card, cat, canSend, data){
   var me = card.getAttribute("data-fid"), mine = tags(card), city = card.getAttribute("data-city") || "", g0 = geo(card), self = data[me] || [];
   var loc = (card.querySelector(".pc-loc") || {}).textContent || "";
@@ -16,6 +17,7 @@ export function pickSimilar(card, cat, canSend, data){
   if (!g0 && self[4]) g0 = self[4];
   var want = prefs.filter(function(p){ return p !== "全国"; });
   if (!want.length) try { want = JSON.parse(localStorage.getItem("petPlaces") || "[]").map(function(x){ return x && x.p; }).filter(Boolean); } catch (e) {}
+  var modes = cat === "trim" ? TRIM_MODES.filter(function(t){ return mine.indexOf(t) >= 0; }) : [];
   var out = [];
   Object.keys(data).forEach(function(id){
     if (id === me) return;
@@ -32,6 +34,10 @@ export function pickSimilar(card, cat, canSend, data){
     if (g0 && v[4]) { d = dist(g0, v[4]); if (d > FAR_KM && !sameCity) return; }
     else if (sameCity) d = 3; else if (sharePref) d = 25;
     else return;
+    if (cat === "trim") {
+      if (modes.length && !modes.some(function(t){ return v[5].indexOf(t) >= 0; })) return;
+      if (mine.indexOf("大型犬OK") >= 0 && v[5].indexOf("大型犬OK") < 0) return;
+    }
     var share = v[5].filter(function(t){ return mine.indexOf(t) >= 0; });
     out.push({id: id, v: v, el: el, share: share, score: d - share.length * 2 - (sameCity ? 5 : 0) - (el ? 3 : 0)});
   });
@@ -46,10 +52,10 @@ export function similarBox(card, cat, canSend, el, track, onChange){
     var list = pickSimilar(card, cat, canSend, data);
     if (!list.length) return;
     box.append(el("p", "fac-sim-h", "似た" + w + "にも一緒に問い合わせませんか？"),
-      el("p", "fac-sim-s", "同じ内容を、チェックした" + w + "にも1通ずつ送ります。お名前とメールは、申し込むまで伝えません。"));
+      el("p", "fac-sim-s", (cat === "trim" ? "対応地域・施術場所・体重の条件を確認し、希望する施設を選んでください。" : "") + "同じ内容を、チェックした" + w + "にも1通ずつ送ります。お名前とメールは、申し込むまで伝えません。"));
     list.forEach(function(it, i){
       var lab = el("label", "fac-sim-i"), cb = el("input"), tx = el("span", "fac-sim-t"), name = String(it.v[0]).slice(0, 60);
-      cb.type = "checkbox"; cb.checked = true; boxes.push([cb, it.id, name]);
+      cb.type = "checkbox"; cb.checked = cat !== "trim"; boxes.push([cb, it.id, name]);
       if (it.v[6]) { var im = el("img"); im.src = it.v[6]; im.alt = ""; im.loading = "lazy"; lab.append(cb, im); } else lab.append(cb, el("span", "fac-sim-np"));
       tx.append(el("b", "", name), el("small", "", it.v[3] || it.v[2] || it.v[1].join("・")));
       var tg = (it.share.length ? it.share : it.v[5]).slice(0, 2);
