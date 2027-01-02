@@ -100,8 +100,8 @@ def page(ctx):
         if "ct" in d["flags"].split(): n_cat += 1
         if main_price: n_price += 1
     opts = ''.join(f'<option value="{e(pref)}">{e(pref)}</option>' for pref in M.PREF47)
-    title = "ペット探偵・猫探偵を探す｜迷子ペットの捜索会社を対応地域・料金で比較｜ペットのくらし窓口"
-    desc = "迷子になった犬や猫を探すペット探偵・猫探偵を、都道府県と対象動物で絞り込めます。全国対応の会社、猫を探せる会社、捜索料金と追加費用、現地入りの目安を公式サイトの記載で比較できます。"
+    title = "全国のペット探偵・猫探偵を料金と対応地域で比較｜迷子の犬・猫の捜索"
+    desc = "全国のペット探偵・猫探偵を、いなくなった都道府県と対象動物で絞り込めます。対応地域・料金・追加費用・現地入りの目安を各社の公式サイトの記載から比較でき、依頼前に確かめたい点もまとめました。"
     url=site+PATH
     s=f"""<main>
 <section class="area-hero pd-hero"><div class="wrap">
