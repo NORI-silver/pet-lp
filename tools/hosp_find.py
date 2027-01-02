@@ -1,6 +1,6 @@
 """動物病院を「自分の条件で」さがす欄（/hospital/ と、その下の条件・県・市区町村のページで共通）。
 
-Nori 2026-11-15「このページひどすぎ」「自分の条件で探せるようにして」「自分にあった病院を見つけたいんじゃないの？」
+運営者 2026-11-15「このページひどすぎ」「自分の条件で探せるようにして」「自分にあった病院を見つけたいんじゃないの？」
 「この見せ方なら犬猫が対象じゃないように見える」「このフィルター、ほとんどフィルターできなくない？もっとあるでしょ」
 
 - 全部の病院（夜間・救急／往診／猫専門／エキゾチック／大型犬の設備／獣医師会の一覧のふつうの病院）を県ごとの JSON
@@ -32,12 +32,12 @@ KIND = [("visit", "家に来てくれる（往診）"), ("catspec", "猫専門")
 SVC = [("park", "駐車場"), ("card", "カード払い"), ("ins", "ペット保険が使える"), ("hotel", "ペットホテル"), ("trim", "トリミング"),
        ("school", "しつけ教室・パピークラス"), ("ct", "CT・MRI")]
 # 症状・お悩みから探す（飼い主さんの言葉 → 診療科目。科目は公式サイトの文から depts_of が決めたものだけを見る）
-# しこり・できもの（Nori 2026-11-30「8歳ラブの後頭部に親指大の固いしこり」）＝腫瘍科か、細胞診・生検を公式サイトに書いている病院（lump。tools/hosp_onc.json）
+# しこり・できもの（運営者 2026-11-30「8歳ラブの後頭部に親指大の固いしこり」）＝腫瘍科か、細胞診・生検を公式サイトに書いている病院（lump。tools/hosp_onc.json）
 SYMPTOMS = [("しこり・できもの", ["腫瘍科", "lump"]), ("吐く・下痢", ["消化器科"]), ("皮膚のかゆみ", ["皮膚科"]), ("咳", ["呼吸器科", "循環器科"]),
             ("歩き方がおかしい", ["整形外科", "神経科"]), ("目・耳の異常", ["眼科", "耳鼻科"]),
             # データに「内科」という科目は無い（2026-11-24 実測）。元気・食欲の相談先として実在する科目だけを当てる
             ("元気・食欲がない", ["消化器科", "内分泌科", "腎臓・泌尿器"])]
-# 大型犬の体重（Nori 2026-11-30「動物病院のフィルターに大型犬可をいれたい。25kg-35kg. 35-45kg, 45以上とか」）。
+# 大型犬の体重（運営者 2026-11-30「動物病院のフィルターに大型犬可をいれたい。25kg-35kg. 35-45kg, 45以上とか」）。
 # 公式サイト・獣医師会の一覧の文だけで決める。書いていない病院は合わない（不明とは出さない）。全国で3院より少ない帯はボタンを出さない
 BIG = [("l25", "25〜35kg"), ("l35", "35〜45kg"), ("l45", "45kg以上")]
 BIG_MIN = 3
@@ -280,7 +280,7 @@ def record(h, pref, tags, depts_of):
     # 分院は本院と同じ公式サイトのことが多いので、院内の設備（CT）と二次診療は本院の文として分院には付けない
     y.update(t for t in oq.get("tags", []) if t in ("lump", "second") or (t in ("ct", "refer") and "分院" not in h.get("name", "")))
     r = {"n": h["name"], "c": h.get("city", ""), "u": h.get("url", "")}
-    import cardphoto  # 使ってよいと確かめた写真（tools/photos.json）があれば、カードの上に出す（Nori 2026-11-16）
+    import cardphoto  # 使ってよいと確かめた写真（tools/photos.json）があれば、カードの上に出す（運営者 2026-11-16）
     _ph = cardphoto.hosp_photo(h)
     if _ph: r["ph"] = _ph
     if h.get("addr"): r["ad"] = h["addr"]
@@ -300,7 +300,7 @@ def record(h, pref, tags, depts_of):
     y |= by; n |= bn
     r["y"] = sorted(y); r["no"] = sorted(n - y)
     if __import__("gmap_reviews").has(h.get("id")): r["rv"] = h["id"]  # 口コミ（名前と住所で照らし合わせる。tools/gmap_reviews.py）
-    # 電話番号は、公式サイトか獣医師会の一覧にある番号だけ（tel_src つき）。Nori 2026-11-15 判断のカード「出す」
+    # 電話番号は、公式サイトか獣医師会の一覧にある番号だけ（tel_src つき）。運営者 2026-11-15 判断のカード「出す」
     tl = h if h.get("tel") else _TEL.get(h.get("id"), {})
     if tl.get("tel") and tl.get("tel_src"): r["tel"] = re.sub(r"[^0-9\-]", "", tl["tel"])
     if re.search(r"（[^）]+[都道府県]）$", r["c"]): r["far"] = 1
@@ -355,7 +355,7 @@ def build(ROOT, ctx, CONDS, rows_of, hhref_of, vet_by_pref, vet_page_of, pslug, 
         for name, x in m.items():
             r = record(x["h"], pf, x["tags"], depts_of)
             # 「くわしく」はこの病院だけのページ（夜間・救急の病院のページ）があるときだけ。市区町村・県の一覧へは飛ばさない
-            # （Nori 2026-11-29「診療内容の詳細をおしたらただの一覧ページに遷移します。これ意味ないよね？」）。
+            # （運営者 2026-11-29「診療内容の詳細をおしたらただの一覧ページに遷移します。これ意味ないよね？」）。
             # 一覧のカードにだけあった項目（診療科目の全文・駐車場・ほかにしていること・お支払い・予約）は、カードの中の「くわしく」に入れる
             pg = hhref_of(x["h"])
             if not pg:
@@ -465,13 +465,13 @@ def html(e, emg_opts, depts, preset="", pref="", city="", night_href="/hospital/
     big = [(k, lab) for k, lab in BIG if big_nat().get(k, 0) >= BIG_MIN]
     need = "".join(f'<button type="button" data-need="{k}" aria-pressed="{"true" if (k == preset or (not k and not preset)) else "false"}">{lab}</button>' for k, lab in NEED)
     return (CSS + f'<div class="hf" id="hf" data-hf data-preset="{e(preset)}" data-pref="{e(pref)}" data-city="{e(city)}">'
-            # 上の赤い「いま具合が悪いとき」の箱は出さない（Nori 2026-11-16「いらんって言ったよね」。夜間・救急は「どんな病院」のボタンで選ぶ）
+            # 上の赤い「いま具合が悪いとき」の箱は出さない（運営者 2026-11-16「いらんって言ったよね」。夜間・救急は「どんな病院」のボタンで選ぶ）
             f'<div class="hf-r"><span class="hf-l">どこで探しますか？</span><div class="hf-c hf-p"><select id="hospPref" aria-label="都道府県" hidden>{emg_opts}</select>'
-            # 1つの入力で、都道府県（いくつでも）・市区町村・駅の候補を出す（/place.js。Nori 2026-11-16「県とか複数選択」「市町村とかサジェスト」）
+            # 1つの入力で、都道府県（いくつでも）・市区町村・駅の候補を出す（/place.js。運営者 2026-11-16「県とか複数選択」「市町村とかサジェスト」）
             '<div id="hfPlace" class="pp-root"></div></div></div>'
             f'<div class="hf-r"><span class="hf-l">どの動物ですか？</span><div class="hf-c hf-w">{_btns("a", ANIMALS[:3] + [ANIMALS[5]], None)}<button type="button" class="hf-mo">その他</button>{_btns("a", ANIMALS[3:5] + ANIMALS[6:], None, True)}</div></div>'
             f'<div class="hf-r"><span class="hf-l">どんな病院をお探しですか？</span><div class="hf-need">{need}</div></div>'
-            # 症状から探す（Nori 2026-11-30「症状から探せるようにして」）：詳しい条件の中ではなく、最初に見える欄に
+            # 症状から探す（運営者 2026-11-30「症状から探せるようにして」）：詳しい条件の中ではなく、最初に見える欄に
             f'<div class="hf-r"><span class="hf-l">気になる症状は？</span><div class="hf-c">{_btns("y", [("y:" + n, n) for n, _ in SYMPTOMS])}</div></div>'
             '<details class="hf-det" id="hfDet"><summary>詳しい条件で絞り込む<span id="hfDetN"></span></summary>'
             + (f'<div class="hf-r"><span class="hf-l">大型犬の体重</span><div class="hf-c">{_btns("b", big)}</div></div>' if big else '') +

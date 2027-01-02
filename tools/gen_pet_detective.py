@@ -59,7 +59,7 @@ def page(ctx):
         def line(label, val, ic):
             return f'<div><dt>{F.icon(ic)}{e(label)}</dt><dd>{e(val)}</dd></div>' if val else ""
         flags = [k for k in d["flags"].split() if (k != "p" or plan)]
-        # 送り先の見分け（公式サイトのホスト名から。公式サイトへのリンクは出さず、facility.js が「このサイトから問い合わせる」を出す。Nori 2026-12-02）
+        # 送り先の見分け（公式サイトのホスト名から。公式サイトへのリンクは出さず、facility.js が「このサイトから問い合わせる」を出す。運営者 2026-12-02）
         pid = detective_id(raw["url"])
         attrs = f'data-cat="detective" data-fid="{pid}" data-name="{e(d["name"])}" data-pd data-area="{e("|".join(_covered(raw)))}" data-pd-flags="{e(" ".join(flags))}"'
         main_price = f'{plan["name"]} {M._yen(plan)}' if plan else ""
@@ -79,7 +79,7 @@ def page(ctx):
         if career and career.get("v") and career.get("src") and career.get("checked"):
             details.append('<p><b>経歴：</b>' + e(career["v"]) + '</p>')
         more = f'<details><summary>詳しく見る</summary>{"".join(details)}</details>' if details else ""
-        # Nori 2026-11-30「最低限の項目をそろえて」：料金・来てくれる地域・追加の費用・さがし方・キャンセル料の5行（同じ順。書いていない行は出さない）。対象・現地入りは「詳しく見る」へ
+        # 運営者 2026-11-30「最低限の項目をそろえて」：料金・来てくれる地域・追加の費用・さがし方・キャンセル料の5行（同じ順。書いていない行は出さない）。対象・現地入りは「詳しく見る」へ
         _ok = lambda v: v if v and not re.search(r"記載なし|未確認", v) else ""
         _cx = raw.get("cancel")
         cancel = "／".join(f'{c["when"]} {c["yen"]:,}円' if c.get("yen") is not None else c.get("when", "") for c in _cx if isinstance(c, dict)) if isinstance(_cx, list) else _ok(_cx or "")

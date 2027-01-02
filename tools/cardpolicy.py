@@ -1,4 +1,4 @@
-# [B] 事業者カードの共通の形（Nori 2026-11-27 00:05「タクシー以外のカード」の決まり）。cardskin.py・cardphoto.py のあと（gen_areas.py の最後）に動く。
+# [B] 事業者カードの共通の形（運営者 2026-11-27 00:05「タクシー以外のカード」の決まり）。cardskin.py・cardphoto.py のあと（gen_areas.py の最後）に動く。
 # 決まり：
 #   1. 共通の骨組み（名前・場所・写真・判断に効く項目3〜5・ボタン）に、分野ごとの項目をのせる
 #   2. 「詳しく見る」はたたんでおく：料金の内訳・別料金・条件・資格・出典と確認日
@@ -108,7 +108,7 @@ def rojin_fields(h):
     ]
 
 
-# 預け方（rojin.json の stay。公式サイトの文で確かめたもの。Nori 2026-11-30「老犬ホームにデイケアとかも入れて欲しい」）
+# 預け方（rojin.json の stay。公式サイトの文で確かめたもの。運営者 2026-11-30「老犬ホームにデイケアとかも入れて欲しい」）
 STAY_L = (("day", "日帰り"), ("short", "数日だけ"), ("long", "長く・最期まで"), ("visit", "家に来てくれる"))
 def _stay(h):
     st = h.get("stay") or {}
@@ -136,7 +136,7 @@ def rojin_detail(h):
     rows = []
     for f in h.get("facts", []):
         rows.append((f["k"], f["v"], f.get("src"), f.get("checked")))
-    # 「入所金・月額は各」の書き方の施設に付けていた「確認できていません」の注記は出さない（Nori 2026-11-29。公式サイトの文はそのまま上に出ている）
+    # 「入所金・月額は各」の書き方の施設に付けていた「確認できていません」の注記は出さない（運営者 2026-11-29。公式サイトの文はそのまま上に出ている）
     if h.get("reg"): rows.append(("動物取扱業の登録番号", h["reg"], h.get("url"), None))
     return rows
 
@@ -203,7 +203,7 @@ def _nobase_rojin(v):
 
 def _guard(v, rojin=False):
     if v and rojin and _nobase_rojin(v):
-        return "入所金・追加料金など：" + v  # 「未確認」とは出さない（Nori 11/29）。公式サイトに書いてある文をそのまま
+        return "入所金・追加料金など：" + v  # 「未確認」とは出さない（運営者 11/29）。公式サイトに書いてある文をそのまま
     if rojin: return v  # 老犬ホームは上の専用の判定だけを使う（シッター用の判定には回さない）
     return ("延長・追加料金など：" + v if v and _addon_only(v) else v)
 
@@ -239,7 +239,7 @@ def hotel_fields(h):
     # 入居先の休業日と連動する場合は、曜日が確定した定休日とは区別する。
     off = _fact(h, "定休日", "施設の休業日")
     hr = " ".join(x for x in (_txt(hours), ("定休日：" + _txt(off)) if off and "定休日" not in _txt(off) else _txt(off), _txt(stay), ("予約：" + _txt(resv)) if resv else "") if x)
-    # Nori 2026-11-30「最低限の項目をそろえて」：料金・受け入れ・受付時間・休み・送迎・駐車場の5行（設備・体制は写真の上の強みと「詳しく見る」へ）
+    # 運営者 2026-11-30「最低限の項目をそろえて」：料金・受け入れ・受付時間・休み・送迎・駐車場の5行（設備・体制は写真の上の強みと「詳しく見る」へ）
     park = _fact(h, "駐車場")
     hv = " ".join(x for x in (_txt(hours), _txt(stay), ("予約：" + _txt(resv)) if resv else "") if x)
     pk = " ".join(x for x in (_txt(pick), ("駐車場：" + _txt(park)) if park and "駐車" not in _txt(park) else _txt(park)) if x)
@@ -296,7 +296,7 @@ def sitter_fields(h):
     an = _txt(animal) or h.get("animals", "")
     sv = " ".join(x for x in (("保険：" + _txt(ins)) if ins else "", ("動物取扱業：" + _txt(reg)) if reg else "") if x)
     rv = " ".join(x for x in (("初回・契約：" + _txt(first)) if first else "", ("キャンセル料：" + _txt(canc)) if canc else "", ("鍵：" + _txt(key)) if key else "") if x)
-    # Nori 2026-11-30：料金・来てくれる地域・受付時間・受け入れ・保険・登録の5行（契約・キャンセル・鍵・お支払いは「詳しく見る」）
+    # 運営者 2026-11-30：料金・来てくれる地域・受付時間・受け入れ・保険・登録の5行（契約・キャンセル・鍵・お支払いは「詳しく見る」）
     return [
         ("yen", "料金", pv, price),
         ("pin", "来てくれる地域", av, area),
@@ -325,7 +325,7 @@ _LESSON = (("教室", r"教室|グループ|スクール"), ("出張", r"出張|
 
 
 def trainer_fields(h):
-    """しつけ・トレーナーの5行（Nori 2026-11-30）：料金・教え方・場所／来てくれる地域・受付時間・資格・団体。"""
+    """しつけ・トレーナーの5行（運営者 2026-11-30）：料金・教え方・場所／来てくれる地域・受付時間・資格・団体。"""
     price = _fact(h, "料金")
     hrs = _fact(h, "営業・受付時間")
     area = _fact(h, "対応エリア")
@@ -358,7 +358,7 @@ def trainer_overlay(h):
 
 
 def trim_fields(h):
-    """トリミングの5行（Nori 2026-11-30）：料金・受付時間・休み・お店／出張・駐車場・送迎。"""
+    """トリミングの5行（運営者 2026-11-30）：料金・受付時間・休み・お店／出張・駐車場・送迎。"""
     price = _fact(h, "料金")
     hrs = _fact(h, "営業・受付時間")
     off = _fact(h, "定休日")
@@ -395,7 +395,7 @@ def trainer_detail(h):
     lab = {"JAHA": "JAHAのしつけ教室一覧に掲載", "JAPDT": "JAPDTの会員トレーナー一覧に掲載"}
     cl = [k for k in (h.get("cred_listed") or {}) if k != "checked"]
     if cl: rows.append(("資格の確認", "・".join(c + "：認定団体の認定トレーナー一覧に掲載（資格を確認済み）" for c in cl), None, None))
-    # 出典・確認日はカードに出さない（Nori 2026-11-30）
+    # 出典・確認日はカードに出さない（運営者 2026-11-30）
     if ls: rows.append(("団体の一覧", "・".join(lab.get(a, a) for a in ls) + "（会員の一覧に載っていることで、資格の認定ではない）", None, None))
     return rows
 
@@ -502,7 +502,7 @@ def card(blk, h, cat, more=None, compact=False):
                 if _hv:
                     _hl[_k] = _hv
                     _full.append(("料金（全文）", val, f.get("src"), f.get("checked")))
-    from cardtext import tidy as _tidy  # 写したままの印・区切り・かっこ・ほかの分野の文を取る（Nori 2026-11-30 のスクショ）
+    from cardtext import tidy as _tidy  # 写したままの印・区切り・かっこ・ほかの分野の文を取る（運営者 2026-11-30 のスクショ）
     fl = [(i_, l_, _hl[k_] if k_ in _hl else (_tidy(v_, l_, cat) if isinstance(v_, str) else v_), f_) for k_, (i_, l_, v_, f_) in enumerate(fl)]
     if cat in ("hotel", "trim"):
         ot = _without_negative_parking(ot, fl)
@@ -512,7 +512,7 @@ def card(blk, h, cat, more=None, compact=False):
     top = f'<div class="pc-top"><a class="pc-n" href="{E(url)}" target="_blank" rel="noopener"><b>{E(name)}</b></a>' + (f'<span class="pc-cl">{E(cl)}中</span>' if cl else "") + f'{loc}</div>'
     li = []
     for icn, lab, val, f in fl:
-        if not val:  # 公式サイトに書いていない項目：行は消さず、灰色の「未確認」の札を出す（固定の行・施設どうしを見比べやすくする。Nori 2026-12-10 の方針案）。「不可」「×」「非対応」と読める出し方はしない。「事業者に問い合わせ」の文は出さない
+        if not val:  # 公式サイトに書いていない項目：行は消さず、灰色の「未確認」の札を出す（固定の行・施設どうしを見比べやすくする。運営者 2026-12-10 の方針案）。「不可」「×」「非対応」と読める出し方はしない。「事業者に問い合わせ」の文は出さない
             li.append(f'<li class="{icn} uc"><b>{lab}</b><span><em>未確認</em></span></li>')
             continue
         v = E(val)
@@ -565,7 +565,7 @@ def card(blk, h, cat, more=None, compact=False):
     _tr = h.get("trust") if isinstance(h.get("trust"), dict) else {}
     _cf += [x for k_, x in _tr.items() if k_ != "reg" and isinstance(x, dict) and x.get("v") and (x["v"] in shown or x["v"] in dl)]  # 判断項目の引用ごとの出典と確認日（引用ごとに日付がちがうときは、そのまま見せる）
     srcs = list(dict.fromkeys([(f_.get("src"), f_.get("checked")) for f_ in _cf if f_.get("src")] + [(s, c) for k, v, s, c in rows if s]))  # 出典と確認日は同じものを1回だけ
-    if not SHOW_SRC: srcs = []  # Nori 2026-11-30「出典公式サイトとかは裏側で持っておいて。表には出さないで」：出典と確認日はデータ（facts の src・checked）にだけ持ち、カードには出さない
+    if not SHOW_SRC: srcs = []  # 運営者 2026-11-30「出典公式サイトとかは裏側で持っておいて。表には出さないで」：出典と確認日はデータ（facts の src・checked）にだけ持ち、カードには出さない
     elif not srcs and rows and url and cat == "rojin" and (h.get("verified") or {}).get("checked"):  # ろうけんホームの紹介文：公式サイトで内容を確かめたものだけ、公式サイトを出典に（日付は記録の確認日があるときだけ）
         srcs = [(url, h["verified"]["checked"])]
     elif not srcs and rows and SHOW_SRC:  # ホテル・シッター：項目ごとの出典がない分類データ。公式サイトの出典だと見せない
@@ -593,7 +593,7 @@ def card(blk, h, cat, more=None, compact=False):
     btn = [f'<a href="{E(url)}" target="_blank" rel="noopener">公式サイト ↗</a>']
     from urllib.parse import quote
     # ペットタクシーの料金：行き先が公開されているときは行き先を入れて開く。公開されていない（個別案内など）ときは、行き先なしの通常の料金ページ
-    # Nori 2026-11-29「意味ないよね？」：行き先の入っていない料金ページへのリンクは出さない。
+    # 運営者 2026-11-29「意味ないよね？」：行き先の入っていない料金ページへのリンクは出さない。
     # 住所があればその住所、ホテルで市区町村まで分かれば「施設名（市区町村）」を行き先に入れる（フォームの例と同じ書き方）。
     # シッターは家に来てくれるので出さない。所在地を個別に案内する施設も出さない
     dest, go = "", ""
@@ -606,7 +606,7 @@ def card(blk, h, cat, more=None, compact=False):
         dest = f"{name}（{'' if h['city'].startswith(_pf) else _pf}{h['city']}）"
     if dest:
         to = "/?to=" + "".join(c if ord(c) > 127 or c.isalnum() else quote(c, safe="") for c in dest[:80]) + "#form"  # 日本語はそのまま（ページを重くしない。葬儀のカードと同じ書き方）
-        # Nori 2026-12-02「カードについてるタクシー料金って唐突すぎて、uxがわるい」：公式サイトと並ぶ大きいボタンにしない。
+        # 運営者 2026-12-02「カードについてるタクシー料金って唐突すぎて、uxがわるい」：公式サイトと並ぶ大きいボタンにしない。
         # ボタンの上に「行き方」の1行として、何のためのリンクかが分かる言葉で小さく置く（pc-go）
         go = f'<p class=pc-go><a{" class=fac-taxi" if cat in ("trainer", "trim") else ""} href="{to}">ここまでペットタクシーで行く' + ("" if compact else "<small>（料金の目安）</small>") + '</a></p>'  # 大きいページ（compact）では「（料金の目安）」を省いて容量を節約
     score = re.search(r'<div class="emg-score" data-id="[^"]*"></div>', blk)  # サイトの中の口コミ（外へ飛ばさない）
@@ -689,7 +689,7 @@ def _fin(h2):
 
 
 _UNV = "<small>出典：登録時の分類</small>"
-SHOW_SRC = False  # カードに出典・確認日を出すか（Nori 2026-11-30「表には出さないで」）。出典はデータにだけ持つ
+SHOW_SRC = False  # カードに出典・確認日を出すか（運営者 2026-11-30「表には出さないで」）。出典はデータにだけ持つ
 _SRC_RX = re.compile(r'<small>出典：.*?</small>', re.S)
 
 

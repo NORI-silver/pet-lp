@@ -1,4 +1,4 @@
-// お迎え・回送の距離は車の道のり（Nori 2026-11-01「直線距離はやめて。車での最短距離にして」）。取れないときだけ直線×1.3
+// お迎え・回送の距離は車の道のり（運営者 2026-11-01「直線距離はやめて。車での最短距離にして」）。取れないときだけ直線×1.3
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');

@@ -1,5 +1,5 @@
 // 動物病院を自分の条件でさがす（tools/hosp_find.py が prefkeep の関数と一緒に /hosp.js に書き出す）
-// 最初に見えるのは「地域・動物・診療ニーズ」の3つ。ほかは「詳しい条件で絞り込む」の中（Nori 2026-11-15 の依頼書）
+// 最初に見えるのは「地域・動物・診療ニーズ」の3つ。ほかは「詳しい条件で絞り込む」の中（運営者 2026-11-15 の依頼書）
   var TB = ' target="_blank" rel="noopener"', enc = encodeURIComponent, $id = document.getElementById.bind(document);
   var box = $id("hf");
   if (!box) return;
@@ -46,7 +46,7 @@
     }
     return [g, unk];
   }
-  // どこで：選んだ場所（県・市区町村・駅。いくつでも）のどれかに合えばよい。往診は来てくれる地域で見る（Nori 2026-11-16）
+  // どこで：選んだ場所（県・市区町村・駅。いくつでも）のどれかに合えばよい。往診は来てくれる地域で見る（運営者 2026-11-16）
   function typed(){ return pick && !(pick.open && pick.open()) ? (pick.text() || "").trim() : ""; }
   // 往診は来てくれる地域の文に、その市区町村（名前か「入間」のような語。「入間郡」は別）・県全体・23区が書いてあるときだけ合う（入間市に入間郡などの往診が数えられていた。2026-12-20）
   function inAr(r, c){
@@ -91,7 +91,7 @@
     });
   }
   // カードのイメージ写真（無料の写真素材。本物の病院の写真ではないので「イメージ」と書き、alt は空）。となりが同じ写真にならないよう順番に回す
-  // カードの写真（使ってよいと確かめた写真だけ。tools/cardphoto.py と同じ形）。ない病院は共通の枠（Nori 2026-11-16）
+  // カードの写真（使ってよいと確かめた写真だけ。tools/cardphoto.py と同じ形）。ない病院は共通の枠（運営者 2026-11-16）
   function picHtml(r){
     if (!r.ph) return '<div class="cs-ph cs-ph0"' + (r.rv ? ' data-gph="' + esc(r.rv) + '"' : '') + ' aria-hidden="true"></div>';
     var ps = r.ph[0], im = ps.map(function(p, i){ return '<img src="' + esc(p) + '" alt="' + esc(r.n) + 'の写真' + (i + 1) + '" width="520" height="347" loading="lazy" decoding="async">'; }).join("");
@@ -104,7 +104,7 @@
     function badge(l){ var x = '<span>' + esc(l) + '</span>'; if (l && b.indexOf(x) < 0) b.push(x); }
     keys().forEach(function(k){ if (k === "open" ? openNow(r) : has(r, k)) badge(LABEL[k] || NEEDL[k] || k.slice(2)); });
     FEAT.forEach(function(f){ if (b.length < 6 && has(r, f[0])) badge(f[1]); });
-    // 「◯◯は不明」の札は出さない。サイトがなければ獣医師会のその病院のページ（r.sr）、どちらもなければリンクなし（Nori 2026-11-29）
+    // 「◯◯は不明」の札は出さない。サイトがなければ獣医師会のその病院のページ（r.sr）、どちらもなければリンクなし（運営者 2026-11-29）
     var site = r.u || r.sr || "", sa = '<a href="' + esc(site) + '"' + TB + ' data-k="site" data-ga>' + (r.u ? "公式サイト" : "獣医師会の掲載ページ");
     var top = r.tel ? '<a href="tel:' + esc(r.tel) + '" data-k="tel" data-ga>📞 電話する</a>' : (site ? sa + ' ↗</a>' : '');
     var route = r.ad ? '<a class="l" href="https://www.google.com/maps/dir/?api=1&destination=' + enc(r.ad) + '"' + TB + ' data-k="route">📍 経路を見る</a>' : '';
@@ -149,7 +149,7 @@
     var ks = keys(), m = match(data.filter(nfar), ks, true), ok = m[0], unk = m[1];
     // 夜の時間に開いたときは、夜間・救急の病院を先に（受付中とは言い切らない）
     var nightFirst = night() && need !== "night";
-    // 写真のある病院を先に（Nori 2026-11-22）
+    // 写真のある病院を先に（運営者 2026-11-22）
     ok.sort(function(a, b){ return (b[0].ph ? 1 : 0) - (a[0].ph ? 1 : 0); });
     if (nightFirst) ok.sort(function(a, b){ return (b[0].y.indexOf("night") >= 0) - (a[0].y.indexOf("night") >= 0); });
     var t = typed(), pl = plabel() + (t ? "「" + t + "」" : "");

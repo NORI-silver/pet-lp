@@ -1,4 +1,4 @@
-# [B] 施設のカードの形を全部の分野でそろえる（Nori 2026-11-16「カードもばらばら。統一してー」）。
+# [B] 施設のカードの形を全部の分野でそろえる（運営者 2026-11-16「カードもばらばら。統一してー」）。
 # gen_areas.py のいちばん最後（compact.py のあと）に動く。
 # 見本は動物病院（hosp.js の .hc）とドッグラン（uikit の .ux-c）のカード：
 #   白い箱・名前（太字・黒）・小さな場所の行・札・アイコン＋値の行・大きいボタン2つ（公式／経路）・小さな文字のリンク
@@ -52,7 +52,7 @@ CSS = ('<style id="cs-css">'
        '.cs .fc-catch{margin:4px 0 2px!important}'
        '.cs .cs-l.cs-p{font-weight:800;color:#2b2622}'
        '.cs .cs-l>span{min-width:0}'
-       '.fc.cs .ux-c-l>span{display:block;overflow-wrap:anywhere}'  # 行は最後まで出す（Nori 2026-11-30「カードの中の文章途中で切れてますけど」。tools/cardcut_check.cjs が止める）
+       '.fc.cs .ux-c-l>span{display:block;overflow-wrap:anywhere}'  # 行は最後まで出す（運営者 2026-11-30「カードの中の文章途中で切れてますけど」。tools/cardcut_check.cjs が止める）
        '.fc.cs .dr-tags{margin:8px 0 0!important}'
        '.fc.cs .ux-c-a{margin-top:auto;padding-top:10px}'
        '.fc.cs .fc-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin:8px 0 0;padding:0}'
@@ -228,7 +228,7 @@ def fc(blk):
         rt_more = _route_more('<a class="l" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + quote(dest) + f'" target="_blank" rel="noopener" data-route>{route_label}</a>')
     grid = '<div class="ux-c-a">' + "".join(btn) + "</div>" + rt_more
     # 行き先の分からない（出張・住所なし・支店が複数）しつけ・トリミングには、行き先の入っていない料金ページへのリンクを出さない
-    # （Nori 2026-11-29「意味ないよね？」。前は 11-27・11-28 の決まりで通常の料金ページへつないでいた）。行き先の分かる施設は facility.js が行き先つきのリンクを足す
+    # （運営者 2026-11-29「意味ないよね？」。前は 11-27・11-28 の決まりで通常の料金ページへつないでいた）。行き先の分かる施設は facility.js が行き先つきのリンクを足す
     b = b[:acts.start()] + grid + b[acts.start():]
     return _add_cls(b[:len(ot)]) + b[len(ot):]
 
@@ -310,7 +310,7 @@ def build(root):
         t = open(f, encoding="utf-8").read()
         if 'http-equiv="refresh"' in t: continue
         import cardtext
-        u = cardtext.page(page(t))  # 行の文：写したままの印・区切り・かっこを取る（Nori 2026-11-30）
+        u = cardtext.page(page(t))  # 行の文：写したままの印・区切り・かっこを取る（運営者 2026-11-30）
         if u != t: open(f, "w", encoding="utf-8").write(u); n += 1
     return n
 

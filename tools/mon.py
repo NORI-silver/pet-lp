@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""[G] 門（もん）＝送信の関所。外に出るメール・フォームは、全部ここを通ってから送る（Nori 2026-11-23「三体」＝要・作り手・門）。
+"""[G] 門（もん）＝送信の関所。外に出るメール・フォームは、全部ここを通ってから送る（運営者 2026-11-23「三体」＝要・作り手・門）。
 
 なぜ：2026-11-23、Mac のメールのスレッドと提携のスレッドが同じ会社に同時に送り、ニャンワンクラブと PetTAXI24 に2通目が出た。
-Nori「追って送るなよ、ややこしい」「メールのラリーが少なくなることを意識しろ」。1社1通で完結、追いメールなし、送るのは1か所だけ。
+運営者「追って送るなよ、ややこしい」「メールのラリーが少なくなることを意識しろ」。1社1通で完結、追いメールなし、送るのは1か所だけ。
 これまで問（とい）・鏡（かがみ）・関（せき）が送る前に見ていたことは、ここにまとめる（別の係にしない）。
 
 使い方（送る係はこの順番だけ）:
@@ -10,13 +10,13 @@ Nori「追って送るなよ、ややこしい」「メールのラリーが少�
   2) 送る直前   python3 tools/mon.py take  本文.txt …（1と同じ）… --by 係の名前      → 通れば「受付番号」。台帳に「送信中」と書いて、ほかの係を止める
   3) 送ったあと python3 tools/mon.py done 受付番号 --result 送信済み|止めた|取りやめ [--note メモ]
   台帳を見る   python3 tools/mon.py log [--days 1] [--company 名前]
-  受付番号のない送信は、送ってはいけない。take が止めたら送らない（Noriさんに見せる）。
+  受付番号のない送信は、送ってはいけない。take が止めたら送らない（運営者に見せる）。
 
 --purpose（用件）: お誘い・再お誘い・写真のお願い・紹介の依頼・返事・申し込みの転送・その他。返事（相手から来たメールへの答え）は --reply も付ける。
   申し込みの転送：飼い主さまの申し込みを会社へ届けるメール（「[送り先をさがして送る]」の依頼を含む）。
-  時間帯・1日の通数・同じ会社への日をまたいだ間隔は見ない（Nori 2026-12-02「時間や上限はなくていい」）。営業のメールは今までどおり。
+  時間帯・1日の通数・同じ会社への日をまたいだ間隔は見ない（運営者 2026-12-02「時間や上限はなくていい」）。営業のメールは今までどおり。
 --gmail-sent: 送る前に pettaxi.yoyaku の送信済みを「to:宛先 newer_than:7d」でさがした件数（メールのときは必ず）。
---nori 発言ID: Noriさんが「この会社にもう一度送って」「時間外でも送って」または該当するお礼だけの返信を明示承認したときだけ。同じ日の2通目・ほかの係が送信中のものは、これでも通さない。
+--nori 発言ID: 運営者が「この会社にもう一度送って」「時間外でも送って」または該当するお礼だけの返信を明示承認したときだけ。同じ日の2通目・ほかの係が送信中のものは、これでも通さない。
 
 台帳: 非公開の pet-db のブランチ claude/project-thread-yqaim8 の data/mon/ledger.tsv（日付をまたいで1本。Mac もクラウドも同じもの）。
   mon.py が ~/.mon-ledger にその枝だけを取ってきて、毎回 pull → 追記 → push する。push がぶつかったら取り直す（ロックの代わり）。
@@ -85,10 +85,10 @@ HOURS = (6, 21)         # 送ってよい時間（JST）。6:00から21:00未満
 QUIET_DAYS = 7          # 同じ会社に、返事以外で続けて送らない日数（相手の返事を待つ）
 DONE = ("送信済み", "止めた", "取りやめ")
 
-# 費用の一文はこれだけ（Nori 2026-11-23「200回言ってる」）。前半の「いまは費用はかかりません。」もこのまま。
+# 費用の一文はこれだけ（運営者 2026-11-23「200回言ってる」）。前半の「いまは費用はかかりません。」もこのまま。
 FEE_LINE = "今後費用をいただく形にする場合は、少なくとも30日前にご連絡いたします。続けてご利用いただくかどうかは、その時点でご判断いただけます。"
 FEE_WORDS = r"費用|手数料|紹介料|掲載料|利用料|有料|成約|課金|料金をいただ|お支払いいただ|[0-9０-９]+\s*(?:%|％)|[0-9０-９一二三四五六七八九十]+\s*割(?!引|り|増)"
-# 1通で完結：追いメールの言い方（Nori 2026-11-23「追って送るなよ」）
+# 1通で完結：追いメールの言い方（運営者 2026-11-23「追って送るなよ」）
 FOLLOW = r"追って|追送|追伸で|先ほど(?:の)?(?:メール|ご連絡|お送り)|送り忘れ|書き忘れ|抜けて(?:い)?ました|漏れて(?:い)?ました|補足(?:です|いたします|させて)|改めてお送り|別途(?:お送り|ご連絡)|後ほど[^。\n]{0,8}(?:お送り|ご連絡)|あらためて(?:お送り|ご連絡いたします)"
 LINK_WORDS = r"リンク|URL|下記のページ|こちらのページ|確認ページ|申し込みのページ|申し込みページ"
 ALIASES = ["ペッタク", "BOOM", "加茂"]  # 表示名にない呼び名（相手にほかの会社の名前を出さない）
@@ -244,13 +244,13 @@ def gate(a, t):
     reply, approval = "reply" in a, a.get("nori")
     nori = approval.strip() if isinstance(approval, str) else ""
     if "nori" in a and not nori:
-        out.append("--nori に Nori さんの承認発言IDを入れる")
+        out.append("--nori に 運営者の承認発言IDを入れる")
     approved_thanks = bool(nori and reply and purpose == "返事" and method == "メール")
-    forward = purpose == "申し込みの転送"  # 飼い主さまの申し込みを届ける：時間・通数・間隔の制限なし（Nori 2026-12-02）
+    forward = purpose == "申し込みの転送"  # 飼い主さまの申し込みを届ける：時間・通数・間隔の制限なし（運営者 2026-12-02）
     if not company or not to: out.append("--company（会社名）と --to（宛先のメール・フォームのURL）を入れる")
     if method not in ("メール", "フォーム"): out.append("--method は メール か フォーム")
     if not purpose: out.append("--purpose（用件：お誘い・再お誘い・写真のお願い・紹介の依頼・返事・申し込みの転送・その他）を入れる")
-    # 連絡しない相手（Bande など。Noriさんが決めた相手）
+    # 連絡しない相手（Bande など。運営者が決めた相手）
     dnc = blocked_contacts()
     if dnc is None: out.append("連絡しない相手の一覧が読めない（pet-db か /mnt/project-files/mon/do_not_contact.json）。読めるまで送らない")
     for d in dnc or []:
@@ -264,7 +264,7 @@ def gate(a, t):
     # 返事の承認IDを時間外の承認として流用しない。
     n = now()
     if not forward and not (HOURS[0] <= n.hour < HOURS[1]) and (not nori or approved_thanks):
-        out.append(f"いま{n:%H:%M}。送るのは{HOURS[0]}時から{HOURS[1]}時まで（Noriさんが時間外でもと言ったら --nori 発言ID）")
+        out.append(f"いま{n:%H:%M}。送るのは{HOURS[0]}時から{HOURS[1]}時まで（運営者が時間外でもと言ったら --nori 発言ID）")
     # 台帳：送信中・同じ日・同じ用件・7日
     rows = latest(read_ledger())
     mine = [r for r in rows if same(r, company, to)]
@@ -277,7 +277,7 @@ def gate(a, t):
             if day == f"{n:%Y-%m-%d}":
                 out.append(f"今日すでに送っている（{when}・{r['用件']}・{r['係']}）。同じ日の2通目は送らない（--nori でも通さない）")
             elif r["用件"] == purpose and not reply and not nori:
-                out.append(f"同じ用件「{purpose}」をもう送っている（{when}）。くり返し送らない（Noriさんが決めたら --nori 発言ID）")
+                out.append(f"同じ用件「{purpose}」をもう送っている（{when}）。くり返し送らない（運営者が決めたら --nori 発言ID）")
             elif day >= f"{n - dt.timedelta(days=QUIET_DAYS):%Y-%m-%d}" and not reply and not nori:
                 out.append(f"{when}に送ったばかり（{r['用件']}）。相手の返事を待つ（返事への答えなら --reply）")
     # Gmail の送信済み（台帳の外で送ったものも見つける）
@@ -322,7 +322,7 @@ def main():
                 if res: return (False, "")
                 box["no"] = no = f"M{now():%m%d-%H%M}-{secrets.token_hex(2)}"
                 append({"受付番号": no, "日時": now().isoformat(timespec="minutes"), "状態": "送信中", "会社": a["company"], "宛先": a["to"],
-                        "方法": a["method"], "用件": a["purpose"], "係": a["by"], "メモ": ("Nori " + a["nori"]) if a.get("nori") else ""})
+                        "方法": a["method"], "用件": a["purpose"], "係": a["by"], "メモ": ("運営者 " + a["nori"]) if a.get("nori") else ""})
                 return (True, f"門 take {no} {a['company']} {a['by']}")
             locked(work)
             res, no = box["res"], box.get("no")

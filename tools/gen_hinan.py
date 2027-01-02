@@ -1,5 +1,5 @@
 # [B] SEO：ペットと避難（同行避難）の一覧 /hinan/ と、都道府県ごとのページ /hinan/<県>/。gen_areas.py が読み込んで使う。
-# Nori 2026-11-14「シェルターとか避難所に関する記事を書いて。地域ごとも」「受け入れ可能な動物、サイズの規定とかも含めて」。
+# 運営者 2026-11-14「シェルターとか避難所に関する記事を書いて。地域ごとも」「受け入れ可能な動物、サイズの規定とかも含めて」。
 # 守ること：都道府県・市区の公式ページの情報だけ（tools/hinan.json、出どころと確認日つき）。書いていないことは「書いていない」。
 #   避難所の一覧は作らない（公式の一覧・地図へのリンクだけ）。電話番号は載せない。順位・おすすめなし。
 #   ペットタクシーの話は、下の「前もって預け先へ移すとき」の節だけ（tools/taxi_cta.py がボタンを足す）。
@@ -36,14 +36,14 @@ CHUKAKU = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file
 _HJ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hinan.json"), encoding="utf-8"))
 NONE = [tuple(x[:2]) for x in _HJ.get("none", [])]  # しらべたが、ペットと避難のページが見つからなかった市区町村 [県, 名前, 理由]
 
-# 薄いページを作らない（Nori 2026-11-14「薄い記事は撲滅させてね。全部濃い記事にして」）。
+# 薄いページを作らない（運営者 2026-11-14「薄い記事は撲滅させてね。全部濃い記事にして」）。
 # 中身の点数＝受け入れる動物・動物ごとの印・ケージ・飼う場所・大きさ／受け入れない動物・決まり2つ以上・避難所の一覧 の数（7点まで）。
 # 市区町村は RICH_CITY 点以上で1ページ、足りなければ県のページの中に短く載せる。県のページは県と市区町村の合計が RICH_PREF 点以上で出す。
 RICH_CITY, RICH_PREF = 5, 6
 def score(it):
     return sum([bool(it.get("animals")), any(v for v in it["flags"].values()), bool(it.get("cage")), bool(it.get("place")),
                 bool(it.get("size") or it.get("no")), len(it.get("rules") or []) >= 2, bool(it.get("map"))])
-# Nori 2026-11-14「てか、そもそも薄い記事作らないで」：点数が足りても、書き出したあと tools/thin_gate.py で
+# 運営者 2026-11-14「てか、そもそも薄い記事作らないで」：点数が足りても、書き出したあと tools/thin_gate.py で
 # そのページだけの字数（ひな形の文を除く）を数え、足りないページは作らない（市区町村は県のページの中へ、県は一覧で「まだ」）。
 THIN, PREF_THIN = set(), set()
 def has_page(it):
@@ -83,7 +83,7 @@ def _flags(e, it):
     return '<ul class="hn-flags">' + "".join(
         f'<li class="{it["flags"].get(k) or "unk"}">{e(lab)}：{e(FLAG_TXT[it["flags"].get(k)])}</li>' for k, lab in KINDS) + "</ul>"
 
-# [B] Nori 2026-11-16「文字ばかりで辛いからアイコンなどVisualでわかりやすく」：動物ごとの決まりはアイコンのマスで見せる（文字は残す・JSなし）
+# [B] 運営者 2026-11-16「文字ばかりで辛いからアイコンなどVisualでわかりやすく」：動物ごとの決まりはアイコンのマスで見せる（文字は残す・JSなし）
 ICON = {"dog": "🐕", "large": "🦮", "cat": "🐈", "small": "🐇", "bird": "🐦", "reptile": "🦎"}
 SHORT = {"dog": "犬", "large": "大型犬", "cat": "猫", "small": "うさぎ・ハムスター", "bird": "小鳥", "reptile": "爬虫類"}
 MK = {"yes": ("○", "受け入れる", "yes"), "no": ("×", "受け入れない", "no"), "hard": ("△", "むずかしい場合あり", "hard"),
@@ -119,7 +119,7 @@ CSS = CSS + AG_CSS
 def agrid(e, it):
     f = it["flags"]
     ks = [k for k, _ in KINDS if f.get(k)]
-    if not ks:  # 書いていないことは出さない（Nori 2026-11-16 佐倉市のスクショ「分からない」の箱はいらない）
+    if not ks:  # 書いていないことは出さない（運営者 2026-11-16 佐倉市のスクショ「分からない」の箱はいらない）
         return ""
     return '<ul class="hn-ag">' + "".join(
         f'<li class="{MK[f.get(k)][2]}"><span class="i" aria-hidden="true">{ICON[k]}</span><b>{e(SHORT[k])}</b>'
@@ -155,7 +155,7 @@ def card(e, it, fold=False, grid=True):
     if it.get("details"):  # 公式ページに書いてある、そのほかのこと（在宅避難・協定・受付のしかたなど）
         rules += "<dt>そのほかのこと</dt><dd><ul>" + "".join(f"<li>{e(r)}</li>" for r in it["details"]) + "</ul></dd>"
     links = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in it.get("links") or [])
-    # 自治体にメールでたずねて分かったこと（Nori 2026-11-16「知りたい情報がしれたのなら記事に反映」）：出どころは「◯◯市の回答（2026年11月）」
+    # 自治体にメールでたずねて分かったこと（運営者 2026-11-16「知りたい情報がしれたのなら記事に反映」）：出どころは「◯◯市の回答（2026年11月）」
     if it.get("reply"): links = f'<li>{e(it["reply"])}</li>' + links
     mp = f'<dt>避難所の場所</dt><dd><a href="{e(it["map"][1])}" target="_blank" rel="noopener">{e(it["map"][0])}</a></dd>' if it.get("map") else ""
     # fold：県のページの「ほかの市区町村」は、印（受け入れる動物）だけ見せて、くわしい決まりはたたむ（2026-11-16 見直し「1ページが長すぎる」。中身はHTMLに残す）
@@ -193,7 +193,7 @@ def fit_rows(its):
         {"k": ["all"], "tag": "ほかの動物", "h": "うさぎ・ハムスター・小鳥・爬虫類", "items": [line(it, small(it)) for it in its if it["flags"].get("small") or it["flags"].get("bird")]},
     ])
 
-# 大型犬はどうなる？（Nori 2026-11-16「飼い主は自分の子はどうなるんだろうを心配してる。それに回答が得られるようにしないと意味ない」）
+# 大型犬はどうなる？（運営者 2026-11-16「飼い主は自分の子はどうなるんだろうを心配してる。それに回答が得られるようにしないと意味ない」）
 # 自治体の文から、大型犬についての答えを1つに決める。犬のことと読めないもの（「大型の動物」だけ）は、犬について言い切らない。
 _DOG = r"(?:大型犬|中型犬|特定犬|大型の犬|\d+kg|体高|秋田犬|土佐犬)"
 def large_answer(it):
@@ -286,7 +286,7 @@ def _guides(e):
     return '<ul class="other">' + "".join(f'<li><a href="/guide/{e(g["slug"])}/">{e(g["title"])}</a></li>' for g in HINAN_GUIDES) + "</ul>"
 
 def _pref_links(e, done, cur=None, regions=None, title="都道府県のページから見る"):
-    # [B] Nori 2026-11-16「うざい、もっとこんぱくとに」：47の大きなボタンはやめ、地方ごと1行の小さな文字のリンクをたたむ
+    # [B] 運営者 2026-11-16「うざい、もっとこんぱくとに」：47の大きなボタンはやめ、地方ごと1行の小さな文字のリンクをたたむ
     regions = regions or [("", done)]
     rows = "".join(
         f'<p class="hn-reg">' + (f'<b>{e(r)}</b>' if r else "") + "".join(
@@ -538,7 +538,7 @@ def _write(ROOT, ctx):
             open(os.path.join(cd, "index.html"), "w", encoding="utf-8").write(_bf(render_city(ctx, pf, it, cities, done)))
 
 
-# ── 具体的な避難所（[B] Nori 2026-11-16「具体的な避難場所の情報ないし」） ──
+# ── 具体的な避難所（[B] 運営者 2026-11-16「具体的な避難場所の情報ないし」） ──
 # 元は国土地理院「指定緊急避難場所・指定避難所データ」。tools/build_hinan_shelters.py が /hinan/s/<団体コード>.json に分ける。
 SH_SRC = ('<p class="hn-src">避難所の一覧：<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="_blank" rel="noopener">国土地理院「指定緊急避難場所・指定避難所データ」</a>'
           '（2026年11月時点）を加工して作成。開く避難所は災害の種類や状況で変わります。</p>')
@@ -617,7 +617,7 @@ def shelters_html(e, pf, it):
 def _bf(page):
     return page.replace("</head>", V.BF_CSS + "\n</head>", 1).replace("</body>", V.BF_JS + "\n</body>", 1)
 
-# [B] Nori 2026-11-14「地域でフィルターして連絡できるようにしたほうがいいんじゃない？もしくはリンク貼ってそっちに飛ばすとか」：
+# [B] 運営者 2026-11-14「地域でフィルターして連絡できるようにしたほうがいいんじゃない？もしくはリンク貼ってそっちに飛ばすとか」：
 # 都道府県 → 市区町村をえらぶと、全国1,741の市区町村のどれでも、当サイトのページ（あれば）か、確かめた公式ページ、
 # なければその市区町村の公式サイトへ案内する。一覧は /hinan/munis.json（ページの重さに入れない。えらんだときだけ読む）。電話番号は出さない。
 def write_finder(ROOT):

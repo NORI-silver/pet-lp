@@ -284,7 +284,7 @@ assert.equal(post({cat:'sitter',fid:'PHt0efd859'}).status,'sent');
 reset([{...ok('PHta952280'), '分野':'taxi'}]);
 assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)}).status,'sent');
 
-// 似た施設にもまとめて問い合わせる（Nori 2026-12-25「スーモみたいに…一括で問い合わせ」）：会社には1通ずつ・名前を差しかえ、飼い主さまへの受付は1通
+// 似た施設にもまとめて問い合わせる（運営者 2026-12-25「スーモみたいに…一括で問い合わせ」）：会社には1通ずつ・名前を差しかえ、飼い主さまへの受付は1通
 {
   const p2 = 'p2@example.test', p3 = 'p3@example.test';
   reset([ok('PHa'), {...ok('PHb'), '名前':'二つ目', 'メール':p2}, {...ok('PHc'), '名前':'三つ目', 'メール':p3}]);

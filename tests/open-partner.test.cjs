@@ -1,4 +1,4 @@
-// 全社準備中のあいだも、受け付けを始めた会社（CONFIG.OPEN_PARTNERS）にだけは問い合わせを送れる（Nori 2026-11-08「aiaiはOPENにしていい」）
+// 全社準備中のあいだも、受け付けを始めた会社（CONFIG.OPEN_PARTNERS）にだけは問い合わせを送れる（運営者 2026-11-08「aiaiはOPENにしていい」）
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const ctx=vm.createContext({Date,JSON,Math,Number,String,Object,Array,isFinite,isNaN,
   PropertiesService:{getScriptProperties:()=>({getProperty:()=> 'secret'})},
@@ -42,7 +42,7 @@ console.log('PASS: Pettaku pickup leg is free when bringing a pet from afar to H
   assert.equal(ctx.displayPriceCalc_(other,p), null);
   console.log('PASS: long trips are priced only for open partners ('+r.amount+'円)');
 }
-// 長距離は長距離を受けている会社だけ（Nori 2026-11-08）：aiai（札幌）は対応地域に長距離がないので「お見積もり」
+// 長距離は長距離を受けている会社だけ（運営者 2026-11-08）：aiai（札幌）は対応地域に長距離がないので「お見積もり」
 {
   const route=(from,to,km)=>JSON.stringify({km,backKm:km,from,to,backFrom:to,backTo:from});
   const aiai=vm.runInContext("DISPLAY_COMPANIES.filter(function(x){return x.id==='D13b7c6f';})[0]",ctx);
@@ -51,7 +51,7 @@ console.log('PASS: Pettaku pickup leg is free when bringing a pet from afar to H
   assert.equal(ctx.displayPriceCalc_(aiai,{trip:'片道',datetime:'2026-12-01T08:30',pickup:'札幌駅',dropoff:'青森市',weight:5,pet_count:1,route_details:route(sapporo,aomori,420)}), null);
   console.log('PASS: companies without long-distance service stay "お見積もり" beyond 250km');
 }
-// 長距離で割合の夜間割増の会社は、夜に走る分だけにかける（Nori 2026-11-08「そうしよう」）
+// 長距離で割合の夜間割増の会社は、夜に走る分だけにかける（運営者 2026-11-08「そうしよう」）
 {
   const route=(from,to,km)=>JSON.stringify({km,backKm:km,from,to,backFrom:to,backTo:from});
   const c=vm.runInContext("DISPLAY_COMPANIES.filter(function(x){return x.long && x.fare && x.fare.night && x.fare.night.rate && !x.fare.night.maxKm && x.fare.night.by !== 'start';})[0]",ctx);

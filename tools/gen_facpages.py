@@ -1,7 +1,7 @@
 # [B] SEO：施設1つずつのページ（docs/facility-page.md の型）。試しの30施設ずつ。
 #  - 夜間・救急の動物病院：/hospital/night/<県>/<id>/（データ tools/night_hospital_facts.json。病院の一覧は tools/emergency.json）
 #  - 犬と泊まれる宿（新しい分野）：/inu-yado/ と /inu-yado/<県>/<id>/（データ tools/inns.json）
-# 戦略担当 2026-11-09（Nori「倍のスピードで」）：検索数を測り終えるのを待たずに、宿と夜間病院の30施設ずつを並行で施設ページに。判定は公開から2週間後。
+# 戦略担当 2026-11-09（運営者「倍のスピードで」）：検索数を測り終えるのを待たずに、宿と夜間病院の30施設ずつを並行で施設ページに。判定は公開から2週間後。
 # 守ること：公式サイトに書いてある項目が5つ以上の施設だけ。書くのはデータの facts（k・v・src・checked）と、そこから数えたことだけ。
 # 電話番号・個人名・順位・「おすすめ」は書かない。書いていない項目は行ごと出さない（「不明」と書かない）。
 # 宿は予約・申し込みの受付をしない（公式サイトへのリンクだけ）。「手配」「代理」などの言葉は使わない。
@@ -38,7 +38,7 @@ _HOTEL_REQUIREMENTS_QUESTION_IDS = frozenset(_HOTEL_FAQ_CONFIG.get("requirements
 def _ok(x): return x.get("ok", True) and not x.get("closed") and len(x.get("facts", [])) >= MIN_FACTS
 
 
-# [C] 2026-11-14 Nori「そもそも薄い記事作らないで」：そのページだけの字数が900字に満たない病院（tools/thin_hosp.py が tools/hosp_fold.json に書く）は
+# [C] 2026-11-14 運営者「そもそも薄い記事作らないで」：そのページだけの字数が900字に満たない病院（tools/thin_hosp.py が tools/hosp_fold.json に書く）は
 # 1院のページを作らず、都道府県のページの表とカードにだけ載せる（前にページがあった病院は、県のページへ移す案内だけ残す：FOLD）。
 _FOLD_IDS = set(_load("hosp_fold.json").get("ids", [])) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hosp_fold.json")) else set()
 HOSPS = [x for x in HF.get("items", []) if _ok(x) and x["id"] not in _FOLD_IDS]
@@ -269,7 +269,7 @@ def render_hosp(ctx, x):
     hours = fact(x, "受付時間")
     tparts = [w for w, k in (("受付時間", "受付時間"), ("休診日", "休診日"), ("料金", "夜間の料金"), ("行き方", "最寄り駅")) if fact(x, k)]
     title = f"{nm}（{x.get('city', '')}）｜夜間・救急の{'・'.join(tparts)}｜ペットタクシー予約窓口"
-    # [B] 11/14 Nori「ユーザが何を求めていて、それにたいするアンサーがあるのか」：「病院名 料金」の検索が多いので、
+    # [B] 11/14 運営者「ユーザが何を求めていて、それにたいするアンサーがあるのか」：「病院名 料金」の検索が多いので、
     # 公式サイトの夜間の料金が短く書けるときは題名と説明文に入れる（数字は公式サイトのまま）。
     fee = fact(x, "夜間の料金").rstrip("。") if fact(x, "夜間の料金") else ""
     if fee and len(fee) > 22:
@@ -285,7 +285,7 @@ def render_hosp(ctx, x):
     if fee and len(fee) <= 22 and re.search(r"\d", fee):
         t2 = f"{nm}（{x.get('city', '')}）｜{fee if fee.startswith('夜間') else '夜間の' + fee}・{'・'.join(w for w in tparts if w != '料金')}｜ペットタクシー予約窓口"
         if len(t2) <= 68: title = t2
-    # [B] 11/30 Nori「CTRを倍にして」：題名の決まり文句（受付時間・休診日・行き方）より、答え（何時から何時まで）を前に。
+    # [B] 11/30 運営者「CTRを倍にして」：題名の決まり文句（受付時間・休診日・行き方）より、答え（何時から何時まで）を前に。
     # 名前の後ろの長い（…）は題名だけ外す（検索結果で名前だけで切れていた。h080 は表示140・2.8%）。
     nm_t = re.sub(r"（[^）]*）$", "", nm) if len(nm) > 18 else nm
     if "円" not in title.split("｜")[1]:
@@ -342,7 +342,7 @@ def render_hosp(ctx, x):
     if quick:
         hdesc = quick["desc"]
         pts = quick["points"]
-    # [B] 2026-12-16 Nori「SEOつよくして」：病院名で来る人に、このページで分かること（受付時間・料金・アクセス）を題名で示す。
+    # [B] 2026-12-16 運営者「SEOつよくして」：病院名で来る人に、このページで分かること（受付時間・料金・アクセス）を題名で示す。
     # 書いてある項目だけを並べる。説明文は受付時間を先に。
     _has = [w for w, ks in (("料金", ("夜間の料金", "費用の目安")), ("受付時間", ("受付時間",)), ("休診日", ("休診日",)),
                             ("アクセス", ("最寄り駅", "行き方", "所在地", "駐車場"))) if any(fact(x, k) for k in ks)]
@@ -773,11 +773,11 @@ def write_all(ROOT, ctx):
                     f'<title>{x["pref"]}の夜間・救急の動物病院</title></head><body><p><a href="{to}">{x["pref"]}の夜間・救急の動物病院</a>に移しました。</p></body></html>\n')
     _write_hotels(ROOT, ctx, w)  # ペットホテルの施設ページ（宿・カフェの一時停止とは別の分野）
     if paused.TRAVEL_PAUSED:
-        # 宿・カフェはいったんサイトから外した（Nori 2026-11-16）。前のページは消して 404 にし、検索から外す
+        # 宿・カフェはいったんサイトから外した（運営者 2026-11-16）。前のページは消して 404 にし、検索から外す
         import shutil
         for d in paused.TRAVEL_PAUSED: shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
         return
-    # 宿1軒のページは、そのページだけの字数（tools/thin_gate.py と同じ数え方）が足りるときだけ作る（Nori 2026-11-14「そもそも薄い記事作らないで」）。
+    # 宿1軒のページは、そのページだけの字数（tools/thin_gate.py と同じ数え方）が足りるときだけ作る（運営者 2026-11-14「そもそも薄い記事作らないで」）。
     # 足りない宿は県・全国の一覧のカードに入れ、名前は公式サイトへ。サイト全体ではひな形の文がもっと多いので、余裕をみて INN_MIN_CHARS で切る。
     import thin_gate as TG
     from collections import Counter

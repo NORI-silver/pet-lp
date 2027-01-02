@@ -5,7 +5,7 @@ const base = { pref: '東京都', name: 'テスト', inactive: '', hotel: 'い�
   hours: '不明', cap: '不明', ride: '不明', large_dog: '不明', animals: '不明', cage: '不明', care: '不明', cars: '不明', lead: '不明', pet_only: '不明', dog_only: '' };
 const c = o => ({ ...base, ...o });
 
-// サイトに出すか（Nori 2026-10-31）
+// サイトに出すか（運営者 2026-10-31）
 assert.equal(listing(c({ inactive: '閉鎖・停止（サイト閉鎖）' }))[0], '除外');
 assert.equal(listing(c({ inactive: '自社施設との送迎だけ' }))[0], '除外');
 assert.equal(listing(c({ name: '赤帽松弘運送店' }))[0], '輸送のときだけ');

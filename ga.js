@@ -39,7 +39,7 @@
     if (st === "1") localStorage.setItem("petStaff", "1"); else if (st === "0") localStorage.removeItem("petStaff");
     window.PET_STAFF = localStorage.getItem("petStaff") === "1";
   } catch (e) { window.PET_STAFF = new URLSearchParams(location.search).get("staff") === "1"; }
-  // 2つに送る（Nori 2026-11-03）：shiokonbu.com 全体（pet・hinata などのサブドメインも全部入る総合）と、pet.shiokonbu.com だけの「pet」。
+  // 2つに送る（運営者 2026-11-03）：shiokonbu.com 全体（pet・hinata などのサブドメインも全部入る総合）と、pet.shiokonbu.com だけの「pet」。
   var IDS = ["G-ZYX17VBTWB", "G-3KGJ9VY12G"]; // 1つ目＝shiokonbu.com 総合（消さない）、2つ目＝pet だけ
   IDS = IDS.filter(function(x){ return x; });
   if (!IDS.length || location.hostname !== "pet.shiokonbu.com") return;
@@ -101,7 +101,7 @@
   var s = document.createElement("script"); s.async = true;
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + IDS[0];
   document.head.appendChild(s);
-  // リターゲティング広告のタグ（Nori 2026-11-30「リタゲできるタグ埋めておいて」「Metaとグーグル広告とヤフー広告」）。
+  // リターゲティング広告のタグ（運営者 2026-11-30「リタゲできるタグ埋めておいて」「Metaとグーグル広告とヤフー広告」）。
   // ID を入れた広告だけが動く（空なら何もしない）。運営者の端末・メールのリンクのページ（/go/）・URLに受付番号などが付いたページでは動かさない。
   // お名前・連絡先・入力内容は送らない。ページの表示を遅くしないよう、読み込みが終わってから入れる。送り先は個人情報の取り扱いの「5.」に書いてある
   var ADS = {
@@ -136,7 +136,7 @@
     var later = function(){ (window.requestIdleCallback || function(fn){ setTimeout(fn, 1500); })(loadAds, {timeout: 4000}); };
     if (document.readyState === "complete") later(); else addEventListener("load", later);
   }
-  // 情報ページ（病院・ドッグランなど）からペットタクシーのフォームへ進んだ回数（2026-11-08 Nori「1と2」）。
+  // 情報ページ（病院・ドッグランなど）からペットタクシーのフォームへ進んだ回数（2026-11-08 運営者「1と2」）。
   // data-taxi-cta のボタン（tools/taxi_cta.py）と、フォームのないページにあるフォームへのリンクを数える。入力内容は送らない
   document.addEventListener("click", function(e){
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
@@ -148,7 +148,7 @@
   // 押したリンクがどの会社・施設か（集計で会社ごとに分けるため。カードの見出しか、リンクの文字）
   // 新しいカード（.ux-c＝ドッグランなど、.jc-card＝迷子の窓口、.fc＝施設、.hc＝病院）も見る。いちばん近い枠の名前を使う（2026-11-16）
   function nameOf(a){ var c = a.closest(".hc, .ux-c, .jc-card, .fc, .emg-item, .card, li, tr, article"), h = c && c.querySelector(".hc-n, .ux-c-n, .fc-name, .jc-hd b, b, h3, h4, strong"); return String((h ? h.textContent : a.textContent) || "").replace(/\s+/g, " ").replace(/\s*↗$/, "").trim().slice(0, 80); }
-  // 緊急の搬送の会社の電話を押した回数（Nori 2026-11-10「すすめて！両方」）。番号は送らず、会社の名前とページだけ。
+  // 緊急の搬送の会社の電話を押した回数（運営者 2026-11-10「すすめて！両方」）。番号は送らず、会社の名前とページだけ。
   // トップ・エリアページの緊急タブから病院・搬送の会社の公式サイトへ出た回数も official_site（cat=emergency, from=emg_tab）で数える
   document.addEventListener("click", function(e){
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;

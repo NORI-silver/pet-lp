@@ -1,4 +1,4 @@
-# [C] 2026-11-14 Nori「そもそも薄い記事作らないで」：病院1院のページ（/hospital/night/<県>/<id>/）のうち、
+# [C] 2026-11-14 運営者「そもそも薄い記事作らないで」：病院1院のページ（/hospital/night/<県>/<id>/）のうち、
 # そのページだけの字数（本文を文に分け、サイトの3ページ以上に出る文を除いた字数。薄いページの測り方と同じ）が900字に満たないものを
 # tools/hosp_fold.json に書く。gen_facpages.py はそこに載った病院のページを作らず、県のページへ移す。
 # 使い方：python3 tools/gen_areas.py . → python3 tools/thin_hosp.py . → もう一度 gen_areas.py（病院の facts を足したら毎回）。
