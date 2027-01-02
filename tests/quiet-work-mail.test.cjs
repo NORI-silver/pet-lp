@@ -1,4 +1,4 @@
-// 作業の合図メールだけを受信箱から外す（Nori 2026-12-23）。ほかのメールは触らない。
+// 作業の合図メールだけを受信箱から外す（運営者 2026-12-23）。ほかのメールは触らない。
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');

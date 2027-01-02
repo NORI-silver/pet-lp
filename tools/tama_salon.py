@@ -1,4 +1,4 @@
-"""東京多摩・島しょ＋神奈川：店舗のトリミングサロン（Nori 2026-11-23「載せる」）を tama_add.json の groomers に shop:true で足す。
+"""東京多摩・島しょ＋神奈川：店舗のトリミングサロン（運営者 2026-11-23「載せる」）を tama_add.json の groomers に shop:true で足す。
 元：regsite_pick.py の結果（公式サイトと決まった事業所）のうち、タイトルか短い行にトリミング・サロンの言葉があるもの。
 facts は公式サイトの文のまま（tama_build.facts_of）。千葉（#682）と同じ形：services「トリミングサロン」・shop true・cat（猫と書いてあれば）。
   python3 tools/tama_salon.py <pick.json ...>

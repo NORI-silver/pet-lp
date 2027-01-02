@@ -1,7 +1,7 @@
 # 最初の10投稿（コピーして使う）
 
 このファイルは `node sns/gen.cjs` で `posts.json` から作っています。直すときは `posts.json` を直してください。
-どの投稿にもリンクは入れていません（Nori 2026-11-02）。画像は `sns/img/postNN.jpg`（X・Instagram共通、1080×1350）。
+どの投稿にもリンクは入れていません（運営者 2026-11-02）。画像は `sns/img/postNN.jpg`（X・Instagram共通、1080×1350）。
 
 ## 1. はじめまして（もとの記事：/guide/what-is-pet-taxi/）
 

@@ -67,11 +67,11 @@ const headerHtml = `<!doctype html><html><head><meta charset="utf-8">${FONT}<sty
   await pg.screenshot({ path: path.join(OUT, 'avatar.png') });
   await b.close();
 
-  // posts.md（Nori さんがコピーして貼るための一覧）
+  // posts.md（運営者がコピーして貼るための一覧）
   const tags = data.ig_tags_common;
   let md = `# 最初の10投稿（コピーして使う）\n\n` +
     `このファイルは \`node sns/gen.cjs\` で \`posts.json\` から作っています。直すときは \`posts.json\` を直してください。\n` +
-    `どの投稿にもリンクは入れていません（Nori 2026-11-02）。画像は \`sns/img/postNN.jpg\`（X・Instagram共通、1080×1350）。\n\n`;
+    `どの投稿にもリンクは入れていません（運営者 2026-11-02）。画像は \`sns/img/postNN.jpg\`（X・Instagram共通、1080×1350）。\n\n`;
   for (const p of data.posts.filter(p => p.points)) {
     const n = String(p.no).padStart(2, '0');
     const xBody = p.x.split('\n').filter(l => !l.startsWith('#')).join('\n');

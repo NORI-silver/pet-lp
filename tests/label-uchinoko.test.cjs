@@ -1,4 +1,4 @@
-// 「うちの子は／うちの子にあてはまるもの」の見出しが、どのページのさがす欄にも残っていないこと（よく使用される項目にそろえた。Nori 2026-11-26）。
+// 「うちの子は／うちの子にあてはまるもの」の見出しが、どのページのさがす欄にも残っていないこと（よく使用される項目にそろえた。運営者 2026-11-26）。
 // 生成元のない古いページ（tools/orphan_labels.py）は、かけ直しても同じ結果になること。
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), cp = require('child_process');
 const root = path.join(__dirname, '..');

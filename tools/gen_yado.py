@@ -1,4 +1,4 @@
-# [B] SEO：ペットと泊まれる宿（Nori 2026-11-14「犬と泊まれる宿網羅率低すぎ」「犬以外の動物と泊まれる宿もそれぞれあったほうがいいね」）
+# [B] SEO：ペットと泊まれる宿（運営者 2026-11-14「犬と泊まれる宿網羅率低すぎ」「犬以外の動物と泊まれる宿もそれぞれあったほうがいいね」）
 #  - /inu-yado/            全国の入口（先に答え・数字のタイル・都道府県の一覧・地方ごとの表）
 #  - /inu-yado/<県>/       都道府県のページ（PREF_MIN 軒以上の県だけ。足りない県は全国のページの地方の表に入れる）
 #  - /pet-yado/            犬以外のペット（猫・うさぎ・小鳥・フェレットなど）と泊まれる宿の入口
@@ -16,7 +16,7 @@ import visual as V
 PSLUG = gen_dogrun.PSLUG
 _D = os.path.dirname(os.path.abspath(__file__))
 TYPE_TABLE_MAX = 120  # 種類のページで表も出す軒数の上限（ページを軽く保つ。tests/info-light.test.cjs の60KB）
-PREF_MIN = 5     # 都道府県のページを作る軒数（Nori 2026-11-14「そもそも薄い記事作らないで」。足りない県は全国のページの地方の表に入れる）
+PREF_MIN = 5     # 都道府県のページを作る軒数（運営者 2026-11-14「そもそも薄い記事作らないで」。足りない県は全国のページの地方の表に入れる）
 ANIMAL_MIN_CHARS = 1000  # 動物ごとのページを作る「そのページだけの字数」（thin_gate の 900 に余裕）
 ANIMAL_MIN = 5   # 動物ごとのページを作る軒数（足りない動物は /pet-yado/ の中に載せる）
 OWN_MIN = 5      # 宿1軒のページを作るのに要る、その宿だけの事実の数（系列で共通の決まりのページから写した事実は数えない）
@@ -98,7 +98,7 @@ for _x in DOGS: BYPREF.setdefault(_x["pref"], []).append(_x)
 PREFS = {pf for pf, xs in BYPREF.items() if len(xs) >= PREF_MIN}
 OTHER = {k: [x for x in INNS if k in x["animals"]] for k, _, _ in AN}
 ANIMAL_PAGES = {k for k, xs in OTHER.items() if len(xs) >= ANIMAL_MIN}
-# 宿の種類（Nori 2026-11-14「グランピングやキャンプ場など全部入れて」）。kind の値 → 種類のページ /inu-yado/<slug>/（犬と泊まれる宿が TYPE_MIN 軒以上のとき）
+# 宿の種類（運営者 2026-11-14「グランピングやキャンプ場など全部入れて」）。kind の値 → 種類のページ /inu-yado/<slug>/（犬と泊まれる宿が TYPE_MIN 軒以上のとき）
 TYPES = [("ryokan", "旅館", ("旅館",)), ("hotel", "ホテル", ("ホテル",)), ("pension", "ペンション", ("ペンション", "オーベルジュ")),
          ("cottage", "コテージ・貸別荘", ("コテージ", "貸別荘", "ヴィラ")), ("glamping", "グランピング", ("グランピング",)),
          ("camp", "キャンプ場", ("キャンプ場", "オートキャンプ場"))]
@@ -380,7 +380,7 @@ def render_hub(ctx):
            ("大型犬と泊まれる宿は多い？", f"載せている{n}軒のうち{len(big)}軒が、大型犬も泊まれると書いています。体重の上限（25kg・40kgなど）や頭数の決まりは宿ごとに違います。"),
            ("猫やうさぎと泊まれる宿は？", f"猫も泊まれる宿は{len(cats)}軒です。うさぎ・フェレット・小鳥などは「犬以外と泊まれる宿」のページにまとめています。"),
            ("ワクチンの証明書は必要？", f"{n}軒のうち{vac}軒が証明を求めると書いています。1年以内の狂犬病予防注射と、混合ワクチン（多くは5種以上）の証明が多いです。")]
-    # さがす欄を先に（AGENTS.md「品質の決まり」B1、Nori 2026-11-16）。県のページがある県はそこへ、ない県はこのページの一覧へ
+    # さがす欄を先に（AGENTS.md「品質の決まり」B1、運営者 2026-11-16）。県のページがある県はそこへ、ない県はこのページの一覧へ
     opts = "".join(f'<option value="{("/inu-yado/" + PSLUG[pf] + "/") if pf in PREFS else ("#" + PSLUG[pf])}">{e(pf)}（{len(BYPREF[pf])}軒）</option>'
                    for lab, prefs in ctx["emg_regions"] for pf in prefs if BYPREF.get(pf))
     pick = ('<div class="yd-pick" style="margin:0 0 12px"><select aria-label="都道府県" style="width:100%;font-size:1rem;padding:11px;border-radius:12px;border:1px solid #d9c9bb;background:#fff" '
@@ -550,7 +550,7 @@ def write_all(ROOT, ctx):
         d = os.path.join(ROOT, path.strip("/")); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(_bf(html))
     # 動物ごとのページも、そのページだけの字数（tools/thin_gate.py と同じ数え方）が ANIMAL_MIN_CHARS に届くときだけ作る
-    # （Nori 2026-11-14「そもそも薄い記事作らないで」）。届かない動物は /pet-yado/ の中に載せ、前に作ったページは消す。
+    # （運営者 2026-11-14「そもそも薄い記事作らないで」）。届かない動物は /pet-yado/ の中に載せ、前に作ったページは消す。
     import shutil, thin_gate as TG
     from collections import Counter
     for _ in range(3):

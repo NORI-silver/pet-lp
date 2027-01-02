@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""AI-KIT を別の事業のリポジトリに入れる・入れ直す（Nori 2026-11-22「カタナとかほかのサービスでもこの体制撮れるようにしてくれる」）。
+"""AI-KIT を別の事業のリポジトリに入れる・入れ直す（運営者 2026-11-22「カタナとかほかのサービスでもこの体制撮れるようにしてくれる」）。
 
 使い方:
-  python3 ai-kit/install.py <入れる先のリポジトリ> --name 事業の名前 [--site ドメイン] [--sign 署名の言葉の正規表現] [--sender 送る係] [--owner Nori]
+  python3 ai-kit/install.py <入れる先のリポジトリ> --name 事業の名前 [--site ドメイン] [--sign 署名の言葉の正規表現] [--sender 送る係] [--owner 運営者]
 何度動かしても同じ結果になる（入れ直し＝道具と型を最新にする。台帳・ai-kit.json・operating.md は上書きしない）。
 入れるもの:
   tools/  draft_check.py reply_check.py proposal_check.py feedback_check.py report_check.cjs（同じ名前の別物があれば止める）
   docs/ai/framework/  README・lessons・toi-questions・proposal-template・org-chart・daily-report
-  docs/ai/vision.md（Nori さんのビジョンと共通方針。いつも最新に）
+  docs/ai/vision.md（運営者のビジョンと共通方針。いつも最新に）
   docs/ai/feedback.json・docs/ai/operating.md（なければ）、ai-kit.json（なければ）
   AGENTS.md の AI-KIT の節（<!-- AI-KIT:START --> 〜 END を入れかえ。なければ先頭の見出しの後ろに足す）
   CLAUDE.md・GEMINI.md（なければ「@AGENTS.md」だけ）、.github/workflows/ai-kit.yml
@@ -44,7 +44,7 @@ def main():
     root = a[0]
     cfgp = os.path.join(root, "ai-kit.json")
     cfg = json.load(open(cfgp, encoding="utf-8")) if os.path.exists(cfgp) else {}
-    cfg.setdefault("name", opt(a, "--name")); cfg.setdefault("owner", opt(a, "--owner", "Nori"))
+    cfg.setdefault("name", opt(a, "--name")); cfg.setdefault("owner", opt(a, "--owner", "運営者"))
     for k in ("site", "sign", "sender"):
         if opt(a, "--" + k): cfg.setdefault(k, opt(a, "--" + k))
     cfg.setdefault("sign", re.escape(cfg["name"])); cfg.setdefault("ban", [])

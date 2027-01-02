@@ -1,4 +1,4 @@
-// 老犬・老猫ホームのカード：口コミの枠は「場所IDを確かめた施設」だけ。ほかは何も出さない（Nori 2026-11-29：口コミの未確認は出さない）。点数・件数は作らない。外のページへのリンクは出さない。カードの項目の灰色の「未確認」の札（Nori 2026-12-10 方針案）は口コミとは別なので許す。
+// 老犬・老猫ホームのカード：口コミの枠は「場所IDを確かめた施設」だけ。ほかは何も出さない（運営者 2026-11-29：口コミの未確認は出さない）。点数・件数は作らない。外のページへのリンクは出さない。カードの項目の灰色の「未確認」の札（運営者 2026-12-10 方針案）は口コミとは別なので許す。
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('fs');
@@ -19,7 +19,7 @@ test('rojin cards: review box only for verified place ids, explicit unknown othe
    cards++;had=true;
    const box=seg.includes(`<div class="emg-score" data-id="${id}" data-rg="1"></div>`);
    if(ok.has(id)){assert.ok(box,`${f} ${id} verified: needs box`);boxes++;}
-   else{assert.ok(!box,`${f} ${id} not verified: no box`);assert.ok(!seg.replace(/<li class="[a-z]+ uc"><b>[^<]*<\/b><span><em>未確認<\/em><\/span><\/li>/g,'').includes('未確認'),`${f} ${id} must not say 未確認 outside the field chips`);unk++;}
+   else{assert.ok(!box,`${f} ${id} not verified: no box`);assert.ok(!seg.replace(/<li class="[a-z]+ uc"><b>[^<]*<\/b><span><em>事業者に問い合わせ<\/em><\/span><\/li>/g,'').includes('未確認'),`${f} ${id} must not say 未確認 outside the field chips`);unk++;}
    assert.ok(!/google\.com\/maps/.test(seg),`${f} ${id} has no outside map link`);
   });
   if(had&&boxes)assert.ok(/<script src="\/reviews\.js"/.test(s)||!seg_has_box(s),f+' loads reviews.js');
@@ -38,7 +38,7 @@ test('reviews.js: rojin boxes (data-rg) show nothing unless the response carries
  assert.ok(js.indexOf('throw "unk"')<js.indexOf('memo[id] = {rating'),'attestation before any paint/memo');
 });
 
-test('reviews.js: never paints a 「口コミ未取得」 or 「口コミ：未確認」 status (Nori 2026-11-29)',()=>{
+test('reviews.js: never paints a 「口コミ未取得」 or 「口コミ：未確認」 status (運営者 2026-11-29)',()=>{
  const js=fs.readFileSync('reviews.js','utf8');
  const code=js.split('\n').map(l=>l.replace(/\s\/\/ .*$/,'')).join('\n');
  assert.ok(!/口コミ未取得|口コミ：未確認/.test(code));

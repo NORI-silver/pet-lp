@@ -1,5 +1,5 @@
 {
- "_説明": "夜間・救急の動物病院の施設ページ（/hospital/night/<県>/<id>/、tools/gen_facpages.py）の事実。公式サイトで確かめたことだけ（k・v・src・checked）。個人名は入れない。電話番号は公式サイトに書いてある来院前の連絡先だけを tel（tel_src・tel_checked）に入れ、facts には入れない（Nori 2026-11-15 判断カードで「出す」）。5項目未満・閉院は ok:false。",
+ "_説明": "夜間・救急の動物病院の施設ページ（/hospital/night/<県>/<id>/、tools/gen_facpages.py）の事実。公式サイトで確かめたことだけ（k・v・src・checked）。個人名は入れない。電話番号は公式サイトに書いてある来院前の連絡先だけを tel（tel_src・tel_checked）に入れ、facts には入れない（運営者 2026-11-15 判断カードで「出す」）。5項目未満・閉院は ok:false。",
  "items": [
   {
    "id": "H033",

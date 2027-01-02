@@ -1,4 +1,4 @@
-"""[B] 2026-11-15 全カテゴリのUI/UX（Nori「ペットのくらし窓口 全カテゴリUI/UX改善依頼」）。共通の部品とルール。
+"""[B] 2026-11-15 全カテゴリのUI/UX（運営者「ペットのくらし窓口 全カテゴリUI/UX改善依頼」）。共通の部品とルール。
 gen_areas.py の最後（faccard・portal のあと）に動く。何度動かしても同じ結果。
 
 - さがす箱（box）：最初に見せる質問は2〜3つ（どこで・どの子・どんな）。ほかは「詳しい条件で絞り込む」の中。動きは /find.js（tools/find.js）。
@@ -12,7 +12,7 @@ import prefkeep
 import decisionfit
 
 PILOT = ["hospital", "pet-hotel", "dogrun"]
-# 広げる先（2026-11-15 Nori「いいよ公開して」のあと、のこりのカテゴリへ）
+# 広げる先（2026-11-15 運営者「いいよ公開して」のあと、のこりのカテゴリへ）
 ALL = ["hospital", "pet-hotel", "dogrun", "pet-sitter", "trimming", "dog-trainer", "rojin-home", "sougi", "joto",
        "inu-yado", "pet-yado", "inu-cafe", "jichitai", "hinan", "emergency"]
 LIST_CATS = ["pet-sitter", "trimming", "dog-trainer", "rojin-home", "sougi", "joto"]
@@ -115,7 +115,7 @@ def _b(items, cls="", g=""):
 def box(cat, *, q_ph, opts=None, animals=None, who=None, when=None, need=None, more=(), unit="件", noun="ところ", go="この条件でさがす", guess=False, needpref=False):
     """さがす箱。opts＝都道府県の <option>（全国のページだけ）、animals＝(質問, [(key, 名前)])＝どの動物（1つだけ選ぶ）、
     who＝(質問, [(key, 名前)])＝うちの子の条件（大型犬・シニアなど）、need＝(質問, [(key, 名前)])＝サービスの内容、more＝[(小見出し, [(key, 名前)])]。
-    どこで は /place.js の入力1つ（都道府県はいくつでも・市区町村の候補つき。Nori 2026-11-16）。"""
+    どこで は /place.js の入力1つ（都道府県はいくつでも・市区町村の候補つき。運営者 2026-11-16）。"""
     rows = []
     place = (f'<select id="ffPref" aria-label="都道府県" hidden>{opts}</select>' if opts else "") + f'<div id="ffPlace" class="pp-root" data-ph="{e(q_ph)}"></div>'
     rows.append(f'<div class="ux-r"><span class="ux-l">どこで探しますか？</span><div class="ux-w">{place}</div></div>')
@@ -130,7 +130,7 @@ def box(cat, *, q_ph, opts=None, animals=None, who=None, when=None, need=None, m
     if det:
         rows.append(f'<details class="ux-det"><summary>詳しい条件で絞り込む<span></span></summary>{"".join(det)}</details>')
     rows.append('<div class="ux-r"><span class="ux-l">表示順</span><div class="ux-w"><select id="ffSort" aria-label="表示順"><option value="">標準の並び</option><option value="priceAsc">料金が安い順</option><option value="priceDesc">料金が高い順</option></select></div></div>')
-    if cat != "sougi":  # 葬儀は施設の正確な場所がないので、距離での絞り込みの行は出さない（説明の文も出さない。Nori 2026-11-29「確認できていません」と出さない）
+    if cat != "sougi":  # 葬儀は施設の正確な場所がないので、距離での絞り込みの行は出さない（説明の文も出さない。運営者 2026-11-29「確認できていません」と出さない）
         rows.append('<div class="ux-r"><span class="ux-l">現在地から</span><div class="ux-w"><select id="ffNear" aria-label="現在地からの距離"><option value="">指定なし</option><option value="3">3km以内</option><option value="5">5km以内</option><option value="10">10km以内</option><option value="20">20km以内</option><option value="30">30km以内</option></select></div></div>')
     attrs = f' data-ff="{e(cat)}" data-unit="{e(unit)}" data-noun="{e(noun)}"' + (" data-guess" if guess else "") + (" data-needpref" if needpref else "")
     return (f'<div class="ux-find"{attrs}>' + "".join(rows) + f'<button type="button" class="ux-go" id="ffGo">{e(go)}</button>'
@@ -164,7 +164,7 @@ def write_js(ROOT):
     out = "// 生成：tools/uikit.py（元は tools/find.js と tools/prefkeep.py）\n"
     out += "\n".join(line.strip() for line in src.split("\n") if line.strip() and not line.strip().startswith("//")) + "\n"
     open(os.path.join(ROOT, "find.js"), "w", encoding="utf-8").write(out)
-    # 申込みに要る条件（うちの子・日程）をさがす箱に足す /apply.js（元は tools/apply.js。Nori 2026-11-29）
+    # 申込みに要る条件（うちの子・日程）をさがす箱に足す /apply.js（元は tools/apply.js。運営者 2026-11-29）
     ap = open(os.path.join(HERE, "apply.js"), encoding="utf-8").read()
     open(os.path.join(ROOT, "apply.js"), "w", encoding="utf-8").write("// 生成：tools/uikit.py（元は tools/apply.js）\n" + "\n".join(l.strip() for l in ap.split("\n") if l.strip() and not l.strip().startswith("//")) + "\n")
     return len(out.encode())
@@ -233,8 +233,8 @@ def taxi(h, cat):
 # ── ペットホテル（faccard のカードの一覧）の上を、さがす箱1つにまとめる ──
 HOTEL = dict(
     cat="pet-hotel", unit="件", noun="ホテル", q_ph="都道府県・市区町村",
-    # 軸を分ける（Nori 2026-11-16「意味不明」）：どの動物（1つ）／うちの子の条件／ホテルの内容。
-    # 猫専用は「どの動物」の軸に置く（Nori 2026-11-23 第2弾で採用。サービスの内容の軸に混ぜない）
+    # 軸を分ける（運営者 2026-11-16「意味不明」）：どの動物（1つ）／うちの子の条件／ホテルの内容。
+    # 猫専用は「どの動物」の軸に置く（運営者 2026-11-23 第2弾で採用。サービスの内容の軸に混ぜない）
     animals=("どの子を預けますか？", [("a:dog", "犬"), ("cat", "猫"), ("cat_only", "猫専用")]),
     who=("よく使用される項目", [("big", "大型犬（25kg以上）"), ("sen", "シニア・介護が必要"), ("pup", "子犬・子猫"), ("med", "薬・持病がある"), ("multi", "2頭以上いる"), ("shy", "かむ・ほえる・こわがり")]),
     need=("どんなホテルをお探しですか？", [("vet", "病院が併設"), ("pickup", "送迎あり"), ("night_staff", "夜もスタッフ"), ("staff24", "24時間見守り・スタッフ常駐"), ("private_room", "個室")]),
@@ -335,7 +335,7 @@ def facility_list(h, conf, hub):
 
 
 # ── 施設のカードの一覧（シッター・トリミング・しつけ・老犬ホーム・火葬・譲渡）。条件はカードに書いてあることだけから作る ──
-# 軸を3つに分ける（Nori 2026-11-16「このフィルター意味不明」）：どの動物（犬・猫…、1つだけ）／うちの子の条件（大型犬・シニア・子犬）／
+# 軸を3つに分ける（運営者 2026-11-16「このフィルター意味不明」）：どの動物（犬・猫…、1つだけ）／うちの子の条件（大型犬・シニア・子犬）／
 # サービスの内容（分野ごとに決めた言葉だけ。似た言葉はまとめる）。件数が少ない・全部に当てはまる条件は出さない。
 ANIMAL = [("a:dog", "犬"), ("a:cat", "猫"), ("a:small", "うさぎ・小動物"), ("a:bird", "鳥"), ("a:exotic", "爬虫類など")]
 ANIMAL_SYN = {"a:cat": {"猫", "猫OK", "猫も"}, "a:small": {"小動物", "うさぎ", "うさぎ・小動物"}, "a:bird": {"鳥", "小鳥"}, "a:exotic": {"爬虫類", "爬虫類など"}}
@@ -371,7 +371,7 @@ LCONF = {
 }
 # 詳しい条件の見出し（key は SVC・ownerfit の条件）。1つも出ない見出しは出さない
 GROUPS = {
-    "rojin-home": (["stay_day", "stay_short", "stay_long", "stay_visit"],  # 預け方（Nori 2026-11-30「老犬ホームにデイケアとかも入れて欲しい」）
+    "rojin-home": (["stay_day", "stay_short", "stay_long", "stay_visit"],  # 預け方（運営者 2026-11-30「老犬ホームにデイケアとかも入れて欲しい」）
                    [("お世話・体制", ["mitori", "medical", "staff24", "nurse"]), ("預け方", ["trialstay", "tempstay", "menkai", "pickup"]), ("設備", ["privroom", "dogrun"]), ("お金", ["fee"])]),
     "pet-sitter": (["散歩", "stay", "nightcare", "earlycare", "sameday", "pickup"],
                    [("頼み方", ["regular", "trial", "longstay"]), ("お金", ["discount", "fee"]), ("そのほか", ["cert"])]),
@@ -466,7 +466,7 @@ def generic_list(h, cat, hub):
         who = ("よく使用される項目", [(k, l) for k, l in wl if use(k)])
     if cat == "sougi":
         when = ("いつ", [(k, l) for k, l in ownerfit.WHEN.items() if use(k)])
-    elif cat == "dog-trainer":  # 困りごとは「詳しい条件」に隠さず、見える行に出す（Nori 2026-11-23 第2弾）
+    elif cat == "dog-trainer":  # 困りごとは「詳しい条件」に隠さず、見える行に出す（運営者 2026-11-23 第2弾）
         when = ("困りごとから探す", [(k, l) for k, l in ownerfit.CONCERNS.items() if use(k)])
     elif cat == "trimming":
         when = ("受けられること", [(k, l) for k, l in [("bubun", "部分ケア（爪切り・耳掃除だけ）"), ("nail", "爪切りだけ"), ("ear", "耳掃除だけ")] if use(k)])
@@ -568,14 +568,14 @@ def jichitai_hub(h):
     if pos < 0: return h
     return h[:pos] + "\n      " + blk.replace("<div class=\"emg-tips\">", '<div class="emg-tips" data-uxmoved>', 1) + free + h[pos:]
 
-# ── カードのイメージ写真（Nori 2026-11-16「無料の写真を使って。その都度読み込むのじゃなくて、アップロードして」）──
+# ── カードのイメージ写真（運営者 2026-11-16「無料の写真を使って。その都度読み込むのじゃなくて、アップロードして」）──
 # 無料の写真素材（Unsplash の無料の写真。tools/stock.json に写真ID・撮った人・ページを控える）を、縮めて img/stock/<分野>/<番号>.webp に置く。
 # 本物の施設の写真ではないので、写真の右下に小さく「イメージ」と書き、alt は空（その施設の写真だと読ませない）。
 # 同じページの中で、となりのカードが同じ写真にならないよう、カードの順番で回す。写真のファイルがない分野には何も足さない。
 STOCK_KEY = {"hospital": "hospital", "hospital-night": "hospital-night", "pet-hotel": "pet-hotel", "trimming": "trimming", "dog-trainer": "dog-trainer",
              "pet-sitter": "pet-sitter", "rojin-home": "rojin-home", "sougi": "sougi", "joto": "joto", "dogrun": "dogrun",
              "inu-yado": "inu-yado", "pet-yado": "pet-yado", "inu-cafe": "inu-cafe"}
-# Nori 2026-11-16「写真はイメージじゃなくて、その施設のやつ使ってっていったよね」：汎用の写真はやめた。カードには何も足さない
+# 運営者 2026-11-16「写真はイメージじゃなくて、その施設のやつ使ってっていったよね」：汎用の写真はやめた。カードには何も足さない
 # （前に入れた写真と data-pics は消す）。その施設の写真は、使ってよいものだけ写真のスレッドが入れる。rules_check の [stock] で止める。
 STOCK_ON = False
 _STOCK = {}

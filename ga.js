@@ -39,7 +39,7 @@
     if (st === "1") localStorage.setItem("petStaff", "1"); else if (st === "0") localStorage.removeItem("petStaff");
     window.PET_STAFF = localStorage.getItem("petStaff") === "1";
   } catch (e) { window.PET_STAFF = new URLSearchParams(location.search).get("staff") === "1"; }
-  // 2つに送る（Nori 2026-11-03）：shiokonbu.com 全体（pet・hinata などのサブドメインも全部入る総合）と、pet.shiokonbu.com だけの「pet」。
+  // 2つに送る（運営者 2026-11-03）：shiokonbu.com 全体（pet・hinata などのサブドメインも全部入る総合）と、pet.shiokonbu.com だけの「pet」。
   var IDS = ["G-ZYX17VBTWB", "G-3KGJ9VY12G"]; // 1つ目＝shiokonbu.com 総合（消さない）、2つ目＝pet だけ
   IDS = IDS.filter(function(x){ return x; });
   if (!IDS.length || location.hostname !== "pet.shiokonbu.com") return;
@@ -101,7 +101,7 @@
   var s = document.createElement("script"); s.async = true;
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + IDS[0];
   document.head.appendChild(s);
-  // リターゲティング広告のタグ（Nori 2026-11-30「リタゲできるタグ埋めておいて」「Metaとグーグル広告とヤフー広告」）。
+  // リターゲティング広告のタグ（運営者 2026-11-30「リタゲできるタグ埋めておいて」「Metaとグーグル広告とヤフー広告」）。
   // ID を入れた広告だけが動く（空なら何もしない）。運営者の端末・メールのリンクのページ（/go/）・URLに受付番号などが付いたページでは動かさない。
   // お名前・連絡先・入力内容は送らない。ページの表示を遅くしないよう、読み込みが終わってから入れる。送り先は個人情報の取り扱いの「5.」に書いてある
   var ADS = {
@@ -136,7 +136,7 @@
     var later = function(){ (window.requestIdleCallback || function(fn){ setTimeout(fn, 1500); })(loadAds, {timeout: 4000}); };
     if (document.readyState === "complete") later(); else addEventListener("load", later);
   }
-  // 情報ページ（病院・ドッグランなど）からペットタクシーのフォームへ進んだ回数（2026-11-08 Nori「1と2」）。
+  // 情報ページ（病院・ドッグランなど）からペットタクシーのフォームへ進んだ回数（2026-11-08 運営者「1と2」）。
   // data-taxi-cta のボタン（tools/taxi_cta.py）と、フォームのないページにあるフォームへのリンクを数える。入力内容は送らない
   document.addEventListener("click", function(e){
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
@@ -148,7 +148,7 @@
   // 押したリンクがどの会社・施設か（集計で会社ごとに分けるため。カードの見出しか、リンクの文字）
   // 新しいカード（.ux-c＝ドッグランなど、.jc-card＝迷子の窓口、.fc＝施設、.hc＝病院）も見る。いちばん近い枠の名前を使う（2026-11-16）
   function nameOf(a){ var c = a.closest(".hc, .ux-c, .jc-card, .fc, .emg-item, .card, li, tr, article"), h = c && c.querySelector(".hc-n, .ux-c-n, .fc-name, .jc-hd b, b, h3, h4, strong"); return String((h ? h.textContent : a.textContent) || "").replace(/\s+/g, " ").replace(/\s*↗$/, "").trim().slice(0, 80); }
-  // 緊急の搬送の会社の電話を押した回数（Nori 2026-11-10「すすめて！両方」）。番号は送らず、会社の名前とページだけ。
+  // 緊急の搬送の会社の電話を押した回数（運営者 2026-11-10「すすめて！両方」）。番号は送らず、会社の名前とページだけ。
   // トップ・エリアページの緊急タブから病院・搬送の会社の公式サイトへ出た回数も official_site（cat=emergency, from=emg_tab）で数える
   document.addEventListener("click", function(e){
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
@@ -176,6 +176,86 @@
     if (document.getElementById("petForm") || a.closest(".emg-item")) return;
     gtag("event", "outbound_link", {cat: cat || "top", host: a.hostname, from: "page", transport_type: "beacon"});
   }, true);
+  // 問い合わせ画面のどの項目で止まるか（2026-12-22 デザイン係・票 20261222-pet-01）。画面を開いた合図（open_inquiry）から送信（inquiry_submit）までを外から見るだけで、画面と送信のしくみは変えない。
+  // ask_field＝その項目を人が最初に入れたとき／ask_error＝足りなくて止まった項目ごと（どちらも画面を1回開くごとに各項目1回）／
+  // ask_abandon＝送らずに閉じた・ほかの会社を開いた・ページを離れたとき1回（field_name＝最後に入れた項目。prefilled＝先に入っていた内容のまま、none＝何も入っていない）／
+  // ask_return＝ask_abandon のあと、同じ画面に戻って送ったとき（同一項目のイベント数で ask_abandon−ask_return を集計。ユーザー数の差ではない）。
+  // 送るのは項目の名前（field_name）・分野（cat）・施設のID だけ。入力した中身は送らない。ask_error は inquiry_invalid・ext_invalid の内訳なので足し合わせない
+  /*ASK*/(function(){
+    var ask = null, sessions = [], base = window.gtag, MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    function send(ev, name){ base("event", ev, {field_name: name, cat: ask.cat, id: ask.id, from: ask.from, transport_type: "beacon"}); }
+    function inputs(){ return [].slice.call(ask.root.querySelectorAll("input,select,textarea")).filter(function(x){ return !isChoiceCheckbox(x); }); }
+    function isChoiceCheckbox(el){ return el.type === "checkbox" && (ask.from === "ext" || !el.id); }
+    function key(el){
+      if (isChoiceCheckbox(el)) return "";
+      var m = /^fac_(.+?)(_choices)?$/.exec(el.id || "");
+      return m ? m[1] : el.type === "email" ? "email" : el.tagName === "TEXTAREA" ? "text" : el.tagName === "INPUT" ? "name" : "";
+    }
+    function once(ev, name){ if (name && !ask.done[ev + name]) { ask.done[ev + name] = 1; send(ev, name); } }
+    function leave(){
+      if (!ask || ask.left) return;
+      ask.left = true;
+      ask.abandonedField = ask.last || (inputs().some(function(x){ return x.tagName !== "TEXTAREA" && x.value; }) ? "prefilled" : "none");
+      send("ask_abandon", ask.abandonedField);
+    }
+    function closed(s){ return !s.root.isConnected || (s.root.tagName === "DIALOG" ? !s.root.open : s.root.hidden); }
+    function check(){ if (ask && closed(ask)) { leave(); ask = null; } sessions = sessions.filter(function(s){ return !closed(s); }); }
+    function activate(s){ if (s === ask) return; leave(); ask = s; }
+    function select(e){ var s = sessions.find(function(s){ return !closed(s) && s.root.contains(e.target); }); if (s) activate(s); }
+    function touched(name){ if (name) { ask.last = name; once("ask_field", name); } }
+    function open(p){
+      leave(); ask = null;
+      var root = null;
+      if (p.from === "ext") [].forEach.call(document.querySelectorAll("[data-ext-id]"), function(c){ var b = c.querySelector(".ext-box"); if (!root && b && !b.hidden && c.getAttribute("data-ext-id") === p.id) root = b; });
+      else root = document.querySelector("dialog.fac-dlg[open]");
+      if (root && (p.from === "ext" || root.querySelector(".fac-send"))) {
+        sessions = sessions.filter(function(s){ return s.root !== root; });
+        ask = {root: root, cat: p.cat || "", id: p.id || "", from: p.from || "facility", done: {}, last: "", left: false};
+        sessions.push(ask);
+      }
+    }
+    function stopped(why){
+      if (why === "contact") inputs().forEach(function(x){
+        var k = key(x), v = x.value.trim();
+        if (k === "name" && !v) once("ask_error", k);
+        if (k === "email" && !MAIL.test(v)) once("ask_error", v ? "email_format" : k);
+      });
+      else if (why === "step1") [].forEach.call(ask.root.querySelectorAll(".fac-err"), function(x){ var q = x.closest("[data-question]"); once("ask_error", q ? q.getAttribute("data-question") : ""); });
+      else if (why === "when") {
+        var f = document.getElementById("petForm");
+        if (!f || !f.elements) return;
+        function missing(n){ return !f.elements[n] || !String(f.elements[n].value || "").trim(); }
+        if (missing("pickup")) once("ask_error", "pickup");
+        if (missing("date") || missing("hour")) once("ask_error", "date");
+      }
+    }
+    window.gtag = function(){
+      base.apply(this, arguments);
+      if (arguments[0] !== "event") return;
+      try {
+        var ev = arguments[1], p = arguments[2] || {};
+        if (ev === "open_inquiry") open(p);
+        else if (ask && (ev === "inquiry_invalid" || ev === "ext_invalid")) stopped(p.why);
+        else if (ev === "inquiry_submit") {
+          var s = sessions.find(function(s){ return p.id === s.id && (p.from || "facility") === s.from && p.cat === s.cat; });
+          if (s) { activate(s); if (ask.left) send("ask_return", ask.abandonedField); sessions = sessions.filter(function(x){ return x !== s; }); ask = null; }
+        }
+      } catch (x) {} // 計測の失敗で問い合わせを止めない
+    };
+    // 人が入れたときだけ（さがす欄の内容を apply.js が写した分は isTrusted が false なので数えない）
+    function typed(e){ if (!e.isTrusted) return; select(e); if (ask && ask.root.contains(e.target) && e.target.value) touched(key(e.target)); }
+    document.addEventListener("input", typed, true);
+    document.addEventListener("change", typed, true);
+    document.addEventListener("click", select, true);
+    document.addEventListener("click", function(e){
+      var c = ask && e.isTrusted && e.target.closest && e.target.closest("[data-choice]"), l = c && ask.root.contains(c) && c.closest(".fac-choice-list");
+      if (l) touched(key(l));
+      check();
+    });
+    document.addEventListener("close", check, true); // 画面を Esc・戻るで閉じたとき
+    document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") leave(); });
+    window.addEventListener("pagehide", leave);
+  })();/*ASK-END*/
 })();
 
 // AIエージェント向けの道具（WebMCP、webmcp.js）。対応したブラウザのときだけ読み込む。見るだけで、どこにも送らない。

@@ -1,4 +1,4 @@
-# [B] SEO：分野の入口（/pet-sitter/・/dog-trainer/・/rojin-home/・/trimming/・/sougi/）に「料金の目安」を出す（Nori 2026-12-04「もっと記事とか足して…リッチにしたほうがいいんじゃないの？」）。
+# [B] SEO：分野の入口（/pet-sitter/・/dog-trainer/・/rojin-home/・/trimming/・/sougi/）に「料金の目安」を出す（運営者 2026-12-04「もっと記事とか足して…リッチにしたほうがいいんじゃないの？」）。
 # 値は各施設のデータの「料金」（公式サイトの文、tools/*.json の facts・price）だけから、決まった形の文を読んで数える。推測で足さない。
 # 1施設1つ（その施設のいちばん安い基本の料金）にして、真ん中の半分（下から1/4〜3/4）の幅とまん中の値を出す。運営側の件数は出さない。
 import json, os, re, statistics

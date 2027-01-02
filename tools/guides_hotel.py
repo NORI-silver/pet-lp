@@ -1,5 +1,5 @@
 # [B] SEO：大型犬OK・猫専用のペットホテルの「えらび方」の記事（/pet-hotel/ の一覧と対になる）。
-# Nori 2026-11-02「ただ掲載するだけの記事は意味がない」→ 一覧のデータ（tools/hotels.json）を数えて分かったことを本文に入れる（数字はデータから自動）。
+# 運営者 2026-11-02「ただ掲載するだけの記事は意味がない」→ 一覧のデータ（tools/hotels.json）を数えて分かったことを本文に入れる（数字はデータから自動）。
 # 守ること：料金の金額・順位・おすすめ・電話番号は書かない。公式サイトと法律・自治体の案内にあることだけ。旅行業法の言葉は使わない。
 import json, os
 from guides_care import ENV_TRADER, L_SITTER
@@ -143,7 +143,7 @@ dict(slug="cat-hotel",
  related=["cat", "cat-sitter", "sitter-or-hotel"]),
 ]
 
-# [B] 2026-11-16 Nori「どこが信用できるかわからない」「ペットホテルも」→ 安心して預けられるかを見る「えらび方」の記事（トレーナーの記事と同じ考え方）。
+# [B] 2026-11-16 運営者「どこが信用できるかわからない」「ペットホテルも」→ 安心して預けられるかを見る「えらび方」の記事（トレーナーの記事と同じ考え方）。
 # 出どころは環境省・自治体の公式ページだけ。一覧の数（当サイトの集計）は出さない。
 SAITAMA_AD = ("埼玉県「第一種動物取扱業の広告について」", "https://www.pref.saitama.lg.jp/a0706/doubutu-touroku/koukoku.html")
 REG_PAGES = [("東京都の第一種動物取扱業者の一覧", "https://www.hokeniryo.metro.tokyo.lg.jp/douso/dt_gyou/dt_gyou.html"),

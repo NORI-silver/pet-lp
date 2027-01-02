@@ -59,7 +59,7 @@ def page(ctx):
         def line(label, val, ic):
             return f'<div><dt>{F.icon(ic)}{e(label)}</dt><dd>{e(val)}</dd></div>' if val else ""
         flags = [k for k in d["flags"].split() if (k != "p" or plan)]
-        # 送り先の見分け（公式サイトのホスト名から。公式サイトへのリンクは出さず、facility.js が「このサイトから問い合わせる」を出す。Nori 2026-12-02）
+        # 送り先の見分け（公式サイトのホスト名から。公式サイトへのリンクは出さず、facility.js が「このサイトから問い合わせる」を出す。運営者 2026-12-02）
         pid = detective_id(raw["url"])
         attrs = f'data-cat="detective" data-fid="{pid}" data-name="{e(d["name"])}" data-pd data-area="{e("|".join(_covered(raw)))}" data-pd-flags="{e(" ".join(flags))}"'
         main_price = f'{plan["name"]} {M._yen(plan)}' if plan else ""
@@ -79,7 +79,7 @@ def page(ctx):
         if career and career.get("v") and career.get("src") and career.get("checked"):
             details.append('<p><b>経歴：</b>' + e(career["v"]) + '</p>')
         more = f'<details><summary>詳しく見る</summary>{"".join(details)}</details>' if details else ""
-        # Nori 2026-11-30「最低限の項目をそろえて」：料金・来てくれる地域・追加の費用・さがし方・キャンセル料の5行（同じ順。書いていない行は出さない）。対象・現地入りは「詳しく見る」へ
+        # 運営者 2026-11-30「最低限の項目をそろえて」：料金・来てくれる地域・追加の費用・さがし方・キャンセル料の5行（同じ順。書いていない行は出さない）。対象・現地入りは「詳しく見る」へ
         _ok = lambda v: v if v and not re.search(r"記載なし|未確認", v) else ""
         _cx = raw.get("cancel")
         cancel = "／".join(f'{c["when"]} {c["yen"]:,}円' if c.get("yen") is not None else c.get("when", "") for c in _cx if isinstance(c, dict)) if isinstance(_cx, list) else _ok(_cx or "")
@@ -100,8 +100,8 @@ def page(ctx):
         if "ct" in d["flags"].split(): n_cat += 1
         if main_price: n_price += 1
     opts = ''.join(f'<option value="{e(pref)}">{e(pref)}</option>' for pref in M.PREF47)
-    title = "ペット探偵・猫探偵を探す｜迷子ペットの捜索会社を対応地域・料金で比較｜ペットのくらし窓口"
-    desc = "迷子になった犬や猫を探すペット探偵・猫探偵を、都道府県と対象動物で絞り込めます。全国対応の会社、猫を探せる会社、捜索料金と追加費用、現地入りの目安を公式サイトの記載で比較できます。"
+    title = "全国のペット探偵・猫探偵を料金と対応地域で比較｜迷子の犬・猫の捜索"
+    desc = "全国のペット探偵・猫探偵を、いなくなった都道府県と対象動物で絞り込めます。対応地域・料金・追加費用・現地入りの目安を各社の公式サイトの記載から比較でき、依頼前に確かめたい点もまとめました。"
     url=site+PATH
     s=f"""<main>
 <section class="area-hero pd-hero"><div class="wrap">

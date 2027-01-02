@@ -80,14 +80,14 @@ _EMG_J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 _EMG_RV = _EMG_J["taxis"] + [h for l in _EMG_J["hospitals"].values() for h in l]
 # 条件でさがす動物病院（/hospital/、tools/hospitals.json）の往診・猫専門の病院も同じしくみで口コミを出す
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import visual as _V  # 図で読む部品（2026-11-14 Nori「文字ばかりで読むのに疲れます」）
+import visual as _V  # 図で読む部品（2026-11-14 運営者「文字ばかりで読むのに疲れます」）
 # [B] 12/17 phone_check の文字だけの画面（/kanagawa/・/area/ の6県）：文に並べていたことを、アイコンつきの短い行にする。
 # items は (アイコンの名前（visual._ICON）, 行のHTML)。行のHTMLは呼ぶ側でエスケープする（リンクを入れられるように）。
 def _iconlist(items):
     return ('<ul style="list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:8px">' + "".join(
         f'<li style="display:flex;gap:10px;align-items:center;margin:0"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:0 0 30px;width:30px;height:30px;padding:6px;box-sizing:border-box;border-radius:50%;background:var(--o-l,#fff1e6);stroke:var(--o-d,#c2551a);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">{_V._ICON[k]}</svg><span>{h}</span></li>'
         for k, h in items) + '</ul>')
-# [E] 並び順：情報が多い施設を先に出す（tools/richsort.py。Nori 2026-11-25）。生成器が読む前に施設データを並び替える
+# [E] 並び順：情報が多い施設を先に出す（tools/richsort.py。運営者 2026-11-25）。生成器が読む前に施設データを並び替える
 import richsort as _richsort; _richsort.sort_all()
 import gen_hospitals
 from page_images import GUIDE_ALT, AREA_ALT, AREA_POS, area_key
@@ -108,7 +108,7 @@ booking_src = re.sub(r"/\*ROJIN_REVIEWS\*/.*?/\*/ROJIN_REVIEWS\*/", lambda m: "/
 # 候補カードに表示だけする会社（依頼は送れない）。tools/display_companies.py で作る
 _DISP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "display_companies.json"), encoding="utf-8"))["companies"]
 booking_src = re.sub(r"/\*PUBLIC_PAUSE\*/.*?/\*/PUBLIC_PAUSE\*/", lambda m: "/*PUBLIC_PAUSE*/var PUBLIC_PAUSE = " + json.dumps(_HIDDEN_PUBLIC_IDS) + ";/*/PUBLIC_PAUSE*/", booking_src, count=1, flags=re.S)
-# このサイトから申し込めない会社（LINE・電話だけなど）は、タクシーの候補カードに出さない（Nori 2026-12-03「一旦、LINEとかでしか申し込みできないやつは掲載落としていいよ」「全部出るようにして」）。
+# このサイトから申し込めない会社（LINE・電話だけなど）は、タクシーの候補カードに出さない（運営者 2026-12-03「一旦、LINEとかでしか申し込みできないやつは掲載落としていいよ」「全部出るようにして」）。
 # 出すのは受付中の提携先（OPEN_PARTNERS）と送り先のある会社（tools/ext_ids.json の taxi）だけ。料金のデータは残す（料金表・点検に使う）。送り先に入れば次の生成で戻る
 _EXT0 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ext_ids.json"), encoding="utf-8"))
 _ASK = set(_EXT0.get("mail" if _EXT0.get("mail_only") else "ids", {}).get("taxi", []))  # mail_only のあいだはメールで届く会社だけ（2026-12-23）
@@ -118,7 +118,7 @@ if "/*NO_ASK*/" not in booking_src:
     booking_src = booking_src.replace("function publicPaused_(id) {", "/*NO_ASK*/var NO_ASK = [];/*/NO_ASK*/\nfunction publicPaused_(id) {", 1)
 booking_src = re.sub(r"/\*NO_ASK\*/.*?/\*/NO_ASK\*/", lambda m: "/*NO_ASK*/var NO_ASK = " + json.dumps(NO_ASK) + ";/*/NO_ASK*/", booking_src, count=1, flags=re.S)
 booking_src = re.sub(r"/\*DISPLAY_COMPANIES\*/.*?/\*/DISPLAY_COMPANIES\*/", lambda m: "/*DISPLAY_COMPANIES*/var DISPLAY_COMPANIES = " + json.dumps(_DISP, ensure_ascii=False) + ";/*/DISPLAY_COMPANIES*/", booking_src, count=1, flags=re.S)
-# 掲載情報のページで、はじめから入れておく内容（受付中の会社だけ。公式サイト・提携の申し込みでうかがったこと。Nori 2026-11-15「すでに回答もらってるものは入力済みになってるんだよね？」）
+# 掲載情報のページで、はじめから入れておく内容（受付中の会社だけ。公式サイト・提携の申し込みでうかがったこと。運営者 2026-11-15「すでに回答もらってるものは入力済みになってるんだよね？」）
 def _pinfo_known():
     m = re.search(r"OPEN_PARTNERS:\s*(\{[^}]*\})", booking_src)
     ids = set(re.findall(r"'(D[0-9a-f]+)'", m.group(1))) if m else set()
@@ -159,7 +159,7 @@ def _wait_text(pf, k):
     return f"{pf}のお迎えに対応している{_ncos(k)}社のうち、待ち時間の料金を料金表に書いている{a[0]}社で数えると、病院で待ってもらう料金は30分で{a[1]}（{a[2]}）、60分で{b[1]}（{b[2]}）が目安です（乗る料金とは別。各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません。当日の実際の待ち時間で変わります）。"
 def _n24(k): return len([x for x in _DISP if k in x.get("areas", []) and x.get("hours") == "0-24"])
 def _nbig(k): return len([x for x in _DISP if k in x.get("areas", []) and any("大型犬" in t for t in (x.get("points") or []) + (x.get("limits") or []))])
-# [B] SEO 11/13：タイトルの「車がなくても、大きな子も動物病院へ」（Nori 11/12）に答えるよくある質問。数は display_companies.json から毎回数える
+# [B] SEO 11/13：タイトルの「車がなくても、大きな子も動物病院へ」（運営者 11/12）に答えるよくある質問。数は display_companies.json から毎回数える
 def big_faq(short, pf, k):
     from prefs import FARES_CHECKED
     n, b = _ncos(k), _nbig(k)
@@ -180,7 +180,7 @@ def night_faq(short, pf, k):
     if nnt: a += f"料金表に夜間・早朝の割増を書いている会社は{nnt}社で、割増の時間帯や金額は会社ごとに違います。フォームに日時を入れると、割増がかかるかどうかも会社ごとの概算に入ります。"
     a += "急な体調不良のときは、先に夜間・救急の動物病院に電話して、受け入れと来院の時刻を決めてから移動の方法を考えてください。"
     return (f"{short}で、夜間や早朝に来てくれるペットタクシーはありますか？", a)
-# [B] SEO 11/13：市のページ（Nori「今日初めて、全部」。「ペットタクシー 川崎」などで県のページが20〜30位のため、市の名前で検索された人に市のページを用意する）
+# [B] SEO 11/13：市のページ（運営者「今日初めて、全部」。「ペットタクシー 川崎」などで県のページが20〜30位のため、市の名前で検索された人に市のページを用意する）
 # 市ごとに、よく行く区間（道のりは地図の車の道のりのおおよそ）と、そこへ行く人が多い理由を手で書く。会社の数は display_companies.json から毎回数える。
 CITIES = [
   dict(slug="yokohama", path="/kanagawa/yokohama/", pref="神奈川県", key="神奈川", city="横浜市", stems=["横浜"], parent=("/kanagawa/", "神奈川"),
@@ -210,7 +210,7 @@ CITIES = [
     why="船橋市の中の通院のほか、市川・松戸・千葉市や東京都内の専門の動物病院へ通うときに使われます。電車にはキャリーに入る子しか乗れず、大型犬は乗れません。東京の東側への移動が多く、成田空港・羽田空港への送迎や、お引っ越しの移動にも使われます。",
     routes=[("船橋駅 → 千葉駅", 20), ("船橋駅 → 足立区（日本動物高度医療センター東京病院のあたり）", 22), ("船橋駅 → 成田空港", 40)],
     guides=["jarmec-tokyo-taxi", "airport-moving"]),
-  # [B] SEO 11/16：Nori「ペットタクシーの順位を上げるために」→ 地域ページを厚く。東京の区・市のページがなかった（「ペットタクシー 杉並区」で県のページが14位）。
+  # [B] SEO 11/16：運営者「ペットタクシーの順位を上げるために」→ 地域ページを厚く。東京の区・市のページがなかった（「ペットタクシー 杉並区」で県のページが14位）。
   # 対応エリアに名前を書く会社がある市区から。道のりは地図の車の道のりのおおよそ（概算の目安）。
   dict(slug="setagaya", path="/tokyo/setagaya/", pref="東京都", key="東京", city="世田谷区", stems=["世田谷"], parent=("/tokyo/", "東京"),
     wards="三軒茶屋・二子玉川・成城・下北沢のまわりなど",
@@ -226,6 +226,8 @@ CITIES = [
     guides=["jamc-shibuya-taxi", "trva-yakan-taxi", "airport-moving"]),
   dict(slug="nerima", path="/tokyo/nerima/", pref="東京都", key="東京", city="練馬区", stems=["練馬"], parent=("/tokyo/", "東京"),
     wards="練馬・石神井公園・大泉学園・光が丘のまわりなど",
+    # [B] SEO 1/2 Agent C：GSC 12/3〜12/30「ペットタクシー 練馬区」21表示・11.4位・1クリック。どの区も同じ題名だったので、料金表の3区間（練馬駅から渋谷・所沢・足立）を題名に
+    title_tail="練馬駅から渋谷・所沢・足立の動物病院への料金の目安",
     why="練馬区は東西に長く、大泉学園や石神井から区の東側や都心の病院へ出ると10km以上になることもあります。埼玉県所沢市の専門の動物病院や、足立区の二次診療の病院へ通う人もいます。電車やバスにはキャリーに入る子しか乗れず、大型犬は乗れません。お引っ越しや空港への送迎にも使われます。",
     routes=[("練馬駅 → 渋谷区本町（日本動物医療センターのあたり）", 9), ("練馬駅 → 東所沢（日本小動物医療センターのあたり）", 18), ("練馬駅 → 足立区一ツ家（日本動物高度医療センター東京病院のあたり）", 20)],
     guides=["jsamc-tokorozawa-taxi", "jarmec-tokyo-taxi", "jamc-shibuya-taxi"]),
@@ -360,7 +362,7 @@ open(booking_path, "w", encoding="utf-8").write(booking_src)
 
 src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
 # トップの料金表とフォームの概算を fares.json から書き込む
-# トップの料金表は全国版（Nori 2026-10-31「全国版にしよう」）：表示だけの会社を含む全国の公式の料金表（display_companies.json の fare）で、
+# トップの料金表は全国版（運営者 2026-10-31「全国版にしよう」）：表示だけの会社を含む全国の公式の料金表（display_companies.json の fare）で、
 # 乗った距離の運賃を Code.gs の displayPrice_ と同じ決まりで計算し、まんなかの会社の金額と、安い会社〜高い会社を出す
 def _nat_ride(F, km):
     a, bk = F["base"]
@@ -405,7 +407,7 @@ def _open_prefs():
     m = re.search(r"OPEN_PARTNERS:\s*\{([^}]*)\}", gs)
     ids = re.findall(r"'[^']*'\s*:\s*'([^']+)'", m.group(1)) if m else []
     return sorted({a for x in _DISP if x.get("id") in ids for a in x.get("areas", [])})
-# [B] SEO 11/10 Nori「今提携が完了してるエリアを重点的に改善して」：問い合わせを受け付けている会社（OPEN_PARTNERS）のお店がある都道府県では、
+# [B] SEO 11/10 運営者「今提携が完了してるエリアを重点的に改善して」：問い合わせを受け付けている会社（OPEN_PARTNERS）のお店がある都道府県では、
 # エリアページの題名・説明文・リード文に「この会社に問い合わせできる」を出す。お店のあたりの名前は公式サイトの対応エリアの書き方から。
 _OPEN_LABEL = {"D13b7c6f": ("北海道", "札幌"), "D225080e": ("広島県", "広島"), "De308905": ("東京都", "練馬区・杉並区"), "D0ec95b6": ("福岡県", "福岡市東区")}
 def _open_local():
@@ -431,8 +433,8 @@ def _co_site():
         u = re.match(r"(https?://[^/\s]+/)", v.get("出典", ""))
         if u: out[v["partner_id"]] = [re.sub(r"（[^）]*）$", "", v["名前"]), u.group(1)]
     return out
-# まだ提携していない会社の社名と公式サイト（候補カードで名前を伏せた会社に出す。Nori 2026-11-08「すすめていいよ」）
-# 当日の精算の注意を出さない会社（Nori 2026-11-09「当てはまらない会社は対象外」）：待機料金なし（wait.yen が0）と、渋滞でも追加料金なし
+# まだ提携していない会社の社名と公式サイト（候補カードで名前を伏せた会社に出す。運営者 2026-11-08「すすめていいよ」）
+# 当日の精算の注意を出さない会社（運営者 2026-11-09「当てはまらない会社は対象外」）：待機料金なし（wait.yen が0）と、渋滞でも追加料金なし
 def _no_fee():
     gs = open(os.path.join(ROOT, "booking", "Code.gs"), encoding="utf-8").read()
     m = re.search(r"OPEN_PARTNERS:\s*\{([^}]*)\}", gs)
@@ -443,7 +445,7 @@ def _no_fee():
     nojam = sorted(i for x in _DISP if "渋滞でも追加料金なし" in (x.get("points") or []) for i in ids(x))
     return {"nowait": nowait, "nojam": nojam}
 src = re.sub(r"/\*NO_FEE\*/.*?/\*/NO_FEE\*/", lambda m: "/*NO_FEE*/var NO_FEE = " + json.dumps(_no_fee(), ensure_ascii=False) + ";/*/NO_FEE*/", src, count=1, flags=re.S)
-# 許可・登録・資格・保険（tools/licenses.json。提携先のIDにも同じ値を付ける。Nori 2026-11-12）
+# 許可・登録・資格・保険（tools/licenses.json。提携先のIDにも同じ値を付ける。運営者 2026-11-12）
 def _creds():
     lic = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "licenses.json"), encoding="utf-8"))["companies"]
     gs = open(os.path.join(ROOT, "booking", "Code.gs"), encoding="utf-8").read()
@@ -453,7 +455,7 @@ def _creds():
         if d in out: out[p] = out[d]
     return out
 src = re.sub(r"/\*CREDS\*/.*?/\*/CREDS\*/", lambda m: "/*CREDS*/var CREDS = " + json.dumps(_creds(), ensure_ascii=False) + ";/*/CREDS*/", src, count=1, flags=re.S)
-import cardphoto as _cp  # タクシーの候補カードの写真（事業者が登録した掲載情報の写真がないときに使う。Nori 2026-11-16）
+import cardphoto as _cp  # タクシーの候補カードの写真（事業者が登録した掲載情報の写真がないときに使う。運営者 2026-11-16）
 photo_open = re.search(r"OPEN_PARTNERS:\s*\{([^}]*)\}", booking_src)
 photo_alias = dict(re.findall(r"'([^']+)'\s*:\s*'([^']+)'", photo_open.group(1))) if photo_open else {}
 photo_map = _cp.taxi_map()
@@ -469,7 +471,7 @@ _fav_alias = {p: d for p, d in photo_alias.items() if p not in _HIDDEN_PUBLIC_ID
 src = re.sub(r"/\*TAXI_FAVORITE_ALIASES\*/.*?/\*/TAXI_FAVORITE_ALIASES\*/", lambda m: "/*TAXI_FAVORITE_ALIASES*/var TAXI_FAVORITE_ALIASES = " + json.dumps(_fav_alias, sort_keys=True) + ";/*/TAXI_FAVORITE_ALIASES*/", src, count=1, flags=re.S)
 # 会社が見つかっている都道府県（お迎えの都道府県の選択欄で、県の中に会社がない県は「（県外の会社のみ）」を付けるか、選択欄から消す）
 src = re.sub(r"/\*AREA_PREFS\*/.*?/\*/AREA_PREFS\*/", lambda m: "/*AREA_PREFS*/var AREA_PREFS = " + json.dumps(sorted({a for x in _DISP for a in x.get("areas", [])} | {"東京", "神奈川", "埼玉", "千葉"}), ensure_ascii=False) + ";/*/AREA_PREFS*/", src, count=1, flags=re.S)
-# 県の中にお店はないが、県の外の会社が「お迎えに行く」と書いている都道府県（「（県外の会社のみ）」を付ける）。どちらでもない県は選択欄から消す（Nori 2026-11-14）
+# 県の中にお店はないが、県の外の会社が「お迎えに行く」と書いている都道府県（「（県外の会社のみ）」を付ける）。どちらでもない県は選択欄から消す（運営者 2026-11-14）
 _LOCAL_PREFS = {a for x in _DISP for a in x.get("areas", [])} | {"東京", "神奈川", "埼玉", "千葉"}
 # [D] 2026-11-14 食い違いの点検：迎えに行ける会社が1社もない県（いまは沖縄。トップの選択欄の NO_PICK）は、県のページでも「フォームでさがせます」と書かない
 _FAR_KEYS = {a for x in _DISP for a in x.get("far", [])}
@@ -606,13 +608,13 @@ extra_css = """
 extra_css += __import__("visual").CSS
 open(os.path.join(ROOT, "style.css"), "w", encoding="utf-8").write(css.strip() + "\n" + extra_css.strip() + "\n")
 
-# ── 地域ページ＝トップと同じページ（Nori 2026-10-31「ペットタクシー 神奈川 で検索されたページもトップと同じに」）──
+# ── 地域ページ＝トップと同じページ（運営者 2026-10-31「ペットタクシー 神奈川 で検索されたページもトップと同じに」）──
 # トップの index.html をそのまま写し、title・説明文・canonical・h1・リード文・構造化データだけ地域ごとに変え、
 # フォームのお迎えの都道府県を最初から選んだ状態にする。地域の説明（料金の目安・主な市区・よくある質問など）は
 # フォームのすぐ後ろに差し込む。トップの中身を直せば、地域ページも gen_areas.py の実行でそろう。
-# [B] SEO 11/12：題名・説明文は、多くの飼い主さんに共通する悩みと「あきらめずに済むこと」を先に（Nori「ペインポイントとなんの断念を解決するものなのかをマスに共通するもので」）。
+# [B] SEO 11/12：題名・説明文は、多くの飼い主さんに共通する悩みと「あきらめずに済むこと」を先に（運営者「ペインポイントとなんの断念を解決するものなのかをマスに共通するもので」）。
 # ほかの悩み（タクシーに断られる・介護の子など）は各記事の題名で受ける。
-# [B] 11/14 Nori が決めた形（「Gがちかいかな」「夜間救急のクエリはペットタクシー単体じゃない」「ホテルはなくていい？あとお出かけとか」「それでいいか」）：
+# [B] 11/14 運営者 が決めた形（「Gがちかいかな」「夜間救急のクエリはペットタクシー単体じゃない」「ホテルはなくていい？あとお出かけとか」「それでいいか」）：
 # 題名は「◯◯のペットタクシー｜通院・トリミング・お出かけの料金をくらべる（無料）」。説明文は使う場面（病院・トリミング・ホテル・空港・引っ越し・お出かけ）と、県の主な市・空港名を入れる。
 SCENE_T = "通院・トリミング・お出かけの料金をくらべる（無料）"
 PREF_TITLE_TAIL = {"愛知県": "名古屋市内の動物病院・セントレアへの料金の目安（無料）"}
@@ -663,7 +665,7 @@ def clone_top(title, desc, url, ld_html, kicker, lede, pref, area_html, crumb):
     t = t.replace('<a class="logo" href="#">', '<a class="logo" href="/">', 1)
     # h1 とリード文
     t = re.sub(r'(<span class="kicker">).*?(<b )', lambda m: m.group(1) + e(kicker) + " " + m.group(2), t, count=1, flags=re.S)
-    # トップにはリード文がない（Nori 2026-11-16「けずれるでしょ」）。地域ページは見出しのすぐ後ろに地域の文を入れる
+    # トップにはリード文がない（運営者 2026-11-16「けずれるでしょ」）。地域ページは見出しのすぐ後ろに地域の文を入れる
     t = re.sub(r'(<section class="hero">.*?</h1>)', lambda m: m.group(1) + f'\n      <p class="lede">{e(lede)}</p>', t, count=1, flags=re.S)
     t = t.replace('<section class="hero">', f'<div class="wrap"><nav class="crumb" aria-label="パンくずリスト">{crumb}</nav></div>\n<section class="hero">', 1)
     # フォームのお迎えの都道府県・緊急タブの都道府県を最初から選んでおく
@@ -673,7 +675,7 @@ def clone_top(title, desc, url, ld_html, kicker, lede, pref, area_html, crumb):
     # トップ（全国の入口）へ、「ペットタクシー」全体のことばでリンクする（トップとエリアページの役割を分ける）
     to_top = '<div class="wrap"><p class="to-top">ほかの都道府県の会社もふくめてさがすときは、<a href="/">全国のペットタクシーの料金をくらべる</a>ページへ。</p></div>'
     t = t.replace('<section id="how">', area_html + '\n' + to_top + '\n<section id="how">', 1)
-    # [B] SEO 11/17：Nori「中身がほぼ同じページを洗い出し…まとめる」。地域ページは本文の9割がトップと同じ文だった。
+    # [B] SEO 11/17：運営者「中身がほぼ同じページを洗い出し…まとめる」。地域ページは本文の9割がトップと同じ文だった。
     # 地域の節と同じ役割のトップの節（ならでは・全国の料金・数字・犬猫・場面・車・エリア・ガイド・よくある質問・想い）は外し、
     # フォーム・使い方・規約の節（同意の文が「ページ下の…」を指す）は残す。リンクはトップの節へ。
     t = re.sub(r'<section id="why">.*?(?=<section id="policy">)', '', t, count=1, flags=re.S)
@@ -802,8 +804,8 @@ ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width
 CHECK = '<span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></span>'
 e = html.escape
 
-# [B] SEO 11/13 Nori「全部やって」：市のページ（CITIES）もここから全部のガイド・エリアページにつなぐ
-# [B] SEO 11/10 Nori「提携が完了してるエリア」「大阪名古屋…飼い主が多いところも」：ガイド・エリアページからのリンクに、大きな県と提携先のある県を足す
+# [B] SEO 11/13 運営者「全部やって」：市のページ（CITIES）もここから全部のガイド・エリアページにつなぐ
+# [B] SEO 11/10 運営者「提携が完了してるエリア」「大阪名古屋…飼い主が多いところも」：ガイド・エリアページからのリンクに、大きな県と提携先のある県を足す
 KEY_PREF_LINKS = [("osaka", "大阪"), ("aichi", "愛知・名古屋"), ("fukuoka", "福岡"), ("hokkaido", "北海道・札幌"), ("hiroshima", "広島"), ("hyogo", "兵庫・神戸")]
 def area_links(cur=None, more=False):
     return '<ul class="other">' + ''.join(
@@ -1085,7 +1087,7 @@ for a in AREAS:
 def block(b, heading=""):
     return _V.block(b, ARROW, heading)
 
-# 記事を読みに来た人の目的（2026-11-14 Nori「ユーザーのインテントをちゃんと理解してよ。そのユーザーがどんなクエリで入ってくるのか。何を求めているのか」）
+# 記事を読みに来た人の目的（2026-11-14 運営者「ユーザーのインテントをちゃんと理解してよ。そのユーザーがどんなクエリで入ってくるのか。何を求めているのか」）
 # 迷子・登録・亡くなったとき・火葬・老犬ホーム・しつけ・シッター・ホテル・保険の記事は、ペットタクシーを探しに来た人ではない。
 # → サイト名は「ペットのくらし窓口」、いちばん上のタクシーの案内・料金の欄・タクシーの締めの箱を出さず、その分野の一覧へつなぐ。
 NON_TAXI_CATS = ("procedure", "care", "money")
@@ -1229,7 +1231,7 @@ def guide_hub(slug):
         return "/hospital/night/", "夜間・救急の動物病院", "都道府県の夜間・救急の動物病院と料金を見る"
     return "/guide/", "ペットの移動ガイド", ""
 
-# 案内（動線）は、読む人がそれを必要とする節のすぐ後ろに置く（2026-11-14 Nori「どこに動線があったら便利かも緻密に考えて」）
+# 案内（動線）は、読む人がそれを必要とする節のすぐ後ろに置く（2026-11-14 運営者「どこに動線があったら便利かも緻密に考えて」）
 #  - タクシーの記事・病院や施設への行き方の記事：最初に「移動」「向かう」「頼む」などの話が出てくる節の後ろに、料金くらべの箱を1つ
 #  - タクシー以外の記事：答えの節の後ろに、その分野の一覧（近くの施設・窓口をさがす）への箱。
 #    本文で「ペットタクシーも使えます」と書いた節の後ろにだけ、小さく料金くらべのリンク
@@ -1323,7 +1325,7 @@ for g in GUIDES:
             sec = (f'<h2 id="section-{i}" class="pill">{e(_V.answer_title(h))}</h2>' if ans else f'<h2 id="section-{i}">{e(h)}</h2>') + "".join(block(b, h) for b in bs)
             nxt = guide_next(g, i, h, bs, _st)
             parts.append((f'<div class="answer">{sec}</div>' if ans else sec) + nxt)
-        # 目次はたたんでおく（開くと全部。中身はHTMLにあるので検索にも読める）。2026-11-14 Nori「記事、すごく読みにくい」
+        # 目次はたたんでおく（開くと全部。中身はHTMLにあるので検索にも読める）。2026-11-14 運営者「記事、すごく読みにくい」
         toc = ('<details class="toc2"><summary>この記事の目次（' + str(len(secs)) + '項目）</summary><nav aria-label="この記事の目次"><ol>' + "".join(
             f'<li><a href="#section-{i}">{e(_V.answer_title(h) if i == 1 else h)}</a></li>' for i, (h, _) in enumerate(secs, 1)) + '</ol></nav></details>') if many else ""
         if many and parts and parts[0].startswith('<div class="answer">'):
@@ -1519,7 +1521,7 @@ ptp = ptp.replace('<div class="sticky"><a class="btn" href="/partner/#apply">空
 os.makedirs(os.path.join(ROOT, "partner", "terms"), exist_ok=True)
 open(os.path.join(ROOT, "partner", "terms", "index.html"), "w", encoding="utf-8").write(ptp)
 
-# 掲載の決まり（/partner/listing/）。本文は tools/partner_listing.py（Nori 2026-11-15）
+# 掲載の決まり（/partner/listing/）。本文は tools/partner_listing.py（運営者 2026-11-15）
 from partner_listing import LISTING, LISTING_DATE
 def _listing_block(v):
     if isinstance(v, tuple): return f'<li><b>{e(v[0])}</b>：{e(v[1])}</li>'
@@ -1590,7 +1592,7 @@ open(os.path.join(ROOT, "contact", "index.html"), "w", encoding="utf-8").write(c
 partner_url = SITE + "/partner/"
 PREFS47 = ["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"]
 PAYS = ["現金", "クレジットカード", "電子マネー・QR決済", "請求書・振込"]
-# 手数料の率はサイトに出さない（Nori 2026-11-01）。当面は手数料なしで提携する（Nori 2026-11-02）
+# 手数料の率はサイトに出さない（運営者 2026-11-01）。当面は手数料なしで提携する（運営者 2026-11-02）
 PT_CSS = """<style>
 .pt-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;max-width:720px;margin:0 auto}
 .pt-shots figure{margin:0}.pt-shots .ph{border:8px solid #1c1a18;border-radius:30px;overflow:auto;max-height:560px;background:#fff;max-width:320px;margin:0 auto;-webkit-overflow-scrolling:touch}
@@ -1684,9 +1686,9 @@ PT_FAQ = [
  ("やめたいときはどうすればいいですか？", "メールでお知らせいただければ、いつでも止められます。違約金などはありません。すでに確定している予約は、最後までお願いします。"),
 ]
 
-# 提携の申し込みフォーム（Nori 2026-11-08「料金が税込みかとか、あとから聞かなくていいように」）。
+# 提携の申し込みフォーム（運営者 2026-11-08「料金が税込みかとか、あとから聞かなくていいように」）。
 # 候補カードの料金の計算（booking/Code.gs の displayPrice_）に要る項目をそろえて、選ぶ形で聞く
-# 選ぶ欄はタップ1回で選べるボタン（Nori 2026-11-10「回答の手間をできるだけ減らす」）。値は選んだボタンの文字
+# 選ぶ欄はタップ1回で選べるボタン（運営者 2026-11-10「回答の手間をできるだけ減らす」）。値は選んだボタンの文字
 def pt_sel(i, k, opts, req=True, ph=""):
     return (f'<div class="seg pt-one" id="{i}" data-k="{e(k)}"' + (' data-req="1"' if req else '') + ' role="radiogroup">'
             + "".join(f'<label><input type="radio" name="{i}" value="{e(x)}"><span>{e(x)}</span></label>' for x in opts) + '</div>')
@@ -1982,7 +1984,7 @@ os.makedirs(os.path.join(ROOT, "emergency"), exist_ok=True)
 open(os.path.join(ROOT, "emergency", "index.html"), "w", encoding="utf-8").write(ep)
 
 # 4都県のほかの道府県（/area/<slug>/）と全国の一覧（/area/）。データは tools/prefs.py。
-# 2026-10-31 Nori「東京、神奈川、千葉、埼玉、みたいになってるのを取っ払って」で、4都県だけと読める書き方は外した。料金の例は提携していない会社のものなので社名は出さない。
+# 2026-10-31 運営者「東京、神奈川、千葉、埼玉、みたいになってるのを取っ払って」で、4都県だけと読める書き方は外した。料金の例は提携していない会社のものなので社名は出さない。
 from prefs import PREFS, FARES as PREF_FARES, FARES_CHECKED
 PREF_SLUG = {x[1]: x[0] for x in PREFS}
 PREF_SLUG.update({a["pref"]: a["slug"] for a in AREAS})
@@ -2071,7 +2073,7 @@ def pref_data_html(pf, short):
     out += '<p>同乗できる人数、ペットだけの送迎、ワクチン、キャンセル料、夜間の割増は会社ごとに違います。<a href="/guide/choose/">ペットタクシーの選び方（全国の会社のルールをくらべました）</a>もあわせてご覧ください。</p>'
     return out, len(cs)
 
-# [B] SEO 11/10 Nori「大阪名古屋神奈川千葉とかペットの飼い主が多いところもね」：大阪・愛知は /area/ の型だけで地域の中身が薄く、
+# [B] SEO 11/10 運営者「大阪名古屋神奈川千葉とかペットの飼い主が多いところもね」：大阪・愛知は /area/ の型だけで地域の中身が薄く、
 # 「ペットタクシー 大阪」（月1,300）で出ていなかった。対応エリアに書かれた市の数（公式サイトの文から数える）と、よく行く区間の料金の目安を足す。
 # 道のりは地図の車のルートでの目安。料金は全国の会社の料金表から nat_text で計算（概算）。
 PREF_LOCAL = {
@@ -2085,7 +2087,7 @@ PREF_LOCAL = {
     stems=["名古屋", "豊橋", "豊田", "岡崎"],
     routes=[("名古屋駅 → 県営名古屋空港", 13), ("名古屋駅 → 豊田市", 35), ("名古屋駅 → 中部国際空港", 45)],
     faq=[("名古屋市内の動物病院まで、ペットタクシーはいくらですか？", "5km"), ("名古屋から中部国際空港まで、ペットタクシーはいくらですか？", "45km")]),
-  # [B] SEO 11/11：提携先のある北海道・福岡・広島と、関西の兵庫・京都にも同じ節を足す（Nori「提携が完了してるエリア」「飼い主が多いところ」）
+  # [B] SEO 11/11：提携先のある北海道・福岡・広島と、関西の兵庫・京都にも同じ節を足す（運営者「提携が完了してるエリア」「飼い主が多いところ」）
   "北海道": dict(
     why="札幌市の中の通院のほか、江別・北広島・千歳など札幌のまわりの市から市内の専門の病院へ行くと、20km以上の移動になることもあります。冬は雪道で、ペットを連れて歩いたりバスを待ったりするのが大変な日もあります。新千歳空港への送迎や、お引っ越しの移動にも使われます。",
     stems=["札幌", "小樽", "江別", "北広島", "千歳"],
@@ -2375,7 +2377,7 @@ def pref_vet_links(pf):
             '病院が決まったら、その住所を上のフォームの行き先に入れると、ペットタクシーの料金の目安が出ます。</p>'
             + ls)
 
-# [B] 2026-12-17 coordinator（Nori「SEO」）：東京・神奈川・千葉・埼玉のページにも、都庁・県庁のあたりから夜間・救急の動物病院までの
+# [B] 2026-12-17 coordinator（運営者「SEO」）：東京・神奈川・千葉・埼玉のページにも、都庁・県庁のあたりから夜間・救急の動物病院までの
 # 車の道のりと運賃の目安（上の pref_hosp_routes と同じ道のりのデータ・同じ式）を、市ごとのリンクの前に入れる。
 for a in AREAS:
     _f = os.path.join(ROOT, a["slug"], "index.html")
@@ -2397,7 +2399,7 @@ for slug, pf, short, cities in PREFS:
     _t24, _tsd = _n24(_k), _nsame(_k)
     _tx = "・".join(x for x in [f"24時間受付{_t24}社" if _t24 else "", f"当日も受ける{_tsd}社" if _tsd else ""] if x)
     _ol = OPEN_LOCAL.get(pf)
-    # [B] SEO 11/12：題名は多くの人に関係すること（通院・空港までの料金）を出す。夜間は使う人が限られるので題名に出さない（Nori「夜間割とかあんまり響かない」）
+    # [B] SEO 11/12：題名は多くの人に関係すること（通院・空港までの料金）を出す。夜間は使う人が限られるので題名に出さない（運営者「夜間割とかあんまり響かない」）
     _air = any("空港" in r for r, _ in PREF_LOCAL.get(pf, {}).get("routes", []))
     _use = "通院・空港までの料金の目安" if _air else "通院の料金の目安"
     title = f"{short}のペットタクシー｜{SCENE_T}｜ペットタクシー予約窓口"
@@ -2527,7 +2529,7 @@ hub_regions = ""
 for lab, ps in emg_regions:
     lis = "".join(f'<li><a href="{pref_href(p)}">{e(AREA_SHORT.get(p) or next(x[2] for x in PREFS if x[1] == p))}</a></li>' for p in ps)
     hub_regions += f'<h3 class="emg-region" style="text-align:center">{e(lab)}</h3><ul class="other">{lis}</ul>'
-# 47県の大きなボタンは何画面も使うので、選ぶ欄1つにして、一覧は折りたたむ（AGENTS.md「品質の決まり」B5、Nori 2026-11-16）
+# 47県の大きなボタンは何画面も使うので、選ぶ欄1つにして、一覧は折りたたむ（AGENTS.md「品質の決まり」B5、運営者 2026-11-16）
 _hub_opts = "".join(f'<option value="{pref_href(p)}">{e(p)}</option>' for _lab, _ps in emg_regions for p in _ps)
 hub_pick = ('<div class="hub-pick" style="display:flex;gap:8px;margin:4px 0 10px"><select aria-label="都道府県" style="flex:1;min-width:0;font-size:1rem;padding:11px;border-radius:12px;border:1px solid #d9c9bb;background:#fff" '
             'onchange="if(this.value)location.href=this.value"><option value="">📍 都道府県をえらぶ</option>' + _hub_opts + '</select></div>'
@@ -2581,7 +2583,7 @@ os.makedirs(os.path.join(ROOT, "area"), exist_ok=True)
 open(os.path.join(ROOT, "area", "index.html"), "w", encoding="utf-8").write(ph)
 
 # 緊急の搬送の会社の口コミ（/emergency/ と /area/）：トップの緊急タブ・予約の候補カードと同じ見せ方。星と件数を出し、口コミはページの中で開く。
-# 外部の口コミページへのリンクは出さない（Nori 2026-10-31）。画面に入った会社のぶんだけ取り寄せる（取り寄せの回数を抑えるため）
+# 外部の口コミページへのリンクは出さない（運営者 2026-10-31）。画面に入った会社のぶんだけ取り寄せる（取り寄せの回数を抑えるため）
 import faccard
 GAS = re.search(r'var GAS_URL = "([^"]+)"', top_src).group(1)
 REVIEW_ON_CLICK = re.search(r'var REVIEW_ON_CLICK = (true|false);', top_src).group(1) == "true"  # 口コミを押したときだけ取り寄せるか（index.html の値に合わせる）
@@ -2616,8 +2618,8 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
       });
       panel.appendChild(el("p", "partner-review-src", "Google Maps"));
   }
-  // 施設の写真（最大3枚）。撮った人の名前とリンク・出どころは規約で必要。2026-11-14 Nori「施設の写真とか追加したほうがいいんじゃない？」
-  // 施設カード（tools/faccard.py）は上の大きな枠に、横にスワイプして見る形で入れる（Nori 2026-11-15「写真はスワイプで複数みれるように」）。
+  // 施設の写真（最大3枚）。撮った人の名前とリンク・出どころは規約で必要。2026-11-14 運営者「施設の写真とか追加したほうがいいんじゃない？」
+  // 施設カード（tools/faccard.py）は上の大きな枠に、横にスワイプして見る形で入れる（運営者 2026-11-15「写真はスワイプで複数みれるように」）。
   // PHOTO_AUTO（tools/faccard.py）が true なら、カードが画面に近づいたときに自動で取り寄せる。false なら「写真を見る」を押したときだけ
   var PHOTO_AUTO = %s;
   function getPhotos(id){
@@ -2655,7 +2657,7 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
     slot.hidden = false;
   }
   function photos(box){
-    if (!PHOTO_AUTO) return; // 「写真を見る」のボタンは出さない（Nori 2026-11-15「写真を見るはいらない」）。自動で出すときだけ写真を入れる
+    if (!PHOTO_AUTO) return; // 「写真を見る」のボタンは出さない（運営者 2026-11-15「写真を見るはいらない」）。自動で出すときだけ写真を入れる
     if (box.nextElementSibling && box.nextElementSibling.classList.contains("fac-photos")) return;
     var id = box.dataset.id, card = box.closest(".fc"), slot = card && card.querySelector(".fc-ph");
     if (slot) {
@@ -2748,7 +2750,7 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
     if (car) car.after(b); else if (acts) acts.prepend(b); else if (pa) pa.after(b); else (c.querySelector(".fc-body") || c).appendChild(b);
   }); }
   mkBoxes();
-  // 口コミの並べ替え（2026-11-28 Nori 11/26「口コミが高い順・低い順」「初期は口コミが高い順」）。
+  // 口コミの並べ替え（2026-11-28 運営者 11/26「口コミが高い順・低い順」「初期は口コミが高い順」）。
   // 並べるのは、いま読み込み済みの星だけ。星を取り寄せていないところは「未取得」として最後に、元の順のまま並べる（0点とは扱わない）。新しい取り寄せはしない。
   (function(){
     var sel = document.getElementById("ffSort"), hl = document.getElementById("hfList"), own = null;
@@ -2781,7 +2783,7 @@ open(os.path.join(ROOT, "reviews.js"), "w", encoding="utf-8").write("""// 生成
         arr.sort(function(a, b){ var missing = a.c.hasAttribute("data-pc-unknown") - b.c.hasAttribute("data-pc-unknown"); if (missing) return missing; if (!MODE[mode]) return a.i - b.i; if ((a.r > 0) !== (b.r > 0)) return a.r > 0 ? -1 : 1; if (a.r !== b.r) return mode === "ratingDesc" ? b.r - a.r : a.r - b.r; return a.i - b.i; });
         var same = arr.every(function(x, i){ return x.c === g[1][i]; });
         if (!same) arr.forEach(function(x){ g[0].insertBefore(x.c, g[2]); });
-        if (MODE[mode]) arr.forEach(function(x){ var u = x.c.querySelector(".rs-unk"); if (x.r > 0) { if (u) u.remove(); } });  // 口コミが取れない施設に「口コミ未取得」とは出さない（Nori 2026-11-29）
+        if (MODE[mode]) arr.forEach(function(x){ var u = x.c.querySelector(".rs-unk"); if (x.r > 0) { if (u) u.remove(); } });  // 口コミが取れない施設に「口コミ未取得」とは出さない（運営者 2026-11-29）
       });
       if (act && act !== document.activeElement && document.contains(act) && act.focus) act.focus({preventScroll: true});
       if (anchor) { var d = anchor.getBoundingClientRect().top - top0; if (d) window.scrollBy(0, d); }
@@ -2819,7 +2821,7 @@ import gen_jichitai
 gen_jichitai.write_all(ROOT, dict(head=head, e=e, SITE=SITE, pref_slug=PREF_SLUG, emg_regions=emg_regions, emg_opts=emg_opts, area_links=area_links,
   foot_noband=lambda: re.sub(r'<div class="sticky">.*?</div>\n', "", foot("/#form", band=False))))
 hosp_urls = hosp_urls + gen_jichitai.urls(SITE)
-# 迷子・犬の登録・飼えなくなったときを分けたページ（/jichitai/maigo/ ほか、tools/gen_maigo.py。Nori 2026-11-17「全然違うテーマ」）
+# 迷子・犬の登録・飼えなくなったときを分けたページ（/jichitai/maigo/ ほか、tools/gen_maigo.py。運営者 2026-11-17「全然違うテーマ」）
 import gen_maigo
 gen_maigo.write_all(ROOT, dict(head=head, e=e, SITE=SITE, pref_slug=PREF_SLUG,
   foot_noband=lambda: re.sub(r'<div class="sticky">.*?</div>\n', "", foot("/#form", band=False))))
@@ -2936,7 +2938,7 @@ for c in CITIES:
             f"{basis}の料金表で計算すると、道のり{km}kmで片道{_pref_text(k, km)[0]}が目安です（各社の公式サイトの料金表をもとに計算した概算で、確定料金ではありません）。お迎えの料金や夜間の割増は会社ごとに違い、当日の道順・渋滞・待ち時間などでも変わります。フォームに場所と日時を入れると、来てもらえる会社ごとの目安が出ます。"))
     _bf = big_faq(city, pf, k)
     if _bf: faq.append(_bf)
-    # [B] SEO 11/17：「ペットタクシー＋市区町村＋夜間・当日」のような言葉に、市区のページの中で答える（Nori「1ページで答えが全部わかるように」）
+    # [B] SEO 11/17：「ペットタクシー＋市区町村＋夜間・当日」のような言葉に、市区のページの中で答える（運営者「1ページで答えが全部わかるように」）
     if named:
         _n24 = sum(1 for x in _cs_named if x.get("hours") == "0-24" or "24時間受付" in x.get("points", []))
         _nnt = sum(1 for x in _cs_named if (x.get("fare") or {}).get("night") and not x.get("hide_formula"))
@@ -2991,9 +2993,9 @@ for c in CITIES:
 urls = [SITE + "/"] + [f'{SITE}/{a["slug"]}/' for a in AREAS] + [hub_url] + [f'{SITE}/guide/{g["slug"]}/' for g in GUIDES] + [emg_url] + hosp_urls + [pref_hub_url] + [f'{SITE}/area/{x[0]}/' for x in PREFS] + [terms_url, contact_url, partner_url, pterms_url]
 urls += [SITE + c["path"] for c in CITIES]
 urls = [u for u in urls if not paused.is_paused(u)]
-# [B] 検索に出さないページ（tools/noindex.json。Nori 2026-11-13「全部やって」）。サイトマップから外し、最後に noindex,follow を入れる。
+# [B] 検索に出さないページ（tools/noindex.json。運営者 2026-11-13「全部やって」）。サイトマップから外し、最後に noindex,follow を入れる。
 NOINDEX = json.load(open(os.path.join(ROOT, "tools", "noindex.json"), encoding="utf-8"))["pages"]
-# [B] 薄いページは中身が足りるまで検索に出さない（tools/thin_gate.py。Nori 2026-11-14「じゃあそうしてよ」）。
+# [B] 薄いページは中身が足りるまで検索に出さない（tools/thin_gate.py。運営者 2026-11-14「じゃあそうしてよ」）。
 # 毎回数え直すので、中身を足して基準を超えたページは次の実行で自動で検索に戻る。数えた結果は tools/thin_auto.json。
 import thin_gate
 _THIN, _THIN_ALL = thin_gate.thin(ROOT, [u[len(SITE):] for u in urls])
@@ -3088,60 +3090,60 @@ def _fac_fare(pf):
         out.append((km, v, f"{pf}に来てくれる会社のうち料金表をのせている{b}" if b != "全国" else "全国の会社"))
     return out
 print("fac_extra", fac_extra.build(ROOT, EMG, _fac_fare), "pages")
-# [B] 2026-11-08 情報ページからペットタクシーの料金くらべへの案内（tools/taxi_cta.py、Nori「1と2」）
+# [B] 2026-11-08 情報ページからペットタクシーの料金くらべへの案内（tools/taxi_cta.py、運営者「1と2」）
 import taxi_cta
 print("taxi_cta", taxi_cta.build(ROOT, _xl_prefs), "pages")
-# タクシー以外の分野のページのサイト名は「ペットのくらし窓口」（tools/brand.py、Nori 2026-11-09）
+# タクシー以外の分野のページのサイト名は「ペットのくらし窓口」（tools/brand.py、運営者 2026-11-09）
 import brand
 print("brand", brand.build(ROOT, [g["slug"] for g in GUIDES if not taxi_intent(g)]), "pages")
-# サイト全体の表を読みやすくする（tools/tables.py、Nori 2026-11-14「表にまとめてるものが見にくい」）
+# サイト全体の表を読みやすくする（tools/tables.py、運営者 2026-11-14「表にまとめてるものが見にくい」）
 import tables
 print("tables", tables.build(ROOT), "pages")
-# 施設の一覧のカードを写真の枠・要点・こんな人に・くわしくは折りたたみに。「うちの子に合うところをさがす」も（tools/faccard.py、Nori 2026-11-15）
+# 施設の一覧のカードを写真の枠・要点・こんな人に・くわしくは折りたたみに。「うちの子に合うところをさがす」も（tools/faccard.py、運営者 2026-11-15）
 import faccard
 print("faccard", faccard.build(ROOT), "pages")
 # AIエージェント向けの入口（/webmcp/data.json と /llms.txt。tools/gen_webmcp.py）
 import gen_webmcp
 gen_webmcp.build(ROOT)
-# サイト全体を「ペットのくらし窓口」の総合サイトに（上の名前・分野のメニュー・トップの全分野の入口・構造化データ。tools/portal.py、Nori 2026-11-14）
+# サイト全体を「ペットのくらし窓口」の総合サイトに（上の名前・分野のメニュー・トップの全分野の入口・構造化データ。tools/portal.py、運営者 2026-11-14）
 import portal
 print("portal", portal.build(ROOT), "pages")
-# 全カテゴリのUI/UX（さがす箱1つ・結果のカード・小さなタクシーの案内。tools/uikit.py、Nori 2026-11-15。まず病院・ホテル・ドッグラン）
+# 全カテゴリのUI/UX（さがす箱1つ・結果のカード・小さなタクシーの案内。tools/uikit.py、運営者 2026-11-15。まず病院・ホテル・ドッグラン）
 import uikit
 print("uikit", uikit.build(ROOT))
-# 「公式サイトに書いてある」などを出さない・事実の表をアイコンつきの一覧に（tools/nosrc.py、Nori 2026-11-16）
+# 「公式サイトに書いてある」などを出さない・事実の表をアイコンつきの一覧に（tools/nosrc.py、運営者 2026-11-16）
 import nosrc
 print("nosrc", nosrc.build(ROOT), "pages")
-# 画面を何枚も占める並び（都道府県の箱・都道府県の表・行の多いカードの表）をたたむ（tools/compact.py、Nori 2026-11-16「もっとこんぱくとに」）
+# 画面を何枚も占める並び（都道府県の箱・都道府県の表・行の多いカードの表）をたたむ（tools/compact.py、運営者 2026-11-16「もっとこんぱくとに」）
 import compact
 print("compact", compact.build(ROOT), "pages")
-# 施設のカードの形を全部の分野でそろえる（tools/cardskin.py、Nori 2026-11-16「カードもばらばら。統一してー」）
+# 施設のカードの形を全部の分野でそろえる（tools/cardskin.py、運営者 2026-11-16「カードもばらばら。統一してー」）
 import cardskin
 print("cardskin", cardskin.build(ROOT), "pages")
-# 運営側の集計・読めない表・ガイドの下のタクシーのボタンなどを取る（tools/tidy.py、Nori 2026-11-16 の見直し一覧）
+# 運営側の集計・読めない表・ガイドの下のタクシーのボタンなどを取る（tools/tidy.py、運営者 2026-11-16 の見直し一覧）
 import tidy
 print("tidy", tidy.build(ROOT), "pages")
-# 事業者カードの写真（使ってよいと確かめた写真だけ・ない施設は共通の枠。tools/cardphoto.py、Nori 2026-11-16「事業者カードへの写真表示」）
+# 事業者カードの写真（使ってよいと確かめた写真だけ・ない施設は共通の枠。tools/cardphoto.py、運営者 2026-11-16「事業者カードへの写真表示」）
 import cardphoto
 print("cardphoto", cardphoto.build(ROOT))
-# [B] タクシー以外のカードの共通の形（骨組み＋分野の項目3〜5・たたんだ「詳しく見る」・公式／タクシー料金のボタン・写真の上の強み。tools/cardpolicy.py、Nori 2026-11-27 00:05）。find_data の前に動かして、県を選んだあとのカードも同じ形にする
+# [B] タクシー以外のカードの共通の形（骨組み＋分野の項目3〜5・たたんだ「詳しく見る」・公式／タクシー料金のボタン・写真の上の強み。tools/cardpolicy.py、運営者 2026-11-27 00:05）。find_data の前に動かして、県を選んだあとのカードも同じ形にする
 import cardpolicy
 print("cardpolicy", cardpolicy.build(ROOT))
-import cardtext  # カードの行の文の印・区切り・かっこを最後にそろえる（Nori 2026-11-30。cardpolicy のあと、find_data の前）
+import cardtext  # カードの行の文の印・区切り・かっこを最後にそろえる（運営者 2026-11-30。cardpolicy のあと、find_data の前）
 print("cardtext", cardtext.build(ROOT), "pages")
 import hotel_national  # 2026-12-19 ペットホテルの全国のページのカードを「名前・場所・1泊◯円から・リンク」だけに
 print("hotel_national", hotel_national.build(ROOT), "cards")
-# 公式サイトへの動線をなくす（しつけ・シッター・火葬／霊園・探偵・トリミング。URL はデータにだけ残す。tools/nosite.py、Nori 2026-12-02）
+# 公式サイトへの動線をなくす（しつけ・シッター・火葬／霊園・探偵・トリミング。URL はデータにだけ残す。tools/nosite.py、運営者 2026-12-02）
 import nosite
 print("nosite", nosite.build(ROOT), "files")
 # このサイトから問い合わせを届けられる、提携していない会社・施設のID（メールは入れない。元は pet-db の tools/ext_sendlist.py → tools/ext_ids.json）
 _ext = json.load(open(os.path.join(ROOT, "tools", "ext_ids.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "tools", "ext_ids.json")) else {"on": False, "ids": {}}
 open(os.path.join(ROOT, "ext-ids.json"), "w", encoding="utf-8").write(json.dumps({"on": bool(_ext.get("on")), "all": bool(_ext.get("all")) and not _ext.get("mail_only"), "no": list(dict.fromkeys([*_ext.get("no", []), *gen_hotels.BLOCKED_INQUIRIES])), "off": _ext.get("off", []), "ids": _ext.get("mail" if _ext.get("mail_only") else "ids", {})}, ensure_ascii=False, separators=(",", ":")) + "\n")  # mail_only：店に届く先だけ。off：届けられない先（カードを出さない）
-# 各分野の入口にキービジュアル（気持ちに合う写真＋解決の1行。tools/keyvisual.py、Nori 2026-11-16「各カテゴリでキービジュアルいれて」）
+# 各分野の入口にキービジュアル（気持ちに合う写真＋解決の1行。tools/keyvisual.py、運営者 2026-11-16「各カテゴリでキービジュアルいれて」）
 import keyvisual
 print("keyvisual", keyvisual.build(ROOT), "pages")
-# 県を選んだら全部その場に出すためのデータ（県ページ・市区町村ページのカードを /find-data/ に。tools/find_data.py、Nori 2026-11-24）
-# 全部の分野の施設カードの口コミ：照合データ /rv/ と、口コミの枠があるページの /reviews.js（tools/gmap_reviews.py、Nori 2026-11-29）
+# 県を選んだら全部その場に出すためのデータ（県ページ・市区町村ページのカードを /find-data/ に。tools/find_data.py、運営者 2026-11-24）
+# 全部の分野の施設カードの口コミ：照合データ /rv/ と、口コミの枠があるページの /reviews.js（tools/gmap_reviews.py、運営者 2026-11-29）
 import gmap_reviews
 print("gmap_reviews", gmap_reviews.write(ROOT), "records,", gmap_reviews.ensure_scripts(ROOT), "pages got reviews.js,", gmap_reviews.slim(ROOT), "pages slimmed")
 import card_unknown
@@ -3149,12 +3151,12 @@ print("card_unknown", card_unknown.build(ROOT), "pages")
 import find_data
 print("find_data", find_data.build(ROOT))
 gen_rojin.apply_public_snippets(ROOT)
-# [B] 分野の入口に料金の目安・h2の見出し・よくある質問の料金の答え（tools/hub_rich.py、Nori 2026-12-04）
+# [B] 分野の入口に料金の目安・h2の見出し・よくある質問の料金の答え（tools/hub_rich.py、運営者 2026-12-04）
 import hub_rich
 print("hub_rich", hub_rich.apply(ROOT), "pages")
 # [E] 比べる表の箱に data-nosnippet（最後に属性だけ足す。nosrc などが表の形を見るので、それより前には入れない）
 print("nosnippet", brand.nosnippet(ROOT), "pages")
-# [B] さがす箱をスマホでは1本のバー＋下から出る条件の画面に（tools/sheet.py、Nori 2026-12-27「airbnbのui/uxをとりいれたい」）
+# [B] さがす箱をスマホでは1本のバー＋下から出る条件の画面に（tools/sheet.py、運営者 2026-12-27「airbnbのui/uxをとりいれたい」）
 import sheet
 print("sheet", sheet.build(ROOT), "pages")
 print("ok", len(AREAS), "areas,", len(PREFS), "prefs")
@@ -3213,15 +3215,20 @@ print("moved", _nm, "pages")
 # 生成元のない古いページのさがす欄の見出しをそろえる（tools/orphan_labels.py。べき等）
 import orphan_labels
 print("orphan_labels", orphan_labels.normalize(ROOT), "pages")
-# [G] 品質の決まりの点検（tools/rules_check.py、Nori 2026-11-16「指示しなくてもできるようにしたい」）。直った前からの違反を
+# [G] 品質の決まりの点検（tools/rules_check.py、運営者 2026-11-16「指示しなくてもできるようにしたい」）。直った前からの違反を
 # tools/rules_baseline.json から消す（いちばん最後。新しい違反で止めるのは seo-check.yml の rules_check.py）
 import rules_check
 print("rules_check 直って消した", rules_check.prune(ROOT))
 
 # 最後に固定行を表示する。旧クライアントは旧データを読む。
+import askbadge  # 見える札の文を中の目印（未確認）に戻してから固定行を当てる（tools/askbadge.py）
+print("askbadge restore", askbadge.restore(ROOT))
 import fixedcard_rows
 print("fixedcard_rows", fixedcard_rows.build(ROOT), "static/finder")
 
-# 送る前にすすめる「似た施設」のデータ（/sim/<分野>.json。tools/gen_similar.py、Nori 2026-12-27「スーモみたいに他の事業者にあわせていらいできなかった」）
+# 送る前にすすめる「似た施設」のデータ（/sim/<分野>.json。tools/gen_similar.py、運営者 2026-12-27「スーモみたいに他の事業者にあわせていらいできなかった」）
 import gen_similar
 print("similar", gen_similar.build(ROOT))
+
+# 空いている項目の灰色の札は「事業者に問い合わせ」で見せる（いちばん最後。運営者 2026-12-06・AGENTS.md。tools/askbadge.py）
+print("askbadge", askbadge.apply(ROOT), "files")

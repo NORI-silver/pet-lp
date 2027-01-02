@@ -1,5 +1,5 @@
 # [B][A] 施設の一覧のカードを、写真の枠・要点のチップ・「こんな人に」・くわしくは折りたたみの形にそろえ、
-# 一覧の上に「うちの子に合うところをさがす」を入れる（Nori 2026-11-15「施設紹介系がただ施設並べてるだけ。見づらい。写真もない」
+# 一覧の上に「うちの子に合うところをさがす」を入れる（運営者 2026-11-15「施設紹介系がただ施設並べてるだけ。見づらい。写真もない」
 # 「フィルターももっとあったほうがいい」「自分の犬や猫とかにマッチするものを探したいはず」）。
 #
 # gen_areas.py の最後（tables.py のあと）に、できあがったページの .emg-item.emg-co を作りかえる後処理。何度動かしても同じ。
@@ -27,7 +27,7 @@ CATS = {
     "joto": dict(key="joto", noun="譲渡の窓口", icon="heart", kinds=["dog", "cat"], want=True, label="譲渡の窓口・保護団体"),
 }
 DIRS = set(CATS)
-# 写真をカードが画面に近づいたら自動で取り寄せるか（false＝「写真を見る」を押したときだけ。地図サービスの写真は1枚ごとに利用料がかかる。Nori の決定で切りかえ）
+# 写真をカードが画面に近づいたら自動で取り寄せるか（false＝「写真を見る」を押したときだけ。地図サービスの写真は1枚ごとに利用料がかかる。運営者 の決定で切りかえ）
 PHOTO_AUTO = False
 KIND_LABEL = {"dog": "犬", "cat": "猫", "small": "うさぎ・小動物", "bird": "鳥", "exotic": "爬虫類など"}
 
@@ -77,7 +77,7 @@ _PRICE = re.compile(r"料金|費用|手数料|金額")
 _TIME = re.compile(r"時間|受付|営業|定休|休み")
 _ANIM = re.compile(r"動物|受け入れ")
 _CERT = re.compile(r"資格|登録|認定")
-_CAREER = re.compile(r"^トレーナー歴$")  # [B] 11/16 Nori「ドッグトレーナー歴とか」：公式サイトに年数・開業年が書いてある教室だけ
+_CAREER = re.compile(r"^トレーナー歴$")  # [B] 11/16 運営者「ドッグトレーナー歴とか」：公式サイトに年数・開業年が書いてある教室だけ
 _SVC = re.compile(r"^(提供内容|内容|できること|サービス)$")
 
 # 条件の印（data-flags）を、カードのチップと「こんな人に」の言葉にする（公式サイトの情報から作った印だけ）
@@ -162,7 +162,7 @@ def _load(name):
     except Exception: return None
 
 # カードに付ける補助情報（料金の目安＝facts の最安値、座標＝geodata、住所・市区町村）。
-# 並び替え（料金）・半径の絞り込み・口コミリンク・タクシー料金リンクに使う（Nori 2026-11-26）。
+# 並び替え（料金）・半径の絞り込み・口コミリンク・タクシー料金リンクに使う（運営者 2026-11-26）。
 _META = {}
 
 def _uq_compact(s):
@@ -192,7 +192,7 @@ def _yen_of(r):
 
 # 葬儀・火葬：visit = 来館して使える場所が公式サイトで確認できているか（public＝確認済み。ほかは経路・タクシーを出さずに、理由をカードに書く）
 _VISIT_TXT = {
-    # unconfirmed（来館先をまだ確かめていない）は書かない：「確認できていません」を見せない（Nori の決まり：未確認・不明は出さない）。経路・タクシーを出さないことで扱う
+    # unconfirmed（来館先をまだ確かめていない）は書かない：「確認できていません」を見せない（運営者 の決まり：未確認・不明は出さない）。経路・タクシーを出さないことで扱う
     "none": "訪問火葬対応：ご自宅などへ火葬車が来て火葬します。",
     "office": "受付の事務所です。",
 }
@@ -372,7 +372,7 @@ def cred_chips(val):
                    else f'<span class="cr">{html.escape(x)}</span>')
     return "".join(out)
 
-# 資格の札を押したときの1行の説明（2026-11-16 Nori「どういう基準でえらべばいいかわからん。いろんな資格があるから」）。
+# 資格の札を押したときの1行の説明（2026-11-16 運営者「どういう基準でえらべばいいかわからん。いろんな資格があるから」）。
 # 中身は各団体の公式ページの説明だけ（くわしくは記事 /guide/choose-dog-trainer/ の表。出どころもそこ）。
 CRED_NOTES = [
  (r"CPDT|CCPDT", "米国の認定団体 CCPDT の資格。300時間以上の指導経験のうえで試験に合格し、3年ごとに更新します。"),
@@ -449,7 +449,7 @@ def build_card(card, conf, fit_by_name):
         if conf["key"] == "joto" and tag == "ul" and "jt-c" in cls:
             keep.append(x); continue
         more.append(x)
-    # 安心の材料（ペットホテルの動物取扱業の登録・夜のスタッフなど。Nori 2026-11-16「どこが信用できるかわからない」）：緑のチェックの札で、名前のすぐ下に
+    # 安心の材料（ペットホテルの動物取扱業の登録・夜のスタッフなど。運営者 2026-11-16「どこが信用できるかわからない」）：緑のチェックの札で、名前のすぐ下に
     trust = [v for l, v, _ in rows if l == "安心の材料"]
     rows = [r for r in rows if r[0] != "安心の材料"]
     # 比較に使う具体的な条件は、件数を絞ってカードに直接残す。
@@ -520,7 +520,7 @@ def build_card(card, conf, fit_by_name):
     if fit: ot = ot[:-1] + fit + ">"
     hue = _hue(name)
     sid = re.search(r'class="emg-score" data-id="([^"]+)"', inner)
-    # 写真の枠は、地図サービスの写真がある施設だけ（押して取り寄せたときに出す）。写真のない施設に代わりの絵は付けない（Nori 2026-11-15「写真ない奴、無理につけないで」）
+    # 写真の枠は、地図サービスの写真がある施設だけ（押して取り寄せたときに出す）。写真のない施設に代わりの絵は付けない（運営者 2026-11-15「写真ない奴、無理につけないで」）
     ph = f'<div class="fc-ph" data-ph="{html.escape(sid.group(1))}" hidden></div>' if sid and PHOTO_AUTO else ""
     city = loc.split("・", 1)[0] if loc else ""
     rest = loc.split("・", 1)[1] if loc and "・" in loc and conf["key"] != "joto" else ""
@@ -539,7 +539,7 @@ def build_card(card, conf, fit_by_name):
     if meta:
         if meta.get("yen"): ot = ot[:-1] + f' data-yen="{meta["yen"]}">'
         if meta.get("ll"): ot = ot[:-1] + f' data-lat="{meta["ll"][0]}" data-lng="{meta["ll"][1]}" data-geo="{meta["prec"]}">' 
-    # 見出しの「◯◯市の動物病院」は地域の見出しと重なるので出さない（Nori 2026-11-15「柏市の下に柏市の動物病院って全てのカードに入れてるけど不要」）
+    # 見出しの「◯◯市の動物病院」は地域の見出しと重なるので出さない（運営者 2026-11-15「柏市の下に柏市の動物病院って全てのカードに入れてるけど不要」）
     body = [f'<div class="fc-name">{head}</div>']
     if fors: body.append(f'<p class="fc-catch">{html.escape("・".join(fors[:2]))}に</p>')
     if trust:
@@ -587,9 +587,9 @@ def build_card(card, conf, fit_by_name):
             if hf.startswith("/?") or "#form" in hf:
                 acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="{hf}" aria-label="{html.escape(full)}">ここまでペットタクシーで行く（料金の目安）</a>')
             else:
-                info_a = (hf, full)  # 「くわしく」の案内リンク。そのほかの箱があるときは箱の中に入れる（Nori 2026-11-29「くわしくにまとめたら」）
+                info_a = (hf, full)  # 「くわしく」の案内リンク。そのほかの箱があるときは箱の中に入れる（運営者 2026-11-29「くわしくにまとめたら」）
         else: acts.append(x)
-    if meta and conf["key"] in ("hotel", "rojin", "sougi", "hospital") and meta.get("visit", "public") == "public" and not any("emg-taxi" in x for x in tail):  # 行き先までのタクシー料金（Nori 2026-11-26）
+    if meta and conf["key"] in ("hotel", "rojin", "sougi", "hospital") and meta.get("visit", "public") == "public" and not any("emg-taxi" in x for x in tail):  # 行き先までのタクシー料金（運営者 2026-11-26）
         from urllib.parse import quote as _uq
         _to = meta.get("addr") or ((meta.get("pref") or "") + (meta.get("city") or "") + name)
         acts.append(f'<a class="emg-taxi fc-a fc-a-car" href="/?to={_uq_compact(_to[:80])}#form" aria-label="{html.escape(name)}のタクシー料金">ここまでペットタクシーで行く（料金の目安）</a>')
@@ -605,7 +605,7 @@ def build_card(card, conf, fit_by_name):
 def panel(conf, kinds_used, has_size, has_sen, has_pup, n, fts=(), box=False, dps=()):
     want = conf.get("want")
     title = "迎えたい子でさがす" if want else "うちの子に合うところをさがす"
-    # 犬・猫はほとんどの施設が受けるので選ぶ欄に出さない。飼い主さんが気にするのは「例外」に合うか（Nori 2026-11-15「犬猫はだいたいオッケーでしょ」「エッジケースに対応できるかを気にしてる」）
+    # 犬・猫はほとんどの施設が受けるので選ぶ欄に出さない。飼い主さんが気にするのは「例外」に合うか（運営者 2026-11-15「犬猫はだいたいオッケーでしょ」「エッジケースに対応できるかを気にしてる」）
     if want: kinds = [k for k in conf["kinds"] if k in kinds_used] if len(conf["kinds"]) > 1 else []
     else: kinds = [k for k in conf["kinds"] if k in kinds_used and k not in ("dog", "cat")]
     rows = []
@@ -707,7 +707,7 @@ _CARD = re.compile(r'<div class="emg-item emg-co fc[^"]*"[^>]*>')
 
 def rows(h):
     """続いて並ぶカードを、横にスワイプして見る列（.fr）にまとめる。6件以上で市区町村が分かれるときは市区町村ごとの列にする
-    （Nori 2026-11-15「ヨコにスワイプしたらいろいろ出てくる。各カテゴリ(エリアとか)でわけるみたいなUI」）。何度動かしても同じ。"""
+    （運営者 2026-11-15「ヨコにスワイプしたらいろいろ出てくる。各カテゴリ(エリアとか)でわけるみたいなUI」）。何度動かしても同じ。"""
     if 'class="fr-s"' in h: return h
     out, i, run = [], 0, []
     def flush():
@@ -937,7 +937,7 @@ def restore(card):
 
 def list_first(h):
     """一覧（さがす欄とカード）を、ポイントの箱・数字・グラフより前に出す（タクシーのページのフォームと同じく、さがすものを先に。
-    Nori 2026-11-15「ページの上の方になんかいろいろ結構長く書いてるけど、フォームとかが先に来たほうがいい」）。説明は消さずに一覧の後ろへ。"""
+    運営者 2026-11-15「ページの上の方になんかいろいろ結構長く書いてるけど、フォームとかが先に来たほうがいい」）。説明は消さずに一覧の後ろへ。"""
     k = h.find('class="emg-item emg-co fc')
     if k < 0: return h
     em = h.rfind('<div class="emg">', 0, k)

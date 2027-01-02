@@ -1,4 +1,4 @@
-// 料金の要約（facts の sum）：全文を消さない・金額は全文にあるものだけ・税や別料金の条件を落とさない（Nori 2026-11-27）
+// 料金の要約（facts の sum）：全文を消さない・金額は全文にあるものだけ・税や別料金の条件を落とさない（運営者 2026-11-27）
 const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
 const d=JSON.parse(fs.readFileSync('tools/rojin.json','utf8'));
 const must={ // 施設ごとに、要約に必ず残す条件（意味の確認。文字の有無だけで十分とはしない）
@@ -28,7 +28,7 @@ if(h.id==='R022') assert.ok(!/いずれも税別/.test(f.v)&&/日帰り・宿泊
 }
 assert.ok(n>=12,'要約が12件未満');
 for(const [id,ws] of Object.entries(must)){ assert.ok(recs[id],id+' に sum がない'); for(const w of ws) assert.ok(recs[id].sum.includes(w),`${id}: 要約に「${w}」がない`); }
-// 実際のカード生成（cardpolicy.card）：全文が詳しく見るに一字も変わらず入る。出典と確認日はデータにだけ持ち、カードには出さない（Nori 11/30）
+// 実際のカード生成（cardpolicy.card）：全文が詳しく見るに一字も変わらず入る。出典と確認日はデータにだけ持ち、カードには出さない（運営者 11/30）
 const py=`
 import json,sys,html
 sys.path.insert(0,'tools'); import cardpolicy as cp

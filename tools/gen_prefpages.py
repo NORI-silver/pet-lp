@@ -1,5 +1,5 @@
 # [B] SEO：情報ページ（老犬ホーム・出張トリミング・ドッグトレーナー・ペットシッター）の都道府県ごとのページ（/<カテゴリ>/<県のslug>/）。
-# Nori 2026-11-02「SEOをまずは強化したいので、SEOと相性がよいものを優先」。「老犬ホーム 千葉」のような 地域×カテゴリ の検索で、
+# 運営者 2026-11-02「SEOをまずは強化したいので、SEOと相性がよいものを優先」。「老犬ホーム 千葉」のような 地域×カテゴリ の検索で、
 # その県の一覧だけのページが出るようにする（全国のページは1つのURLで、県の選択はブラウザの中だけだったため）。
 # 中身は全国のページと同じデータ（公式サイトの情報）。県ごとの数・条件の数・よくある質問は自動で数える。順位・料金・電話番号なし。
 # 1件もない県のページは作らない（全国のページに「まだ載せていません」と出る）。件数が少ない県は、同じ地方のほかの県のページへのリンクを出す。
@@ -17,7 +17,7 @@ MIN = 2  # これより少ない県はページを作らない（1件だけの�
 # [B] 2026-11-23 網羅で県の件数が増え、県のページが重くなった（tests/info-light.test.cjs の60KB）・長すぎてさがしにくい：
 # 1つの県に SPLIT 件を超えて載せる分野は、CITY_MIN 件以上ある市区町村を市のページ /<分野>/<県>/<市>/ に分け、県のページには
 # 市のページへのリンクと、のこりの市区町村のカードを出す。政令市の区は市にまとめる。slug は tools/municipalities.json。
-SPLIT, CITY_MIN = 40, 8  # [B] 2026-11-30 Nori「もっと増やして」：150・12 → 40・8（市のページを増やす。薄い市は prefpages_no_city.json で県のページに残す）
+SPLIT, CITY_MIN = 40, 8  # [B] 2026-11-30 運営者「もっと増やして」：150・12 → 40・8（市のページを増やす。薄い市は prefpages_no_city.json で県のページに残す）
 _NOCITY = None
 def _nocity():
     global _NOCITY
@@ -72,7 +72,7 @@ def pref_nav(cat, e, rows, regions, cur=None):
     for lab, prefs in regions:
         ls = [f'<a href="{href(cat, pf)}">{e(pf)}（{len(rows[pf])}）</a>' if pf != cur else f'<b>{e(pf)}（{len(rows[pf])}）</b>' for pf in prefs if pf in rows]
         if ls: out += f'<p class="pp-nav"><span>{e(lab)}</span>{" ".join(ls)}</p>'
-    # 47県のリンクは何画面も使うので折りたたむ（AGENTS.md「品質の決まり」B5、Nori 2026-11-16）
+    # 47県のリンクは何画面も使うので折りたたむ（AGENTS.md「品質の決まり」B5、運営者 2026-11-16）
     return f'<details class="emg-tips pp-fold"><summary><b>都道府県ごとの{e(cat["name"])}</b></summary>{out}</details>'
 
 def _region_of(pf, regions):
@@ -87,7 +87,7 @@ def table_html(e, cat, rs):
     cols = cat.get("table")
     if not cols: return ""
     head = "<tr><th>名前</th>" + "".join(f"<th>{e(h)}</th>" for h, _ in cols) + "</tr>"
-    # スマホでは1行ずつのカードにして、○の項目だけを札で見せる（縦書きのような細い列にしない。Nori 2026-11-16「統一してー」）
+    # スマホでは1行ずつのカードにして、○の項目だけを札で見せる（縦書きのような細い列にしない。運営者 2026-11-16「統一してー」）
     def _td(h, v):
         v = v or ""
         if not v: return '<td class="pp-no"></td>'
@@ -103,7 +103,7 @@ def table_html(e, cat, rs):
             '</tbody></table></div><p class="emg-tips-note">○は公式サイトにはっきり書いてあること。空欄は「しない」ではなく、公式サイトに書いていない・分からないという意味です。</p></div>')
 
 
-# [B] 2026-11-14 Nori「薄い記事は撲滅させてね。全部濃い記事にして」：一覧のデータに facts（k・v・src・checked、料金は yen・min・tax）が
+# [B] 2026-11-14 運営者「薄い記事は撲滅させてね。全部濃い記事にして」：一覧のデータに facts（k・v・src・checked、料金は yen・min・tax）が
 # ある店・施設は、県のページに「料金・条件をくらべる」表と、料金の棒を出す。公式サイトの情報だけ。書いていない項目は「—」。
 def _fv(it, k):
     for f in it.get("facts", []):
@@ -188,7 +188,7 @@ def fact_table_html(e, cat, pf, rs, path=None):
     return out
 
 
-# [B] 2026-11-14 Nori「老犬ホームとかほかの分野の記事もこのページのように答えみたいなことからはじめて、もっと視覚的に分かりやすく」：
+# [B] 2026-11-14 運営者「老犬ホームとかほかの分野の記事もこのページのように答えみたいなことからはじめて、もっと視覚的に分かりやすく」：
 # 県のページのいちばん上に「先に答え」の箱（よくある質問の上の3つを、問い→答えの形で）と、数字のタイル（件数・料金の幅・「◯／◯」の数）を出す。
 # 答えの文は、よくある質問と同じ（このページだけの数・名前から作った文）。のこりの質問は下の「よくある質問」に出す。構造化データは全部。
 def _before_html(cat, e, pf):
@@ -289,7 +289,7 @@ def render_pref(ctx, cat, pf, rows, city=None):
     if stable_meta:
         title, desc = stable_meta
         if city:
-            # 市区町村のページの説明文に、そこにある施設の名前を3つまで（2026-11-30 Nori「クリックが明らかに減ってる」：「ペットホテル」だけの検索で品川区・目黒区・千葉市のページが表示されてもクリック0。検索結果で中身が分かるように）
+            # 市区町村のページの説明文に、そこにある施設の名前を3つまで（2026-11-30 運営者「クリックが明らかに減ってる」：「ペットホテル」だけの検索で品川区・目黒区・千葉市のページが表示されてもクリック0。検索結果で中身が分かるように）
             _nm = [re.sub(r"[（(].*$", "", (it.get("name") or "")).strip() for it in rs]
             _nm = [x for i_, x in enumerate(_nm) if x and x not in _nm[:i_]]
             _head, _sep, _rest = desc.partition("探す方へ。")
