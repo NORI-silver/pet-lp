@@ -198,7 +198,7 @@ assert.equal(r['結果'],c.XREQ_ST.UNKNOWN); assert.equal(ownerMail().length,1);
 reset([{...ok(), '分野':'taxi','ID':'Dtest'}]);
 res=post({cat:'taxi',fid:'Dtest',pickup_at:String(millis+6*3600e3)});
 assert.equal(res.status,'sent'); assert.equal(rows[0]['送信確認'],'email');
-assert.equal(+rows[0]['返事の期限'],millis+2*3600e3);
+assert.equal(+rows[0]['返事の期限'],millis+5*3600e3); // お迎えの1時間前まで待つ（2026-12-30）
 
 for(const fid of ['PHccea927','PHce14fb8','PHcfc42e2','PHd1e7fdf7','PHta952280','PHt70cf5c2','PHt0efd859','PHt56123ee','PHt8ae2b58','PHC205','PHt59996aa','PHt5c5c0f2','PH-HT194','PHdef64e94','PH-ST0282','PH-ST0918','PHC040','PHC100','PHk9f7ffa','PHtc7dce6a','PHtf279a4f','PHt8ec1c3b','PH-HT031','PH-HT276','PHnk067','PHke6d40d','PHnk099','PHk8160b0','PHkbbf1db']) {
   reset([ok(fid)]); res=post({fid});
@@ -212,7 +212,20 @@ reset([{...ok('Scfc42e2'), '分野':'sitter'}]);
 assert.equal(post({cat:'sitter',fid:'Scfc42e2'}).status,'sent');
 reset([ok()]); res=post({days:'12月21日（月） 15:00〜'}); assert.equal(res.error,'too_late');
 reset([ok()]); res=post({days:'今日15時'}); assert.equal(res.error,'too_late'); assert.equal(rows.length,0);
-reset([ok()]); res=post({days:'日程は未定'}); assert.equal(res.status,'sent'); assert.equal(+rows[0]['返事の期限'],NativeDate.parse('2026-12-22T01:00:00Z'));
+reset([ok()]); res=post({days:'日程は未定'}); assert.equal(res.error,'missing'); assert.equal(rows.length,0); // 日にち未定は送らない（2026-12-30）
+for (const cat of ['hotel', 'sitter']) {
+  for (const days of ['明日から32日ほど', '明日から32日程度', '明日から32日くらい']) {
+    reset([ok()]);
+    assert.equal(post({cat, days}).ok, true, cat + ' ' + days);
+  }
+  for (const days of ['32日ほど', '32日程度', '1泊2日', '18時から', '3日間', '日程未定・２泊', '1月32日', '１３/４０', '2027年2月29日', '4/31', '1月5日〜1月32日', '希望は1月32日', '1月5日〜32日', '０日', '99日']) {
+    reset([ok()]);
+    const result = post({cat, days});
+    assert.equal(result.error, 'missing', cat + ' ' + days);
+    assert.equal(rows.length, 0);
+    assert.equal(providerMail().length, 0);
+  }
+}
 reset([ok()]);
 const ids = Array.from({length: 10}, () => post().id);
 assert.equal(new Set(ids).size,10);
@@ -306,4 +319,95 @@ assert.equal(post({cat:'taxi',fid:'PHta952280',pickup_at:String(millis+6*3600e3)
   const n = c.doPost({parameter:{kind:'ext_ask',cat:'hotel',fid:'PHx',name:'飼い主',email:owner,also:JSON.stringify([['PHy','']]),fields:'[]'}});
   assert.equal(n.ok, false); assert.equal(ownerMail().length, 0);
   console.log('Group (similar facilities) ask checks passed.');
+}
+
+// 文字だけのメールと、メールの返信の読み取り（2026-12-30 Nori「事業所に送ってるメールは、htmlじゃないほうがいいかもな」→ 決定カード「A〜D全部やる」）
+{
+  reset([ok()]); post(); const r = rows[0], m = providerMail()[0];
+  assert.equal(m.htmlBody, undefined, '会社あては文字だけ');
+  assert.ok(!/a=xans/.test(m.body), 'ボタンのリンクなし');
+  assert.match(m.body, /このメールにそのままご返信ください/);
+  assert.match(m.subject, new RegExp('受付 ' + r['受付番号']));
+  assert.ok(m.body.split('\n').length <= 24, '短く');
+  let threads = [], seq = 0; const store = {};
+  c.PropertiesService = {getScriptProperties: () => ({getProperty: k => k.startsWith('xrep:') ? store[k] : 'fixture-secret', setProperty: (k, v) => { store[k] = v; }, deleteProperty: k => { delete store[k]; }})};
+  const msg = (from, subject, body) => { const id = 'm' + (++seq); return {getId: () => id, getFrom: () => from, getSubject: () => subject, getPlainBody: () => body}; };
+  const thread = (...ms) => { const id = 't' + (++seq); return {getId: () => id, getMessages: () => ms}; };
+  c.GmailApp = {search: () => threads};
+  const sent = msg('operator@example.test', m.subject, m.body);
+  // 飼い主さまの返信は会社の答えにしない
+  threads = [thread(sent, msg(owner, 'Re: ' + m.subject, '○ お願いします\n\n> ' + r['受付番号']))];
+  c.extReadReplies_(); assert.equal(rows[0]['結果'], c.XREQ_ST.WAIT);
+  // 表示名や別のアドレスに登録先が含まれても、事業所の回答にはしない。
+  for (const from of [provider + ' <other@example.test>', 'other-' + provider]) {
+    threads = [thread(sent, msg(from, 'Re: ' + m.subject, '○ 4500円'))];
+    c.extReadReplies_();
+    assert.equal(rows[0]['結果'], c.XREQ_ST.WAIT);
+  }
+  // 会社の「○ 4,500円」
+  threads = [thread(sent, msg('試験施設 <' + provider + '>', 'Re: ' + m.subject, '○ 4500円です。ケージはこちらで用意します。\n090-1234-5678\n\n2026年12月21日 14:33 ペットのくらし窓口 <x@y>:\n> 試験施設 ご担当者さま\n> × 難しい'))];
+  c.extReadReplies_();
+  assert.equal(rows[0]['結果'], c.XREQ_ST.YES);
+  const rp = JSON.parse(rows[0]['返事JSON']); assert.equal(rp.fee, '4,500円'); assert.equal(rp.by, 'mail'); assert.ok(!/090/.test(rp.msg), '電話番号は伏せる');
+  c.extReadReplies_(); assert.equal(adminEvents.filter(a => /返事\]/.test(a[0])).length, 1, '二度読まない');
+  // 「×」
+  reset([ok()]); post(); const m2 = providerMail()[0];
+  threads = [thread(msg(provider, 'Re: ' + m2.subject, '申し訳ありませんが、その日は満室です。'))];
+  c.extReadReplies_(); assert.equal(rows[0]['結果'], c.XREQ_ST.NO);
+  // どちらとも読めない → 運営者に確かめてもらう
+  reset([ok()]); post(); const m3 = providerMail()[0];
+  threads = [thread(msg(provider, 'Re: ' + m3.subject, '詳しく教えてください。'))];
+  c.extReadReplies_(); assert.equal(rows[0]['結果'], c.XREQ_ST.WAIT); assert.ok(adminEvents.some(a => /確かめてください/.test(a[0]) && /a=xans/.test(a[1])));
+  // 確認中や条件付きの回答を受諾と確定しない。
+  for (const body of ['対応できるか確認中です。', '○ 時間変更なら可能です。', '対応可能でしょうか？', '対応できないです', '対応できそうにありません', '対応可能ではありません']) {
+    reset([ok()]); post();
+    const inquiry = providerMail()[0];
+    threads = [thread(msg(provider, 'Re: ' + inquiry.subject, body))];
+    c.extReadReplies_();
+    assert.equal(rows[0]['結果'], c.XREQ_ST.WAIT);
+    assert.ok(adminEvents.some(a => /確かめてください/.test(a[0])));
+  }
+  // 期限切れの返信は受諾に変えず、飼い主に案内を送らない。
+  for (const state of [c.XREQ_ST.WAIT, c.XREQ_ST.NONE]) {
+    reset([ok()]); post();
+    const inquiry = providerMail()[0];
+    rows[0]['結果'] = state;
+    advance(180);
+    const before = ownerMail().length;
+    threads = [thread(msg(provider, 'Re: ' + inquiry.subject, '○ 4500円'))];
+    c.extReadReplies_();
+    assert.equal(rows[0]['結果'], state);
+    assert.equal(ownerMail().length, before);
+    assert.ok(adminEvents.some(a => /期限後/.test(a[0])));
+  }
+  // 複数の金額や下限を単一料金として表示しない。
+  for (const body of ['○ 4,500円＋送迎1,000円', '○ 4,500円から', '○ 4,500〜6,000円', '○ 4,500円（税別）']) {
+    reset([ok()]); post();
+    const inquiry = providerMail()[0];
+    threads = [thread(msg(provider, 'Re: ' + inquiry.subject, body))];
+    c.extReadReplies_();
+    assert.equal(rows[0]['結果'], c.XREQ_ST.YES);
+    assert.equal(JSON.parse(rows[0]['返事JSON']).fee, '');
+    assert.ok(ownerMail().at(-1).body.includes(body));
+  }
+  // 自動返信は読まない
+  reset([ok()]); post(); const m4 = providerMail()[0];
+  threads = [thread(msg(provider, '【自動返信】' + m4.subject, '○ 受け付けました'))];
+  c.extReadReplies_(); assert.equal(rows[0]['結果'], c.XREQ_ST.WAIT);
+  // 同じスレッドにあとから本当の返事が来たら読む
+  threads[0] = ((t0, later) => ({getId: t0.getId, getMessages: () => t0.getMessages().concat([later])}))(threads[0], msg(provider, 'Re: ' + m4.subject, '○ お受けできます'));
+  c.extReadReplies_(); assert.equal(rows[0]['結果'], c.XREQ_ST.YES);
+  console.log('Plain-text company mail and mail-reply reading checks passed.');
+
+  // 同じ事業所の別依頼が一つのスレッドに混ざっても誤って受諾しない。
+  for (const withNumber of [true, false]) {
+    reset([ok()]); post(); post();
+    const [first, second] = providerMail();
+    threads = [thread(msg('operator@example.test', first.subject, first.body),
+      msg(provider, withNumber ? 'Re: ' + second.subject : 'Re: ご相談', '○ 4500円'))];
+    c.extReadReplies_(); c.extReadReplies_();
+    assert.ok(rows.every(row => row['結果'] === c.XREQ_ST.WAIT));
+    assert.equal(ownerMail().length, 2);
+    assert.equal(adminEvents.filter(a => /返信の受付番号/.test(a[0])).length, 1);
+  }
 }

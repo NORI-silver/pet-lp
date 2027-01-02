@@ -11,7 +11,7 @@ start: ["今月中","来月から","時期は相談したい"],
 dog: ["トイプードル","柴犬","チワワ","ミックス"],
 animal: ["犬","猫","うさぎ","小鳥"],
 days: ["日帰り","1泊2日","2泊3日","日程は相談したい"],
-sitterDays: ["1日だけ","数日間","定期的に","日程は相談したい"],
+sitterDays: ["明日から","今週末","来週"],
 care: ["ごはん","トイレのお世話","お散歩","投薬の相談"],
 meet: ["平日の午前","平日の午後","土日の午前","土日の午後","日程は相談したい"],
 menu: ["シャンプー","シャンプーとカット","爪切り","メニューは相談したい"],
@@ -38,9 +38,9 @@ detective: {date:["いついなくなりましたか？","例：12月5日 18時�
 var PRIORITY_CHOICES = {
 trainer: {worry:["散歩で引っぱる","ほえる","かむ","トイレ","留守番"]},
 rojin: {state:["歩行に介助が必要","食事に介助が必要","排泄に介助が必要"]},
-sitter: {care:["ごはん","トイレのお世話","お散歩","投薬"],days:["1日だけ","数日間","定期的に","未定"]},
+sitter: {care:["ごはん","トイレのお世話","お散歩","投薬"],days:["明日から","今週末","来週"]},
 trim: {dog:["トイプードル","柴犬","ミックス"],when:["平日の午前","平日の午後","土日の午前","土日の午後","未定"]},
-hotel: {days:["日程は未定","週末で相談"],animal:["小型犬","中型犬","大型犬","猫"],memo:["投薬あり","介助あり"]},
+hotel: {days:["今週末","来週末"],animal:["小型犬","中型犬","大型犬","猫"],memo:["投薬あり","介助あり"]},
 detective: {date:["日時は不明"],animal:["犬","猫","小鳥"]}
 };
 var SHORT_CHOICES = {
@@ -48,8 +48,16 @@ var SHORT_CHOICES = {
 "ずっと預けたい（終生）":"終生で預ける","短い期間だけ":"短期で預ける",
 "見学したい":"見学したい","まだ決めていない":"未定"
 };
-var STEP_HELP = {trainer:"困っていることを入力してください。まだうまく言えなければ「相談したい」でも進めます。",rojin:"相談したいことを入力してください。預け方が決まっていなければ「未定」でも進めます。",trim:"メニューと犬種・体重を入力してください。メニューは「相談したい」、わからない情報は「不明」と書けます。",sitter:"希望日とペットの種類を入力してください。日程が決まっていなければ「未定」と書けます。",hotel:"預ける日・お迎えの日と、ペットの情報を入力してください。日程は「未定」、体重は「不明」と書けます。",detective:"いなくなった日時とペットの情報を入力してください。わからないことは「不明」と書けます。"};
-var DATE_ERR = "希望日を入れてください（決まっていなければ「未定」）";
+var STEP_HELP = {trainer:"困っていることを入力。「相談したい」でもOK。",rojin:"相談したいことを入力。預け方は「未定」でも進めます。",trim:"メニューと犬種・体重を入力してください。メニューは「相談したい」、わからない情報は「不明」と書けます。",sitter:"希望日とペットの種類を入力してください。",hotel:"預ける日・お迎えの日、ペットの情報（体重不明も可）",detective:"いなくなった日時とペットの情報を入力してください。わからないことは「不明」と書けます。"};
+function dateOk(v){
+v=v.normalize("NFKC");
+if(!DATE_OK.test(v)||/(?:^|[^\d泊])(?:00?|3[2-9]|[4-9]\d)日(?!間|ほど|程度|[くぐ]らい)/.test(v))return false;
+for(const m of v.matchAll(/(?:(\d{4})[年/.-])?(\d{1,2})[月/.-](\d{1,2})/g)){
+if(m[2]<1||m[2]>12||m[3]<1||m[3]>new Date(m[1]||2000,m[2],0).getDate())return false;
+}
+return true;
+}
+var DATE_ERR = "希望日（例：明日、来週の土曜）", DATE_OK = /(?:\d{1,2}[月/.-]\d{1,2}|(?:^|[^\d泊])\d{1,2}日(?!間|ほど|程度|[くぐ]らい)|[月火水木金土日]曜|今日|本日|明日|あす|明後日|今週|来週)/;
 var REQUIRED = {
 hotel: {days:DATE_ERR, animal:"種類と体重を入れてください（わからなければ「不明」）"},
 trim: {dog:"犬種と体重を入れてください（わからなければ「不明」）", when:DATE_ERR},
@@ -306,7 +314,7 @@ next.addEventListener("click", () => {
 var first = null;
 Object.keys(need).forEach(function(k){
 var blk = blocks[k], old = blk.querySelector(".fac-err"); if (old) old.remove();
-if (fieldValue(cat, k)) return;
+var fv = fieldValue(cat, k); if (fv && (k != "days" || dateOk(fv))) return;
 var m = el("p", "fac-err", need[k]); m.setAttribute("role", "alert"); m.style.cssText = "color:#b3261e;font-size:.85rem;margin:4px 0"; blk.appendChild(m);
 if (!first) first = blk.querySelector("input,select");
 });

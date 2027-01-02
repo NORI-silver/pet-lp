@@ -12,7 +12,7 @@ const cases = [
  ['rojin','/rojin-home/','R166',['stay','when','state'],'stay','見学したい','週末だけ預かりの相談',['dog','state','stay','when','city','memo']],
  ['trim','/trimming/','G003',['menu','dog','when'],'menu','シャンプー','シャンプーと足先だけ整えたい',['dog','menu','when','memo']],
  ['sitter','/pet-sitter/','S320',['days','animal','city','care'],'care','ごはん','朝のごはんとトイレ',['animal','days','times','care','city','meet','memo']],
- ['hotel','/pet-hotel/','PH110',['days','animal','memo'],'days','日程は未定','金曜18時から土曜の午後まで',['animal','days','memo']],
+ ['hotel','/pet-hotel/','PH110',['days','animal','memo'],'days','今週末','金曜18時から土曜の午後まで',['animal','days','memo']],
  ['detective','/pet-detective/','PDbcfce1',['date','city','animal'],'animal','猫','茶トラのオス・5歳',['animal','feature','city','date','state','memo']],
 ];
 // Exercise the examples before contact and the stubbed submit path.
@@ -20,8 +20,8 @@ const stepHelp = {
  trainer: [/困っていること.*相談したい/, {worry:'相談したい'}],
  rojin: [/相談したいこと.*未定/, {stay:'未定'}],
  trim: [/メニュー.*犬種・体重.*不明/, {menu:'相談したい',dog:'犬種・体重不明'}],
- sitter: [/希望日.*ペットの種類.*未定/, {days:'未定',animal:'猫2匹'}],
- hotel: [/預ける日.*ペットの情報.*体重.*不明/, {days:'未定',animal:'犬・体重不明'}],
+ sitter: [/希望日.*ペットの種類/, {days:'明日から',animal:'猫2匹'}],
+ hotel: [/預ける日.*ペットの情報.*体重.*不明/, {days:'1月5日〜6日',animal:'犬・体重不明'}],
  detective: [/いなくなった日時.*ペットの情報.*不明/, {date:'不明',animal:'猫・年齢不明'}],
 };
 try {
@@ -29,9 +29,11 @@ try {
   for(const width of [360,412,1100]){
    const ctx=await b.newContext({viewport:{width,height:width===1100?850:720},locale:'ja-JP',isMobile:width<500,hasTouch:width<500});
    const posts=[];let moduleLoads=0;
+   // 受付だけの応答と施設への送信済み応答を、別々のケースで検証する。
+   const sent = cat !== 'hotel';
    await ctx.route('**/*',async r=>{
     const req=r.request(),u=new URL(req.url()),p=u.pathname;
-    if(req.method()==='POST'&&u.hostname==='script.google.com'){ posts.push(new URLSearchParams(req.postData()));return r.fulfill({json:{ok:true},headers:{'access-control-allow-origin':'*'}}); }
+    if(req.method()==='POST'&&u.hostname==='script.google.com'){ posts.push(new URLSearchParams(req.postData()));return r.fulfill({json:sent ? {ok:true,status:'sent'} : {ok:true},headers:{'access-control-allow-origin':'*'}}); }
     if(req.method()!=='GET'||u.hostname!=='pet-form.invalid')return r.abort();
     if(p==='/facility-form.js')moduleLoads++;
     if(p==='/ext-ids.json')return r.fulfill({json:{on:true,ids:{[cat]:[fid]}}});
@@ -131,7 +133,16 @@ try {
    await send.click();assert.equal(posts.length,0);assert.equal(await page.evaluate(()=>document.activeElement.id),'fac-contact-name');
    await d.getByLabel('お名前（必須）').fill('テスト表示');await d.getByLabel('メールアドレス（必須）').fill('test@example.invalid');
    await bounds(send);await send.click();
-   await d.getByRole('status').filter({hasText:'お送りしました'}).waitFor();
+   const thanks=d.locator('.fac-thx');
+   await thanks.waitFor();
+   const message=await thanks.innerText();
+   assert.match(message, /まだ予約は確定していません/);
+   if (sent) {
+    assert.match(message, /お送りしました/);
+   } else {
+    assert.match(message, /施設への送信を確かめたら/);
+    assert.doesNotMatch(message, /お送りしました/);
+   }
    assert.equal(posts.length,1);assert.equal(posts[0].get('kind'),'ext_ask');assert.equal(posts[0].get('fid'),fid);
    const fv=Object.fromEntries(JSON.parse(posts[0].get('fields')));
    assert.deepEqual(Object.keys(fv),keys);assert.equal(fv[key],custom);assert(posts[0].get('text').includes(custom));
