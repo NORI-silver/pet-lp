@@ -1,4 +1,4 @@
-// 提携していない会社は名前を出さない。見本のリンクの会社だけ名前つき・問い合わせは送れない（Nori 2026-11-02「AとC」）
+// 提携していない会社は名前を出さない。見本のリンクの会社だけ名前つき・問い合わせは送れない（運営者 2026-11-02「AとC」）
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const ctx=vm.createContext({Date,JSON,Math,Number,String,Object,Array,isFinite,isNaN,
   PropertiesService:{getScriptProperties:()=>({getProperty:()=> 'secret'})},

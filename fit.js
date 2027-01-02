@@ -72,7 +72,7 @@
       if (s && !c.classList.contains("fc-off") && (c.offsetParent || c.classList.contains("fc-hid"))) cnt[s]++;
       if (!p) return;
       if (!s) { p.hidden = true; return; }
-      // 何が合うかを、そのまま短い札で出す（「この子OK」のようなまとめの言葉は出さない。Nori 2026-11-15「この子オッケーって意味わからん」）
+      // 何が合うかを、そのまま短い札で出す（「この子OK」のようなまとめの言葉は出さない。運営者 2026-11-15「この子オッケーって意味わからん」）
       p.className = "fc-fit"; p.hidden = false; p.textContent = "";
       r.forEach(function(x){ var b = document.createElement("span"); b.className = "fc-fb " + x[0]; b.textContent = (x[0] === "ok" ? "✓ " : x[0] === "ng" ? "× " : "？ ") + x[1]; p.appendChild(b); });
     });
@@ -99,7 +99,7 @@
     cards.forEach(function(c){ c._vis = any ? !!(c.offsetParent || c.classList.contains("fc-hid")) : !c.closest(".emg-pref[hidden]"); });
     fo.forEach(function(c){ c.classList.add("fc-off"); });
     box.querySelectorAll(".fp-btns[data-g=f] button").forEach(function(b){
-      var v = b.getAttribute("data-v"), t = ftOn.indexOf(v) >= 0 ? ftOn : ftOn.concat(v); // 押してあるボタンは、いまの結果の数（Nori 2026-11-30）
+      var v = b.getAttribute("data-v"), t = ftOn.indexOf(v) >= 0 ? ftOn : ftOn.concat(v); // 押してあるボタンは、いまの結果の数（運営者 2026-11-30）
       b.setAttribute("data-n", cards.filter(function(c){
         return c._vis && t.every(function(x){ return c._ft.indexOf("|" + x + "|") >= 0; }) && (!any || c._s === "ok");
       }).length);

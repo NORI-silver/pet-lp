@@ -29,8 +29,8 @@
       });
       panel.appendChild(el("p", "partner-review-src", "Google Maps"));
   }
-  // 施設の写真（最大3枚）。撮った人の名前とリンク・出どころは規約で必要。2026-11-14 Nori「施設の写真とか追加したほうがいいんじゃない？」
-  // 施設カード（tools/faccard.py）は上の大きな枠に、横にスワイプして見る形で入れる（Nori 2026-11-15「写真はスワイプで複数みれるように」）。
+  // 施設の写真（最大3枚）。撮った人の名前とリンク・出どころは規約で必要。2026-11-14 運営者「施設の写真とか追加したほうがいいんじゃない？」
+  // 施設カード（tools/faccard.py）は上の大きな枠に、横にスワイプして見る形で入れる（運営者 2026-11-15「写真はスワイプで複数みれるように」）。
   // PHOTO_AUTO（tools/faccard.py）が true なら、カードが画面に近づいたときに自動で取り寄せる。false なら「写真を見る」を押したときだけ
   var PHOTO_AUTO = false;
   function getPhotos(id){
@@ -68,7 +68,7 @@
     slot.hidden = false;
   }
   function photos(box){
-    if (!PHOTO_AUTO) return; // 「写真を見る」のボタンは出さない（Nori 2026-11-15「写真を見るはいらない」）。自動で出すときだけ写真を入れる
+    if (!PHOTO_AUTO) return; // 「写真を見る」のボタンは出さない（運営者 2026-11-15「写真を見るはいらない」）。自動で出すときだけ写真を入れる
     if (box.nextElementSibling && box.nextElementSibling.classList.contains("fac-photos")) return;
     var id = box.dataset.id, card = box.closest(".fc"), slot = card && card.querySelector(".fc-ph");
     if (slot) {
@@ -161,7 +161,7 @@
     if (car) car.after(b); else if (acts) acts.prepend(b); else if (pa) pa.after(b); else (c.querySelector(".fc-body") || c).appendChild(b);
   }); }
   mkBoxes();
-  // 口コミの並べ替え（2026-11-28 Nori 11/26「口コミが高い順・低い順」「初期は口コミが高い順」）。
+  // 口コミの並べ替え（2026-11-28 運営者 11/26「口コミが高い順・低い順」「初期は口コミが高い順」）。
   // 並べるのは、いま読み込み済みの星だけ。星を取り寄せていないところは「未取得」として最後に、元の順のまま並べる（0点とは扱わない）。新しい取り寄せはしない。
   (function(){
     var sel = document.getElementById("ffSort"), hl = document.getElementById("hfList"), own = null;
@@ -194,7 +194,7 @@
         arr.sort(function(a, b){ var missing = a.c.hasAttribute("data-pc-unknown") - b.c.hasAttribute("data-pc-unknown"); if (missing) return missing; if (!MODE[mode]) return a.i - b.i; if ((a.r > 0) !== (b.r > 0)) return a.r > 0 ? -1 : 1; if (a.r !== b.r) return mode === "ratingDesc" ? b.r - a.r : a.r - b.r; return a.i - b.i; });
         var same = arr.every(function(x, i){ return x.c === g[1][i]; });
         if (!same) arr.forEach(function(x){ g[0].insertBefore(x.c, g[2]); });
-        if (MODE[mode]) arr.forEach(function(x){ var u = x.c.querySelector(".rs-unk"); if (x.r > 0) { if (u) u.remove(); } });  // 口コミが取れない施設に「口コミ未取得」とは出さない（Nori 2026-11-29）
+        if (MODE[mode]) arr.forEach(function(x){ var u = x.c.querySelector(".rs-unk"); if (x.r > 0) { if (u) u.remove(); } });  // 口コミが取れない施設に「口コミ未取得」とは出さない（運営者 2026-11-29）
       });
       if (act && act !== document.activeElement && document.contains(act) && act.focus) act.focus({preventScroll: true});
       if (anchor) { var d = anchor.getBoundingClientRect().top - top0; if (d) window.scrollBy(0, d); }

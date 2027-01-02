@@ -1,4 +1,4 @@
-// 提携の確認ページ（a=pconf）：公式サイトの内容を入れて開き、答えを「提携の確認」タブとメールに残す（Nori 2026-11-14）
+// 提携の確認ページ（a=pconf）：公式サイトの内容を入れて開き、答えを「提携の確認」タブとメールに残す（運営者 2026-11-14）
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const rows=[],mails=[];
 const sheet={appendRow:r=>rows.push(r),getLastRow:()=>rows.length+1,getRange:()=>({setNumberFormat(){}})};
@@ -38,7 +38,7 @@ assert.doesNotMatch(page, /name="terms_accept"[^>]+checked/);
 assert.ok(done.includes('ありがとうございました') && rows.length===1 && mails.length===1);
 assert.ok(rows[0][4].includes('行けない地域：沖縄県　←') && rows[0][4].includes('確認用') && rows[0][5].includes('ちがう（4,600円）'));
 assert.ok(mails[0][1].includes('受付を始めるのは、運営者が確かめてから'));
-// 会社にも受付のメール（控え）を送る（Nori 2026-11-29）。お金の話は書かない・署名は塩田
+// 会社にも受付のメール（控え）を送る（運営者 2026-11-29）。お金の話は書かない・署名は塩田
 assert.equal(receipts.length,1); assert.equal(receipts[0][0],'booking+pet@example.test');
 assert.match(receipts[0][1],/公式サイトの内容のご確認を受け付けました/);
 assert.match(receipts[0][2],/確認のうえ、あらためてご連絡申し上げます。[^]*破棄していただけますと幸いです。\n\n今後ともどうぞよろしくお願い申し上げます。\n\nペットタクシー予約窓口\npettaxi\.yoyaku@gmail\.com/); assert.doesNotMatch(receipts[0][2],/塩田/);
@@ -204,7 +204,7 @@ console.log('PASS: every company with site data gets a prefilled confirm page; n
   ctx.pconfExamples_=originalExamples;
 }
 console.log('PASS: IR only, same schema, public values, no speculative examples, no writes or acceptance changes.');
-// 選ぶだけの形（Nori 2026-11-29「定型フォームも作り直して」）：自由記入は起点と（緑ナンバーのときだけ）許可番号だけ
+// 選ぶだけの形（運営者 2026-11-29「定型フォームも作り直して」）：自由記入は起点と（緑ナンバーのときだけ）許可番号だけ
 {
   const items=ctx.pconfAuto_({name:'新しい会社'}).sections.flatMap(s=>s.items);
   assert.equal(items.filter(i=>i.type==='text').map(i=>i.k).join(),'origin,license');

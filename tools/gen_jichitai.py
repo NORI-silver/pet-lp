@@ -1,5 +1,5 @@
 # お金を取らない情報ページ「ペットの迷子・犬の登録・引取りの窓口」（/jichitai/）。gen_areas.py が読み込んで使う。
-# Nori 2026-11-02「全部マネタイズじゃなくていい。SEO的なコンテンツでもいい」「どんどん進めて」。
+# 運営者 2026-11-02「全部マネタイズじゃなくていい。SEO的なコンテンツでもいい」「どんどん進めて」。
 # 守ること：公的な情報源だけ（環境省の自治体連絡先一覧と、各自治体の公式ページ）。電話番号は載せない。
 # データ：tools/jichitai.json（都道府県47・政令指定都市20・中核市62。担当の分け方は環境省の一覧に合わせた）。
 import json, os
@@ -41,7 +41,7 @@ POLICE = {
  "大阪府": ("大阪府警察の落とし物の公表（遺失届は警察署・交番の窓口で）", "http://www.otoshimono.police.pref.osaka.jp/"),
 }
 
-# ---- 見て分かる形（Nori 2026-11-16「これももっとリッチにして」）：窓口ごとにできることをアイコンで、住まいでどの窓口かを図で、ボタンは大きく ----
+# ---- 見て分かる形（運営者 2026-11-16「これももっとリッチにして」）：窓口ごとにできることをアイコンで、住まいでどの窓口かを図で、ボタンは大きく ----
 def _ic(p):
     return ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c2410c' "
             "stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E" + p + "%3C/svg%3E\")")
@@ -91,7 +91,7 @@ CSS = ("<style>.jc-hub:not(.on) .emg-pref,.jc-hub:not(.on) .emg-region{display:n
  ".jc-pol b{display:block}</style>")
 
 # 住まいの市区町村を入れる → その地域の窓口を一覧の中で目立たせて見せる（2026-11-24 全面改修：1枚だけ出して他を隠す独自の形をやめ、
-# ほかの分野と同じ「県・市区町村でしぼった縦の一覧」の形に。Nori 2026-11-16「どこの窓口って書いてあるところが何を言ってるかわからない」）。
+# ほかの分野と同じ「県・市区町村でしぼった縦の一覧」の形に。運営者 2026-11-16「どこの窓口って書いてあるところが何を言ってるかわからない」）。
 # 対応の図（住まい → 窓口）はやめた。市区町村の一覧は /jichitai/munis.json（入れはじめたときだけ読む。都道府県は名前から自動で選ぶ）
 FIND_JS = """<script>(function(){var i=document.getElementById('jcQ'),o=document.getElementById('jcA'),sel=document.getElementById('hospPref'),D=null;if(!i)return;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -126,7 +126,7 @@ def _maps(name):
     return "https://www.google.com/maps/search/?api=1&query=" + quote(name)
 
 def _card(e, d, sub="", city="", joto=""):
-    # ほかの分野と同じ共通のカード（tools/cardskin.py の .cs。Nori 2026-11-16「タクシー以外のカードは共通のやつにして」）：
+    # ほかの分野と同じ共通のカード（tools/cardskin.py の .cs。運営者 2026-11-16「タクシー以外のカードは共通のやつにして」）：
     # 太字の名前・小さな受け持ちの行・札・大きいボタン2つ（公式ページ／地図）・小さな文字のリンク1行
     # 迷子・保護・返還・飼えなくなったときの相談はどの窓口も受けるので札にしない（当たり前のことは出さない）。ちがいの出る譲渡だけ
     tags = '<li class="ok">譲渡もしている</li>' if joto else ""

@@ -41,7 +41,7 @@ assert.ok(ctx.checks_({ ...blank, vacMust:true }, req({ 'ペットJSON': pets([{
 // 割増の境目の近く（東京・世田谷の会社は18時から）
 assert.ok(ctx.checks_({ ...blank, id:'P002', rideHours:'0-24' }, req({ '希望日時': at(17) })).ask.some(x => x.includes('割増')));
 assert.equal(ctx.checks_({ ...blank, id:'P002', rideHours:'0-24' }, req({ '希望日時': at(14) })).ask.length, 0);
-// 軽バンは大型犬（30kg以上。Nori 2026-11-10）2頭まで・20〜29kgは聞かない・30kg以上は確かめる（Nori 2026-10-31）
+// 軽バンは大型犬（30kg以上。運営者 2026-11-10）2頭まで・20〜29kgは聞かない・30kg以上は確かめる（運営者 2026-10-31）
 const van = { ...blank, car:'軽バン（スズキ エブリイ）' };
 const big = (kgs, o = {}) => req({ 'ペット数':kgs.length, '体重kg':Math.max(...kgs), 'ペットJSON': pets(kgs.map(k => ({ weight:String(k) }))), ...o });
 assert.ok(!ctx.checks_(van, big([25, 22])).ask.some(x => /kgの子が乗れる|頭が一緒/.test(x)));

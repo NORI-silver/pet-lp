@@ -191,7 +191,7 @@ def _fare_ride(F, km):
 def _mid(v): return v[(len(v) - 1) // 2]
 def _r100(y): return f"{int(round(y / 100.0)) * 100:,}円"
 _OTHER = [("visit", "往診専門（家に来てくれる）の"), ("cat", "猫専門の"), ("exotic", "エキゾチックアニマル専門の"), ("large", "大型犬の設備がある")]
-# [B] 2026-11-14 Nori「薄い記事は撲滅させてね。全部濃い記事にして」：検索は「夜間 動物病院 料金」「24時間」「近く」が多い。
+# [B] 2026-11-14 運営者「薄い記事は撲滅させてね。全部濃い記事にして」：検索は「夜間 動物病院 料金」「24時間」「近く」が多い。
 # 病院ごとに公式サイトに書いてある項目（night_hospital_facts.json、出どころ・確認日つき）を県のページにも表で出す。書いていない項目は「—」。
 _HF = {x["id"]: x for x in json.load(open(os.path.join(_D, "night_hospital_facts.json"), encoding="utf-8"))["items"] if x.get("ok", True) and not x.get("closed")}
 def _hf(h, k):
@@ -226,7 +226,7 @@ def _night_fact_table(e, pf, rs):
             f'<details><summary>出どころの公式サイト</summary><ul>{srcs}</ul></details></div>')
 
 
-# [B] 2026-12-21 薄い県のページを濃くする（coordinator 経由の Nori の方針）：病院ごとに、公式サイトの事実のうち
+# [B] 2026-12-21 薄い県のページを濃くする（coordinator 経由の 運営者 の方針）：病院ごとに、公式サイトの事実のうち
 # 受付時間・来院前の連絡・持ち物・行き方・診療の内容をカードで出す（データにある文だけ。出典・確認日は出さない）
 _HOW = [("受付時間", "clock"), ("来院前の連絡", "phone"), ("持ち物", "bag"), ("行き方", "pin"), ("診療の内容", "plus")]
 _HOW_SVG = {"clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
@@ -398,7 +398,7 @@ SOUGI["title_fn"] = _sougi_title
 SOUGI["desc_fn"] = _sougi_desc
 NIGHT["title_fn"] = _night_title
 NIGHT["desc_fn"] = _night_desc
-# Nori 2026-11-26: the current Shizuoka night listing stays as published while paused.
+# 運営者 2026-11-26: the current Shizuoka night listing stays as published while paused.
 NIGHT["pref_overrides"] = {
     "静岡県": {
         "title": _night_title("静岡県", [h for h in _HOS if "静岡県" in h.get("prefs", [])],

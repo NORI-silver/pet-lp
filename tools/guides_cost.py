@@ -1,4 +1,4 @@
-# [B] SEO：分野ごとの「料金の相場」の記事（Nori 2026-12-04「もっと強化しろ！！」「もっと記事とか足して…リッチにしたほうがいいんじゃないの？」）。
+# [B] SEO：分野ごとの「料金の相場」の記事（運営者 2026-12-04「もっと強化しろ！！」「もっと記事とか足して…リッチにしたほうがいいんじゃないの？」）。
 # 金額は各施設のデータ（tools/sitters.json・trainers.json・grooming.json・maigo_private.json。各事業者が公表している料金の文）から
 # tools/hub_price.py の決まった読み方で毎回数える。手で金額を書かない。推測で足さない。施設の名前・順位は出さない（探偵の料金の表だけは会社が公表しているプランの例）。
 import json, os, re, statistics
@@ -303,7 +303,7 @@ def _guides():
     return out
 
 COST_GUIDES = _guides()
-# ───────── ペットシッターの資格（飼い主向け。Nori 2026-12-04「いわれなくてもやって」）─────────
+# ───────── ペットシッターの資格（飼い主向け。運営者 2026-12-04「いわれなくてもやって」）─────────
 ENV_TRADER_SRC = ("環境省「第一種動物取扱業者の規制」", "https://www.env.go.jp/nature/dobutsu/aigo/1_law/trader.html")
 SAKAI_SEKININ = ("堺市「動物取扱責任者について」", "https://www.city.sakai.lg.jp/kurashi/dobutsu/tokuteidobutsu/sekinin.html")
 TOKYO_SEKININ = ("東京都保健医療局「動物取扱責任者について」", "https://www.hokeniryo.metro.tokyo.lg.jp/shisetsu/jigyosyo/douso/dt_gyou/doubututoriatukaisekininnsha")

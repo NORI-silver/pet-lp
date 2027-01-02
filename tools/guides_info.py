@@ -1,4 +1,4 @@
-# お金を取らない「役に立つ情報」の記事（Nori 2026-11-02「全部がマネタイズじゃなくていい。SEO的なコンテンツでもいい」）。
+# お金を取らない「役に立つ情報」の記事（運営者 2026-11-02「全部がマネタイズじゃなくていい。SEO的なコンテンツでもいい」）。
 # guides.py と同じ形。数字は出典つきのものだけ。公式サイトに書いてある日を modified に書く。
 
 from guides_care import (R_N, R_NP, R_REG, R_REG_JU, R_REG_HO_ONLY, R_REG_UNK, R_NOREG, R_REG_PREF, R_CAT, R_CAT_ONLY,

@@ -57,7 +57,7 @@ def main():
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(d, f, ensure_ascii=False, indent=1)
         print(fn, "+", n)
-    # お店で施術するトリミングサロン（Nori 11/23「載せる」）。grooming.json の groomers に "shop": true で入れる（千葉 #682 と同じ形）。
+    # お店で施術するトリミングサロン（運営者 11/23「載せる」）。grooming.json の groomers に "shop": true で入れる（千葉 #682 と同じ形）。
     # /trimming/ がお店の印を分けて出せるようになってから入れる（gen_grooming.py に _has_shop があるとき）。
     if "_has_shop" in open(os.path.join(HERE, "gen_grooming.py"), encoding="utf-8").read():
         path = os.path.join(HERE, "grooming.json")

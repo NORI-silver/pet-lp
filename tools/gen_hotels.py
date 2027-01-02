@@ -1,4 +1,4 @@
-# [B] SEO：お金を取らない情報ページ「ペットホテル」（全部のペットホテルを載せる。Nori 2026-11-22「全部のペットホテルを載せる」。大型犬OK・猫専用は しぼりこみと印で見せる）（/pet-hotel/、県ごとの /pet-hotel/<県>/）。gen_areas.py が読み込んで使う。
+# [B] SEO：お金を取らない情報ページ「ペットホテル」（全部のペットホテルを載せる。運営者 2026-11-22「全部のペットホテルを載せる」。大型犬OK・猫専用は しぼりこみと印で見せる）（/pet-hotel/、県ごとの /pet-hotel/<県>/）。gen_areas.py が読み込んで使う。
 # 「ペットホテル」は全国 月110,000回（キーワードプランナー 2026-11-02）。前は大型犬OK・猫専用だけにしぼっていたが、2026-11-22 から全部を載せる。
 # 「大型犬 ペットホテル」「猫 ペットホテル」で来る人のために、タイトル・説明・しぼりこみ・FAQに大型犬OK・猫専用の言葉は残す。
 # [C] 条件（large・cat_only・cat・vet・pickup・senior・night_staff・camera・run・max_kg）は公式サイトにはっきり書いてあるときだけ持つ（ない＝不明）。
@@ -72,7 +72,7 @@ def checklist(e):
 def _flags(h):
     return [k for k, _ in CONDS + EXTRA if h.get(k)]
 
-# ── 安心の材料（Nori 2026-11-16「預けようと思ったが、どこが信用できるかわからない」） ──
+# ── 安心の材料（運営者 2026-11-16「預けようと思ったが、どこが信用できるかわからない」） ──
 # hotels.json の trust：公式サイト（src・quote・checked）に書いてあることだけ。書いていない項目は出さない（「不明」も出さない）。
 #   reg      動物取扱業（保管）の登録。no＝登録番号、auth＝登録した自治体、until＝有効期限。
 #            registry＝自治体が公開している登録の一覧でも、名前・番号が合った（name・asof・page）。
@@ -150,7 +150,7 @@ def _card(e, h):
         extra += f'<small>{e(label)}：{e(value)}</small>'
     city = f'<small>{e(h["city"])}</small>' if h.get("city") else ""
     # 条件が限定される送迎情報は、全国ページで県を切り替えても同じカードに残す。
-    scope_id = f' data-cat="hotel" data-fid="{e(h["id"])}" data-name="{e(h["name"])}"' + (' data-partner="1"' if h.get("partner") else '')  # facility.js（「このサイトから問い合わせる」。Nori 2026-12-04「全部出して」）
+    scope_id = f' data-cat="hotel" data-fid="{e(h["id"])}" data-name="{e(h["name"])}"' + (' data-partner="1"' if h.get("partner") else '')  # facility.js（「このサイトから問い合わせる」。運営者 2026-12-04「全部出して」）
     return (f'<div class="emg-item emg-co" data-flags="{e(flags)}"{scope_id}{decisionfit.attrs("pet-hotel", h)}><a href="{e(h["url"])}" target="_blank" rel="noopener"><b>{e(h["name"])}</b></a>{city}{extra}{review_link("hotel", h, scope="facility")}{_GR.box(e, h.get("id"))}</div>')  # 口コミ（tools/gmap_reviews.py）
 
 import gmap_reviews as _GR
@@ -196,8 +196,8 @@ _GSC_TERMS = _gsc_terms()
 
 def _meta(place, rs, title, desc):
     """県・市区町村のページのタイトルと説明文。公式サイトに出ている1泊の料金（3件以上のとき）と、データにある条件（猫・送迎・大型犬）だけを使う。
-    2026-12-04 Nori「もっとやれ」：「ペットホテル」で品川区・目黒区・千葉市のページが6〜8位なのにクリック0。
-    2026-12-16 Nori「SEOつよくして」：件数と、そのページのホテルに当てはまる条件だけをタイトルに出す（当てはまらない条件の言葉は出さない）。"""
+    2026-12-04 運営者「もっとやれ」：「ペットホテル」で品川区・目黒区・千葉市のページが6〜8位なのにクリック0。
+    2026-12-16 運営者「SEOつよくして」：件数と、そのページのホテルに当てはまる条件だけをタイトルに出す（当てはまらない条件の言葉は出さない）。"""
     import re as _re
     ys = _stay_yens(rs)
     n = len(rs)

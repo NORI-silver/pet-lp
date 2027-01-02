@@ -1,4 +1,4 @@
-// ふつうのタクシー（ご案内だけ）：データと運賃の計算（Nori 2026-11-02「公開」）
+// ふつうのタクシー（ご案内だけ）：データと運賃の計算（運営者 2026-11-02「公開」）
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');

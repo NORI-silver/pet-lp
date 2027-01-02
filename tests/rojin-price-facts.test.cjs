@@ -34,7 +34,7 @@ for (const fid of Object.keys(wantYen)) {
       assert.strictEqual(plain(y[1]), fact.sum, fid + " " + (name || "全国") + " 料金の行は条件つきの要約（sum）: " + plain(y[1]));
       if (ct.includes(fact.v) || name === prefPage[fid]) {   // 全文がカードにある（県のページでは必ず）：出典・確認日も同じカードにある
         assert(ct.includes(fact.v), fid + " " + (name || "全国") + " 料金の全文（v）が同じカードにない");
-        assert(!/出典：/.test(ct), fid + " " + (name || "全国") + " 出典はカードに出さない（データにだけ。Nori 11/30）");
+        assert(!/出典：/.test(ct), fid + " " + (name || "全国") + " 出典はカードに出さない（データにだけ。運営者 11/30）");
       } else {      // 全国のページの軽い形のカード：要約（sum）だけ載せ、全文・出典は自分の施設の県のページへの「詳しく見る」リンクで開ける（リンク先に全文があることは県のページの検査で確かめる）
         const lk = c.body.match(/<a [^>]*href="(\/rojin-home\/[a-z0-9-]+\/)(#[^"]*)?"[^>]*>[^<]*詳しく見る[^<]*/);
         assert(lk, fid + " 全国 全文へのリンク（県のページで詳しく見る）がない");

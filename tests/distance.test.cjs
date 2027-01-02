@@ -1,4 +1,4 @@
-// 候補カードに、お店の位置（shop）を入れる。ページが車の道のりを調べて近い順に並べる（Nori 2026-11-01「直線で出すのやめて。クルマでの最短ルートでだして」）
+// 候補カードに、お店の位置（shop）を入れる。ページが車の道のりを調べて近い順に並べる（運営者 2026-11-01「直線で出すのやめて。クルマでの最短ルートでだして」）
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
