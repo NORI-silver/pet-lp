@@ -1250,7 +1250,6 @@ function extTick() {
     expired.forEach(function (group) {
       var first = group[0];
       try {
-        if (group.length === 1) return extTellOwner_(first, null);
         var brand = extBrand_(first['分野']);
         var root = first['もとの受付番号'] || first['受付番号'];
         var accepted = x.rows.some(function (row) {
@@ -1258,6 +1257,7 @@ function extTick() {
             row['分野'] === first['分野'] && row['メール'] === first['メール'] &&
             [XREQ_ST.YES, XREQ_ST.CHOICE_PENDING, XREQ_ST.DONE].indexOf(row['結果']) >= 0;
         });
+        if (group.length === 1 && !accepted) return extTellOwner_(first, null);
         var next = accepted ? '\nお受けできると回答した施設については、別のご案内をご確認ください。' : extAltText_(first, true);
         var names = group.map(function (row) { return '・' + row['会社']; }).join('\n');
         MailApp.sendEmail({
