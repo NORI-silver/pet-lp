@@ -1252,13 +1252,17 @@ function extTick() {
       try {
         var brand = extBrand_(first['分野']);
         var root = first['もとの受付番号'] || first['受付番号'];
-        var accepted = x.rows.some(function (row) {
+        var siblings = x.rows.filter(function (row) {
           return (row['もとの受付番号'] || row['受付番号']) === root &&
-            row['分野'] === first['分野'] && row['メール'] === first['メール'] &&
-            [XREQ_ST.YES, XREQ_ST.CHOICE_PENDING, XREQ_ST.DONE].indexOf(row['結果']) >= 0;
+            row['分野'] === first['分野'] && row['メール'] === first['メール'];
+        });
+        var choiceUnknown = siblings.some(function (row) { return row['結果'] === XREQ_ST.CHOICE_UNKNOWN; });
+        var accepted = choiceUnknown || siblings.some(function (row) {
+          return [XREQ_ST.YES, XREQ_ST.CHOICE_PENDING, XREQ_ST.DONE].indexOf(row['結果']) >= 0;
         });
         if (group.length === 1 && !accepted) return extTellOwner_(first, null);
-        var next = accepted ? '\nお受けできると回答した施設については、別のご案内をご確認ください。' : extAltText_(first, true);
+        var next = choiceUnknown ? '\nお申し込み先へのご連絡先の送信は確認できていません。予約は確定していません。別のご案内をご確認ください。' :
+          accepted ? '\nお受けできると回答した施設については、別のご案内をご確認ください。' : extAltText_(first, true);
         var names = group.map(function (row) { return '・' + row['会社']; }).join('\n');
         MailApp.sendEmail({
           to: first['メール'], name: brand,
